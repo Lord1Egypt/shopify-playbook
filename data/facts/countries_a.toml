@@ -1,0 +1,1135 @@
+# Jordan, Bahrain, Oman, Brazil, Mexico: costs, tax, delivery, payments, law.
+
+[[fact]]
+id = "jo.gst.rate"
+market = "JO"
+claim = "Jordan: standard general sales tax rate"
+value = 16
+unit = "percent"
+source_url = "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-jordanhighlights-2026.pdf"
+source_type = "secondary"
+quote = "Standard rate 16%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+
+[[fact]]
+id = "jo.gst.threshold"
+market = "JO"
+claim = "Jordan: taxable turnover above which a locally registered business must register for sales tax"
+value = 30000
+unit = "JOD/year"
+source_url = "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-jordanhighlights-2026.pdf"
+source_type = "secondary"
+quote = "annual taxable turnover of more than JOD 30,000."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "The Deloitte page does not say what applies to non-resident sellers."
+
+[[fact]]
+id = "jo.import.duty.parcel"
+market = "JO"
+claim = "Jordan: customs duty on postal parcels up to JOD 200 (only the 16% sales tax applies)"
+value = 0
+unit = "percent"
+source_url = "https://www.jordannews.jo/Section-112/Economy/16-Sales-Tax-on-Incoming-Postal-Parcels-Comes-into-Effect-48507"
+source_type = "secondary"
+quote = "the Council of Ministers approved setting the customs duty at zero"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+derived = "\"zero\" = 0"
+notes = "Goes with F:jo.import.parcel_tax and the JOD 5 minimum per parcel. The article does not say what applies above JOD 200."
+
+[[fact]]
+id = "jo.import.parcel_id"
+market = "JO"
+claim = "Jordan: a buyer must give a national or residency number to clear an online order"
+value = "national number required"
+unit = "text"
+source_url = "https://trade.gov/country-commercial-guides/jordan-ecommerce"
+source_type = "government"
+quote = "should have their national number for Jordanians and residency number for non-Jordanians."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Collect it at checkout if goods ship from abroad. The same page still shows the older 10% charge; F:jo.import.parcel_tax is newer."
+
+[[fact]]
+id = "jo.courier.wakilni.amman"
+market = "JO"
+claim = "Jordan: Wakilni delivery price per order inside Amman, before VAT"
+value = 2
+unit = "JOD/parcel"
+source_url = "https://wiki.wakilni.com/quotations/jordan-proposal"
+source_type = "vendor"
+quote = "Delivery to Yellow Zone"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "price cell of the Yellow Zone row (Amman): 2 JOD"
+notes = "Public quotation page, no date and no weight limit shown. Confirm in writing."
+
+[[fact]]
+id = "jo.courier.wakilni.outside_amman"
+market = "JO"
+claim = "Jordan: Wakilni delivery price per order outside Amman, before VAT"
+value = 3
+unit = "JOD/parcel"
+source_url = "https://wiki.wakilni.com/quotations/jordan-proposal"
+source_type = "vendor"
+quote = "Delivery to Blue Zone"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "price cell of the Blue Zone row (outside Amman): 3 JOD"
+notes = "Remote areas (Grey Zone) are 4 JOD on the same page."
+
+[[fact]]
+id = "jo.courier.wakilni.failed"
+market = "JO"
+claim = "Jordan: Wakilni second attempt and return of an undelivered item"
+value = 0
+unit = "JOD"
+source_url = "https://wiki.wakilni.com/quotations/jordan-proposal"
+source_type = "vendor"
+quote = "Wakilni will carry out a second attempt before returning the item free of charge"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "\"free of charge\" = 0"
+notes = "Further trips are charged. No COD fee is stated on the page: ask."
+
+[[fact]]
+id = "jo.courier.wakilni.remit"
+market = "JO"
+claim = "Jordan: fastest cash remittance cycle at Wakilni"
+value = "once a week"
+unit = "text"
+source_url = "https://wiki.wakilni.com/quotations/jordan-proposal"
+source_type = "vendor"
+quote = "Once a week"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Collections of the last 3 working days are held back, so plan about 10 days of cash tied up."
+
+[[fact]]
+id = "jo.cod.fee.aramex"
+market = "JO"
+claim = "Jordan: Aramex COD fee, share of the collected amount"
+value = "3-5 percent"
+unit = "text"
+source_url = "https://easysellapp.com/blogs/wiki/jordan-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "Aramex charges a percentage of the COD amount (typically 3-5%)."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Written by a COD-form app vendor, not by Aramex."
+
+[[fact]]
+id = "jo.cod.rto.easysell"
+market = "JO"
+claim = "Jordan: refused COD orders, planning figure of a COD app vendor"
+value = "10-15 percent"
+unit = "text"
+source_url = "https://easysellapp.com/blogs/wiki/jordan-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "Budget for a 10-15% RTO rate on COD orders until you have enough data to optimize."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "No sample. F:jo.cod.rto.egrow is higher; use that one for the bad case."
+
+[[fact]]
+id = "jo.cod.rto.egrow"
+market = "JO"
+claim = "Jordan: COD non-delivery rate for a seller without order confirmation"
+value = "15-30 percent"
+unit = "text"
+source_url = "https://www.egrow.com/en/blog/cod-jordan-ecommerce-2026"
+source_type = "vendor"
+quote = "non-delivery rates for COD in Jordan can range from 15% to 30% or even higher for unoptimized operations."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Vendor blog, no sample."
+
+[[fact]]
+id = "jo.cliq.merchant_fee"
+market = "JO"
+claim = "Jordan: CliQ instant transfers to a business account carry a fixed tiered fee since 2025-10-01"
+value = "fixed fee by tier, set by each bank"
+unit = "text"
+source_url = "https://en.royanews.tv/news/63722/Jordan-introduces-fees-on-%E2%80%98CliQ%E2%80%99-transfers-for-merchants%2C-businesses"
+source_type = "secondary"
+quote = "a fixed fee that varies according to the size of the transaction and falls within specific financial tiers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-10"
+notes = "Transfers between individuals stay free. The article gives no amounts: ask the bank."
+
+[[fact]]
+id = "jo.ecom.bylaw.draft"
+market = "JO"
+claim = "Jordan: a draft bylaw would license online stores and control parcel imports"
+value = "draft"
+unit = "text"
+source_url = "https://jordantimes.com/news/business/industry-ministry-drafts-bylaw-to-regulate-e-commerce-parcels-protect-traditional-trade-official"
+source_type = "secondary"
+quote = "control the import of postal parcels through e-commerce."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Page undated, figures run to 2024. Whether it was adopted was not confirmed: check with the ministry before opening a store there."
+
+[[fact]]
+id = "jo.return.defect"
+market = "JO"
+claim = "Jordan: supplier must take back and refund under the 2017 consumer law, which covers online sales"
+value = "no day count given"
+unit = "text"
+source_url = "https://unescwa.org/sites/default/files/inline-files/ABLF-2023-consumer-CP-Jordan-english.pdf"
+source_type = "secondary"
+quote = "accept the return of products and the payment of a refund"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023"
+notes = "Article 7. No separate change-of-mind right for online purchases is mentioned."
+
+[[fact]]
+id = "jo.fx.usd.peg"
+market = "JO"
+claim = "Jordan: dinars per US dollar (peg)"
+value = 0.709
+unit = "JOD per USD"
+source_url = "https://wikiwand.com/en/articles/List_of_circulating_fixed_exchange_rate_currencies"
+source_type = "secondary"
+quote = "Jordanian dinar U.S. dollar 0.709"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bh.vat.threshold"
+market = "BH"
+claim = "Bahrain: yearly taxable revenue above which a resident business must register for VAT"
+value = 37500
+unit = "BHD/year"
+source_url = "https://taxsummaries.pwc.com/bahrain/corporate/other-taxes"
+source_type = "secondary"
+quote = "BHD 37,500 of annual taxable revenue for mandatory registration of Bahrain-resident businesses"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Voluntary from BHD 18,750."
+
+[[fact]]
+id = "bh.vat.nonresident"
+market = "BH"
+claim = "Bahrain: a non-resident seller usually has to register for VAT from the first taxable supply"
+value = "from the first supply"
+unit = "text"
+source_url = "https://taxsummaries.pwc.com/bahrain/corporate/other-taxes"
+source_type = "secondary"
+quote = "most non-resident businesses have to register for VAT upon making a first taxable supply in Bahrain"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Matters if stock sits in Bahrain under a foreign company."
+
+[[fact]]
+id = "bh.courier.ubex.5kg"
+market = "BH"
+claim = "Bahrain: UBEX domestic delivery, 1 to 5 kg"
+value = 1.3
+unit = "BHD/parcel"
+source_url = "https://www.bh.kfh.com/wp-content/uploads/2020/11/UBEX_BAH-RATE-CARD-1.pdf"
+source_type = "vendor"
+quote = "1.3 2.5 0.08"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2020-11"
+notes = "Rate card hosted by a bank for its merchants, uploaded 2020: old and possibly a partner rate. First number is the 1-5 kg band."
+
+[[fact]]
+id = "bh.courier.ubex.return"
+market = "BH"
+claim = "Bahrain: UBEX return trip, 1 to 5 kg"
+value = 1.2
+unit = "BHD/parcel"
+source_url = "https://www.bh.kfh.com/wp-content/uploads/2020/11/UBEX_BAH-RATE-CARD-1.pdf"
+source_type = "vendor"
+quote = "1.2 2.2 0.05"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2020-11"
+notes = "Second table of the same card, under the heading BAH Return Service Rate. A refused order then costs about 2.5 BHD in freight."
+
+[[fact]]
+id = "bh.courier.ubex.cod_fee"
+market = "BH"
+claim = "Bahrain: UBEX cash-on-delivery fee"
+value = 0
+unit = "BHD"
+source_url = "https://www.bh.kfh.com/wp-content/uploads/2020/11/UBEX_BAH-RATE-CARD-1.pdf"
+source_type = "vendor"
+quote = "COD SERVICE Cash On Delivery Free"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2020-11"
+derived = "\"Free\" = 0"
+
+[[fact]]
+id = "bh.cod.rto.egrow"
+market = "BH"
+claim = "Bahrain: COD return-to-origin range quoted by a vendor"
+value = "20-40 percent"
+unit = "text"
+source_url = "https://www.egrow.com/en/blog/cod-bahrain-ecommerce-2026"
+source_type = "vendor"
+quote = "Typical COD RTO rates can range from 20-40%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "No source or sample on the page."
+
+[[fact]]
+id = "bh.cash.always.share"
+market = "BH"
+claim = "Bahrain: people who still use cash for every purchase (all purchases, not online only)"
+value = 17
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bahrain-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "Just 17% still rely on cash every time they buy."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Cites an unnamed survey. Points to BenefitPay and cards before COD; it is not the COD share of online orders."
+
+[[fact]]
+id = "bh.ecom.registration"
+market = "BH"
+claim = "Bahrain: an online seller needs a commercial registration"
+value = "commercial registration required"
+unit = "text"
+source_url = "https://trade.gov/country-commercial-guides/bahrain-ecommerce"
+source_type = "government"
+quote = "requiring businesses with an online sales presence to apply for and receive an approved commercial registration."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bh.ecom.foreign_ownership"
+market = "BH"
+claim = "Bahrain: foreign ownership allowed for an online sales company"
+value = 100
+unit = "percent"
+source_url = "https://trade.gov/country-commercial-guides/bahrain-ecommerce"
+source_type = "government"
+quote = "MOIC permits 100 percent foreign ownership of businesses that conduct online sales activities in Bahrain"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bh.estore.policies"
+market = "BH"
+claim = "Bahrain: return, exchange, usage and privacy policies must be shown on every e-store"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.lexis.ae/2025/01/30/bahrain-enforces-strict-ecommerce-compliance-rules/"
+source_type = "secondary"
+quote = "must be prominently displayed on all e-stores."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-01-30"
+notes = "The store link also has to be registered with the Ministry of Industry and Commerce. The article threatens legal action without amounts."
+
+[[fact]]
+id = "bh.fx.usd.peg"
+market = "BH"
+claim = "Bahrain: dinars per US dollar (peg)"
+value = 0.376
+unit = "BHD per USD"
+source_url = "https://wikiwand.com/en/articles/List_of_circulating_fixed_exchange_rate_currencies"
+source_type = "secondary"
+quote = "Bahraini dinar U.S. dollar 0.376"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "om.vat.threshold"
+market = "OM"
+claim = "Oman: yearly supplies above which VAT registration is mandatory"
+value = 38500
+unit = "OMR/year"
+source_url = "https://taxsummaries.pwc.com/oman/corporate/other-taxes"
+source_type = "secondary"
+quote = "the total value of annual supplies exceeds or is expected to exceed OMR 38,500"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Voluntary from OMR 19,250. The page does not cover non-residents."
+
+[[fact]]
+id = "om.import.trader_excluded"
+market = "OM"
+claim = "Oman: the OMR 100 duty-free parcel limit is for private buyers only, not for people who trade"
+value = "personal use only"
+unit = "text"
+source_url = "https://www.lexisnexis.com/blogs/ae-legal/b/insights/posts/oman-new-customs-rules-for-online-shopping-and-duty-free-parcels"
+source_type = "secondary"
+quote = "Importers must not be engaged in trade"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08"
+notes = "In force 2026-08-02. A parcel sent to the end buyer can use F:om.import.deminimis; stock sent to the seller cannot."
+
+[[fact]]
+id = "om.ecom.licence"
+market = "OM"
+claim = "Oman: individuals and companies need an e-commerce licence before selling online"
+value = "licence required"
+unit = "text"
+source_url = "https://www.omanobserver.om/article/1142617/business/oman-unveils-new-e-commerce-regulatory-framework"
+source_type = "secondary"
+quote = "individuals and commercial establishments must now apply for an e-commerce licence before offering the service."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-09"
+notes = "Ministerial Decision 499/2023. The article does not say how a foreign seller is treated."
+
+[[fact]]
+id = "om.return.defect_days"
+market = "OM"
+claim = "Oman: days to ask for replacement or refund under the statutory warranty"
+value = 15
+unit = "days"
+source_url = "https://timesofoman.com/article/167260-understanding-consumer-rights-under-omans-consumer-protection-law"
+source_type = "secondary"
+quote = "Requests for replacement or refund may be made within 15 days from receipt"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "For defective or non-conforming goods; a no-return policy is legally invalid according to the same article. Opinion piece by a lawyer."
+
+[[fact]]
+id = "om.cards.share"
+market = "OM"
+claim = "Oman: card share of e-commerce transactions"
+value = 43.92
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/oman-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "Credit and debit cards already account for 43.92% of ecommerce transactions in Oman."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-16"
+notes = "No source named. The COD share is not given; do not read the rest as COD."
+
+[[fact]]
+id = "om.cod.rto.easysell"
+market = "OM"
+claim = "Oman: refused COD orders after optimisation, vendor estimate"
+value = "10-15 percent"
+unit = "text"
+source_url = "https://easysellapp.com/blogs/wiki/oman-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "expect 10-15% RTO on COD orders once you've optimized"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-16"
+notes = "Higher in the first months according to the same page. No sample."
+
+[[fact]]
+id = "om.cod.remit"
+market = "OM"
+claim = "Oman: COD cash remittance cycle at Aramex and Oman Post"
+value = "weekly or bi-weekly"
+unit = "text"
+source_url = "https://easysellapp.com/blogs/wiki/oman-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "Aramex and Oman Post remit COD cash on weekly or bi-weekly cycles."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-16"
+
+[[fact]]
+id = "om.fx.usd.peg"
+market = "OM"
+claim = "Oman: rials per US dollar (peg)"
+value = 0.38449
+unit = "OMR per USD"
+source_url = "https://wikiwand.com/en/articles/List_of_circulating_fixed_exchange_rate_currencies"
+source_type = "secondary"
+quote = "Omani rial U.S. dollar 0.38449"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "br.import.rate.50_3000"
+market = "BR"
+claim = "Brazil: federal import tax on parcels of USD 50.01 to 3,000 under Portaria MF 1.342/2026"
+value = 60
+unit = "percent"
+source_url = "https://blog.econeteditora.com.br/remessa-conforme-o-que-muda-com-a-portaria-mf-1-342-2026/"
+source_type = "secondary"
+quote = "Nessa faixa, a alíquota de 60% de II permanece inalterada,"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05"
+notes = "Portaria of 2026-05-12. The later law (F:br.import.law15502) lets the minister go down to 30%; no act doing so was found. ICMS comes on top (F:br.icms.parcel)."
+
+[[fact]]
+id = "br.import.deduction.50_3000"
+market = "BR"
+claim = "Brazil: fixed amount deducted from the import tax on parcels of USD 50.01 to 3,000"
+value = 30
+unit = "USD"
+source_url = "https://blog.econeteditora.com.br/remessa-conforme-o-que-muda-com-a-portaria-mf-1-342-2026/"
+source_type = "secondary"
+quote = "deduz-se US$ 30,00 para apurar o imposto efetivamente devido."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05"
+notes = "Raised from USD 20. A USD 100 parcel pays USD 30 of import tax, before ICMS."
+
+[[fact]]
+id = "br.import.zero.condition"
+market = "BR"
+claim = "Brazil: the 0% import tax up to USD 50 needs a seller site certified in Remessa Conforme and a private buyer"
+value = "Remessa Conforme member only"
+unit = "text"
+source_url = "https://blog.econeteditora.com.br/remessa-conforme-o-que-muda-com-a-portaria-mf-1-342-2026/"
+source_type = "secondary"
+quote = "a empresa de e-commerce esteja devidamente habilitada no Programa Remessa Conforme."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05"
+notes = "A small Shopify store shipping from China is normally not certified, so do not price on 0%. What a non-member parcel pays is not stated on the page."
+
+[[fact]]
+id = "br.mei.limit"
+market = "BR"
+claim = "Brazil: yearly revenue limit of the MEI micro-entrepreneur regime"
+value = 81000
+unit = "BRL/year"
+source_url = "https://www.gov.br/memp/pt-br/teto-do-mei"
+source_type = "government"
+quote = "Atualmente, o limite de faturamento anual do Microempreendedor Individual (MEI) é de R$ 81 mil."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-04"
+derived = "81 mil = 81,000"
+notes = "A bill (PLP 186/2026) would raise it to R$ 110 mil in 2027 and R$ 140 mil in 2028; not in force when read."
+
+[[fact]]
+id = "br.pix.share.nuvemshop"
+market = "BR"
+claim = "Brazil: share of orders paid by Pix in Nuvemshop stores"
+value = 49
+unit = "percent"
+source_url = "https://monitormercantil.com.br/usado-em-49-dos-pedidos-pix-supera-cartao-de-credito-no-e-commerce/"
+source_type = "secondary"
+quote = "é usado em 49% dos pedidos da base de clientes"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-26"
+notes = "Independent small stores, last quarter before publication; credit card had 47%. Do not open a checkout there without Pix."
+
+[[fact]]
+id = "br.gateway.asaas.pix"
+market = "BR"
+claim = "Brazil: Asaas fee per Pix charge received, standard price"
+value = 1.99
+unit = "BRL/transaction"
+source_url = "https://www.asaas.com/precos-e-taxas"
+source_type = "official"
+quote = "R$ 1,99"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page shows R$ 0,99 beside it, a 3-month offer for new customers. Boleto costs the same."
+
+[[fact]]
+id = "br.gateway.asaas.card"
+market = "BR"
+claim = "Brazil: Asaas credit card fee, single payment, standard price"
+value = 2.99
+unit = "percent"
+source_url = "https://www.asaas.com/precos-e-taxas"
+source_type = "official"
+quote = "2,99%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Plus F:br.gateway.asaas.card.fixed. 2-6 instalments 3.49%, 7-12 instalments 3.99%. Offer price 1.99% for 3 months. The page does not state the normal settlement time."
+
+[[fact]]
+id = "br.gateway.asaas.card.fixed"
+market = "BR"
+claim = "Brazil: Asaas fixed fee per card charge"
+value = 0.49
+unit = "BRL/transaction"
+source_url = "https://www.asaas.com/precos-e-taxas"
+source_type = "official"
+quote = "R$ 0,49"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "br.shopee.fixed.under80"
+market = "BR"
+claim = "Brazil: Shopee fixed fee per item priced up to R$ 79.99, since 2026-10-01"
+value = 4.5
+unit = "BRL/item"
+source_url = "https://centraldovarejo.com.br/como-vender-na-shopee-em-2026-e-quanto-custa-por-venda/"
+source_type = "secondary"
+quote = "Desde 1º de outubro de 2026, o valor fixo cobrado nos itens de até R$ 79,99 subiu de R$ 4,00 para R$ 4,50."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+
+[[fact]]
+id = "br.shopee.commission.under80"
+market = "BR"
+claim = "Brazil: Shopee commission on items up to R$ 79.99 (seller with CNPJ)"
+value = 20
+unit = "percent"
+source_url = "https://centraldovarejo.com.br/como-vender-na-shopee-em-2026-e-quanto-custa-por-venda/"
+source_type = "secondary"
+quote = "A tabela abaixo vale para vendedor CNPJ."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+derived = "table row up to R$ 79.99: 20% + R$ 4.50"
+notes = "Above that 14% plus a fixed R$ 16 (80-99.99), R$ 20 (100-199.99) or R$ 26 (from 200) per item. A R$ 80 item therefore pays about 34%."
+
+[[fact]]
+id = "br.shopee.cpf.extra"
+market = "BR"
+claim = "Brazil: extra Shopee fee per item for a seller with only a CPF and more than 450 orders in 90 days"
+value = 3
+unit = "BRL/item"
+source_url = "https://centraldovarejo.com.br/como-vender-na-shopee-em-2026-e-quanto-custa-por-venda/"
+source_type = "secondary"
+quote = "Vendedor CPF com mais de 450 pedidos em 90 dias paga R$ 3 adicionais por item."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+
+[[fact]]
+id = "br.mercadolivre.commission.classico"
+market = "BR"
+claim = "Brazil: Mercado Livre commission, Classico listing"
+value = "11-14 percent"
+unit = "text"
+source_url = "https://www.ruacep.com.br/guias/ecommerce/comissao-marketplace-ml-amazon-shopee-magalu-2026/"
+source_type = "secondary"
+quote = "a tarifa varia entre 11% e 14%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "By category. Items under R$ 79 also pay a cost by weight and size, F:br.mercadolivre.lowprice.cost."
+
+[[fact]]
+id = "br.mercadolivre.commission.premium"
+market = "BR"
+claim = "Brazil: Mercado Livre commission, Premium listing"
+value = "15-18 percent"
+unit = "text"
+source_url = "https://www.ruacep.com.br/guias/ecommerce/comissao-marketplace-ml-amazon-shopee-magalu-2026/"
+source_type = "secondary"
+quote = "a tarifa sobe para entre 15% e 18%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+
+[[fact]]
+id = "br.mercadolivre.lowprice.cost"
+market = "BR"
+claim = "Brazil: since March 2026 Mercado Livre charges items under R$ 79 by weight and package size, not a flat fee"
+value = "variable by weight and size"
+unit = "text"
+source_url = "https://www.ruacep.com.br/guias/ecommerce/comissao-marketplace-ml-amazon-shopee-magalu-2026/"
+source_type = "secondary"
+quote = "um custo operacional variável calculado com base no peso e nas dimensões da embalagem"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Read the exact amount in the seller simulator before listing a cheap item."
+
+[[fact]]
+id = "br.cod.rto.vendor"
+market = "BR"
+claim = "Brazil: COD return-to-origin range from an affiliate-marketing blog"
+value = "15-30 percent"
+unit = "text"
+source_url = "https://codaffiliates.pages.dev/blog/brazil-cod-affiliate-marketing/"
+source_type = "vendor"
+quote = "Typical RTO 15-30%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "No sample. COD is a niche here: Pix and cards take 96% of orders in Nuvemshop stores (49 + 47)."
+
+[[fact]]
+id = "br.store.seller_details"
+market = "BR"
+claim = "Brazil: an online store must show the seller's legal name and CPF or CNPJ number, and address"
+value = "mandatory"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_type = "government"
+quote = "nome empresarial e número de inscrição do fornecedor, quando houver"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2013-03-15"
+notes = "Decree 7.962/2013 art. 2; item II adds the physical and electronic address."
+
+[[fact]]
+id = "br.store.sanctions"
+market = "BR"
+claim = "Brazil: breaching the e-commerce decree brings the sanctions of art. 56 of the consumer code"
+value = "art. 56 of Law 8.078/1990"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_type = "government"
+quote = "A inobservância das condutas descritas neste Decreto ensejará aplicação das sanções previstas"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2013-03-15"
+notes = "The decree gives no amounts."
+
+[[fact]]
+id = "br.fx.usd.2026-12-23"
+market = "BR"
+claim = "Brazil: reais per US dollar, close of 2026-12-23"
+value = 5.6476
+unit = "BRL per USD"
+source_url = "https://brasil61.com/n/preco-do-dolar-cai-0-10-e-fecha-a-r-5-64-euro-recua-para-r-6-03-bras2617686"
+source_type = "secondary"
+quote = "cotado a R$ 5,6476"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+
+[[fact]]
+id = "meta.cpm.ecom.mx.2026"
+market = "MX"
+claim = "Facebook CPM for ecommerce, Mexico"
+value = 3.92
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "$3.92"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "Same table as the other meta.cpm.ecom facts (row Mexico). Sample size per country is not stated."
+
+[[fact]]
+id = "mx.import.global_rate.china"
+market = "MX"
+claim = "Mexico: single tax rate on courier parcels from China and other countries without a trade treaty"
+value = 33.5
+unit = "percent"
+source_url = "https://thelogisticsworld.com/actualidad-logistica/mexico-lleva-al-33-5-el-impuesto-a-importaciones-por-paqueteria/"
+source_type = "secondary"
+quote = "que pasará del 19% al 33.5% a partir del 15 de agosto de 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "Simplified courier procedure. Whether VAT is included is not spelled out in the articles read. Kept in the 2026 rules, see F:mx.import.global_rate.2026."
+
+[[fact]]
+id = "mx.import.global_rate.cap"
+market = "MX"
+claim = "Mexico: highest parcel value for the simplified courier rate"
+value = 2500
+unit = "USD"
+source_url = "https://thelogisticsworld.com/actualidad-logistica/mexico-lleva-al-33-5-el-impuesto-a-importaciones-por-paqueteria/"
+source_type = "secondary"
+quote = "afectará específicamente a envíos con valor menor o igual a 2,500 dólares gestionados por empresas de mensajería"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+
+[[fact]]
+id = "mx.import.global_rate.2026"
+market = "MX"
+claim = "Mexico: the 2026 foreign trade rules keep the 33.5% parcel rate"
+value = 33.5
+unit = "percent"
+source_url = "https://www.elimparcial.com/mexico/2026/10/08/cuanto-pagas-de-impuesto-al-comprar-en-shein-temu-o-aliexpress/"
+source_type = "secondary"
+quote = "mantienen la tasa global de 33.5% para el supuesto general de la regla 3.7.35"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-08"
+
+[[fact]]
+id = "mx.import.us_ca.free_limit"
+market = "MX"
+claim = "Mexico: parcels from the US or Canada up to this value pay no duty or VAT"
+value = 50
+unit = "USD"
+source_url = "https://www.elimparcial.com/mexico/2026/10/08/cuanto-pagas-de-impuesto-al-comprar-en-shein-temu-o-aliexpress/"
+source_type = "secondary"
+quote = "Estados Unidos o Canadá: hasta 50 dólares | Sin pago de IGI e IVA, si se cumplen las condiciones"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-08"
+notes = "USD 50-117 pays 17%, above that 19%. The table lists no free limit for China: price 33.5% from the first dollar."
+
+[[fact]]
+id = "mx.platform.isr.withholding"
+market = "MX"
+claim = "Mexico: income tax a marketplace withholds from an individual seller's sales in 2026"
+value = 2.5
+unit = "percent"
+source_url = "https://www.elcontribuyente.mx/2025/11/en-2026-vender-en-plataformas-digitales-sera-mas-caro-habra-nuevas-retenciones/"
+source_type = "secondary"
+quote = "La retención de ISR que aplican las plataformas subirá del 1% al 2.5%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-11"
+notes = "Companies also 2.5%. A company without a tax number (RFC) has 20% withheld."
+
+[[fact]]
+id = "mx.platform.iva.withholding"
+market = "MX"
+claim = "Mexico: a marketplace withholds all of the VAT when the seller has no RFC or is paid to a foreign account"
+value = "100 percent of the VAT"
+unit = "text"
+source_url = "https://www.elcontribuyente.mx/2025/11/en-2026-vender-en-plataformas-digitales-sera-mas-caro-habra-nuevas-retenciones/"
+source_type = "secondary"
+quote = "deberán retenerles el 100% del IVA."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-11"
+notes = "With an RFC, a company has half of the VAT withheld. A seller paid abroad loses the cash-flow advantage."
+
+[[fact]]
+id = "shopify.payments.mx.supported"
+market = "MX"
+claim = "Shopify Payments is available in Mexico"
+value = "yes"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "Shopify Payments for Mexico"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Brazil, Jordan, Bahrain and Oman are not on the same page: a third-party gateway is needed there."
+
+[[fact]]
+id = "mx.stripe.card"
+market = "MX"
+claim = "Mexico: Stripe fee on domestic cards"
+value = 3.6
+unit = "percent"
+source_url = "https://stripe.com/en-mx/pricing"
+source_type = "official"
+quote = "3.6% + MX$3.00per successful transaction for domestic cards"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus MXN 3 per transaction."
+
+[[fact]]
+id = "mx.stripe.oxxo"
+market = "MX"
+claim = "Mexico: Stripe fee on OXXO cash vouchers"
+value = 4
+unit = "percent"
+source_url = "https://stripe.com/en-mx/pricing"
+source_type = "official"
+quote = "4% + MX$3.00for OXXO"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus MXN 3 per transaction."
+
+[[fact]]
+id = "mx.stripe.bank_transfer"
+market = "MX"
+claim = "Mexico: Stripe fee per bank transfer received, before VAT"
+value = 7
+unit = "MXN/transaction"
+source_url = "https://stripe.com/en-mx/pricing"
+source_type = "official"
+quote = "MX$7.00per transaction + IVA"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Computed against F:mx.stripe.card: cheaper than a card above about MXN 111 per order."
+
+[[fact]]
+id = "mx.courier.correos.1kg"
+market = "MX"
+claim = "Mexico: Correos de Mexico traditional parcel up to 1 kg"
+value = 56
+unit = "MXN/parcel"
+source_url = "https://www.tiendanube.com/blog/cual-es-la-paqueteria-mas-barata-en-mexico/"
+source_type = "secondary"
+quote = "$56 MXN para paquetes de hasta 1 kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-21"
+notes = "Postal tariff of February 2026. The faster options quoted on one route from Mexico City: Mexpost 161.07, FedEx 331.52, DHL 395.67 MXN at counter price."
+
+[[fact]]
+id = "mx.courier.estafeta.1kg"
+market = "MX"
+claim = "Mexico: Estafeta ground, 0.5 to 1 kg, Mexico City to Guadalajara, before VAT"
+value = "120-180 MXN"
+unit = "text"
+source_url = "https://www.andreybusiness.com/blog/estafeta-mexico-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "120 - 180"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Author's own figures on a blog that earns from Dropi links."
+
+[[fact]]
+id = "mx.cod.fee.dropi"
+market = "MX"
+claim = "Mexico: Dropi commission per COD order"
+value = "2-5 percent"
+unit = "text"
+source_url = "https://www.andreybusiness.com/blog/estafeta-mexico-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "La comisión Dropi por pedido oscila entre 2 y 5 por ciento según país."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Range over several countries."
+
+[[fact]]
+id = "mx.cod.remit.dropi"
+market = "MX"
+claim = "Mexico: working days from delivery to COD cash in the Dropi wallet"
+value = "2-7 days"
+unit = "text"
+source_url = "https://www.andreybusiness.com/blog/estafeta-mexico-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "2 a 7 días hábiles después de la entrega exitosa."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "The same page also says 7 to 15 working days: plan on 15."
+
+[[fact]]
+id = "mx.cod.delivery_rate"
+market = "MX"
+claim = "Mexico: COD delivery rate in cities with prior confirmation"
+value = "70-85 percent"
+unit = "text"
+source_url = "https://www.andreybusiness.com/blog/estafeta-mexico-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "70-85% cuando hay confirmación previa por WhatsApp o IA de voz"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "No sample. Means 15-30% of dispatched orders come back even after confirmation; the page's own 5-10% return figure contradicts it."
+
+[[fact]]
+id = "mx.cod.buyers.share"
+market = "MX"
+claim = "Mexico: online buyers who use cash on delivery"
+value = 14
+unit = "percent"
+source_url = "https://images.produ.com/wp-content/uploads/2026/03/12132700/AMVO_Estudio-de-Venta-Online-2026-Prensa-1_compressed.pdf"
+source_type = "benchmark"
+quote = "14%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "Survey of 1,048 digital buyers, several answers allowed, so it is reach among buyers, not share of orders. Row label translated by the page reader."
+
+[[fact]]
+id = "mx.cash_store.buyers.share"
+market = "MX"
+claim = "Mexico: online buyers who pay in cash at a shop chain such as OXXO"
+value = 23
+unit = "percent"
+source_url = "https://images.produ.com/wp-content/uploads/2026/03/12132700/AMVO_Estudio-de-Venta-Online-2026-Prensa-1_compressed.pdf"
+source_type = "benchmark"
+quote = "23%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "Survey of 1,048 digital buyers, several answers allowed, so it is reach among buyers, not share of orders. Row label translated by the page reader. Debit card 69%, credit card 54%, bank transfer 20%."
+
+[[fact]]
+id = "mx.ecom.growth.2025"
+market = "MX"
+claim = "Mexico: online retail growth in 2025"
+value = 19.2
+unit = "percent"
+source_url = "https://images.produ.com/wp-content/uploads/2026/03/12132700/AMVO_Estudio-de-Venta-Online-2026-Prensa-1_compressed.pdf"
+source_type = "benchmark"
+quote = "un crecimiento del +19.2%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "AMVO industry association; market of MXN 941 billion in 2025."
+
+[[fact]]
+id = "mx.returns.buyers.share"
+market = "MX"
+claim = "Mexico: about one online buyer in five has returned a product"
+value = 20
+unit = "percent"
+source_url = "https://images.produ.com/wp-content/uploads/2026/03/12132700/AMVO_Estudio-de-Venta-Online-2026-Prensa-1_compressed.pdf"
+source_type = "benchmark"
+quote = "1 de cada 5 compradores digitales ha devuelto un producto."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+derived = "1 of 5 = 20%"
+notes = "The page counts 22% (231 of 1,048). Share of buyers ever, not a return rate per order."
+
+[[fact]]
+id = "mx.mercadolibre.commission.clasica"
+market = "MX"
+claim = "Mexico: Mercado Libre commission, Clasica listing"
+value = "8-17 percent"
+unit = "text"
+source_url = "https://www.tiendanube.com/blog/comision-mercado-libre-mexico/"
+source_type = "secondary"
+quote = "la publicación Clásica va de 8 % a 17 %"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-15"
+notes = "Local seller account, by category. Premium is F:mx.mercadolibre.commission.premium."
+
+[[fact]]
+id = "mx.mercadolibre.commission.premium"
+market = "MX"
+claim = "Mexico: Mercado Libre commission, Premium listing"
+value = "11-21.5 percent"
+unit = "text"
+source_url = "https://www.tiendanube.com/blog/comision-mercado-libre-mexico/"
+source_type = "secondary"
+quote = "la Premium va de 11 % a 21,5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-15"
+notes = "Items under MXN 299 also pay a fixed MXN 25 to 37 each; the page contradicts itself on the bands."
+
+[[fact]]
+id = "mx.return.days"
+market = "MX"
+claim = "Mexico: working days a buyer has to revoke a distance purchase"
+value = 5
+unit = "business days"
+source_url = "https://sdv.com.mx/compendio/ley-federal-de-proteccion-al-consumidor/articulo-56/"
+source_type = "secondary"
+quote = "a partir de la entrega del bien o de la firma del contrato"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "article 56: five business days (cinco dias habiles)"
+notes = "Federal consumer law, article 56, as shown by a law compendium. Read the current text on diputados.gob.mx before writing the policy."
+
+[[fact]]
+id = "mx.return.freight"
+market = "MX"
+claim = "Mexico: who pays return freight when the buyer revokes"
+value = "buyer pays"
+unit = "text"
+source_url = "https://sdv.com.mx/compendio/ley-federal-de-proteccion-al-consumidor/articulo-56/"
+source_type = "secondary"
+quote = "los costos de flete y seguro correrán a cargo del consumidor."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Unlike Brazil, where the return costs the buyer nothing (F:br.return.days)."
+
+[[fact]]
+id = "mx.subscriptions.rule"
+market = "MX"
+claim = "Mexico: automatic renewals need express consent and a notice 5 days ahead, since 2025-12-13"
+value = 5
+unit = "days"
+source_url = "https://www.gtlaw.com/en/insights/2025/12/reformas-a-la-ley-federal-de-proteccion-al-consumidor"
+source_type = "secondary"
+quote = "notificar al consumidor con al menos cinco días naturales de anticipación a la fecha de renovación."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12"
+derived = "cinco = 5"
+notes = "Applies to a subscription box or membership. Immediate cancellation must be possible."
+
+[[fact]]
+id = "mx.fx.usd.2026-12-28"
+market = "MX"
+claim = "Mexico: pesos per US dollar, Banxico FIX for 2026-12-28"
+value = 19.9152
+unit = "MXN per USD"
+source_url = "https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html?fecha=22-12-2026"
+source_type = "government"
+quote = "19.9152"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+
+[[gap]]
+question = "Meta CPM for Jordan, Bahrain and Oman"
+tried = "Lebesgue (50 countries) and Stackmatix tables read: none of the three is listed. Superads has no page for them in search. Use F:meta.cpm.ecom.qa.2026 only as a high-side stand-in, then a small paid test."
+
+[[gap]]
+question = "Jordan: published card gateway fee and settlement days for a small seller"
+tried = "PayTabs price page covers UAE, KSA and Egypt only; searches for HyperPay, MontyPay and Tap in Jordan gave no price. Ask for a written quote."
+
+[[gap]]
+question = "Jordan: COD share of online orders with a local sample"
+tried = "EasySell gives about 45% for MENA in general without a source; eGrow gives none."
+
+[[gap]]
+question = "Jordan: consumer-law fines, and which marketplaces take foreign sellers"
+tried = "ESCWA country sheet gives no amounts; searches gave no seller terms for a Jordanian marketplace."
+
+[[gap]]
+question = "Bahrain: card and BenefitPay gateway fee, settlement days, who may open an account"
+tried = "Searches for Tap, MyFatoorah and PayTabs gave no Bahrain price; PayTabs price page covers UAE, KSA and Egypt only."
+
+[[gap]]
+question = "Bahrain: current domestic courier tariff, remittance days, COD share of online orders"
+tried = "mtt.gov.bh post-tariffs page has no amounts; EasySell and eGrow give no BHD price or COD share. The only card read is UBEX from 2020."
+
+[[gap]]
+question = "Bahrain: which marketplaces take foreign sellers, and fines for e-commerce breaches"
+tried = "trade.gov names Amazon and eBay as popular with buyers, without seller terms; the lexis.ae article gives no fine."
+
+[[gap]]
+question = "Oman: domestic parcel price up to 1 kg and COD fee from a named courier"
+tried = "Four searches: Oman Post has only a rate calculator, the rest are international tariffs (UPS, DHL, FedEx, TNT). Ask Oman Post, Aramex and one local courier."
+
+[[gap]]
+question = "Oman: gateway fee and settlement days (Thawani, OmanNet, Tap)"
+tried = "Searches returned directories and press releases without prices; PayTabs price page does not cover Oman."
+
+[[gap]]
+question = "Oman: e-commerce fines in OMR, VAT duty of non-resident sellers, marketplaces open to foreign sellers"
+tried = "Oman Observer, ESCWA and PwC pages read: no amounts and no rule. trade.gov names Amazon, eBay, Temu and AliExpress as top sites, without seller terms."
+
+[[gap]]
+question = "Brazil: domestic parcel price up to 1 kg from a named courier"
+tried = "Melhor Envio article has only an empty calculator; the Loggi offer page failed at its site. Correios, SuperFrete and Loggi price by route in calculators: quote one route there."
+
+[[gap]]
+question = "Brazil: Mercado Pago online fees and release days"
+tried = "Its checkout page for Brazil failed at its site (client_error). Asaas is recorded instead; its settlement days for plain sales are not on the price page."
+
+[[gap]]
+question = "Brazil: may a non-resident open a gateway account or a local marketplace shop"
+tried = "Not stated on the Asaas, Shopee or Mercado Livre write-ups read. Ask the gateway before anything else."
+
+[[gap]]
+question = "Brazil: import tax on a parcel from a shop outside Remessa Conforme, and whether 30% replaced 60% after Law 15.502/2026"
+tried = "Econet covers members only; the Correios notice of 2026-05-13 gives no table."
+
+[[gap]]
+question = "Mexico: standard VAT rate and registration rule for a small local or foreign seller, on an official page"
+tried = "The platform-withholding article was read, SAT pages were not. Also confirm there that the 33.5% parcel rate covers VAT."
+
+[[gap]]
+question = "Mexico: Mercado Pago online and OXXO fees with release days; Stripe payout days"
+tried = "Mercado Pago checkout page for Mexico failed at its site (client_error); Stripe price page does not state payout timing."
+
+[[gap]]
+question = "Mexico: PROFECO fine amounts and mandatory store details"
+tried = "The Greenberg Traurig note gives no amounts; article 76 bis was not read."
+
+[[gap]]
+question = "Mexico: measured COD refusal rate with a sample"
+tried = "Only Dropi-affiliated blog figures, without a sample."

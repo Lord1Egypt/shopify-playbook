@@ -1,0 +1,1418 @@
+# Facts for new countries, part B: Pakistan, Indonesia, Nigeria, South Africa, Philippines (read 2026-12-30)
+
+[[fact]]
+id = "meta.cpm.ecom.za.2026"
+market = "ZA"
+claim = "Facebook CPM for online stores in South Africa"
+value = 2.99
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "South Africa | $2.99"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "Lebesgue e-commerce stores, 2026; sample per country not stated."
+
+[[fact]]
+id = "meta.cpm.ecom.ph.2026"
+market = "PH"
+claim = "Facebook CPM for online stores in the Philippines"
+value = 3.4
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Philippines | $3.40"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "Lebesgue e-commerce stores, 2026; sample per country not stated. Superads puts it about five times lower, see meta.cpm.all.ph.2026: use both ends in a simulation."
+
+[[fact]]
+id = "meta.cpm.all.ph.2026"
+market = "PH"
+claim = "Meta CPM in the Philippines, all industries, median of Superads accounts"
+value = 0.62
+unit = "USD"
+source_url = "https://www.adamigo.ai/blog/meta-ads-cpm-cpc-benchmarks-by-country-2026"
+source_type = "benchmark"
+quote = "Philippines | 0.62 | 97% below | 0.21–0.86 | 0.03"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Columns: CPM, versus global, lowest to highest month, CPC (USD). AdAmigo copied it from Superads country pages checked 2026-12-17; Superads says over $3B of spend, thousands of accounts, medians, all industries."
+
+[[fact]]
+id = "pk.import.gst.parcel"
+market = "PK"
+claim = "Sales tax on a parcel imported into Pakistan"
+value = "18% - 25%"
+unit = "percent of compounded value"
+source_url = "https://www.dhl.com/discover/en-pk/logistics-advice/import-export-advice/importing-a-parcel-in-pakistan-"
+source_type = "vendor"
+quote = "18% - 25% tax applied on the compounded value of the goods."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-30"
+notes = "DHL Express Pakistan guide. The base is value plus duty, so taxes stack."
+
+[[fact]]
+id = "pk.import.duty.parcel"
+market = "PK"
+claim = "Customs duty range on a parcel imported into Pakistan"
+value = "0% to 30%"
+unit = "percent of CIF"
+source_url = "https://www.dhl.com/discover/en-pk/logistics-advice/import-export-advice/importing-a-parcel-in-pakistan-"
+source_type = "vendor"
+quote = "Import Duty: Based on Pakistan Customs Tariff, usually ranging from 0% to 30% of the Cost, Insurance, and Freight (CIF) value."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-30"
+
+[[fact]]
+id = "pk.import.income_tax.parcel"
+market = "PK"
+claim = "Advance income tax added on an imported parcel in Pakistan (tax filer / non-filer)"
+value = "6% / 12%"
+unit = "percent of value + duty + GST"
+source_url = "https://www.dhl.com/discover/en-pk/logistics-advice/import-export-advice/importing-a-parcel-in-pakistan-"
+source_type = "vendor"
+quote = "Advance Income Tax is also applicable on the total Cost, Duty & GST combined value at 6% for filers and 12% for non-filers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-30"
+notes = "Model 12% unless the buyer is known to be a filer."
+
+[[fact]]
+id = "pk.import.free_limit"
+market = "PK"
+claim = "Duty-free limit for low-value parcels into Pakistan"
+value = 1000
+unit = "PKR"
+source_url = "https://www.dhl.com/discover/en-pk/logistics-advice/import-export-advice/importing-a-parcel-in-pakistan-"
+source_type = "vendor"
+quote = "For low-value personal shipments, Customs applies a de minimis threshold of PKR 1,000."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-30"
+notes = "The FAQ on the same page says PKR 500. Either way it is a few US dollars, so treat every China parcel as taxed."
+
+[[fact]]
+id = "pk.import.aliexpress_tax.2025"
+market = "PK"
+claim = "Tax AliExpress added at checkout on one order to Pakistan (order of $36.96)"
+value = 25.87
+unit = "USD"
+source_url = "https://propakistani.pk/2025/10/11/aliexpress-adds-heavy-taxes-at-checkout-for-pakistani-customers-despite-roll-back-of-digital-levy/"
+source_type = "secondary"
+quote = "a $36.96 order on AliExpress added $25.87 in taxes at checkout"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-10-11"
+notes = "70% on top of the price: parcel-by-parcel dropshipping from China to Pakistan is not competitive; sell from local stock."
+
+[[fact]]
+id = "pk.vat.rate"
+market = "PK"
+claim = "Standard sales tax (GST) on goods in Pakistan"
+value = 18
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/Pakistan/Corporate/Other-taxes"
+source_type = "secondary"
+quote = "VAT (locally termed as ‘sales tax’) is ordinarily levied at 18% on the value of goods"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-24"
+
+[[fact]]
+id = "pk.vat.further_tax"
+market = "PK"
+claim = "Extra sales tax on supplies to buyers who are not active taxpayers in Pakistan"
+value = 4
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/Pakistan/Corporate/Other-taxes"
+source_type = "secondary"
+quote = "Further tax of 4% is applicable in case of supplies to inactive taxpayers, subject to certain conditions."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-24"
+
+[[fact]]
+id = "pk.tax.ecom.cod_withholding"
+market = "PK"
+claim = "Income tax the courier withholds from each cash-on-delivery sale in Pakistan"
+value = 2
+unit = "percent of gross amount"
+source_url = "https://assets.kpmg.com/content/dam/kpmgsites/pk/pdf/2026/07/A%20Brief%20of%20Finance%20Act%202026.pdf.coredownload.inline.pdf"
+source_type = "secondary"
+quote = "2% of the gross amount paid or payable."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "KPMG brief on Finance Act 2026. Digital payment through an intermediary: 1%. Sellers not on the Active Taxpayer List pay double (4% COD, 2% digital) according to bacoconsultants.com."
+
+[[fact]]
+id = "pk.tax.ecom.sales_tax_withholding"
+market = "PK"
+claim = "Sales tax withheld on digitally ordered goods from small Pakistani sellers"
+value = 2
+unit = "percent of gross value"
+source_url = "https://bacoconsultants.com/blogs/daraz-seller-tax-pakistan-2026"
+source_type = "secondary"
+quote = "subject to sales tax at 2% of the gross value of supplies."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "For retailers other than Tier-1 and cottage industry; a final discharge with no input tax credit. Comes on top of the income tax withheld."
+
+[[fact]]
+id = "pk.tax.ecom.register"
+market = "PK"
+claim = "Pakistani online sellers must register for tax whatever their turnover"
+value = "registration required"
+unit = "text"
+source_url = "https://bacoconsultants.com/blogs/daraz-seller-tax-pakistan-2026"
+source_type = "secondary"
+quote = "every e-commerce seller must be registered for income tax"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Same page says e-commerce vendors \"must register for sales tax\"; it states no turnover floor for registration."
+
+[[fact]]
+id = "pk.tax.digital_levy"
+market = "PK"
+claim = "Pakistan's 5% digital presence tax on foreign sellers (Temu, AliExpress)"
+value = "rolled back"
+unit = "text"
+source_url = "https://propakistani.pk/2025/10/11/aliexpress-adds-heavy-taxes-at-checkout-for-pakistani-customers-despite-roll-back-of-digital-levy/"
+source_type = "secondary"
+quote = "the government had earlier introduced a 5% digital presence tax on foreign e-commerce platforms"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-10-11"
+notes = "Title of the page says the levy was rolled back; PwC (reviewed 2026-08-24) says the tax was rendered inapplicable."
+
+[[fact]]
+id = "pk.cod.preference"
+market = "PK"
+claim = "Pakistani online shoppers who prefer cash on delivery"
+value = 70
+unit = "percent"
+source_url = "https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns"
+source_type = "secondary"
+quote = "nearly 70% of online shoppers in Pakistan still prefer cash on delivery when purchasing online."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-30"
+notes = "DHL cites TGM Research; sample not given on the page. Preference, not share of orders."
+
+[[fact]]
+id = "pk.cod.rto"
+market = "PK"
+claim = "Cash-on-delivery parcels returned undelivered in Pakistan"
+value = "18% to 20%"
+unit = "percent of orders"
+source_url = "https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns"
+source_type = "secondary"
+quote = "putting the national average RTO rate for e-commerce between 18% and 20%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-30"
+notes = "No sample stated. A new store with cold traffic should model higher."
+
+[[fact]]
+id = "pk.ship.pakpost.1kg"
+market = "PK"
+claim = "Pakistan Post domestic parcel up to 1 kg, from 1 October 2026"
+value = 260
+unit = "PKR"
+source_url = "https://propakistani.pk/2026/09/26/pakistan-post-announces-higher-charges-for-postal-services/"
+source_type = "secondary"
+quote = "Up to 1kg: Rs260"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-26"
+notes = "Plus Rs80 when registered. Private COD couriers (Leopards, TCS, PostEx) quote by contract."
+
+[[fact]]
+id = "pk.gateway.safepay.fee"
+market = "PK"
+claim = "Safepay card fee on local rupee payments, taxes included"
+value = 2.5
+unit = "percent"
+source_url = "https://safepay.helpscoutdocs.com/article/120-how-much-does-safepay-charge"
+source_type = "official"
+quote = "Our charge is per successful transaction is **2.5%**"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02-06"
+notes = "No fixed fee, no yearly fee listed. Has Shopify apps."
+
+[[fact]]
+id = "pk.gateway.safepay.settlement"
+market = "PK"
+claim = "Safepay card settlement time"
+value = "next working day"
+unit = "text"
+source_url = "https://safepay.helpscoutdocs.com/article/94-how-settlement-works"
+source_type = "official"
+quote = "(end of next working day)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "PayFast channel: 2nd working day."
+
+[[fact]]
+id = "pk.consumer.court"
+market = "PK"
+claim = "Online shopping disputes in Punjab go to consumer courts (Lahore High Court, 2026)"
+value = "consumer courts have jurisdiction"
+unit = "text"
+source_url = "https://propakistani.pk/2026/11/04/online-shopping-disputes-fall-under-consumer-courts-lhc-rules/"
+source_type = "secondary"
+quote = "fall within the jurisdiction of consumer courts."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-04"
+notes = "Punjab Consumer Protection Act 2005. Case: claim of Rs 2.1 million over a Rs 6,480 clothing order that never came."
+
+[[fact]]
+id = "id.import.free_limit"
+market = "ID"
+claim = "Import duty exemption for consumer parcels into Indonesia"
+value = 3
+unit = "USD FOB"
+source_url = "https://pwc.com/id/en/taxflash/assets/english/2025/taxflash-2025-06.pdf"
+source_type = "secondary"
+quote = "Free on Board (“FOB”) of up to USD 3"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "PMK 4/2025, effective 5 March 2025. Practically no free limit."
+
+[[fact]]
+id = "id.import.duty.parcel"
+market = "ID"
+claim = "Flat import duty on ordinary consumer parcels into Indonesia"
+value = 7.5
+unit = "percent"
+source_url = "https://pwc.com/id/en/taxflash/assets/english/2025/taxflash-2025-06.pdf"
+source_type = "secondary"
+quote = "imposition of 7.5% Import Duty and normal VAT/LST."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+notes = "VAT comes on top (id.vat.rate). Shipment cap for the parcel regime: FOB USD 1,500. The quoted words come from a clause on goods that miss an exemption; confirm the general rate in PMK 4/2025 before relying on it. Special goods have their own rate, see id.import.duty.special."
+
+[[fact]]
+id = "id.import.duty.special"
+market = "ID"
+claim = "Import duty for listed special goods in consumer parcels to Indonesia"
+value = "0%, 15% or 25%"
+unit = "percent"
+source_url = "https://pwc.com/id/en/taxflash/assets/english/2025/taxflash-2025-06.pdf"
+source_type = "secondary"
+quote = "Import Duty rate of 0%, 15%, or 25%, depending on the commodities"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+
+[[fact]]
+id = "id.marketplace.shopee.admin"
+market = "ID"
+claim = "Shopee Indonesia admin fee range by category, 2026"
+value = "2.5% to 11.7%"
+unit = "percent of price"
+source_url = "https://teknologi.bisnis.com/read/20260521/266/1975364/biaya-wajib-seller-tiktok-shop-vs-shopee-siapa-paling-banyak"
+source_type = "secondary"
+quote = "Biaya Administrasi: Berkisar antara 2,5% hingga 11,7% yang bervariasi tergantung pada kategori produk."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "id.marketplace.shopee.order_fee"
+market = "ID"
+claim = "Shopee Indonesia fixed order processing fee"
+value = 1250
+unit = "IDR/order"
+source_url = "https://teknologi.bisnis.com/read/20260521/266/1975364/biaya-wajib-seller-tiktok-shop-vs-shopee-siapa-paling-banyak"
+source_type = "secondary"
+quote = "Biaya Proses Pesanan: Ditetapkan dalam nilai tetap sebesar Rp1.250 untuk setiap transaksi yang berhasil diselesaikan."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "id.marketplace.tiktok.commission"
+market = "ID"
+claim = "TikTok Shop / Tokopedia Indonesia commission, non-mall sellers"
+value = "2.5% to 10%"
+unit = "percent of price"
+source_url = "https://teknologi.bisnis.com/read/20260521/266/1975364/biaya-wajib-seller-tiktok-shop-vs-shopee-siapa-paling-banyak"
+source_type = "secondary"
+quote = "Biaya Komisi Platform: Sebesar 2,5% sampai 10% untuk non-mall"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-21"
+notes = "Plus Rp1,250 per order."
+
+[[fact]]
+id = "id.marketplace.tiktok.logistics_fee"
+market = "ID"
+claim = "TikTok Shop / Tokopedia Indonesia logistics service fee, maximum per order from 1 May 2026"
+value = 5060
+unit = "IDR/order"
+source_url = "https://teknologi.bisnis.com/read/20260521/266/1975364/biaya-wajib-seller-tiktok-shop-vs-shopee-siapa-paling-banyak"
+source_type = "secondary"
+quote = "Biaya Layanan Logistik: Berlaku per 1 Mei 2026 dengan batas maksimal Rp5.060 per pesanan"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "id.marketplace.tiktok.return_fee"
+market = "ID"
+claim = "TikTok Shop / Tokopedia Indonesia fee for a failed delivery or return, from 1 June 2026"
+value = 5000
+unit = "IDR per direction"
+source_url = "https://teknologi.bisnis.com/read/20260521/266/1975364/biaya-wajib-seller-tiktok-shop-vs-shopee-siapa-paling-banyak"
+source_type = "secondary"
+quote = "Biaya Gagal Kirim/Retur: Efektif per 1 Juni 2026 sebesar Rp5.000 per arah kirim"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "id.tax.marketplace_withholding"
+market = "ID"
+claim = "Income tax marketplaces withhold from Indonesian sellers (Shopee, Tokopedia, Lazada, Blibli appointed 1 July 2026)"
+value = 0.5
+unit = "percent of gross turnover"
+source_url = "https://www.pajak.go.id/en/about-tax/marketplace"
+source_type = "government"
+quote = "The PPh Article 22 collection rate is 0.5% of the Gross Turnover"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Individuals with turnover up to IDR 500 million a year can file a statement and are not charged. PMK 37/2025."
+
+[[fact]]
+id = "id.cod.share.2026"
+market = "ID"
+claim = "Indonesian online buyers who pay by cash on delivery"
+value = 68.2
+unit = "percent of respondents"
+source_url = "https://databoks.katadata.co.id/en/technology-telecommunications/statistics/6a2a64fa23b14/cod-the-main-payment-method-for-online-transactions-in-indonesia"
+source_type = "dataset"
+quote = "68.2% of respondents in Indonesia"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "APJII survey, 8,700 respondents aged 13+, 1 February to 15 March 2026. Share of people, not of orders."
+
+[[fact]]
+id = "id.cod.rts.kiriminaja"
+market = "ID"
+claim = "Return-to-sender rate a large Indonesian shipping aggregator reports"
+value = "8-9%"
+unit = "percent of parcels"
+source_url = "https://www.viva.co.id/digital/startup/1836276-rts-tantangan-baru-e-commerce-di-indonesia"
+source_type = "vendor"
+quote = "tingkat RTS di KiriminAja tercatat stabil di kisaran 8–9%, jauh di bawah rata-rata industri"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07-09"
+notes = "Company claim about itself. Same article cites McKinsey for 15-20% in Southeast Asia: use id.cod.rts.sea for a cautious case."
+
+[[fact]]
+id = "id.cod.rts.sea"
+market = "ID"
+claim = "Return-to-sender rate in Southeast Asian e-commerce (McKinsey as cited)"
+value = "15-20%"
+unit = "percent of parcels"
+source_url = "https://www.viva.co.id/digital/startup/1836276-rts-tantangan-baru-e-commerce-di-indonesia"
+source_type = "secondary"
+quote = "tingkat RTS di Asia Tenggara berkisar 15–20%, dua kali lebih tinggi dari rata-rata ritel konvensional"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07-09"
+
+[[fact]]
+id = "id.cod.fee.biteship"
+market = "ID"
+claim = "COD fee in Indonesia through Biteship: JNE, J&T, SiCepat, by how fast cash is paid out (7+ / 5 / 3 days)"
+value = "4% / 5% / 6%"
+unit = "percent of COD value"
+source_url = "https://help.biteship.com/hc/en-id/articles/8021867261721"
+source_type = "official"
+quote = "| JNE | 4% | 5% | 6% | Rp2,000 |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum Rp2,000 per parcel. SAP, Anteraja, ID Express: 3% / 4% / 5%. Days are the cash remittance time."
+
+[[fact]]
+id = "shopify.payments.pk.supported"
+market = "PK"
+claim = "Shopify Payments available to a business in Pakistan"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "shopify.payments.id.supported"
+market = "ID"
+claim = "Shopify Payments available to a business in Indonesia"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "shopify.payments.ng.supported"
+market = "NG"
+claim = "Shopify Payments available to a business in Nigeria"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "shopify.payments.za.supported"
+market = "ZA"
+claim = "Shopify Payments available to a business in South Africa"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "shopify.payments.ph.supported"
+market = "PH"
+claim = "Shopify Payments available to a business in the Philippines"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "id.vat.rate"
+market = "ID"
+claim = "Effective VAT (PPN) on ordinary goods in Indonesia"
+value = 11
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/indonesia/corporate/other-taxes"
+source_type = "secondary"
+quote = "The VAT rate is currently 12%."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-11"
+derived = "12% x 11/12 tax base = 11% for most goods"
+notes = "Full 12% only on certain luxury goods."
+
+[[fact]]
+id = "ng.import.free_limit"
+market = "NG"
+claim = "Duty and tax free limit for parcels into Nigeria"
+value = 300
+unit = "USD"
+source_url = "https://fmino.gov.ng/nigeria-customs-service-board-approves-de-minimis-threshold-to-enhance-trade-facilitation-issues-stern-warning-to-officers-against-unethical-behaviour/"
+source_type = "government"
+quote = "goods valued at $300 or less will be exempted from import duties and taxes"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-09"
+notes = "From 8 September 2025, e-commerce parcels included. The buyer's yearly cap is in ng.import.free_limit.count."
+
+[[fact]]
+id = "ng.import.free_limit.count"
+market = "NG"
+claim = "How many duty-free low-value imports a year Nigeria allows per importer"
+value = "four a year"
+unit = "text"
+source_url = "https://fmino.gov.ng/nigeria-customs-service-board-approves-de-minimis-threshold-to-enhance-trade-facilitation-issues-stern-warning-to-officers-against-unethical-behaviour/"
+source_type = "government"
+quote = "The threshold, which is restricted to four importations per annum"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-09"
+notes = "How customs counts it (per buyer or per seller) is not stated on the page; a seller importing in one name should expect to run out after four."
+
+[[fact]]
+id = "ng.vat.rate"
+market = "NG"
+claim = "VAT rate in Nigeria"
+value = 7.5
+unit = "percent"
+source_url = "https://www.pwc.com/ng/en/publications/the-nigerian-tax-reform-acts.html"
+source_type = "secondary"
+quote = "The VAT rate of 7.5% has been retained."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-06-27"
+
+[[fact]]
+id = "ng.tax.small_company"
+market = "NG"
+claim = "Turnover under which a Nigerian company counts as small under the 2025 tax acts"
+value = 100000000
+unit = "NGN/year"
+source_url = "https://www.pwc.com/ng/en/publications/the-nigerian-tax-reform-acts.html"
+source_type = "secondary"
+quote = "Small companies are defined as companies with annual gross turnovers of NGN100million (previously NGN25million) and below"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-06-27"
+notes = "Fixed assets must also stay under NGN 250 million. The page does not say whether a small company must charge VAT; see the gap."
+
+[[fact]]
+id = "ng.ship.gigl.lagos.1kg"
+market = "NG"
+claim = "GIG Logistics parcel up to 1 kg inside Lagos, December 2026"
+value = "3000 - 5000"
+unit = "NGN"
+source_url = "https://brands.ng/blog/gig-logistics-price-list-2026-what-it-really-costs-to-ship-in-nigeria/"
+source_type = "secondary"
+quote = "Within same city (e.g., Lagos to Lagos): ₦3,000 – ₦5,000"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-26"
+notes = "Blog estimate, not GIGL's own tariff. Home delivery adds roughly NGN 500 to 2,500."
+
+[[fact]]
+id = "ng.ship.gigl.lagos_abuja.1kg"
+market = "NG"
+claim = "GIG Logistics parcel up to 1 kg Lagos to Abuja, December 2026"
+value = "6000 - 8000"
+unit = "NGN"
+source_url = "https://brands.ng/blog/gig-logistics-price-list-2026-what-it-really-costs-to-ship-in-nigeria/"
+source_type = "secondary"
+quote = "Lagos to Abuja (inter-state): ₦6,000 – ₦8,000"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-26"
+notes = "Blog estimate."
+
+[[fact]]
+id = "ng.gateway.paystack.local"
+market = "NG"
+claim = "Paystack fee on local Nigerian payments"
+value = "1.5% + 100"
+unit = "percent + NGN"
+source_url = "https://paystack.com/pricing"
+source_type = "official"
+quote = "1.5% + NGN 100"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Capped at NGN 2,000; the NGN 100 is waived under NGN 2,500."
+
+[[fact]]
+id = "ng.gateway.paystack.cap"
+market = "NG"
+claim = "Most Paystack takes on one local Nigerian payment"
+value = 2000
+unit = "NGN"
+source_url = "https://paystack.com/pricing"
+source_type = "official"
+quote = "Local transactions fees are capped at ₦2000"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ng.gateway.paystack.international"
+market = "NG"
+claim = "Paystack fee on international cards for a Nigerian merchant"
+value = "3.9% + 100"
+unit = "percent + NGN"
+source_url = "https://paystack.com/pricing"
+source_type = "official"
+quote = "3.9% + NGN 100"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ng.gateway.paystack.transfer"
+market = "NG"
+claim = "Paystack fee on bank-transfer payments to a dedicated account in Nigeria"
+value = 1
+unit = "percent, capped at NGN 300"
+source_url = "https://paystack.com/pricing"
+source_type = "official"
+quote = "1% per transaction (capped at NGN 300)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cheapest local method for baskets above NGN 7,000."
+
+[[fact]]
+id = "ng.gateway.paystack.settlement"
+market = "NG"
+claim = "Paystack settlement time in Nigeria"
+value = "T+1 working day"
+unit = "text"
+source_url = "https://paystack.com/pricing"
+source_type = "official"
+quote = "Your money is automatically settled to your bank account the next working day (T+1)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ng.consumer.return"
+market = "NG"
+claim = "Nigerian law lets a consumer return goods for a full refund (FCCPA section 122)"
+value = "full refund right in set cases"
+unit = "text"
+source_url = "https://www.templars-law.com/app/uploads/2025/06/The-Legality-of-No-Refund-Policies-Under-Nigerian-Consumer-Protection-Law_v3.pdf"
+source_type = "secondary"
+quote = "the consumer may return goods to the supplier and receive a full refund"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-06"
+notes = "A \"no refund\" sign does not remove it. The page gives no time limit and no fine."
+
+[[fact]]
+id = "ng.marketplace.jumia.commission.fashion"
+market = "NG"
+claim = "Jumia Nigeria commission on clothing and accessories (estimate)"
+value = "12-20"
+unit = "percent"
+source_url = "https://kolonell.com/en/blog/sell-on-jumia-vs-own-store-nigeria-2026"
+source_type = "secondary"
+quote = "12-20 %"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Agency blog, orders of magnitude, no Jumia source. Electronics 5-10%, beauty 12-18%, home 10-15%. Says payout after 14 days."
+
+[[fact]]
+id = "za.import.relief_ended"
+market = "ZA"
+claim = "Old South African shortcut for parcels under R500 (flat 20% duty, no VAT) has ended"
+value = "ended November 2024"
+unit = "text"
+source_url = "https://www.timeslive.co.za/news/south-africa/2025-06-06-end-of-tax-loophole-for-shein-starting-to-have-impact-say-sa-retailers/"
+source_type = "secondary"
+quote = "Last November South Africa's tax authority ended the practice known as de minimis."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-06-06"
+derived = "page dated 2025-06-06, so last November is November 2024"
+notes = "Every China parcel now pays duty by tariff code plus VAT; the exact clothing rate for consumer parcels is a gap."
+
+[[fact]]
+id = "za.import.vat_from"
+market = "ZA"
+claim = "SARS added VAT to e-commerce parcels under R500"
+value = "1 September 2024"
+unit = "date"
+source_url = "https://www.sars.gov.za/media-release/changes-to-customs-import-system/"
+source_type = "government"
+quote = "The introduction of VAT in addition to the current 20% flat rate Customs duty by 1 September 2024"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-08-08"
+
+[[fact]]
+id = "za.import.clothing"
+market = "ZA"
+claim = "Customs duty on imported clothes in South Africa"
+value = 45
+unit = "percent"
+source_url = "https://personal.nedbank.co.za/learn/blog/shein-temu-taxes-south-africa.html"
+source_type = "secondary"
+quote = "Local retailers have always had to pay 45% customs duty as well as 15% VAT on all imported clothes."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page says Shein and Temu parcels now pay the standard import tax too, even under R500. Avoid clothing parcels from China."
+
+[[fact]]
+id = "za.vat.rate"
+market = "ZA"
+claim = "VAT rate in South Africa"
+value = 15
+unit = "percent"
+source_url = "https://personal.nedbank.co.za/learn/blog/shein-temu-taxes-south-africa.html"
+source_type = "secondary"
+quote = "Local retailers have always had to pay 45% customs duty as well as 15% VAT on all imported clothes."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "za.vat.threshold"
+market = "ZA"
+claim = "Turnover at which a South African seller must register for VAT, from 1 April 2026"
+value = 2300000
+unit = "ZAR/12 months"
+source_url = "https://www.sars.gov.za/faq/what-is-the-new-threshold-for-vat-registration/"
+source_type = "government"
+quote = "From 1 April 2026, the compulsory VAT registration threshold increased from R1 million to R2.3 million."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+derived = "R2.3 million = 2,300,000"
+
+[[fact]]
+id = "za.ship.courierguy.2kg"
+market = "ZA"
+claim = "The Courier Guy overnight parcel up to 2 kg, starting price"
+value = 130
+unit = "ZAR"
+source_url = "https://www.shopstar.co.za/post/courier-guy-parcel-prices"
+source_type = "secondary"
+quote = "starts at R130 for up to 2 kg."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-08"
+
+[[fact]]
+id = "za.ship.d2d"
+market = "ZA"
+claim = "Cheap door-to-door parcel in South Africa through D2D (Shopstar)"
+value = 89
+unit = "ZAR"
+source_url = "https://www.shopstar.co.za/post/courier-guy-parcel-prices"
+source_type = "vendor"
+quote = "D2D at R89 for door-to-door delivery"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-08"
+notes = "The site sells this service itself; no weight limit stated."
+
+[[fact]]
+id = "za.gateway.payfast.card"
+market = "ZA"
+claim = "Payfast card fee in South Africa"
+value = "3.2% + 2.00"
+unit = "percent + ZAR, before VAT"
+source_url = "https://payfast.io/fees"
+source_type = "official"
+quote = "Only pay 3.2% plus R 2.00 per transaction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fees shown ex VAT: add 15%."
+
+[[fact]]
+id = "za.gateway.payfast.eft"
+market = "ZA"
+claim = "Payfast Instant EFT and Capitec Pay fee"
+value = 2
+unit = "percent, minimum R2, before VAT"
+source_url = "https://payfast.io/fees"
+source_type = "official"
+quote = "2.0% (min R 2.00)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "za.gateway.payfast.bnpl"
+market = "ZA"
+claim = "Payfast fee for MoreTyme buy-now-pay-later"
+value = "5.5% + 2.00"
+unit = "percent + ZAR, before VAT"
+source_url = "https://payfast.io/fees"
+source_type = "official"
+quote = "5.5% plus R 2.00"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "za.marketplace.takealot.subscription"
+market = "ZA"
+claim = "Takealot seller subscription"
+value = 400
+unit = "ZAR/month excl. VAT"
+source_url = "https://smesouthafrica.co.za/top-e-commerce-seller-programmes-in-south-africa/e-commerce-seller-programmes/"
+source_type = "secondary"
+quote = "R400 a month, excluding VAT"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-25"
+notes = "Plus a success fee by category (not published on the page). Applications are reviewed."
+
+[[fact]]
+id = "za.marketplace.amazon.promo"
+market = "ZA"
+claim = "Amazon.co.za Professional plan and FBA referral promotion until 31 March 2027"
+value = "R1 a month, 5% referral on FBA items"
+unit = "text"
+source_url = "https://smesouthafrica.co.za/top-e-commerce-seller-programmes-in-south-africa/e-commerce-seller-programmes/"
+source_type = "secondary"
+quote = "Category-based referral fee, with a flat 5% on Fulfilment by Amazon items until 31 March 2027."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-25"
+derived = "R1 plan price is quoted elsewhere on the same page: promotional R1 a month until 31 March 2027, normally R400"
+
+[[fact]]
+id = "za.ecom.size.2025"
+market = "ZA"
+claim = "South African online retail in 2025"
+value = 130
+unit = "ZAR billion"
+source_url = "https://www.mastercard.com/news/media/hwgncwio/online-retail-in-south-africa-2026.pdf"
+source_type = "secondary"
+quote = "South Africans spent around R130-billion shopping online"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "World Wide Worx with Mastercard and Peach; 1,400 shoppers and 201 retailers surveyed."
+
+[[fact]]
+id = "za.ecom.share.2026"
+market = "ZA"
+claim = "Online share of South African retail expected for 2026"
+value = 10
+unit = "percent"
+source_url = "https://www.mastercard.com/news/media/hwgncwio/online-retail-in-south-africa-2026.pdf"
+source_type = "secondary"
+quote = "online retail expected to account for around 10% of national retail turnover in 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+
+[[fact]]
+id = "za.payment.card_base"
+market = "ZA"
+claim = "Cards are the base payment method in South African online shops, with instant EFT next"
+value = "card first"
+unit = "text"
+source_url = "https://www.mastercard.com/news/media/hwgncwio/online-retail-in-south-africa-2026.pdf"
+source_type = "secondary"
+quote = "Card remains the base layer"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "No cash-on-delivery share found in the part read (see gap). Prepaid-first is an inference from this report."
+
+[[fact]]
+id = "za.consumer.cooling_off"
+market = "ZA"
+claim = "South African buyer may cancel an online purchase within this time of delivery (ECT Act section 44)"
+value = 7
+unit = "working days"
+source_url = "https://thencc.org.za/wp-content/uploads/2026/03/Consumer-Protection-in-e-Commerce.pdf"
+source_type = "government"
+quote = "goods purchased online have a cooling-off period of seven (7) working days as per Section 44 of the ECTA."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03"
+
+[[fact]]
+id = "za.consumer.refund"
+market = "ZA"
+claim = "Refund deadline after a cooling-off cancellation in South Africa"
+value = 30
+unit = "days"
+source_url = "https://thencc.org.za/wp-content/uploads/2026/03/Consumer-Protection-in-e-Commerce.pdf"
+source_type = "government"
+quote = "receive a full refund within thirty (30) days if payment was made prior to cancellation"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03"
+
+[[fact]]
+id = "za.consumer.delivery"
+market = "ZA"
+claim = "South African online orders must be delivered within this time unless agreed otherwise (ECT Act section 46)"
+value = 30
+unit = "days"
+source_url = "https://thencc.org.za/wp-content/uploads/2026/03/Consumer-Protection-in-e-Commerce.pdf"
+source_type = "government"
+quote = "must execute an order within thirty (30) days"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03"
+notes = "Slow China shipping breaks this unless the buyer accepted a longer time at checkout."
+
+[[fact]]
+id = "ph.import.free_limit"
+market = "PH"
+claim = "Duty and VAT free limit for parcels into the Philippines"
+value = 10000
+unit = "PHP FOB"
+source_url = "https://www.dhl.com/discover/en-ph/logistics-advice/essential-guides/de-minimis-thresholds-guide"
+source_type = "vendor"
+quote = "The duty-free limit in the Philippines is around PHP 10,000."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-14"
+notes = "Above it: duty plus VAT. Best parcel-import rule of the five countries, but 2026 news headlines (seen in search, not read) say retailers want it scrapped and the finance department is reviewing it: re-check before scaling."
+
+[[fact]]
+id = "ph.gateway.paymongo.card"
+market = "PH"
+claim = "PayMongo fee on local Visa/Mastercard"
+value = "3.125% + 13.39"
+unit = "percent + PHP, before VAT"
+source_url = "https://paymongo.com/pricing"
+source_type = "official"
+quote = "3.125% + ₱13.39"
+accessed = 2026-12-30
+confidence = "high"
+notes = "12% VAT is added on the fee."
+
+[[fact]]
+id = "ph.gateway.paymongo.card_foreign"
+market = "PH"
+claim = "PayMongo fee on foreign Visa/Mastercard"
+value = "4.02% + 13.39"
+unit = "percent + PHP, before VAT"
+source_url = "https://paymongo.com/pricing"
+source_type = "official"
+quote = "4.02% + ₱13.39"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ph.gateway.paymongo.gcash"
+market = "PH"
+claim = "PayMongo fee on GCash"
+value = 2.23
+unit = "percent, before VAT"
+source_url = "https://paymongo.com/pricing"
+source_type = "official"
+quote = "2.23%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Maya 1.79%, ShopeePay 1.70%, GrabPay 1.96%."
+
+[[fact]]
+id = "ph.gateway.paymongo.qrph"
+market = "PH"
+claim = "PayMongo fee on QR Ph (instant bank and wallet QR)"
+value = 1.34
+unit = "percent, before VAT"
+source_url = "https://paymongo.com/pricing"
+source_type = "official"
+quote = "1.34%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No fixed part, so the cheapest way to take prepaid orders on small baskets. 2.23% with instant settlement."
+
+[[fact]]
+id = "ph.ship.jt.manila.1kg"
+market = "PH"
+claim = "J&T Express parcel 500 g to 1 kg inside Metro Manila, January 2025"
+value = 115
+unit = "PHP"
+source_url = "https://techpilipinas.com/jt-express-shipping-rates/"
+source_type = "secondary"
+quote = "500g – 1kg | 115 | 165 | 180 | 195"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-01-07"
+notes = "Up to 500 g: 85. Nearly two years old; add a margin."
+
+[[fact]]
+id = "ph.ship.jt.mindanao.1kg"
+market = "PH"
+claim = "J&T Express parcel 500 g to 1 kg from Manila to Mindanao, January 2025"
+value = 195
+unit = "PHP"
+source_url = "https://techpilipinas.com/jt-express-shipping-rates/"
+source_type = "secondary"
+quote = "500g – 1kg | 115 | 165 | 180 | 195"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-01-07"
+notes = "Column order: Manila, Luzon, Visayas, Mindanao. Up to 500 g: 105."
+
+[[fact]]
+id = "ph.cod.share.2026"
+market = "PH"
+claim = "Philippine e-commerce transactions paid by cash on delivery"
+value = 23
+unit = "percent of transactions"
+source_url = "https://context.ph/2026/10/15/cash-still-accounts-for-a-fourth-of-ph-e-commerce-sales/"
+source_type = "secondary"
+quote = "about 23 percent of all e-commerce transactions still paid through cash on delivery (COD)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-15"
+notes = "Xendit Ecommerce Payments Momentum Report 2026; sample not stated, and Xendit sells digital payments. Seller blogs claim far more (78%) for Shopify stores: an independent store should expect more COD than this market average."
+
+[[fact]]
+id = "ph.cod.rto.islands"
+market = "PH"
+claim = "COD orders sent to Visayas and Mindanao that come back, as sellers describe it"
+value = "30-40"
+unit = "percent of COD orders"
+source_url = "https://easysellapp.com/blogs/wiki/philippines-ecommerce-cod-shopify-logistics-7000-islands-2026"
+source_type = "vendor"
+quote = "30-40% of their COD orders bounce back from Visayas and Mindanao"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-04"
+notes = "COD app vendor's blog, no data behind it. Start COD in Metro Manila and Luzon."
+
+[[fact]]
+id = "ph.cod.deposit_effect"
+market = "PH"
+claim = "Return-to-origin drop in one Cebu store after adding a deposit option"
+value = "28% to 11%"
+unit = "percent of orders"
+source_url = "https://easysellapp.com/blogs/wiki/philippines-ecommerce-cod-shopify-logistics-7000-islands-2026"
+source_type = "vendor"
+quote = "return-to-origin rate dropped from 28% to 11%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-04"
+notes = "One store, told by a vendor."
+
+[[fact]]
+id = "ph.cod.remit.jt"
+market = "PH"
+claim = "Days J&T Philippines takes to pay COD cash to the seller"
+value = "7-10"
+unit = "business days after delivery"
+source_url = "https://easysellapp.com/blogs/wiki/philippines-ecommerce-cod-shopify-logistics-7000-islands-2026"
+source_type = "secondary"
+quote = "7-10 business days after delivery"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-04"
+notes = "LBC 5-7, Ninja Van about 7. Not checked with the couriers."
+
+[[fact]]
+id = "ph.marketplace.shopee.transaction_fee"
+market = "PH"
+claim = "Shopee Philippines transaction fee, VAT included"
+value = 2.24
+unit = "percent of buyer payment"
+source_url = "https://www.bigseller.com/blog/articleDetails/shopee-seller-fees-taxes-philippines-2026.4957.htm"
+source_type = "secondary"
+quote = "2.24% of the applicable buyer purchase amount"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-22"
+notes = "Commission comes on top and varies by category; the page gives no rate."
+
+[[fact]]
+id = "ph.tax.marketplace_withholding"
+market = "PH"
+claim = "Tax marketplaces withhold from Philippine sellers"
+value = 0.5
+unit = "percent of gross remittance"
+source_url = "https://www.bigseller.com/blog/articleDetails/shopee-seller-fees-taxes-philippines-2026.4957.htm"
+source_type = "secondary"
+quote = "Generally 1% of one-half of defined gross remittances for covered sellers"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-22"
+derived = "1% x one-half = 0.5%"
+notes = "Small sellers under PHP 500,000 a year can be exempt."
+
+[[fact]]
+id = "ph.vat.rate"
+market = "PH"
+claim = "VAT rate in the Philippines"
+value = 12
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/philippines/corporate/other-taxes"
+source_type = "secondary"
+quote = "The tax is equivalent to a uniform rate of 12%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-01"
+notes = "Same page puts the registration threshold at PHP 3 million of gross sales in 12 months (no verbatim string obtained)."
+
+[[fact]]
+id = "ph.consumer.remedies"
+market = "PH"
+claim = "Philippine online buyer's right when a product is defective or not as warranted (RA 11967 section 20)"
+value = "repair, replacement or refund"
+unit = "text"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "the online consumer shall have the right to pursue repair, replacement, refund or other remedies"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2023-12"
+notes = "No general change-of-mind return right found in this law. Lawphil copy of the act."
+
+[[fact]]
+id = "ph.consumer.fine"
+market = "PH"
+claim = "First-offence fine range for a deceptive online sales practice in the Philippines"
+value = "20,000 to 100,000"
+unit = "PHP"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "A fine ranging from Twenty thousand pesos (P20,000.00) to One hundred thousand pesos"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2023-12"
+notes = "Higher for repeat offences."
+
+[[fact]]
+id = "ph.consumer.foreign"
+market = "PH"
+claim = "Philippine e-commerce law reaches foreign sellers with enough contact with the market"
+value = "applies"
+unit = "text"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "shall be subject to applicable Philippine laws and regulations and cannot evade legal liability in the Philippines"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2023-12"
+notes = "Section 5. Marketplaces must collect the identity, address, phone and e-mail of every merchant, foreign or Filipino."
+
+[[fact]]
+id = "pk.marketplace.daraz.commission"
+market = "PK"
+claim = "Daraz Pakistan commission by category from 1 June 2026, before 16% tax"
+value = "6.70 to 20.00"
+unit = "percent"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "secondary"
+quote = "from 13.00% on phone cases to 20.00% on jewellery."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-22"
+derived = "full table on the page runs from 6.70% (stationery and craft) to 20.00% (jewellery, watches, scarves, belts)"
+notes = "Blog citing Daraz's May 2026 rate PDF. The 16% tax applies to the fee."
+
+[[fact]]
+id = "pk.marketplace.daraz.payment_fee"
+market = "PK"
+claim = "Daraz Pakistan payment fee, before 16% tax"
+value = 2.25
+unit = "percent of order"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "secondary"
+quote = "The payment fee is 2.25% of the order value."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-22"
+notes = "Plus a handling fee per item of Rs 10 to 60 by price."
+
+[[fact]]
+id = "pk.marketplace.daraz.payout"
+market = "PK"
+claim = "Daraz Pakistan payout cycle"
+value = "weekly, transfer five days after the statement"
+unit = "text"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "secondary"
+quote = "Payment is weekly: the MyIncome statement appears the day after the cycle ends and the transfer five days later."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-22"
+
+[[fact]]
+id = "id.gateway.midtrans.fees"
+market = "ID"
+claim = "Midtrans fees in Indonesia: QRIS / bank virtual account / credit card"
+value = "0.7% / Rp4,000 / 2.9% + Rp2,000"
+unit = "mixed"
+source_url = "https://quasa.io/id/media/xendit-vs-midtrans-biaya-tetap-rp4000-mengubah-pilihan-bisnis-kecil"
+source_type = "secondary"
+quote = "QRIS 0,7%, virtual account Rp4.000, dan kartu kredit 2,9% ditambah Rp2.000 per transaksi"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-05"
+notes = "Article citing the public tariff; Midtrans's own help pages opened without the numbers."
+
+[[fact]]
+id = "id.gateway.qris"
+market = "ID"
+claim = "QRIS (national QR payment) fee through Midtrans or Xendit in Indonesia"
+value = 0.7
+unit = "percent"
+source_url = "https://quasa.io/id/media/xendit-vs-midtrans-biaya-tetap-rp4000-mengubah-pilihan-bisnis-kecil"
+source_type = "secondary"
+quote = "virtual account aggregator Rp4.000, kartu 2,9% ditambah Rp2.000, dan QRIS 0,7%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-05"
+notes = "No fixed part: the best prepaid method for small baskets. Xendit's international price list adds Rp4,000 processing per transaction."
+
+[[fact]]
+id = "id.marketplace.crossborder_minimum"
+market = "ID"
+claim = "Lowest price for goods shipped straight from abroad through an Indonesian marketplace"
+value = 100
+unit = "USD FOB per unit"
+source_url = "https://www.legal500.com/intelligence/indonesia/international-law/general-overview-of-new-e-commerce-regulation-in-indonesia"
+source_type = "secondary"
+quote = "the minimum price is a Freight on Board/FOB which are USD100 for each unit"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Trade ministry regulation 31/2023, article 19. This closes cheap China-to-buyer dropshipping on Shopee, Tokopedia or TikTok Shop: hold stock in Indonesia."
+
+[[fact]]
+id = "id.marketplace.foreign_seller"
+market = "ID"
+claim = "What a foreign seller must file with an Indonesian marketplace"
+value = "identity, home business licence, product standards proof, bank account"
+unit = "text"
+source_url = "https://www.legal500.com/intelligence/indonesia/international-law/general-overview-of-new-e-commerce-regulation-in-indonesia"
+source_type = "secondary"
+quote = "A foreign merchant must provide information on"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "the listed items follow the quoted words (article 5)"
+notes = "Breaches: warning, blacklist, suspension, licence loss (article 50)."
+
+[[fact]]
+id = "id.ship.jne.sub_jkt.1kg"
+market = "ID"
+claim = "JNE REG Surabaya to Jakarta, per kg, March 2025"
+value = 15000
+unit = "IDR"
+source_url = "https://harga.web.id/ongkos-kirim-jne-dari-surabaya-ke-jakarta-yes-reg-oke.info"
+source_type = "secondary"
+quote = "| Jakarta | 15.000 | 1-2 |"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-03-30"
+derived = "15.000 in Indonesian notation = 15,000"
+notes = "Price-list blog, old; check JNE before use."
+
+[[fact]]
+id = "pk.fx.usd.2026-12-24"
+market = "PK"
+claim = "Pakistani rupee per US dollar, State Bank weighted average customer rate, selling"
+value = 276.2518
+unit = "PKR per USD"
+source_url = "https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-24-Decemeber-2026.pdf"
+source_type = "government"
+quote = "USD 275.7950 276.2518"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-24"
+
+[[fact]]
+id = "id.fx.usd.2026-12-28"
+market = "ID"
+claim = "Indonesian rupiah per US dollar, market close"
+value = 18435
+unit = "IDR per USD"
+source_url = "https://www.cnbcindonesia.com/market/20261228144939-17-797768/nilai-tukar-rupiah-ditutup-ke-posisi-rp18435-per-dolar-as"
+source_type = "secondary"
+quote = "rupiah ditutup melemah 0,08% ke posisi Rp18.435/US$"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+derived = "Rp18.435 in Indonesian notation = 18,435"
+
+[[fact]]
+id = "ng.fx.usd.2026-12-21"
+market = "NG"
+claim = "Nigerian naira per US dollar, official market"
+value = 1399.5
+unit = "NGN per USD"
+source_url = "https://nairametrics.com/2026/12/22/naira-weakens-to-n1399-50-sheds-1-27-in-december/"
+source_type = "secondary"
+quote = "The naira weakened to N1,399.50/$ against the US dollar at the Nigerian Foreign Exchange Market (NFEM)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-22"
+notes = "Rate of the last close before the page date."
+
+[[fact]]
+id = "za.fx.usd.2026-12-24"
+market = "ZA"
+claim = "South African rand per US dollar"
+value = 17.755
+unit = "ZAR per USD"
+source_url = "https://www.brecorder.com/news/40455161"
+source_type = "secondary"
+quote = "The rand traded at 17.7550 against the dollar"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-24"
+
+[[fact]]
+id = "ph.fx.usd.2026-12-21"
+market = "PH"
+claim = "Philippine peso per US dollar, close in the week of 21 December 2026"
+value = 64.237
+unit = "PHP per USD"
+source_url = "https://tribune.net.ph/2026/12/28/peso-sinks-to-p6430-record-low-psei-rises"
+source_type = "secondary"
+quote = "The peso's latest close surpassed the previous record closing low of P64.237 posted last week."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+notes = "It closed weaker still on 28 December (touched 64.30): imports in USD keep getting dearer."
+
+[[gap]]
+question = "Meta CPM in Pakistan, Indonesia and Nigeria"
+tried = "Lebesgue 2026 table (50 countries) does not list them; AdAmigo's copy of the Superads tables has only the Philippines; the Superads page shows countries only through a live selector; adligator.com did not load."
+
+[[gap]]
+question = "Pakistan: what tax a consumer parcel really pays by product type, and which free limit (PKR 500 or 1,000) customs applies"
+tried = "DHL Pakistan gives both limits on one page; the KPMG Finance Act 2026 brief was read only up to character 100,000 and had no customs part there. FBR's own tariff not opened."
+
+[[gap]]
+question = "Pakistan: contract price and cash-on-delivery fee of Leopards, TCS or PostEx, and days to remit cash"
+tried = "Search showed no public tariff; only Pakistan Post's parcel price was found."
+
+[[gap]]
+question = "Pakistan: fixed return period and fine amounts for online sellers, and whether Daraz accepts foreign sellers or bans dropshipping"
+tried = "Only the 2026 Lahore High Court ruling was read; the provincial acts and Daraz's own policy pages were not opened."
+
+[[gap]]
+question = "Indonesia: turnover at which a seller must register for VAT, and whether a foreign shop must collect it"
+tried = "PwC's Indonesia page does not give the threshold; pajak.go.id's parcel article was refused because its robots rules could not be read."
+
+[[gap]]
+question = "Indonesia: legal return period for online purchases (PP 80/2019 article 69) and fine under the consumer protection law"
+tried = "Search listed the texts; the fetch budget ran out before opening them."
+
+[[gap]]
+question = "Indonesia: a current official JNE, J&T or SiCepat tariff for 1 kg"
+tried = "Only a March 2025 price-list blog was readable; courier sites quote through a live form."
+
+[[gap]]
+question = "Nigeria: whether a small company (under NGN 100 million) is free from charging VAT from 2026, and whether foreign online sellers must register"
+tried = "PwC's summary of the 2025 acts gives the size limit only; the act itself was not opened."
+
+[[gap]]
+question = "Nigeria: pay-on-delivery share, refusal rate, fee and days to remit cash"
+tried = "Nairametrics' article on pay on delivery holds no figures; brands.ng's GIGL price list does not mention the fee."
+
+[[gap]]
+question = "Nigeria: Jumia's own commission table, rule on foreign sellers and dropshipping, and the FCCPA time limits and fines"
+tried = "Only an agency blog with rough commission ranges and a law-firm note without time limits or fines were readable."
+
+[[gap]]
+question = "South Africa: exact duty by tariff code for a consumer parcel since November 2024, and any customs handling fee"
+tried = "SARS's August 2024 release announces the change without rates; Nedbank's page gives 45% plus 15% VAT for clothes only."
+
+[[gap]]
+question = "South Africa: cash-on-delivery share, failed delivery rate and days to pay out (Payfast)"
+tried = "World Wide Worx 2026 report was read up to character 100,000 with no such figure; Payfast's fee page has no payout time."
+
+[[gap]]
+question = "South Africa: Takealot success fee by category, and whether foreign sellers or dropshipping are allowed"
+tried = "SME South Africa's comparison says only that the fee depends on category; Takealot's own seller pages were not opened."
+
+[[gap]]
+question = "Philippines: Shopee, Lazada and TikTok Shop commission by category, and whether foreign sellers or dropshipping are allowed"
+tried = "BigSeller's 2026 guide says the rate varies by category and gives only an example."
+
+[[gap]]
+question = "Philippines: measured return-to-sender rate, courier's cash-on-delivery fee, and PayMongo's settlement days"
+tried = "Only a COD app vendor's blog gives return figures, without data; techpilipinas's J&T page has no COD fee; PayMongo's pricing page has no days."
