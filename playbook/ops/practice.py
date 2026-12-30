@@ -55,6 +55,11 @@ def risk(o: dict) -> dict:
     return {"recommendation": "INVESTIGATE" if o.get("fraud") or int(o["id"]) % 17 == 0 else "ACCEPT"}
 
 
+def paid(o: dict) -> str:
+    """The payment status as Shopify names it: a part of the money back is no refunded order."""
+    return "REFUNDED" if o["refunded"] >= o["total"] else "PARTIALLY_REFUNDED" if o["refunded"] else "PAID"
+
+
 def address(o: dict) -> dict:
     i = int(o["id"])
     return {"name": buyer(o["id"]), "address1": None if i % 13 == 0 and not o.get("address_fixed") else f"Example Street {i % 90 + 1}", "address2": None, "zip": f"{i % 90000 + 10000}", "city": "Hamburg", "province": None, "provinceCode": None,
@@ -391,7 +396,7 @@ class Practice:
         if "customerLocale" in q:
             seen = lambda x: {"presentmentMoney": {"amount": f"{x:.2f}", "currencyCode": "USD"}}       # noqa: E731
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "email": f"buyer{o['id'][-4:]}@example.com", "phone": None, "customerLocale": "de" if int(o["id"]) % 2 else "en",
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "currentTotalPriceSet": seen(o["total"] - o["refunded"]), "totalRefundedSet": seen(o["refunded"]),
+                      "displayFinancialStatus": paid(o), "currentTotalPriceSet": seen(o["total"] - o["refunded"]), "totalRefundedSet": seen(o["refunded"]),
                       "tags": o.get("tags", []), "risk": risk(o), "shippingAddress": address(o), "lineItems": {"nodes": [{"title": w["products"][o["product"]]["title"], "quantity": 1}]},
                       "refunds": [{"id": f"gid://shopify/Refund/6{o['id']}", "createdAt": o["changed"] + "T12:00:00Z", "totalRefundedSet": seen(o["refunded"])}] if o["refunded"] else [],
                       "fulfillments": [{"status": "SUCCESS", "createdAt": o["sent"] + "T12:00:00Z", "deliveredAt": self._delivered(o), "estimatedDeliveryAt": None, "trackingInfo": [{"url": None, **o["tracking"]}]}] if o.get("tracking") else []}
@@ -401,7 +406,7 @@ class Practice:
             return 200, {"data": {"orders": {"nodes": [{"id": f"gid://shopify/Order/{o['id']}", "email": "buyer@example.com", "phone": None, "shippingAddress": address(o)} for o in w["orders"][-1:]]}}}
         if "shippingAddress" in q:        # open orders with their made-up buyers: one in 17 suspicious, one in 13 without a street
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "test": False, "note": None, "tags": o.get("tags", []), "phone": None,
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "paymentGatewayNames": ["shopify_payments"], "risk": risk(o),
+                      "displayFinancialStatus": paid(o), "paymentGatewayNames": ["shopify_payments"], "risk": risk(o),
                       "currentTotalPriceSet": money(o["total"] - o["refunded"]), "totalRefundedSet": money(o["refunded"]),
                       "shippingAddress": address(o),
                       "lineItems": {"pageInfo": {"hasNextPage": False}, "nodes": [{"title": w["products"][o["product"]]["title"], "variantTitle": None, "sku": f"P{o['product'][-2:]}", "quantity": 1, "product": {"id": f"gid://shopify/Product/{o['product']}"},
@@ -409,7 +414,7 @@ class Practice:
             return 200, {"data": {"orders": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": nodes}}}
         if "order(id" in q:
             o = next((o for o in w["orders"] if o["id"] == v["id"].rsplit("/", 1)[1]), None)
-            return 200, {"data": {"order": o and {"id": v["id"], "name": f"#{o['id'][-4:]}", "cancelledAt": None, "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "fulfillments": [{"trackingInfo": [{"number": o["tracking"]["number"]}]}] if o.get("tracking") else [], "fulfillmentOrders": {"edges": [{"node": {
+            return 200, {"data": {"order": o and {"id": v["id"], "name": f"#{o['id'][-4:]}", "cancelledAt": None, "displayFinancialStatus": paid(o), "fulfillments": [{"trackingInfo": [{"number": o["tracking"]["number"]}]}] if o.get("tracking") else [], "fulfillmentOrders": {"edges": [{"node": {
                 "id": f"gid://shopify/FulfillmentOrder/9{o['id']}", "status": "CLOSED" if o.get("tracking") else "OPEN", "supportedActions": [] if o.get("tracking") else [{"action": "CREATE_FULFILLMENT"}],
                 "lineItems": {"edges": [{"node": {"id": f"gid://shopify/FulfillmentOrderLineItem/8{o['id']}", "remainingQuantity": 0 if o.get("tracking") else 1}}]}}}]}}}}
         if "productUpdate(" in q:
@@ -431,7 +436,7 @@ class Practice:
         if "orders(first" in q:
             since = re.search(r">='([\d-]+)", v["q"])[1]
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "updatedAt": o["changed"] + "T12:00:00Z", "cancelledAt": None, "test": False,
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "displayFulfillmentStatus": "FULFILLED" if o.get("tracking") else "UNFULFILLED", "currentTotalPriceSet": money(o["total"] - o["refunded"]),
+                      "displayFinancialStatus": paid(o), "displayFulfillmentStatus": "FULFILLED" if o.get("tracking") else "UNFULFILLED", "currentTotalPriceSet": money(o["total"] - o["refunded"]),
                       "originalTotalPriceSet": money(o["total"]), "totalRefundedSet": money(o["refunded"]),
                       "lineItems": {"pageInfo": {"hasNextPage": False}, "nodes": [{"quantity": 1, "product": {"id": f"gid://shopify/Product/{o['product']}"},
                                                                                 "variant": {"id": f"gid://shopify/ProductVariant/{o['product']}1", "product": {"id": f"gid://shopify/Product/{o['product']}"}}}]}}
