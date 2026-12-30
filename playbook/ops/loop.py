@@ -176,7 +176,7 @@ def blind(guard: Guard, rep: Report, why: str, world, dry_run: bool, file: str =
             stop.append(f"{n} runs in a row could not read the numbers")
         if stop and not guard.pause_all:
             safely(rep, lambda: guard.stop("PAUSE ALL: " + "; ".join(stop)), "write the stop switch")
-        if (stop or guard.pause_all) and hasattr(world, "emergency"):
+        if (stop or guard.money_stop) and hasattr(world, "emergency"):
             done, failed = world.emergency()
             guard._log_safe("emergency_pause", done=done, failed=failed)
             rep.done, rep.trips = rep.done + done, rep.trips + failed
@@ -416,6 +416,11 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
                 hide(p, "selling at a price nobody approved")
         return end()
     rep.trips += s.problems
+
+    if guard.money_stop:        # the cause may be gone from today's numbers, the stop is not
+        for ad in s.ads:
+            if ad.active and ad.product:
+                pause(ad, "somebody started it while everything is stopped")
 
     # TikTok: was the budget that an earlier run lowered really lower from midnight on? An hour of patience, as TikTok says "around" midnight
     for ad in s.ads:
