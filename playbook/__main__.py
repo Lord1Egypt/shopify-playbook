@@ -229,13 +229,25 @@ def c_cash(a):
 
 def c_legal(a):
     """Duties before the first order, each with the facts behind it."""
-    from . import choose, facts
+    from . import facts, goods
     lists = tomllib.loads((ROOT / "data" / "legal.toml").read_text(encoding="utf-8"))["legal"]
     cc = (a.country or "").upper()
+    if not cc:
+        return print(f"Lists, one per country the store sells into: {', '.join(c for c in lists if c != 'EU')}. EU = what holds in every member state.\n"
+                     "`legal DE` prints one; `legal DE --goods \"face cream\" --seller MA` the papers for these goods and for a seller from there.")
+    if a.goods:
+        kinds = goods.classes(a.goods)
+        print(f"Papers for \"{a.goods}\" in {cc}" + (f", read as: {', '.join(kinds).replace('_', ' ')}" if kinds else "") + ". They come on top of the general list: `legal " + cc + "`.\n")
+        if cc not in lists and cc not in goods.EU:
+            raise SystemExit(f"no list for {cc}. Lists: {', '.join(lists)}")
+        abroad = goods.from_abroad(cc, (a.seller or "").upper() or "outside")
+        lines = goods.papers(a.goods, cc) + abroad
+        print("\n".join(f"{i}. {x}" for i, x in enumerate(lines, 1)))
+        return print(("" if a.seller or not abroad else "\nNo --seller given: lines for a seller abroad are printed, leave them out when the seller sits there.") + "\n[K] and [L] = know-how without a source. `show <fact id>` for the source. This is a work list, not legal advice.")
     if cc not in lists:
-        raise SystemExit((f"no list for {cc}. " if cc else "") + f"Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
+        raise SystemExit(f"no list for {cc}. Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
     reg = facts.load().facts
-    eu = [*lists["EU"]] if cc in choose.EU and cc not in ("DE", "PL") else []        # those two carry the EU duties in their own words
+    eu = [*lists["EU"]] if cc in goods.EU and cc not in ("DE", "PL") else []        # those two carry the EU duties in their own words
     if eu:
         print(f"{len(lists[cc])} duties of {cc}, then {len(eu)} that hold in the whole EU.\n")
     for i, d in enumerate([*lists[cc], *eu], 1):
@@ -243,7 +255,8 @@ def c_legal(a):
         for f in d["facts"]:
             r = reg[f]
             print(f"   - {f} = {r['value']} {r.get('unit', '')} ({r['confidence']}, read {r['accessed']})")
-    print("\n[L] = know-how without a source. This is a work list, not legal advice.")
+    print(f"\nPapers that hang on the goods (cosmetics, toys, electrics, food contact, textiles, supplements and others) are not all above: `legal {cc} --goods \"<what you sell>\" --seller <country the seller sits in>`."
+          "\n[L] and [K] = know-how without a source. This is a work list, not legal advice.")
 
 
 def c_choose(a):
@@ -1123,6 +1136,8 @@ def main(argv=None) -> int:
     add("cash", c_cash, "bank balance day by day of a running store, format in data/cash.example.toml").add_argument("file")
     q = add("legal", c_legal, "duties before the first order in a country, with sources")
     q.add_argument("country", nargs="?")
+    q.add_argument("--goods", help="what is sold, in plain words: prints the papers for that kind of goods")
+    q.add_argument("--seller", help="country where the seller sits: adds importer, responsible person and VAT for a seller from abroad")
     q = add("choose", c_choose, "owner intake file -> ranked paths or 'do not start'")
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)

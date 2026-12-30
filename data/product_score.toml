@@ -91,24 +91,27 @@ drug = "Illegal or licensed; payment platforms refuse it"
 adult = "Ad and payment platforms restrict it"
 replica = "Counterfeit: F:meta.policy.counterfeit, F:stripe.restricted.counterfeit"
 
-# Words in a product name that suggest a class the record forgot to flag.
+# Words that suggest a class: in a product name, in `goods_note` and `goods_plan` of the intake, in `legal --goods`. They match from the beginning of a word;
+# a space at the end = the whole word only.
 [hints]
 electrics = ["charger", "usb", "led", "lamp", "heater", "blender", "massager", "electric", "plug", "fan "]
 radio = ["bluetooth", "wireless", "wifi", "wi-fi", "smart watch", "earbud", "gps", "drone"]
 battery = ["cordless", "rechargeable", "power bank", "battery", "earbud", "portable blender"]
 toys = ["toy", "plush", "doll", "puzzle", "baby", "kids", "child", "slime"]
-cosmetics = ["serum", "cream", "makeup", "shampoo", "perfume", "lotion", "whitening", "lash"]
+cosmetics = ["cosmetic", "argan", "skin", "soap", "deodorant", "nail polish", "serum", "cream", "makeup", "shampoo", "perfume", "lotion", "whitening", "lash"]
 supplement = ["vitamin", "gummies", "collagen", "protein", "supplement"]
-medical = ["posture", "brace", "orthopedic", "orthopaedic", "pain", "thermometer", "hearing"]
+medical = ["posture", "brace ", "orthopedic", "orthopaedic", "pain ", "thermometer", "hearing"]
+textiles = ["textile", "clothing", "clothes", "apparel", "shirt", "t-shirt", "dress ", "dresses", "hoodie", "scarf", "socks", "towel", "bedding", "fabric"]
 food_contact = ["bottle", "lunch box", "cutlery", "mug", "pan ", "kitchen"]
 
 # Documents. class "any" = every physical product. when: "import" = only if you are the importer; "always" = hold a copy whoever imported.
-# A class with no row for a market is reported as missing evidence, never as "nothing needed".
+# markets "EU" = every member state, "*" = everywhere. A class with no row here takes the rows of data/legal.toml that name it in `goods`.
+# A class with no row in either is reported as missing evidence, never as "nothing needed".
 
 [[document]]
 id = "doc.any.eu"
 class = "any"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "Responsible person established in the EU, named with address on the product page and pack"
 who = "service in the EU, or your EU importer"
@@ -162,7 +165,7 @@ facts = ["uk.ce.recognition"]
 [[document]]
 id = "doc.toys.eu"
 class = "toys"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "EU declaration of conformity and CE mark for this model"
 who = "manufacturer; the importer keeps a copy"
@@ -216,7 +219,7 @@ facts = ["uk.ce.recognition"]
 [[document]]
 id = "doc.electrics.eu"
 class = "electrics"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "EU declaration of conformity and CE mark; producer registration per country (Germany: stiftung ear, with a representative)"
 who = "manufacturer; you for the registration"
@@ -270,7 +273,7 @@ facts = ["uk.ce.recognition"]
 [[document]]
 id = "doc.radio.eu"
 class = "radio"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "EU declaration of conformity under the radio rules, CE mark"
 who = "manufacturer"
@@ -342,7 +345,7 @@ facts = ["uk.cosmetics.responsible_person", "uk.cosmetics.scpn", "uk.cosmetics.s
 [[document]]
 id = "doc.cosmetics.eu"
 class = "cosmetics"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "EU responsible person, product safety report, CPNP notification"
 who = "EU responsible person"
@@ -477,7 +480,7 @@ facts = ["uk.medical.mhra", "uk.medical.responsible_person"]
 [[document]]
 id = "doc.medical.eu"
 class = "medical"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "CE mark under the device rules, EU authorised representative, EUDAMED registration"
 who = "manufacturer; the importer checks"
@@ -513,11 +516,29 @@ facts = ["tr.import.medical_inspection"]
 [[document]]
 id = "doc.food-contact.eu"
 class = "food_contact"
-markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+markets = ["EU"]
 when = "always"
 document = "For polyamide or melamine from China: declaration and lab report per consignment. For other materials: the maker's food-contact declaration"
 who = "manufacturer; importer"
 facts = ["eu.foodcontact.china_declaration"]
+
+[[document]]
+id = "doc.supplement.eu"
+class = "supplement"
+markets = ["EU"]
+when = "always"
+document = "The maker's proof that recipe, dose and label meet EU food rules; many member states want a notification before the first sale: ask the food authority of the country [K]"
+who = "whoever makes, imports or sells it: the seller is liable"
+facts = ["eu.food.supplement_seller_duty"]
+
+[[document]]
+id = "doc.textiles.eu"
+class = "textiles"
+markets = ["EU"]
+when = "always"
+document = "Label with the full fibre composition in the language of the country, on the piece and on the product page [K]"
+who = "manufacturer or importer; the shop repeats it on the page"
+facts = []
 
 # What to do about each missing field, cheapest way first. key = true: no verdict without it. sources: ids in data/sources.toml.
 
@@ -557,7 +578,7 @@ sources = ["src.alibaba-pages"]
 id = "evidence.flags"
 field = "flags"
 key = true
-how = "List every class that fits: electrics, radio, battery, button_cell, toys, cosmetics, food, supplement, medical, food_contact. Write flags = [] when none fits"
+how = "List every class that fits: electrics, radio, battery, button_cell, toys, cosmetics, food, supplement, medical, food_contact, textiles. Write flags = [] when none fits"
 cost_usd = "0"
 sources = []
 

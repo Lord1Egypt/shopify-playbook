@@ -1,5 +1,6 @@
 # Before the first order, per country the store sells into. `python3 -m playbook legal DE` prints it with the facts.
-# [L] = know-how with no fact behind it: check it. Not legal advice: a local adviser signs off the texts.
+# [L] and [K] = know-how with no fact behind it: check it.
+# goods = kinds of goods a row is about: `legal <country> --goods` and the product check read it. Not legal advice: a local adviser signs off the texts.
 # when: before_site = before the site is public; before_order; at_threshold = only once a limit is met.
 
 [[legal.DE]]
@@ -9,10 +10,16 @@ when = "same day the business starts"
 facts = ["de.trade_registration.when"]
 
 [[legal.DE]]
-duty = "Choose the VAT scheme: Kleinunternehmer or normal VAT at 19%; get a VAT ID. Above the EU-wide distance-sales limit use OSS"
-who = "all sellers based in Germany; a foreign seller holding stock in Germany registers for VAT there [L]"
-when = "before_order; OSS at_threshold (10,000 EUR/year)"
-facts = ["de.vat.small_business.prev_year", "de.vat.standard", "eu.vat.oss_threshold"]
+duty = "Based in Germany: choose the VAT scheme, Kleinunternehmer or normal VAT at 19%; get a VAT ID. VAT 19% on every sale to Germany from abroad. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]"
+who = "all"
+when = "before_order"
+facts = ["de.vat.small_business.prev_year", "de.vat.standard", "eu.vat.oss_threshold", "eu.vat.ioss_limit"]
+
+[[legal.DE]]
+duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [K]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
+who = "sellers based in the EU who buy ads, apps or marketplace services from a firm in another country"
+when = "before the first ad"
+facts = []
 
 [[legal.DE]]
 duty = "Register in LUCID and sign a dual-system contract for shipping and product packaging"
@@ -24,6 +31,7 @@ facts = ["de.packaging.lucid.required", "de.packaging.system_participation", "de
 [[legal.DE]]
 duty = "Electrical goods: stiftung ear registration. Batteries, also built in: battery registration"
 who = "only sellers of electronics or batteries who count as producer; seller outside Germany needs an authorised representative"
+goods = ["electrics", "battery"]
 when = "before_order"
 fine = "up to 100,000 EUR each"
 facts = ["de.weee.registration", "de.weee.authorised_rep", "de.weee.fine", "de.battery.registration", "de.battery.resale_ban", "de.battery.authorised_rep", "de.battery.fine"]
@@ -120,6 +128,7 @@ facts = ["de.packaging.dropship.not_producer", "de.packaging.dropship.no_lucid",
 [[legal.DE]]
 duty = "Reselling a brand's electrical goods: check the maker in the stiftung ear register first and keep a dated copy; give buyers the take-back information. Bringing the goods in from another country makes the shop the producer"
 who = "shops that sell electrical goods of others"
+goods = ["electrics"]
 when = "before_order"
 fine = "the shop counts as the producer: see the WEEE row"
 facts = ["de.weee.dealer.no_sale", "de.weee.dealer.treated_as_producer", "de.weee.importer_is_producer", "de.weee.dealer.inform_customers"]
@@ -138,10 +147,10 @@ fine = "missing invoices: up to 75,000 EUR for a sole trader (state portal)"
 facts = ["fr.register.free", "fr.register.deadline", "fr.vat.exempt_limit.goods", "fr.micro.turnover_limit.goods", "fr.invoice.distance_b2c", "fr.invoice.fine.max", "fr.einvoice.small.start"]
 
 [[legal.FR]]
-duty = "French VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "French VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "fr.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "fr.vat.standard"]
 
 [[legal.FR]]
 duty = "Join an eco-organisation for each product stream (packaging at least), get the unique identifier (IDU), show it in the terms and on the site"
@@ -177,10 +186,10 @@ when = "before_order; KOR at_threshold (up to 20,000 EUR/year, on request)"
 facts = ["nl.register.when", "kvk.sole-trader.fee.nl", "nl.vat.exempt_limit"]
 
 [[legal.NL]]
-duty = "Dutch VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "Dutch VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "nl.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "nl.vat.standard"]
 
 [[legal.NL]]
 duty = "Show KvK number, VAT ID (btw-id), address, e-mail and phone, best in the footer of every page"
@@ -209,10 +218,10 @@ when = "before_order; distance seller register within 3 months of the start"
 facts = ["es.register.social_security.before", "es.autonomo.flat_rate.2027", "es.vat.small_exemption", "es.vat.standard", "es.invoice.simplified_retail", "es.distance_register.months", "es.verifactu.start"]
 
 [[legal.ES]]
-duty = "Spanish VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "Spanish VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "es.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "es.vat.standard"]
 
 [[legal.ES]]
 duty = "Register packaging in the producer register (RPP), join a collective scheme [L], put the number on invoices, report every year by 31 March"
@@ -236,10 +245,10 @@ fine = "not sourced"
 facts = ["it.scia.online", "it.scia.start", "it.scia.artisan_exempt", "it.forfettario.limit", "it.vies.when", "it.receipt.online_exempt"]
 
 [[legal.IT]]
-duty = "Italian VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "Italian VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "it.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "it.vat.standard"]
 
 [[legal.IT]]
 duty = "VAT number (partita IVA) on the home page"
@@ -441,6 +450,7 @@ facts = ["sa.ads.mawthooq.business_duty", "sa.ads.mawthooq.foreigners", "sa.ads.
 [[legal.SA]]
 duty = "Certificates by category: SABER product and shipment certificates (regulated goods), SFDA listing (cosmetics; it covers trade too, so stock already in the country needs it before a sale), SFDA registration (food), SFDA marketing authorisation (medical devices), G mark (toys, listed electrical goods)"
 who = "importers; for cosmetics everyone who trades them, listed by the manufacturer or its authorised agent"
+goods = ["cosmetics", "toys", "electrics", "food", "medical"]
 when = "before the goods ship, and before any sale of stock already in the country"
 fine = "shipment refused or delayed; amounts not sourced"
 facts = ["sa.saber.pcoc", "sa.saber.shipment_cert", "sa.saber.access", "sa.cosmetics.listing", "sa.cosmetics.listing_applicant", "sa.cosmetics.clearance_fault", "sa.food.product_registration", "sa.medical.mda", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
@@ -504,6 +514,7 @@ facts = ["ae.ads.permit.enforced", "ae.ads.permit.scope", "ae.ads.permit.own_pro
 [[legal.AE]]
 duty = "Certificates by category: ECAS (regulated goods), Montaji (every imported consumer product sold in Dubai), G mark (toys, listed electrical goods)"
 who = "importers and local sellers"
+goods = ["toys", "electrics", "cosmetics"]
 when = "before_order, before the goods ship"
 fine = "not sourced"
 facts = ["ae.ecas.regulated", "ae.montaji.registration", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
@@ -574,6 +585,7 @@ facts = ["eg.influencer.no_code", "eg.influencer.disclosure", "eg.contest.notice
 [[legal.EG]]
 duty = "Approvals by category: NTRA (phones, routers, telecom), EDA (cosmetics, medical devices), GOEIC factory registration (listed goods), food importer licence and supplement registration"
 who = "importers"
+goods = ["cosmetics", "radio", "supplement", "food", "medical"]
 when = "before the goods ship"
 fine = "goods held or refused [L]"
 facts = ["eg.import.phones.ntra", "eg.cosmetics.import_docs", "eg.import.cosmetics_supplements", "eg.medical.eda", "eg.medical.local_rep", "eg.goeic.factory_registration", "eg.food.importer_licence", "eg.food.supplement_registration"]
@@ -651,6 +663,7 @@ facts = ["tr.verbis.exempt.staff", "tr.kvkk.notice.fine.max.2026", "tr.kvkk.secu
 [[legal.TR]]
 duty = "Checks by category: TAREKS (toys, baby and consumer goods), TSE (CE electrical goods), batteries, medical devices; cosmetics need a responsible person and notification to the medicines agency; Turkish manual and warranty certificate"
 who = "importers; parcels sent straight from abroad to buyers lost the simplified customs route"
+goods = ["cosmetics", "toys", "electrics", "battery", "medical"]
 when = "before the goods ship"
 fine = "5,013 TRY per product without a Turkish manual (2027)"
 facts = ["tr.tareks.consumer_goods", "tr.import.electrical_tse", "tr.import.toys_inspection", "tr.import.batteries_inspection", "tr.import.medical_inspection", "tr.cosmetics.responsible_person", "tr.cosmetics.notification", "tr.manual.turkish", "tr.import.any_value", "tr.import.simplified.end_date"]
@@ -721,6 +734,7 @@ facts = ["ca.pipeda.breach_fine", "ca.qc.privacy.fine", "ca.qc.privacy.profiling
 [[legal.CA]]
 duty = "Product safety: check the category rules (toys, children's goods, batteries, electrical goods [L]) and report incidents; cosmetics have their own notification [L]"
 who = "every seller to Canada, wherever based"
+goods = ["cosmetics", "toys", "electrics", "battery"]
 when = "before_order"
 fine = "not sourced"
 facts = ["ca.product_safety.foreign_seller", "ca.product_safety.incidents"]
@@ -798,6 +812,7 @@ facts = ["au.privacy.exempt_turnover"]
 [[legal.AU]]
 duty = "Mandatory safety standards and bans by category (button batteries, toys, electrical goods [L: list]); report recalls and incidents within 2 days"
 who = "all online sellers"
+goods = ["toys", "electrics", "battery", "button_cell"]
 when = "before_order"
 fine = "not sourced"
 facts = ["au.product_safety.online", "au.product_safety.report_days"]
@@ -810,11 +825,17 @@ fine = "not sourced"
 facts = ["pl.unregistered.limit", "pl.unregistered.register_days"]
 
 [[legal.PL]]
-duty = "Charge the right VAT: Polish 23% through OSS once EU cross-border sales pass the EU-wide limit"
-who = "sellers in another EU country who ship to Poland; the exemption limit for sellers based in Poland is a gap"
-when = "at_threshold (10,000 EUR/year)"
+duty = "Polish VAT 23% on every sale to Poland. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]"
+who = "sellers abroad who ship to Poland; the exemption limit for sellers based in Poland is a gap"
+when = "before_order"
 fine = "not sourced"
-facts = ["pl.vat.standard", "eu.vat.oss_threshold"]
+facts = ["pl.vat.standard", "eu.vat.oss_threshold", "eu.vat.ioss_limit"]
+
+[[legal.PL]]
+duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [K]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
+who = "sellers based in the EU who buy ads, apps or marketplace services from a firm in another country"
+when = "before the first ad"
+facts = []
 
 [[legal.PL]]
 duty = "Enter the BDO packaging register before the first parcel you pack yourself; under 1 tonne a year does not exempt you"
@@ -924,6 +945,7 @@ facts = ["kw.digital_commerce.payment_provider"]
 [[legal.KW]]
 duty = "Import: 5% customs duty, no VAT; G mark for toys and listed electrical goods"
 who = "importers"
+goods = ["toys", "electrics"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["kw.import.duty_rate", "kw.vat.status", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
@@ -931,6 +953,7 @@ facts = ["kw.import.duty_rate", "kw.vat.status", "gcc.gmark.toys", "gcc.gmark.lo
 [[legal.KW]]
 duty = "Cosmetics: each product registered with the Food and Drug Authority before sale"
 who = "everyone who sells them"
+goods = ["cosmetics"]
 when = "before_order"
 facts = ["kw.cosmetics.registration"]
 
@@ -986,6 +1009,7 @@ facts = ["qa.privacy.purposes", "qa.marketing.optout", "qa.ecom.law.fine.max"]
 [[legal.QA]]
 duty = "Import: 5% customs duty, no VAT; G mark for toys and listed electrical goods"
 who = "importers"
+goods = ["toys", "electrics"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["qa.import.duty_rate", "qa.vat.status", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
@@ -993,6 +1017,7 @@ facts = ["qa.import.duty_rate", "qa.vat.status", "gcc.gmark.toys", "gcc.gmark.lo
 [[legal.QA]]
 duty = "Cosmetics: each product, imported or local, registered with the Ministry of Public Health"
 who = "everyone who sells them"
+goods = ["cosmetics"]
 when = "before_order"
 facts = ["qa.cosmetics.registration"]
 
@@ -1181,6 +1206,7 @@ facts = ["jo.privacy.notice", "jo.privacy.consent", "jo.privacy.marketing_transf
 [[legal.JO]]
 duty = "Cosmetics: cosmetic trading licence, approval per category by the Food and Drug Administration, sample tests; plan up to 76 days"
 who = "importers of cosmetics"
+goods = ["cosmetics"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["jo.cosmetics.trading_licence", "jo.cosmetics.import_time", "jo.cosmetics.import_cost"]
@@ -1188,6 +1214,7 @@ facts = ["jo.cosmetics.trading_licence", "jo.cosmetics.import_time", "jo.cosmeti
 [[legal.JO]]
 duty = "Import: electrical goods and clothing are tested against mandatory standards; parcels to buyers pay 16% with a minimum per parcel, and the buyer gives a national number"
 who = "importers, and stores that ship parcels from abroad"
+goods = ["electrics", "textiles"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["jo.import.lab_test", "jo.import.parcel_tax", "jo.import.parcel_tax.minimum", "jo.import.parcel_id"]
@@ -1251,6 +1278,7 @@ facts = ["om.privacy.enforced", "om.privacy.fine"]
 [[legal.OM]]
 duty = "Cosmetics: file in the Bayan customs system and a certificate of conformity per shipment. Toys and listed electrical goods: Gulf mark"
 who = "importers of these goods"
+goods = ["cosmetics", "toys", "electrics"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["om.cosmetics.documentation", "om.cosmetics.coc", "gcc.gmark.toys", "gcc.gmark.electrical.list2"]
@@ -1314,6 +1342,7 @@ facts = ["bh.vat.threshold", "bh.vat.nonresident", "bh.vat.rate"]
 [[legal.BH]]
 duty = "Cosmetics: product registration and health ministry approval. Toys and listed electrical goods: Gulf mark"
 who = "importers of these goods"
+goods = ["cosmetics", "toys", "electrics"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["bh.cosmetics.registration", "gcc.gmark.toys", "gcc.gmark.electrical.list2"]
@@ -1370,6 +1399,7 @@ facts = ["ma.privacy.undeclared_fine", "ma.privacy.marketing_consent", "ma.priva
 [[legal.MA]]
 duty = "Toys, low-voltage electrical goods and equipment under electromagnetic rules: Moroccan conformity mark put on by the maker before import"
 who = "importers of these goods"
+goods = ["toys", "electrics", "radio"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["ma.cm_mark.products"]
@@ -1377,6 +1407,7 @@ facts = ["ma.cm_mark.products"]
 [[legal.MA]]
 duty = "Cosmetics: declaration to the medicines agency before importing or selling; a cooperative cannot import"
 who = "makers, importers and sellers under their own brand"
+goods = ["cosmetics"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["ma.cosmetics.declaration", "ma.cosmetics.cooperative_no_import"]
@@ -1433,6 +1464,7 @@ facts = ["br.price.next_to_image", "br.price.payment_discount"]
 [[legal.BR]]
 duty = "Goods regulated by Inmetro (toys, many electrical and children's goods [L]): listing shows pictures of the seal and labels, maker's CPF/CNPJ, brand, model, registration number"
 who = "everyone who lists such goods, own shop included"
+goods = ["toys", "electrics"]
 when = "before_site; sellers' adaptation deadline 2027-01-30, marketplaces 2026-12-31"
 fine = "warning, fine, ban, seizure, destruction; amounts not sourced"
 facts = ["br.inmetro.online.listing", "br.inmetro.online.start", "br.inmetro.online.seller_deadline", "br.inmetro.online.own_shop", "br.inmetro.online.sanctions"]
@@ -1440,6 +1472,7 @@ facts = ["br.inmetro.online.listing", "br.inmetro.online.start", "br.inmetro.onl
 [[legal.BR]]
 duty = "Other product gates. Phones, earbuds, watches, routers: Anatel approval code in the listing. Cosmetics: regularised with Anvisa by brand or importer. Supplements: label with the Anvisa notification number, no health or weight-loss claims"
 who = "sellers of these goods; ask the supplier for the number before listing"
+goods = ["cosmetics", "radio", "supplement"]
 when = "before_order"
 fine = "listing removal; amounts not sourced"
 facts = ["br.anatel.listing_code", "br.cosmetics.regularisation", "br.supplements.label_notice"]
@@ -1517,6 +1550,7 @@ facts = ["za.price.display_draft"]
 [[legal.ZA]]
 duty = "Clothes, textiles, shoes, leather goods: label with country of origin, fibre content and care. Without it neither import nor sale is allowed"
 who = "everyone who sells them; a trap for unlabelled dropshipped clothes, which also pay 45% duty"
+goods = ["textiles"]
 when = "before any sale"
 fine = "not sourced"
 facts = ["za.clothing.label_origin", "za.import.clothing"]
@@ -1524,6 +1558,7 @@ facts = ["za.clothing.label_origin", "za.import.clothing"]
 [[legal.ZA]]
 duty = "Product gates. Mains-powered electrical goods: NRCS letter of authority. Wireless goods: ICASA. Supplements: SAHPRA rules and the disclaimer in adverts. Cosmetics: safety assessment, no health claims"
 who = "importers and sellers of these goods; Takealot asks for the certificate before listing"
+goods = ["cosmetics", "electrics", "radio", "supplement"]
 when = "before_order"
 fine = "supplements: fine or up to 10 years prison; others not sourced"
 facts = ["za.nrcs.loa", "za.takealot.certificates", "za.supplements.disclaimer", "za.cosmetics.safety"]
@@ -1587,6 +1622,7 @@ facts = ["ph.promo.permit", "ph.promo.permit_fee"]
 [[legal.PH]]
 duty = "Cosmetics, toys and childcare articles: FDA License to Operate and a notification for each product"
 who = "importers, traders and distributors; whether a pure reseller needs one is a gap"
+goods = ["cosmetics", "toys"]
 when = "before_order"
 fine = "suspension or cancellation of the authorisation; amounts not sourced"
 facts = ["ph.fda.cosmetics_toys"]
@@ -1650,6 +1686,7 @@ facts = ["id.discount.false", "id.discount.false.fine"]
 [[legal.ID]]
 duty = "Halal certificate for cosmetics and further product types, imports included"
 who = "brands, importers and sellers of these goods; food rules came earlier"
+goods = ["cosmetics"]
 when = "before any sale, since October 2026"
 fine = "warning, fine, withdrawal of goods; amounts not sourced"
 facts = ["id.halal.start", "id.halal.cosmetics"]
@@ -1657,6 +1694,7 @@ facts = ["id.halal.start", "id.halal.cosmetics"]
 [[legal.ID]]
 duty = "Cosmetics: BPOM marketing permit number for each product. Children's toys: national standard SNI"
 who = "everyone who sells them; ask the supplier for number and certificate"
+goods = ["cosmetics", "toys"]
 when = "before_order"
 fine = "cosmetics without permit: up to 12 years prison or a category VI fine"
 facts = ["id.cosmetics.bpom", "id.toys.sni"]
@@ -1720,6 +1758,7 @@ facts = ["pk.privacy.no_law"]
 [[legal.PK]]
 duty = "Cosmetics: rules are being tightened; sell only labelled goods with a named maker and avoid whitening creams [L]. Electronics, toys and supplements: licence lists are a gap, check PSQCA and DRAP first"
 who = "sellers of these goods"
+goods = ["cosmetics"]
 when = "before_order"
 fine = "bill: up to 7 years prison and PKR 10 million, not law when read"
 facts = ["pk.cosmetics.bill_2026"]
@@ -1776,6 +1815,7 @@ facts = ["ng.privacy.fine"]
 [[legal.NG]]
 duty = "Cosmetics: NAFDAC registration of each product before import, advert or sale"
 who = "everyone who sells or advertises them; food and supplements have their own NAFDAC rules [L]"
+goods = ["cosmetics"]
 when = "before_site"
 fine = "person: up to 1 year prison or NGN 800,000; company: NGN 5 million"
 facts = ["ng.cosmetics.nafdac", "ng.cosmetics.nafdac.fine.person", "ng.cosmetics.nafdac.fine.company"]
@@ -1783,6 +1823,7 @@ facts = ["ng.cosmetics.nafdac", "ng.cosmetics.nafdac.fine.person", "ng.cosmetics
 [[legal.NG]]
 duty = "SONCAP: product certificate and SONCAP certificate before SON-regulated goods (electrical goods, toys [L]) leave the country of origin"
 who = "importers; for goods bought in Nigeria ask the importer for a copy"
+goods = ["electrics", "toys"]
 when = "before the goods ship"
 fine = "20% of CIF or NGN 2 million, whichever is higher; possible destruction"
 facts = ["ng.soncap.certificate", "ng.soncap.default"]
@@ -1799,6 +1840,12 @@ facts = ["eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
 duty = "Seller's identity on the site: name, address, e-mail, register number and VAT ID where they exist [L]"
 who = "all"
 when = "before_site"
+facts = []
+
+[[legal.EU]]
+duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [K]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
+who = "sellers based in the EU who buy ads, apps or marketplace services from a firm in another country"
+when = "before the first ad"
 facts = []
 
 [[legal.EU]]
@@ -1876,10 +1923,10 @@ fine = "e-Factura: 1,000 to 2,500 RON per invoice for a sole trade (accounting s
 facts = ["ro.register.form", "ro.pfa.free", "ro.licence.none", "ro.vat.exempt_limit.2027", "ro.invoice.each_delivery", "ro.einvoice.b2c.deadline", "ro.einvoice.pfa", "ro.einvoice.no_cnp", "ro.cod.courier_receipt", "ro.till.not_needed"]
 
 [[legal.RO]]
-duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "ro.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "ro.vat.standard"]
 
 [[legal.RO]]
 duty = "Register as packaging producer and pay per kilo or join a scheme"
@@ -1901,10 +1948,10 @@ fine = "not sourced"
 facts = ["gr.register.before_sale", "gr.register.free", "gr.site.gemi", "gr.vat.exempt_limit", "gr.delivery_note.retail_exempt", "gr.einvoice.b2b.small.start", "gr.pos_link.distance_exempt", "gr.timologio.free"]
 
 [[legal.GR]]
-duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "gr.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "gr.vat.standard"]
 
 [[legal.GR]]
 duty = "Packaging register; a seller from another country needs a representative in Greece"
@@ -1919,10 +1966,10 @@ when = "before_order; VAT at_threshold (15,000 EUR/year)"
 facts = ["pt.activity.start", "pt.activity.free", "pt.vat.exempt_limit"]
 
 [[legal.PT]]
-duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "pt.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "pt.vat.standard"]
 
 [[legal.PT]]
 duty = "Packaging: join a scheme, there is no small-seller limit; a seller from abroad needs a representative"
@@ -1955,10 +2002,10 @@ when = "before_order; VAT at_threshold (26,000 EUR/year)"
 facts = ["be.kbo.fee", "be.vat.exempt_limit.2027", "be.invoice.b2c"]
 
 [[legal.BE]]
-duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "be.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "be.vat.standard"]
 
 [[legal.BE]]
 duty = "Packaging: the 300 kg exemption is gone, declare from the first kilo"
@@ -1991,10 +2038,10 @@ when = "before_order; VAT at_threshold (120,000 SEK/year)"
 facts = ["se.register.free", "se.register.processing", "se.company_register.fee", "se.vat.exempt_limit", "se.till.distance_exempt", "se.records.each_sale"]
 
 [[legal.SE]]
-duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "se.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "se.vat.standard"]
 
 [[legal.SE]]
 duty = "Packaging: register, no exemption for micro sellers; yearly supervision fee"
@@ -2009,10 +2056,10 @@ when = "before_order; VAT at_threshold (2,000,000 CZK/year)"
 facts = ["cz.trade_licence.required", "cz.trade_licence.fee", "cz.register.income_tax_osvc", "cz.register.health_insurer_days", "cz.vat.register_limit", "cz.receipt.on_request"]
 
 [[legal.CZ]]
-duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "cz.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "cz.vat.standard"]
 
 [[legal.CZ]]
 duty = "Packaging: a seller from abroad needs a representative"
@@ -2122,6 +2169,7 @@ facts = ["vn.label.decree37", "vn.label.foreign_maker", "vn.label.vietnamese_sub
 [[legal.VN]]
 duty = "Goods that need a number first: cosmetics (product notification, valid 5 years, filer in Vietnam), supplements (Decree 15/2018 applies while Decree 46/2026 is suspended); toys and many electronics need the CR mark [L]"
 who = "sellers of these goods; ask the importer for the number"
+goods = ["cosmetics", "supplement", "toys", "electrics"]
 when = "before_order"
 fine = "not sourced"
 facts = ["vn.cosmetics.notification", "vn.cosmetics.notification_for_ads", "vn.food.decree_in_force"]
@@ -2199,6 +2247,7 @@ facts = ["th.marketing.optout", "th.marketing.spam_fine"]
 [[legal.TH]]
 duty = "Cosmetics: notification receipt first, Thai label before sale"
 who = "maker or importer files; a reseller is fined too"
+goods = ["cosmetics"]
 when = "before_order"
 fine = "up to THB 20,000 for selling without it"
 facts = ["th.cosmetics.notification", "th.cosmetics.thai_label", "th.cosmetics.sell_fine"]
@@ -2206,6 +2255,7 @@ facts = ["th.cosmetics.notification", "th.cosmetics.thai_label", "th.cosmetics.s
 [[legal.TH]]
 duty = "Food supplements: 13-digit product number on the page, advertising licence before any benefit claim"
 who = "sellers of food and supplements"
+goods = ["supplement", "food"]
 when = "before the first ad"
 fine = "not sourced"
 facts = ["th.supplement.ad_licence"]
@@ -2213,6 +2263,7 @@ facts = ["th.supplement.ad_licence"]
 [[legal.TH]]
 duty = "Electrical goods under a mandatory standard: TISI mark and licence number in the first product picture. Toys: check the mandatory standard too [L]"
 who = "sellers of power banks, power strips, hair dryers, then adapters, fans, wires, helmets"
+goods = ["electrics", "toys"]
 when = "before_order"
 fine = "fines and prison are possible, amounts not sourced"
 facts = ["th.tisi.listing"]
@@ -2311,6 +2362,7 @@ facts = ["my.ads.influencer.start", "my.ads.influencer.brand_proof"]
 [[legal.MY]]
 duty = "Cosmetics: notified with the drug regulator before sale, RM 50 a product, valid 2 years. Supplements: registered product (MAL number) and approved advert (KKLIU number)"
 who = "brand's local company or importer; resellers ask for the numbers"
+goods = ["cosmetics", "supplement"]
 when = "before_order"
 fine = "not sourced"
 facts = ["my.cosmetics.notification", "my.cosmetics.fee", "my.supplement.ad_approval", "my.supplement.ad_number"]
@@ -2318,6 +2370,7 @@ facts = ["my.cosmetics.notification", "my.cosmetics.fee", "my.supplement.ad_appr
 [[legal.MY]]
 duty = "Electrical goods: certificate of approval and ST-SIRIM label before you advertise. Toys: MC mark with number"
 who = "sellers and advertisers of these goods; only importers and makers get the electrical certificate"
+goods = ["electrics", "toys"]
 when = "before_order"
 fine = "toys: company up to RM 250,000 first time; electrical not sourced"
 facts = ["my.electrical.coa", "my.toys.mc_mark", "my.toys.fine"]
@@ -2409,6 +2462,7 @@ facts = ["co.ads.influencer"]
 [[legal.CO]]
 duty = "Goods with a gate: cosmetics NSO, supplements health registration (INVIMA), toys and other goods under technical rules SIC register before sale; phones and electrical goods have their own approval [L]"
 who = "maker or importer; resellers ask for the number"
+goods = ["cosmetics", "supplement", "toys", "electrics", "radio"]
 when = "before_order"
 fine = "not sourced"
 facts = ["co.cosmetics.nso", "co.supplements.registration", "co.technical_rules.register"]
@@ -2500,6 +2554,7 @@ facts = ["cl.privacy.new_law_start", "cl.privacy.new_law_fine"]
 [[legal.CL]]
 duty = "Goods with a gate: cosmetics health registration (ISP), electrical goods SEC certificate; toys label in Spanish and supplements import permit [L]"
 who = "maker or importer; resellers ask for the number"
+goods = ["cosmetics", "electrics", "toys", "supplement"]
 when = "before_order"
 fine = "Mercado Libre paid 7,000 UTM for goods without the SEC seal"
 facts = ["cl.cosmetics.registration", "cl.electrical.authorisation", "cl.electrical.sec_case"]
@@ -2591,6 +2646,7 @@ facts = ["ke.kebs.certificate", "ke.kebs.fee_min", "ke.kebs.no_certificate", "ke
 [[legal.KE]]
 duty = "Goods with a gate: supplements and health products registered with the Pharmacy and Poisons Board, cosmetics to KS 2937, network devices type-approved; toys and electricals KEBS mark [L]"
 who = "maker or importer; resellers ask for the number"
+goods = ["supplement", "medical", "cosmetics", "radio", "toys", "electrics"]
 when = "before_order"
 fine = "not sourced"
 facts = ["ke.health_products.registration", "ke.cosmetics.standard", "ke.electronics.type_approval"]
@@ -2656,6 +2712,7 @@ facts = ["iq.ads.content", "iq.creator.fee.max"]
 [[legal.IQ]]
 duty = "Import: 5% duty on every parcel, no free limit; have the certificate of origin and the invoice verified electronically; get the certificate of conformity for cosmetics, toys, chargers and kitchenware from the inspection firm before loading"
 who = "importers"
+goods = ["cosmetics", "toys", "electrics", "food_contact"]
 when = "before the goods ship"
 fine = "goods held at customs"
 facts = ["iq.import.duty.uniform", "iq.import.parcel.free_limit", "iq.import.e_verification", "iq.import.voc_cosmetics", "iq.import.voc_toys", "iq.import.inspection_min"]
@@ -2733,6 +2790,7 @@ facts = ["dz.sales.decree", "dz.sales.real_discount"]
 [[legal.DZ]]
 duty = "Do not sell medicines, tobacco, alcohol, gambling or copies online. Cosmetics and children's goods need an import authorisation, commercial imports a validated programme: buy from an Algerian importer when you start"
 who = "all; importers for the papers"
+goods = ["cosmetics", "toys"]
 when = "before the goods ship"
 fine = "200,000 to 1,000,000 DZD for banned goods, site closed 1 to 6 months"
 facts = ["dz.consumer.fine.prohibited", "dz.import.cosmetics_auth", "dz.import.toys_auth", "dz.import.ppi", "dz.import.parcel.commercial"]
@@ -2789,6 +2847,7 @@ facts = ["tn.data.inpdp_declaration", "tn.data.fine.max"]
 [[legal.TN]]
 duty = "Import: cosmetics, perfume, underwear and some electrical goods pass a control before entry and must come straight from the factory. Get the maker's invoice, not a wholesaler's, and buy locally for the first test"
 who = "importers"
+goods = ["cosmetics", "electrics"]
 when = "before the goods ship"
 fine = "goods held"
 facts = ["tn.import.prior_control", "tn.import.factory_direct", "tn.import.parcel.free_limit", "tn.import.nonpriority.deposit"]
@@ -2908,6 +2967,7 @@ facts = ["bd.data.act", "bd.data.consent", "bd.data.start_delay"]
 [[legal.BD]]
 duty = "Products: country of origin on the label; BSTI mark for toys, feeding bottles and LED lamps; cosmetics only from a firm with the drug administration's licence; no medicine without a licence"
 who = "importers and dealers"
+goods = ["cosmetics", "toys", "electrics", "food_contact"]
 when = "before the goods ship"
 fine = "up to 50,000 BDT or one year of prison, or both, for missing pack data"
 facts = ["bd.label.origin", "bd.label.fine", "bd.product.bsti_toys", "bd.cosmetics.licence", "bd.import.duty.free_limit"]
@@ -3047,6 +3107,7 @@ facts = ["se.withdrawal_button.start", "se.withdrawal_button.audit", "se.precont
 [[legal.SE]]
 duty = "Electronics: chemicals tax per kilo on computers, phones and white goods. Under 100,000 SEK a year of such sales to Sweden a foreign distance seller owes none; above it, register and price it in"
 who = "distance sellers and importers of electronics"
+goods = ["electrics", "radio"]
 when = "at_threshold (100,000 SEK/year)"
 facts = ["se.chemtax.threshold", "se.chemtax.base_rate"]
 
@@ -3092,10 +3153,10 @@ when = "before_order; VAT at_threshold (55,000 EUR/year gross)"
 facts = ["at.register.free", "at.register.start", "at.vat.exempt_limit", "at.till.online_exempt"]
 
 [[legal.AT]]
-duty = "VAT 20% on every sale to Austria, through OSS once EU cross-border sales pass 10,000 EUR a year. The parcel tax of 2 EUR does not touch a shop below 100 million EUR"
+duty = "VAT 20% on every sale to Austria. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The parcel tax of 2 EUR does not touch a shop below 100 million EUR"
 who = "sellers abroad"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "at.vat.standard", "at.parcel_tax.rate", "at.parcel_tax.threshold"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "at.vat.standard", "at.parcel_tax.rate", "at.parcel_tax.threshold"]
 
 [[legal.AT]]
 duty = "Packaging: contract with a collection system before the first parcel, from the first kilo. Under 1,500 kg a year ask for the flat yearly fee. From abroad: appoint a representative with a notarised mandate, or have an answer in writing from a collection system that the EU pause frees you"
@@ -3135,6 +3196,7 @@ facts = ["at.marketing.optin", "at.marketing.fine.max"]
 [[legal.AT]]
 duty = "Electrical goods and batteries: maker or importer registers in the EDM system before the first sale; from abroad through a representative. Reseller: ask the supplier for proof first"
 who = "sellers of electrical goods or batteries"
+goods = ["electrics", "battery"]
 when = "before_order"
 fine = "not sourced"
 facts = ["at.weee.foreign_rep"]
@@ -3147,10 +3209,10 @@ fine = "not sourced"
 facts = ["ie.name.register", "ie.name.deadline", "ie.name.fee", "ie.vat.exempt_limit"]
 
 [[legal.IE]]
-duty = "VAT 23% on every sale to Ireland, through OSS once EU cross-border sales pass 10,000 EUR a year. A UK shop has no small limit: register, or use IOSS for parcels up to 150 EUR"
+duty = "VAT 23% on every sale to Ireland. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]."
 who = "sellers abroad"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "ie.vat.standard", "ie.vat.exempt_limit"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "ie.vat.standard", "ie.vat.exempt_limit"]
 
 [[legal.IE]]
 duty = "Faulty goods: within 30 days the buyer may take the money back at once, then repair or replacement, for up to 6 years. In the first year you prove the item was fine. Write this into the returns page and plan 1 to 2% of sales for it [L]"
@@ -3189,6 +3251,7 @@ facts = ["ie.packaging.threshold", "ie.packaging.representative", "eu.packaging.
 [[legal.IE]]
 duty = "Electrical goods and batteries: register with the Irish WEEE register before the first sale and show the number at checkout [L]"
 who = "sellers of electrical goods or batteries"
+goods = ["electrics", "battery"]
 when = "before_order"
 fine = "not sourced"
 facts = []
@@ -3201,10 +3264,10 @@ fine = "not sourced"
 facts = ["dk.register.days_before", "dk.vat.exempt_limit"]
 
 [[legal.DK]]
-duty = "VAT 25% on every sale to Denmark, through OSS once EU cross-border sales pass 10,000 EUR a year"
+duty = "VAT 25% on every sale to Denmark. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]."
 who = "sellers abroad"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "dk.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "dk.vat.standard"]
 
 [[legal.DK]]
 duty = "Take the money when the parcel leaves, not at the order: set the gateway to authorise first and capture at fulfilment (Shopify: Payment capture, when the order is fulfilled [L]). A dropship order with a long lead time can lose the authorisation before it ships: ship within 7 days or do not sell it there [L]. Earlier payment only for goods made to order and clearly agreed"
@@ -3249,14 +3312,15 @@ fine = "mail order without the notice: trade stopped for up to 90 days"
 facts = ["hu.register.free", "hu.register.start", "hu.register.notary", "hu.vat.exempt_limit.2027", "hu.invoice.online_report", "hu.receipt.enough_limit", "hu.receipt.report.start"]
 
 [[legal.HU]]
-duty = "VAT 27% on every sale to Hungary, through OSS once EU cross-border sales pass 10,000 EUR a year. Price it in: of 100 HUF only 78.7 are yours"
+duty = "VAT 27% on every sale to Hungary. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. Price it in: of 100 HUF only 78.7 are yours"
 who = "sellers abroad"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "hu.vat.standard"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "hu.vat.standard"]
 
 [[legal.HU]]
 duty = "Mandatory guarantee on listed durable goods: 2 years from 10,000 HUF, 3 years above 250,000 HUF, with a guarantee card above 100,000 HUF. Check each product against the list of 38 groups; appliances, tools, phones, bicycles, furniture, sports gear, electric toys, watches and jewellery are on it. The shop repairs or pays, so ask the supplier for the same period first"
 who = "all who sell such goods to Hungarian consumers"
+goods = ["electrics", "radio"]
 when = "before_order"
 fine = "not sourced; same band as other e-commerce breaches [L]"
 facts = ["hu.guarantee.list", "hu.guarantee.mid", "hu.guarantee.high", "hu.guarantee.card_limit"]
@@ -3304,10 +3368,10 @@ fine = "not sourced"
 facts = ["bg.register.et.fee", "bg.vat.exempt_limit.2027", "bg.shop.no_fiscal_payments", "bg.shop.card_only", "bg.shop.declare_nra"]
 
 [[legal.BG]]
-duty = "VAT 20% on every sale to Bulgaria, through OSS once EU cross-border sales pass 10,000 EUR a year. Prices in euro"
+duty = "VAT 20% on every sale to Bulgaria. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. Prices in euro"
 who = "sellers abroad"
 when = "before_order"
-facts = ["eu.vat.oss_threshold", "bg.vat.standard", "bg.currency.euro"]
+facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "bg.vat.standard", "bg.currency.euro"]
 
 [[legal.BG]]
 duty = "Bulgarian label on every product and Bulgarian shop text and manual [L: manual]. Imported goods: stick the label on before the parcel leaves"
@@ -3396,6 +3460,7 @@ facts = ["sg.ecom.tr76"]
 [[legal.SG]]
 duty = "Electrical and gas goods: check the 33 controlled groups first. On the list: no listing and no test ad before the product has its registration and the SAFETY Mark"
 who = "sellers and advertisers of such goods"
+goods = ["electrics"]
 when = "before the first ad"
 fine = "up to 10,000 SGD or two years in prison for each offence"
 facts = ["sg.safety_mark.categories", "sg.safety_mark.fine.max", "sg.safety_mark.advertising"]
@@ -3403,6 +3468,7 @@ facts = ["sg.safety_mark.categories", "sg.safety_mark.fine.max", "sg.safety_mark
 [[legal.SG]]
 duty = "Cosmetics: notified with HSA before sale through a local company, 13 or 28 SGD a product. Supplements and medicines: read the HSA import rules or leave them out [L]"
 who = "sellers of cosmetics and health goods"
+goods = ["cosmetics", "supplement", "medical"]
 when = "before_order"
 fine = "not sourced"
 facts = ["sg.cosmetics.fee"]
@@ -3489,6 +3555,7 @@ facts = ["pe.marketing.ban", "pe.data.first_contact"]
 [[legal.PE]]
 duty = "Before you buy stock: cosmetics need the health notification NSO for each product, toys a DIGESA permit, phones and radio goods the ministry's homologation, food a DIGESA check, vitamins DIGEMID. Without your own papers buy from a Peruvian importer and keep a copy of the paper"
 who = "importers and dealers of these goods"
+goods = ["cosmetics", "toys", "radio", "food", "supplement"]
 when = "before the goods ship"
 fine = "goods can be seized"
 facts = ["pe.cosmetics.nso", "pe.cosmetics.personal_units", "pe.toys.digesa", "pe.phones.mtc", "pe.food.digesa"]
@@ -3573,6 +3640,7 @@ facts = ["ar.data.register", "ar.marketing.optout", "ar.data.fine.max"]
 [[legal.AR]]
 duty = "Before you buy stock ask the importer for the paper: sworn declaration and QR mark for toys, declaration of conformity for electrical goods, ANMAT notification for cosmetics, and the food registrations for supplements [L]. Keep a copy. No paper, no listing"
 who = "all dealers of these goods; own import needs an authorised firm"
+goods = ["cosmetics", "toys", "electrics", "supplement", "food"]
 when = "before the goods ship"
 fine = "listings are taken down and sale is banned"
 facts = ["ar.toys.declaration", "ar.product.conformity_mark", "ar.electrical.seller_copy", "ar.cosmetics.anmat", "ar.cosmetics.online_ban"]
@@ -3643,6 +3711,7 @@ facts = ["lk.reviews.no_fake", "lk.consumer.misleading", "lk.consumer.fine.compa
 [[legal.LK]]
 duty = "Before you import: register as an importer with customs. Ask for the standards institute's inspection for listed goods (122 items, household electrical goods among them). Cosmetics: sample licence, then registration. Supplements: ask the medicines authority whether they count as borderline goods [L]"
 who = "importers; a dealer asks the importer for the papers"
+goods = ["cosmetics", "electrics", "supplement"]
 when = "before the goods ship"
 fine = "goods held at customs [L]"
 facts = ["lk.import.commercial_registration", "lk.import.slsi_items", "lk.cosmetics.registration"]
@@ -3713,6 +3782,7 @@ facts = ["gh.marketing.consent", "gh.marketing.fine.max"]
 [[legal.GH]]
 duty = "Cosmetics, food and supplements: no listing before the food and drugs authority has registered the product. The importing firm files it itself. Simple way: buy registered goods and ask for the number. Get the authority's yes for the advert too [L]"
 who = "importers, dealers and creators who promote such goods"
+goods = ["cosmetics", "supplement", "food"]
 when = "before the goods ship; before the first post"
 fine = "7,500 to 15,000 penalty units, prison possible"
 facts = ["gh.cosmetics.importer", "gh.fda.creators", "gh.fda.fine.min"]
@@ -3720,6 +3790,7 @@ facts = ["gh.cosmetics.importer", "gh.fda.creators", "gh.fda.fine.min"]
 [[legal.GH]]
 duty = "Electrical goods, toys and other made goods from abroad: get the certificate of conformity before shipping, and plan 20% of the customs value in advance if you have no VAT number"
 who = "importers"
+goods = ["electrics", "toys", "textiles"]
 when = "before the goods ship"
 fine = "goods wait at customs"
 facts = ["gh.import.conformity", "gh.import.upfront_vat", "gh.import.duty.finished"]
@@ -3790,6 +3861,7 @@ facts = ["nz.spam.fine.max"]
 [[legal.NZ]]
 duty = "Test reports before stock: toys for under threes, children's nightwear, sunscreen, cots, lighters, ladders and bicycles meet the mandatory standard. No small strong magnets. New clothing and shoes carry a country of origin label [L]"
 who = "all who import or sell these goods, dropshippers too"
+goods = ["toys", "textiles"]
 when = "before the goods ship"
 fine = "up to 600,000 NZD for a business"
 facts = ["nz.toys.standard", "nz.product.standards", "nz.consumer.fine.company"]
@@ -3797,6 +3869,7 @@ facts = ["nz.toys.standard", "nz.product.standards", "nz.consumer.fine.company"]
 [[legal.NZ]]
 duty = "Electrical goods: declaration of conformity for listed goods and a New Zealand plug. Cosmetics: ingredient list on the pack, no PFAS made or imported after 31 December 2026. Supplements: the words Dietary Supplement, no healing claims, import through a registered food importer"
 who = "importers and dealers"
+goods = ["cosmetics", "electrics", "supplement"]
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["nz.electrical.sdoc", "nz.electrical.plug", "nz.cosmetics.ingredients", "nz.cosmetics.pfas", "nz.supplements.approval", "nz.supplements.importer"]
@@ -3874,6 +3947,7 @@ facts = ["jp.privacy.all_businesses", "jp.privacy.purpose", "jp.privacy.fine.ste
 [[legal.JP]]
 duty = "Before you buy stock: PS mark with the notified firm's name on chargers, power banks and mains goods, and the child mark on toys for under threes. Without the mark do not even list them"
 who = "all sellers of these goods"
+goods = ["electrics", "battery", "toys"]
 when = "before the goods ship"
 fine = "up to one year of prison or JPY 1 million, or both"
 facts = ["jp.electronics.ps_mark", "jp.electronics.fine", "jp.toys.under3", "jp.law.product_safety.domestic_manager"]
@@ -3881,6 +3955,7 @@ facts = ["jp.electronics.ps_mark", "jp.electronics.fine", "jp.toys.under3", "jp.
 [[legal.JP]]
 duty = "Cosmetics: own import needs a marketing licence and a notice per product, so resell goods of a licensed Japanese firm. Food, supplements, tableware and some toys: file the import notice at the quarantine station. Japanese label on all. No claim that a supplement cures or slims"
 who = "importers and dealers"
+goods = ["cosmetics", "supplement", "food", "food_contact"]
 when = "before the goods ship; claims before the first advert"
 fine = "up to six months of prison or JPY 1 million for ignoring an order on claims"
 facts = ["jp.cosmetics.licence", "jp.food.import_notice", "jp.supplements.claims"]
