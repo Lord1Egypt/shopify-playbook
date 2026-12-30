@@ -1,8 +1,12 @@
 """Weeks of the practice store with random trouble (tests/soak.py), and one small case for each thing such a run has found."""
+import multiprocessing
 import os
 import re
+import shutil
 import time
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from playbook.ops import practice
 from playbook.ops.words import WORDS, say
@@ -10,14 +14,25 @@ from tests import soak
 from tests.practice_store import Store
 
 
+def play(seed: int) -> tuple:
+    return soak.play(seed, int(os.environ.get("SOAK_DAYS", 60)))[:2]
+
+
+@unittest.skipUnless(shutil.which("openssl"), "no openssl")
 class Soak(unittest.TestCase):
-    """SOAK=40 python3 -m unittest tests.test_soak: 40 seeds of 60 days. Without it a few short ones, about 20 seconds."""
+    """SOAK=40 python3 -m unittest tests.test_soak.Soak: 40 seeds of 60 days (SOAK_DAYS), about 3 seconds each on 4 cores. Without it a few short ones, 30 seconds at most."""
     def test_weeks_with_trouble(self):
-        n, bad, a = int(os.environ.get("SOAK", 0)), [], time.time()
-        for seed in range(1, n + 1) if n else (3, 8, 21, 26, 37, 50):
-            if n or time.time() - a < 25:
-                bad += soak.play(seed, 60 if n else 32, trouble=0.35 if n else 0.5)[0]
+        n, runs, a = int(os.environ.get("SOAK", 0)), [], time.time()
+        if n:
+            with multiprocessing.get_context("fork").Pool() as pool:
+                runs = pool.map(play, range(1, n + 1), chunksize=1)
+        for seed in () if n else (3, 8, 21, 26, 37, 50):
+            if time.time() - a < 22:
+                runs.append(soak.play(seed, 32, trouble=0.5)[:2])
+        bad = [x for b, _ in runs for x in b]
         self.assertEqual(bad, [], "\n".join(bad))
+        for k in ("signed", "stops", "restarts", "launches"):       # a driver that does nothing finds nothing
+            self.assertGreater(sum(c[k] for _, c in runs), 0, k)
 
 
 class Found(Store):
@@ -97,6 +112,36 @@ class Found(Store):
                      "the other ad platform could not be paused (OSError('x')): do it by hand now", "the Meta ad account is not in normal state (account_status 3): look at Account Quality and billing"):
             for lang in ("ar-EG", "ar", "de", "tr"):
                 self.assertNotRegex(say(line, lang), r"\b(the|is|are|and|it|not)\b", lang)
+
+    def test_a_winner_is_asked_up_to_the_cap_and_not_a_cent_over(self):
+        with self.world() as p:
+            for i, usd in {"120001": 4.0, "120002": 2.99, "170001": 1.2, "190001": 0.0}.items():
+                p.w["ads"][i].update(budget=usd or 1.0, active=bool(usd))
+            p.w["orders"] += [{"id": str(5000000900 + k), "day": "2027-01-1" + str(4 + k % 3), "product": "8000000001", "total": 49.0, "refunded": 0.0, "changed": "2027-01-16", "tracking": {"company": "DHL", "number": f"PRAC90{k}"}, "sent": "2027-01-16"} for k in range(12)]
+            p.w["spend"] += [["2027-01-15", "120000", 12.0]]
+            p.ship()
+        out = self.ops("live", "write")
+        self.assertNotIn("could spend 20.0", out)
+        self.assertIn("Decision", out + self.ops("requests").replace("raise_budget", "Decision"))
+        new = float(re.search(r'"kind": "raise_budget".*?"to": ([\d.]+)', self.ops("requests"))[1])
+        self.assertLessEqual((new + 4 + 2.99 + 1.2) * 1.75, 20)
+        self.assertGreater((new + 0.02 + 4 + 2.99 + 1.2) * 1.75, 20)
+
+    def test_a_line_written_while_the_log_is_read(self):
+        from playbook.ops.guard import Guard
+        a, b = (Guard(self.dir / "ops", clock=self.p.clock, key=b"x", public_key="", store=practice.SHOP) for _ in "ab")
+        a.log("run")
+        read, once = Path.read_bytes, []
+
+        def busy(f):
+            raw = read(f)
+            if f == a.ledger and not once:
+                once.append(1)
+                b.log("run")
+            return raw
+        with mock.patch.object(Path, "read_bytes", busy):
+            self.assertEqual(len(a.entries()), 1)        # it said that lines were lost, and nothing could be raised
+        self.assertEqual(len(a.entries()), 2)
 
     def test_an_ad_whose_product_lost_its_block(self):
         f = self.dir / "products.toml"

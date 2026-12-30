@@ -1,7 +1,7 @@
 """The whole practice store for weeks: a driver that does each day what the runbooks tell a model, random trouble, and what must hold after every step.
 What the platforms really did (world.json) is compared with what the made-up owner signed, not with the log of the code.
 
-  SOAK=20 python3 -m unittest tests.test_soak          # 20 seeds, 60 days each
+  SOAK=40 python3 -m unittest tests.test_soak.Soak     # 40 seeds, 60 days each
   python3 -m tests.soak <seed> [days] [quiet|rich]     # one of them, with its diary
 """
 from __future__ import annotations
@@ -941,7 +941,7 @@ class Soak:
         # each ad by its own rule
         if not blind and not broken and "clock" not in out:
             for i, a in running.items():
-                if a["product"] is None or a["product"] not in w["products"] or i not in self.morning:
+                if a["product"] is None or a["product"] not in w["products"] or i not in self.morning or (i == "190001" and self.hand_end and self.hand_end["day"] == day):
                     continue
                 s, n, be = self.spend(i), self.orders(a["product"]), self.be(a["product"])
                 yesterday = s - self.spend(i, 1)

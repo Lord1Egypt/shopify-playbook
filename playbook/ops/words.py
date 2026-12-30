@@ -263,6 +263,8 @@ REASONS = [(re.compile(a), {"ar": b, "de": c, "tr": d}) for a, b, c, d in (
     (r"(\S+) does not list what is running there \(.*\): single ads there are paused by hand today", r"\1 مش بيقول إيه الشغال عنده: لو إعلان هناك محتاج يقف النهارده، وقفه بإيدك", r"\1 zeigt nicht, was dort läuft: Einzelne Anzeigen dort bitte heute von Hand pausieren", r"\1 orada neyin açık olduğunu göstermiyor: tek tek reklamlar bugün elle durdurulmalı"),
     (r"the other ad platform could not be paused \(.*\): do it by hand now", "منصة الإعلانات التانية ماوقفتش: وقفها بإيدك دلوقتي", "die andere Werbeplattform ließ sich nicht pausieren: Bitte jetzt von Hand ausschalten", "diğer reklam platformu durdurulamadı: lütfen şimdi elle kapatın"),
     (r"the Meta ad account is not in normal state \(account_status (\d+)\): look at Account Quality and billing", r"حساب إعلانات ميتا فيه مشكلة (الحالة \1): بص على جودة الحساب والفواتير", r"das Meta-Werbekonto ist nicht im normalen Zustand (Status \1): Bitte Kontoqualität und Abrechnung ansehen", r"Meta reklam hesabı normal durumda değil (durum \1): hesap kalitesine ve faturalamaya bakın"),
+    (r"\w+ (.+?) FAILED \((.*)\): look at the platform before trying again", r"خطوة على \1 ماكملتش (\2): بص على المنصة قبل ما تتعمل تاني", r"ein Schritt an \1 ist nicht durchgelaufen (\2): erst auf der Plattform nachsehen, dann wiederholen",
+     r"\1 üzerindeki bir adım tamamlanmadı (\2): tekrarlamadan önce platforma bakın"),
     (r"a day could cost more than your limit and its budget could not be lowered", "اليوم كان ممكن يعدي حدك والميزانية مانزلتش",
      "ein Tag könnte mehr kosten als Ihr Limit, und das Budget ließ sich nicht senken",
      "bir gün sınırınızdan fazlasına mal olabilirdi ve bütçesi düşürülemedi"),

@@ -153,25 +153,23 @@ class Guard:
             yield
 
     def entries(self) -> list[dict]:
+        head = self._head()         # before the log: another run may write a line between the two reads, and the log is never behind its head
         if not self.ledger.exists():
-            self._head_ok(0)
+            self._head_ok(0, head)
             return []
-        out, prev = [], "0" * 64
-        self._head_ok(self.ledger.read_bytes().count(b"\n"))
-        text = self.ledger.read_text(encoding="utf-8")
-        lines = text.split("\n")
+        out, prev, raw = [], "0" * 64, self.ledger.read_bytes()
+        self._head_ok(raw.count(b"\n"), head)
+        lines = raw.decode("utf-8", errors="replace").split("\n")
         lines.pop()         # empty, or a line cut off by a crash: it was never acknowledged, log() moves it aside
         for n, line in enumerate(lines, 1):
             try:
                 e = json.loads(line)
             except json.JSONDecodeError:
                 raise Refused(f"audit log unreadable at line {n}: stop and compare with the platform") from None
-            body = {k: v for k, v in e.items() if k != "hash"}
-            if e["prev"] != prev or e["hash"] != self._hash(body):
+            if not isinstance(e, dict) or e.get("prev") != prev or e.get("hash") != self._hash({k: v for k, v in e.items() if k != "hash"}):
                 raise Refused(f"audit log broken at line {n}: stop and compare with the platform")
             prev = e["hash"]
             out.append(e)
-        head = self._head()
         if head and head["count"] and out[head["count"] - 1]["hash"] != head["hash"]:
             raise Refused("audit log does not match its last known state: stop and compare with the platform")
         return out
@@ -184,8 +182,8 @@ class Guard:
         except (ValueError, OSError):
             raise Refused("ledger.head is unreadable: stop and compare the log with the platform") from None
 
-    def _head_ok(self, count: int) -> None:
-        head = self._head()
+    @staticmethod
+    def _head_ok(count: int, head: dict | None) -> None:
         if head and count < head["count"]:
             raise Refused(f"the audit log has {count} lines and had {head['count']}: lines were lost, stop and compare with the platform")
 

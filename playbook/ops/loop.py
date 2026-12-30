@@ -505,7 +505,8 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         room = max(caps["ads_per_day"] - worst_day(numbers(s), guard.policy), 0.0) / guard.policy["platform"]["overspend_factor"] / max(len(raises), 1)
         for ad, be, why in raises:
             # 30% more; an ad far under the pace of a test (0.6 break-evens a day, rb.adtest) goes there in one step, as far as the cap has room for all of them
-            new = round(max(ad.daily_budget * 1.3, min(PACE * be, ad.daily_budget + room)), 2)
+            # rounded down: a cent over the cap is refused every day anew, and the winner waits for nothing
+            new = max(round(ad.daily_budget * 1.3, 2), min(round(PACE * be, 2), math.floor((ad.daily_budget + room) * 100 - 0.01) / 100))
             try:
                 last = guard.last_raise(f"ad:{ad.id}")
             except Refused as exc:
