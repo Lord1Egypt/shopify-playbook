@@ -954,12 +954,19 @@ def _by_hand(what: str | None, why: str | None, dry: bool, most: float | None = 
         raise SystemExit("no store is loaded here. A Shopify store: load its variables (rb.secrets). A shop on another platform: OTHER_ADS=csv and no key of a shop or of Meta, its ad spend in state/other_ads.csv (rb.google)")
     if what is None:
         ads = _by_hand_signed(g)
-        rows = (_money_rows("other_ads.csv") if _no_store() else _open(_parts("read"))._elsewhere(min(x["day"] for x in ads.values()), today)) if ads else []
+        world = None if _no_store() or not ads else _open(_parts("read"))
+        if world:       # what is switched on there, and the products' names
+            world.read()
+        rows = (_money_rows("other_ads.csv") if world is None else world._elsewhere(min(x["day"] for x in ads.values()), today)) if ads else []
         for name, x in ads.items():
             spent, runs = _by_hand_spent(name, x, rows, today)
-            print(f"{name}: signed {x['day']} for {x['to']:.2f} USD a day; its platform spent {spent:.2f} since, {'and spends' if runs else 'nothing yesterday or today'}"
+            print(f"{name}: signed {x['day']} for {x['to']:.2f} USD a day; its platform spent {spent:.2f} since, {'some of it yesterday or today' if runs else 'nothing yesterday or today'}"
                   + (f"; signed end {x['most_total']:.2f} USD" if x.get("most_total") else "") + (f"; last day {x['until']}" if x.get("until") else ""))
-        for x in _by_hand_over(g, lambda _: rows, lang=lang) if ads else ["no ad was switched on by hand"]:
+        if not ads:
+            return print("no ad was switched on by hand")
+        rep = loop.Report()
+        _by_hand_over(g, lambda _: rows, rep, world, lang="en")
+        for x in [*rep.trips, *rep.ahead, *(f"`ops live write` pauses {x.removeprefix('pause_ad ')}" for x in rep.done)]:
             print(x)
         return
     name, _, usd = what.rpartition(",")
