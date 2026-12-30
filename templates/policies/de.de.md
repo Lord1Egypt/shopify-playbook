@@ -17,7 +17,7 @@ NOT IN FACTS (know-how, reviewer confirms): the reviewer should replace the with
 **Widerrufsrecht.** Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Frist beginnt an dem Tag, an dem Sie die Ware erhalten haben.
 **So widerrufen Sie.** Über die Schaltfläche „Vertrag widerrufen“ unter {{withdrawal_url}} oder mit einer eindeutigen Erklärung an {{support_email}} oder {{legal_name}}, {{legal_address}}. Den Eingang bestätigen wir Ihnen per E-Mail. Zur Wahrung der Frist genügt es, dass Sie die Erklärung rechtzeitig absenden.
 **Rücksendung.** Bitte senden Sie die Ware binnen 14 Tagen nach Ihrem Widerruf an {{return_address}}. Bei einem Widerruf tragen Sie die unmittelbaren Kosten der Rücksendung (etwa {{return_shipping_cost}}). Ist die Ware mangelhaft, beschädigt oder falsch, tragen wir sie.
-**Erstattung.** Binnen {{refund_days}} Tagen über dasselbe Zahlungsmittel, einschließlich der Standard-Lieferkosten.
+**Erstattung.** Binnen {{refund_days}} Tagen ab dem Tag, an dem Ihr Widerruf bei uns eingegangen ist, über dasselbe Zahlungsmittel, einschließlich der Standard-Lieferkosten. Wir können die Erstattung verweigern, bis wir die Ware zurückerhalten haben oder Sie uns die Absendung nachgewiesen haben.
 **Kein Widerrufsrecht besteht bei.** {{return_exclusions}}.
 **Gesetzliche Gewährleistung.** Unabhängig vom Widerruf gilt die gesetzliche Gewährleistung von 2 Jahren. Ansprechpartner sind wir als Verkäufer, nicht der Hersteller: {{support_email}}.
 

@@ -519,7 +519,7 @@ use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong
 placeholders = [
   "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
   "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
-  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "refund_start", "reply_deadline",
   "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
   "what_went_wrong",
 ]
@@ -1426,6 +1426,7 @@ refund_amount = "With currency"
 refund_method = "Card, wallet or bank account type, never the full number"
 refund_date = "Date sent"
 refund_reference = "Provider's reference"
+refund_start = "Filled by `ops answer`: from when the refund days run, by the buyer's country"
 refund_expected_by = "Date it should show"
 return_deadline = "Date"
 return_code = "Carrier return code (TR)"

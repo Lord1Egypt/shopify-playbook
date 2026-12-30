@@ -17,7 +17,7 @@ NOT IN FACTS, A LAWYER MUST CONFIRM (know-how): refund deadline and its start; r
 **14 dagen bedenktijd.** Je mag je aankoop binnen 14 dagen na ontvangst herroepen, zonder reden op te geven.
 **Zo doe je dat.** Gebruik de knop "Overeenkomst herroepen" op {{withdrawal_url}} of stuur een duidelijk bericht naar {{support_email}} of {{legal_name}}, {{legal_address}}. We bevestigen de ontvangst per e-mail. Je bent op tijd als je het bericht binnen de bedenktijd verstuurt.
 **Terugsturen.** Stuur het artikel binnen 14 dagen na je herroeping naar {{return_address}}. Bij herroeping betaal je zelf de kosten van het terugsturen (ongeveer {{return_shipping_cost}}). Is het artikel defect, beschadigd of verkeerd geleverd, dan betalen wij.
-**Terugbetaling.** Binnen {{refund_days}} dagen, op dezelfde manier als je hebt betaald, inclusief de standaard verzendkosten.
+**Terugbetaling.** Binnen {{refund_days}} dagen na de dag waarop we je herroeping ontvingen, op dezelfde manier als je hebt betaald, inclusief de standaard verzendkosten. We mogen wachten tot we het artikel of je verzendbewijs hebben.
 **Geen herroepingsrecht bij.** {{return_exclusions}}.
 **Wettelijke garantie.** Los van de bedenktijd heb je recht op een goed product. De wettelijke garantie is minstens 2 jaar. Je kunt daarvoor bij ons als verkoper terecht, niet bij de fabrikant: {{support_email}}.
 

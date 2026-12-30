@@ -34,7 +34,7 @@ class ShopifyError(Exception):
 
 
 TOKEN_ERRORS = {"shop_not_permitted": "the app and the store are not in the same organization", "application_cannot_be_found": "wrong client id",
-                "app_not_installed": "install the app in the store first"}
+                "app_not_installed": "install the app in the store first, or again: rb.token"}
 
 
 def zone(name: str | None) -> dt.tzinfo:
@@ -202,8 +202,8 @@ class Shopify:
         """One order by the number the buyer sees (#1007) or by its long id, with what a reply needs. None when it is not exactly one."""
         n = "".join(str(int(c)) if c.isdecimal() else c for c in number.strip().lstrip("#"))       # Arabic digits too
         q = f"id:{n}" if n.isdigit() and len(n) >= 9 else "name:" + re.sub(r"[^\w-]", "", n)
-        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus displayFulfillmentStatus paymentGatewayNames customer { firstName }
-          currentTotalPriceSet { presentmentMoney { amount currencyCode } } totalRefundedSet { presentmentMoney { amount } } shippingAddress { name countryCodeV2 phone }
+        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus displayFulfillmentStatus paymentGatewayNames tags risk { recommendation } customer { firstName }
+          currentTotalPriceSet { presentmentMoney { amount currencyCode } } totalRefundedSet { presentmentMoney { amount } } shippingAddress { name address1 city zip countryCodeV2 phone }
           lineItems(first: 50) { nodes { title quantity } } refunds(first: 20) { id createdAt totalRefundedSet { presentmentMoney { amount currencyCode } } }
           fulfillments(first: 10) { status createdAt deliveredAt estimatedDeliveryAt trackingInfo(first: 10) { company number url } } } } }""", {"q": q})["orders"]["nodes"]
         same = [o for o in found if q.startswith("id:") or re.sub(r"[^\w-]", "", o["name"]).lower() == q[5:].lower()]

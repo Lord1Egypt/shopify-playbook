@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from playbook import __main__ as cli
-from playbook.ops import ed25519, practice
+from playbook.ops import desk, ed25519, practice
 from playbook.ops.guard import b64, unb64
 
 
@@ -407,6 +407,84 @@ class Weeks(unittest.TestCase):
                 text = "\n".join(x for x in self.ops("live", "write").splitlines() if not x.startswith(("(note)", "(refused)", "PRACTICE")))
                 text = re.sub(r"Practice product \d|Test \d|New idea|USD|TikTok|Google|Meta|Shopify\w*|tiktok|google|https?://\S+|\(.*?\)|\b[0-9a-f]{16}\b", "", text)
                 self.assertEqual(re.findall(r"[A-Za-z]{3,}", text), [], text)
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_the_owner_reads_german_and_turkish(self):
+        """The same for the two languages written in Latin letters: no word that only English has."""
+        english = re.compile(r"\b(the|is|are|of|and|orders?|today|with|days?|your|you|approved|price|paused|spent|supplier|cannot|nothing|pause|store|back|up|it)\b", re.I)
+        for lang in ("de", "tr"):
+            for what in practice.TROUBLE:
+                with self.subTest(lang=lang, what=what):
+                    self.new(5, lang)
+                    for x in self.p.w["cpa"]:
+                        self.p.w["cpa"][x] = 5.0
+                    self.p.next(27)
+                    self.p.ship()
+                    self.p.hit(what)
+                    self.p.next()
+                    text = self.ops("day", "write").split("--- for you")[0].split("--- to the owner")[1]
+                    self.assertEqual(english.findall(re.sub(r"Practice product \d|New idea|\(.*?\)", "", text)), [], text)
+                    self.assertNotRegex(text, r"\d\.\d\d USD")
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_what_the_owner_signs_is_in_their_language(self):
+        self.new(lang="de")
+        self.shop("buy", "8000000001")
+        self.world().hand("190001")
+
+        def signed(*words):
+            return json.loads(unb64(self.ops(*words).split("page: ")[1].split()[0][5:]))
+        got = [signed("refund", "0001,all", "Testbestellung"), signed("by-hand", "google: Matte,3", "erster Test", *self.END)]
+        self.ops("unpublish", "8000000002")
+        got.append(signed("publish", "8000000002"))
+        self.world().hand("8000000003=4.90")
+        got.append(signed("price", "8000000003"))
+        self.ops("live", "write")
+        got.append(json.loads(unb64(self.ops("restart").strip().split(": ")[-1][5:])))
+        self.assertIn("endgültig", got[0]["undo"])
+        for d in got:
+            words = " ".join(str(x) for k, x in d.items() if k in ("reason", "undo", "stop")) + " " + str(d.get("params", {}).get("who", ""))
+            self.assertNotRegex(words, r"\b(the|is|at|any|time|back|person|allowed|price|approved|app of)\b")
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_a_lost_shop_token_is_one_line(self):
+        self.new()
+        self.world().hit("shopify_token")
+        for words in (("handoff",), ("answer", "0001,a@b.co"), ("price", "8000000001")):
+            with self.assertRaisesRegex(SystemExit, "Shopify does not answer as it should.*rb.token"):
+                self.ops(*words)
+        self.assertIn("(note) unread: ShopifyError", self.ops("live", "write"))
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_every_macro_can_be_practised(self):
+        """Delivered and lost parcels, a held order, the promise that ends when the parcel leaves, limits that were never copied."""
+        self.new(11, "de")
+        (self.p.dir / "desk.toml").write_text('store_name = "Shop"\nagent_name = "Mona"\ndispatch_days = 2\ndelivery_days = 5\nrefund_days = 14\nreturn_window_days = 5\nreturn_address = "X 1"\nreview_url = "https://e.x"\n', encoding="utf-8")
+        p = self.world()
+        p.w["cpa"] = {k: 3.0 for k in p.w["cpa"]}
+        p.next(5)
+        self.ops("handoff")
+        ask = lambda n, *more: self.ops("answer", f"{n},buyer{n}@example.com", *more)      # noqa: E731
+        self.assertIn('"held": "Shopify\'s fraud check', ask("0016"))
+        n = next(f"{n:04d}" for n in range(1, 13) if "true today: being_prepared" in ask(f"{n:04d}"))
+        ask(n, "being_prepared", "--sent")
+        self.assertIn("must have left", (self.p.dir / "desk" / "promises.csv").read_text(encoding="utf-8"))
+        self.world().ship(all_=False)
+        self.world().next()
+        self.world().ship(all_=False)
+        self.world().next(3)
+        self.assertTrue([x for x in desk.due(self.p.dir / "desk", self.world().clock().date()) if n in x])
+        self.assertNotIn(n, self.ops("answer", "due"))       # the parcel has left: kept
+        self.world().next(8)
+        seen = "".join(ask(f"{n:04d}") for n in range(1, 19)).split("true today: ")
+        true = {k for x in seen[1:] for k in x.splitlines()[0].split(", ")}
+        self.assertLessEqual({"review_request", "outside_policy", "late_in_transit"}, true)
+        with self.assertRaisesRegex(SystemExit, "what_went_wrong, action_taken"):
+            ask("0001", "review_reply_negative")
+        (self.p.dir / "intake.toml").write_text("total_loss_limit_usd = 1800\nads_per_day_usd = 20\n", encoding="utf-8")
+        out = self.ops("live", "dry")
+        self.assertIn("the owner said total_loss_limit_usd = 1800", out)
+        self.assertNotIn("ads_per_day_usd =", out)
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_practice_and_real_never_mix(self):

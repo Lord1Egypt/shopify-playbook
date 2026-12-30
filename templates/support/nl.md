@@ -76,7 +76,7 @@ Op {{refund_date}} hebben we {{refund_amount}} terugbetaald via {{refund_method}
 ## return_change_of_mind
 Onderwerp: Retour van bestelling {{order_number}}
 Hallo {{customer_name}},
-We hebben je herroeping ontvangen. Stuur het artikel uiterlijk {{return_deadline}} naar {{return_address}} en doe het bestelnummer erbij. De retourkosten zijn in dit geval voor jou. Je krijgt je geld binnen {{refund_days}} dagen terug.
+We hebben je herroeping ontvangen. Stuur het artikel uiterlijk {{return_deadline}} naar {{return_address}} en doe het bestelnummer erbij. De retourkosten zijn in dit geval voor jou. Je krijgt je geld terug binnen {{refund_days}} dagen nadat je herroeping binnen was. We mogen daarmee wachten tot we het artikel of je verzendbewijs hebben.
 {{agent_name}}, {{store_name}}
 
 ## outside_policy

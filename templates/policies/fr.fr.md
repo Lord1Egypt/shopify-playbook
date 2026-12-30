@@ -15,7 +15,7 @@ NOT IN FACTS (know-how, reviewer confirms): refund deadline and start, return po
 ### Droit de rétractation et retours
 **14 jours, sans motif.** Vous pouvez vous rétracter dans les 14 jours suivant la réception. Utilisez le bouton « Se rétracter » sur {{withdrawal_url}} ou écrivez à {{support_email}}. Nous accusons réception par e-mail.
 **Renvoi.** Dans les 14 jours suivant votre rétractation, à l'adresse {{return_address}}. Si vous changez d'avis, les frais de retour (environ {{return_shipping_cost}}) sont à votre charge. Si l'article est défectueux, abîmé ou erroné, ils sont à la nôtre.
-**Remboursement.** Sous {{refund_days}} jours, par le même moyen de paiement, frais de livraison standard compris.
+**Remboursement.** Sous {{refund_days}} jours à compter du jour où nous recevons votre rétractation, par le même moyen de paiement, frais de livraison standard compris. Nous pouvons attendre d'avoir reçu l'article ou votre preuve d'expédition.
 **Pas de droit de rétractation pour.** {{return_exclusions}}.
 **Garantie légale de conformité.** Pendant 2 ans à compter de la livraison, vous pouvez nous demander la réparation, le remplacement ou le remboursement d'un article non conforme : {{support_email}}.
 

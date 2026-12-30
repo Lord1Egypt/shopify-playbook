@@ -20,7 +20,7 @@ NOT IN FACTS, A LAWYER MUST CONFIRM (know-how): refund deadline and its start; r
 **14 zile, fără motiv.** Vă puteți retrage din contract în 14 zile de la primirea produsului, fără să dați o explicație.
 **Cum procedați.** Folosiți butonul „Retragere din contract” de la {{withdrawal_url}} sau trimiteți un mesaj clar la {{support_email}} ori la {{legal_name}}, {{legal_address}}. Confirmăm primirea prin e-mail. Este suficient să trimiteți mesajul înainte de sfârșitul celor 14 zile.
 **Trimiterea produsului.** În 14 zile de când ne-ați anunțat, la {{return_address}}. Dacă v-ați răzgândit, plătiți transportul de retur (aproximativ {{return_shipping_cost}}). Dacă produsul este defect, deteriorat sau greșit, îl plătim noi.
-**Rambursarea.** În {{refund_days}} zile, prin aceeași metodă cu care ați plătit, inclusiv livrarea standard. Dacă ați plătit ramburs, primiți banii prin {{cod_refund_method}}.
+**Rambursarea.** În {{refund_days}} zile de la data la care primim cererea de retragere, prin aceeași metodă cu care ați plătit, inclusiv livrarea standard. Putem aștepta până primim produsul sau dovada expedierii. Dacă ați plătit ramburs, primiți banii prin {{cod_refund_method}}.
 **Nu există drept de retragere pentru.** {{return_exclusions}}.
 **Garanția legală de conformitate.** Indiferent de dreptul de retragere, aveți garanție legală de 2 ani de la livrare. Răspundem noi, vânzătorul, nu producătorul: {{support_email}}.
 

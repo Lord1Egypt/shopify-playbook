@@ -40,8 +40,10 @@ class Desk(unittest.TestCase):
 
     def test_each_day_has_its_macros(self):
         wait = {"damaged_item", "damaged_keep_option", "wrong_item", "return_change_of_mind"}
-        self.assertEqual(true_on(order(shipped=None), "2026-12-21"), {"being_prepared", "address_missing"})        # ordered on a Sunday, two working days
-        self.assertEqual(true_on(order(shipped=None), "2026-12-26"), {"late_before_shipping", "address_missing"})
+        self.assertEqual(true_on(order(shipped=None), "2026-12-21"), {"being_prepared"})        # ordered on a Sunday, two working days
+        self.assertEqual(true_on(order(shipped=None), "2026-12-26"), {"late_before_shipping"})
+        gone = ORDER["shippingAddress"] | {"address1": None}
+        self.assertEqual(true_on(order(shipped=None, shippingAddress=gone), "2026-12-21"), {"address_missing"})       # the same test as hand-off
         self.assertEqual(true_on(order(), "2026-12-24"), wait | {"on_the_way"})
         self.assertEqual(true_on(order(), "2027-01-02"), wait | {"late_in_transit"})
         self.assertEqual(true_on(order(delivered="2026-12-24"), "2026-12-30"), wait | {"review_request"})
@@ -111,6 +113,58 @@ class Desk(unittest.TestCase):
         self.assertIn("20 January 2027", desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2027, 1, 6)), CONF, "en", {})[0])
         o["shippingAddress"]["countryCodeV2"] = "US"
         self.assertIn("7 January 2027", desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2027, 1, 6)), CONF, "en", {})[0])
+
+    def test_the_refund_runs_from_the_notice_in_the_eu(self):
+        o = order(delivered="2026-12-24")
+        f = desk.facts(o, CONF, dt.date(2027, 1, 6))
+        text, _, kept = desk.fill("return_change_of_mind", o, f, CONF, "de", {})
+        self.assertIn("innerhalb von 14 Tagen ab Eingang Ihres Widerrufs", text)
+        self.assertEqual([(str(d), "refund due" in w) for d, w in kept], [("2027-01-20", True), ("2027-01-20", False)])
+        _, _, kept = desk.fill("return_change_of_mind", o, f, CONF, "de", {"withdrawal_day": "2027-01-02"})       # answered four days late
+        self.assertEqual(str(kept[0][0]), "2027-01-16")
+        self.assertEqual(str(desk.fill("return_change_of_mind", o, f, CONF | {"refund_days": 30}, "de", {})[2][0][0]), "2027-01-20")
+        with self.assertRaises(desk.Refused):
+            desk.fill("return_change_of_mind", o, f, CONF, "de", {"withdrawal_day": "2027-01-07"})
+        self.assertIn("14 days of your withdrawal", desk.fill("return_change_of_mind", o, f, CONF, "en", {})[0])
+        for land in ("US", "GB"):
+            o["shippingAddress"]["countryCodeV2"] = land
+            text, _, kept = desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2027, 1, 6)), CONF, "en", {})
+            self.assertIn("14 days of receiving it", text)
+            self.assertEqual(len(kept), 1)
+
+    def test_the_answer_is_due_before_the_new_day(self):
+        o = order(shipped=None)
+        f = desk.facts(o, CONF, dt.date(2027, 1, 20))        # a Wednesday
+        for new in ("2027-01-21", "2027-01-20"):
+            with self.assertRaises(desk.Refused):
+                desk.fill("late_before_shipping", o, f, CONF, "en", {"new_date": new})
+        with self.assertRaisesRegex(desk.Refused, "2027-01-22 is the first"):
+            desk.fill("late_before_shipping", o, f, CONF, "en", {"new_date": "2027-01-21"})
+        for new, answer in (("2027-01-22", "2027-01-21"), ("2027-01-25", "2027-01-22"), ("2027-02-10", "2027-01-25")):
+            text, _, kept = desk.fill("late_before_shipping", o, f, CONF, "en", {"new_date": new})
+            self.assertEqual([str(d) for d, _ in kept], [answer, new])
+            self.assertIn("cancel and refund", kept[0][1])
+        text, _, kept = desk.fill("late_before_shipping", o, f, CONF, "de", {"new_date": "2027-01-25"})       # silence ends no German contract
+        self.assertNotIn("automatisch", text)
+        self.assertIn("silence cancels nothing", kept[0][1])
+
+    def test_a_held_order_gets_no_day(self):
+        look = lambda o, held=None: desk.facts(o, CONF, dt.date(2026, 12, 21), held=held)       # noqa: E731
+        risky = order(shipped=None, risk={"recommendation": "INVESTIGATE"})
+        for key in ("being_prepared", "late_before_shipping", "address_missing"):
+            self.assertIn("fraud check", desk.why_not(key, look(risky)))
+        self.assertIsNone(desk.why_not("being_prepared", look(risky | {"tags": ["checked"]})))
+        self.assertIn("supplier_per_day", desk.why_not("being_prepared", look(order(shipped=None), {"#1007": "the goods of today would pass supplier_per_day (100 USD)"})))
+        self.assertIsNone(desk.why_not("being_prepared", look(order(shipped=None), {"#1007": "the address lacks city"})))       # corrected since
+
+    def test_what_a_person_says_first(self):
+        f = desk.facts(order(), CONF, dt.date(2027, 1, 2))
+        self.assertEqual(desk.needs("late_in_transit", f)[0], "trace")
+        self.assertEqual([bool(desk.needs("review_request", f | {"country": c})) for c in ("DE", "AT", "US")], [True, True, False])
+        o = order(shipped=None)
+        o["shippingAddress"]["name"] = "Buyer 0001"
+        self.assertIn("looks like an address or a code", desk.fill("being_prepared", o, desk.facts(o, CONF, dt.date(2026, 12, 21)), CONF, "de", {})[1][0])
+        self.assertIn("10,00 EUR", desk.fill("damaged_keep_option", order(), f, CONF, "de", {"partial_refund": "10,00 EUR"})[0])
 
     def test_days_of_the_place(self):
         o = order(delivered="2026-12-24")

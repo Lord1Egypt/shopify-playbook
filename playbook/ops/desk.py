@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .. import ROOT
 from .guard import Refused
-from .handoff import CASH
+from .handoff import CASH, lacks
 from .live import zone
 
 MONTHS = {
@@ -26,10 +26,17 @@ WAY = {"en": "your original payment method", "de": "Ihre ursprüngliche Zahlungs
 DESK = {"dispatch_days": 2, "delivery_days": 5, "lost_after_days": 14, "reply_days": 5, "refund_days": 14, "bank_days": 10, "time_zone": "UTC", "free_days": [5, 6]}       # overridden by state/desk.toml
 PUBLISHED = {"promised_date": "dispatch_days", "dispatch_days": "dispatch_days", "expected_by": "delivery_days", "refund_days": "refund_days"}       # a text that promises these needs the store's own number
 EU = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB".split())       # goods back within 14 days of the notice: F:eu.consumer.withdrawal_send_back
-PROMISES = {"late_before_shipping": [("reply_deadline", "no answer: cancel and refund in full"), ("new_date", "the new day: it must have left, unless they cancelled")],
-            "late_in_transit": [("next_update_date", "write again, news or not"), ("lost_date", "not there by now: new parcel or full refund, they choose")], "being_prepared": [("promised_date", "must have left")],
-            "damaged_item": [("ship_by", "replacement or refund, once the photos are there")], "wrong_item": [("ship_by", "the right item must have left")], "refund_done": [("refund_expected_by", "money must have arrived")],
-            "return_change_of_mind": [("return_deadline", "has the parcel come back? The refund runs from then")], "address_missing": [("reply_deadline", "no address: call, or refund and cancel")]}
+BACK_FROM_NOTICE = EU - {"GB"}       # [K] § 357 BGB, article 13 of directive 2011/83: 14 days from the day the withdrawal arrived, and the shop may wait until the goods or the proof of posting are there. UK: from the goods, F:uk.consumer.refund_days
+SILENCE_IS_NO_CANCEL = {"de"}       # [K] a German contract does not end because the buyer says nothing: those texts ask and never threaten to cancel. Have a lawyer check it
+CONSENT = {"DE": "F:de.uwg.b2b.email", "AT": "know-how"}       # a mail that asks for a review is advertising there and needs an earlier yes [K]
+LEAVES = "must have left"       # a promise with these words is kept as soon as the store shows a parcel
+HELD_ANSWER = "A person decides first (rb.support step 8). Until then your own words, without a day and without the reason"
+PROMISES = {"late_before_shipping": [("reply_deadline", "no answer: cancel and refund in full"), ("new_date", f"the new day: it {LEAVES}, unless they cancelled")],
+            "late_in_transit": [("next_update_date", "write again, news or not"), ("lost_date", "not there by now: new parcel or full refund, they choose")], "being_prepared": [("promised_date", LEAVES)],
+            "damaged_item": [("ship_by", "replacement or refund, once the photos are there")], "wrong_item": [("ship_by", "the right item must be on its way")], "refund_done": [("refund_expected_by", "money must have arrived")],
+            "return_change_of_mind": [("refund_due", "refund due, counted from the day the withdrawal arrived. It may wait only until the goods or the proof of posting are there"), ("return_deadline", "has the parcel come back?")], "address_missing": [("reply_deadline", "no address: call, or refund and cancel")]}
+KEEPS = {"late_before_shipping": ("reply_deadline", "no answer: ask once more. The order stands with the new day, silence cancels nothing"),        # for SILENCE_IS_NO_CANCEL
+         "address_missing": ("reply_deadline", "no address: call or write once more. Silence cancels nothing, a refund needs their word")}
 MAY_BE_EMPTY = {"delay_reason", "review_incentive_line"}
 _M = {"presentmentMoney": {"amount": "0", "currencyCode": "USD"}}
 NOBODY = {"name": "", "createdAt": "2000-01-01", "displayFinancialStatus": "", "cancelledAt": None, "currentTotalPriceSet": _M, "totalRefundedSet": _M, "refunds": [], "fulfillments": [], "lineItems": {"nodes": []}}
@@ -53,6 +60,13 @@ def work_days(d: dt.date, n: int, free=(5, 6)) -> dt.date:
     while n > 0:
         d += dt.timedelta(days=1)
         n -= d.weekday() not in free
+    return d
+
+
+def work_day_before(d: dt.date, free=(5, 6)) -> dt.date:
+    d -= dt.timedelta(days=1)
+    while d.weekday() in free:
+        d -= dt.timedelta(days=1)
     return d
 
 
@@ -81,8 +95,18 @@ def same_person(o: dict, sender: str) -> bool:
     return same_phone(sender, o.get("phone")) or same_phone(sender, (o.get("shippingAddress") or {}).get("phone"))
 
 
-def facts(o: dict, desk: dict, today: dt.date, processed: set[str] = frozenset()) -> dict:
-    """What is true about this order today. Dates are dates, money is what the customer paid in."""
+def _held(o: dict, last: dict[str, str]) -> str | None:
+    """Why this order waits: the store's fraud check as it is now, or what the last hand-off said, unless that was the address, which is read anew."""
+    if {"ok", "checked"} & {t.lower() for t in o.get("tags") or []}:
+        return None
+    if (risk := (o.get("risk") or {}).get("recommendation")) in ("CANCEL", "INVESTIGATE"):
+        return f"Shopify's fraud check says {risk.lower()}"
+    why = last.get(o["name"])
+    return None if why and re.match(r"the address lacks|no address|no postcode|no phone|Shopify's fraud|no money", why) else why
+
+
+def facts(o: dict, desk: dict, today: dt.date, processed: set[str] = frozenset(), held: dict[str, str] | None = None) -> dict:
+    """What is true about this order today. Dates are dates, money is what the customer paid in. held: {order: why it waits} of the last hand-off."""
     d = {**DESK, **desk}
     at, free = d["time_zone"], d["free_days"]
     parcels = sorted((f for f in o["fulfillments"] if f["status"] == "SUCCESS"), key=lambda f: (bool(f["deliveredAt"]), f["createdAt"]))       # what is still on the road comes first
@@ -96,6 +120,8 @@ def facts(o: dict, desk: dict, today: dt.date, processed: set[str] = frozenset()
            "items": ", ".join(f"{x['quantity']} x {x['title']}" if x["quantity"] > 1 else x["title"] for x in o["lineItems"]["nodes"]), "total": f"{total:.2f} {code}", "refunded": f"{back:.2f} {code}" if back else None,
            "promised": work_days(ordered, d["dispatch_days"], free), "shipped": shipped, "delivered": delivered, "courier": track.get("company"), "tracking": track.get("number"), "tracking_url": track.get("url"), "parcels": len(parcels),
            "expected_by": day(first.get("estimatedDeliveryAt"), at) or (work_days(shipped, d["delivery_days"], free) if shipped else None), "today": today}
+    if not shipped and not out["cancelled"] and out["paid"] and not out["with_supplier"]:
+        out |= {"held": _held(o, held or {}), "address_lacks": lacks(o.get("shippingAddress") or {}, o.get("phone"), any(CASH.search(g) for g in o.get("paymentGatewayNames") or []))}
     if delivered and "return_window_days" in d:
         out["return_deadline"] = delivered + dt.timedelta(days=d["return_window_days"])
     if last:
@@ -115,6 +141,13 @@ def why_not(key: str, f: dict) -> str | None:
         return "only a part of the order has left: your own words"
     if key in ("damaged_item", "wrong_item", "late_before_shipping") and f["refunded"]:
         return f"{f['refunded']} went back already, so a full refund is not {f['total']}: your own words"
+    held = f.get("held")
+    if held and "fraud" in held and key in ("being_prepared", "late_before_shipping", "address_missing"):
+        return f"held: {held}. {HELD_ANSWER}"
+    if held and key == "being_prepared":
+        return f"held: {held}: no day can be promised before that is settled"
+    if key == "being_prepared" and f.get("address_lacks"):
+        return f"{f['address_lacks']}: address_missing"
     end = f.get("return_deadline")
     return {
         "being_prepared": None if open_ and t <= f["promised"] else "it has left" if not open_ else f"it should have left by {f['promised']}: late_before_shipping",
@@ -124,10 +157,19 @@ def why_not(key: str, f: dict) -> str | None:
         "damaged_item": "nothing has left yet" if open_ else None, "damaged_keep_option": "nothing has left yet" if open_ else None, "wrong_item": "nothing has left yet" if open_ else None,
         "refund_done": None if f.get("last_refund") else "no money went back: `ops refund` first",
         "return_change_of_mind": "it has not left: refund it with `ops refund` instead of a parcel back and forth" if open_ else f"the window ended on {end}: outside_policy" if end and t > end else None,
-        "address_missing": None if open_ and not f["with_supplier"] else "it has left" if not open_ else "the supplier has it already: write there first",
+        "address_missing": "it has left" if not open_ else "the supplier has it already: write there first" if f["with_supplier"] else None if f.get("address_lacks") else "the address is complete as hand-off reads it. The courier says that it is not: --set known=yes",
         "outside_policy": None if end and t > end else f"the window is open until {end}" if end else "no delivery date in the store or no return_window_days in state/desk.toml: nobody can say the window is over",
         "review_request": "not delivered" if not f["delivered"] else "money went back on this order" if f["refunded"] else None if 5 <= (t - f["delivered"]).days <= 21 else f"5 to 7 days after delivery on {f['delivered']}",
     }.get(key, "no such macro") if key not in ("other_address", "review_reply_negative") else ("not tied to the facts of one order: take it from the file") if key == "review_reply_negative" else None
+
+
+def needs(key: str, f: dict) -> tuple[str, str] | None:
+    """(slot, why): something the store cannot know and a person has to say with --set <slot>=yes before this text goes out."""
+    if key == "late_in_transit":
+        return "trace", "the text says that the courier is tracing the parcel. Open that trace first"
+    if key == "review_request" and f["country"] in CONSENT:
+        return "consent", f"a mail that asks for a review counts as advertising in {f['country']} and needs the buyer's earlier yes ({CONSENT[f['country']]}). No such yes: put a card into the parcel instead"
+    return None
 
 
 def keys(lang: str = "en") -> list[str]:
@@ -138,14 +180,19 @@ def fill(key: str, o: dict, f: dict, desk: dict, lang: str, given: dict) -> tupl
     """(text, slots nobody has filled, the promises in it). A slot left open stays visible: such a text must not go out."""
     d, t, l = {**DESK, **desk}, f["today"], lang[:2]
     free = d["free_days"]
-    a = o.get("shippingAddress") or {}
+    a, code = o.get("shippingAddress") or {}, ""
+    came = _a_day("withdrawal_day", given["withdrawal_day"]) if given.get("withdrawal_day") else t
+    if came > t:
+        raise Refused("withdrawal_day: the day it arrived, today or earlier")
+    from_notice = f["country"] in BACK_FROM_NOTICE
     dates = {"promised_date": f["promised"], "ship_date": f["shipped"], "expected_by": f["expected_by"], "next_update_date": work_days(t, 2, free), "reply_deadline": t + dt.timedelta(days=d["reply_days"]), "ship_by": work_days(t, d["dispatch_days"], free),
-             "lost_date": max(f["shipped"] + dt.timedelta(days=d["lost_after_days"]), t + dt.timedelta(days=4)) if f["shipped"] else None, "return_deadline": t + dt.timedelta(days=14) if key == "return_change_of_mind" and f["country"] in EU else f.get("return_deadline")}
+             "lost_date": max(f["shipped"] + dt.timedelta(days=d["lost_after_days"]), t + dt.timedelta(days=4)) if f["shipped"] else None, "return_deadline": came + dt.timedelta(days=14) if key == "return_change_of_mind" and f["country"] in EU else f.get("return_deadline"),
+             "refund_due": came + dt.timedelta(days=min(d["refund_days"], 14)) if from_notice else None}
     first = (o.get("customer") or {}).get("firstName") or (a.get("name") or "").split(" ")[0]
-    v = {"customer_name": (a.get("name") or first) if l == "de" else first, "order_number": f["order"], "order_total": f["total"], "items": f["items"], "product_name": o["lineItems"]["nodes"][0]["title"] if o["lineItems"]["nodes"] else None,
-         "courier_name": f["courier"], "tracking_url": f["tracking_url"] or f["tracking"], "dispatch_days": d["dispatch_days"], "refund_days": d["refund_days"], **{k: d.get(k) for k in ("agent_name", "store_name", "return_address", "review_url")}}
+    v = {"customer_name": (a.get("name") or first) if l == "de" and key != "review_reply_negative" else first, "order_number": f["order"], "order_total": f["total"], "items": f["items"], "product_name": o["lineItems"]["nodes"][0]["title"] if o["lineItems"]["nodes"] else None,
+         "courier_name": f["courier"], "tracking_url": f["tracking_url"] or f["tracking"], "dispatch_days": d["dispatch_days"], "refund_days": d["refund_days"], "refund_start": "of your withdrawal. We may wait until the item or your proof of posting reaches us" if from_notice else "of receiving it", **{k: d.get(k) for k in ("agent_name", "store_name", "return_address", "review_url")}}
     if len(v["customer_name"]) > 40 or re.search(r"[\d/\\:;`@<>{}\[\]]", v["customer_name"]):      # an address or an order to the reader, not a name
-        v["customer_name"] = ""
+        v["customer_name"], code = "", "customer_name (the name in the store looks like an address or a code)"
     if r := f.get("last_refund"):
         dates |= {"refund_date": r["day"], "refund_expected_by": r["day"] + dt.timedelta(days=d["bank_days"])}
         v |= {"refund_amount": r["amount"], "refund_reference": r["reference"], "refund_method": WAY[l]}
@@ -153,14 +200,18 @@ def fill(key: str, o: dict, f: dict, desk: dict, lang: str, given: dict) -> tupl
         raise Refused(f"{', '.join(own)}: the store or state/desk.toml says that, --set is for what they cannot know")
     if (n := given.get("new_date")) and not (re.fullmatch(r"\d{4}-\d\d-\d\d", n) and n > t.isoformat()):
         raise Refused("new_date: a day after today, as 2027-01-14")
+    if n and key == "late_before_shipping":       # the answer is due before the parcel would leave, or goods and money are both gone
+        dates["reply_deadline"] = min(dates["reply_deadline"], work_day_before(_a_day("new_date", n), free))
+        if dates["reply_deadline"] <= t:
+            ok = next(x for x in (t + dt.timedelta(days=k) for k in range(2, 30)) if x.weekday() not in free and work_day_before(x, free) > t)
+            raise Refused(f"new_date: {n} leaves the buyer no day to answer. {ok} is the first that does")
+    if "partial_refund" in given:
+        given = given | {"partial_refund": re.sub(r"^(\d+),(\d\d) ", r"\1.\2 ", given["partial_refund"])}
     if (p := given.get("partial_refund")) and not ((m := re.fullmatch(r"(\d+(?:\.\d\d)?) ([A-Z]{3})", p)) and m[2] == f["total"][-3:] and float(m[1]) < float(f["total"][:-4]) - float((f["refunded"] or "0 XXX")[:-4])):
-        raise Refused(f"partial_refund: as 10.00 {f['total'][-3:]}, and less than what the customer paid")
+        raise Refused(f"partial_refund: as 10.00 {f['total'][-3:]} or 10,00 {f['total'][-3:]}, and less than what the customer paid")
     for k, x in given.items():
         if re.fullmatch(r"\d{4}-\d\d-\d\d", x):
-            try:
-                dates[k] = dt.date.fromisoformat(x)
-            except ValueError:
-                raise Refused(f"{k}={x}: there is no such day") from None
+            dates[k] = _a_day(k, x)
         else:
             v[k] = x
     v |= {k: say(x, lang) for k, x in dates.items() if x}
@@ -173,8 +224,17 @@ def fill(key: str, o: dict, f: dict, desk: dict, lang: str, given: dict) -> tupl
     missing = [k for k in slots if k not in MAY_BE_EMPTY and v.get(k) in (None, "")]
     unsaid = {PUBLISHED[k] for k in slots if k in PUBLISHED and PUBLISHED[k] not in desk}
     missing += [f"{k} (state/desk.toml, as published)" for k in sorted(unsaid)]
+    said = [code if k == "customer_name" and code else k for k in missing]
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: m[0] if m[1] in missing else " ".join(str(v[m[1]]).split()), text)      # one pass: a name with braces in it opens nothing
-    return text, missing, [(dates[slot], what) for slot, what in PROMISES.get(key, []) if dates.get(slot)]
+    keep = [KEEPS[key], *PROMISES[key][1:]] if key in KEEPS and l in SILENCE_IS_NO_CANCEL else PROMISES.get(key, [])
+    return text, said, [(dates[slot], what) for slot, what in keep if dates.get(slot)]
+
+
+def _a_day(k: str, x: str) -> dt.date:
+    try:
+        return dt.date.fromisoformat(x)
+    except ValueError:
+        raise Refused(f"{k}={x}: there is no such day") from None
 
 
 def keep(folder: Path, due: dt.date, order: str, what: str) -> None:

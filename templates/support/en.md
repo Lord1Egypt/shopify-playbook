@@ -80,7 +80,7 @@ We refunded {{refund_amount}} to {{refund_method}} on {{refund_date}}. Reference
 ## return_change_of_mind
 Subject: Returning order {{order_number}}
 Hi {{customer_name}},
-No problem. Send the item back by {{return_deadline}} to {{return_address}} with your order number inside. For a change of mind the return postage is yours; please keep the receipt. We refund you within {{refund_days}} days of receiving it.
+No problem. Send the item back by {{return_deadline}} to {{return_address}} with your order number inside. For a change of mind the return postage is yours; please keep the receipt. We refund you within {{refund_days}} days {{refund_start}}.
 {{agent_name}}, {{store_name}}
 
 ## outside_policy

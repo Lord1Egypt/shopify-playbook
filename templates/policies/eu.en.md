@@ -17,7 +17,7 @@ NOT IN FACTS (know-how, reviewer confirms): refund deadline and its start, refun
 ### Right of withdrawal, returns and refunds
 **14 days, no reason needed.** You can withdraw from your order within 14 days of receiving it. Use the "Withdraw from contract" button at {{withdrawal_url}} or write to {{support_email}}. We confirm receipt by email.
 **Sending it back.** Within 14 days of telling us, to {{return_address}}. You pay the return postage (about {{return_shipping_cost}}) if you changed your mind; we pay it if the item is faulty, damaged or wrong.
-**Refund.** Within {{refund_days}} days, to your original payment method, including our standard delivery charge.
+**Refund.** Within {{refund_days}} days of the day your withdrawal reached us, to your original payment method, including our standard delivery charge. We may wait until the goods or your proof of posting reach us.
 **No withdrawal right for.** {{return_exclusions}}.
 **Legal guarantee.** For at least 2 years from delivery you can ask us, the seller, to repair, replace or refund an item that is not as it should be. Write to {{support_email}} with a photo.
 

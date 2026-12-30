@@ -509,7 +509,7 @@ def _live(mode: str):
                 w.fx, w.platforms = float(e.get("ACCOUNT_TO_USD") or 1) * tax, [(c, float(e.get(f"{c.name.upper()}_TO_USD") or 1) * tax) for c in others]
                 return w.spend_only()
         rep = loop.blind(guard, loop.Report(dry_run=mode != "write"), repr(exc), Half(), dry_run=mode != "write")
-        print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG")))
+        print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG")), *(f"(note) {x}" for x in rep.notes), sep="\n")
         return 1
     if mode == "read":
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
@@ -698,14 +698,14 @@ def _refund(what: str | None, why: str | None, dry: bool):
 
 def _answer(a):
     """One customer question. Prints the facts and the macros that are true today, or one macro filled in. Sends nothing."""
-    from .ops import desk
+    from .ops import desk, handoff
     f, book = STATE / "desk.toml", STATE / "processed.txt"
     conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     folder, today = STATE / "desk", _guard().clock().astimezone(desk.zone(conf.get("time_zone", "UTC"))).date()
     if a.sent and a.sent != "today":
         today = dt.date.fromisoformat(a.sent)       # the dates in the text were counted from that day
     if a.arg == "due":
-        late = desk.due(folder, today)
+        late = _promises(today, _shop)
         return print(*(late or ["no promise to a customer is due"]), sep="\n")
     who, _, sender = (a.arg or "").partition(",")
     if who == "done" and sender:
@@ -713,25 +713,29 @@ def _answer(a):
     if not who or not sender:
         raise SystemExit("ops answer <order number>,<the address or phone the message came from> [macro] [--set slot=text] [--sent] | ops answer due | ops answer done,<order number>")
     o = _shop().find_order(who, lambda o: desk.same_person(o, sender))
+    if not o:       # for you, not for the writer: the text below stays the same for both
+        print(f"for you only: the store has no single order `{who}`. Write the number as the store does, with its zeros or prefix, and try again before you answer")
     if not o or not desk.same_person(o, sender):        # the same words for both: a stranger must not learn which orders exist
         text, open_, _ = desk.fill("other_address", desk.NOBODY, desk.facts(desk.NOBODY, conf, today), conf, desk.language({"customerLocale": None}, a.lang), {})
-        print("STOP: no order with this number was placed from this address. Tell the writer nothing about an order, not even that it exists. Answer in their language (--lang en, de, fr, nl, ro, tr, ar-EG or ar-SA):\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
+        print(("STOP: this order was placed from another address. " if o else "STOP: no such order. ") + "Tell the writer nothing about an order, not even that it exists. Answer in their language (--lang en, de, fr, nl, ro, tr, ar-EG or ar-SA):\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
         return 1
     given = dict(x.partition("=")[::2] for x in a.set or [])
-    facts, lang = desk.facts(o, conf, today, set(book.read_text(encoding="utf-8").split()) if book.exists() else set()), desk.language(o, a.lang)
+    facts, lang = desk.facts(o, conf, today, set(book.read_text(encoding="utf-8").split()) if book.exists() else set(), handoff.held_now(STATE / "handoff", today)), desk.language(o, a.lang)
     facts["supplier_said"] = given.pop("supplier", None) == "not-sent"
     if not a.more:
         fits = {k: desk.why_not(k, facts) for k in desk.keys(lang)}
         print(json.dumps({k: str(v) if isinstance(v, dt.date) else {x: str(y) for x, y in v.items()} if isinstance(v, dict) else v for k, v in facts.items()}, ensure_ascii=False, indent=1))
         if missing := sorted(set(desk.PUBLISHED.values()) - set(conf)):
             print(f"state/desk.toml lacks {', '.join(missing)}: the dates above rest on a built-in guess, and a text that promises one says NOT READY")
-        return print("true today: " + ", ".join(k for k, v in fits.items() if not v and k != "other_address"), *(f"not {k}: {v}" for k, v in fits.items() if v), f"language: {lang}", sep="\n")
+        return print("true today: " + ", ".join(k for k, v in fits.items() if not v and k != "other_address"), *(f"before {k}: {n[1]}: --set {n[0]}=yes" for k, v in fits.items() if not v and (n := desk.needs(k, facts))), *(f"not {k}: {v}" for k, v in fits.items() if v), f"language: {lang}", sep="\n")
     if a.more not in desk.keys(lang):
         raise SystemExit(f"no macro `{a.more}`: {', '.join(desk.keys(lang))}")
     why = desk.why_not(a.more, facts)
-    if why and not (a.more == "late_before_shipping" and given.pop("known", None) == "yes" and not facts["shipped"] and (not facts["with_supplier"] or facts["supplier_said"])):
+    known = given.pop("known", None) == "yes" and a.more in ("late_before_shipping", "address_missing") and not facts["shipped"] and not str(why).startswith("held") and (not facts["with_supplier"] or facts["supplier_said"])
+    if why and not known and a.more != "review_reply_negative":
         raise SystemExit(f"`{a.more}` does not fit {facts['order']}: {why}")
-    given.pop("known", None)
+    if (first := desk.needs(a.more, facts)) and given.pop(first[0], None) != "yes":
+        raise SystemExit(f"NOT READY: {first[1]}. When that is so: --set {first[0]}=yes")
     text, open_, promises = desk.fill(a.more, o, facts, conf, lang, given)
     if open_:
         print(text)
@@ -1031,6 +1035,7 @@ def _other_clients(names: set[str], e, wire: dict) -> list:
 
 def _practice_store(what: str, more: str | None):
     """The made-up world itself: time, trouble, the owner's phone, the truth."""
+    import os
     from .ops.practice import SHOP, TROUBLE, Practice
     p = Practice(ROOT / "state" / "practice")
     if what == "new":
@@ -1040,7 +1045,7 @@ def _practice_store(what: str, more: str | None):
         p.new(int(more or 1))
         for f in (ROOT / "state" / "launch").glob(f"*.{SHOP.removesuffix('.myshopify.com')}.json"):      # what launches made in the store that is gone
             f.unlink()
-        return print(f"practice store ready in {p.dir.relative_to(ROOT)}: 5 products, 5 ads on Meta, TikTok and Google. Now: export PRACTICE=1, `ops practice next`, `ops live read`")
+        return print(f"practice store ready in {p.dir.relative_to(ROOT)}: 5 products, 5 ads on Meta, TikTok and Google. Its owner reads {os.environ.get('OWNER_LANG') or 'ar-EG'} (another one: OWNER_LANG=de before this command). Order 0001 is asked about from buyer0001@example.com. Now: export PRACTICE=1, `ops practice next`, `ops live read`")
     if p.w is None:
         raise SystemExit("no practice store yet: `ops practice new`")
     if what == "next":

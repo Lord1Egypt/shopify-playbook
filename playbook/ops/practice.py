@@ -43,6 +43,25 @@ TROUBLE = {
 }
 
 
+FIRST = "Anna Ben Clara David Emma Felix Greta Hugo Ida Jonas Klara Leon Mila".split()
+LAST = "Weber Schmidt Fischer Wagner Becker Hoffmann Koch Richter Wolf Neumann Braun".split()
+
+
+def buyer(i: str) -> str:
+    """A made-up name for an order, without digits: a name with digits in it reads as a code (desk.py)."""
+    return f"{FIRST[int(i) % len(FIRST)]} {LAST[int(i) % len(LAST)]}"
+
+
+def risk(o: dict) -> dict:
+    return {"recommendation": "INVESTIGATE" if int(o["id"]) % 17 == 0 else "ACCEPT"}
+
+
+def address(o: dict) -> dict:
+    i = int(o["id"])
+    return {"name": buyer(o["id"]), "address1": None if i % 13 == 0 and not o.get("address_fixed") else f"Example Street {i % 90 + 1}", "address2": None, "zip": f"{i % 90000 + 10000}", "city": "Hamburg", "province": None, "provinceCode": None,
+            "countryCodeV2": "DE", "phone": f"+49 000 {o['id'][-7:]}"}
+
+
 def sign(seed: bytes, message: bytes) -> bytes:
     """Ed25519 for the made-up owner. Never for a real one: that key lives on a phone."""
     h = hashlib.sha512(seed).digest()
@@ -170,7 +189,10 @@ class Practice:
         elif what == "disputes":
             w["disputes"] += [{"id": 900 + i, "at": (day - dt.timedelta(days=i % 5)).isoformat()} for i in range(12)]
         elif what == "payout_late":
-            w["payouts"] += [{"id": 700 + i, "at": (day - dt.timedelta(days=9 - i)).isoformat()} for i in range(2)]
+            first = min((dt.date.fromisoformat(o["day"]) for o in w["orders"]), default=None)
+            if first is None or (day - first).days < 5:
+                raise SystemExit("a payout can only be late when something was sold at least five days ago: `ops practice next 5`")
+            w["payouts"] += [{"id": 700 + i, "at": max(day - dt.timedelta(days=9 - i), first).isoformat()} for i in range(2)]      # never owed before the first sale
         elif what == "untagged":
             w["ads"][f"13000{len(w['ads'])}"] = {"on": "meta", "product": None, "budget": 3.0, "active": True, "name": "New idea"}
         elif what == "bad_day":
@@ -228,7 +250,7 @@ class Practice:
         i, day = str(5000000000 + self.w["n"]), self.clock().date().isoformat()
         self.w["orders"].append({"id": i, "day": day, "product": pid, "total": p["price"], "refunded": 0.0, "changed": day})
         self.save()
-        return (f"test order #{i[-4:]} paid: {p['title']}, {p['price']:.2f} {self.w.get('currency', 'USD')}. It counts as an order. Look at it with `ops answer {i[-4:]},buyer{i[-4:]}@example.com`, "
+        return (f"test order #{i[-4:]} paid: {p['title']}, {p['price']:.2f} {self.w.get('currency', 'USD')}. Until its money is back it counts as a sale, afterwards for nothing. Look at it with `ops answer {i[-4:]},buyer{i[-4:]}@example.com`, "
                 f"send it with `ops handoff`, then give the money back: `ops refund {i},all \"test order\"`")
 
     def mend(self) -> None:
@@ -238,6 +260,13 @@ class Practice:
     def held(self, o: dict) -> bool:
         i = int(o["id"])
         return (i % 13 == 0 and not o.get("address_fixed")) or (i % 17 == 0 and not {"ok", "checked"} & set(o.get("tags", []))) or o["refunded"] >= o["total"]
+
+    def _delivered(self, o: dict) -> str | None:
+        """Three to six days on the road; one parcel in nine gets lost, so that `late_in_transit` can be practised too."""
+        if int(o["id"]) % 9 == 0:
+            return None
+        day = dt.date.fromisoformat(o["sent"]) + dt.timedelta(days=3 + int(o["id"]) % 4)
+        return f"{day}T11:00:00Z" if day <= self.clock().date() else None
 
     def ship(self, all_: bool = True) -> int:
         """Every open order handed to the supplier, written down as the runbook asks. all_=False leaves what `ops handoff` would hold."""
@@ -357,18 +386,17 @@ class Practice:
         if "customerLocale" in q:
             seen = lambda x: {"presentmentMoney": {"amount": f"{x:.2f}", "currencyCode": "USD"}}       # noqa: E731
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "email": f"buyer{o['id'][-4:]}@example.com", "phone": None, "customerLocale": "de" if int(o["id"]) % 2 else "en",
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "customer": {"firstName": "Practice"}, "currentTotalPriceSet": seen(o["total"] - o["refunded"]), "totalRefundedSet": seen(o["refunded"]),
-                      "shippingAddress": {"name": f"Practice Buyer {o['id'][-4:]}", "countryCodeV2": "DE", "phone": f"+49 000 {o['id'][-7:]}"}, "lineItems": {"nodes": [{"title": w["products"][o["product"]]["title"], "quantity": 1}]},
+                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "customer": {"firstName": buyer(o["id"]).split()[0]}, "currentTotalPriceSet": seen(o["total"] - o["refunded"]), "totalRefundedSet": seen(o["refunded"]),
+                      "tags": o.get("tags", []), "risk": risk(o), "shippingAddress": address(o), "lineItems": {"nodes": [{"title": w["products"][o["product"]]["title"], "quantity": 1}]},
                       "refunds": [{"id": f"gid://shopify/Refund/6{o['id']}", "createdAt": o["changed"] + "T12:00:00Z", "totalRefundedSet": seen(o["refunded"])}] if o["refunded"] else [],
-                      "fulfillments": [{"status": "SUCCESS", "createdAt": o["sent"] + "T12:00:00Z", "deliveredAt": None, "estimatedDeliveryAt": None, "trackingInfo": [{"url": None, **o["tracking"]}]}] if o.get("tracking") else []}
+                      "fulfillments": [{"status": "SUCCESS", "createdAt": o["sent"] + "T12:00:00Z", "deliveredAt": self._delivered(o), "estimatedDeliveryAt": None, "trackingInfo": [{"url": None, **o["tracking"]}]}] if o.get("tracking") else []}
                      for o in w["orders"] if v["q"] in (f"id:{o['id']}", f"name:{o['id'][-4:]}")]
             return 200, {"data": {"orders": {"nodes": nodes}}}
         if "shippingAddress" in q:        # open orders with their made-up buyers: one in 17 suspicious, one in 13 without a street
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "test": False, "note": None, "tags": o.get("tags", []), "phone": None,
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "paymentGatewayNames": ["shopify_payments"], "risk": {"recommendation": "INVESTIGATE" if int(o["id"]) % 17 == 0 else "ACCEPT"},
+                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "paymentGatewayNames": ["shopify_payments"], "risk": risk(o),
                       "currentTotalPriceSet": money(o["total"] - o["refunded"]), "totalRefundedSet": money(o["refunded"]),
-                      "shippingAddress": {"name": f"Practice Buyer {o['id'][-4:]}", "address1": None if int(o["id"]) % 13 == 0 and not o.get("address_fixed") else f"Example Street {int(o['id']) % 90 + 1}", "address2": None, "zip": f"{int(o['id']) % 90000 + 10000}", "city": "Hamburg",
-                                          "province": None, "provinceCode": None, "countryCodeV2": "DE", "phone": f"+49 000 {o['id'][-7:]}"},
+                      "shippingAddress": address(o),
                       "lineItems": {"pageInfo": {"hasNextPage": False}, "nodes": [{"title": w["products"][o["product"]]["title"], "variantTitle": None, "sku": f"P{o['product'][-2:]}", "quantity": 1, "product": {"id": f"gid://shopify/Product/{o['product']}"},
                                                                                    "variant": {"id": f"gid://shopify/ProductVariant/{o['product']}1"}}]}} for o in w["orders"] if not o.get("tracking")]
             return 200, {"data": {"orders": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": nodes}}}

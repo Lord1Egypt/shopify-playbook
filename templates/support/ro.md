@@ -80,7 +80,7 @@ Pe {{refund_date}} v-am returnat {{refund_amount}} prin {{refund_method}}. Refer
 ## return_change_of_mind
 Subiect: Returul comenzii {{order_number}}
 Bună ziua, {{customer_name}},
-Am primit cererea dumneavoastră de retur. Vă rog să trimiteți produsul până pe {{return_deadline}} la {{return_address}}, cu numărul comenzii în colet. Fiindcă v-ați răzgândit, transportul de retur este plătit de dumneavoastră; păstrați chitanța. Vă returnăm banii în {{refund_days}} zile.
+Am primit cererea dumneavoastră de retur. Vă rog să trimiteți produsul până pe {{return_deadline}} la {{return_address}}, cu numărul comenzii în colet. Fiindcă v-ați răzgândit, transportul de retur este plătit de dumneavoastră; păstrați chitanța. Vă returnăm banii în {{refund_days}} zile de la primirea cererii; putem aștepta până primim produsul sau dovada expedierii.
 {{agent_name}}, {{store_name}}
 
 ## outside_policy

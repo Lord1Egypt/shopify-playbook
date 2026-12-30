@@ -76,7 +76,7 @@ Nous avons remboursé {{refund_amount}} par {{refund_method}} le {{refund_date}}
 ## return_change_of_mind
 Objet : retour de la commande {{order_number}}
 Bonjour {{customer_name}},
-C'est bien noté. Renvoyez l'article avant le {{return_deadline}} à {{return_address}}, avec votre numéro de commande dans le colis. Pour un changement d'avis, les frais de retour sont à votre charge. Le remboursement intervient sous {{refund_days}} jours.
+C'est bien noté. Renvoyez l'article avant le {{return_deadline}} à {{return_address}}, avec votre numéro de commande dans le colis. Pour un changement d'avis, les frais de retour sont à votre charge. Le remboursement intervient sous {{refund_days}} jours à compter de votre rétractation ; nous pouvons attendre d'avoir reçu l'article ou votre preuve d'expédition.
 {{agent_name}}, {{store_name}}
 
 ## outside_policy

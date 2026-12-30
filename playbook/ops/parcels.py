@@ -50,7 +50,7 @@ def wrong(rows: list[dict], sent: dict[str, str] | None = None) -> dict[int, str
         key, num = order_key(r["order"]), bare(r["number"])
         url = urllib.parse.urlsplit(r["url"]) if r["url"] else None
         if not key.isdigit() or len(key) < 9:
-            out[n] = "order must be the long digits of the Shopify order id, not the #1001 name"
+            out[n] = "no single order with this number in the store: write it as the store does (#1007), or the long digits of its Shopify id"
         elif not r["company"]:
             out[n] = "no company"
         elif re.search(r"E\+?\d+$", num) and "." in r["number"] or re.search(r"E\+\d+$", num):
@@ -72,8 +72,21 @@ def wrong(rows: list[dict], sent: dict[str, str] | None = None) -> dict[int, str
     return out
 
 
+def _long_id(shop, r: dict) -> dict:
+    """#1007 -> the long id, when the store has exactly one such order. Anything unclear stays as it is and is refused below."""
+    short = clean(r)["order"]
+    if not re.fullmatch(r"#?[A-Za-z-]*\d{1,8}", short):
+        return r
+    try:
+        o = shop.find_order(short)
+    except Exception:       # no right to read customer data: the long id still works
+        o = None
+    return {**r, "order": o["id"].rsplit("/", 1)[-1]} if o else r
+
+
 def upload(shop, guard: Guard, rows: list[dict], processed: Path, dry_run: bool = False) -> tuple[list[str], list[str]]:
     """(orders done, what was left out and why). Orders that have this very number already are passed over in silence."""
+    rows = [_long_id(shop, r) for r in rows]
     book = processed.with_name("tracking_sent.csv")         # number,order of every parcel this tool wrote
     sent = dict(x.split(",")[:2] for x in book.read_text(encoding="utf-8").split()) if book.exists() else {}
     bad, done, left, seen = wrong(rows, sent), [], [], set()

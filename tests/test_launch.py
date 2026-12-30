@@ -247,6 +247,30 @@ class InTheStore(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "2.57 USD a day have to go first. Or start smaller: 2.42 a day fits"):
             self.go("start")
 
+    def test_a_test_that_is_over_is_not_started_again(self):
+        """The daily loop ended it by its rule. A signature must not buy one more day of the same."""
+        pid = self.on_sale()
+        ad = self.made()["adset"]
+        day = self.p.clock().date().isoformat()
+
+        def history(spent, orders):
+            self.p.w["spend"] = [[day, ad, spent]]
+            self.p.w["orders"] = [{"id": str(5000000900 + n), "day": day, "product": pid, "total": 45.0, "refunded": 0.0, "changed": day} for n in range(orders)]
+            self.p.save()
+        for spent, orders, why in ((60.0, 1, "1 orders for 60.00 USD"), (85.0, 4, "the end was 79.05 USD")):       # break-even 15.81: a clear loser, and one still open after five
+            history(spent, orders)
+            for dry in (True, False):
+                with self.assertRaisesRegex(Refused, "this test is over by the rule.*" + why.split(",")[0]):
+                    self.go("start", dry=dry)
+        self.assertEqual([r for r in cli._guard().waiting()[0] if r["kind"] == "activate_ad"], [])
+        history(85.0, 9)        # a winner that was off for want of goods goes on, and no end is claimed that lies behind it
+        with self.assertRaisesRegex(Refused, "waits for the owner"):
+            self.go("start")
+        self.assertNotIn("stop_after", cli._guard().waiting()[0][0]["params"])
+        history(20.0, 1)        # an open one too, with its end
+        with self.assertRaisesRegex(Refused, "waits for the owner"):
+            self.go("start")
+
     def test_the_test_order_and_the_safety_block(self):
         """rb.launch step 4 in the practice store: one order through the live page, handed on, and its money back."""
         self.go("draft")
