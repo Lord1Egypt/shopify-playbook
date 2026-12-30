@@ -1,0 +1,1332 @@
+[[fact]]
+id = "meta.budget.daily.overspend.flex"
+market = "global"
+claim = "Meta: maximum spend over an average daily budget on one day, wording shown in Ads Manager"
+value = 75
+unit = "percent"
+source_url = "https://www.jonloomer.com/qvt/increased-budget-flexibility/"
+source_type = "secondary"
+quote = "On days when better opportunities are available for you, we may spend up to 75% over your daily budget."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-11"
+notes = "Loomer quotes the ad set message from November 2023. The Marketing API page still says 25% (F:meta.budget.daily.overspend). Plan the card and the cap on 75%."
+
+[[fact]]
+id = "meta.budget.weekly.cap"
+market = "global"
+claim = "Meta: ceiling for a week on a daily budget"
+value = 7
+unit = "x daily budget"
+source_url = "https://www.jonloomer.com/qvt/increased-budget-flexibility/"
+source_type = "secondary"
+quote = "On a weekly basis, we won't spend more than 7 times your daily budget."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-11"
+notes = "A budget raised or lowered mid-week changes the base."
+
+[[fact]]
+id = "meta.budget.daily.overspend.2026"
+market = "global"
+claim = "Second write-up from 2026: 75% applies to some accounts"
+value = 75
+unit = "percent"
+source_url = "https://leadenforce.com/blog/meta-daily-budgets-explained-why-facebook-ads-spend-more-than-expected"
+source_type = "secondary"
+quote = "Meta currently allows some accounts to spend up to 75% above the daily budget on stronger days."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Agency tool blog. \"Some accounts\": read the message in the ad set of the account you use."
+
+[[fact]]
+id = "tiktok.ads.vat.eg"
+market = "EG"
+claim = "TikTok adds Egyptian VAT to ad invoices without a valid tax number pair"
+value = 14
+unit = "percent"
+source_url = "https://ads.tiktok.com/help/article/egypt-vat"
+source_type = "official"
+quote = "14% VAT will be added to your Ad Services purchase invoice"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Add 14% to the TikTok budget unless the owner is VAT registered."
+
+[[fact]]
+id = "tiktok.ads.vat.eg.trn"
+market = "EG"
+claim = "TikTok charges no VAT when both the TRN and the UIN are valid"
+value = "reverse charge"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/egypt-vat"
+source_type = "official"
+quote = "no VAT will be charged to your Ad Services purchase invoice"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The advertiser then declares the VAT. Not a saving for someone below the VAT threshold who has no UIN."
+
+[[fact]]
+id = "nbe.card.online_fx.limit.classic.eg"
+market = "EG"
+claim = "NBE classic credit card: foreign-currency spend while inside Egypt (online ads, Shopify)"
+value = 17500
+unit = "EGP"
+source_url = "https://www.bnok24.com/2026/07/مع-انطلاق-موسم-السفر-حدود-الاستخدام-ال/"
+source_type = "secondary"
+quote = "تبدأ الحدود من ما يعادل 17.5 ألف جنيه للبطاقات الكلاسيكية، وترتفع إلى 130 ألف جنيه للبطاقات البلاتينية"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-11"
+derived = "17.5 thousand EGP in the quote"
+notes = "About 320 USD at F:eg.fx.usd.cbe.2026-12-28. The page does not say per month in this sentence; the other limits there are monthly."
+
+[[fact]]
+id = "nbe.card.online_fx.limit.platinum.eg"
+market = "EG"
+claim = "NBE platinum credit card: foreign-currency spend while inside Egypt"
+value = 130000
+unit = "EGP"
+source_url = "https://www.bnok24.com/2026/07/مع-انطلاق-موسم-السفر-حدود-الاستخدام-ال/"
+source_type = "secondary"
+quote = "تبدأ الحدود من ما يعادل 17.5 ألف جنيه للبطاقات الكلاسيكية، وترتفع إلى 130 ألف جنيه للبطاقات البلاتينية"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-11"
+derived = "130 thousand EGP in the quote"
+notes = "World Elite, Infinity and corporate cards: 200,000 on the same page."
+
+[[fact]]
+id = "banquemisr.card.online_fx.limit.top.eg"
+market = "EG"
+claim = "Banque Misr Signature and World: online foreign-currency purchases inside Egypt"
+value = 150000
+unit = "EGP"
+source_url = "https://www.bnok24.com/2026/07/مع-انطلاق-موسم-السفر-حدود-الاستخدام-ال/"
+source_type = "secondary"
+quote = "تتراوح الحدود بين 10 آلاف جنيه للبطاقات الكلاسيكية، وتصل إلى 150 ألف جنيه لبطاقات سيجنتشر وورلد"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-11"
+derived = "150 thousand EGP in the quote"
+
+[[fact]]
+id = "banquemisr.card.online_fx.limit.business.eg"
+market = "EG"
+claim = "Banque Misr merchant business card: online purchases inside Egypt"
+value = 2250
+unit = "EGP"
+source_url = "https://www.bnok24.com/2026/07/مع-انطلاق-موسم-السفر-حدود-الاستخدام-ال/"
+source_type = "secondary"
+quote = "تبلغ حدود بطاقات التجار “بيزنس” 4500 جنيه للشراء الشهري و2250 جنيهًا للمشتريات الإلكترونية داخل مصر"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-11"
+notes = "Useless for ads. Choose a personal credit card with a high tier."
+
+[[fact]]
+id = "bol.commission.kitchen.high"
+market = "NL"
+claim = "bol: top variable commission, kitchen merchandise"
+value = 12.5
+unit = "percent"
+source_url = "https://partnerplatform.bol.com/en/need-help/finance/commission/"
+source_type = "official"
+quote = "a variable commission between 5% and 12.5%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The only category with figures on the page. The full table is an Excel file linked from it that this fetcher cannot read; open it by hand."
+
+[[fact]]
+id = "bol.commission.fixed.max"
+market = "NL"
+claim = "bol: top fixed commission per item, kitchen merchandise"
+value = 0.95
+unit = "EUR/item"
+source_url = "https://partnerplatform.bol.com/en/need-help/finance/commission/"
+source_type = "official"
+quote = "a fixed commission amount between €0.05 and €0.95"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Excludes 21% VAT for Dutch companies."
+
+[[fact]]
+id = "bol.commission.vat.non_eu"
+market = "NL"
+claim = "bol charges commission without VAT to sellers outside the EU"
+value = "no VAT"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/need-help/finance/commission/"
+source_type = "official"
+quote = "we will charge the commission without VAT"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bol.payout.cycle"
+market = "NL"
+claim = "bol default payout"
+value = "twice a month"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/idp/payout-model"
+source_type = "official"
+quote = "As a new partner of bol, you are typically paid twice a month (since January 1, 2024)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "First working day after the 1st and the 15th. Shopify NL blog still says monthly; bol wins."
+
+[[fact]]
+id = "bol.payout.reserve"
+market = "NL"
+claim = "bol twice-monthly payout: reserve on shipped orders"
+value = 7
+unit = "days"
+source_url = "https://partnerplatform.bol.com/en/idp/payout-model"
+source_type = "official"
+quote = "you will be paid for all shipped orders that were processed at least 7 days before the invoice date"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Money is locked 7 to 23 days after dispatch."
+
+[[fact]]
+id = "bol.kyc.kvk"
+market = "NL"
+claim = "bol: Dutch or Belgian seller needs a trade register number"
+value = "KvK or KBO registration"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/cdp/selling-via-bol-as-nlbe-partner"
+source_type = "official"
+quote = "registered as an online seller with the Netherlands Chamber of Commerce (kvk)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A VAT number and an EAN per item are needed too."
+
+[[fact]]
+id = "bol.kyc.ean"
+market = "NL"
+claim = "bol: every item needs an EAN/GTIN or ISBN"
+value = "EAN required"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/cdp/selling-via-bol-as-nlbe-partner"
+source_type = "official"
+quote = "have a valid EAN/GTIN or ISBN code"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rules out unbranded items without a bought GS1 code."
+
+[[fact]]
+id = "mollie.ideal.fee.nl"
+market = "NL"
+claim = "Mollie: iDEAL | Wero per payment"
+value = 0.32
+unit = "EUR/transaction"
+source_url = "https://hackceleration.com/nl/labs/beste/betaalprovider-webshop"
+source_type = "secondary"
+quote = "iDEAL | Wero € 0,32 per transactie"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Comparison site, 2027 edition. A second page gives a 0.17 to 0.32 range by provider."
+
+[[fact]]
+id = "stripe.ideal.fee.nl"
+market = "NL"
+claim = "Stripe: iDEAL | Wero per payment"
+value = 0.29
+unit = "EUR/transaction"
+source_url = "https://hackceleration.com/nl/labs/beste/betaalprovider-webshop"
+source_type = "secondary"
+quote = "iDEAL | Wero € 0,29"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "pay.ideal.fee.nl"
+market = "NL"
+claim = "Pay. Professional plan: iDEAL | Wero per payment"
+value = 0.19
+unit = "EUR/transaction"
+source_url = "https://hackceleration.com/nl/labs/beste/betaalprovider-webshop"
+source_type = "secondary"
+quote = "Professional € 35 per maand, iDEAL | Wero € 0,19"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Beats Mollie from about 270 payments a month."
+
+[[fact]]
+id = "wero.fee.range.nl"
+market = "NL"
+claim = "Wero fee range across Dutch providers"
+value = "0.17-0.32"
+unit = "EUR/transaction"
+source_url = "https://ioplus.nl/en/posts/pay-by-bank-the-cheaper-alternative-to-ideal-and-wero"
+source_type = "secondary"
+quote = "Wero fees range from €0.17 to €0.32, depending on the provider"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-06"
+
+[[fact]]
+id = "kvk.sole-trader.fee.nl"
+market = "NL"
+claim = "KvK registration of a sole trader, one time"
+value = 85.15
+unit = "EUR"
+source_url = "https://www.kvk.nl/inschrijven/inschrijfvergoeding/"
+source_type = "government"
+quote = "een eenmalige inschrijfvergoeding van € 85,15"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Adjusted every January; copy read is from November 2026, so 2027 will be a little higher."
+
+[[fact]]
+id = "nl.packaging.threshold"
+market = "NL"
+claim = "Dutch packaging return: threshold to declare and pay"
+value = 50000
+unit = "kg/year"
+source_url = "https://www.verpact.nl/sites/default/files/2026-09/vrp_ppwr_micro_ondernemingen_03.pdf"
+source_type = "official"
+quote = "De aangiftedrempel van 50.000 kilo verpakkingen per jaar in Nederland blijft voorlopig gelden."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "A small shop pays nothing now, but must keep a calculation that proves it is under."
+
+[[fact]]
+id = "nl.packaging.threshold.end"
+market = "NL"
+claim = "Dutch packaging threshold ends with the producer register"
+value = "expected 2028-2029"
+unit = "text"
+source_url = "https://www.verpact.nl/sites/default/files/2026-09/vrp_ppwr_micro_ondernemingen_03.pdf"
+source_type = "official"
+quote = "Deze Nederlandse drempel verdwijnt uiterlijk zodra je voor het eerst aan het producentenregister rapporteert."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "Register expected before Q2 2028, first report a year later."
+
+[[fact]]
+id = "nl.packaging.sup.no_threshold"
+market = "NL"
+claim = "Single-use plastic and deposit packaging has no threshold"
+value = "no threshold"
+unit = "text"
+source_url = "https://www.verpact.nl/sites/default/files/2026-09/vrp_ppwr_micro_ondernemingen_03.pdf"
+source_type = "official"
+quote = "Dan geldt er geen drempel."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "Register with Verpact and pay from the first item."
+
+[[fact]]
+id = "postnl.parcel.250.nl"
+market = "NL"
+claim = "PostNL business parcel inside the Netherlands, 100-250 a year, 2027"
+value = 7.4
+unit = "EUR/parcel"
+source_url = "https://www.postnl.nl/zakelijketarieven2027"
+source_type = "official"
+quote = "€ 7,40"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2027"
+notes = "Table row. Ex VAT is not stated in the answer read; check before use."
+
+[[fact]]
+id = "postnl.parcel.2500.nl"
+market = "NL"
+claim = "PostNL business parcel, 1,000-2,500 a year, 2027"
+value = 7.0
+unit = "EUR/parcel"
+source_url = "https://www.postnl.nl/zakelijketarieven2027"
+source_type = "official"
+quote = "€ 7,00"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2027"
+
+[[fact]]
+id = "postnl.parcel.10000.nl"
+market = "NL"
+claim = "PostNL business parcel, 5,000-10,000 a year, 2027"
+value = 6.65
+unit = "EUR/parcel"
+source_url = "https://www.postnl.nl/zakelijketarieven2027"
+source_type = "official"
+quote = "€ 6,65"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2027"
+
+[[fact]]
+id = "postnl.letterbox.500.nl"
+market = "NL"
+claim = "PostNL letterbox parcel, cheapest option, under 500 a year, 2027"
+value = 3.74
+unit = "EUR/parcel"
+source_url = "https://www.postnl.nl/zakelijketarieven2027"
+source_type = "official"
+quote = "€ 3,74"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2027"
+notes = "Half the parcel price: choose products that fit a letterbox for NL."
+
+[[fact]]
+id = "postnl.letterbox.5000.nl"
+market = "NL"
+claim = "PostNL letterbox parcel, cheapest option, 2,500-5,000 a year, 2027"
+value = 3.3
+unit = "EUR/parcel"
+source_url = "https://www.postnl.nl/zakelijketarieven2027"
+source_type = "official"
+quote = "€ 3,30"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2027"
+
+[[fact]]
+id = "nl.dropship.liability"
+market = "NL"
+claim = "Dutch government: a dropshipper stays liable for the product"
+value = "seller liable"
+unit = "text"
+source_url = "https://ondernemersplein.overheid.nl/producten-dropshippen/"
+source_type = "government"
+quote = "U blijft wel verantwoordelijk en aansprakelijk voor de producten die u verkoopt."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigbuy.ecommerce-pack.api"
+market = "EU"
+claim = "BigBuy: the pack with API, feed and dropshipping is the Ecommerce Pack"
+value = "Ecommerce Pack"
+unit = "text"
+source_url = "https://bigbuy.eu/en/wholesaler-packs.html"
+source_type = "vendor"
+quote = "includes API, CSV/XML and access to the dropshipping service."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Prices are not on the page text."
+
+[[fact]]
+id = "bigbuy.catalogue.free"
+market = "EU"
+claim = "BigBuy: free sign-up to look at the catalogue"
+value = "free"
+unit = "text"
+source_url = "https://bigbuy.eu/en/wholesaler-packs.html"
+source_type = "vendor"
+quote = "You can register for free on BigBuy to check the catalogue"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Check stock and dealer prices before paying for a pack."
+
+[[fact]]
+id = "dropxl.monthly"
+market = "EU"
+claim = "DropXL (vidaXL dropshipping) subscription"
+value = 30
+unit = "EUR/month"
+source_url = "https://ecommerce-platforms.com/articles/dropxl-review"
+source_type = "secondary"
+quote = "there's only one flat subscription price: €30/month"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+notes = "PayPal only, per the review."
+
+[[fact]]
+id = "dropxl.discount"
+market = "EU"
+claim = "DropXL discount off its own retail price"
+value = "12-20"
+unit = "percent"
+source_url = "https://ecommerce-platforms.com/articles/dropxl-review"
+source_type = "secondary"
+quote = "discounts ranging from 12% to 20%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+notes = "This is the whole gross margin when you match vidaXL prices. Too thin for paid ads."
+
+[[fact]]
+id = "dropxl.delivery.days"
+market = "EU"
+claim = "DropXL delivery time"
+value = "5-14"
+unit = "days"
+source_url = "https://ecommerce-platforms.com/articles/dropxl-review"
+source_type = "secondary"
+quote = "most products arrive within 5-14 days, depending on the location."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+
+[[fact]]
+id = "matterhorn.delivery.complaint"
+market = "EU"
+claim = "Matterhorn (Polish fashion wholesaler) Shopify app: buyer complaint on delay"
+value = "6 weeks"
+unit = "text"
+source_url = "https://apps.shopify.com/matterhorn-wholesale"
+source_type = "vendor"
+quote = "My last order took 6 week to get to my customer after she placed it."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rated 1.2 from 18 reviews on the same page. Avoid for dropshipping."
+
+[[fact]]
+id = "matterhorn.app.fee"
+market = "EU"
+claim = "Matterhorn app: no subscription"
+value = "free"
+unit = "text"
+source_url = "https://apps.shopify.com/matterhorn-wholesale"
+source_type = "vendor"
+quote = "pay only for the ordered goods and their delivery."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ankorstore.terms.free"
+market = "EU"
+claim = "Ankorstore: deferred payment for shops without a fee"
+value = "30 and 60 days"
+unit = "text"
+source_url = "https://my.ankorstore.com/newmodel/en"
+source_type = "official"
+quote = "30- and 60-day payments remain free."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Trade credit can fund a first stock order."
+
+[[fact]]
+id = "ankorstore.terms.brand-set"
+market = "EU"
+claim = "Ankorstore: minimum order is now set by each brand"
+value = "brand sets it"
+unit = "text"
+source_url = "https://my.ankorstore.com/newmodel/en"
+source_type = "official"
+quote = "You now define your own commercial conditions and settings"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Any fixed 100 EUR minimum seen elsewhere is out of date."
+
+[[fact]]
+id = "faire.eu.dropshipping"
+market = "EU"
+claim = "Faire Europe: no dropshipping to your customers"
+value = "not offered"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/18524831904667"
+source_type = "official"
+quote = "Faire does not offer drop shipping to customers of Retailers."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Stock model only."
+
+[[fact]]
+id = "faire.eu.marketplaces"
+market = "EU"
+claim = "Faire Europe: goods may not be resold on Amazon, eBay, Etsy or Poshmark without approval"
+value = "restricted"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/18524831904667"
+source_type = "official"
+quote = "You agree to not fulfil orders on third party websites unless they are approved by Faire."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Your own shop is allowed."
+
+[[fact]]
+id = "faire.eu.who"
+market = "EU"
+claim = "Faire Europe: buyer must have a store ready for business"
+value = "online or physical store"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/18524831904667"
+source_type = "official"
+quote = "Retailers must have an online, brick and mortar or pop-up store that is open and ready for business"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.eu.importer"
+market = "EU"
+claim = "Faire Europe: the retailer is importer of record"
+value = "retailer is importer"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/18524831904667"
+source_type = "official"
+quote = "you are acting as the importer of record for any such products purchased."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Buy only from brands inside the EU to avoid duty and the responsible-person duty."
+
+[[fact]]
+id = "aramex.plan.individual.eg"
+market = "EG"
+claim = "Aramex Egypt Classic plan accepts individuals and unregistered businesses"
+value = "individual accepted"
+unit = "text"
+source_url = "https://www.aramex.com/eg/ar/our-plans"
+source_type = "official"
+quote = "مناسبة للعملاء الأفراد والشركات غير المسجلة رسمياً"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Free to register. The page gives no price, COD fee or payout time; ask before the first COD order."
+
+[[fact]]
+id = "aramex.plan.business.eg"
+market = "EG"
+claim = "Aramex Egypt Business account needs a registered company"
+value = "registered company required"
+unit = "text"
+source_url = "https://www.aramex.com/eg/ar/our-plans"
+source_type = "official"
+quote = "يُشترط أن تكون مالكًا لشركة مسجلة قانونيًا بشكل رسمي"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bosta.cashout.under100.eg"
+market = "EG"
+claim = "Bosta COD cash-out for a shop under 100 orders a month"
+value = "weekly, Wednesday"
+unit = "text"
+source_url = "https://bosta.freshdesk.com/en/support/solutions/articles/36000339388-your-e-wallet-cash-out-transfers"
+source_type = "official"
+quote = "For orders less than 100 per month, cash-out transfers happen once a week, every Wednesday."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Help article is internally inconsistent (another tier says 10-300 orders = twice a week) and undated; the Shopify app page advertises next-day transfers. Plan cash on weekly."
+
+[[fact]]
+id = "bosta.cashout.301-1000.eg"
+market = "EG"
+claim = "Bosta COD cash-out at 301 to 1,000 orders a month"
+value = "3 times a week"
+unit = "text"
+source_url = "https://bosta.freshdesk.com/en/support/solutions/articles/36000339388-your-e-wallet-cash-out-transfers"
+source_type = "official"
+quote = "cash-out transfers happen three times a week, every Sunday, Tuesday, and Thursday."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated help article."
+
+[[fact]]
+id = "expresscairo.flat.cairo.eg"
+market = "EG"
+claim = "Express Cairo flat parcel price inside Cairo"
+value = 30
+unit = "EGP/order"
+source_url = "https://projectsegy.com/shipping-companies/"
+source_type = "secondary"
+quote = "الشحن الصابت داخل القاهرة هو 30 جنية بالاضافة الى سعر 60 جنية للمحافظات."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-02-24"
+notes = "Directory site, last updated February 2026, before mid-2026 price rises. Governorates 60. COD and return fees not given."
+
+[[fact]]
+id = "fedex.domestic.1kg.eg"
+market = "EG"
+claim = "FedEx Egypt domestic first kg, Cairo and Alexandria"
+value = 75
+unit = "EGP/order"
+source_url = "https://projectsegy.com/shipping-companies/"
+source_type = "secondary"
+quote = "سعر شحن الكيلو الاول فى المحافظتين 75 جنية"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-02-24"
+notes = "Directory site; other governorates 112 for the first kg on the same page."
+
+[[fact]]
+id = "eg.tax_file.home_address"
+market = "EG"
+claim = "Egyptian Tax Authority: an online seller may open the tax file at the home address"
+value = "home address accepted"
+unit = "text"
+source_url = "https://almalnews.com/1095221/«الضرائب»-توضح-كيفية-فتح-ملف-ضريبي-لمزاولي/"
+source_type = "secondary"
+quote = "بعنوان الإقامة مع تقديم صورة عقد الايجار أو التمليك"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-10-04"
+notes = "Statement of the authority from October 2021; the article also asks for a recent utility bill and does not mention a commercial register. Confirm on 16395."
+
+[[fact]]
+id = "eg.simplified_tax.ereceipt"
+market = "EG"
+claim = "Egypt simplified small-business tax: e-invoice and e-receipt duty"
+value = "required to benefit"
+unit = "text"
+source_url = "https://almaal.org/simplified-tax-system-small-business-egypt-2026"
+source_type = "secondary"
+quote = "الالتزام بمنظومتي الفاتورة الإلكترونية والإيصال الإلكتروني شرط أساسي للاستفادة من نظام المحاسبة المبسط"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-10"
+notes = "Consumer sales fall under the e-receipt. The low 0.4% to 1.5% rates are lost without it."
+
+[[fact]]
+id = "khamsat.commission"
+market = "global"
+claim = "Khamsat commission on the seller"
+value = 20
+unit = "percent"
+source_url = "https://support.khamsat.com/category/sellers"
+source_type = "official"
+quote = "يتقاضى الموقع عمولة بنسبة 20% من الأرباح التي يحققها البائع أو ما يعادل 1$ لكل خدمة بقيمة 5$"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "khamsat.hold.days"
+market = "global"
+claim = "Khamsat holds earnings before withdrawal"
+value = 14
+unit = "working days"
+source_url = "https://support.khamsat.com/category/sellers"
+source_type = "official"
+quote = "مدة التعليق هي 14يوم عمل"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Nearly three calendar weeks."
+
+[[fact]]
+id = "upwork.fee.range"
+market = "global"
+claim = "Upwork freelancer service fee per contract"
+value = "0-15"
+unit = "percent"
+source_url = "https://www.elevatepay.co/blog/upwork-fees-egypt"
+source_type = "secondary"
+quote = "anywhere from 0 to 15%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-01"
+notes = "Set per contract when the proposal is sent. Upwork own pricing page refused the fetch."
+
+[[fact]]
+id = "upwork.withdraw.local-bank.eg"
+market = "EG"
+claim = "Upwork withdrawal to an Egyptian bank in EGP"
+value = 0.99
+unit = "USD/withdrawal"
+source_url = "https://www.elevatepay.co/blog/upwork-fees-egypt"
+source_type = "secondary"
+quote = "Direct to Local Bank in Egyptian pounds costs $0.99."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-01"
+notes = "About 4 business days. The blog estimates a 1-2% exchange markup on top; it sells a competing account."
+
+[[fact]]
+id = "upwork.withdraw.wire.eg"
+market = "EG"
+claim = "Upwork withdrawal by direct US bank transfer for Egypt"
+value = 2.99
+unit = "USD/withdrawal"
+source_url = "https://www.elevatepay.co/blog/upwork-fees-egypt"
+source_type = "secondary"
+quote = "Upwork charges freelancers in Egypt with a non-US tax address $2.99 for each Direct to U.S. Bank withdrawal."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-01"
+
+[[fact]]
+id = "fiverr.share"
+market = "global"
+claim = "Fiverr: what the seller keeps"
+value = 80
+unit = "percent"
+source_url = "https://help.fiverr.com/hc/en-us/articles/34069565843985"
+source_type = "official"
+quote = "freelancers receive 80% of the client's cleared payment."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fiverr.hold.days"
+market = "global"
+claim = "Fiverr clearing period before withdrawal"
+value = 14
+unit = "days"
+source_url = "https://help.fiverr.com/hc/en-us/articles/34069565843985"
+source_type = "official"
+quote = "Funds are subject to a 14-day clearing period before they become available for withdrawal."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fiverr.withdraw.payoneer"
+market = "global"
+claim = "Fiverr withdrawal routes"
+value = "PayPal, bank via Payoneer, Payoneer"
+unit = "text"
+source_url = "https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods"
+source_type = "official"
+quote = "PayPal, bank transfer via Payoneer, a Payoneer account, or the Fiverr Revenue Card"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fees on the same page: PayPal 0 (minimum 1 USD), bank through Payoneer 1 USD (minimum 20), Payoneer account 3 USD (minimum 10). The card was discontinued in 2022."
+
+[[fact]]
+id = "redbubble.fee.standard"
+market = "global"
+claim = "Redbubble platform fee, Standard tier"
+value = 50
+unit = "percent of earnings"
+source_url = "https://help.redbubble.com/hc/en-us/articles/50959494599060-How-does-the-platform-fee-get-calculated"
+source_type = "official"
+quote = "Standard artists are charged a 50% platform fee on monthly earnings."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Halves the royalty. The tier page says placement goes by originality, file quality and tagging, not sales volume, so mass-uploaded designs land here."
+
+[[fact]]
+id = "redbubble.fee.premium"
+market = "global"
+claim = "Redbubble platform fee, Premium tier"
+value = 20
+unit = "percent of earnings"
+source_url = "https://help.redbubble.com/hc/en-us/articles/50959494599060-How-does-the-platform-fee-get-calculated"
+source_type = "official"
+quote = "Premium artists are charged a 20% platform fee on monthly earnings."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "redbubble.fee.cap"
+market = "global"
+claim = "Redbubble platform fee ceiling per payment period"
+value = 150
+unit = "USD/month"
+source_url = "https://help.redbubble.com/hc/en-us/articles/50959494599060-How-does-the-platform-fee-get-calculated"
+source_type = "official"
+quote = "Your total platform fees will never exceed $150/150€/£150 in any payment period."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.freelance.ecommerce.scope"
+market = "SA"
+claim = "Salla: the Saudi freelance document covers e-commerce and independent work only"
+value = "e-commerce covered"
+unit = "text"
+source_url = "https://help.salla.sa/article/الفرق-بين-وثيقة-العمل-الحر-والسجل-التجاري-للمتاجر/mhrpn4kbq412pw2uuckli9la"
+source_type = "vendor"
+quote = "مخصصة للتجارة الإلكترونية والأعمال المستقلة فقط"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-09"
+notes = "Salla does not mention reselling of physical goods. No hiring, no physical store."
+
+[[fact]]
+id = "sa.freelance.activity_match"
+market = "SA"
+claim = "Salla rejects a store whose freelance activity does not match the goods"
+value = "must match"
+unit = "text"
+source_url = "https://help.salla.sa/article/وثيقة-العمل-الحر-متجر-الكتروني/snh3csfajwinb54myr7kp7nh"
+source_type = "vendor"
+quote = "اختيار نشاط مهني في الوثيقة لا يطابق نوع المنتجات المباعة قد يتسبب في رفض الطلب."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-09"
+
+[[fact]]
+id = "google.cpc.search.ecom.tr.2026"
+market = "TR"
+claim = "Google search click price, e-commerce, Turkey"
+value = 4.2
+unit = "TRY/click"
+source_url = "https://braverytechnology.com/tr/google-ads-istatistikleri/"
+source_type = "secondary"
+quote = "4,20 TL"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-11"
+notes = "Agency article with no named dataset; national average 5,20 TL, Istanbul e-commerce 6,10 TL. About 0.08 USD at F:tr.fx.usd.2026-12-25. Use as a floor, not a plan."
+
+[[fact]]
+id = "shopify.basic.monthly.eur"
+market = "EU"
+claim = "Shopify Basic, monthly billing, euro price"
+value = 32
+unit = "EUR/month"
+source_url = "https://shopify.com/ie/pricing"
+source_type = "official"
+quote = "€32/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Price table row on the Irish page. The Dutch page served USD to this fetcher, so the Dutch amount is assumed equal."
+
+[[fact]]
+id = "shopify.basic.yearly.eur"
+market = "EU"
+claim = "Shopify Basic, yearly billing, euro price"
+value = 24
+unit = "EUR/month"
+source_url = "https://shopify.com/ie/pricing"
+source_type = "official"
+quote = "€24/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Price table row on the Irish page. The Dutch page served USD to this fetcher, so the Dutch amount is assumed equal."
+
+[[fact]]
+id = "shopify.grow.monthly.eur"
+market = "EU"
+claim = "Shopify Grow, monthly billing, euro price"
+value = 92
+unit = "EUR/month"
+source_url = "https://shopify.com/ie/pricing"
+source_type = "official"
+quote = "€92/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Price table row on the Irish page. The Dutch page served USD to this fetcher, so the Dutch amount is assumed equal."
+
+[[fact]]
+id = "shopify.advanced.monthly.eur"
+market = "EU"
+claim = "Shopify Advanced, monthly billing, euro price"
+value = 384
+unit = "EUR/month"
+source_url = "https://shopify.com/ie/pricing"
+source_type = "official"
+quote = "€384/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Price table row on the Irish page. The Dutch page served USD to this fetcher, so the Dutch amount is assumed equal."
+
+[[fact]]
+id = "shopify.payments.card.basic.ie"
+market = "IE"
+claim = "Shopify Payments Ireland: online card rate on Basic"
+value = 2
+unit = "percent + 0.25 EUR"
+source_url = "https://shopify.com/ie/pricing"
+source_type = "official"
+quote = "2% + €0.25"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Excluding VAT. Dutch card and iDEAL rates were not readable."
+
+[[fact]]
+id = "shopify.ideal.refund.nl"
+market = "NL"
+claim = "Shopify Payments keeps the iDEAL fee on a refund"
+value = "fee not refunded"
+unit = "text"
+source_url = "https://help.shopify.com/manual/payments/shopify-payments/ideal"
+source_type = "official"
+quote = "you aren't refunded the processing fee charged to you by Shopify Payments."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigbuy.ecommerce-pack.monthly"
+market = "EU"
+claim = "BigBuy Ecommerce Pack (API, feed, dropshipping), monthly billing"
+value = 89
+unit = "EUR/month"
+source_url = "https://dodropshipping.com/bigbuy-pricing-plans/"
+source_type = "secondary"
+quote = "€89 per month"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-05"
+notes = "Yearly billing 74.17 a month on the same page."
+
+[[fact]]
+id = "bigbuy.marketplace-pack.monthly"
+market = "EU"
+claim = "BigBuy Marketplaces Pack, monthly billing"
+value = 119
+unit = "EUR/month"
+source_url = "https://dodropshipping.com/bigbuy-pricing-plans/"
+source_type = "secondary"
+quote = "€119 per month"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-05"
+
+[[fact]]
+id = "bigbuy.setup.fee"
+market = "EU"
+claim = "BigBuy one-time set-up fee for every pack"
+value = 89
+unit = "EUR"
+source_url = "https://dodropshipping.com/bigbuy-pricing-plans/"
+source_type = "secondary"
+quote = "€89"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-05"
+notes = "First month of dropshipping therefore costs 178 EUR before one sale. The text of the B2B pack: no monthly fee, set-up fee only."
+
+[[fact]]
+id = "bigbuy.dispatch.hours"
+market = "EU"
+claim = "BigBuy preparation time for most products"
+value = "24-48"
+unit = "hours"
+source_url = "https://www.bigbuy.eu/en/shipment-and-delivery.html"
+source_type = "vendor"
+quote = "The preparation time for most of the products is 24/48."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor claim. Delivery days by country are not printed."
+
+[[fact]]
+id = "bigbuy.returns.not_faulty"
+market = "EU"
+claim = "BigBuy gives no refund for goods that are not faulty"
+value = "no refund"
+unit = "text"
+source_url = "https://www.bigbuy.eu/en/guarantee.html"
+source_type = "vendor"
+quote = "No refund will be made for products returned to BigBuy that are not faulty or whose incident description is not real."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumers keep the 14-day right (F:eu.consumer.withdrawal_days), so the shop pays for every change of mind. Budget it as a full loss of cost price or resell the item yourself."
+
+[[fact]]
+id = "bigbuy.claim.days"
+market = "EU"
+claim = "BigBuy: days to open a claim for damage or missing goods"
+value = 5
+unit = "days"
+source_url = "https://www.bigbuy.eu/en/guarantee.html"
+source_type = "vendor"
+quote = "The distributor has 5 calendar days to check and process this incident."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For dropshipping the page gives the end customer 48 hours to tell you."
+
+[[fact]]
+id = "sync2fashion.starter.monthly"
+market = "EU"
+claim = "Sync2Fashion (Italian branded fashion dropshipping) Starter"
+value = 90
+unit = "USD/month"
+source_url = "https://apps.shopify.com/sync2fashion-1"
+source_type = "vendor"
+quote = "$90 / month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Goods and shipping are extra. 4.3 stars from 34 reviews; a reviewer calls shipping excessive. Check brand resale rights and invoices before listing."
+
+[[fact]]
+id = "bol.epr.seller_pays"
+market = "NL"
+claim = "bol: the seller bears any packaging-duty cost bol has to pay"
+value = "seller pays"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/nadp/this-changes-next-quarter-in-our-terms-and-conditions-may-2026"
+source_type = "official"
+quote = "such amounts and costs shall be borne in full by the Professional Seller."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-04"
+notes = "In force 4 June 2026; proof of EPR compliance can be asked for."
+
+[[fact]]
+id = "bol.fee.change.notice"
+market = "NL"
+claim = "bol: notice before a commission change"
+value = 7
+unit = "days"
+source_url = "https://partnerplatform.bol.com/en/nadp/this-changes-next-quarter-in-our-terms-and-conditions-may-2026"
+source_type = "official"
+quote = "seven (7) days prior to the entry into force."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-04"
+notes = "Up to twice a year. Keep 2 points of margin spare; that buffer is know-how."
+
+[[fact]]
+id = "dhl.parcel.start.nl"
+market = "NL"
+claim = "DHL parcel inside the Netherlands, starting price"
+value = 5.45
+unit = "EUR/parcel"
+source_url = "https://www.shopify.com/nl/blog/postnl-vs-dhl"
+source_type = "secondary"
+quote = "De tarieven voor DHL variëren van €3,70 voor een brievenbuspakket en een standaardpakket start bij €5,45 binnen Nederland."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-11-16"
+notes = "Cheaper than PostNL (F:postnl.parcel.250.nl). Article from November 2025, so expect a rise in 2027."
+
+[[fact]]
+id = "postnl.letterbox.max_size.nl"
+market = "NL"
+claim = "PostNL letterbox parcel size limits"
+value = "38 x 26.5 x 3.2 cm"
+unit = "text"
+source_url = "https://www.myparcel.nl/app/uploads/myparcel-vervoerdersspecificaties-2026-nl.pdf"
+source_type = "vendor"
+quote = "Afmeting: 14 x 9 cm tot 38 x 26,5 x 3,2 cm"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Same maximum for DHL For You."
+
+[[fact]]
+id = "postnl.letterbox.oversize.fee.nl"
+market = "NL"
+claim = "MyParcel surcharge for a PostNL letterbox parcel that is too big or heavy"
+value = 4.5
+unit = "EUR/parcel"
+source_url = "https://www.myparcel.nl/app/uploads/myparcel-vervoerdersspecificaties-2026-nl.pdf"
+source_type = "vendor"
+quote = "+ € 4,50"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+
+[[fact]]
+id = "orderchamp.buyers"
+market = "EU"
+claim = "Orderchamp sells to businesses only"
+value = "business customers only"
+unit = "text"
+source_url = "https://europeanpurpose.com/tool/orderchamp"
+source_type = "secondary"
+quote = "All offers are for business customers only"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-04"
+
+[[fact]]
+id = "khamsat.withdraw.paypal.min"
+market = "EG"
+claim = "Khamsat withdrawal to PayPal, minimum"
+value = 25
+unit = "USD"
+source_url = "https://tech.amwaly.com/blog/247440/%D8%B3%D8%AD%D8%A8-%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%AE%D9%85%D8%B3%D8%A7%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%83%D8%A7%D9%85-%D8%B7%D9%84%D8%A8-%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC"
+source_type = "secondary"
+quote = "باي بال يبدأ من 25 دولار"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "Then PayPal to an Egyptian bank costs F:paypal.withdraw.bank.eg."
+
+[[fact]]
+id = "khamsat.withdraw.bank.min"
+market = "EG"
+claim = "Khamsat bank transfer to Egypt, minimum"
+value = 250
+unit = "USD"
+source_url = "https://tech.amwaly.com/blog/247440/%D8%B3%D8%AD%D8%A8-%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%AE%D9%85%D8%B3%D8%A7%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%83%D8%A7%D9%85-%D8%B7%D9%84%D8%A8-%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC"
+source_type = "secondary"
+quote = "الحوالة البنكية متاحة في مصر، وحدها الأدنى 250 دولار قابلة للسحب."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "Up to 14 working days per the article."
+
+[[fact]]
+id = "amazon.kdp.payout.eg"
+market = "EG"
+claim = "Amazon KDP pays royalties to an Egyptian bank account"
+value = "direct deposit in EGP"
+unit = "text"
+source_url = "https://grey.co/blog/how-to-receive-amazon-payments-in-egypt"
+source_type = "secondary"
+quote = "Direct deposit in EGP to an Egyptian bank from most marketplaces"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "The KDP country table (kdp.amazon.com help GJD7DFFX6X88AK46) was read and lists Egypt with EGP for Amazon.com, UK, EU, Canada, Japan, Australia; the fetcher would not copy the row, hence this quote. Zero-capital print-on-demand route: notebooks, planners, books."
+
+[[fact]]
+id = "amazon.kdp.royalty.paperback"
+market = "global"
+claim = "Amazon KDP paperback royalty rate"
+value = "50 or 60"
+unit = "percent of list price"
+source_url = "https://kdp.amazon.com/en_US/help/topic/G201834330"
+source_type = "official"
+quote = "KDP now offers both a 50% or 60% royalty rate on paperbacks"
+accessed = 2026-12-30
+confidence = "high"
+notes = "60% from a list price of 9.99 USD on Amazon.com, 50% below. Printing cost comes off after."
+
+[[fact]]
+id = "amazon.kdp.example.333p"
+market = "US"
+claim = "KDP example: royalty on a 333-page black-ink book at 15 USD"
+value = 4.0
+unit = "USD/book"
+source_url = "https://kdp.amazon.com/en_US/help/topic/G201834330"
+source_type = "official"
+quote = "(0.60 x $15) - $5.00 = $4.00"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.associates.payout.eg"
+market = "EG"
+claim = "Amazon.com affiliate commissions cannot be transferred to an Egyptian bank"
+value = "no bank transfer"
+unit = "text"
+source_url = "https://grey.co/blog/how-to-receive-amazon-payments-in-egypt"
+source_type = "secondary"
+quote = "Egypt isn’t on that list, so an Egyptian bank account can’t receive Associates commissions by transfer."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "Gift card from 10 USD or cheque from 100 USD per the same page."
+
+[[fact]]
+id = "cartona.buyers.eg"
+market = "EG"
+claim = "Cartona (Egyptian wholesale app) is aimed at food shops, restaurants, kiosks and cafes"
+value = "food and grocery trade"
+unit = "text"
+source_url = "https://apps.apple.com/app/id1481935260"
+source_type = "vendor"
+quote = "لو صاحب ماركت أو مطعم أو كشك او كافيه"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Not a source for a home seller of gadgets or fashion."
+
+[[fact]]
+id = "eg.commercial_register.home_address"
+market = "EG"
+claim = "Egypt commercial register: a home address is accepted if the activity is allowed there"
+value = "home address possible"
+unit = "text"
+source_url = "https://invest.albanknote.com/extracting-commercial-register"
+source_type = "secondary"
+quote = "العنوان السكنى بيتكتب زى ما هو، لكن النشاط لازم يكون مسموح فى العنوان ده"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "The chamber of commerce certificate of practice decides it."
+
+[[fact]]
+id = "eg.commercial_register.portal_fee"
+market = "EG"
+claim = "Egypt commercial register: electronic portal fee"
+value = 20
+unit = "EGP"
+source_url = "https://invest.albanknote.com/extracting-commercial-register"
+source_type = "secondary"
+quote = "رسوم البوابة الإلكترونية بقيمة 20.00 جنيه."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "Stamps of 14.50 on top; the main fee depends on declared capital and the chamber fee is not published there."
+
+[[fact]]
+id = "eg.commercial_register.docs.sole"
+market = "EG"
+claim = "Egypt commercial register for a sole trader: chamber certificate of practice needed first"
+value = "ID, chamber certificate, tax card"
+unit = "text"
+source_url = "https://invest.albanknote.com/extracting-commercial-register"
+source_type = "secondary"
+quote = "شهادة مزاولة التجارة من الغرفة التجارية."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "The page asks for the tax card too; order of steps inferred from the list: tax card, chamber certificate, register."
+
+[[fact]]
+id = "sa.commercial_register.continuous"
+market = "SA"
+claim = "Saudi executive rules: continuous organised trade for profit needs a commercial register"
+value = "register required"
+unit = "text"
+source_url = "https://www.qoyod.com/blog/online-stores/%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A-%D9%84%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A/"
+source_type = "secondary"
+quote = "أي نشاط تجاري يُمارس بشكل مستمر ومنظم بهدف الربح"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "Quoted by an accounting vendor. Conflicts with pages that accept a freelance document for some e-commerce (F:sa.freelance.some_activities)."
+
+[[fact]]
+id = "sa.freelance.some_activities"
+market = "SA"
+claim = "Saudi freelance document replaces the register for some e-commerce activities only"
+value = "some activities"
+unit = "text"
+source_url = "https://almaal.org/saudi-online-store-requirements"
+source_type = "secondary"
+quote = "إمكانية ممارسة بعض أنشطة التجارة الإلكترونية بوثيقة العمل الحر بدل السجل التجاري"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-04"
+notes = "Store authentication accepts it (F:sa.store.auth.requirement), noon refuses it (F:noon.freelance.sa). For regular resale of goods plan on the register."
+
+[[fact]]
+id = "meta.ads.vat.eg.2019"
+market = "EG"
+claim = "Meta announced a tax on ads for Egyptian advertisers without a VAT number"
+value = 18
+unit = "percent"
+source_url = "https://enterpriseam.com/egypt/?p=598100"
+source_type = "secondary"
+quote = "Egypt-based advertisers without a valid VAT identification number will be charged an increased 18% rate"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2019-05-14"
+notes = "May 2019, older than the current rules; another 2019 article disputes it. It shows a surcharge is likely, not its size. Plan 14% (F:eg.vat.rate) and read the first invoice."
+
+[[gap]]
+question = "Does Meta add Egyptian VAT to ad invoices in 2026, and at what rate"
+tried = "Four searches in English and Arabic: only 2019 reports (18% without a VAT number, disputed) and the TikTok page came up; Meta help pages are not in the index. Read Billing in Ads Manager after the first charge. Also covers the Meta half of the Arabic gap in ads.toml; the TikTok half is closed by F:tiktok.ads.vat.eg."
+
+[[gap]]
+question = "Meta 75% daily flexibility on an official page, and whether it applies to every account"
+tried = "The developer page (.md version) failed at its site today and round 1 read 25% there; no Business Help Center page appears in search. Two write-ups quote the Ads Manager text with 75%."
+
+[[gap]]
+question = "Egypt courier price lists with COD fee, refused-parcel fee and documents for individuals: Mylerz, R2S, ShipBlu, J&T, Bosta"
+tried = "Two eGrow articles, projectsegy, albanknote (26 Dec 2026) and Aramex plans read: no COD or return fee anywhere, albanknote says companies do not publish prices. Ask three couriers by phone with the monthly parcel count."
+
+[[gap]]
+question = "Egypt: sole-trader commercial register main fee and chamber of commerce fee in EGP"
+tried = "albanknote and almaal pages of 2026 say it varies with declared capital and give no amount."
+
+[[gap]]
+question = "Online wholesale open to individuals in Egypt for non-food goods"
+tried = "Cartona app page targets food trade; search for the others returned investment news and foreign apps. Market visits (Attaba, Mousky) remain the route."
+
+[[gap]]
+question = "bol commission by category"
+tried = "The commission page table is empty to this fetcher and the linked Commission_EN.xlsx comes back as binary. Download it by hand from partnerplatform.bol.com/en/idp/commission."
+
+[[gap]]
+question = "iDEAL | Wero rate inside Shopify Payments Netherlands, and Dutch card rates"
+tried = "shopify.com/nl/prijzen served USD prices without iDEAL; the help page gives no rate. It shows in the admin after activation."
+
+[[gap]]
+question = "Orderchamp minimum order and terms; EDC Wholesale, Griffati and Ankorstore minimums"
+tried = "Orderchamp review says none is public; EDC and Griffati own pages did not come up; Ankorstore leaves it to each brand."
+
+[[gap]]
+question = "Mostaql commission and withdrawal routes"
+tried = "mostaql.com/p/fees failed at its site; almaal guide of December 2026 gives no official rate."
+
+[[gap]]
+question = "Merch on Demand by Amazon and Spreadshirt or TeePublic: payout to Egypt"
+tried = "Two searches: no official country list came up. KDP is confirmed instead."
+
+[[gap]]
+question = "Meta CPM Morocco and Turkey, Google click price Turkey with a named sample"
+tried = "Adapty (45 countries), searchlab, Adapte Dijital and Bravery read: none gives a Turkish or Moroccan figure with a sample. The Bravery Google figure is recorded as low confidence."
+

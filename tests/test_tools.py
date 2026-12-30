@@ -27,6 +27,14 @@ class Stock(unittest.TestCase):
     def test_nothing_sells_means_lot(self):
         self.assertEqual(stock.best_price(1000, 30, 0.1, 2, 12, holding_week=0.2, salvage=4)["advice"], "sell the lot now")
 
+    def test_offer_against_retail(self):
+        kw = dict(cost_per_sale=7, fee_pct=0.161, holding_week=0.0187)
+        r = stock.compare_offer(4000, 26, 50, 1.8, 13, offer=5, **kw)
+        need = r["weekly_sales_needed_to_beat_the_offer"]
+        self.assertAlmostEqual(stock.best_price(4000, 26, need, 1.8, 13, **kw)["cash_from_retail"], 20000, delta=150)
+        self.assertGreater(r["offer_today"], r["one_by_one"]["cash_from_retail"])       # nobody promised to buy the rest
+        self.assertIn("keep", r["best_on_these_inputs"]["plan"])
+
     def test_elasticity(self):
         self.assertAlmostEqual(stock.fitted_elasticity(30, 40, 24, 62.5), 2.0)
 
@@ -68,7 +76,7 @@ class Sources(unittest.TestCase):
 
 class Calibrate(unittest.TestCase):
     def orders(self, tmp, n=200, cod=False):
-        cols = ["Name", "Email", "Financial Status", "Currency", "Total", "Cancelled at", "Refunded Amount", "Payment Method", "Lineitem name"]
+        cols = ["Name", "Email", "Financial Status", "Currency", "Total", "Cancelled at", "Refunded Amount", "Payment Method", "Lineitem name", "Lineitem quantity", "Created at", "Taxes"]
         path = Path(tmp) / "orders.csv"
         with open(path, "w", newline="") as fh:
             w = csv.DictWriter(fh, cols)
@@ -77,8 +85,9 @@ class Calibrate(unittest.TestCase):
                 bad = i % 2 == 0
                 w.writerow({"Name": f"#{i}", "Email": "someone@example.com", "Financial Status": "voided" if cod and bad else "paid", "Currency": "EGP" if cod else "USD", "Total": "1,000.00" if cod else "50.00",
                             "Cancelled at": "2027-01-01" if cod and bad else "", "Refunded Amount": "10" if i % 10 == 1 else "0",
-                            "Payment Method": "Cash on Delivery (COD)" if cod else "Shopify Payments", "Lineitem name": "a"})
-                w.writerow({"Name": f"#{i}", "Lineitem name": "b"})         # second product of the same order
+                            "Payment Method": "Cash on Delivery (COD)" if cod else "Shopify Payments", "Lineitem name": "a",
+                            "Lineitem quantity": 1, "Created at": "2026-11-01 10:00:00 +0200", "Taxes": "4.00"})
+                w.writerow({"Name": f"#{i}", "Lineitem name": "b", "Lineitem quantity": 1})         # second product of the same order
         return calibrate.read_orders(path)
 
     def test_cod(self):
@@ -89,6 +98,28 @@ class Calibrate(unittest.TestCase):
         c = calibrate.scenario.build("EG", "cod_stock", r["override"])
         self.assertAlmostEqual(c.order.price, 20.0, places=1)
         self.assertAlmostEqual(c.unit.delivered, 0.5, delta=0.05)
+
+    def test_parcels_on_the_road_are_not_refusals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "o.csv"
+            with open(p, "w", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["Name", "Financial Status", "Currency", "Total", "Cancelled at", "Refunded Amount", "Payment Method", "Created at", "Taxes", "Lineitem quantity"])
+                for i in range(200):
+                    w.writerow([i, "paid" if i < 100 else "pending", "EGP", 1000, "", 0, "COD", "2026-12-01" if i < 100 else "2026-12-20", 0, 1])
+            o = calibrate.read_orders(p)
+        self.assertEqual((o["cod_orders"], o["cod_delivered"], o["cod_not_settled_left_out"]), (100, 100, 100))
+
+    def test_tax_units_and_small_refunds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            o = self.orders(tmp)
+            path = Path(tmp) / "orders.csv"
+            on_top = calibrate.read_orders(path, tax_included=False)
+        self.assertEqual((o["average_order"], on_top["average_order"], o["units_per_order"]), (50.0, 46.0, 2.0))
+        self.assertAlmostEqual(o["refund_share_of_sales"], 20 * 10 / (200 * 50))       # 10% of orders got a fifth back: 2%, not 10%
+        r = calibrate.override("US", "china_dropship", o, None, 1.0)
+        self.assertTrue(any("--goods" in n for n in r["notes"]))
+        self.assertEqual(calibrate.override("US", "china_dropship", o, None, 1.0, 16.0)["override"]["model.goods"], 16.0)
 
     def test_ads_set_the_measured_cost(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -110,7 +141,7 @@ class Calibrate(unittest.TestCase):
 class Cli(unittest.TestCase):
     def test_commands_run(self):
         runs = ("check", "find paymob --limit 2", "show etsy.listing.fee", "gaps china", "stale", "unit US china_dropship --set model.base_price=59", "adtest 60 2 14 20",
-                "abtest 0.015 0.2 --per-day 500", "etsy 40 16", "stock 1000 30 40 2 12 --salvage 4", "ops rehearse --days 5", "sim US digital 1000 --runs 60")
+                "abtest 0.015 0.2 --per-day 500", "etsy 40 16", "stock 1000 30 40 2 12 --offer 4", "ops rehearse --days 5", "sim US digital 1000 --runs 60")
         jobs = [(r, subprocess.Popen([sys.executable, "-m", "playbook", *r.split()], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)) for r in runs]
         for r, j in jobs:
             out, err = j.communicate(timeout=120)

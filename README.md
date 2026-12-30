@@ -13,10 +13,11 @@ An operating base for a model that plans, starts and runs online stores: Shopify
 | Product and supplier search | [docs/product.md](docs/product.md) |
 | Channel tables | [docs/marketing.md](docs/marketing.md) |
 | Step by step operation | [docs/runbooks.md](docs/runbooks.md) |
+| Simulation tables | [docs/results.md](docs/results.md) (generated) |
 | Failure chains and daily checks | [docs/failures.md](docs/failures.md) |
 | Facts with source, date and quote; cards; ideas; calendar | `data/` |
 | Unit economics, simulation, guarded automation | `playbook/`, `python3 -m playbook --help` |
 | Simulation output | `results/` |
-| Texts in Arabic, English, German, French, Turkish | `templates/` |
+| Texts in Arabic, English, German, French, Turkish, Dutch | `templates/` |
 
 Not legal, tax or investment advice. Simulated results are not a track record. Private: no secrets, no customer data.

@@ -8,7 +8,7 @@
 حياك الله {{customer_name}} 👋
 معك {{store_name}}. وصلنا طلبك رقم {{order_number}}:
 {{items}}
-المبلغ عند الاستلام: {{order_total}} شامل الضريبة والتوصيل
+المبلغ عند الاستلام: {{order_total}} شامل التوصيل
 العنوان: {{delivery_address}}
 التوصيل المتوقع: {{delivery_date}}
 نحتاج تأكيدك عشان نجهز الطلب.
@@ -40,7 +40,7 @@ Buttons: تم الدفع | إلغاء الطلب
 ## order_confirmed
 شكرا {{customer_name}}، استلمنا طلبك رقم {{order_number}} وتم الدفع ({{order_total}}).
 {{items}}
-التوصيل المتوقع: {{delivery_date}}. الفاتورة الضريبية على بريدك، وأي تعديل قبل الشحن ممكن برسالة هنا.
+التوصيل المتوقع: {{delivery_date}}. الفاتورة على بريدك، وأي تعديل قبل الشحن ممكن برسالة هنا.
 
 ## shipped
 طلبك رقم {{order_number}} خرج مع {{courier_name}}. رقم التتبع {{tracking_number}}، ورابط التتبع: {{tracking_url}}

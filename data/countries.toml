@@ -157,15 +157,15 @@ unverified = ["Payment method shares", "Spanish carrier price"]
 id = "NL"
 name = "Netherlands"
 role = "sell_into"
-payments = "iDEAL bank payment is the default; a checkout without it fails (know-how)."
+payments = "iDEAL bank payment is the default; a checkout without it fails (know-how). EUR 0.32 a payment at Mollie [F:mollie.ideal.fee.nl], 0.29 at Stripe [F:stripe.ideal.fee.nl]."
 tax = "VAT 21% [F:nl.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
 consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how)."
 import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
-delivery = "No Dutch carrier price in the registry. Model uses USD 7 (know-how). Next-day delivery is the norm (know-how)."
+delivery = "PostNL from 250 parcels a year: parcel EUR 7.40 [F:postnl.parcel.250.nl], letterbox parcel EUR 3.74 [F:postnl.letterbox.500.nl] up to 38 x 26.5 x 3.2 cm [F:postnl.letterbox.max_size.nl]: a product that fits the letterbox halves the cost. Next-day delivery is the norm (know-how)."
 channels = [
   "Meta: CPM 8.58 for ecommerce [F:meta.cpm.ecom.nl.2026]; another tracker shows 17.51 over all industries [F:meta.cpm.allindustries.nl.2026]. Read the forecast before the test",
   "Google Shopping (know-how)",
-  "bol: EU company only [F:bol.seller.country], dropshipping banned [F:bol.policy.dropship]",
+  "bol: EU company only [F:bol.seller.country], dropshipping banned [F:bol.policy.dropship]; KvK or KBO number [F:bol.kyc.kvk] and an EAN per item [F:bol.kyc.ean]; paid twice a month [F:bol.payout.cycle] with a 7-day reserve [F:bol.payout.reserve]",
 ]
 season = "2027 (dates know-how): King's Day Apr 27; Mother's Day May 9; Black Friday Nov 26; Sinterklaas Dec 5 ends the gift season before Christmas."
 first_test = { model = "local_dropship", why = "Highest market-wide conversion in the registry, 3.99% [F:market.cvr.nl.2025], and 94.4% of internet users buy online [F:nl.buyers.share.2025].", alternative = { model = "print_on_demand", why = "" } }
@@ -173,9 +173,10 @@ blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
   "bol closed to a seller without an EU company and stock.",
+  "Packaging: a report is due only above 50,000 kg a year [F:nl.packaging.threshold], single-use plastic has no threshold [F:nl.packaging.sup.no_threshold].",
 ]
-facts = ["nl.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "meta.cpm.ecom.nl.2026", "meta.cpm.allindustries.nl.2026", "bol.seller.country", "bol.policy.dropship", "market.cvr.nl.2025", "nl.buyers.share.2025", "eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
-unverified = ["iDEAL share and fee", "Which CPM applies to a new ecommerce account"]
+facts = ["postnl.parcel.250.nl", "postnl.letterbox.500.nl", "mollie.ideal.fee.nl", "stripe.ideal.fee.nl", "bol.kyc.kvk", "bol.kyc.ean", "bol.payout.cycle", "bol.payout.reserve", "nl.packaging.threshold", "nl.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "meta.cpm.ecom.nl.2026", "meta.cpm.allindustries.nl.2026", "bol.seller.country", "bol.policy.dropship", "market.cvr.nl.2025", "nl.buyers.share.2025", "eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+unverified = ["bol commission outside kitchen goods", "Which CPM applies to a new ecommerce account"]
 
 [[country]]
 id = "PL"
@@ -388,6 +389,8 @@ consumer_law = "14 days from receipt [F:eg.return.distance.days], refund within 
 import = "Do not plan parcel dropshipping into Egypt: no duty-free value found, even gifts are taxed [F:eg.customs.gifts]. Resale stock needs importer papers [F:eg.customs.personal.register]. Buy from local wholesalers."
 delivery = "Egypt Post express EGP 74.6 first kg [F:egyptpost.express.1kg.eg]; small couriers EGP 75 Cairo, 95 Delta [F:ideliver.cairo.delivery.fee.eg]. The seller pays shipping on refusals [F:bosta.refused.shipping.liability.eg]; refusal estimate 25-35% (vendor) [F:cod.rto.rate.eg]. Bosta can collect up to EGP 150 on refusal [F:bosta.flexship.max.eg]."
 channels = [
+  "Ad invoices: TikTok adds 14% VAT unless you give a valid tax number [F:tiktok.ads.vat.eg] [F:tiktok.ads.vat.eg.trn]; assume the same on Meta (only an old, disputed 18% report found)",
+  "Paying for ads: a classic bank card may allow about EGP 17,500 of foreign-currency spend from inside Egypt [F:nbe.card.online_fx.limit.classic.eg], a merchant card far less [F:banquemisr.card.online_fx.limit.business.eg]: ask the bank before planning a budget",
   "Meta: CPM 1.81 [F:meta.cpm.ecom.eg.2026], cheapest but one; 61.7% of buyers bought from Facebook pages [F:eg.channel.facebook.2022_23]",
   "TikTok: 57.5m ad reach [F:eg.social.tiktok.2026]",
   "Amazon.eg: individual can start with a national ID [F:amazon.eg.kyc.company], 10% other goods to 13% home [F:amazon.eg.referral.other] [F:amazon.eg.referral.home]",

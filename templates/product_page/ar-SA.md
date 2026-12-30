@@ -2,8 +2,12 @@
 تُملأ كل {{placeholder}} من سجل المنتج أو من عينة فعلية؛ القسم الذي لا معلومة له يُحذف كاملا.
 كل ما يكتب هنا أو في الإعلان ملزم وجزء من العقد [F:sa.ads.binding]، والادعاء الكاذب ممنوع [F:sa.ads.false_claims].
 return_window_days في السعودية لا يقل عن [F:sa.return.days]. في الإمارات المدة سياسة متجر [F:ae.return.window].
-السعر شامل الضريبة [F:sa.vat.rate] [F:ae.vat.rate]. لو الشحن من خارج السعودية: الضريبة على كل شحنة [F:sa.import.vat_any_value].
+نسبة الضريبة [F:sa.vat.rate] [F:ae.vat.rate]. لو الشحن من خارج السعودية: الضريبة على كل شحنة [F:sa.import.vat_any_value].
 التجميل لا يباع في السعودية قبل إدراجه [F:sa.cosmetics.listing].
+أسطر اختيارية، والفارغ منها يُحذف مع سطره:
+- {{tax_line}} = "السعر شامل ضريبة القيمة المضافة". فقط إذا البائع مسجل في الضريبة وله رقم ضريبي؛ حد التسجيل [F:sa.vat.threshold] [F:ae.vat.threshold]. غير مسجل: يُحذف السطر ولا تُذكر الضريبة في الصفحة.
+- {{tracking_line}} = "رابط التتبع يوصلك في نفس الرسالة." فقط إذا شركة الشحن تعطي رابطا يفتح عند العميل، وتمت تجربته في الطلب التجريبي.
+- {{seller_document_line}} = "سجل تجاري رقم ..." إذا عند البائع سجل باسمه، أو "وثيقة عمل حر رقم ..." إذا كانت هي مستنده. توثيق المتجر يقبل الاثنين [F:sa.store.auth.requirement]، والوثيقة للمواطنين السعوديين فقط [F:sa.freelance.nationality]، ونص النظام يطلب قيد المتجر في السجل التجاري [F:sa.store.commercial_register]: يُسأل المختص إذا كانت الوثيقة تكفي هذا النشاط. في الإمارات: "رخصة تجارية رقم ..." [F:ae.ecom.licence.required]. لا يُكتب رقم شخص آخر. لا سجل ولا وثيقة ولا رخصة: لا يُنشر المتجر، ولا يكفي حذف السطر.
 -->
 ## title
 {{product_name}}: {{main_use}}
@@ -12,7 +16,8 @@ return_window_days في السعودية لا يقل عن [F:sa.return.days]. ف
 {{lead_fact}}
 
 ## buy_box
-**{{price}}** شامل ضريبة القيمة المضافة
+**{{price}}**
+{{tax_line}}
 التوصيل: {{shipping_cost}}
 رسوم الدفع عند الاستلام: {{cod_fee}}
 يوصلك بين {{delivery_from_date}} و{{delivery_to_date}}، والشحن من {{ship_from_country}}
@@ -42,7 +47,8 @@ return_window_days في السعودية لا يقل عن [F:sa.return.days]. ف
 هذا المنتج ما يناسبك إذا {{not_suitable_for}}.
 
 ## delivery
-نسلّم طلبك إلى {{courier_name}} خلال {{dispatch_days}} أيام عمل، ويوصلك رابط التتبع على {{notify_channel}}. {{customs_statement}}
+نسلّم طلبك إلى {{courier_name}} خلال {{dispatch_days}} أيام عمل، ونبلغك على {{notify_channel}} أول ما يخرج. {{customs_statement}}
+{{tracking_line}}
 
 ## returns
 غيّرت رأيك؟ بلّغنا خلال {{return_window_days}} أيام من الاستلام، بشرط ما يكون المنتج مستخدم. وصلك تالف أو فيه عيب أو غير اللي طلبته؟ نحتاج صورة على واتساب {{support_whatsapp}}، والاستبدال أو استرجاع المبلغ على حسابنا.
@@ -52,10 +58,11 @@ return_window_days في السعودية لا يقل عن [F:sa.return.days]. ف
 **كم المبلغ النهائي؟** {{price}} + توصيل {{shipping_cost}} + {{cod_fee}} عند اختيار الدفع عند الاستلام. ما فيه أي رسوم ثانية.
 **وش طرق الدفع؟** {{payment_methods}}
 **وإذا تأخر الطلب؟** نتواصل معك قبل الموعد بموعد جديد، ومن حقك الإلغاء واسترجاع المبلغ كامل.
-**من أنتم؟** {{legal_name}}، سجل تجاري رقم {{registration_number}}. واتساب {{support_whatsapp}}.
+**من أنتم؟** {{legal_name}}. واتساب {{support_whatsapp}}.
+{{seller_document_line}}
 
 ## reviews_empty
 ما فيه تقييمات حتى الآن. ننشر فقط تقييمات من اشترى منا فعلا، الإيجابي منها والسلبي.
 
 ## meta_description
-{{product_name}}: {{main_use}}. السعر {{price}} شامل الضريبة، والاسترجاع خلال {{return_window_days}} أيام.
+{{product_name}}: {{main_use}}. السعر {{price}}، والاسترجاع خلال {{return_window_days}} أيام.

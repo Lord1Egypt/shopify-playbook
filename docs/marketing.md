@@ -10,7 +10,7 @@ For a model choosing and running marketing. Cards with set-up, kill and scale ru
 | Order event = real order, server and browser agree | within 0.6 to 1.2 (failure ads.tracking_broken) | Fix first |
 | Page shows total price, delivery date, returns, real address | yes | Fix first: it is also the ad-account rule |
 
-Beat share in the model, defaults: US dropship 11%, US print 18%, US high ticket 28%, US digital 38%; GB dropship 13%, GB domestic 22%; DE domestic 30%, DE own brand 41%; SA COD dropship 1%, SA COD stock 11%; AE COD stock 37%; EG COD stock 36%, EG COD dropship 22%; TR COD stock 77%, TR domestic 62%; IN COD stock 52%. At 500 of capital the feasibility study calls almost every one of these too small or a bounded test (`results/feasibility.csv`): 100 a month buys an answer about one product, not a business.
+Share of stores that beat BE, per market and model: `docs/coverage.md`. 100 of ad money a month buys an answer about one product, not a business.
 
 ## 1. First channel by market, product and ad money
 
@@ -140,7 +140,7 @@ Under 24 orders a month: no holdout, use one channel at a time and look at total
 ## 6. Keep accounts alive
 | Rule | Why |
 |---|---|
-| One business identity, one account per platform, real address and phone; two admins; a card with room for 3 days x 1.25 of the cap | failures ads.account_ban, ads.billing_failure |
+| One business identity, one account per platform, real address and phone; two admins; a card with room for 3 days x 1.75 of the cap | failures ads.account_ban, ads.billing_failure |
 | Freeze page, price and product while an ad runs; change = pause, edit, new review | [F:tiktok.suspension.landing.change] |
 | Claims only from a file of proof; no before/after, no "you have X", no invented discount | [F:meta.policy.personal.attributes] [F:tiktok.policy.before.after] |
 | Ship on the promised day, tracking uploaded, refunds inside a day; ads stop when stock covers under 3 days | failure customers.late_silence |

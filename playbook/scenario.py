@@ -110,7 +110,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     local = m["google_click"] if ch_name == "google_shopping" and "google_click" in m else m["cpm"] / ch["cpm_ref"]
     cpa = (ch["cpa_ref"] * local
            * (price / m["price_level"] / ch["aov_ref"]) ** ch.get("elasticity", common["elasticity"])
-           * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
+           * (1 + m.get("ad_tax", 0.0)) * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
     if cod == 0:
         cpa *= m["prepaid_adj"]
     pop = online_population()

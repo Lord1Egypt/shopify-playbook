@@ -348,6 +348,7 @@ dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce or EasyOrders" }
 
 [EG]
+ad_tax = { v = 0.14, src = "F:tiktok.ads.vat.eg", mul = 0.01, lo = 0, hi = 0.14, why = "added to ad invoices unless the advertiser is VAT-registered; read for TikTok, assumed for Meta" }
 cpa_market_adj = { v = 1.79, src = "D", lo = 1.25, hi = 2.86, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.eg.2025.est" }
 prepaid_adj = { v = 4, src = "K", lo = 2.4, hi = 8, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "blocked"

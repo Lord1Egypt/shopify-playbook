@@ -14,8 +14,8 @@ month_loss_limit = 300      # result of this calendar month, costs in state/cost
 total_loss_limit = 300      # result since the start, costs included; reaching it stops everything
 
 [platform]
-overspend_factor = 1.75     # Meta's developer page says 25% over a daily budget (F:meta.budget.daily.overspend); its advertiser help is
-                            # remembered as up to 75% on one day (know-how, page not readable from here): the safer number stands until read
+overspend_factor = 1.75     # Meta may spend 75% over a daily budget on one day (F:meta.budget.daily.overspend.flex, secondary source);
+                            # its developer page still says 25% (F:meta.budget.daily.overspend): the safer number is used
 budget_changes_per_hour = 4 # per ad set: F:meta.api.budget_changes_hour
 approval_hours = 24         # an approval expires after this
 

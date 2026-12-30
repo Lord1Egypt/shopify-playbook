@@ -1,8 +1,9 @@
 # Template index. Read this first, open one file, take one `## key` section.
 # - `## key` lines are machine keys, never shown to the reader. <!-- comments --> are rules for you, never sent or published.
-# - `Subject:`, `Konu:`, `Betreff:`, `Objet :` and `العنوان:` lines are email subjects; drop them on WhatsApp. `Buttons: a | b` are quick replies.
+# - `Subject:`, `Konu:`, `Betreff:`, `Objet :`, `Onderwerp:` and `العنوان:` lines are email subjects; drop them on WhatsApp. `Buttons: a | b` are quick replies.
 # - {{name}} is a placeholder. Never send text that still holds {{. If a value is unknown, drop the sentence or stop; never guess.
-# - An empty optional line (offer_line, referred_line, review_incentive_line) is deleted with its line break.
+# - An empty optional line (offer_line, referred_line, review_incentive_line, tax_line, tracking_line, seller_document_line, trade_tax_note, sample_line)
+#   is deleted with its line break. An empty optional sentence inside a line (contact_reason, counter_reason) is deleted with its space.
 # - facts = ids the text relies on. If a fact changes, the template must be read again.
 # - mirrors = numeric facts whose value is written as a number in the text. tests/test_templates.py fails when they drift apart.
 # - language ar = plain written Arabic; ar-EG Egyptian; ar-SA Saudi and Gulf. market is a list of country codes, EU or global.
@@ -42,12 +43,14 @@ placeholders = [
   "box_contents", "care_instructions", "cod_fee", "compatibility", "compatibility_answer", "country_of_origin", "courier_name",
   "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
   "legal_address", "legal_name", "main_use", "materials", "not_suitable_for", "notify_channel", "open_before_pay_answer", "price",
-  "product_name", "return_window_days", "sample_measured_date", "ship_from_country", "shipping_cost", "support_whatsapp", "weight",
+  "product_name", "return_window_days", "sample_measured_date", "ship_from_country", "shipping_cost", "support_whatsapp", "tax_line",
+  "tracking_line", "weight",
 ]
-facts = ["eg.delivery.late.days", "eg.penalty.misleading_ads.max", "eg.return.distance.days"]
+facts = ["eg.delivery.late.days", "eg.penalty.misleading_ads.max", "eg.return.distance.days", "eg.vat.threshold"]
 check_before_use = [
   "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
   "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum", "Product needs no permit, or the permit is on file",
+  "Optional lines (tax, tracking) are true for this seller, or deleted",
 ]
 
 [[template]]
@@ -60,15 +63,18 @@ placeholders = [
   "box_contents", "care_instructions", "cod_fee", "compatibility", "compatibility_answer", "country_of_origin", "courier_name",
   "customs_statement", "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3",
   "lead_fact", "legal_name", "main_use", "materials", "not_suitable_for", "notify_channel", "payment_methods", "price", "product_name",
-  "registration_number", "return_window_days", "sample_measured_date", "ship_from_country", "shipping_cost", "support_whatsapp", "weight",
+  "return_window_days", "sample_measured_date", "seller_document_line", "ship_from_country", "shipping_cost", "support_whatsapp",
+  "tax_line", "tracking_line", "weight",
 ]
 facts = [
-  "ae.return.window", "ae.vat.rate", "sa.ads.binding", "sa.ads.false_claims", "sa.cosmetics.listing", "sa.import.vat_any_value",
-  "sa.return.days", "sa.vat.rate",
+  "ae.ecom.licence.required", "ae.return.window", "ae.vat.rate", "ae.vat.threshold", "sa.ads.binding", "sa.ads.false_claims",
+  "sa.cosmetics.listing", "sa.freelance.nationality", "sa.import.vat_any_value", "sa.return.days", "sa.store.auth.requirement",
+  "sa.store.commercial_register", "sa.vat.rate", "sa.vat.threshold",
 ]
 check_before_use = [
   "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
   "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum", "Product needs no permit, or the permit is on file",
+  "Optional lines (tax, tracking, seller document) are true for this seller, or deleted",
 ]
 
 [[template]]
@@ -128,6 +134,30 @@ placeholders = [
   "support_email", "weight",
 ]
 facts = ["eu.consumer.withdrawal_days", "eu.gpsr.listing_info", "eu.gpsr.responsible_person", "eu.pricing.discount_30_days", "eu.pricing.total_price"]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum",
+  "EU and Northern Ireland: product_safety is filled; other markets: delete that section",
+]
+
+[[template]]
+id = "product_page.nl"
+file = "product_page/nl.md"
+language = "nl"
+market = ["NL"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "compatibility", "compatibility_answer", "country_of_origin", "courier_name", "customs_statement",
+  "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
+  "legal_address", "legal_name", "main_use", "manufacturer_address", "manufacturer_email", "manufacturer_name", "materials", "model_number",
+  "not_suitable_for", "notify_channel", "price", "product_name", "responsible_person_address", "responsible_person_email",
+  "responsible_person_name", "return_window_days", "safety_warnings", "sample_measured_date", "ship_from_country", "shipping_cost",
+  "support_email", "weight",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days", "eu.gpsr.listing_info", "eu.gpsr.responsible_person",
+  "eu.pricing.discount_30_days", "eu.pricing.total_price", "nl.vat.standard",
+]
 check_before_use = [
   "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
   "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum",
@@ -244,6 +274,29 @@ mirrors = ["eu.consumer.withdrawal_days"]
 check_before_use = [
   "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
   "Withdrawal button works end to end", "Consumer mediator contract exists", "Legal notice, CGV and full privacy notice exist",
+]
+
+[[template]]
+id = "policies.nl.nl"
+file = "policies/nl.nl.md"
+language = "nl"
+market = ["NL"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
+  "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours", "return_address",
+  "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours",
+  "support_phone", "transfer_countries", "vat_id", "withdrawal_url",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.customs.flat_duty",
+  "eu.customs.handling_fee", "eu.gpsr.responsible_person", "eu.pricing.total_price", "nl.vat.standard",
+]
+mirrors = ["eu.consumer.withdrawal_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Statutory withdrawal wording and model form inserted", "Withdrawal button works end to end",
+  "You are the importer, or the sentence on costs at delivery is rewritten", "Full privacy statement and general terms exist",
 ]
 
 [[template]]
@@ -533,6 +586,24 @@ check_before_use = [
 ]
 
 [[template]]
+id = "support.nl"
+file = "support/nl.md"
+language = "nl"
+market = ["NL"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+]
+facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
 id = "support.chargeback"
 file = "support/chargeback_evidence.md"
 language = "en"
@@ -760,6 +831,132 @@ facts = []
 check_before_use = ["Same quantity, currency and trade term in every column", "Duty from data/facts, not from the supplier"]
 
 [[template]]
+id = "wholesale.en"
+file = "wholesale/en.md"
+language = "en"
+market = ["global"]
+use = "Sell owned goods by the lot or to shops: ask bids, hold an offer in writing, small lot offer, answer a low bid, refuse, handover receipt, sample note (wholesale, dead stock)"
+placeholders = [
+  "after_handover_terms", "agent_name", "agreed_price", "balance_due", "bid_price", "buyer_name", "carton_count", "contact_reason",
+  "count_date", "counter_price", "counter_reason", "decision_date", "decline_reason", "dimensions", "dispatch_days", "goods_condition",
+  "handed_qty", "handover_date", "handover_differences", "handover_place", "hold_until", "invoice_number", "lot_description",
+  "lot_location", "lot_photos_url", "lot_qty", "min_qty", "origin_papers", "paid_amount", "payment_reference", "price_list",
+  "price_valid_until", "product_name", "receipt_number", "sample_date", "sample_qty", "sample_terms", "seller_name", "support_whatsapp",
+  "trade_delivery_terms", "trade_payment_method", "trade_tax_note", "transport_side", "unit_price", "weight",
+]
+facts = []
+check_before_use = [
+  "Units counted and every known fault written", "Proof of origin and the right to sell the brand are on file",
+  "Every bid, buyer and deadline mentioned exists in writing", "Owner approved the price, the buyer and the release of goods",
+  "Money seen in the owner's own account, or cash counted, before goods leave",
+  "small_lot_offer goes only to businesses that asked or that the market's rule lets you write to",
+]
+
+[[template]]
+id = "wholesale.ar-eg"
+file = "wholesale/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Sell owned goods by the lot or to shops: ask bids, hold an offer in writing, small lot offer, answer a low bid, refuse, handover receipt, sample note (wholesale, dead stock)"
+placeholders = [
+  "after_handover_terms", "agent_name", "agreed_price", "balance_due", "bid_price", "buyer_name", "carton_count", "contact_reason",
+  "count_date", "counter_price", "counter_reason", "decision_date", "decline_reason", "dimensions", "dispatch_days", "goods_condition",
+  "handed_qty", "handover_date", "handover_differences", "handover_place", "hold_until", "invoice_number", "lot_description",
+  "lot_location", "lot_photos_url", "lot_qty", "min_qty", "origin_papers", "paid_amount", "payment_reference", "price_list",
+  "price_valid_until", "product_name", "receipt_number", "sample_date", "sample_qty", "sample_terms", "seller_name", "support_whatsapp",
+  "trade_delivery_terms", "trade_payment_method", "trade_tax_note", "transport_side", "unit_price", "weight",
+]
+facts = ["eg.pdpl.marketing_consent", "eg.pdpl.marketing_licence", "eg.vat.threshold"]
+check_before_use = [
+  "Units counted and every known fault written", "Proof of origin and the right to sell the brand are on file",
+  "Every bid, buyer and deadline mentioned exists in writing", "Owner approved the price, the buyer and the release of goods",
+  "Money seen in the owner's own account, or cash counted, before goods leave",
+  "small_lot_offer goes only to businesses that asked or that the market's rule lets you write to",
+]
+
+[[template]]
+id = "wholesale.ar-sa"
+file = "wholesale/ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE"]
+use = "Sell owned goods by the lot or to shops: ask bids, hold an offer in writing, small lot offer, answer a low bid, refuse, handover receipt, sample note (wholesale, dead stock)"
+placeholders = [
+  "after_handover_terms", "agent_name", "agreed_price", "balance_due", "bid_price", "buyer_name", "carton_count", "contact_reason",
+  "count_date", "counter_price", "counter_reason", "decision_date", "decline_reason", "dimensions", "dispatch_days", "goods_condition",
+  "handed_qty", "handover_date", "handover_differences", "handover_place", "hold_until", "invoice_number", "lot_description",
+  "lot_location", "lot_photos_url", "lot_qty", "min_qty", "origin_papers", "paid_amount", "payment_reference", "price_list",
+  "price_valid_until", "product_name", "receipt_number", "sample_date", "sample_qty", "sample_terms", "seller_name", "support_whatsapp",
+  "trade_delivery_terms", "trade_payment_method", "trade_tax_note", "transport_side", "unit_price", "weight",
+]
+facts = ["ae.vat.threshold", "sa.pdpl.marketing_consent", "sa.vat.threshold"]
+check_before_use = [
+  "Units counted and every known fault written", "Proof of origin and the right to sell the brand are on file",
+  "Every bid, buyer and deadline mentioned exists in writing", "Owner approved the price, the buyer and the release of goods",
+  "Money seen in the owner's own account, or cash counted, before goods leave",
+  "small_lot_offer goes only to businesses that asked or that the market's rule lets you write to",
+]
+
+[[template]]
+id = "wholesale.tr"
+file = "wholesale/tr.md"
+language = "tr"
+market = ["TR"]
+use = "Sell owned goods by the lot or to shops: ask bids, hold an offer in writing, small lot offer, answer a low bid, refuse, handover receipt, sample note (wholesale, dead stock)"
+placeholders = [
+  "after_handover_terms", "agent_name", "agreed_price", "balance_due", "bid_price", "buyer_name", "carton_count", "contact_reason",
+  "count_date", "counter_price", "counter_reason", "decision_date", "decline_reason", "dimensions", "dispatch_days", "goods_condition",
+  "handed_qty", "handover_date", "handover_differences", "handover_place", "hold_until", "invoice_number", "lot_description",
+  "lot_location", "lot_photos_url", "lot_qty", "min_qty", "origin_papers", "paid_amount", "payment_reference", "price_list",
+  "price_valid_until", "product_name", "receipt_number", "sample_date", "sample_qty", "sample_terms", "seller_name", "support_whatsapp",
+  "trade_delivery_terms", "trade_payment_method", "trade_tax_note", "transport_side", "unit_price", "weight",
+]
+facts = ["tr.iys.b2b-exempt", "tr.iys.registration", "tr.kdv.standard"]
+check_before_use = [
+  "Units counted and every known fault written", "Proof of origin and the right to sell the brand are on file",
+  "Every bid, buyer and deadline mentioned exists in writing", "Owner approved the price, the buyer and the release of goods",
+  "Money seen in the owner's own account, or cash counted, before goods leave",
+  "small_lot_offer goes only to businesses that asked or that the market's rule lets you write to",
+]
+
+[[template]]
+id = "service.en"
+file = "service/en.md"
+language = "en"
+market = ["global"]
+use = "Sell a skill made to order with no capital (drawing, design, file; freelance service): post, price reply, deposit and scope, draft, balance, late customer, permission to show the work"
+placeholders = [
+  "balance_due", "cancel_terms", "customer_name", "deliverables", "draft_url", "extra_revision_price", "file_kept_until", "how_made",
+  "material_deadline", "not_offered", "out_of_scope", "preview_url", "price_factors", "price_valid_until", "reply_deadline",
+  "review_points", "sample_line", "scope", "seller_name", "service_deposit", "service_draft_date", "service_due_date", "service_name",
+  "service_price", "showcase_place", "starting_price", "trade_payment_method", "turnaround_days", "waiting_for", "waiting_since",
+]
+facts = []
+check_before_use = [
+  "Every message except the post answers a person who wrote first", "The place of the post allows offers, and the owner approved it",
+  "Work shown was made by the owner; the way it is made is stated, AI included", "No character, logo or photo without the right to use it",
+  "The owner can deliver the scope on the date written, and chose the cancellation terms",
+]
+
+[[template]]
+id = "service.ar-eg"
+file = "service/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Sell a skill made to order with no capital (drawing, design, file; freelance service): post, price reply, deposit and scope, draft, balance, late customer, permission to show the work"
+placeholders = [
+  "balance_due", "cancel_terms", "customer_name", "deliverables", "draft_url", "extra_revision_price", "file_kept_until", "how_made",
+  "material_deadline", "not_offered", "out_of_scope", "preview_url", "price_factors", "price_valid_until", "reply_deadline",
+  "review_points", "sample_line", "scope", "seller_name", "service_deposit", "service_draft_date", "service_due_date", "service_name",
+  "service_price", "showcase_place", "starting_price", "trade_payment_method", "turnaround_days", "waiting_for", "waiting_since",
+]
+facts = ["eg.ecom.income_tax.register_days", "eg.invoice.required", "eg.sme_tax.turnover_cap"]
+check_before_use = [
+  "Every message except the post answers a person who wrote first", "The place of the post allows offers, and the owner approved it",
+  "Work shown was made by the owner; the way it is made is stated, AI included", "No character, logo or photo without the right to use it",
+  "The owner can deliver the scope on the date written, and chose the cancellation terms",
+]
+
+[[template]]
 id = "ads.brief_schema"
 file = "ads/creative_brief.schema.json"
 language = "en"
@@ -974,6 +1171,54 @@ check_before_use = [
   "Lines that say claims were checked or consents are stored are true, or the request is not sent",
 ]
 
+[[template]]
+id = "approvals.ar-sa"
+file = "approvals/ar-SA.md"
+language = "ar-SA"
+market = ["global"]
+use = "Owner approval requests before spending, publishing or paying, plus result messages"
+placeholders = [
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
+  "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
+  "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
+  "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
+  "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
+  "tool_name", "total_amount", "transfer_fee", "yearly_cost",
+]
+facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
+check_before_use = [
+  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "Expired or changed request is never executed",
+  "Lines that say claims were checked or consents are stored are true, or the request is not sent",
+]
+
+[[template]]
+id = "approvals.en"
+file = "approvals/en.md"
+language = "en"
+market = ["global"]
+use = "Owner approval requests before spending, publishing or paying, plus result messages"
+placeholders = [
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
+  "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
+  "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
+  "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
+  "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
+  "tool_name", "total_amount", "transfer_fee", "yearly_cost",
+]
+facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
+check_before_use = [
+  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "Expired or changed request is never executed",
+  "Lines that say claims were checked or consents are stored are true, or the request is not sent",
+]
+
 # Placeholder meanings, grouped by where the value comes from. Money always carries its currency, measures their unit.
 
 # Set once per shop
@@ -987,6 +1232,7 @@ legal_address = "Real address that receives mail. Never a virtual office you don
 legal_representative = "Person who may sign for the business"
 registration_number = "Commercial register or licence number"
 vat_id = "Tax or VAT number; delete the line if not registered"
+seller_document_line = "Empty, or one line with the seller's own number: commercial register, or freelance document (SA, citizens only), or trade licence (AE). No document at all: the shop is not published"
 support_email = "Monitored mailbox on the shop's domain"
 support_whatsapp = "Number with country code"
 support_phone = "Number a person answers"
@@ -1016,6 +1262,7 @@ shipping_cost = "With currency, or 'free' if it really is"
 cod_fee = "Cash-on-delivery fee with currency; write 0 and the currency if none"
 tax_statement = "Fragment after the price, e.g. 'VAT included'; US: 'plus sales tax where it applies'"
 vat_sentence = "Full sentence on VAT; if not VAT-registered, don't say VAT is included"
+tax_line = "Empty, or 'price includes VAT' in the page's language. Only for a seller registered for VAT; thresholds eg.vat.threshold, sa.vat.threshold"
 customs_statement = "Full sentence: who pays duty and tax. Say 'nothing to pay on delivery' only if the parcel ships duty-paid"
 return_window_days = "Days from delivery. At least the legal minimum: EG eg.return.distance.days, SA sa.return.days, TR tr.return.days, EU eu.consumer.withdrawal_days, GB uk.consumer.cancel_days; US and AE are the store's choice"
 refund_days = "Days to refund. Legal limit where known: EG eg.refund.deadline.days, GB uk.consumer.refund_days; elsewhere ask the reviewer"
@@ -1089,6 +1336,7 @@ amount_due = "What the driver collects; for prepaid write that nothing is due"
 delivery_address = "As stored; mask it in group chats"
 tracking_number = "Carrier number"
 tracking_url = "Carrier's own page"
+tracking_line = "Empty, or one sentence saying a tracking link follows. Only if the courier gives a public link that you opened in the test order"
 order_date = "Date and time zone"
 delivered_date = "From the carrier scan"
 courier_reason = "Carrier's reason, translated to plain words"
@@ -1154,6 +1402,70 @@ late_penalty = "Percent of the price"
 cancel_after_days = "Days"
 claim_days = "Days after arrival"
 
+# Selling owned goods to traders and shops
+[placeholder.wholesale]
+seller_name = "Owner or business that sells, as on its invoice"
+buyer_name = "Trader, shop or company as they introduced themselves; no guessed title"
+lot_description = "Product, brand, model and count per model"
+lot_qty = "Units counted on the shelf, not from an old invoice"
+count_date = "Date of that count"
+lot_location = "City and area; the full address only once a visit is agreed"
+lot_photos_url = "Real photos of this stock, with one of a carton label"
+goods_condition = "New, opened, faded box, returns, expiry date: every known fault"
+origin_papers = "Invoice, import papers or brand permission you really hold; never 'original' without one"
+bid_price = "Buyer's offer with currency, copied from their message"
+hold_until = "Date and hour; give yourself time for three more bids"
+transport_side = "Buyer or seller, as agreed"
+trade_payment_method = "Bank transfer to the business's or owner's own account, wallet in their name, or cash counted at handover; no account number in a first message"
+contact_reason = "Empty, or one true sentence on why you write, e.g. 'you asked for prices during our visit on Monday'"
+price_list = "One line per step: units and price per unit with currency"
+min_qty = "Units, from what a handover really costs you"
+trade_tax_note = "Empty, or whether VAT is included or added. Only a VAT-registered seller charges it"
+trade_delivery_terms = "Pickup, or who delivers and what it costs"
+price_valid_until = "Date the owner agreed to; not shortened to press the buyer"
+counter_price = "With currency; never under floor_price from `playbook stock`"
+counter_reason = "Empty, or one true sentence, e.g. the condition, or a higher offer you hold in writing"
+receipt_number = "Running number"
+handover_date = "Date and hour"
+handover_place = "Address where the goods changed hands"
+handed_qty = "Counted together at the handover"
+carton_count = "Counted together"
+agreed_price = "For everything handed over, with currency"
+paid_amount = "Seen in the account or counted, with currency"
+payment_reference = "Bank or wallet reference; 'cash' for cash"
+balance_due = "With currency; 0 and the currency if nothing is due"
+handover_differences = "'none', or what was missing or damaged"
+after_handover_terms = "What both sides agreed, e.g. short cartons reported within 2 days; 'none' only if the buyer knows it"
+sample_date = "Date the sample left"
+sample_terms = "Price, free, or returned by which date"
+unit_price = "Per unit at the smallest order, with currency"
+
+# A skill sold to order
+[placeholder.service]
+service_name = "What the owner makes, 2 to 6 words"
+sample_line = "Empty, or one sentence with a link to work the owner made; a piece made as a sample is called a sample"
+deliverables = "File types, size, resolution, or the finished object"
+how_made = "By hand, which program, or with AI help; the truth"
+starting_price = "Lowest price you really accept, with currency"
+price_factors = "Two or three things, e.g. size and number of people"
+turnaround_days = "Days you keep in a busy week"
+not_offered = "Work you turn down, copied characters and logos included"
+scope = "One line per item: what, how many, size, style, colours"
+service_price = "Total with currency"
+service_deposit = "With currency, less than service_price; it should pay for the work up to the draft"
+extra_revision_price = "With currency"
+service_draft_date = "Date you can keep"
+service_due_date = "Date you can keep, a spare day included"
+material_deadline = "Last date for the customer's photos, texts or measures"
+out_of_scope = "What people often assume is included"
+cancel_terms = "Full sentence, the owner's decision: what is paid back if the customer stops, and if the owner stops. Same words every time"
+draft_url = "Watermarked or small version"
+review_points = "Two or three things to check, e.g. names and dates"
+file_kept_until = "Date you delete your copy"
+waiting_for = "The photo, the answer or the payment that is missing"
+waiting_since = "Date you asked for it"
+showcase_place = "Page or account, by name"
+
 # Creator work
 [placeholder.creator]
 creator_name = "Public name"
@@ -1201,7 +1513,7 @@ content_cost = "With currency, 0 if none"
 recipient_count = "After removing opt-outs"
 message_cost = "Count x price per message from the facts"
 payment_stage = "Deposit, balance or full"
-invoice_number = "From the supplier's invoice"
+invoice_number = "From the invoice the text is about; in a stock sale the owner's own, or 'none'"
 amount = "In the supplier's currency"
 transfer_fee = "With currency"
 total_amount = "In the owner's currency with the rate used"

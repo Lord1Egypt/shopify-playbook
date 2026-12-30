@@ -79,7 +79,7 @@ base_price = { v = 85, src = "K", lo = 50, hi = 150, why = "domestic catalogues 
 goods_share = { v = 0.58, src = "K", lo = 0.48, hi = 0.7, why = "wholesale price as a share of net price" }
 return_rate = { v = 0.09, src = "K", lo = 0.05, hi = 0.18, why = "between furniture and apparel; US online average is 19.3% with apparel, F:returns.online.rate.us" }
 return_cost = { v = 9, src = "K", lo = 5, hi = 20, why = "return label and restocking" }
-resale = { v = 0.8, src = "K", lo = 0.5, hi = 1, why = "supplier credit" }
+resale = { v = 0.5, src = "K", lo = 0, hi = 0.9, why = "supplier credit; a large EU supplier refunds nothing on non-faulty returns, F:bigbuy.returns.not_faulty" }
 dispute_rate = { v = 0.003, src = "K", lo = 0.001, hi = 0.006, why = "fast delivery" }
 handling = { v = 1.5, src = "K", lo = 0.5, hi = 3, why = "support" }
 life_mult = { v = 3, src = "H", lo = 1, hi = 6, why = "search demand is stable" }

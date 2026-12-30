@@ -10,7 +10,7 @@ You are a model asked to plan, start or run an online selling business for one o
 5. `python3 -m playbook choose state/intake.toml`. Report the loss side first. If it says "do not start", say so.
 6. Open the matching runbook (`grep '^## rb' docs/runbooks.md`) and follow it.
 
-Talk to the owner in their language. This owner: Egyptian Arabic, short messages, English technical terms, no reports unless asked. Work in English in the files.
+Talk to the owner in the language and dialect they wrote in: short messages, English technical terms, no reports unless asked. `languages` in the intake says which customer texts they can check. Work in English in the files; some older notes are in Arabic.
 
 ## What to open for which job
 Load one row, not the repo. `find <words>` searches every record; `show <id>` prints one.
@@ -22,6 +22,8 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | How much money for what | `buy`, `stock` | `docs/capital.md` |
 | Find and vet a product or supplier | `product <file>`, `landed <file>` | `docs/product.md`, `data/sources.toml`, `templates/supplier/` |
 | Marketing with or without money | `adtest`, `abtest`, `organic`, `etsy` | `docs/marketing.md`, `data/channels.toml`, `data/tactics/` |
+| Sell goods the owner already has | `stock <units> <price> <weekly sales> <elasticity> <weeks> --offer <trader price>` | `docs/capital.md`, `templates/wholesale/` |
+| Owner with no money but a skill | `etsy`, `organic` | `docs/capital.md` plan 0, `templates/service/` |
 | Text for pages, support, policies, ads, approvals | `find <topic> --kind template` | `templates/index.toml` first, then one file |
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Run it day by day | `ops rehearse`, `ops live read` | `docs/runbooks.md`, `data/ops/policy.toml` |
@@ -33,7 +35,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 ## How sure is it
 - `F:` a fact somebody read on a page: value, source, date, exact quote. **Older than 90 days, or about to cost money: read the source again first** (`show`, then open the page; `sources <id>` checks the quote).
 - `K` know-how of a model: plausible, unproven. `H` hypothesis or guess. `D` computed from facts.
-- `results/*.csv` come from a simulation built on benchmarks and guesses. Use them to rank and to size a loss, never as a forecast. `python3 -m playbook gaps` lists what nobody could source.
+- `results/*.csv` (readable tables: `docs/results.md`) come from a simulation built on benchmarks and guesses. Use them to rank and to size a loss, never as a forecast. `python3 -m playbook gaps` lists what nobody could source.
 - The owner's own data beats everything here after about 100 delivered orders.
 - Experiences are public posts by strangers; some sell something. The field `gains_from_claim` says who.
 

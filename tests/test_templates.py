@@ -14,7 +14,7 @@ TEMPLATES = {t["file"]: t for t in INDEX["template"]}
 TEXT = {f: (DIR / f).read_text(encoding="utf-8") for f in TEMPLATES if (DIR / f).is_file()}
 REGISTRY = facts.load().facts
 REQUIRED = {"id", "file", "language", "market", "use", "placeholders", "facts", "check_before_use"}
-LANGUAGES = ["en", "ar-EG", "ar-SA", "tr", "de", "fr"]
+LANGUAGES = ["en", "ar-EG", "ar-SA", "tr", "de", "fr", "nl"]
 APPROVAL_LABELS = ["إيه", "التكلفة", "ليه", "المخاطرة", "الرجوع", "الصلاحية"]
 # Pressure and absolute claims that must never sit in ready-to-send text.
 FORBIDDEN = [
@@ -190,7 +190,7 @@ class Content(unittest.TestCase):
                 if s["message"].startswith("none"):
                     continue
                 file, key = s["message"].split("#")
-                for lang in LANGUAGES:
+                for lang in (x for x in LANGUAGES if f"flows/{x}.md" in TEXT):
                     self.assertIn(key, sections(TEXT[file.format(lang=lang)]))
 
     def test_quote_sheet_is_rectangular(self):

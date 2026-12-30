@@ -67,7 +67,7 @@ def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
         return "no margin"
     if s["p_started"] < 0.5:
         return "too little capital"
-    if s["profit_mean"] <= 0 or c.beat_share < 0.10:
+    if s["profit_mean"] <= s["profit_mean_se"] or c.beat_share < 0.10:      # a mean inside its own noise is not a gain
         return "do not start"
     if s["p_loss"] >= 0.6:
         return "bounded test only"

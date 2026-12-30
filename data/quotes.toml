@@ -1,0 +1,119 @@
+# Numbers from results/*.csv that are repeated in prose. `check` fails when the text and the file disagree, and prints the text to use.
+
+[[quote]]
+file = "docs/capital.md"
+text = "EG cod_dropship 300: loss {}%, median {}"
+values = [
+  { result = "feasibility", where = { market = "EG", model = "cod_dropship", capital = "300" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "EG", model = "cod_dropship", capital = "300" }, column = "profit_p50" },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "US china_dropship: loss {}% at 1,000, {}% at 5,000, {}% at 1,000,000; medians {}, {}, {}"
+values = [
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "1000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "1000000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "1000" }, column = "profit_p50" },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_p50" },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "1000000" }, column = "profit_p50" },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "US 5,000: loss {}% with one store, {}% with five; median {} against {}"
+values = [
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "profit_p50" },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "profit_p50" },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "25,000: loss {}% one US store, {}% five US stores, {}% five different models, {}% four European bets, {}% five Egyptian COD stores"
+values = [
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 different models and platforms", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 stores, EG cash on delivery", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "four European bets (domestic supplier in NL and DE, print on demand, own brand) with 100,000: loss {}%, median {}"
+values = [
+  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "100000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "100000" }, column = "profit_p50", round = -2 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "DE private_label 50,000: loss {}%, NL {}%"
+values = [
+  { result = "feasibility", where = { market = "DE", model = "private_label", capital = "50000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "NL", model = "private_label", capital = "50000" }, column = "p_loss", mul = 100, round = 0 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "US 5,000: mean {}, median {}"
+values = [
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_mean", round = -2 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_p50" },
+]
+
+[[quote]]
+file = "docs/00-essence.md"
+text = "(m) US parcels from China: {}% of stores get an order for less than break-even; with a stop rule an owner with 5,000 loses about {} in the middle case, and {}% of runs end in loss."
+values = [
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "beat_share", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+]
+
+[[quote]]
+file = "docs/00-essence.md"
+text = "US China dropshipping with the same goods cost: {}% of stores work when the item sells at 29, {}% at 59."
+values = [
+  { result = "sensitivity", where = { market = "US", model = "china_dropship", parameter = "model.base_price" }, column = "beat_share_lo", mul = 100, round = 0 },
+  { result = "sensitivity", where = { market = "US", model = "china_dropship", parameter = "model.base_price" }, column = "beat_share_hi", mul = 100, round = 0 },
+]
+
+[[quote]]
+file = "docs/00-essence.md"
+text = "(m) For a store that already works, cutting at 80% instead of 100% raised the mean from {} to {} in the US case and from {} to {} in Egypt; the gain is smaller where stock is held."
+values = [
+  { result = "scaling", where = { market = "US", scale_when = "0.7", scale_up = "1.3", trim_when = "1" }, column = "profit_mean", round = -3 },
+  { result = "scaling", where = { market = "US", scale_when = "0.7", scale_up = "1.3", trim_when = "0.8" }, column = "profit_mean", round = -3 },
+  { result = "scaling", where = { market = "EG", scale_when = "0.7", scale_up = "1.3", trim_when = "1" }, column = "profit_mean", round = -2 },
+  { result = "scaling", where = { market = "EG", scale_when = "0.7", scale_up = "1.3", trim_when = "0.8" }, column = "profit_mean", round = -2 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "| Simulated first six months, one post a day, US dropship | - | median {} orders, best tenth {} or more; {}% get none, {}% end below zero with a 95 a month store. View counts are sourced, view-to-order is a guess |"
+values = [
+  { result = "organic", where = { market = "US", model = "china_dropship", posts_per_week = "7", fixed_month = "95" }, column = "orders_p50" },
+  { result = "organic", where = { market = "US", model = "china_dropship", posts_per_week = "7", fixed_month = "95" }, column = "orders_p90" },
+  { result = "organic", where = { market = "US", model = "china_dropship", posts_per_week = "7", fixed_month = "95" }, column = "p_zero_orders", mul = 100, round = 0 },
+  { result = "organic", where = { market = "US", model = "china_dropship", posts_per_week = "7", fixed_month = "95" }, column = "p_loss", mul = 100, round = 0 },
+]
+
+[[quote]]
+file = "OWNER.ar.md"
+text = "- أغلب المتاجر الجديدة بتخسر. في المحاكاة، 5,000 دولار في دروب شيبنج من الصين لأمريكا بتنتهي بخسارة في {} حالة من كل 100، والحالة اللي في النص بتخسر حوالي {} دولار لأن فيه قاعدة بتوقفك."
+values = [
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
+]
+
+[[quote]]
+file = "OWNER.ar.md"
+text = "- أول 5,000 دولار: متجر واحد. خمس متاجر بالمبلغ ده مابيحسنوش فرصتك، والحالة اللي في النص بتخسر أكتر ({} بدل {} دولار). التعدد بيفرق من حوالي 25,000 دولار، وأحسن نتيجة كانت لأربع مشاريع مختلفة تحت شركة أوروبية واحدة."
+values = [
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
+]

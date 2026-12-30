@@ -47,9 +47,9 @@ def c_init(a):
 
 
 def c_check(a):
-    from . import facts, params, records
+    from . import facts, params, quotes, records
     reg = facts.load()
-    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg)
+    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check()
     for e in errs:
         print(e)
     print(f"{len(reg.facts)} facts, {len(reg.gaps)} open gaps, {len(facts.stale(reg))} older than {facts.STALE_DAYS} days, {len(errs)} errors")

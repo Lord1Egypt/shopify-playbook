@@ -114,8 +114,8 @@ When: test order passed, product live, tracking correct.
 Needs: break-even CPA per product, free cash, `rb.go-live` stage at least "read". Approval `start_ads`.
 Steps
 1. `python3 -m playbook unit EG cod_stock` with the store's own numbers. Note `breakeven_cpa`, `product_must` (does this product meet it?) and `keep_kill`. For COD, ads are judged on `breakeven_per.placed`; `state/products.toml` takes `breakeven_per.confirmed`, because cancelled orders are not counted there.
-2. Budget per product: up to 5 x break-even CPA, about 0.6 x a day, judged every day. Stopping losers early costs less and finds as many winners as spending a fixed 3 x first (results/policy_study.csv). The ad platform's minimum daily budget can force a faster pace. Example Egypt: break-even 4.84 USD, so 15 to 24 USD. Products at once = `products_affordable_now` from `choose`.
-3. All daily budgets together x 1.75 must stay under `ads_per_day`: Meta's developer page allows 25% over on a day [F:meta.budget.daily.overspend], its advertiser help is remembered as 75% (know-how). The guard refuses otherwise. With `ads_per_day = 20` that is 11.40 USD.
+2. Budget per product: up to 5 x break-even CPA, about 0.6 x a day, judged every day. In the simulation the typical run loses a little less this way than with one look at 3 x or 5 x; the average result is the same within noise (results/policy_study.csv). The ad platform's minimum daily budget can force a faster pace. Example Egypt: break-even 4.84 USD, so 15 to 24 USD. Products at once = `products_affordable_now` from `choose`.
+3. All daily budgets together x 1.75 must stay under `ads_per_day`: Meta may spend 75% over on one day [F:meta.budget.daily.overspend.flex]; its developer page still says 25% [F:meta.budget.daily.overspend]. The guard refuses otherwise. With `ads_per_day = 20` that is 11.40 USD.
 4. Creative: 3 to 5 videos per product from `ads.brief_schema`, checked with `ads.claim_checklist`.
 5. Campaign: `Meta.create_paused_campaign(name)` or the Meta MCP, which also creates paused [F:meta.mcp.paused_default]. Ad set and ads: Ads Manager or MCP, not built here. Objective sales, optimise for purchase, one country, broad audience, budget on the ad set, name ending in ` [pb:PRODUCT_ID]`. One ad set per product. An active ad set without the tag is reported every day and nobody judges it.
 6. Owner approves, then switch on. Review usually ends within 24 hours [F:meta.policy.review.time].
@@ -190,7 +190,7 @@ Needs: approval or mandate for `raise_budget`; cash for goods until the payout l
 Steps
 1. Cash test: daily outflow (ads + goods + delivery) x payout days must stay under 70% of free cash (`fail:cash.scaled_out_of_cash`).
 2. Raise by 30% at most, then wait 3 days or 10 orders. The loop proposes exactly this step. Meta allows 4 budget changes an hour [F:meta.api.budget_changes_hour]; plan one every three days.
-3. Before the raise crosses `ads_per_day` / 1.25, the owner changes `caps_usd` and the account limit, both.
+3. Before the raise crosses `ads_per_day` / 1.75, the owner changes `caps_usd` and the account limit, both.
 4. In parallel: second supplier sampled, second creative set, second payment processor with real volume.
 5. At 100 delivered orders: `rb.weekly` step 1, then negotiate price or a small lot: `python3 -m playbook landed state/routes.toml`.
 Check: marginal CPA = extra spend / extra orders after the raise, below break-even.
@@ -203,8 +203,8 @@ Steps
 1. Pause its ads (auto). Set reorders to zero, tell the supplier in writing.
 2. Ship or refund open orders.
 3. No stock held: status ARCHIVED (approval if it still sells by itself). Remove its table from `state/products.toml` only after the ad set is paused.
-4. Stock held: `python3 -m playbook stock 200 20 6 1.5 12 --cost-per-sale 3 --fees 0.05 --ads 0.1 --holding 0.05 --salvage 2` (units, price, sales a week, elasticity, weeks left). Elasticity 1.5 to 2.5 when unknown.
-5. Follow `advice`. "sell one by one": set `price` with approval, first to the own list and as a bundle, then as a marketplace listing. "sell the lot now": three wholesalers, one price, cash on pickup.
+4. Stock held: `python3 -m playbook stock 200 20 6 1.5 12 --cost-per-sale 3 --fees 0.05 --ads 0.1 --holding 0.05 --offer 2` (units, price, sales a week, elasticity, weeks left). Elasticity 1.5 to 2.5 when unknown.
+5. Follow `best_on_these_inputs`, unless `weekly_sales_needed_to_beat_the_offer` is above what you ever sold. One by one: set `price` with approval, first to the own list and as a bundle, then as a marketplace listing. The lot: three wholesalers, one price, cash on pickup.
 6. Every week run it again with units left and real sales. Below `floor_price` sell the lot.
 7. EU discount: show the lowest price of the last 30 days [F:eu.pricing.discount_30_days].
 Check: units left = count on the shelf; the sale's cash is in the bank.
