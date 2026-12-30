@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import tomllib
 from pathlib import Path
 
@@ -17,6 +18,12 @@ ORDER = {"start with limits": 0, "measure first": 1, "bounded test only": 2, "do
 LAST = {"digital", "high_ticket"}      # ranked after the rest: their inputs are the weakest in the repo
 LANGUAGE = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "NG": "en", "ZA": "en", "PH": "en", "IN": "en", "DE": "de", "FR": "fr", "IT": "it", "ES": "es", "MX": "es", "BR": "pt",
             "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id"}         # the rest of the markets: ar
+MEASURE = {"cpm": "the price of 1,000 ad views (20 USD of ads to a page that sells nothing yet, or Meta's own estimate in the ad set)",
+           "google_click": "the click price (Keyword Planner, or 20 USD of clicks)",
+           "cod_refuse": "the share of cash parcels refused (ask the carrier for its rate in this category, in writing)",
+           "local_delivery": "the delivery price (a carrier's or the marketplace's written tariff for your weight)",
+           "goods_share": "a written price from a brand or wholesaler for the exact product",
+           "model": "this model's own guesses: wholesale price of three products, and the first 20 orders' ad cost"}
 OVERRUN = 1.4               # bills under way take a loss up to this far past a stop, so the stop sits that much inside the owner's own limits
 MAX_FIXED_SHARE = 0.25      # legal and platform set-up may not eat more than this share of the capital
 
@@ -72,7 +79,7 @@ def first_test(c: scenario.Case, stop: float) -> dict:
             "note": "planned at 3 break-evens a product on average; look every day, a single test may run to 5"}
 
 
-def product_bar(market: str, model: str, ratio: float = 0.8, override: dict | None = None) -> dict | None:
+def product_bar(market: str, model: str, ratio: float = 1.25, override: dict | None = None) -> dict | None:
     """The average product of a model usually fails. This is what a product needs so that break-even CPA >= ratio x expected CPA."""
     raw = scenario.tables()["models"][model]
     key = "goods" if raw["goods_mode"] == "abs" else "goods_share"
@@ -90,7 +97,10 @@ def product_bar(market: str, model: str, ratio: float = 0.8, override: dict | No
             lo, hi = (mid, hi) if ok(mid) else (lo, mid)
         goods = scenario.build(market, model, {**ov, "model.base_price": base * mult, f"model.{key}": lo}).order.goods
         out.append({"price_usd": round(price, 2), "max_goods_usd": round(goods, 2)})
-    return {"rule": f"goods cost at most this, so that an average ad result pays {ratio:.0%} of itself; None = no goods cost is low enough at this price", "by_price": out}
+    wins = scenario.build(market, model, ov | {"model.base_price": base})
+    share = 0.5 * (1 + math.erf(math.log(ratio) / wins.sigma / math.sqrt(2)))
+    return {"rule": f"goods cost at most this, so that the break-even cost per order is {ratio:g} times what a typical new store pays: about {share:.0%} of such products then pay for their ads. "
+                    "None = no goods cost is low enough at this price", "by_price": out}
 
 
 def _own_figures(job) -> dict | None:
@@ -216,12 +226,12 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         y["market"].append(x["market"])
     for x in [*good, *shops.values()]:
         r = x.pop("_route")
-        x.pop("_override", None)
+        ov = x.pop("_override", None) or {}
         if x in good:
             f = x["first_test"]
             f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"a winner so far from {k['min_orders_to_scale']}, raise only from 10 orders"
                                     for k in adtest.table(f["breakeven_cpa"], f["median_new_store_cpa"], multiples=(1, 2, 3, 5))]
-            x["product_must"] = product_bar(x["market"], x["model"])
+            x["product_must"] = product_bar(x["market"], x["model"], override=ov)
             n = f["products_affordable_now"]
             x["release_first_usd"] = min(round(n * f["all_in_per_product_usd"]), x["stop_this_bet_after_losing_usd"])
             x["release_rule"] = f"{n} product tests at {f['all_in_per_product_usd']:.0f} USD. The rest of the money stays where it is until one passes; the stop is a ceiling, not a budget"
@@ -242,6 +252,10 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     goods = float(intake.get("goods_on_hand_usd", 0))
     if good and good[0]["verdict"] == "start with limits":
         answer = "start, with the stop on each option"
+    elif good and good[0]["verdict"] == "measure first":
+        weak = good[0]["unsourced_inputs"]
+        answer = ("measure first: it looks good only because figures nobody has sourced say so. Before stock or a real test, get these for the first option, then rerun with `overrides`: "
+                  + "; ".join(MEASURE.get(k, k) for k in weak))
     elif good:
         answer = "test only: the average case loses. Release `release_first_usd` of one option, never more than its stop, then decide from measured numbers"
     elif shops:
@@ -253,6 +267,10 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
              "Read the route card and the country card of the option (`show <id>`), then rerun `sim` with the owner's own numbers."]
     if capital < 100:
         notes.append("No capital: first earn it with paid-in-advance work or orders for local goods, `find zero --kind channel` and docs/capital.md, plan 0.")
+    if any(k.startswith("model.") for k in own) and len({x["model"] for x in best.values()}) > 1:
+        notes.append(f"{', '.join(k for k in own if k.startswith('model.'))} in `overrides` was used for every model below. A goods cost belongs to one product: put the models it does not describe in `exclude_models`")
+    if monthly < total and monthly / OVERRUN < 0.35 * (capital / 4 if capital >= 25_000 else capital):
+        notes.append(f"The simulated year stops for good at the monthly loss limit ({monthly:.0f} USD, taken with room for bills under way). With a pause to the next month instead, up to {total:.0f} USD can go in the year: both limits are the owner's, so ask which one ends the project")
     if goods > 0:
         notes[:0] = goods_papers(str(intake.get("goods_note", "")), sorted(want | {home}))
         notes.insert(0, f"The owner already holds goods worth {goods:.0f} USD: that decision comes first and does not need this list. docs/capital.md, section on goods, then `stock`.")

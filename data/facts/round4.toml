@@ -1356,3 +1356,148 @@ quote = "/open_api/v1.3/report/integrated/get/"
 accessed = 2026-12-30
 confidence = "medium"
 notes = "Third-party index of the API; TikTok's own SDK page names the same path without the version, and /adgroup/status/update/ for pausing."
+
+# Ad cost on local marketplaces and Gulf store benchmarks, round 5
+
+[[fact]]
+id = "trendyol.ads.cpc.home.2025"
+market = "TR"
+claim = "Trendyol product ads: click price in home and living, 2025"
+value = "0.45-1.40"
+unit = "TRY/click"
+source_url = "https://birfatura.com/trendyol-reklam-mutlaka-vermeli-mi/"
+source_type = "secondary"
+quote = "Ev & Yaşam: 0,45 - 1,40 TL"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Seller field data by an integrator blog, no sample size. Clothing 0.35-1.10, cosmetics 0.60-2.00, electronics 1.20-3.50, mother and baby 0.50-2.20. At 3% conversion about 15 to 47 TRY an order; the conversion is an assumption."
+
+[[fact]]
+id = "trendyol.payout.days"
+market = "TR"
+claim = "Trendyol transfers seller balances on two days a week"
+value = "Monday and Thursday"
+unit = "text"
+source_url = "https://birfatura.com/trendyol-erken-odeme/"
+source_type = "secondary"
+quote = "Normalde Trendyol, satışlardan elde edilen gelirleri her hafta Pazartesi ve Perşembe günlerinde satıcılara aktarır"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The days between delivery and the due date are not on the page: read them in the seller contract."
+
+[[fact]]
+id = "trendyol.early-payment.daily"
+market = "TR"
+claim = "Trendyol early payment cost, per day left until the due date"
+value = 0.14
+unit = "percent/day"
+source_url = "https://birfatura.com/trendyol-erken-odeme/"
+source_type = "secondary"
+quote = "Örneğin şu an günlük %0.14 faiz alınıyor"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Changes often. 20 days early costs 2.8% of the amount."
+
+[[fact]]
+id = "allegro.ads.share.turnover"
+market = "PL"
+claim = "Allegro Ads spend as a share of turnover where competition is high, one seller's answer in the Allegro forum"
+value = "3-6"
+unit = "percent of turnover"
+source_url = "https://spolecznosc.allegro.pl/t5/zaawansowani-sprzedawcy/ile-wydajecie-na-ads-w-stosunku-do-obrot%C3%B3w/m-p/1173007"
+source_type = "secondary"
+quote = "generalnie 3-6% obrotu na Ads to dość typowy zakres dla produktów z wysoką konkurencją"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-08"
+notes = "Established sellers with reviews. A new listing pays more."
+
+[[fact]]
+id = "br.mercadolivre.ads.acos.target"
+market = "BR"
+claim = "Mercado Livre Product Ads: advertising share of ad sales an agency calls healthy"
+value = "8-15"
+unit = "percent"
+source_url = "https://gosmarter.com.br/marketplace-ads-2026-product-ads-shopee-amazon-advertising/"
+source_type = "secondary"
+quote = "8-15% (varia por categoria, para ML Full pode ser mais flexível)"
+accessed = 2026-12-30
+confidence = "low"
+notes = "A target, not a measured average. The page gives no method. Shopee 10-20%, Amazon 5-15% on the same page."
+
+[[fact]]
+id = "gcc.cac.home.ae.2026"
+market = "AE"
+claim = "Own-store cost per new customer in home and lifestyle, UAE, from an agency's accounts"
+value = "120-280"
+unit = "AED/customer"
+source_url = "https://upgrowth.in/d2c-roas-cac-benchmarks-uae-ksa-kuwait-2026/"
+source_type = "vendor"
+quote = "CAC range: AED 120 to AED 280"
+accessed = 2026-12-30
+confidence = "low"
+notes = "About 33 to 76 USD. Brands spending 30,000 AED a month or more on a channel. Beauty 85-180, food 45-110, fashion 95-190, supplements 70-140."
+
+[[fact]]
+id = "gcc.cac.beauty.sa.2026"
+market = "SA"
+claim = "Own-store cost per new customer in beauty, Saudi Arabia, from an agency's accounts"
+value = "60-140"
+unit = "SAR/customer"
+source_url = "https://upgrowth.in/d2c-roas-cac-benchmarks-uae-ksa-kuwait-2026/"
+source_type = "vendor"
+quote = "CAC range: SAR 60 to SAR 140"
+accessed = 2026-12-30
+confidence = "low"
+notes = "About 16 to 37 USD. Food 40-95, fashion 80-170, supplements 55-120. The agency puts Saudi Arabia 15 to 20% cheaper than the UAE."
+
+[[fact]]
+id = "gcc.cod.roas_drop.sa.2026"
+market = "SA"
+claim = "Cash on delivery lowers return on ad spend for Saudi brand stores, agency figure"
+value = "15-20"
+unit = "percent"
+source_url = "https://upgrowth.in/d2c-roas-cac-benchmarks-uae-ksa-kuwait-2026/"
+source_type = "vendor"
+quote = "Cash-on-delivery drops ROAS by 15 to 20 percent"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Same page: 8 to 12% of cash orders fail. Those are known brands; an unknown store has more refusals."
+
+[[fact]]
+id = "tr.einvoice.archive.every_sale"
+market = "TR"
+claim = "Turkey: a seller on balance-sheet books issues every invoice as e-arşiv from the first sale, whatever the amount; on simplified or business-account books paper is allowed to 3,000 TRY until the end of 2026"
+value = "every sale"
+unit = "text"
+source_url = "https://www.parasut.com/blog/internet-satislarinda-fatura-nasil-kesilir"
+source_type = "vendor"
+quote = "e-Ticarette yapılan her satış için fatura düzenlemek zorunludur"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From 2027-01-01 the 3,000 TRY exception ends for the small books too, F:tr.einvoice.archive.all.2027. Vendor pages; the communiqué was not read."
+
+[[fact]]
+id = "tr.einvoice.archive.all.2027"
+market = "TR"
+claim = "Turkey: date from which simplified and business-account taxpayers issue all invoices as e-arşiv"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://www.24saatgazetesi.com/e-arsiv-fatura-zorunlulugu-2027ye-ertelendi"
+source_type = "secondary"
+quote = "01/01/2027 tarihine ertelenmiştir"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It was postponed once already: check for a new postponement."
+
+[[fact]]
+id = "tr.invoice.deadline.days"
+market = "TR"
+claim = "Turkey: days after delivery within which the invoice is issued, cash on delivery included"
+value = 7
+unit = "days"
+source_url = "https://www.parasut.com/blog/internet-satislarinda-fatura-nasil-kesilir"
+source_type = "vendor"
+quote = "Fatura, malın teslim edildiği tarihten itibaren en geç 7 gün içinde kesilmelidir"
+accessed = 2026-12-30
+confidence = "medium"

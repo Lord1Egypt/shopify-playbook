@@ -158,3 +158,75 @@ values = [
   { result = "caps", where = { market = "NL", model = "dealer_dropship", ads_per_day_cap = "100" }, column = "profit_mean" },
   { result = "caps", where = { market = "NL", model = "dealer_dropship", ads_per_day_cap = "300" }, column = "profit_mean" },
 ]
+
+[[quote]]
+file = "docs/marketing.md"
+text = "| US dropship ({}, {}) | {} / {} | {} / {} | {} / {} | {} / {} | {} / {} |"
+values = [
+  { unit = "breakeven", market = "US", model = "china_dropship", round = 1 },
+  { unit = "cpa", market = "US", model = "china_dropship", round = 1 },
+  { adtest = 1, column = "min_orders_to_continue", market = "US", model = "china_dropship" },
+  { adtest = 1, column = "min_orders_to_scale", market = "US", model = "china_dropship" },
+  { adtest = 2, column = "min_orders_to_continue", market = "US", model = "china_dropship" },
+  { adtest = 2, column = "min_orders_to_scale", market = "US", model = "china_dropship" },
+  { adtest = 3, column = "min_orders_to_continue", market = "US", model = "china_dropship" },
+  { adtest = 3, column = "min_orders_to_scale", market = "US", model = "china_dropship" },
+  { adtest = 5, column = "min_orders_to_continue", market = "US", model = "china_dropship" },
+  { adtest = 5, column = "min_orders_to_scale", market = "US", model = "china_dropship" },
+  { adtest = 10, column = "min_orders_to_continue", market = "US", model = "china_dropship" },
+  { adtest = 10, column = "min_orders_to_scale", market = "US", model = "china_dropship" },
+]
+
+[[quote]]
+file = "docs/marketing.md"
+text = "| EG COD stock ({}, {}) | {} / {} | {} / {} | {} / {} | {} / {} | {} / {} |"
+values = [
+  { unit = "breakeven", market = "EG", model = "cod_stock", round = 1 },
+  { unit = "cpa", market = "EG", model = "cod_stock", round = 1 },
+  { adtest = 1, column = "min_orders_to_continue", market = "EG", model = "cod_stock" },
+  { adtest = 1, column = "min_orders_to_scale", market = "EG", model = "cod_stock" },
+  { adtest = 2, column = "min_orders_to_continue", market = "EG", model = "cod_stock" },
+  { adtest = 2, column = "min_orders_to_scale", market = "EG", model = "cod_stock" },
+  { adtest = 3, column = "min_orders_to_continue", market = "EG", model = "cod_stock" },
+  { adtest = 3, column = "min_orders_to_scale", market = "EG", model = "cod_stock" },
+  { adtest = 5, column = "min_orders_to_continue", market = "EG", model = "cod_stock" },
+  { adtest = 5, column = "min_orders_to_scale", market = "EG", model = "cod_stock" },
+  { adtest = 10, column = "min_orders_to_continue", market = "EG", model = "cod_stock" },
+  { adtest = 10, column = "min_orders_to_scale", market = "EG", model = "cod_stock" },
+]
+
+[[quote]]
+file = "docs/marketing.md"
+text = "| TR COD stock ({}, {}) | {} / {} | {} / {} | {} / {} | {} / {} | {} / {} |"
+values = [
+  { unit = "breakeven", market = "TR", model = "cod_stock", round = 1 },
+  { unit = "cpa", market = "TR", model = "cod_stock", round = 1 },
+  { adtest = 1, column = "min_orders_to_continue", market = "TR", model = "cod_stock" },
+  { adtest = 1, column = "min_orders_to_scale", market = "TR", model = "cod_stock" },
+  { adtest = 2, column = "min_orders_to_continue", market = "TR", model = "cod_stock" },
+  { adtest = 2, column = "min_orders_to_scale", market = "TR", model = "cod_stock" },
+  { adtest = 3, column = "min_orders_to_continue", market = "TR", model = "cod_stock" },
+  { adtest = 3, column = "min_orders_to_scale", market = "TR", model = "cod_stock" },
+  { adtest = 5, column = "min_orders_to_continue", market = "TR", model = "cod_stock" },
+  { adtest = 5, column = "min_orders_to_scale", market = "TR", model = "cod_stock" },
+  { adtest = 10, column = "min_orders_to_continue", market = "TR", model = "cod_stock" },
+  { adtest = 10, column = "min_orders_to_scale", market = "TR", model = "cod_stock" },
+]
+
+[[quote]]
+file = "docs/marketing.md"
+text = "| TR marketplace, wholesale goods ({}, {}) | {} / {} | {} / {} | {} / {} | {} / {} | {} / {} |"
+values = [
+  { unit = "breakeven", market = "TR", model = "marketplace_local", round = 1 },
+  { unit = "cpa", market = "TR", model = "marketplace_local", round = 1 },
+  { adtest = 1, column = "min_orders_to_continue", market = "TR", model = "marketplace_local" },
+  { adtest = 1, column = "min_orders_to_scale", market = "TR", model = "marketplace_local" },
+  { adtest = 2, column = "min_orders_to_continue", market = "TR", model = "marketplace_local" },
+  { adtest = 2, column = "min_orders_to_scale", market = "TR", model = "marketplace_local" },
+  { adtest = 3, column = "min_orders_to_continue", market = "TR", model = "marketplace_local" },
+  { adtest = 3, column = "min_orders_to_scale", market = "TR", model = "marketplace_local" },
+  { adtest = 5, column = "min_orders_to_continue", market = "TR", model = "marketplace_local" },
+  { adtest = 5, column = "min_orders_to_scale", market = "TR", model = "marketplace_local" },
+  { adtest = 10, column = "min_orders_to_continue", market = "TR", model = "marketplace_local" },
+  { adtest = 10, column = "min_orders_to_scale", market = "TR", model = "marketplace_local" },
+]

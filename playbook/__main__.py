@@ -135,6 +135,8 @@ def c_unit(a):
 def c_sim(a):
     from . import sim
     _case(a)
+    if a.stop and a.stop <= 1:
+        raise SystemExit(f"--stop is money in USD, not a share: for {a.stop:.0%} of the capital write --stop {a.stop * a.capital:.0f}")
     pol = sim.with_policy(sim.Policy.for_capital(a.capital), max_loss=min(a.stop / a.capital, 1.0)) if a.stop else None
     r = sim.run(a.market.upper(), a.model, a.capital, policy=pol, override=pairs(a.set) or None, runs=a.runs, days=a.days, seed=a.seed)
     show({k: round(v, 3) if isinstance(v, float) else v for k, v in r.summary().items()})

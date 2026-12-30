@@ -1,6 +1,8 @@
 # Market parameters, all money in USD. Labels are explained in playbook/params.py.
 # china_parcel: "ok" (parcel dropshipping from China works), "costly" (works, duties bite), "blocked" (do not plan on it).
 # cpa_market_adj, prepaid_adj: multiply the CPA.
+# meta_fee, google_fee: digital tax fee the ad platform adds; nobody gets it back.
+# mkt_*: fees and payout of the local marketplaces, used by model marketplace_local only.
 # bulk_duty_pct: duty on stock imported in lots.
 # ext_gateway_fee: Shopify surcharge on card orders through an outside gateway.
 # price_level: what the same offer can be priced at compared with the US. Set to sqrt(GDP per head PPP / US), a heuristic.
@@ -52,6 +54,8 @@ pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee"
 payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
 dispute_fee = { v = 12.78, src = "F:shopify.chargeback.fee.uk", mul = 1.2782 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+meta_fee = { v = 0.02, src = "F:meta.location.fee.gb", mul = 0.01 }
+google_fee = { v = 0.02, src = "F:google.ads.surcharge.gb", mul = 0.01 }
 
 [DE]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -102,6 +106,8 @@ pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee"
 payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+meta_fee = { v = 0.03, src = "F:meta.location.fee.fr", mul = 0.01 }
+google_fee = { v = 0.03, src = "F:google.ads.surcharge.fr", mul = 0.01 }
 
 [IT]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -127,6 +133,8 @@ pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee"
 payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+meta_fee = { v = 0.03, src = "K", lo = 0, hi = 0.05, why = "Meta charges 2 to 5% where a digital tax exists, F:meta.location.fee.range; taken as Google's rate here" }
+google_fee = { v = 0.03, src = "F:google.ads.surcharge.it", mul = 0.01 }
 
 [ES]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -152,6 +160,8 @@ pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee"
 payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+meta_fee = { v = 0.03, src = "K", lo = 0, hi = 0.05, why = "Meta charges 2 to 5% where a digital tax exists, F:meta.location.fee.range; taken as Google's rate here" }
+google_fee = { v = 0.03, src = "F:google.ads.surcharge.es", mul = 0.01 }
 
 [NL]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -177,6 +187,9 @@ pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee"
 payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+mkt_commission = { v = 0.125, src = "F:bol.commission.kitchen.high", mul = 0.01, lo = 0.07, hi = 0.17 }
+mkt_order_fee = { v = 1.013, src = "F:bol.commission.fixed.max", mul = 1.0662, lo = 0.2, hi = 1.1 }
+mkt_payout = { v = 14, src = "K", lo = 9, hi = 21, why = "twice a month, F:bol.payout.cycle" }
 
 [PL]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -202,6 +215,9 @@ pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee"
 payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+mkt_commission = { v = 0.13, src = "K", lo = 0.08, hi = 0.17, why = "Allegro 2.5 to 17% by category, F:allegro.commission.max, on price plus delivery" }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 0.3, why = "1 PLN without the subscription, F:allegro.transaction_fee" }
+mkt_payout = { v = 5, src = "K", lo = 2, hi = 14, why = "own balance, paid on request" }
 
 [CA]
 cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
@@ -274,6 +290,9 @@ pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR
 payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
 dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe.dispute.fee.ae" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce or EasyOrders" }
+mkt_commission = { v = 0.14, src = "F:amazon.sa.referral.home", mul = 0.01, lo = 0.13, hi = 0.27 }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 1, why = "none named beside commission and shipping" }
+mkt_payout = { v = 12, src = "K", lo = 7, hi = 16, why = "Noon weekly, F:noon.payout.day.gulf; Amazon every two weeks, F:amazon.sa.payout.cycle" }
 
 [AE]
 cpa_market_adj = { v = 1.31, src = "D", lo = 0.92, hi = 2.1, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.ae.2025.est" }
@@ -298,6 +317,9 @@ pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR
 payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
 dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe.dispute.fee.ae" }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+mkt_commission = { v = 0.15, src = "F:noon.commission.home.ae", mul = 0.01, lo = 0.14, hi = 0.27 }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 1, why = "none named beside commission and shipping" }
+mkt_payout = { v = 12, src = "K", lo = 7, hi = 16, why = "Noon weekly, F:noon.payout.day.gulf; Amazon every two weeks, F:amazon.ae.payout.cycle" }
 
 [KW]
 cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
@@ -371,6 +393,9 @@ pay_fixed = { v = 0.056, src = "K", lo = 0.03, hi = 0.08, why = "3 EGP" }
 payout_days = { v = 6, src = "K", lo = 1, hi = 10, why = "COD remittance 3 to 7 days, F:cod.remittance.cycle.eg" }
 dispute_fee = { v = 5, src = "K", lo = 2, hi = 16, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce or EasyOrders" }
+mkt_commission = { v = 0.137, src = "D", lo = 0.114, hi = 0.17, why = "Noon kitchen 12%, F:noon.commission.kitchen.eg, plus 14% VAT on the fee; Amazon.eg 11.5% before VAT, F:amazon.eg.referral.kitchen" }
+mkt_order_fee = { v = 0.28, src = "D", lo = 0, hi = 0.5, why = "Jumia small item 15 EGP / 53.96, F:jumia.processing.small.eg; Noon charges shipping instead" }
+mkt_payout = { v = 9, src = "K", lo = 7, hi = 16, why = "Noon pays weekly after delivery, F:noon.payout.day.eg; Amazon every two weeks" }
 
 [TR]
 google_click = { v = 0.35, src = "K", lo = 0.2, hi = 0.6, why = "no Google click price found for this country; the Meta ratio (0.2) looks too good to be true" }
@@ -396,6 +421,11 @@ pay_fixed = { v = 0.01, src = "K", lo = 0, hi = 0.05, why = "small fixed fee" }
 payout_days = { v = 21, src = "F:iyzico.payout.tr" }
 dispute_fee = { v = 5, src = "K", lo = 2, hi = 15, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce or EasyOrders" }
+meta_fee = { v = 0.05, src = "F:meta.location.fee.tr", mul = 0.01 }
+google_fee = { v = 0.0225, src = "F:google.ads.surcharge.tr", mul = 0.01 }
+mkt_commission = { v = 0.21, src = "F:trendyol.commission.apparel.2026-11.tr", lo = 0.17, hi = 0.225, why = "home textile and glassware 20 to 22% before VAT in the same table; a registered seller gets the VAT back" }
+mkt_order_fee = { v = 0.213, src = "F:trendyol.service-fee.2026-11.tr", mul = 0.019399 }
+mkt_payout = { v = 28, src = "K", lo = 14, hi = 45, why = "Hepsiburada 28 to 45 days, F:hepsiburada.payout.range.tr; the Trendyol cycle is not in the registry" }
 
 [MA]
 cpa_market_adj = { v = 1.5, src = "H", lo = 1.12, hi = 2.4, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
@@ -540,6 +570,9 @@ pay_fixed = { v = 0.2, src = "D", lo = 0.09, hi = 0.35, why = "BRL 1.99 and 0.49
 payout_days = { v = 15, src = "K", lo = 1, hi = 32, why = "card money comes after about 30 days unless advanced; Pix at once" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+mkt_commission = { v = 0.14, src = "K", lo = 0.11, hi = 0.2, why = "Shopee above R$ 80, in the note of F:br.shopee.commission.under80; Mercado Livre Classico 11 to 14%" }
+mkt_order_fee = { v = 3.54, src = "D", lo = 0.8, hi = 4.6, why = "Shopee R$ 20 per item from R$ 100 to 199.99 / 5.6476, note of F:br.shopee.commission.under80 and F:br.fx.usd.2026-12-23" }
+mkt_payout = { v = 14, src = "K", lo = 7, hi = 21, why = "Mercado Libre pays every two weeks, F:mercadolibre.payout.cycle" }
 
 [MX]
 cpa_market_adj = { v = 1.4, src = "H", lo = 1, hi = 2.4, why = "cheap CPM often means weaker purchase intent" }
@@ -564,6 +597,9 @@ pay_fixed = { v = 0.15, src = "K", lo = 0.15, hi = 0.2, why = "MXN 3" }
 payout_days = { v = 5, src = "K", lo = 2, hi = 10, why = "not sourced" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available, F:shopify.payments.mx.supported" }
+mkt_commission = { v = 0.13, src = "F:mx.mercadolibre.commission.clasica", lo = 0.08, hi = 0.17, why = "middle of 8 to 17%" }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 1.3, why = "the extra 20 MXN is for low-price units only, F:mercadolibre.per_unit.mx" }
+mkt_payout = { v = 14, src = "K", lo = 7, hi = 21, why = "every two weeks, F:mercadolibre.payout.cycle" }
 
 [PK]
 cpa_market_adj = { v = 1.9, src = "H", lo = 1.3, hi = 3, why = "as Egypt: low conversion" }
@@ -588,6 +624,9 @@ pay_fixed = { v = 0.05, src = "K", lo = 0, hi = 0.1, why = "none published" }
 payout_days = { v = 5, src = "K", lo = 2, hi = 12, why = "gateway or COD remittance" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+mkt_commission = { v = 0.177, src = "D", lo = 0.1, hi = 0.26, why = "Daraz middle 13% plus 2.25% payment fee, both plus 16% tax, F:pk.marketplace.daraz.commission and F:pk.marketplace.daraz.payment_fee" }
+mkt_order_fee = { v = 0.13, src = "K", lo = 0.03, hi = 0.22, why = "handling fee Rs 10 to 60 per item, note of F:pk.marketplace.daraz.payment_fee" }
+mkt_payout = { v = 12, src = "K", lo = 8, hi = 16, why = "weekly statement, transfer five days later, F:pk.marketplace.daraz.payout" }
 
 [ID]
 cpa_market_adj = { v = 1.5, src = "H", lo = 1, hi = 2.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published here" }
@@ -612,6 +651,9 @@ pay_fixed = { v = 0.1, src = "K", lo = 0, hi = 0.25, why = "bank transfer IDR 4,
 payout_days = { v = 5, src = "K", lo = 2, hi = 12, why = "gateway or COD remittance" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+mkt_commission = { v = 0.085, src = "F:id.marketplace.shopee.admin", lo = 0.025, hi = 0.117, why = "upper half of 2.5 to 11.7%" }
+mkt_order_fee = { v = 0.068, src = "F:id.marketplace.shopee.order_fee", mul = 0.00005424 }
+mkt_payout = { v = 7, src = "K", lo = 3, hi = 14, why = "after the buyer confirms" }
 
 [NG]
 cpa_market_adj = { v = 1.9, src = "H", lo = 1.3, hi = 3, why = "as Egypt: low trust in unknown stores" }
@@ -636,6 +678,9 @@ pay_fixed = { v = 0.07, src = "K", lo = 0.05, hi = 0.1, why = "NGN 100" }
 payout_days = { v = 3, src = "K", lo = 1, hi = 8, why = "next working day at Paystack, F:ng.gateway.paystack.settlement" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+mkt_commission = { v = 0.125, src = "F:ng.marketplace.jumia.commission.fashion", lo = 0.08, hi = 0.2, why = "home 10 to 15% in the note of the same estimate" }
+mkt_order_fee = { v = 0.2, src = "K", lo = 0, hi = 0.6, why = "as Jumia elsewhere, F:jumia.processing.small.eg" }
+mkt_payout = { v = 10, src = "K", lo = 7, hi = 21, why = "weekly statements" }
 
 [ZA]
 cpa_market_adj = { v = 1.4, src = "H", lo = 1, hi = 2.4, why = "cheap CPM often means weaker purchase intent" }

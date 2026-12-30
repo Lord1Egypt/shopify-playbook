@@ -17,6 +17,12 @@ def tables() -> dict[str, dict]:
 
 
 @functools.cache
+def fact_confidence() -> dict[str, str]:
+    from . import facts
+    return {i: f["confidence"] for i, f in facts.load().facts.items()}
+
+
+@functools.cache
 def online_population() -> dict[str, float]:
     vals: dict[tuple[str, str], float] = {}
     with open(ROOT / "data" / "markets" / "worldbank.csv", encoding="utf-8") as fh:
@@ -95,6 +101,9 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         delivery = b["fulfil_fee"] * m["local_delivery"] / t["markets"]["US"]["local_delivery"] if "fulfil_fee" in b else m["local_delivery"]
         if "fulfil_fee" in b:
             pay_pct = pay_fixed = 0.0           # marketplace commission covers payment
+    listed = b.get("listed", False)             # own goods on a local marketplace that takes the money, prints the label and brings most visitors
+    if listed:
+        platform_pct, pay_pct, pay_fixed = m["mkt_commission"], 0.0, 0.0
     cod = 0.0 if b["supply"] in ("none", "china", "pod") else m["cod_share"]
     if b.get("force_cod"):
         cod = 1.0
@@ -104,23 +113,27 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         price=price, vat=m["vat"], goods=goods, inbound=inbound, duty_pct=duty_pct, duty_fixed=duty_fixed,
         delivery=delivery, pay_pct=pay_pct, pay_fixed=pay_fixed, platform_pct=platform_pct,
         return_rate=b["return_rate"], return_cost=b["return_cost"], resale=b["resale"],
-        cod_share=cod, cod_confirm=m["cod_confirm"] if cod else 1.0, cod_refuse=m["cod_refuse"] if cod else 0.0,
-        cod_fee=m["cod_fee"], rto_cost=m["rto_cost"], rto_resale=b.get("rto_resale", 0.0),
+        platform_fixed=m["mkt_order_fee"] if listed else 0.0, cod_share=cod, cod_confirm=m["cod_confirm"] if cod and not listed else 1.0, cod_refuse=m["cod_refuse"] if cod else 0.0,
+        cod_fee=0.0 if listed else m["cod_fee"], rto_cost=m["rto_cost"], rto_resale=b.get("rto_resale", 0.0),
         dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"], fx_pct=common["fx_loss"],
     )
     local = m["google_click"] if ch_name == "google_shopping" and "google_click" in m else m["cpm"] / ch["cpm_ref"]
     cpa = (ch["cpa_ref"] * local
            * (price / m["price_level"] / ch["aov_ref"]) ** ch.get("elasticity", common["elasticity"])
            * (1 + (m.get("ad_tax", 0.0) if m["vat"] == 0 else 0.0)) * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
+    # What the ad platforms add for digital taxes. It comes back to nobody, registered or not.
+    cpa *= 1 + m.get("google_fee" if ch_name.startswith("google") else "meta_fee" if ch_name == "meta" else "", 0.0)
+    # A cash lead costs less than a card purchase, so the discount counts only for the orders that really are cash.
+    cpa *= 1 - o.cod_share * (1 - b.get("cod_lead_adj", 1.0))
     # ad_tax: a seller registered for VAT gets it back, one under the limit pays it and keeps the VAT of the price. Never both.
-    if cod == 0:
+    if cod == 0 and not listed:
         cpa *= m["prepaid_adj"]
     pop = online_population()
     size = math.sqrt(pop[market] / pop["US"]) if market in pop else 0.3
     # Ad money buys less reach in a small market, and CPM level scales how much a given budget buys.
     scale_ref = common["scale_ref_us"] * size * m["cpm"] / 16.08
     transit = m["china_days"] if b["supply"] == "china" else 3
-    payout = m["payout_days"] + (transit if cod > 0.5 else 0)
+    payout = m["mkt_payout"] if listed else m["payout_days"] + (transit if cod > 0.5 else 0)
     landed = goods + inbound + goods * duty_pct + duty_fixed
     return Case(market, model, o, unit(o), cpa, common["sigma"], common["operator_share"], b["fixed_month"],
                 b["test_cost"], round(payout), b["stock"], int(b.get("moq", 0)), int(b.get("lead_days", 0)),

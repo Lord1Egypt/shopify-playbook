@@ -88,7 +88,7 @@ class Choose(unittest.TestCase):
             if row["max_goods_usd"]:
                 share = row["max_goods_usd"] / (row["price_usd"] / 1.14)
                 c = choose.scenario.build("EG", "cod_stock", {"model.goods_share": share, "model.base_price": row["price_usd"] / choose.scenario.tables()["markets"]["EG"]["price_level"]})
-                self.assertAlmostEqual(c.unit.contribution / c.median_cpa, 0.8, places=2)
+                self.assertAlmostEqual(c.unit.contribution / c.median_cpa, 1.25, places=2)
 
     def test_goods_and_zero_capital_are_said(self):
         r = choose.choose({**self.i, "residence": "SA", "capital_usd": 0, "ad_money": False, "goods_on_hand_usd": 80000}, simulate=False)

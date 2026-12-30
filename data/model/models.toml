@@ -39,7 +39,8 @@ resale = { v = 0.6, src = "K", lo = 0.3, hi = 0.9, why = "goods go back to the p
 rto_resale = { v = 1.0, src = "K", lo = 0.8, hi = 1.0, why = "platform keeps the stock risk" }
 dispute_rate = { v = 0, src = "K", lo = 0, hi = 0.002, why = "no card" }
 handling = { v = 0.5, src = "K", lo = 0.2, hi = 1.5, why = "confirmation call or message" }
-cpa_adj = { v = 0.8, src = "H", lo = 0.5, hi = 1.2, why = "a COD lead costs less than a card purchase" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.65, hi = 1.5, why = "same as the benchmark" }
+cod_lead_adj = { v = 0.8, src = "H", lo = 0.6, hi = 1.0, why = "a cash lead costs less than a card purchase; weighted by the share of cash orders in the market" }
 fixed_month = { v = 40, src = "K", lo = 0, hi = 120, why = "landing page builder" }
 test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
 
@@ -63,7 +64,8 @@ resale = { v = 0.7, src = "K", lo = 0.4, hi = 0.9, why = "back to stock" }
 rto_resale = { v = 0.9, src = "K", lo = 0.7, hi = 1.0, why = "refused parcels go back to stock, some damaged" }
 dispute_rate = { v = 0.001, src = "K", lo = 0, hi = 0.003, why = "few card orders" }
 handling = { v = 0.6, src = "K", lo = 0.3, hi = 1.5, why = "packaging and confirmation" }
-cpa_adj = { v = 0.8, src = "H", lo = 0.5, hi = 1.2, why = "a COD lead costs less than a card purchase" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.65, hi = 1.5, why = "same as the benchmark" }
+cod_lead_adj = { v = 0.8, src = "H", lo = 0.6, hi = 1.0, why = "a cash lead costs less than a card purchase; weighted by the share of cash orders in the market" }
 fixed_month = { v = 60, src = "K", lo = 20, hi = 200, why = "store plus packing space" }
 test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
 
@@ -181,6 +183,33 @@ cpa_adj = { v = 1.0, src = "H", lo = 0.6, hi = 2.0, why = "launch bids run highe
 life_mult = { v = 3, src = "H", lo = 1, hi = 6, why = "search demand does not tire of a creative; competitors erode it slowly" }
 fixed_month = { v = 90, src = "K", lo = 40, hi = 250, why = "seller plan 39.99, F:amazon.plan.professional.us, plus research tool" }
 test_cost = { v = 400, src = "K", lo = 150, hi = 1500, why = "samples, photos, launch" }
+
+[marketplace_local]
+confidence = "low"        # fees sourced; ad cost per order is an Amazon figure carried over, own share of free orders and wholesale share are not sourced
+title = "Local wholesale goods on a local marketplace, seller ships with the marketplace label"
+channel = "marketplace_ads"
+supply = "domestic"
+goods_mode = "share"
+stock = true
+listed = true
+markets = ["TR","EG","AE","SA","BR","MX","PK","ID","NG","PL","NL"]
+base_price = { v = 35, src = "K", lo = 22, hi = 60, why = "everyday home and kitchen goods" }
+goods_share = { v = 0.42, src = "H", lo = 0.3, hi = 0.6, why = "others list the same wholesale goods beside yours, so the price is lower than on an own page; ask three wholesalers and read the first ten listings" }
+moq = { v = 40, src = "K", lo = 12, hi = 200, why = "wholesale lot after the test" }
+test_moq = { v = 15, src = "K", lo = 5, hi = 40, why = "units bought to test one listing" }
+test_markup = { v = 1.25, src = "K", lo = 1, hi = 1.6, why = "price paid per unit in a small lot against a normal lot" }
+lead_days = { v = 5, src = "K", lo = 2, hi = 20, why = "local wholesale" }
+return_rate = { v = 0.06, src = "K", lo = 0.03, hi = 0.15, why = "home goods; clothing is far higher, F:returns.online.rate.us" }
+return_cost = { v = 2, src = "K", lo = 0, hi = 5, why = "return leg and checking" }
+resale = { v = 0.6, src = "K", lo = 0.3, hi = 0.9, why = "back to stock" }
+rto_resale = { v = 0.9, src = "K", lo = 0.7, hi = 1.0, why = "refused parcels go back to stock, some damaged" }
+dispute_rate = { v = 0, src = "K", lo = 0, hi = 0.001, why = "the marketplace takes the money and settles complaints" }
+handling = { v = 0.4, src = "K", lo = 0.2, hi = 1, why = "packaging and questions" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.5, hi = 2.0, why = "Amazon figure, F:amazon.ads.cpo.smallsellers.2026, carried to other marketplaces; nobody publishes theirs" }
+organic_share = { v = 0.4, src = "H", lo = 0.1, hi = 0.7, why = "share of orders that arrive without an ad once the listing has reviews; as in marketplace_stock" }
+life_mult = { v = 2, src = "H", lo = 1, hi = 5, why = "search demand lasts, copied listings wear it down" }
+fixed_month = { v = 30, src = "K", lo = 0, hi = 120, why = "integrator and packing space; most local marketplaces have no monthly plan" }
+test_cost = { v = 40, src = "K", lo = 10, hi = 150, why = "photos, sample, barcode" }
 
 [high_ticket]
 confidence = "low"        # the ad benchmark counts leads, and it is used far outside its price range

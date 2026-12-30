@@ -149,7 +149,10 @@ def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd:
         tax = scenario.tables()["markets"][market].get("ad_tax", 0.0) if not vat_registered else 0.0
         if tax:
             ov["market.vat"] = 0.0
-        cpa = ads["spend"] / orders["orders"] * fx_to_usd * (1 + tax)
+        fee = scenario.tables()["markets"][market].get("google_fee" if scenario.tables()["models"][model]["channel"].startswith("google") else "meta_fee", 0.0)
+        cpa = ads["spend"] / orders["orders"] * fx_to_usd * (1 + tax) * (1 + fee)
+        if fee:
+            notes.append(f"{fee:.1%} digital tax fee added to the spend: the platform bills it on top and does not show it in the campaign table")
         if tax:
             notes.append(f"{tax:.0%} tax on ads added to the spend, as Ads Manager shows it without, and no VAT taken out of the price: this is an owner under the VAT limit. A registered one adds --vat-registered")
         model_cpa = scenario.build(market, model, ov).median_cpa

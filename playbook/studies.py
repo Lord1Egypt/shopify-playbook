@@ -84,9 +84,11 @@ def weak_inputs(mk: str, md: str) -> list[str]:
     c = scenario.build(mk, md)
     google = scenario.tables()["models"][md]["channel"] == "google_shopping" and "google_click" in raw
     use = (["google_click"] if google else ["cpm"]) + (["cod_refuse"] if c.order.cod_share > 0.1 else []) + (["local_delivery"] if c.order.delivery > 0 else [])
+    conf = scenario.fact_confidence()
+    weak = lambda p: p["src"] in ("K", "H") or conf.get(p["src"].removeprefix("F:")) == "low"       # a blog's number with a link is still a blog's number
     low = ["model"] if scenario.tables()["models"][md]["confidence"] == "low" else []
     margin = ["goods_share"] if md == "dealer_dropship" else []       # the whole case hangs on a brand saying yes, at a price only its letter shows
-    return [k for k in use if raw[k]["src"] in ("K", "H")] + low + margin
+    return [k for k in use if weak(raw[k])] + low + margin
 
 
 def _feas(job):
@@ -155,9 +157,10 @@ def sensitivity():
 # --- robustness: does the verdict survive when one guess is wrong? ----------------------------------------------------
 
 ROBUST_CASES = [("US", "china_dropship", 5000), ("EG", "cod_dropship", 1000), ("EG", "cod_stock", 5000), ("NL", "dealer_dropship", 5000),
-                ("DE", "print_on_demand", 5000), ("AE", "marketplace_stock", 25000), ("AE", "cod_stock", 5000), ("TR", "cod_stock", 5000)]
+                ("DE", "print_on_demand", 5000), ("AE", "marketplace_stock", 25000), ("AE", "cod_stock", 5000), ("TR", "cod_stock", 5000),
+                ("TR", "marketplace_local", 5000), ("EG", "marketplace_local", 5000)]
 GUESSES = ("market.cpm", "market.cpa_market_adj", "model.base_price", "market.price_level", "model.cpa_adj", "common.entrant", "model.goods", "model.goods_share", "model.return_rate", "model.test_cost",
-           "market.prepaid_adj", "market.cod_refuse", "model.organic_share", "common.fatigue_days", "common.operator_share", "common.scale_ref_us", "common.sigma")
+           "market.prepaid_adj", "market.cod_refuse", "model.cod_lead_adj", "market.mkt_commission", "market.local_delivery", "model.organic_share", "common.fatigue_days", "common.operator_share", "common.scale_ref_us", "common.sigma")
 
 
 def _robust(job):

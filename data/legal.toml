@@ -561,6 +561,13 @@ fine = "not sourced"
 facts = ["eg.label.arabic", "eg.label.no_later"]
 
 [[legal.TR]]
+duty = "An e-arşiv invoice for every sale, within 7 days of delivery: have the tax-office portal or an integrator ready before the first order"
+who = "every seller with a tax certificate; paper only on small books, to 3,000 TRY a sale, until 2026-12-31"
+when = "before_order"
+fine = "not sourced"
+facts = ["tr.einvoice.archive.every_sale", "tr.einvoice.archive.all.2027", "tr.invoice.deadline.days"]
+
+[[legal.TR]]
 duty = "Tax certificate as sole trader or company; ETBIS entry within 30 days; e-invoice at the limit"
 who = "all sellers with an own store; home-made goods under the esnaf exemption skip the company up to the yearly cap [L: scope]"
 when = "before_site; e-invoice at_threshold (500,000 TRY gross sales a year)"
@@ -582,7 +589,7 @@ fine = "up to 36,584 TRY in 2027"
 facts = ["tr.order.confirm_total"]
 
 [[legal.TR]]
-duty = "Withdrawal notice: 14 days (one more year if the notice is missing); name a return carrier or carry every return cost; ship within 30 days"
+duty = "Withdrawal notice: 14 days (one more year if the notice is missing); plan every return as your cost (without a carrier named in the notice that is certain; with one, two articles of the rule read differently); ship within 30 days"
 who = "all B2C; opened hygiene goods are out"
 when = "before_order"
 fine = "5,078 TRY per transaction in 2027; refund deadline in days not sourced"

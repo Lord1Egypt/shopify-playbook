@@ -381,7 +381,7 @@ channels = [
   "Meta: CPM not measured, agency range USD 2.0-4.4 [F:meta.cpm.range.tr.2026] + 5% location fee [F:meta.location.fee.tr]",
 ]
 season = "Ramadan from about 2027-02-08; Eid al-Fitr Mar 9-10 [F:season.eid_fitr.2027]; Mother's Day May 9, 11.11 and Black Friday Nov 26 (know-how)."
-first_test = { model = "cod_stock", why = "The ad price in the model (CPM 3.2) is an assumption: the high win share is only as good as that number. First spend USD 20 to read the real CPM; at about USD 6 the median store only breaks even: redo the table.", alternative = { model = "marketplace_stock", why = "" } }
+first_test = { model = "cod_stock", why = "Good on paper because of a CPM of 2.45, an all-objectives figure [F:meta.cpm.all.tr.2026]; purchase campaigns pay more. Spend USD 20 to read yours: at about USD 4.7 the typical new store only breaks even. The second guess is the wholesale price: at half the shop price the case is a coin toss.", alternative = { model = "marketplace_local", why = "Where Turkish buyers already search. Needs a wholesale price that leaves room under the same goods listed by others." } }
 blockers = [
   "Own-site sellers register in ETBIS or pay from TRY 182,927 in 2027 [F:tr.etbis.fine.min.2027].",
   "Fixed cost of a sole trader is high: Bağ-Kur TRY 13,212 a month [F:tr.bagkur.min_monthly.2027].",

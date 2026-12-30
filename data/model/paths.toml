@@ -22,8 +22,8 @@ evidence = "simulated"
 
 [[path]]
 route = "eg-local-marketplaces"
-models = ["marketplace_stock"]
-platforms = ["amazon_eg", "noon"]
+models = ["marketplace_local", "marketplace_stock"]
+platforms = ["noon", "amazon_eg", "jumia"]
 evidence = "simulated"
 
 [[path]]
@@ -64,7 +64,7 @@ evidence = "simulated"
 
 [[path]]
 route = "eg-uae-free-zone"
-models = ["china_dropship", "cod_stock", "private_label", "marketplace_stock"]
+models = ["china_dropship", "cod_stock", "marketplace_local", "private_label", "marketplace_stock"]
 platforms = ["shopify", "noon", "amazon_ae"]
 evidence = "simulated"
 
@@ -76,13 +76,13 @@ evidence = "simulated"
 
 [[path]]
 route = "tr-sole-trader-iyzico-marketplaces"
-models = ["cod_stock", "dealer_dropship", "local_dropship", "marketplace_stock", "private_label"]
-platforms = ["ikas", "trendyol", "hepsiburada", "amazon_tr"]
+models = ["marketplace_local", "cod_stock", "dealer_dropship", "local_dropship", "marketplace_stock", "private_label"]
+platforms = ["trendyol", "hepsiburada", "n11", "amazon_tr", "shopify", "ikas"]
 evidence = "simulated"
 
 [[path]]
 route = "tr-amazon-individual"
-models = ["marketplace_stock"]
+models = ["marketplace_local", "marketplace_stock"]
 platforms = ["amazon_tr"]
 evidence = "simulated"
 
@@ -100,7 +100,7 @@ evidence = "simulated"
 
 [[path]]
 route = "sa-national-commercial-register"
-models = ["cod_stock", "private_label", "marketplace_stock", "china_dropship"]
+models = ["cod_stock", "marketplace_local", "private_label", "marketplace_stock", "china_dropship"]
 platforms = ["salla", "zid", "noon", "amazon_sa"]
 evidence = "simulated"
 
@@ -118,19 +118,19 @@ evidence = "simulated"
 
 [[path]]
 route = "ae-trade-licence-shopify-payments"
-models = ["china_dropship", "cod_stock", "private_label", "marketplace_stock"]
+models = ["china_dropship", "cod_stock", "marketplace_local", "private_label", "marketplace_stock"]
 platforms = ["shopify", "noon", "amazon_ae"]
 evidence = "simulated"
 
 [[path]]
 route = "other-supported-country-sole-trader"
-models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label", "marketplace_stock", "digital", "high_ticket"]
+models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label", "marketplace_local", "marketplace_stock", "digital", "high_ticket"]
 platforms = ["shopify", "woocommerce", "etsy", "ebay", "amazon_us"]
 evidence = "simulated"
 
 [[path]]
 route = "other-local-cash"
-models = ["cod_stock", "cod_dropship", "marketplace_stock", "private_label"]
+models = ["cod_stock", "marketplace_local", "cod_dropship", "marketplace_stock", "private_label"]
 platforms = ["shopify", "woocommerce"]
 evidence = "simulated"
 

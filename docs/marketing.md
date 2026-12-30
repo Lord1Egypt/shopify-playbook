@@ -77,16 +77,16 @@ Section 0 overrides every cell. Read `A > B` as: run A, open B only when A's ble
 | Source of clips | own phone and buyers' hands first; AI images may help (tactic.creative.genai-images) but show the real item; label AI scenes |
 | Day 1 to 3 | faults only: page loads, event fires, price in ad = price on page |
 | Early sort (not a verdict) | click rate needs volume: 2.51% to see +30% takes 7,760 impressions per version = 125 in the US, 14 in Egypt (`abtest 0.0251 0.3`) |
-| Verdict on money | `adtest <spend> <orders> <BE> <median>` per product, not per ad. Kill P < 0.10, scale P >= 0.60 with 3+ orders |
+| Verdict on money | `adtest <spend> <orders> <BE> <median>` per product, not per ad. Kill P < 0.10, scale P >= 0.60 with 3+ orders; from 10 orders on the measured cost decides: raise at 70% of break-even or less |
 | Page tests | 1.5% base, +20% needs 28,304 visitors per arm; +100% needs 1,534. Under 3,000 visitors a month change only big things, before and after, one at a time |
 
 Fewest orders to go on / to scale, by spend in break-evens:
 | Case (BE, median CPA) | 1 | 2 | 3 | 5 | 10 |
 |---|---|---|---|---|---|
-| US dropship (13.3, 38.3) | 1 / 3 | 2 / 5 | 3 / 6 | 4 / 8 | 8 / 13 |
-| BE 13, median 20.7 | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 12 |
-| EG COD stock (4.8, 6.6) | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 12 |
-| TR COD stock (14.0, 7.3) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 6 | 6 / 11 |
+| US dropship (13.3, 38.3) | 1 / 3 | 2 / 5 | 3 / 6 | 4 / 8 | 8 / 15 |
+| EG COD stock (4.8, 6.6) | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 15 |
+| TR marketplace, wholesale goods (3.4, 1.5) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 5 | 6 / 15 |
+| TR COD stock (14.0, 7.3) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 5 | 6 / 15 |
 
 ## 3. Offer and conversion levers, by strength of evidence
 
