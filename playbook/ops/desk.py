@@ -20,8 +20,9 @@ from .live import zone
 MONTHS = {
     "en": "January February March April May June July August September October November December", "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre", "nl": "januari februari maart april mei juni juli augustus september oktober november december",
+    "ro": "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie",
     "tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık", "ar": "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر"}
-WAY = {"en": "your original payment method", "de": "Ihre ursprüngliche Zahlungsart", "fr": "votre moyen de paiement d'origine", "nl": "je oorspronkelijke betaalmethode", "tr": "ödeme yaptığınız", "ar": "نفس وسيلة الدفع"}
+WAY = {"en": "your original payment method", "de": "Ihre ursprüngliche Zahlungsart", "fr": "votre moyen de paiement d'origine", "nl": "je oorspronkelijke betaalmethode", "ro": "metoda de plată folosită la comandă", "tr": "ödeme yaptığınız", "ar": "نفس وسيلة الدفع"}
 DESK = {"dispatch_days": 2, "delivery_days": 5, "lost_after_days": 14, "reply_days": 5, "refund_days": 14, "bank_days": 10, "time_zone": "UTC", "free_days": [5, 6]}       # overridden by state/desk.toml
 PUBLISHED = {"promised_date": "dispatch_days", "dispatch_days": "dispatch_days", "expected_by": "delivery_days", "refund_days": "refund_days"}       # a text that promises these needs the store's own number
 EU = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB".split())       # goods back within 14 days of the notice: F:eu.consumer.withdrawal_send_back
@@ -45,7 +46,7 @@ def say(d: dt.date, lang: str) -> str:
 
 def cash(amount, code: str, lang: str = "en") -> str:
     x = f"{float(amount):.2f}"
-    return f"{x.replace('.', ',') if lang[:2] in ('de', 'fr', 'nl', 'tr') else x} {code}"
+    return f"{x.replace('.', ',') if lang[:2] in ('de', 'fr', 'nl', 'ro', 'tr') else x} {code}"
 
 
 def work_days(d: dt.date, n: int, free=(5, 6)) -> dt.date:

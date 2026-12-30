@@ -1,6 +1,6 @@
 # Template index. Read this first, open one file, take one `## key` section.
 # - `## key` lines are machine keys, never shown to the reader. <!-- comments --> are rules for you, never sent or published.
-# - `Subject:`, `Konu:`, `Betreff:`, `Objet :`, `Onderwerp:` and `العنوان:` lines are email subjects; drop them on WhatsApp. `Buttons: a | b` are quick replies.
+# - `Subject:`, `Konu:`, `Betreff:`, `Objet :`, `Onderwerp:`, `Subiect:` and `العنوان:` lines are email subjects; drop them on WhatsApp. `Buttons: a | b` are quick replies.
 # - {{name}} is a placeholder. Never send text that still holds {{. If a value is unknown, drop the sentence or stop; never guess.
 # - An empty optional line (offer_line, referred_line, review_incentive_line, tax_line, tracking_line, seller_document_line, trade_tax_note, sample_line)
 #   is deleted with its line break. An empty optional sentence inside a line (contact_reason, counter_reason) is deleted with its space.
@@ -165,6 +165,30 @@ check_before_use = [
 ]
 
 [[template]]
+id = "product_page.ro"
+file = "product_page/ro.md"
+language = "ro"
+market = ["RO"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "cod_fee", "compatibility", "compatibility_answer", "country_of_origin", "courier_name",
+  "customs_statement", "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3",
+  "lead_fact", "legal_address", "legal_name", "main_use", "manufacturer_address", "manufacturer_email", "manufacturer_name", "materials",
+  "model_number", "not_suitable_for", "notify_channel", "price", "product_name", "responsible_person_address", "responsible_person_email",
+  "responsible_person_name", "return_window_days", "safety_warnings", "sample_measured_date", "ship_from_country", "shipping_cost",
+  "support_email", "weight",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days", "eu.gpsr.listing_info", "eu.gpsr.responsible_person",
+  "eu.pricing.discount_30_days", "eu.pricing.total_price", "ro.language.romanian", "ro.payment.cod_share", "ro.vat.standard",
+]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum", "No cash on delivery: its line and sentence are deleted",
+  "product_safety is filled", "A native speaker has read the page once",
+]
+
+[[template]]
 id = "policies.us.en"
 file = "policies/us.en.md"
 language = "en"
@@ -297,6 +321,30 @@ check_before_use = [
   "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
   "Statutory withdrawal wording and model form inserted", "Withdrawal button works end to end",
   "You are the importer, or the sentence on costs at delivery is rewritten", "Full privacy statement and general terms exist",
+]
+
+[[template]]
+id = "policies.ro.ro"
+file = "policies/ro.ro.md"
+language = "ro"
+market = ["RO"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "cod_fee", "cod_refund_method", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days",
+  "last_updated", "legal_address", "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days",
+  "registration_number", "reply_hours", "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country",
+  "shipping_cost", "store_platform", "support_email", "support_hours", "support_phone", "transfer_countries", "vat_id", "withdrawal_url",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.customs.flat_duty",
+  "eu.customs.handling_fee", "eu.gpsr.responsible_person", "eu.pricing.total_price", "ro.delivery.agreed_term", "ro.language.romanian",
+  "ro.marketing.optin", "ro.order_button.warning", "ro.sal.pictogram", "ro.vat.standard", "ro.withdrawal_button.start",
+]
+mirrors = ["eu.consumer.withdrawal_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Withdrawal button works end to end", "No cash on delivery: its two sentences are deleted", "ANPC pictogram with the SAL link is in the footer",
+  "You are the importer, or the sentence on import costs is rewritten", "Full privacy notice and terms exist",
 ]
 
 [[template]]
@@ -593,6 +641,27 @@ placeholders = [
   "what_went_wrong",
 ]
 facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.ro"
+file = "support/ro.md"
+language = "ro"
+market = ["RO"]
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days", "ro.delivery.agreed_term", "ro.marketing.optin", "ro.reviews.fake_ban",
+]
 check_before_use = [
   "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
   "Review request goes to every buyer, not only happy ones",
@@ -1149,7 +1218,8 @@ language = "ar-EG"
 market = ["global"]
 use = "Owner approval requests before spending, publishing or paying, plus result messages"
 placeholders = [
-  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_code", "approval_id", "bank_check_result",
+  "campaign_name",
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
@@ -1161,7 +1231,7 @@ placeholders = [
 ]
 facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
 check_before_use = [
-  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "One action per request", "All numbers read fresh from the source", "`ops accept` took the signed answer; a step no command does: words from the owner's own account",
   "Expired or changed request is never executed",
   "Lines that say claims were checked or consents are stored are true, or the request is not sent",
 ]
@@ -1173,7 +1243,8 @@ language = "ar-SA"
 market = ["global"]
 use = "Owner approval requests before spending, publishing or paying, plus result messages"
 placeholders = [
-  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_code", "approval_id", "bank_check_result",
+  "campaign_name",
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
@@ -1185,7 +1256,7 @@ placeholders = [
 ]
 facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
 check_before_use = [
-  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "One action per request", "All numbers read fresh from the source", "`ops accept` took the signed answer; a step no command does: words from the owner's own account",
   "Expired or changed request is never executed",
   "Lines that say claims were checked or consents are stored are true, or the request is not sent",
 ]
@@ -1197,7 +1268,8 @@ language = "en"
 market = ["global"]
 use = "Owner approval requests before spending, publishing or paying, plus result messages"
 placeholders = [
-  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_code", "approval_id", "bank_check_result",
+  "campaign_name",
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
@@ -1209,7 +1281,7 @@ placeholders = [
 ]
 facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
 check_before_use = [
-  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "One action per request", "All numbers read fresh from the source", "`ops accept` took the signed answer; a step no command does: words from the owner's own account",
   "Expired or changed request is never executed",
   "Lines that say claims were checked or consents are stored are true, or the request is not sent",
 ]
@@ -1514,6 +1586,7 @@ agreement_date = "Date"
 # Owner approvals; every number read fresh
 [placeholder.approval]
 approval_id = "Short unique code, new for every request"
+approval_code = "The whole pbq1 code that `ops requests` prints for this request, on a line of its own"
 expires_at = "Date, time and time zone; 24 hours by default, less if a price can move"
 data_as_of = "Time the numbers were read"
 reason = "One or two sentences with the numbers behind it"
@@ -1594,7 +1667,8 @@ language = "de"
 market = ["DE", "AT", "CH"]
 use = "Owner approval requests before spending, publishing or paying, plus result messages"
 placeholders = [
-  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_code", "approval_id", "bank_check_result",
+  "campaign_name",
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
@@ -1606,7 +1680,7 @@ placeholders = [
 ]
 facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
 check_before_use = [
-  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "One action per request", "All numbers read fresh from the source", "`ops accept` took the signed answer; a step no command does: words from the owner's own account",
   "Expired or changed request is never executed",
   "Lines that say claims were checked or consents are stored are true, or the request is not sent",
 ]
