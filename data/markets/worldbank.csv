@@ -314,3 +314,36 @@ TH,Thailand,NY.GDP.PCAP.PP.CD,2025,26249.767176627,https://api.worldbank.org/v2/
 VN,Viet Nam,SP.POP.TOTL,2025,101598527,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
 VN,Viet Nam,IT.NET.USER.ZS,2025,87.12,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
 VN,Viet Nam,NY.GDP.PCAP.PP.CD,2025,18088.491587163,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+BD,Bangladesh,SP.POP.TOTL,2025,175686899,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+BD,Bangladesh,IT.NET.USER.ZS,2024,53.42171316,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+BD,Bangladesh,NY.GDP.PCAP.PP.CD,2025,10153.7083791829,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+BE,Belgium,SP.POP.TOTL,2025,11919402,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+BE,Belgium,IT.NET.USER.ZS,2025,96.46077578,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+BE,Belgium,NY.GDP.PCAP.PP.CD,2025,74815.8131480909,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+CZ,Czechia,SP.POP.TOTL,2025,10912670,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+CZ,Czechia,IT.NET.USER.ZS,2025,88.46604907,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+CZ,Czechia,NY.GDP.PCAP.PP.CD,2025,60344.3265745347,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+DZ,Algeria,SP.POP.TOTL,2025,47435312,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+DZ,Algeria,IT.NET.USER.ZS,2024,77.4178009,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+DZ,Algeria,NY.GDP.PCAP.PP.CD,2025,18586.2607479946,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+GR,Greece,SP.POP.TOTL,2025,10369461,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+GR,Greece,IT.NET.USER.ZS,2025,89.15316116,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+GR,Greece,NY.GDP.PCAP.PP.CD,2025,45457.9008042242,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+IQ,Iraq,SP.POP.TOTL,2025,47020774,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+IQ,Iraq,IT.NET.USER.ZS,2024,81.47450256,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+IQ,Iraq,NY.GDP.PCAP.PP.CD,2025,12856.6428441559,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+LY,Libya,SP.POP.TOTL,2025,7458555,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+LY,Libya,IT.NET.USER.ZS,2024,81.95449829,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+LY,Libya,NY.GDP.PCAP.PP.CD,2025,17246.5927602233,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+PT,Portugal,SP.POP.TOTL,2025,11405627,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+PT,Portugal,IT.NET.USER.ZS,2025,89.45162427,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+PT,Portugal,NY.GDP.PCAP.PP.CD,2025,50637.3893988683,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+RO,Romania,SP.POP.TOTL,2025,19042237,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+RO,Romania,IT.NET.USER.ZS,2025,93.15054174,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+RO,Romania,NY.GDP.PCAP.PP.CD,2025,51195.151674094,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+SE,Sweden,SP.POP.TOTL,2025,10596620,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+SE,Sweden,IT.NET.USER.ZS,2025,95.76629783,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+SE,Sweden,NY.GDP.PCAP.PP.CD,2025,73346.5289623872,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+TN,Tunisia,SP.POP.TOTL,2025,12348573,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+TN,Tunisia,IT.NET.USER.ZS,2025,77.7,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+TN,Tunisia,NY.GDP.PCAP.PP.CD,2025,15233.4885842317,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30

@@ -892,3 +892,307 @@ ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul =
 mkt_commission = { v = 0.16, src = "F:ke.marketplace.jumia.commission.fashion", lo = 0.08, hi = 0.18, why = "middle of 14 to 18% on fashion; electronics 8 to 10%" }
 mkt_order_fee = { v = 0.2, src = "K", lo = 0, hi = 0.6, why = "as Jumia elsewhere, F:jumia.processing.small.eg" }
 mkt_payout = { v = 17, src = "D", lo = 14, hi = 30, why = "every two weeks or monthly, F:ke.marketplace.jumia.payout" }
+
+# Market parameters, part D: append to data/model/markets.toml. All money in USD, labels as there.
+# DZ and LY: dinar costs and sales are turned into USD at the official rate. A dollar on the street costs 1.86 times (DZ) and about 1.6 times (LY) that,
+# so profit in USD is overstated for an owner who must turn dinars into dollars. Judge these two in dinars.
+
+[IQ]
+cpa_market_adj = { v = 1.6, src = "H", lo = 1.1, hi = 2.8, why = "cheap CPM often means weaker purchase intent; no conversion rate is published here" }
+prepaid_adj = { v = 4, src = "K", lo = 2, hi = 8, why = "60 to 85% of orders are cash, F:iq.cod.share.2026, F:iq.cod.share.vendor; cards are new and buyers fear fraud" }
+china_parcel = "costly"
+cpm = { v = 1.6, src = "K", lo = 0.6, hi = 3.5, why = "no figure with a source; set between Egypt and Jordan, read the forecast in the ad account first" }
+price_level = { v = 0.38, src = "H", lo = 0.29, hi = 0.47, why = "sqrt of PPP income ratio to the US, World Bank, F:iq.gdp_ppp.2025" }
+vat = { v = 0, src = "K", lo = 0, hi = 0, why = "no VAT; sales tax only on named items such as cars, tickets and phone cards, F:iq.tax.sales" }
+china_ship = { v = 10, src = "K", lo = 6, hi = 16, why = "0.3 to 0.5 kg special line; Gulf sea and air routes were disturbed in 2026" }
+china_duty_pct = { v = 0.05, src = "F:iq.import.duty.uniform", mul = 0.01, lo = 0, hi = 0.15, why = "one 5% rate since 2026-12-01; no free limit by one table, F:iq.import.parcel.free_limit; the old table went to 30%" }
+china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 8, why = "clearance fee; no source" }
+bulk_duty_pct = { v = 0.05, src = "F:iq.import.duty.uniform", mul = 0.01, lo = 0.05, hi = 0.3, why = "5% since 2026-12-01; charges at internal checkpoints come on top, F:iq.ship.interprovince.2026-10; the rate changed twice in 2026" }
+china_days = { v = 18, src = "K", lo = 10, hi = 40, why = "order to door" }
+local_delivery = { v = 3.9, src = "D", lo = 2.9, hi = 5.9, why = "half Baghdad at IQD 5,000 = 2.97, half provinces at 8,000 = 4.75, at F:fx.usdiqd.market; F:iq.ship.same_governorate.2023, F:iq.ship.interprovince.2026-10; many shops charge it to the buyer" }
+cod_share = { v = 0.85, src = "K", lo = 0.6, hi = 0.97, why = "60 to 70% by an analyst, above 80% by vendors, F:iq.cod.share.2026, F:iq.cod.share.vendor" }
+cod_confirm = { v = 0.75, src = "K", lo = 0.55, hi = 0.9, why = "no Iraqi number; a call centre in Libya states 75%, F:ly.cod.confirm_rate.mdm" }
+cod_refuse = { v = 0.28, src = "K", lo = 0.15, hi = 0.4, why = "25 to 30%, vendor claim, F:iq.cod.rto.vendor; one courier delivers 60 to 62% in Libya, Iraq and Lebanon together, F:ly.cod.delivery_rate.mdm" }
+cod_fee = { v = 0.3, src = "K", lo = 0, hi = 1, why = "no published fee; usually inside the delivery price" }
+rto_cost = { v = 1.5, src = "K", lo = 0, hi = 4.75, why = "no published fee; some couriers return free, some charge the trip" }
+pay_pct = { v = 0.01, src = "F:iq.gateway.fib.card", mul = 0.01, lo = 0.005, hi = 0.03, why = "ZainCash 0.6 to 1%, F:iq.gateway.zaincash.small" }
+pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.3, why = "ZainCash minimum IQD 500 = 0.30 bites below 50,000 IQD, F:iq.gateway.zaincash.small" }
+payout_days = { v = 8, src = "K", lo = 3, hi = 20, why = "weekly at one courier, F:ly.cod.payout.mdm; sellers report delays" }
+dispute_fee = { v = 12, src = "K", lo = 0, hi = 20, why = "gateway dispute fee; no local figure" }
+ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+meta_fee = { v = 0, src = "K", lo = 0, hi = 0.067, why = "no platform fee; a seller who pays with an Iraqi card loses 6.7% on each foreign charge, F:iq.card.foreign_fee.fib" }
+
+[DZ]
+cpa_market_adj = { v = 1.6, src = "H", lo = 1.1, hi = 2.8, why = "cheap CPM often means weaker purchase intent; no conversion rate is published here" }
+prepaid_adj = { v = 5, src = "K", lo = 3, hi = 9, why = "90% pay at the door, F:dz.cod.share.unctad" }
+china_parcel = "blocked"
+cpm = { v = 1.83, src = "D", lo = 0.73, hi = 2.92, why = "middle of DZD 100 to 400 = 250 at the official 136.76, F:meta.cpm.range.dz.2026; the dinar price already holds the dollar at the parallel rate, so it is right beside other dinar costs. A seller who pays with a card from abroad sees 0.4 to 1.7 USD" }
+price_level = { v = 0.45, src = "H", lo = 0.34, hi = 0.56, why = "sqrt of PPP income ratio to the US, World Bank, F:dz.gdp_ppp.2025" }
+vat = { v = 0, src = "K", lo = 0, hi = 0.19, why = "a natural person under the flat tax charges none, 0.5% of turnover as auto-entrepreneur, F:dz.tax.autoentrepreneur.rate; a company charges 19% from the first sale, F:dz.vat.standard, F:dz.vat.company_threshold" }
+china_ship = { v = 9, src = "K", lo = 5, hi = 15, why = "0.3 to 0.5 kg special line; not planned on" }
+china_duty_pct = { v = 0.55, src = "D", lo = 0, hi = 0.9, why = "parcels for resale pay normal rates: 30% duty and 19% VAT on top = 1.3 x 1.19 - 1, F:dz.import.parcel.commercial, F:dz.import.duty_bands; 0 to DZD 50,000 only for a buyer's own order, F:dz.import.parcel.free_limit" }
+china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 8, why = "handling; not planned on" }
+bulk_duty_pct = { v = 0.55, src = "D", lo = 0.055, hi = 2, why = "30% duty and 19% VAT on top; 5% plus 0.5% for a licensed micro-importer, F:dz.import.micro.duty; an extra 30 to 200% on listed goods, F:dz.import.daps; closed without a validated programme, F:dz.import.ppi" }
+china_days = { v = 25, src = "K", lo = 15, hi = 50, why = "not planned on" }
+local_delivery = { v = 3.84, src = "D", lo = 2.9, hi = 5.5, why = "DZD 525 at 136.76: middle of DZD 400 to 500 in Algiers and 500 to 700 elsewhere, estimates, F:dz.ship.yalidine.estimate; pickup desk 300 to 400; the far south costs more" }
+cod_share = { v = 0.9, src = "F:dz.cod.share.unctad", mul = 0.01, lo = 0.8, hi = 0.97, why = "UNCTAD study and survey" }
+cod_confirm = { v = 0.7, src = "K", lo = 0.5, hi = 0.88, why = "no source; as Egypt and Morocco" }
+cod_refuse = { v = 0.28, src = "K", lo = 0.15, hi = 0.42, why = "15 to 25% for local goods, 25 to 35% on average, both one vendor, F:dz.cod.return.local_goods, F:dz.cod.return.vendor" }
+cod_fee = { v = 0.2, src = "K", lo = 0, hi = 0.8, why = "no published fee; usually inside the delivery price" }
+rto_cost = { v = 1.83, src = "D", lo = 0, hi = 2.5, why = "DZD 200 to 300, middle 250 at 136.76, F:dz.cod.return_fee.estimate; free at some couriers below a return limit" }
+pay_pct = { v = 0.015, src = "D", lo = 0.01, hi = 0.025, why = "middle of 1 to 2% on CIB cards, F:dz.gateway.cib" }
+pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.2, why = "a bank may set a minimum per payment" }
+payout_days = { v = 8, src = "K", lo = 1, hi = 14, why = "5 to 10 business days, daily cash at the counter possible, F:dz.cod.payout" }
+dispute_fee = { v = 12, src = "K", lo = 0, hi = 20, why = "gateway dispute fee; no local figure" }
+ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+meta_fee = { v = 0.14, src = "D", lo = 0.02, hi = 0.25, why = "middle of the 8 to 20% a dinar reseller adds, F:dz.ads.reseller_markup; not a platform fee, but nobody gets it back; 2 to 4% with a card from abroad" }
+
+[TN]
+cpa_market_adj = { v = 1.5, src = "H", lo = 1, hi = 2.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published here" }
+prepaid_adj = { v = 3, src = "K", lo = 1.6, hi = 6, why = "more than 80% of transactions are cash on delivery, 56% of buyers in a survey, F:tn.cod.share.trade_gov, F:tn.cod.share.mdweb" }
+china_parcel = "blocked"
+cpm = { v = 2.3, src = "D", lo = 0.98, hi = 4.92, why = "TND 7 at 3.0515, inside TND 3 to 15 for 2026 and 3 to 8 for 2025, agencies' own campaigns, F:meta.cpm.range.tn.2026" }
+price_level = { v = 0.41, src = "H", lo = 0.31, hi = 0.51, why = "sqrt of PPP income ratio to the US, World Bank, F:tn.gdp_ppp.2025" }
+vat = { v = 0.19, src = "F:tn.vat.standard", mul = 0.01, lo = 0, hi = 0.19, why = "flat-rate and auto-entrepreneur sellers are generally outside VAT, F:tn.tax.autoentrepreneur.cap" }
+china_ship = { v = 9, src = "K", lo = 5, hi = 15, why = "not planned on" }
+china_duty_pct = { v = 0.55, src = "D", lo = 0.2, hi = 0.9, why = "30% duty and 19% VAT on top, no free limit found, F:tn.import.duty.general, F:tn.import.parcel.free_limit" }
+china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 10, why = "handling; not planned on" }
+bulk_duty_pct = { v = 0.55, src = "D", lo = 0.19, hi = 0.79, why = "30% duty and 19% VAT on top for a seller who cannot deduct it; 50% duty gives 0.79, F:tn.import.duty.high; and the goods must be paid from own funds in advance, F:tn.import.nonpriority.deposit" }
+china_days = { v = 25, src = "K", lo = 15, hi = 45, why = "not planned on" }
+local_delivery = { v = 2.81, src = "D", lo = 1.41, hi = 3.51, why = "TND 8.56 all in for a new seller at 3.0515, one price nationwide, F:tn.ship.intigo; Droppex TND 9 before tax, F:tn.ship.droppex; Post TND 4.30, F:tn.ship.poste.2kg" }
+cod_share = { v = 0.8, src = "F:tn.cod.share.trade_gov", mul = 0.01, lo = 0.56, hi = 0.95, why = "a lower bound in the source; the survey says 56%, F:tn.cod.share.mdweb" }
+cod_confirm = { v = 0.75, src = "K", lo = 0.55, hi = 0.9, why = "no source" }
+cod_refuse = { v = 0.3, src = "F:tn.cod.refusal.tayara", mul = 0.01, lo = 0.15, hi = 0.4, why = "15 to 30% by a blog, F:tn.cod.return.blog" }
+cod_fee = { v = 0.1, src = "D", lo = 0.03, hi = 1, why = "TND 3 a payout shared by about 10 parcels, F:tn.cod.fee.intigo; about TND 3 a parcel at Aramex" }
+rto_cost = { v = 1.2, src = "D", lo = 0, hi = 1.56, why = "TND 1.07 to 4.28 by return rate above 10%, near the top at 30%, F:tn.cod.return_fee.intigo; Droppex TND 4 before tax, F:tn.ship.droppex" }
+pay_pct = { v = 0.02, src = "D", lo = 0.015, hi = 0.03, why = "middle of 1.5 to 2.5%, F:tn.gateway.clictopay" }
+pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.2, why = "none usual" }
+payout_days = { v = 5, src = "K", lo = 2, hi = 14, why = "the day after hand-in at one courier, F:tn.cod.fee.intigo; weekly or every two weeks at others" }
+dispute_fee = { v = 12, src = "K", lo = 0, hi = 20, why = "gateway dispute fee; no local figure" }
+ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+
+[LY]
+cpa_market_adj = { v = 1.6, src = "H", lo = 1.1, hi = 2.8, why = "cheap CPM often means weaker purchase intent; no conversion rate is published here" }
+prepaid_adj = { v = 5, src = "K", lo = 3, hi = 9, why = "no global gateway, pay at the door is the rule, F:ly.gateway.none_global" }
+china_parcel = "blocked"
+cpm = { v = 1.6, src = "K", lo = 0.6, hi = 3.5, why = "no figure anywhere with a source; set beside Egypt and Tunisia. A Libyan seller buys the ad dollar at about 1.6 times the official rate, F:ly.fx.parallel.2026-10" }
+price_level = { v = 0.44, src = "H", lo = 0.33, hi = 0.55, why = "sqrt of PPP income ratio to the US, World Bank, F:ly.gdp_ppp.2025" }
+vat = { v = 0, src = "K", lo = 0, hi = 0, why = "no VAT, F:ly.vat.none" }
+china_ship = { v = 11, src = "K", lo = 7, hi = 18, why = "not planned on" }
+china_duty_pct = { v = 0.17, src = "D", lo = 0.05, hi = 0.4, why = "5% service charge plus the contested 12% on consumer goods, F:ly.import.duty.pwc, F:ly.import.tax.2026.consumer" }
+china_duty_fixed = { v = 4, src = "K", lo = 0, hi = 12, why = "not planned on" }
+bulk_duty_pct = { v = 0.17, src = "D", lo = 0.05, hi = 0.4, why = "5% service charge plus 12% on consumer goods, 25% on clothing, F:ly.import.tax.2026.consumer, F:ly.import.tax.2026.clothing; may be lower if the tax is suspended. Payment only through a bank, F:ly.import.bank_channel" }
+china_days = { v = 30, src = "K", lo = 18, hi = 60, why = "not planned on" }
+local_delivery = { v = 2.7, src = "D", lo = 1.55, hi = 5.41, why = "middle of LYD 10 to 25 = 17.5 at 6.4706, F:ly.ship.range.mdm; Tripoli 10, Benghazi 30, Sabha 35 at one store, F:ly.ship.alriqa.tripoli, F:ly.ship.alriqa.benghazi, F:ly.ship.alriqa.sabha" }
+cod_share = { v = 0.95, src = "K", lo = 0.85, hi = 1, why = "pay at the door is the default; about a quarter of it by card or transfer, F:ly.cod.card_at_door" }
+cod_confirm = { v = 0.75, src = "F:ly.cod.confirm_rate.mdm", mul = 0.01, lo = 0.55, hi = 0.88, why = "15 to 30% are fake or cannot be reached, F:ly.cod.fake_orders.mdm" }
+cod_refuse = { v = 0.4, src = "D", lo = 0.2, hi = 0.5, why = "100 minus the 60% that one courier delivers, F:ly.cod.delivery_rate.mdm; the same firm says 20 to 30% fail after good confirmation, F:ly.cod.fake_orders.mdm" }
+cod_fee = { v = 0.3, src = "K", lo = 0, hi = 1, why = "no published fee" }
+rto_cost = { v = 1.5, src = "K", lo = 0, hi = 3.9, why = "no published fee" }
+pay_pct = { v = 0.015, src = "F:ly.card.pos_fee", mul = 0.01, lo = 0.01, hi = 0.04, why = "till fee; the online fee was not found" }
+pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.2, why = "none known" }
+payout_days = { v = 8, src = "K", lo = 5, hi = 45, why = "weekly at one courier, monthly or every two months at Aramex by its rival, F:ly.cod.payout.mdm" }
+dispute_fee = { v = 12, src = "K", lo = 0, hi = 20, why = "gateway dispute fee; no local figure" }
+ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+
+[BD]
+cpa_market_adj = { v = 1.9, src = "H", lo = 1.3, hi = 3, why = "as Pakistan: low conversion and small baskets" }
+prepaid_adj = { v = 3, src = "K", lo = 1.6, hi = 6, why = "80 to 90% cash by a vendor, F:bd.cod.share.vendor; bKash and Nagad make a small deposit easy" }
+china_parcel = "blocked"
+cpm = { v = 0.72, src = "D", lo = 0.3, hi = 2, why = "top of BDT 40 to 90 at 125, taken high because it is one agency's client accounts, F:meta.cpm.range.bd.2026; Bangladesh looks best of the five mainly through this number, so read the forecast in the ad account before you trust the ranking" }
+price_level = { v = 0.34, src = "H", lo = 0.26, hi = 0.43, why = "sqrt of PPP income ratio to the US, World Bank, F:bd.gdp_ppp.2025" }
+vat = { v = 0.15, src = "F:bd.vat.standard", mul = 0.01, lo = 0, hi = 0.15, why = "registration above BDT 5m a year = 40,000 USD, F:bd.vat.threshold; 4% turnover tax from BDT 3m, F:bd.tax.turnover" }
+china_ship = { v = 8, src = "K", lo = 4, hi = 13, why = "not planned on" }
+china_duty_pct = { v = 0.6, src = "K", lo = 0.15, hi = 0.96, why = "VAT from the first taka and duty above BDT 1,000, F:bd.import.duty.free_limit; same tax layers as bulk, F:bd.import.tti.example" }
+china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 8, why = "handling; not planned on" }
+bulk_duty_pct = { v = 0.75, src = "D", lo = 0.35, hi = 0.96, why = "between the 56% a registered firm never gets back and the 96.1% it pays at the port in a worked example, F:bd.import.tti.example; an unregistered seller gets nothing back" }
+china_days = { v = 22, src = "K", lo = 12, hi = 45, why = "not planned on" }
+local_delivery = { v = 0.8, src = "D", lo = 0.48, hi = 1.2, why = "half in the city at BDT 70, half national at 130, middle 100 at 125, F:bd.ship.paperfly.city, F:bd.ship.paperfly.national" }
+cod_share = { v = 0.85, src = "D", lo = 0.7, hi = 0.95, why = "middle of 80 to 90%, F:bd.cod.share.vendor" }
+cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "no source" }
+cod_refuse = { v = 0.22, src = "K", lo = 0.05, hi = 0.4, why = "20 to 30% by a vendor, below 5% by the largest courier over all parcels, F:bd.cod.rto.easysell, F:bd.cod.success.pathao" }
+cod_fee = { v = 0.1, src = "D", lo = 0, hi = 0.2, why = "1% of about 10 USD, F:bd.cod.fee.steadfast" }
+rto_cost = { v = 0, src = "F:bd.cod.return_fee.steadfast", mul = 1, lo = 0, hi = 0.6, why = "the outbound fee is lost, the return is free at two couriers" }
+pay_pct = { v = 0.0175, src = "D", lo = 0.01, hi = 0.025, why = "middle of bKash 1.5 to 2%, F:bd.gateway.bkash.range; Bangla QR 1%, F:bd.gateway.bangla_qr" }
+pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.05, why = "none usual" }
+payout_days = { v = 5, src = "K", lo = 2, hi = 10, why = "48 to 72 hours in Dhaka, 7 to 10 days rural, F:bd.cod.payout" }
+dispute_fee = { v = 12, src = "K", lo = 0, hi = 20, why = "gateway dispute fee; no local figure" }
+ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
+meta_fee = { v = 0.15, src = "F:bd.ads.vat.import", mul = 0.01, lo = 0, hi = 0.15, why = "VAT on ads bought from abroad by a seller in Bangladesh who cannot deduct it; TikTok charges it without a tax number, F:tiktok.vat.bd; 5% through a local seller of ad space, F:bd.ads.vat.local; 0 for a seller abroad" }
+mkt_commission = { v = 0.231, src = "D", lo = 0.151, hi = 0.25, why = "clothing 17.39% and payment 2.69%, both plus 15% VAT = 20.0 + 3.1%, F:bd.marketplace.daraz.commission.fashion, F:bd.marketplace.daraz.payment_fee; lowest category 12.0 + 3.1%" }
+mkt_order_fee = { v = 0.05, src = "K", lo = 0, hi = 0.2, why = "no figure read" }
+mkt_payout = { v = 12, src = "D", lo = 8, hi = 16, why = "weekly cycle, paid five days after it closes, F:bd.marketplace.daraz.payout" }
+
+# Market parameters for RO, GR, PT, BE, SE, CZ, in the form of data/model/markets.toml, all money in USD.
+# FX: F:fx.eurusd.ref over F:fx.eurron.ref, F:fx.eurczk.ref, F:fx.eursek.ref: 1 RON = 0.1993, 1 CZK = 0.04344, 1 SEK = 0.09487 USD.
+# src D (derived, arithmetic in why) is used as in the repo file where a number is computed from facts.
+
+[RO]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+cpa_market_adj = { v = 1.62, src = "D", lo = 1.13, hi = 2.59, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.ro.2025.est" }
+prepaid_adj = { v = 1.6, src = "K", lo = 1.1, hi = 3, why = "most orders are cash on delivery, F:ro.payment.cod_share" }
+china_parcel = "costly"
+cpm = { v = 5.38, src = "F:meta.cpm.ecom.ro.2026" }
+price_level = { v = 0.75, src = "H", lo = 0.56, hi = 0.94, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.21, src = "F:ro.vat.standard", mul = 0.01 }
+china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref; the national 25 lei fee ended on 2026-11-01, F:ro.customs.parcel_fee.end" }
+bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 5.55, src = "F:ro.delivery.cargus.1kg", mul = 0.1993, lo = 3, hi = 8, why = "door to door list price before VAT; fuel index on top, volume deals and lockers below" }
+cod_share = { v = 0.62, src = "F:ro.payment.cod_share", lo = 0.45, hi = 0.7, why = "middle of 60 to 65%; a vendor says 51% in peak season 2025" }
+cod_confirm = { v = 0.93, src = "K", lo = 0.8, hi = 0.98, why = "phone or message check of cash orders" }
+cod_refuse = { v = 0.11, src = "F:ro.cod.return.2025", mul = 0.01, lo = 0.07, hi = 0.2, why = "all returns of cash orders, so close to the refusals; Czech shops show 7.5 to 20%" }
+cod_fee = { v = 1.69, src = "F:ro.cod.fee.cargus", mul = 0.1993, lo = 0.5, hi = 2.2, why = "list price" }
+rto_cost = { v = 4.82, src = "F:ro.return.fee.cargus", mul = 0.1993, lo = 2, hi = 6, why = "price of a consumer return taken for the way back" }
+pay_pct = { v = 0.02, src = "K", lo = 0.012, hi = 0.035, why = "cards 1.5 to 2.8% at Stripe, F:stripe.card.fee.eu; Netopia 1.19%, F:ro.payment.netopia.fee" }
+pay_fixed = { v = 0.25, src = "K", lo = 0.06, hi = 0.4, why = "0.30 lei at Netopia, about 1 leu at Stripe, 0.25 EUR elsewhere" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "courier sends the cash in batches" }
+dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
+ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0.02, why = "Shopify Payments available; 2% when a local gateway is used on Shopify Basic, F:shopify.basic.third_party_fee.pct" }
+mkt_commission = { v = 0.18, src = "F:emag.commission.range", lo = 0.07, hi = 0.25, why = "upper half of 7 to 25%; the grid is shown only in the contract" }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 0.8, why = "no fee per order named for goods the seller ships; warehouse handling by eMAG starts at 3.99 RON" }
+mkt_payout = { v = 10, src = "K", lo = 3, hi = 17, why = "twice a month, F:emag.payout.cycle" }
+
+[GR]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+cpa_market_adj = { v = 1.22, src = "D", lo = 0.85, hi = 1.95, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.gr.2025.est" }
+prepaid_adj = { v = 1.4, src = "K", lo = 1, hi = 2.6, why = "half of the orders are cash on delivery, F:gr.payment.cod_share.2025" }
+china_parcel = "costly"
+cpm = { v = 4.89, src = "F:meta.cpm.ecom.gr.2026" }
+price_level = { v = 0.71, src = "H", lo = 0.53, hi = 0.89, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.24, src = "F:gr.vat.standard", mul = 0.01 }
+china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
+bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 5, src = "K", lo = 3, hi = 11.5, why = "contract prices are not published; the ceiling is the ACS counter price 13.37 EUR with VAT, F:gr.delivery.acs.2kg.counter" }
+cod_share = { v = 0.5, src = "F:gr.payment.cod_share.2025", mul = 0.01, lo = 0.38, hi = 0.55, why = "falls about 5 points a year, so 0.40 to 0.45 is likely in 2027" }
+cod_confirm = { v = 0.95, src = "K", lo = 0.85, hi = 1, why = "few shops confirm by phone" }
+cod_refuse = { v = 0.088, src = "D", lo = 0.05, hi = 0.15, why = "4.9% of all orders uncollected / 55.4% paid on delivery in 2024, as if every one was a cash order: F:gr.parcel.uncollected.2024" }
+cod_fee = { v = 2.2, src = "K", lo = 1, hi = 4.2, why = "about 2 EUR by contract; counter price 4.90 EUR with VAT, F:gr.cod.fee.acs" }
+rto_cost = { v = 3.5, src = "K", lo = 1.5, hi = 8, why = "return leg; no tariff read" }
+pay_pct = { v = 0.02, src = "K", lo = 0.012, hi = 0.035, why = "Viva 2.19%, F:gr.payment.viva.card.fee; IRIS 0.6%, F:gr.payment.iris.fee; Stripe 1.5 to 2.8%" }
+pay_fixed = { v = 0.26, src = "K", lo = 0.1, hi = 0.4, why = "0.24 EUR at Viva" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "courier sends the cash in batches" }
+dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
+ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0.02, why = "Shopify Payments available; 2% when a local gateway is used on Shopify Basic, F:shopify.basic.third_party_fee.pct" }
+mkt_commission = { v = 0.1, src = "F:skroutz.commission.home.vendor", lo = 0.05, hi = 0.15, why = "middle of 7 to 12% for home goods, a vendor guide; fashion and beauty 10 to 15%" }
+mkt_order_fee = { v = 1.76, src = "D", lo = 0.16, hi = 2.24, why = "0.90 EUR Starter fee plus 0.75 handling at F:fx.eurusd.ref, F:skroutz.starter.order_fee, F:skroutz.handling.top" }
+mkt_payout = { v = 10, src = "K", lo = 5, hi = 18, why = "the 1st and 15th by a vendor guide" }
+
+[PT]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+cpa_market_adj = { v = 1.22, src = "D", lo = 0.85, hi = 1.95, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.pt.2025.est" }
+prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "MB WAY and Multibanco must be at checkout, F:pt.payment.mbway.2025" }
+china_parcel = "costly"
+cpm = { v = 6.02, src = "F:meta.cpm.ecom.pt.2026" }
+price_level = { v = 0.75, src = "H", lo = 0.56, hi = 0.94, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.23, src = "F:pt.vat.standard", mul = 0.01 }
+china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
+bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 4.7, src = "F:pt.delivery.inpost.locker.1kg", mul = 0.86683, lo = 3.5, hi = 8.5, why = "locker price less 23% VAT; home delivery costs more and has no open price" }
+cod_share = { v = 0.05, src = "K", lo = 0, hi = 0.09, why = "8.4% of buyers use payment on delivery, F:pt.payment.on_delivery.2025; the share of orders is lower" }
+cod_confirm = { v = 0.97, src = "K", lo = 0.85, hi = 1, why = "little cash trade" }
+cod_refuse = { v = 0.1, src = "H", lo = 0.05, hi = 0.2, why = "no Portuguese source; as in Czechia and Greece" }
+cod_fee = { v = 2.5, src = "K", lo = 1, hi = 4.8, why = "DHL asks 5% with a minimum of 4.50 EUR between firms" }
+rto_cost = { v = 4.5, src = "K", lo = 2, hi = 8, why = "return leg; no tariff read" }
+pay_pct = { v = 0.02, src = "K", lo = 0.01, hi = 0.035, why = "MB WAY 1.5%, F:pt.payment.mbway.fee.mollie; Multibanco 2.95%, F:pt.payment.multibanco.fee.stripe; cards 1.5 to 2.8%" }
+pay_fixed = { v = 0.27, src = "K", lo = 0.07, hi = 0.4, why = "0.25 EUR at Stripe and Mollie" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
+ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0.02, why = "Shopify Payments available; 2% when a local gateway is used on Shopify Basic, F:shopify.basic.third_party_fee.pct" }
+mkt_commission = { v = 0.13, src = "F:worten.commission.range", lo = 0.07, hi = 0.15, why = "upper half of 7 to 15%, a vendor guide" }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 1, why = "none named; 29.99 EUR a month after the first year, F:worten.monthly" }
+mkt_payout = { v = 10, src = "K", lo = 5, hi = 18, why = "twice a month by a vendor guide" }
+
+[BE]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+cpa_market_adj = { v = 1.12, src = "D", lo = 0.78, hi = 1.79, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.be.2025.est" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card; Bancontact is a must" }
+china_parcel = "costly"
+cpm = { v = 7.96, src = "F:meta.cpm.ecom.be.2026" }
+price_level = { v = 0.91, src = "H", lo = 0.68, hi = 1.14, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.21, src = "F:be.vat.standard", mul = 0.01 }
+china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
+bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 7.89, src = "F:be.delivery.bpost.home.2kg.2027", mul = 1.0662, lo = 4.58, hi = 12.2, why = "open price to an address; a locker costs 4.30 to 5.60 EUR, F:be.delivery.mondialrelay.1kg" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.013, hi = 0.035, why = "Bancontact 1.4%, F:be.payment.bancontact.fee.stripe; cards 1.5 to 2.8%" }
+pay_fixed = { v = 0.27, src = "K", lo = 0.25, hi = 0.4, why = "0.25 EUR at Stripe and Mollie" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
+ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+meta_fee = { v = 0, src = "H", lo = 0, hi = 0.03, why = "a 3% digital tax bill for 2027 is in parliament, not found adopted, F:be.digital_tax.bill" }
+google_fee = { v = 0, src = "H", lo = 0, hi = 0.03, why = "as meta_fee" }
+mkt_commission = { v = 0.125, src = "F:bol.commission.kitchen.high", mul = 0.01, lo = 0.07, hi = 0.17 }
+mkt_order_fee = { v = 1.013, src = "F:bol.commission.fixed.max", mul = 1.0662, lo = 0.2, hi = 1.1 }
+mkt_payout = { v = 14, src = "K", lo = 9, hi = 21, why = "twice a month, F:bol.payout.cycle" }
+
+[SE]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+cpa_market_adj = { v = 1.35, src = "D", lo = 1.15, hi = 1.63, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.se.2025" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card; Swish and Klarna are a must" }
+china_parcel = "costly"
+cpm = { v = 8.12, src = "F:meta.cpm.ecom.se.2026" }
+price_level = { v = 0.9, src = "H", lo = 0.68, hi = 1.13, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.25, src = "F:se.vat.standard", mul = 0.01 }
+china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
+bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6.93, src = "F:se.delivery.dhl.1kg", mul = 0.09487, lo = 5, hi = 18.6, why = "public price to 1 kg; the top is the Bring list before discount, F:se.delivery.bring.pickup.1kg" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.01, hi = 0.03, why = "Swish 1% capped at 0.70 EUR, F:se.payment.swish.fee.stripe; Klarna 2.99%, F:se.payment.klarna.fee.stripe" }
+pay_fixed = { v = 0.32, src = "K", lo = 0.25, hi = 0.45, why = "0.30 EUR on Swish, 0.40 on Klarna" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
+ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
+mkt_commission = { v = 0.12, src = "F:cdon.commission.default", mul = 0.01, lo = 0.04, hi = 0.15, why = "on the price with VAT" }
+mkt_order_fee = { v = 0.5, src = "K", lo = 0, hi = 2.1, why = "Fyndiq 10 SEK an item = 0.95, F:fyndiq.fee.per_item; a guide names 2 EUR of service fee at CDON" }
+mkt_payout = { v = 14, src = "K", lo = 8, hi = 21, why = "the 10th and 25th by a vendor guide" }
+
+[CZ]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+cpa_market_adj = { v = 1.25, src = "D", lo = 0.87, hi = 2.0, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.cz.2025.est" }
+prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 1.8, why = "cash on delivery still wins 18%, F:cz.payment.cod_share.2026" }
+china_parcel = "costly"
+cpm = { v = 5.7, src = "F:meta.cpm.ecom.cz.2026" }
+price_level = { v = 0.82, src = "H", lo = 0.61, hi = 1.02, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.21, src = "F:cz.vat.standard", mul = 0.01 }
+china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
+bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 3.61, src = "D", lo = 2.5, hi = 9.9, why = "PPL pick-up 68 CZK x 1.19 fuel + 2.2 toll = 83.1 CZK x 0.04344: F:cz.delivery.ppl.pickup.2kg, F:cz.delivery.fuel_surcharge.packeta.2026-12; the top is home delivery, F:cz.delivery.ppl.home.2kg" }
+cod_share = { v = 0.18, src = "F:cz.payment.cod_share.2026", mul = 0.01, lo = 0.1, hi = 0.36, why = "the top is a survey of 2023" }
+cod_confirm = { v = 0.98, src = "K", lo = 0.9, hi = 1, why = "orders ship without a call" }
+cod_refuse = { v = 0.091, src = "F:cz.cod.refused.alza.2023", mul = 0.01, lo = 0.07, hi = 0.2, why = "7.5% at DPD, 20% at one fashion shop, F:cz.cod.uncollected.vif.2026" }
+cod_fee = { v = 2.0, src = "F:cz.cod.fee.ppl", mul = 0.04344, lo = 1, hi = 2.6, why = "up to 1,000 CZK; 1.4% more by card" }
+rto_cost = { v = 3, src = "K", lo = 0, hi = 5, why = "return taken at the pick-up price; no tariff read" }
+pay_pct = { v = 0.015, src = "K", lo = 0.0095, hi = 0.03, why = "GoPay 0.95%, F:cz.payment.gopay.fee; Stripe 1.5 to 2.8%" }
+pay_fixed = { v = 0.15, src = "K", lo = 0, hi = 0.4, why = "none at GoPay, 0.25 EUR elsewhere" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
+ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0.02, why = "Shopify Payments available; 2% when a local gateway is used on Shopify Basic, F:shopify.basic.third_party_fee.pct" }
+mkt_commission = { v = 0.11, src = "F:allegro.cz.commission.home.max", mul = 0.01, lo = 0.045, hi = 0.16, why = "Allegro.cz home goods; Kaufland.cz 14% on kitchen goods, F:kaufland.cz.commission.kitchen, plus 990 CZK a month" }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 0.3, why = "none named on the allegro.cz price page" }
+mkt_payout = { v = 5, src = "K", lo = 2, hi = 14, why = "own balance, paid on request" }

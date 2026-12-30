@@ -1,5 +1,5 @@
 <!--
-To a brand or maker that runs a dealer programme. The price it grants decides everything: at more than 65% of the shop price before tax there is nothing left for ads; the real limit is `product_must`. Never promise a selling price: agreed resale prices are a competition-law risk in the EU [F:eu.rpm.hardcore]
+To a brand or maker that runs a dealer programme. First thing to settle in writing: is the discount off the shop price with VAT or without it? 35% off a price that holds 21% VAT is only 21% off the price before tax. For bulky goods also the freight per order and who fetches a return. The price it grants decides everything: at more than 65% of the shop price before tax there is nothing left for ads; the real limit is `product_must`. Never promise a selling price: agreed resale prices are a competition-law risk in the EU [F:eu.rpm.hardcore]
 (open catalogues give 12 to 20% off [F:dropxl.discount.typical], approved dealers about 35% [F:whitelotus.dropship.margin]). Some brands take no dropship-only shops [F:westpaw.dropship.closed]: say what you add.
 -->
 ## application

@@ -88,6 +88,17 @@ class Weeks(unittest.TestCase):
         self.assertNotIn("everything", out.lower().split("ads running")[0])
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_an_ad_a_person_switches_on_is_signed_too(self):
+        self.new()
+        self.world().hand("190001")
+        out = self.ops("by-hand", "google: NL shopping,3", "first test of the bench")
+        code = out.split("page: ")[1].split()[0]
+        self.assertIn("approved once", self.ops("accept", self.world().owner_signs(code)))
+        self.assertIn("switch it on in the platform's app at exactly 3.00", self.ops("by-hand", "google: NL shopping,3", "first test of the bench"))
+        with self.assertRaisesRegex(SystemExit, "cap is 20"):
+            self.ops("by-hand", "google: NL shopping,8", "too much")
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_goods_run_out(self):
         """No order yet and no stock: the ad goes off, and the owner hears about it every day until somebody starts it again."""
         self.new()

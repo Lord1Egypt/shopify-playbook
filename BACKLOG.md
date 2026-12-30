@@ -9,11 +9,11 @@ Ordered by value to a real decision. Take the first open item. Done means its ac
 - [ ] **B23 Budgets on TikTok and Google lowered by code.** Pausing one tagged ad works. TikTok changes a daily budget at the next midnight only (`tests/contracts/tiktok/adgroup_budget_update.json`), so the read-back has to wait a day.
 - [ ] **B24 Payouts and disputes of Stripe and PayPal by API** (Shopify Payments is read).
 - [ ] **B25 Order hand-off by code** to one supplier network and one courier, behind the same guard. Accept: duplicate order impossible in the test.
-- [ ] **B26 More countries:** PE, AR, IQ, DZ, TN, LY, BD, RO, GR, PT, BE, SE. Card, route and parameters as for the ten added on 2026-12-30.
+- [ ] **B26 More countries:** PE, AR, AT, IE, DK, HU, BG, SG, LK, GH. Card, route and parameters as for those added on 2026-12-30.
 - [ ] **B27 Quote re-check of the 200 facts that carry a price or a ban**, before each quarter. `python3 -m playbook sources <file>`; unreadable pages by hand.
 - [ ] **B28 People and tax in the simulation** above 100,000 USD.
-- [ ] **B30 `rb.google` tested by a fresh model** from feed to first decision without questions.
-- [ ] **B31 Legal lists for VN, TH, MY, CO, CL, KE**, same form as `data/legal.toml`. In the ten added on 2026-12-30, food supplements, creators and courier cash rules are mostly missing: see the gaps in `legal_round5a.toml` and `legal_round5b.toml`.
+- [ ] **B30 `rb.google` tested again by a fresh model.** The first run on 2026-12-30 found 20 holes, all worked in; still open: Dutch small-business VAT scheme, season of garden goods, spend limits of new Google accounts.
+- [ ] **B31 Legal lists for IQ, DZ, TN, LY, BD**, same form as `data/legal.toml`; the facts found so far are in `countries_d.toml`. Food supplements, creators and courier cash rules are missing in most lists: see the gaps in the `legal_round*.toml` files.
 - [ ] **B32 Supplier prices behind a login** (BigBuy, AW Dropship, Avasam, Griffati, Doba, Taager). Needs the owner's account. Accept: `goods_share` filled from 20 items each.
 
 ## Done

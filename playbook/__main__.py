@@ -36,7 +36,7 @@ def c_init(a):
     today = __import__("datetime").date.today().isoformat()
     for name, text in (("intake.toml", (ROOT / "data" / "intake.example.toml").read_text(encoding="utf-8")),
                        ("log.md", f"# Log\n\nOne line per decision, test or incident: date, what, numbers, why, next.\n\n- {today}: files created.\n"),
-                       ("costs.csv", "date,usd,what\n"), ("other_ads.csv", "date,usd,product,platform\n"),
+                       ("costs.csv", "date,usd,what\n"), ("other_ads.csv", "date,usd,product,platform,orders\n"),
                        ("products.toml", "# One table per live product, read by `ops live`. Fields: docs/runbooks.md rb.secrets\n")):
         f = STATE / name
         if f.exists():
@@ -213,13 +213,16 @@ def c_cash(a):
 
 def c_legal(a):
     """Duties before the first order, each with the facts behind it."""
-    from . import facts
+    from . import choose, facts
     lists = tomllib.loads((ROOT / "data" / "legal.toml").read_text(encoding="utf-8"))["legal"]
     cc = (a.country or "").upper()
     if cc not in lists:
         raise SystemExit((f"no list for {cc}. " if cc else "") + f"Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
     reg = facts.load().facts
-    for i, d in enumerate(lists[cc], 1):
+    eu = [*lists["EU"]] if cc in choose.EU and cc not in ("DE", "PL") else []        # those two carry the EU duties in their own words
+    if eu:
+        print(f"{len(lists[cc])} duties of {cc}, then {len(eu)} that hold in the whole EU.\n")
+    for i, d in enumerate([*lists[cc], *eu], 1):
         print(f"{i}. {d['duty']}\n   who: {d['who']}\n   when: {d['when']}" + (f"\n   fine: {d['fine']}" if d.get("fine") else ""))
         for f in d["facts"]:
             r = reg[f]
@@ -350,6 +353,8 @@ def _money_rows(name: str) -> list[tuple]:
         if not {"date", "usd"} <= set(rows.fieldnames or []):
             raise SystemExit(f"state/{name} needs the columns date,usd: amounts in US dollars, converted before you write them")
         for n, r in enumerate(rows, 2):
+            if None in r:
+                raise SystemExit(f"state/{name} line {n} has more columns than the first line: {','.join(rows.fieldnames)}. A number without a column would be lost in silence")
             try:
                 if not math.isfinite(float(r["usd"])):
                     raise ValueError
@@ -532,6 +537,34 @@ def _launch(file: str | None, step: str, dry: bool):
     return 0
 
 
+def _by_hand(what: str | None, why: str | None, dry: bool):
+    """The owner's signature for an ad that a person switches on, on a platform this code cannot start: same caps, same log, same code on the phone."""
+    from .ops import loop
+    from .ops.guard import Action, Refused
+    name, _, usd = (what or "").rpartition(",")
+    try:
+        usd = round(float(usd), 2)
+    except ValueError:
+        usd = 0.0
+    if not name.strip() or not 0 < usd < float("inf") or not why:
+        raise SystemExit('ops by-hand "google: NL shopping,6" "why, in the owner\'s language"')
+    g, name = _guard(), " ".join(name.split())
+    a = Action("activate_ad", name, {"from": 0.0, "to": usd, "worst_day": round(usd * (2.0 if name.lower().startswith("google") else g.policy["platform"]["overspend_factor"]), 2), "who": "a person, in the platform's app"},
+               usd, why, "pause: allowed at any time")
+    if dry:
+        return print(f"would ask the owner to sign: {name}, {usd:.2f} USD a day, up to {a.params['worst_day']:.2f} on one day")
+    live = loop.numbers(_open(_parts("write")).read())
+    try:
+        g.execute(a, lambda _: "switched on by a person", None, live, dry_run=False, current=lambda: 0.0)
+    except Refused as exc:
+        if "needs the owner" not in str(exc):
+            raise
+        ident = str(exc).rsplit(" ", 1)[-1]
+        print(f"waits for the owner (request {ident})." + (f"\ncode for the owner's approval page: {g.code_for(ident)}\nWith the answer: `ops accept <answer>`, then this line again" if g.public else f" The owner types `ops approve {ident}`"))
+        return 1
+    return print(f"signed and logged. Now switch it on in the platform's app at exactly {usd:.2f} USD a day, and see to it that its spend is read every day (OTHER_ADS)")
+
+
 def _track(path: Path, dry: bool):
     """Parcel numbers from the supplier or courier into the store: order,company,number,url. The store writes to the customer."""
     from .ops import parcels
@@ -596,7 +629,7 @@ def c_ops(a):
     import os
     if a.what == "practice":
         return _practice_store(a.arg or "", a.more)
-    if a.more and a.what != "launch":
+    if a.more and a.what not in ("launch", "by-hand"):
         raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
     if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
         _practice(a.what)
@@ -622,6 +655,8 @@ def _ops(a):
         return _live(a.arg or "read")
     if a.what == "launch":
         return _launch(a.arg, a.more or "check", a.dry)
+    if a.what == "by-hand":
+        return _by_hand(a.arg, a.more, a.dry)
     if a.what == "track":
         return _track(Path(a.arg) if a.arg else STATE / "tracking.csv", a.dry)
     if a.what == "total":
@@ -832,7 +867,7 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track"])
+    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/sign/truth for practice")
     q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")

@@ -29,6 +29,8 @@ cpa_ref = { v = 29.74, src = "F:google.cpa.ecom.global.2026" }
 aov_ref = { v = 93.7, src = "D", why = "29.74 CPA x 3.15 ROAS" }
 cpm_ref = { v = 15.93, src = "D", why = "country ratios are only known for Meta, so Meta CPM carries them" }
 
+click_ref = { v = 0.96, src = "D", why = "USD a click behind cpa_ref: F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
+
 [google_search_furniture]
 cpa_ref = { v = 106.7, src = "F:google.search.cpl.furniture.us.2026" }
 aov_ref = { v = 600, src = "K", lo = 300, hi = 1200, why = "typical furniture basket; not in the source" }

@@ -1,0 +1,2452 @@
+# Round 6: duties before the first order in Vietnam, Thailand, Malaysia, Colombia, Chile and Kenya. Facts and gaps for legal_add.toml.
+
+[[fact]]
+id = "vn.ecom.notify_before"
+market = "VN"
+claim = "Vietnam: the owner of an own shop site with online ordering notifies the authority before the site runs"
+value = "before the site runs"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/187-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "thực hiện thông báo với cơ quan nhà nước có thẩm quyền trước khi vận hành nền tảng."
+accessed = 2026-12-30
+confidence = "high"
+notes = "E-commerce law 122/2025/QH15 article 14(1), in force 2026-07-01, consolidated text of December 2026. A site without an order function is not named in this clause."
+
+[[fact]]
+id = "vn.ecom.notify_confirmed"
+market = "VN"
+claim = "Vietnam: the notification must be confirmed before the shop site operates, sending the form is not enough"
+value = "confirmed first"
+unit = "text"
+source_url = "https://hethongphapluat.com/nghi-dinh-248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html"
+source_type = "secondary"
+quote = "phải được xác nhận thông báo trước khi vận hành nền tảng."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 248/2026 article 23(1). The page says the provincial People's Committee confirms (article 24(5)), the file is form 01 plus licences for conditional goods, and changes of domain or owner are filed within 20 working days."
+
+[[fact]]
+id = "vn.ecom.old_notice_until"
+market = "VN"
+claim = "Vietnam: a site notified or registered before 2026-07-01 may run on its old confirmation until 30 June 2027"
+value = "2027-06-30"
+unit = "date"
+source_url = "https://hethongphapluat.com/nghi-dinh-248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html"
+source_type = "secondary"
+quote = "được tiếp tục hoạt động theo nội dung đã xác nhận đến hết ngày 30 tháng 6 năm 2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 248/2026 article 53. After that date the new notification is needed."
+
+[[fact]]
+id = "vn.ecom.public_info_place"
+market = "VN"
+claim = "Vietnam: the shop's public information sits on the main screen and is clearly marked"
+value = "main screen"
+unit = "text"
+source_url = "https://hethongphapluat.com/nghi-dinh-248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html"
+source_type = "secondary"
+quote = "tại vị trí trên màn hình chính của nền tảng thương mại điện tử và có dấu hiệu phân biệt rõ ràng"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 248/2026 article 17(1a). Content listed on the page: owner data, privacy policy, rights and duties, complaint way, price, terms of supply, payment, delivery, returns, ranking and livestream rules where used."
+
+[[fact]]
+id = "vn.ecom.licence_docs"
+market = "VN"
+claim = "Vietnam: the shop publishes papers proving it may sell goods of a conditional business line"
+value = "required"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/187-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Công khai trên nền tảng thương mại điện tử giấy tờ chứng minh đáp ứng điều kiện đầu tư kinh doanh"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 122/2025 article 16(1)(b). Point (c) adds product quality data and the mandatory label content."
+
+[[fact]]
+id = "vn.ecom.seller_id_start"
+market = "VN"
+claim = "Vietnam: platforms verify sellers and livestream hosts electronically from 1 January 2027"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://hethongphapluat.com/nghi-dinh-248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html"
+source_type = "secondary"
+quote = "thực hiện việc xác thực điện tử danh tính người bán và người livestream bán hàng kể từ ngày 01 tháng 01 năm 2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 248/2026 article 52(2). No verified identity, no marketplace or live selling. A change to the law on electronic identity applies from 2027-07-01."
+
+[[fact]]
+id = "vn.ecom.foreign.trigger"
+market = "VN"
+claim = "Vietnam: a foreign shop site falls under the law from 100,000 transactions a year with buyers in Vietnam"
+value = 100000
+unit = "transactions per year"
+source_url = "https://hethongphapluat.com/nghi-dinh-248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html"
+source_type = "secondary"
+quote = "đạt từ 100.000 lượt giao dịch với người mua tại Việt Nam trở lên trong 01 năm"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 248/2026 article 31(1b). A Vietnamese-language option or a .vn domain triggers the duty without any sales minimum: register before running. By volume alone: within 60 days."
+
+[[fact]]
+id = "vn.ecom.foreign.deposit"
+market = "VN"
+claim = "Vietnam: deposit linked to foreign platforms in the decree, lower limit"
+value = 20000000000
+unit = "VND"
+source_url = "https://hethongphapluat.com/nghi-dinh-248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html"
+source_type = "secondary"
+quote = "ký quỹ không thấp hơn 20 tỷ đồng Việt Nam"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "20 tỷ = 20 billion"
+notes = "Decree 248/2026 article 34(2b), used for buyer compensation, fines and tax. Whether a small foreign own shop needs it or may only appoint a Vietnamese legal entity (law article 27(2)) was not settled on the page: ask a local lawyer."
+
+[[fact]]
+id = "vn.consumer.end_contract.no_info"
+market = "VN"
+claim = "Vietnam: the buyer may end a remote contract within 30 days if the seller gave wrong or missing information"
+value = 30
+unit = "days"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/180-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Trong thời hạn 30 ngày kể từ ngày giao kết hợp đồng, đơn phương chấm dứt thực hiện hợp đồng đã giao kết"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 19/2023 article 38(3)(b). It is no general change-of-mind right: full information under article 37 closes it. Amended by law 27/2026 from 2027-07-01: read the new text then."
+
+[[fact]]
+id = "vn.consumer.end_contract.refund"
+market = "VN"
+claim = "Vietnam: refund term after the buyer ends a remote contract"
+value = 30
+unit = "days"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/180-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "trong thời hạn 30 ngày kể từ ngày người tiêu dùng tuyên bố đơn phương chấm dứt thực hiện hợp đồng"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 19/2023 article 38(4). Amended from 2027-07-01."
+
+[[fact]]
+id = "vn.consumer.warranty"
+market = "VN"
+claim = "Vietnam: the seller fully carries out the warranty for goods, parts and accessories it supplies"
+value = "required"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/180-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Thực hiện chính xác, đầy đủ trách nhiệm bảo hành sản phẩm, hàng hóa, linh kiện, phụ kiện do mình cung cấp;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 19/2023 article 30(2)(b). No minimum warranty length was read there."
+
+[[fact]]
+id = "vn.consumer.reviews"
+market = "VN"
+claim = "Vietnam: hiding buyer reviews or showing them untruthfully is prohibited"
+value = "prohibited"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/180-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Sử dụng biện pháp ngăn hiển thị hoặc hiển thị không trung thực kết quả phản hồi, đánh giá của người tiêu dùng"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 19/2023 article 10(3)(c), in the part on digital platforms. Do not delete bad reviews or buy good ones."
+
+[[fact]]
+id = "vn.ecom.fines.2027"
+market = "VN"
+claim = "Vietnam: new decree on fines in trade and e-commerce applies from 1 February 2027"
+value = "01/02/2027"
+unit = "date"
+source_url = "https://luatvietnam.vn/tin-van-ban-moi/nghi-dinh-444-2026-nd-cp-phat-den-140-trieu-dong-doi-voi-san-tmdt-khong-doi-tra-hang-hoan-tien-186-117623-article.html"
+source_type = "secondary"
+quote = "Các quy định mới nêu trên có hiệu lực từ ngày 01/02/2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 444/2026/ND-CP. The article gives VND 50 to 70 million for a platform operator that refuses returns or refunds, VND 100 to 140 million for an organisation. The fine for a shop without notification was not on the page."
+
+[[fact]]
+id = "vn.business.household.fine_min"
+market = "VN"
+claim = "Vietnam: fine for selling without the household business registration where it is required, lower and upper limit"
+value = "5-10 million"
+unit = "VND"
+source_url = "https://thuvienphapluat.vn/hoi-dap-phap-luat/muc-phat-vi-pham-ve-dang-ky-ho-kinh-doanh-nam-2026-la-bao-nhieu-138067797.html"
+source_type = "secondary"
+quote = "Không đăng ký thành lập hộ kinh doanh trong những trường hợp phải đăng ký theo quy định."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 122/2021 article 62; an organisation pays double. The amount stands in the table of the same page beside this offence."
+
+[[fact]]
+id = "vn.business.household.days"
+market = "VN"
+claim = "Vietnam: a complete household business file is answered in 3 working days"
+value = 3
+unit = "working days"
+source_url = "https://luatminhkhue.vn/huong-dan-chi-tiet-cac-buoc-dang-ky-ho-kinh-doanh-online.aspx"
+source_type = "secondary"
+quote = "Trong vòng 03 ngày làm việc, nếu hồ sơ hợp lệ, người dân sẽ nhận được bản điện tử"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 168/2025. One household business per person nationwide, filed online with the commune office."
+
+[[fact]]
+id = "vn.einvoice.household_threshold"
+market = "VN"
+claim = "Vietnam: a household business with yearly revenue of VND 1 billion or more must issue e-invoices"
+value = 1000000000
+unit = "VND per year"
+source_url = "https://thoibaotaichinhvietnam.vn/chinh-thuc-quy-dinh-ho-kinh-doanh-co-doanh-thu-1-ty-dong-tro-len-phai-ap-dung-hoa-don-dien-tu-193181.html"
+source_type = "secondary"
+quote = "từ 1 tỷ đồng trở lên thì phải áp dụng hóa đơn điện tử có mã của cơ quan thuế"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "1 tỷ = 1 billion"
+notes = "Decree 68/2026 of 5 March 2026, finance ministry newspaper. Below it e-invoices are optional. Companies invoice every sale electronically (know-how)."
+
+[[fact]]
+id = "vn.tax.platform_withholds"
+market = "VN"
+claim = "Vietnam: marketplaces withhold, declare and pay the tax of household and individual sellers"
+value = "platform pays"
+unit = "text"
+source_url = "https://thoibaotaichinhvietnam.vn/chinh-thuc-quy-dinh-ho-kinh-doanh-co-doanh-thu-1-ty-dong-tro-len-phai-ap-dung-hoa-don-dien-tu-193181.html"
+source_type = "secondary"
+quote = "các chủ quản nền tảng thương mại điện tử và nền tảng số khác có trách nhiệm khấu trừ, kê khai và nộp thay"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Own shop sales are declared by the seller. Tax-free yearly revenue: vn.tax.household_threshold."
+
+[[fact]]
+id = "vn.privacy.optin"
+market = "VN"
+claim = "Vietnam: consent to data collection may not be pre-set"
+value = "no pre-ticked box"
+unit = "text"
+source_url = "https://www.pwc.com/vn/en/publications/2026/20260128-new-rules-personal-data-protection.pdf"
+source_type = "secondary"
+quote = "Consent for collection of data subjects must not be set as default to opt-in"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 91/2025 and Decree 356/2025, both from 1 January 2026."
+
+[[fact]]
+id = "vn.privacy.breach"
+market = "VN"
+claim = "Vietnam: data breaches are reported within 72 hours of detection"
+value = 72
+unit = "hours"
+source_url = "https://tilleke.com/insights/vietnams-new-personal-data-protection-law-a-closer-look"
+source_type = "secondary"
+quote = "Organizations are now required to report violations within 72 hours of detection."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 91/2025/QH15."
+
+[[fact]]
+id = "vn.privacy.small_exempt"
+market = "VN"
+claim = "Vietnam: household businesses and micro firms need no data impact assessment or data officer"
+value = "exempt"
+unit = "text"
+source_url = "https://tilleke.com/insights/vietnams-new-personal-data-protection-law-a-closer-look"
+source_type = "secondary"
+quote = "household businesses and micro-enterprises are exempt."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Small firms and start-ups: five years from 2026-01-01. The relief ends for sensitive data, processing services or 100,000 data subjects (EY note on Decree 356/2025). Consent and notice still apply."
+
+[[fact]]
+id = "vn.privacy.fine_max"
+market = "VN"
+claim = "Vietnam: highest administrative fine for most privacy violations"
+value = 3000000000
+unit = "VND"
+source_url = "https://tilleke.com/insights/vietnams-new-personal-data-protection-law-a-closer-look"
+source_type = "secondary"
+quote = "The maximum administrative fine for other violations in the field of personal data protection is VND 3 billion."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cross-border transfer violations: up to 5% of last year's revenue."
+
+[[fact]]
+id = "vn.ads.creator_disclosure"
+market = "VN"
+claim = "Vietnam: a creator says that it is advertising right before and during the advert"
+value = "before and during"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/225-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Thông báo về việc quảng cáo ngay trước và trong khi thực hiện hoạt động quảng cáo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Advertising law article 15a(3)(b), added by law 75/2025 from 2026-01-01. The creator also checks the product papers and may not promote what they did not use or understand."
+
+[[fact]]
+id = "vn.ads.superlatives"
+market = "VN"
+claim = "Vietnam: words such as 'best', 'only' or 'number one' in adverts are banned without lawful proof"
+value = "banned without proof"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/225-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Quảng cáo có sử dụng các từ ngữ “nhất”, “duy nhất”, “tốt nhất”, “số một”"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Advertising law article 8(11). Article 8(10) treats comparisons with rival goods the same way."
+
+[[fact]]
+id = "vn.ads.online_mark"
+market = "VN"
+claim = "Vietnam: an online advert carries a clear sign that separates it from other content"
+value = "clear sign"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/225-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Phải có dấu hiệu nhận diện rõ ràng bằng chữ số, chữ viết, ký hiệu, hình ảnh, âm thanh để phân biệt"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Advertising law article 23(2)(a)."
+
+[[fact]]
+id = "vn.cosmetics.notification"
+market = "VN"
+claim = "Vietnam: a cosmetic may be sold only after the authority issued the receipt number of its product notification"
+value = "number first"
+unit = "text"
+source_url = "https://luatminhkhue.vn/van-ban/thong-tu-so-06-2011-tt-byt.aspx"
+source_type = "secondary"
+quote = "chỉ được phép đưa mỹ phẩm ra lưu thông khi đã được cơ quan quản lý nhà nước có thẩm quyền cấp số tiếp nhận"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Circular 06/2011 article 3(1). The number is valid 5 years, the filer must be a cosmetics trader in Vietnam, so a foreign shop needs a local importer. A new decree was a draft in May 2026: check whether it is in force."
+
+[[fact]]
+id = "vn.cosmetics.notification_for_ads"
+market = "VN"
+claim = "Vietnam: a cosmetics advert needs the cosmetic product notification form"
+value = "required"
+unit = "text"
+source_url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/225-vbhn-vpqh.signed.pdf"
+source_type = "government"
+quote = "Quảng cáo mỹ phẩm phải có phiếu công bố sản phẩm mỹ phẩm theo quy định của pháp luật"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Advertising law article 20(4)(b)."
+
+[[fact]]
+id = "vn.food.decree_in_force"
+market = "VN"
+claim = "Vietnam: Decree 15/2018 stays the rule for food and supplement declarations while Decree 46/2026 is suspended"
+value = "Decree 15/2018"
+unit = "text"
+source_url = "https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Resolution-15-2026-NQ-CP-suspension-of-effect-of-Decree-46-2026-ND-CP-700751.aspx"
+source_type = "secondary"
+quote = "shall remain effective during the suspension period prescribed in Article 1 of this Resolution."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Resolution 15/2026/NQ-CP. No fixed end date: until the amended food safety law and its decrees apply. Guides written on Decree 46 are not in force."
+
+[[fact]]
+id = "vn.marketing.call_consent"
+market = "VN"
+claim = "Vietnam: advertising calls without the person's clear prior consent are a finable offence"
+value = "consent first"
+unit = "text"
+source_url = "https://hethongphapluat.com/nghi-dinh-91-2020-nd-cp-ve-chong-tin-nhan-rac-thu-dien-tu-rac-cuoc-goi-rac/chuong-4"
+source_type = "secondary"
+quote = "Gọi điện thoại quảng cáo đến người sử dụng khi chưa được người sử dụng đồng ý một cách rõ ràng;"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 91/2020 chapter 4. Same list: only 08:00 to 17:00 and one call a day for each number. A decree replacing it was in draft in September 2026. The rule for messages and e-mail stands in other chapters, not read."
+
+[[fact]]
+id = "vn.discount.cap_removed"
+market = "VN"
+claim = "Vietnam: the cap on the size of a price discount was repealed on 26 June 2026"
+value = "repealed"
+unit = "text"
+source_url = "https://luatvietnam.vn/doanh-nghiep/diem-moi-ve-xuc-tien-thuong-mai-tai-nghi-dinh-239-2026-nd-cp-561-111132-article.html"
+source_type = "secondary"
+quote = "Quy định về mức giảm giá tối đa đối với hàng hóa, dịch vụ được khuyến mại."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 239/2026 article 11 lists this rule as repealed. Older guides still give a 50% cap. A false former price stays a misleading statement (know-how)."
+
+[[fact]]
+id = "vn.discount.days_removed"
+market = "VN"
+claim = "Vietnam: the yearly limit on discount days was abolished in June 2026"
+value = "abolished"
+unit = "text"
+source_url = "https://assets.kpmg.com/content/dam/kpmgsites/vn/pdf/2026/07/decree-239-on-trade-promotion-en.pdf.coredownload.inline.pdf"
+source_type = "secondary"
+quote = "abolishes the aggregate duration limit applicable to price discount programmes"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 239/2026, was 120 days a year."
+
+[[fact]]
+id = "vn.promo.notify_threshold"
+market = "VN"
+claim = "Vietnam: an offline prize promotion is notified once prizes and gifts are worth VND 100 million or more"
+value = 100000000
+unit = "VND"
+source_url = "https://assets.kpmg.com/content/dam/kpmgsites/vn/pdf/2026/07/decree-239-on-trade-promotion-en.pdf.coredownload.inline.pdf"
+source_type = "secondary"
+quote = "the total value of prizes and gifts is VND100 million or more."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "VND100 million written together in the quote"
+notes = "Decree 239/2026 as read by KPMG: programmes run through e-commerce platforms, promotion websites or apps are outside this duty, loyalty programmes too. A plain price cut has no prizes."
+
+[[fact]]
+id = "vn.label.decree37"
+market = "VN"
+claim = "Vietnam: goods labels follow Decree 37/2026 since 23 January 2026"
+value = "in force"
+unit = "text"
+source_url = "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/yeu-cau-ghi-nhan-cap-nhat-theo-nghi-dinh-37-2026-nd-cp"
+source_type = "secondary"
+quote = "Nghị định 37 có hiệu lực kể từ ngày ban hành"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Replaces Decrees 43/2017 and 111/2021. Old labels printed before that day may be used for two more years."
+
+[[fact]]
+id = "vn.label.foreign_maker"
+market = "VN"
+claim = "Vietnam: the label of an imported good names the maker or responsible firm abroad and its address"
+value = "required"
+unit = "text"
+source_url = "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/yeu-cau-ghi-nhan-cap-nhat-theo-nghi-dinh-37-2026-nd-cp"
+source_type = "secondary"
+quote = "Tên đầy đủ hoặc tên viết tắt và địa chỉ của tổ chức, cá nhân sản xuất"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 37/2026. If the original label lacks it, the shipping papers must show it. Unbranded China goods often fail here (know-how)."
+
+[[fact]]
+id = "vn.label.vietnamese_sublabel"
+market = "VN"
+claim = "Vietnam: imported goods without full Vietnamese information get an extra label in Vietnamese, the original label stays"
+value = "Vietnamese sub-label"
+unit = "text"
+source_url = "https://thuvienphapluat.vn/hoi-dap-phap-luat/ngon-ngu-trinh-bay-nhan-hang-hoa-duoc-quy-dinh-ra-sao-138081842.html"
+source_type = "secondary"
+quote = "phải có nhãn phụ thể hiện những nội dung bắt buộc bằng tiếng Việt và giữ nguyên nhãn gốc của hàng hóa"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 37/2026 article 39(3)."
+
+[[fact]]
+id = "vn.business.household.exempt"
+market = "VN"
+claim = "Vietnam: people with low income under the province's limit need no household business registration"
+value = "below province limit"
+unit = "text"
+source_url = "https://luatminhkhue.vn/mo-shop-online-ban-hang-tren-tiktok-shopee-co-bat-buoc-dang-ky-kinh-doanh.aspx"
+source_type = "secondary"
+quote = "Người làm dịch vụ có thu nhập thấp theo mức do UBND cấp tỉnh quy định."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 168/2025 article 82(3). The words name service workers, so do not count on it for trade in goods; it never covers conditional goods. The same article only advises regular online sellers to register."
+
+[[fact]]
+id = "vn.reviews.fine.big_platform"
+market = "VN"
+claim = "Vietnam: fine for a large platform that hides or falsifies reviews, from 1 February 2027"
+value = "300-400 million"
+unit = "VND"
+source_url = "https://luatvietnam.vn/tin-van-ban-moi/nghi-dinh-444-2026-nd-cp-shopee-tiktok-lazada-che-giau-danh-gia-cua-nguoi-tieu-dung-bi-phat-den-400-trieu-dong-186-117600-article.html"
+source_type = "secondary"
+quote = "Ngăn hiển thị hoặc hiển thị không trung thực phản hồi, đánh giá của người tiêu dùng"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 444/2026. The amount stands beside this offence on the page; smaller platforms pay less. The amount for a single shop was not stated."
+
+[[fact]]
+id = "vn.ecom.notify_fine"
+market = "VN"
+claim = "Vietnam: fine for a private person who runs a shop site without the notification"
+value = "20-30 million"
+unit = "VND"
+source_url = "https://luatminhkhue.vn/cac-hanh-vi-vi-pham-ban-hang-online-bi-xu-phat-nang-tu-1-7-2026.aspx"
+source_type = "secondary"
+quote = "cá nhân vi phạm có thể bị xử phạt từ 20 triệu đồng đến 30 triệu đồng"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Law firm article of 2026 without the decree number; a firm VND 40 to 60 million. New amounts may come with Decree 444/2026 on 2027-02-01."
+
+[[fact]]
+id = "th.ecom.registration.scope"
+market = "TH"
+claim = "Thailand: selling goods over the internet needs commercial registration"
+value = "required"
+unit = "text"
+source_url = "https://www2.dbd.go.th/dbdweb_en/download/business_registration/CommercialRegistration.pdf"
+source_type = "government"
+quote = "Trading the products or services by electronics via internet system."
+accessed = 2026-12-30
+confidence = "high"
+notes = "DBD leaflet, list of businesses that must register. Since 5 June 2024 registered companies and partnerships are exempt, see th.ecom.registration.individual."
+
+[[fact]]
+id = "th.ecom.registration.days"
+market = "TH"
+claim = "Thailand: the online shop registers within 30 days of starting"
+value = 30
+unit = "days"
+source_url = "https://www2.dbd.go.th/dbdweb_en/download/business_registration/CommercialRegistration.pdf"
+source_type = "government"
+quote = "The registration of new commercial businesses must be within 30 days from the starting date of business."
+accessed = 2026-12-30
+confidence = "high"
+notes = "File at the district office, or municipality outside Bangkok (know-how)."
+
+[[fact]]
+id = "th.ecom.registration.fee"
+market = "TH"
+claim = "Thailand: fee for a new commercial registration"
+value = 50
+unit = "THB"
+source_url = "https://www2.dbd.go.th/dbdweb_en/download/business_registration/CommercialRegistration.pdf"
+source_type = "government"
+quote = "New commercial registration of 50 Baht."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "th.ecom.registration.fine"
+market = "TH"
+claim = "Thailand: fine for trading without the commercial registration, upper limit"
+value = 2000
+unit = "THB"
+source_url = "https://www2.dbd.go.th/dbdweb_en/download/business_registration/CommercialRegistration.pdf"
+source_type = "government"
+quote = "shall the fine penalty for no more than 2,000 Baht."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus up to THB 100 a day while it goes on, on the same page."
+
+[[fact]]
+id = "th.ecom.registration.individual"
+market = "TH"
+claim = "Thailand: only private persons and unregistered partnerships still file the e-commerce registration"
+value = "individuals only"
+unit = "text"
+source_url = "https://chambers.com/articles/deregistered-but-not-deregulated-thailands-commerce-and-e-commerce-registration-exemption-two-year"
+source_type = "secondary"
+quote = "must still obtain commerce and e-commerce registration."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Article of 8 October 2026 on the notification in force since 5 June 2024: registered partnerships, limited companies and public companies are exempt."
+
+[[fact]]
+id = "th.direct_marketing.registration"
+market = "TH"
+claim = "Thailand: a direct marketing business may not run without registration"
+value = "prohibited"
+unit = "text"
+source_url = "https://www.drthawip.com/book/export/html/3433"
+source_type = "secondary"
+quote = "ห้ามมิให้ผู้ใดประกอบธุรกิจตลาดแบบตรง เว้นแต่จะได้จดทะเบียน"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Direct Sales and Direct Marketing Act B.E. 2545 section 27, unofficial copy of the law text. The registrar also takes a security deposit. For small shops see th.direct_marketing.exempt_income."
+
+[[fact]]
+id = "th.direct_marketing.exempt_income"
+market = "TH"
+claim = "Thailand: an individual online seller up to this yearly income is no direct marketer and needs no consumer-board registration"
+value = 1800000
+unit = "THB per year"
+source_url = "https://www.forvismazars.com/th/en/insights/doing-business-in-thailand/legal/e-commerce-and-direct-marketing"
+source_type = "secondary"
+quote = "derives income of no more than THB 1.8 million a year"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Ministerial regulation of 20 November 2018. Also exempt: firms registered as small or medium enterprises, community enterprises, cooperatives. So register the company with the SME office before crossing the line. The article is older than 2026: confirm at ocpb.go.th."
+
+[[fact]]
+id = "th.direct_marketing.fine"
+market = "TH"
+claim = "Thailand: fine for direct marketing without registration, upper limit"
+value = 100000
+unit = "THB"
+source_url = "https://www.tilleke.com/insights/direct-sales-and-direct-marketing-act-new-compliance-obligations-business-operators/"
+source_type = "secondary"
+quote = "a fine of not more than THB 100,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Or up to one year in prison, plus up to THB 20,000 for each day. Article of August 2017 on the amended act."
+
+[[fact]]
+id = "th.withdrawal.days"
+market = "TH"
+claim = "Thailand: the buyer may cancel a direct marketing sale by written notice within seven days"
+value = 7
+unit = "days"
+source_url = "https://www.drthawip.com/book/export/html/3433"
+source_type = "secondary"
+quote = "ผู้บริโภคมีสิทธิเลิกสัญญาโดยการส่งหนังสือแสดงเจตนาภายในเวลาเจ็ด"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "เจ็ด = seven"
+notes = "Act B.E. 2545 section 33, counted from receipt. An exempt small seller is outside the definition of direct marketing, so the right may not bind it (our reading): offer 7 days anyway."
+
+[[fact]]
+id = "th.withdrawal.refund"
+market = "TH"
+claim = "Thailand: full refund within 15 days of the cancellation notice"
+value = 15
+unit = "days"
+source_url = "https://www.drthawip.com/book/export/html/3433"
+source_type = "secondary"
+quote = "ภายในกำหนดเวลาสิบห้าวันนับแต่วันที่ได้รับหนังสือแสดงเจตนาเลิกสัญญา"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "สิบห้า = fifteen"
+notes = "Act B.E. 2545 section 36. The buyer may keep the goods until the money is back (section 34)."
+
+[[fact]]
+id = "th.documents.thai"
+market = "TH"
+claim = "Thailand: the sale document is in Thai that is easy to read"
+value = "Thai"
+unit = "text"
+source_url = "https://www.drthawip.com/book/export/html/3433"
+source_type = "secondary"
+quote = "เอกสารการซื้อขายตามวรรคหนึ่งและวรรคสองต้องมีข้อความภาษาไทยที่อ่านเข้าใจง่าย"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Act B.E. 2545 section 30. A sale without a proper document does not bind the buyer (section 32)."
+
+[[fact]]
+id = "th.cod.inspect"
+market = "TH"
+claim = "Thailand: a cash-on-delivery buyer may check the goods before paying"
+value = "before payment"
+unit = "text"
+source_url = "https://www.nationthailand.com/blogs/news/policy/40042027"
+source_type = "secondary"
+quote = "customers can now check their items before payment."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consumer-board notification in force since 3 October 2024. Pack so that the parcel can be opened and closed at the door."
+
+[[fact]]
+id = "th.cod.refund_window"
+market = "TH"
+claim = "Thailand: a cash-on-delivery buyer may ask for the money back within five days of receipt"
+value = 5
+unit = "days"
+source_url = "https://www.nationthailand.com/blogs/news/policy/40042027"
+source_type = "secondary"
+quote = "request a refund within five days from the date of receipt of the goods."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "five"
+notes = "The courier holds the cash for these days, so payout to the shop comes later. After a confirmed complaint the refund is due within 15 days. See also th.cod.hold."
+
+[[fact]]
+id = "th.cod.sender_details"
+market = "TH"
+claim = "Thailand: a cash-on-delivery label names shipper, business, payee and tracking number"
+value = "required"
+unit = "text"
+source_url = "https://www.bangkokpost.com/thailand/general/2821711/consumers-can-open-parcels-before-paying"
+source_type = "secondary"
+quote = "the shipper, the business name, the recipient of payment and the tracking number."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "th.price.display"
+market = "TH"
+claim = "Thailand: online sellers show the price and the type of goods"
+value = "required"
+unit = "text"
+source_url = "https://www.bangkokbiznews.com/news/898950"
+source_type = "secondary"
+quote = "ให้ผู้ประกอบธุรกิจแสดงราคาจำหน่าย ค่าบริการ รวมถึงประเภท ชนิด"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Price committee notice of 2020 quoted by the paper. 'Ask us in the inbox for the price' breaks it."
+
+[[fact]]
+id = "th.price.display.fine"
+market = "TH"
+claim = "Thailand: fine for not showing the price, upper limit"
+value = 10000
+unit = "THB"
+source_url = "https://www.bangkokbiznews.com/news/898950"
+source_type = "secondary"
+quote = "กรณีไม่ปิดป้ายแสดงราคามีโทษปรับไม่เกิน 10,000 บาท"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "th.vat.registration_days"
+market = "TH"
+claim = "Thailand: VAT registration within 30 days of passing THB 1.8 million income"
+value = 30
+unit = "days"
+source_url = "https://thailand.go.th/event-detail/006_126"
+source_type = "government"
+quote = "Registration must be filed within 30 days from the date the income exceeds this amount."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Threshold: th.vat.threshold. After that tax invoices are due for each sale (know-how)."
+
+[[fact]]
+id = "th.vat.foreign_agent"
+market = "TH"
+claim = "Thailand: for an overseas firm selling regularly through a local agent, the agent registers for VAT"
+value = "agent registers"
+unit = "text"
+source_url = "https://thailand.go.th/event-detail/006_126"
+source_type = "government"
+quote = "The representative is responsible for registration."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A foreign shop without anyone in Thailand: goods are taxed at import, th.import.first_baht."
+
+[[fact]]
+id = "th.privacy.breach"
+market = "TH"
+claim = "Thailand: a data breach goes to the regulator within 72 hours"
+value = 72
+unit = "hours"
+source_url = "https://privacymatters.dlapiper.com/2025/02/thailand-pdpcs-clarification-on-personal-data-breach-notification/"
+source_type = "secondary"
+quote = "data controllers are required to notify the office of PDPC of a data breach incident without delay and within 72 hours"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "No notice when there is no risk to people."
+
+[[fact]]
+id = "th.privacy.notice"
+market = "TH"
+claim = "Thailand: people are told about the data use before or at the time of collection"
+value = "at collection"
+unit = "text"
+source_url = "https://legal.pwc.de/content/im-fokus/thailand-global-data-protection-law-overview.pdf"
+source_type = "secondary"
+quote = "notify a data subject before or at the time that the data subject’s personal data is collected"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Privacy act B.E. 2562. Consent can be withdrawn at any time."
+
+[[fact]]
+id = "th.privacy.fine"
+market = "TH"
+claim = "Thailand: fine under the privacy act, upper limit for each complaint"
+value = 5000000
+unit = "THB"
+source_url = "https://pwc.com/th/en/tax/assets/2025/brochure/pdpa-brochure.pdf"
+source_type = "secondary"
+quote = "a fine up to THB5m for each transaction of complaint"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "THB5m = 5,000,000"
+notes = "The act also reaches firms abroad that handle data of people in Thailand (same brochure)."
+
+[[fact]]
+id = "th.marketing.optout"
+market = "TH"
+claim = "Thailand: a marketing e-mail tells the receiver how to unsubscribe"
+value = "required"
+unit = "text"
+source_url = "https://www.tilleke.com/insights/electronic-marketing-under-thailands-new-computer-crime-act/"
+source_type = "secondary"
+quote = "must specify signs, details, and processes that will enable the recipient to opt out or unsubscribe."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Computer Crime Act. Stop within seven days of the request. Consent under the privacy act is the safe base for marketing (know-how)."
+
+[[fact]]
+id = "th.marketing.spam_fine"
+market = "TH"
+claim = "Thailand: fine for a spam e-mail, upper limit"
+value = 200000
+unit = "THB"
+source_url = "https://www.tilleke.com/insights/electronic-marketing-under-thailands-new-computer-crime-act/"
+source_type = "secondary"
+quote = "an offense incurs a maximum fine of THB 200,000 levied against each single spam email."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "th.cosmetics.notification"
+market = "TH"
+claim = "Thailand: cosmetics are notified and the receipt issued before they are made or imported for sale"
+value = "receipt first"
+unit = "text"
+source_url = "https://catalog.fda.moph.go.th/dataset/1e51956a-5718-4aa9-8b23-076349ed1856/resource/848bf9fe-ee17-4d7d-89e3-f4d6e304e6eb/download/cosmetics-act-b.e.-2015.pdf"
+source_type = "government"
+quote = "must file a notification and only after the issuing of a notification receipt may the individual undertake"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cosmetics Act B.E. 2558 article 14(1), food and drug office translation."
+
+[[fact]]
+id = "th.cosmetics.sell_fine"
+market = "TH"
+claim = "Thailand: fine for selling a cosmetic that was not notified, upper limit"
+value = 20000
+unit = "THB"
+source_url = "https://catalog.fda.moph.go.th/dataset/1e51956a-5718-4aa9-8b23-076349ed1856/resource/848bf9fe-ee17-4d7d-89e3-f4d6e304e6eb/download/cosmetics-act-b.e.-2015.pdf"
+source_type = "government"
+quote = "is subject to a fine not to exceed 20,000 baht"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 78(1), applies to a mere reseller too. Importers also risk two months in prison."
+
+[[fact]]
+id = "th.cosmetics.thai_label"
+market = "TH"
+claim = "Thailand: an imported cosmetic gets a Thai label before sale"
+value = "before sale"
+unit = "text"
+source_url = "https://catalog.fda.moph.go.th/dataset/1e51956a-5718-4aa9-8b23-076349ed1856/resource/848bf9fe-ee17-4d7d-89e3-f4d6e304e6eb/download/cosmetics-act-b.e.-2015.pdf"
+source_type = "government"
+quote = "a Thai-language label must be affixed prior to sale"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 22(2)."
+
+[[fact]]
+id = "th.supplement.ad_licence"
+market = "TH"
+claim = "Thailand: benefit or quality claims for food and supplements need a food advertising licence first"
+value = "licence first"
+unit = "text"
+source_url = "https://www.grab.com/th/en/merchant-blog/khoror/"
+source_type = "vendor"
+quote = "Obtain a Food Advertising License (ฆอ.) before advertising."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Marketplace rule page that restates the food and drug office rule. The licence number goes into the advert, the 13-digit product number on the product page."
+
+[[fact]]
+id = "th.tisi.listing"
+market = "TH"
+claim = "Thailand: listings of goods under a mandatory standard show the TISI mark and licence number in the first picture"
+value = "first picture"
+unit = "text"
+source_url = "https://www.bakermckenzie.com/en/insight/publications/2026/03/thailand-online-product-safety-enforcement"
+source_type = "secondary"
+quote = "display the TISI certification mark and license number prominently in the first product image"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Article of 30 March 2026. First targets: hair dryers, power strips, power banks; then adapters, fans, wires, helmets. Marketplaces check against the TISI database."
+
+[[fact]]
+id = "th.ads.influencer_draft"
+market = "TH"
+claim = "Thailand: a draft law would make creators say that content is advertising"
+value = "draft"
+unit = "text"
+source_url = "https://www.tilleke.com/insights/thai-consumer-protection-overhaul-to-address-digital-commerce-and-influencer-marketing"
+source_type = "secondary"
+quote = "must disclose to consumers that content is advertising."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Draft changes to the Consumer Protection Act, comments until 10 October 2026, not in force. Label paid posts now: false advertising is already punishable (know-how)."
+
+[[fact]]
+id = "th.foreign.retail_capital"
+market = "TH"
+claim = "Thailand: a foreign-majority retail company below this capital needs a foreign business licence"
+value = 100000000
+unit = "THB"
+source_url = "https://osos.boi.go.th/C/faq-group/26/Minimum-capital-for-Retail-sale-of-goods"
+source_type = "government"
+quote = "Retail sale of goods of all types with the total minimum capital in the amount lower than one hundred million Baht"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "one hundred million"
+notes = "Foreign Business Act list 3 (14). The page says 'as of July 2015': confirm before founding a company. Also THB 20 million for each store."
+
+[[fact]]
+id = "my.business.registration.days"
+market = "MY"
+claim = "Malaysia: a business is registered with SSM within 30 days of starting"
+value = 30
+unit = "days"
+source_url = "https://www.ssm.com.my/Pages/Legal_Framework/PDF%20Tab%204/OWNER%20RESPONSIBILITY_new.pdf"
+source_type = "government"
+quote = "To register the business within 30 days from the date of commencement of the business"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sole traders and partnerships. Changes also within 30 days. Certificate on display at the business address."
+
+[[fact]]
+id = "my.business.registration.fine"
+market = "MY"
+claim = "Malaysia: fine for running an unregistered business, upper limit"
+value = 50000
+unit = "MYR"
+source_url = "https://www.dhl.com/discover/en-my/small-business-advice/starting-a-business/SSM-business-registration-Malaysia-guide"
+source_type = "secondary"
+quote = "you may be fined up to RM50,000 and/or imprisoned for not more than two years."
+accessed = 2026-12-30
+confidence = "high"
+notes = "SSM's own leaflet gives the same limits."
+
+[[fact]]
+id = "my.business.registration.fee"
+market = "MY"
+claim = "Malaysia: SSM fee for a sole trader under a trade name"
+value = 60
+unit = "MYR"
+source_url = "https://www.dhl.com/discover/en-my/small-business-advice/starting-a-business/SSM-business-registration-Malaysia-guide"
+source_type = "secondary"
+quote = "the price will be either RM30 using a personal name or RM60 using a trade name."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "RM 30 under the personal name."
+
+[[fact]]
+id = "my.foreign_owner.sole_trader"
+market = "MY"
+claim = "Malaysia: a foreigner needs permanent residence to be a sole trader"
+value = "permanent residents only"
+unit = "text"
+source_url = "https://www.dhl.com/discover/en-my/small-business-advice/starting-a-business/start-a-business-in-malaysia-foreigner"
+source_type = "secondary"
+quote = "must have a permanent resident status in Malaysia to do so."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Other foreign owners use a private limited company (Sdn Bhd), which they may own fully outside restricted sectors; a trade ministry approval for foreign retail firms may apply (know-how)."
+
+[[fact]]
+id = "my.ecom.disclosure"
+market = "MY"
+claim = "Malaysia: an online seller shows the details listed in the 2024 e-commerce rules"
+value = "required"
+unit = "text"
+source_url = "https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf"
+source_type = "government"
+quote = "Any online marketplace supplier shall disclose the information specified in the Schedule on the online marketplace."
+accessed = 2026-12-30
+confidence = "high"
+notes = "In force 25 December 2024. Schedule: name, website, e-mail and phone, trading address, main features, full price with delivery and taxes, payment method, terms, estimated delivery time, safety or health certificate where one applies. The rule is written for an 'online marketplace'; treat an own shop the same."
+
+[[fact]]
+id = "my.ecom.start"
+market = "MY"
+claim = "Malaysia: the 2024 e-commerce consumer rules are in operation since 25 December 2024"
+value = "25 December 2024"
+unit = "date"
+source_url = "https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf"
+source_type = "government"
+quote = "These Regulations come into operation on 25 December 2024."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A law firm wrote in July 2025 that enforcement was under review. A press article of October 2026 still lists them as valid law, see my.ecom.new_law."
+
+[[fact]]
+id = "my.ecom.fix_errors"
+market = "MY"
+claim = "Malaysia: the shop lets the buyer correct errors in the order and confirms the order without undue delay"
+value = "required"
+unit = "text"
+source_url = "https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf"
+source_type = "government"
+quote = "make available the appropriate means to enable the purchaser to rectify any error"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 6(1). Regulation 8 also makes sellers keep transaction records; the marketplace keeps seller records three years."
+
+[[fact]]
+id = "my.ecom.new_law"
+market = "MY"
+claim = "Malaysia: a new e-commerce law is planned, bill not before March 2027"
+value = "not in force"
+unit = "text"
+source_url = "https://www.malaymail.com/news/malaysia/2026/10/13/malaysia-is-getting-a-new-e-commerce-law-what-could-change-for-online-shoppers/238661"
+source_type = "secondary"
+quote = "passed by Parliament and brought into force"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Replaces the Electronic Commerce Act 2006. Until then the 2024 rules apply. Check again in April 2027."
+
+[[fact]]
+id = "my.guarantee.quality"
+market = "MY"
+claim = "Malaysia: every consumer sale carries a guarantee that the goods are of acceptable quality"
+value = "implied by law"
+unit = "text"
+source_url = "https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf"
+source_type = "government"
+quote = "there shall be implied a guarantee that the goods are of acceptable quality"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Protection Act 1999 section 32. A 'no refund' line on the site does not remove it (know-how, section 6)."
+
+[[fact]]
+id = "my.guarantee.remedy"
+market = "MY"
+claim = "Malaysia: for a defect that can be fixed the buyer may ask the seller to put it right within a reasonable time"
+value = "repair, replace or refund"
+unit = "text"
+source_url = "https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf"
+source_type = "government"
+quote = "the consumer may require the supplier to remedy the failure within a reasonable time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sections 41 and 42. Seller repairs, replaces or refunds. A substantial defect: the buyer may reject the goods."
+
+[[fact]]
+id = "my.price.misleading"
+market = "MY"
+claim = "Malaysia: a misleading price statement is an offence"
+value = "offence"
+unit = "text"
+source_url = "https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf"
+source_type = "government"
+quote = "gives to a consumer an indication which is misleading as to the price at which any goods or services are available."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 12(1). Fine under section 25: a company up to RM 250,000, a person up to RM 100,000 or three years in prison."
+
+[[fact]]
+id = "my.sale.max_days"
+market = "MY"
+claim = "Malaysia: a 'cheap sale' may run for 30 days at most"
+value = 30
+unit = "days"
+source_url = "https://www.kpdn.gov.my/en/trade/enforcement/notice-of-sales"
+source_type = "government"
+quote = "the period for such sales must not exceed 30 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The 2019 amendment text says thirty-one days: stay at 30. The notice goes in online at njm.kpdn.gov.my."
+
+[[fact]]
+id = "my.sale.notice"
+market = "MY"
+claim = "Malaysia: a sale longer than three days is notified to the ministry at the latest one day before it starts"
+value = "one day before"
+unit = "text"
+source_url = "https://www.kpdn.gov.my/images/2023/aktaPeraturan/peraturan-peraturan-perihal-dagangan-harga-jualan-murah-pindaan-2019.pdf"
+source_type = "government"
+quote = "not later than one day immediately prior to the date of commencement"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Trade Descriptions (Cheap Sale Price) amendment, in force 2 January 2020. Up to three days: no notice. The text does not name online shops: ask the ministry before the first campaign."
+
+[[fact]]
+id = "my.sale.former_price"
+market = "MY"
+claim = "Malaysia: the crossed-out price is the latest price charged before the sale"
+value = "latest price"
+unit = "text"
+source_url = "https://www.kpdn.gov.my/images/2023/aktaPeraturan/peraturan-peraturan-perihal-dagangan-harga-jualan-murah-pindaan-2019.pdf"
+source_type = "government"
+quote = "the latest price, other than the current price during the cheap sale period."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 8(3); the seller must prove it, so keep a price log. The ministry's FAQ still gives the lowest price held 28 days in a row within 3 months: meeting both is safe."
+
+[[fact]]
+id = "my.einvoice.threshold"
+market = "MY"
+claim = "Malaysia: e-invoicing is mandatory only from RM 3 million yearly revenue since 1 September 2026"
+value = 3000000
+unit = "MYR per year"
+source_url = "https://kpmg.com/us/en/taxnewsflash/news/2026/09/malaysia-e-invoicing-threshold-increased-rm3-million-effective-september-1-2026.html"
+source_type = "secondary"
+quote = "The government has raised the mandatory e-invoicing threshold from RM1 million to RM3 million in annual revenue or sales."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "RM3 million written together in the quote"
+notes = "Announced by the tax board on 30 August 2026. The tax board's timeline page in our copy still shows RM 1 million (update of December 2025)."
+
+[[fact]]
+id = "my.privacy.notice"
+market = "MY"
+claim = "Malaysia: the privacy notice is written in both Malay and English"
+value = "Malay and English"
+unit = "text"
+source_url = "https://chambers.com/practice-guides/guides/data-protection-privacy/malaysia/law-and-practice"
+source_type = "secondary"
+quote = "this is the requirement to issue a written privacy notice in both Bahasa Malaysia and English"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Personal Data Protection Act 2010, notice and choice principle."
+
+[[fact]]
+id = "my.privacy.fine"
+market = "MY"
+claim = "Malaysia: fine for breaking a data protection principle, upper limit"
+value = 1000000
+unit = "MYR"
+source_url = "https://chambers.com/practice-guides/guides/data-protection-privacy/malaysia/law-and-practice"
+source_type = "secondary"
+quote = "carrying a maximum fine of MYR1 million and/or imprisonment for up to three years"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "MYR1 million written together in the quote"
+
+[[fact]]
+id = "my.privacy.breach"
+market = "MY"
+claim = "Malaysia: a data breach goes to the commissioner within 72 hours"
+value = 72
+unit = "hours"
+source_url = "https://cms.law/en/sgp/legal-updates/new-guidelines-on-mandatory-breach-notifications-under-malaysia-s-personal-data-protection-act-2010"
+source_type = "secondary"
+quote = "no later than 72 hours"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Trigger: significant harm, or more than 1,000 people. Those people are told within 7 days after that if harm is likely."
+
+[[fact]]
+id = "my.marketing.stop"
+market = "MY"
+claim = "Malaysia: a person may stop use of their data for direct marketing"
+value = "right to stop"
+unit = "text"
+source_url = "https://chambers.com/practice-guides/guides/data-protection-privacy/malaysia/law-and-practice"
+source_type = "secondary"
+quote = "right to prevent processing for purposes of direct marketing"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Section 43 of the privacy act."
+
+[[fact]]
+id = "my.marketing.spam_law"
+market = "MY"
+claim = "Malaysia: the ban on unsolicited commercial messages is passed but not yet in force"
+value = "date open"
+unit = "text"
+source_url = "https://conventuslaw.com/report/malaysia-overview-on-the-communications-and-multimedia-amendment-act-2025/"
+source_type = "secondary"
+quote = "will come into effect on a later date to be determined by the Minister"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Section 233A of the communications act, amendment 2025. Collect consent now so that the list stays usable."
+
+[[fact]]
+id = "my.ads.influencer.start"
+market = "MY"
+claim = "Malaysia: guidelines for creators apply since 1 December 2026"
+value = "1 December 2026"
+unit = "date"
+source_url = "https://www.thestar.com.my/news/nation/2026/12/04/influencers-now-have-to-own-up-to-any-benefit-received"
+source_type = "secondary"
+quote = "Disclosure is generally needed wherever an influencer has received payment or any other benefit"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Issued by the content forum, a self-regulatory body. Labels such as 'ad', 'sponsored', 'paid partnership'; 'sp' or 'collab' is not enough. Free products and commissions count."
+
+[[fact]]
+id = "my.ads.influencer.brand_proof"
+market = "MY"
+claim = "Malaysia: the brand must be able to prove the claims its creators make"
+value = "evidence"
+unit = "text"
+source_url = "https://www.thestar.com.my/news/nation/2026/12/04/influencers-now-have-to-own-up-to-any-benefit-received"
+source_type = "secondary"
+quote = "Brands should also be able to provide evidence to support claims."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "my.cosmetics.notification"
+market = "MY"
+claim = "Malaysia: a cosmetic is notified before it is made, sold, supplied or imported"
+value = "before sale"
+unit = "text"
+source_url = "https://www.npra.gov.my/index.php/en/component/content/article/147-english/guidelines-cosmetic/1595-2-0-cosmetic-notification.html"
+source_type = "government"
+quote = "The CNH is responsible to notify the DPS prior to manufacture, sell, supply, import or possess any cosmetic product."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Drug regulator NPRA. CNH is the notification holder, normally the brand's local company: ask the supplier for its NOT number (know-how)."
+
+[[fact]]
+id = "my.cosmetics.fee"
+market = "MY"
+claim = "Malaysia: notification fee for each cosmetic product and variant"
+value = 50
+unit = "MYR"
+source_url = "https://www.npra.gov.my/index.php/en/component/content/article/147-english/guidelines-cosmetic/1595-2-0-cosmetic-notification.html"
+source_type = "government"
+quote = "The processing fee for notification of a cosmetic product is RM50.00 for each product (and variant, if any)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Valid 2 years."
+
+[[fact]]
+id = "my.supplement.ad_approval"
+market = "MY"
+claim = "Malaysia: adverts for supplements, over-the-counter and traditional products need approval from the Medicines Advertisement Board"
+value = "approval first"
+unit = "text"
+source_url = "https://pharmacy.moh.gov.my/en/faq-categories/pengiklanan?page=1"
+source_type = "government"
+quote = "Advertisements for supplement products, Over-The-Counter (OTC) products and traditional products"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Health ministry FAQ: the product must also be registered with the Drug Control Authority (MAL number)."
+
+[[fact]]
+id = "my.supplement.ad_number"
+market = "MY"
+claim = "Malaysia: the approval number (KKLIU) stands on the advert"
+value = "on the advert"
+unit = "text"
+source_url = "https://pharmacy.moh.gov.my/en/content/how-recognize-approved-advertisement.html"
+source_type = "government"
+quote = "Each approval number must be displayed on the published advertisement."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "my.electrical.coa"
+market = "MY"
+claim = "Malaysia: controlled electrical goods may be sold or advertised only with a certificate of approval"
+value = "certificate first"
+unit = "text"
+source_url = "https://www.st.gov.my/seller-or-advertiser-what-process-apply-certificate-approval-coa"
+source_type = "government"
+quote = "are only allowed to sell or advertise electrical equipment that already has a Certificate of Approval (CoA)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Energy Commission. Only importers and makers get the certificate, so a dropshipper buys from a certified importer. The ST-SIRIM label must be on the goods."
+
+[[fact]]
+id = "my.toys.mc_mark"
+market = "MY"
+claim = "Malaysia: toys carry the conformity mark (MC) with the registration number"
+value = "required"
+unit = "text"
+source_url = "https://mysafe.kpdn.gov.my/portal/post/8"
+source_type = "government"
+quote = "an indicator that a particular toy supplied or sold in Malaysia has conformed to the safety standards prescribed by KPDN"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rules of 2009 and 2010 under the Consumer Protection Act. Test report from an accredited laboratory."
+
+[[fact]]
+id = "my.toys.fine"
+market = "MY"
+claim = "Malaysia: fine for a company that breaks the toy safety rules, upper limit first time"
+value = 250000
+unit = "MYR"
+source_url = "https://mysafe.kpdn.gov.my/portal/post/8"
+source_type = "government"
+quote = "two hundred and fifty thousand ringgit"
+accessed = 2026-12-30
+confidence = "high"
+derived = "two hundred and fifty thousand"
+notes = "Repeat: RM 500,000. A person: RM 100,000 or three years in prison."
+
+[[fact]]
+id = "co.business.registration"
+market = "CO"
+claim = "Colombia: a trader registers with the chamber of commerce within one month of starting"
+value = 1
+unit = "month"
+source_url = "https://camaramedellin.com.co/Portals/0/Documentos/Guias-Mercantil/Guia_creacion_empresas_persona_natural_VF.pdf"
+source_type = "official"
+quote = "dentro del mes siguiente a la fecha de inicio de las actividades"
+accessed = 2026-12-30
+confidence = "high"
+derived = "one month in words"
+notes = "Medellin chamber guide. A tax number (RUT) from DIAN comes with it (know-how)."
+
+[[fact]]
+id = "co.business.renewal"
+market = "CO"
+claim = "Colombia: the commercial registration is renewed every year by 31 March"
+value = "31 March"
+unit = "date"
+source_url = "https://camaramedellin.com.co/Portals/0/Documentos/Guias-Mercantil/Guia_creacion_empresas_persona_natural_VF.pdf"
+source_type = "official"
+quote = "entre el 1 de enero y el 31 de marzo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "co.website.registration"
+market = "CO"
+claim = "Colombia: a Colombian shop site is itself entered in the commercial register"
+value = "required"
+unit = "text"
+source_url = "https://ccmpc.org.co/wp-content/uploads/2023/12/Inscripcion-de-pagina-web.pdf"
+source_type = "official"
+quote = "Las páginas web que deben ser inscritas en el Registro Mercantil son aquellas de origen colombiano"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 633 of 2000 article 91, chamber of commerce note. The person or firm living in Colombia files the web address and pays the registration fee and tax."
+
+[[fact]]
+id = "co.site.identity"
+market = "CO"
+claim = "Colombia: the shop always shows who it is, with tax number and contact data"
+value = "required"
+unit = "text"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "Informar en todo momento de forma cierta, fidedigna, suficiente, clara, accesible y actualizada su identidad"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1480 of 2011 article 50 a): name, NIT, address for notices, phone, e-mail."
+
+[[fact]]
+id = "co.site.sic_link"
+market = "CO"
+claim = "Colombia: the site carries a visible link to the consumer authority SIC"
+value = "visible link"
+unit = "text"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "un enlace visible, fácilmente identificable"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 50, paragraph. Applies to sellers located in Colombia. Shops were fined for a missing link, see co.promo.fines_2025."
+
+[[fact]]
+id = "co.site.total_price"
+market = "CO"
+claim = "Colombia: the total price with taxes, costs and charges is shown before the order"
+value = "total price"
+unit = "text"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "Igualmente deberá informar el precio total del producto incluyendo todos los impuestos, costos y gastos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 50 c). Article 26 says the same for every price shown."
+
+[[fact]]
+id = "co.site.order_summary"
+market = "CO"
+claim = "Colombia: a full order summary comes before payment and a receipt with delivery time after it"
+value = "required"
+unit = "text"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "un acuse de recibo del mismo, con información precisa del tiempo de entrega"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 50 d). Keep durable proof of the order (e)."
+
+[[fact]]
+id = "co.site.complaints_channel"
+market = "CO"
+claim = "Colombia: the shop offers complaint channels on the same platform where it sells"
+value = "required"
+unit = "text"
+source_url = "https://www1.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=257116"
+source_type = "government"
+quote = "canales de fácil acceso y de atención que garanticen la orientación y asistencia a los consumidores"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 50 g) as changed by Law 2439 of 2024: each complaint gets a number, date and time."
+
+[[fact]]
+id = "co.delivery.refund.days"
+market = "CO"
+claim = "Colombia: refund within 15 calendar days if the order is late or not available, nothing deducted"
+value = 15
+unit = "days"
+source_url = "https://www1.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=257116"
+source_type = "government"
+quote = "La devolución deberá hacerse efectiva en un plazo máximo de quince (15) días calendario."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 50 h), Law 2439 of 2024. No agreed delivery date: 30 calendar days."
+
+[[fact]]
+id = "co.withdrawal.refund.days"
+market = "CO"
+claim = "Colombia: refund within 15 calendar days after a withdrawal"
+value = 15
+unit = "days"
+source_url = "https://ambitojuridico.com/sites/default/files/2024-12/LEY-2439-24.pdf"
+source_type = "government"
+quote = "no podrá exceder de quince (15) días calendario desde el momento en que ejerció el derecho."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2439 of 2024 article 3. Replaces the 30 days in older guides and in the note of co.consumer.withdrawal_days. The buyer first returns the goods and gives correct data. Copy of the law hosted by a legal newspaper."
+
+[[fact]]
+id = "co.withdrawal.return_cost"
+market = "CO"
+claim = "Colombia: the buyer pays the return shipping after a withdrawal"
+value = "buyer pays"
+unit = "text"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "Los costos de transporte y los demás que conlleve la devolución del bien serán cubiertos por el consumidor."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1480 article 47. Exceptions to the right include personal-use and perishable goods."
+
+[[fact]]
+id = "co.payment.reversal"
+market = "CO"
+claim = "Colombia: an online buyer may have the card or bank payment reversed, claim within five working days"
+value = 5
+unit = "working days"
+source_url = "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=44306"
+source_type = "government"
+quote = "dentro los cinco (5) días hábiles siguientes a la fecha en que el consumidor tuvo noticia"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1480 article 51: fraud, not ordered, not delivered, defective or not as described."
+
+[[fact]]
+id = "co.guarantee.default"
+market = "CO"
+claim = "Colombia: legal guarantee of one year for new goods if no other term is stated"
+value = 1
+unit = "year"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "De no indicarse el término de garantía, el término será de un año para productos nuevos."
+accessed = 2026-12-30
+confidence = "high"
+derived = "un año"
+notes = "Law 1480 article 8."
+
+[[fact]]
+id = "co.consumer.fine"
+market = "CO"
+claim = "Colombia: consumer authority fine, upper limit in monthly minimum wages"
+value = 2000
+unit = "monthly minimum wages"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "Multas hasta por dos mil (2.000) salarios mínimos mensuales legales vigentes"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1480 article 61. Also closing for up to 180 days and removal of the website for repeat offenders."
+
+[[fact]]
+id = "co.promo.end_date"
+market = "CO"
+claim = "Colombia: a promotion states its exact start and end date"
+value = "required"
+unit = "text"
+source_url = "https://sedeelectronica.sic.gov.co/sites/default/files/normatividad/112022/Titulo%20II-Act%202022.pdf"
+source_type = "government"
+quote = "Plazo o vigencia del incentivo, indicando la fecha exacta de iniciación y terminación de la misma."
+accessed = 2026-12-30
+confidence = "high"
+notes = "SIC Circular Unica title II, 2.1.2.1. Also amount or percentage, limits, costs for the buyer, and units available if stock is limited."
+
+[[fact]]
+id = "co.promo.binding"
+market = "CO"
+claim = "Colombia: the terms of a promotion bind the shop that makes it"
+value = "binding"
+unit = "text"
+source_url = "https://normas.cra.gov.co/gestor/docs/ley_1480_2011.htm"
+source_type = "government"
+quote = "Los términos de las promociones y ofertas obligan a quien las realice"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1480 article 33."
+
+[[fact]]
+id = "co.promo.fines_2025"
+market = "CO"
+claim = "Colombia: total fines on ten shops after Black Friday 2024 checks"
+value = 3068000000
+unit = "COP"
+source_url = "https://www.portafolio.co/negocios/comercio/infracciones-y-multas-sancionan-a-10-empresas-que-promocionaron-productos-en-el-black-friday-de-483650"
+source_type = "secondary"
+quote = "$3.068 millones"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "3.068 millones in Colombian notation = 3,068 million"
+notes = "Reasons named: missing promotion terms, no word on withdrawal and payment reversal before the order, no complaint tool with date and time, no visible link to the authority."
+
+[[fact]]
+id = "co.privacy.consent"
+market = "CO"
+claim = "Colombia: use of personal data needs the person's prior informed consent"
+value = "prior consent"
+unit = "text"
+source_url = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=49981"
+source_type = "government"
+quote = "en el Tratamiento se requiere la autorización previa e informada del Titular"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1581 of 2012 article 9. Article 12: say the purpose, the rights and who you are. Keep proof. Breaches go to the SIC (article 17)."
+
+[[fact]]
+id = "co.privacy.policy"
+market = "CO"
+claim = "Colombia: the shop has an internal manual of data policies and procedures"
+value = "required"
+unit = "text"
+source_url = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=49981"
+source_type = "government"
+quote = "Adoptar un manual interno de políticas y procedimientos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1581 article 17."
+
+[[fact]]
+id = "co.privacy.fine"
+market = "CO"
+claim = "Colombia: privacy fine, upper limit in monthly minimum wages"
+value = 2000
+unit = "monthly minimum wages"
+source_url = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=49981"
+source_type = "government"
+quote = "hasta por el equivalente de dos mil (2.000) salarios mínimos mensuales legales vigentes"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 1581 article 23."
+
+[[fact]]
+id = "co.privacy.register_threshold"
+market = "CO"
+claim = "Colombia: the national database register is only for firms with assets above this limit"
+value = 100000
+unit = "UVT"
+source_url = "https://www.hklaw.com/es/insights/publications/2025/01/obligaciones-del-registro-nacional-de-bases-de-datos-personales"
+source_type = "secondary"
+quote = "las sociedades y entidades sin ánimo de lucro con activos totales superiores a 100.000 Unidades de Valor Tributario"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "About COP 5,000 million in 2025. A small shop does not register but keeps all other duties."
+
+[[fact]]
+id = "co.marketing.channels"
+market = "CO"
+claim = "Colombia: commercial messages only through channels the buyer authorised"
+value = "authorised channels"
+unit = "text"
+source_url = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=213990"
+source_type = "government"
+quote = "sólo podrán contactar a los consumidores mediante los canales que estos autoricen para tal efecto"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2300 of 2023 article 2, extended to advertising by sellers in article 5. Ask for WhatsApp, SMS, e-mail and calls one by one."
+
+[[fact]]
+id = "co.marketing.hours"
+market = "CO"
+claim = "Colombia: hours in which commercial messages may be sent"
+value = "Mon-Fri 7-19, Sat 8-15"
+unit = "text"
+source_url = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=213990"
+source_type = "government"
+quote = "dentro del horario de lunes a viernes y de 7:00 am a 7:00 pm, y sábados de 8:00 am a 3:00 pm"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Never on Sundays and holidays. Set automation flows to this window, in Bogota time."
+
+[[fact]]
+id = "co.ads.influencer"
+market = "CO"
+claim = "Colombia: the advertiser requires the creator to state the commercial relation clearly"
+value = "guideline"
+unit = "text"
+source_url = "https://www.asuntoslegales.com.co/consumidor/los-influenciadores-deberan-usar-etiqueta-publicidad-para-promocionar-productos-3068207"
+source_type = "secondary"
+quote = "exigir al influenciador que se informe de manera clara la existencia de una relación comercial"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "SIC guide of 2020, a recommendation, not a rule. Labels in Spanish ('Publicidad'), shown through the whole video; gifts and commissions count. Hidden advertising can still be misleading advertising."
+
+[[fact]]
+id = "co.invoice.not_required"
+market = "CO"
+claim = "Colombia: a natural person who is not a VAT payer need not issue electronic invoices"
+value = "not required"
+unit = "text"
+source_url = "https://www.gerencie.com/personas-naturales-obligadas-a-facturar-electronicamente.html"
+source_type = "secondary"
+quote = "Las no responsables del IVA en los términos de los parágrafos 3 y 5 del artículo 437"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Limit: co.vat.threshold.2026 and the other conditions of article 437. VAT payers, SIMPLE-regime taxpayers and companies must issue them."
+
+[[fact]]
+id = "co.invoice.issued_when"
+market = "CO"
+claim = "Colombia: an e-invoice counts as issued once DIAN validated it and the buyer got it"
+value = "validated and delivered"
+unit = "text"
+source_url = "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0165_2023.htm"
+source_type = "government"
+quote = "La factura electrónica de venta se entenderá expedida, en todo caso, cuando sea validada y entregada al adquirente"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Resolution 165 of 2023 article 11(6)."
+
+[[fact]]
+id = "co.invoice.fine.2027"
+market = "CO"
+claim = "Colombia: fine for invoicing without the required elements, share of the operations"
+value = 5
+unit = "percent"
+source_url = "https://www.bu.com.co/sites/default/files/2026-12/Newsflash_Reforma_tributaria_Ley_Rescate_Fiscal_vfinal.pdf"
+source_type = "secondary"
+quote = "La sanción por facturar sin requisitos sería del 5% de las operaciones"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm note on the reform signed as Law 2646, worded as a conditional: cap about COP 194.9 million, 7% without a cap for repeat cases. Check the law text."
+
+[[fact]]
+id = "co.import.vat.200.law"
+market = "CO"
+claim = "Colombia: parcels up to USD 200 by post or courier pay 19% VAT under the signed reform"
+value = 19
+unit = "percent"
+source_url = "https://www.bu.com.co/sites/default/files/2026-12/Newsflash_Reforma_tributaria_Ley_Rescate_Fiscal_vfinal.pdf"
+source_type = "secondary"
+quote = "las importaciones por tráfico postal y envíos urgentes de hasta USD 200 pagarán IVA del 19%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm note of December 2026 on Law 2646; it gives 1 January 2027 as start. Second source beside co.import.vat.low_value.2027."
+
+[[fact]]
+id = "co.cosmetics.nso"
+market = "CO"
+claim = "Colombia: cosmetics need the mandatory health notification (NSO) before sale"
+value = "before sale"
+unit = "text"
+source_url = "https://www.invima.gov.co/cosmeticos-aseo-plaguicidas/preguntas-frecuentes"
+source_type = "government"
+quote = "requieren para su comercialización de la Notificación Sanitaria Obligatoria"
+accessed = 2026-12-30
+confidence = "high"
+notes = "INVIMA. A second importer of the same product may use the existing NSO as parallel importer. Granted online without prior review."
+
+[[fact]]
+id = "co.technical_rules.register"
+market = "CO"
+claim = "Colombia: makers and importers of goods under technical rules enter the SIC register before selling"
+value = "before sale"
+unit = "text"
+source_url = "https://sedeelectronica.sic.gov.co/sites/default/files/normatividad/042021/Titulo%20IV%20Reso1692de2021.pdf"
+source_type = "government"
+quote = "inscribirse en esta Superintendencia"
+accessed = 2026-12-30
+confidence = "high"
+notes = "SIC Circular Unica title IV, 1.1 to 1.4, version of 2021. Toys are on the list. Yearly update in the first two months. Buying from a registered local importer avoids it."
+
+[[fact]]
+id = "co.supplements.registration"
+market = "CO"
+claim = "Colombia: food supplements need a health registration to be made, imported or sold"
+value = "registration first"
+unit = "text"
+source_url = "https://normograma.invima.gov.co/compilacion/docs/decreto_3249_2006.htm"
+source_type = "government"
+quote = "Los suplementos dietarios requieren registro sanitario para su fabricación, importación y comercialización,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 3249 of 2006 article 9, INVIMA. The pack says in capitals that it is a supplement, not a medicine (article 21)."
+
+[[fact]]
+id = "cl.tax.start_of_activities"
+market = "CL"
+claim = "Chile: an online seller files the start of activities with the tax office within the first two months"
+value = 2
+unit = "months"
+source_url = "https://www.sii.cl/destacados/ley_cumplimiento_obligaciones_tributarias/no_haz_formalizado_tf.html"
+source_type = "government"
+quote = "El plazo para cumplir con esta obligación es durante los dos primeros meses"
+accessed = 2026-12-30
+confidence = "high"
+derived = "dos primeros meses"
+notes = "Tax office SII; the page names internet sales of own or bought goods."
+
+[[fact]]
+id = "cl.tax.providers_check"
+market = "CL"
+claim = "Chile: marketplaces and payment providers must ask sellers for the start of activities since 1 May 2025"
+value = "2025-05-01"
+unit = "date"
+source_url = "https://www.sii.cl/destacados/ley_cumplimiento_obligaciones_tributarias/inicio_actividades_loct.html"
+source_type = "government"
+quote = "desde el 1° de mayo de 2025."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 21.713. Without it no payment gateway and no marketplace account: do this first."
+
+[[fact]]
+id = "cl.tax.bank_reports"
+market = "CL"
+claim = "Chile: 50 transfers from different people in one month put a bank account on the tax office's list"
+value = 50
+unit = "transfers"
+source_url = "https://www.sii.cl/destacados/ley_cumplimiento_obligaciones_tributarias/inicio_actividades_loct.html"
+source_type = "government"
+quote = "Reciban 50 o más abonos en su cuenta bancaria en un mes, de personas distintas"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Or 100 in a half-year. Read in the page's description text. Sales by bank transfer to a private account are visible."
+
+[[fact]]
+id = "cl.invoice.every_sale"
+market = "CL"
+claim = "Chile: a tax document is issued for every sale, whatever the payment method"
+value = "every sale"
+unit = "text"
+source_url = "https://www.sii.cl/destacados/iva/iva_vende.html"
+source_type = "government"
+quote = "SIEMPRE debes emitir documentos tributarios para respaldar tus ventas, independiente del medio de pago."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Electronic receipt (boleta) only, no paper. The page gives day 20 as VAT return date for electronic issuers."
+
+[[fact]]
+id = "cl.municipal_licence.min"
+market = "CL"
+claim = "Chile: yearly municipal trade licence, lowest amount"
+value = 1
+unit = "UTM per year"
+source_url = "https://blog.nubox.com/empresas/patente-municipal"
+source_type = "vendor"
+quote = "El mínimo a pagar es 1 UTM al año"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "For a business run from a fixed place; variants for a home address or family micro business exist. Rate 2.5 to 5 per thousand of own capital. Whether a pure web shop at home needs it depends on the municipality: ask there."
+
+[[fact]]
+id = "cl.site.identity"
+market = "CL"
+claim = "Chile: the shop shows the name of the person or firm behind it"
+value = "required"
+unit = "text"
+source_url = "https://alessandri.legal/wp-content/uploads/2022/03/Decreto-6_23-SEP-2021.pdf"
+source_type = "government"
+quote = "Identificación de la persona natural o jurídica, esto es, nombre, razón social o nombre de fantasía;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "E-commerce regulation, Decree 6 of 2021, article 7: also legal address and e-mail, phone or other contact. Copy of the official gazette hosted by a law firm."
+
+[[fact]]
+id = "cl.site.total_cost"
+market = "CL"
+claim = "Chile: total cost means price plus taxes and all other charges"
+value = "total cost"
+unit = "text"
+source_url = "https://alessandri.legal/wp-content/uploads/2022/03/Decreto-6_23-SEP-2021.pdf"
+source_type = "government"
+quote = "el valor total de adquisición de un producto o contratación de un servicio, incluidos el precio, los impuestos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 6 article 3(5). Article 11: delivery cost is shown separately inside the total."
+
+[[fact]]
+id = "cl.site.stock"
+market = "CL"
+claim = "Chile: the shop says before the order that a product is out of stock"
+value = "before the order"
+unit = "text"
+source_url = "https://alessandri.legal/wp-content/uploads/2022/03/Decreto-6_23-SEP-2021.pdf"
+source_type = "government"
+quote = "la inexistencia de stock, o el hecho de no estar disponible por algún otro motivo."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 6 article 12. Overselling is a breach, so sync stock with the supplier."
+
+[[fact]]
+id = "cl.site.delivery_time"
+market = "CL"
+claim = "Chile: the delivery time is stated as a range, in working or calendar days"
+value = "required"
+unit = "text"
+source_url = "https://alessandri.legal/wp-content/uploads/2022/03/Decreto-6_23-SEP-2021.pdf"
+source_type = "government"
+quote = "rango de tiempo que tardará su entrega o despacho, indicándose si se trata de días hábiles o corridos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 6 article 13, before the order."
+
+[[fact]]
+id = "cl.site.withdrawal_notice"
+market = "CL"
+claim = "Chile: the site says clearly and prominently whether the withdrawal right applies"
+value = "required"
+unit = "text"
+source_url = "https://alessandri.legal/wp-content/uploads/2022/03/Decreto-6_23-SEP-2021.pdf"
+source_type = "government"
+quote = "la existencia de este derecho de manera inequívoca, destacada y fácilmente accesible"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 6 article 14, before the contract and the payment. Period: cl.consumer.withdrawal_days."
+
+[[fact]]
+id = "cl.site.contract_copy"
+market = "CL"
+claim = "Chile: the buyer gets a written copy of the contract"
+value = "written copy"
+unit = "text"
+source_url = "https://alessandri.legal/wp-content/uploads/2022/03/Decreto-6_23-SEP-2021.pdf"
+source_type = "government"
+quote = "una copia escrita del mismo, debiendo indicar de forma previa el medio de comunicación que se utilizará para ello"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 6 article 18. Without it the withdrawal right runs 90 days, cl.consumer.no_confirmation."
+
+[[fact]]
+id = "cl.withdrawal.refund.days"
+market = "CL"
+claim = "Chile: refund before 45 days have passed since the withdrawal notice"
+value = 45
+unit = "days"
+source_url = "https://iura.cl/19496/3-bis"
+source_type = "secondary"
+quote = "antes de cuarenta y cinco días siguientes a la comunicación del retracto"
+accessed = 2026-12-30
+confidence = "high"
+derived = "cuarenta y cinco"
+notes = "Law 19.496 article 3 bis, copy of the law text; the FAO copy of the consolidated law has the same words. As soon as possible, 45 days is the outer limit. Nothing may be held back."
+
+[[fact]]
+id = "cl.guarantee.months"
+market = "CL"
+claim = "Chile: legal guarantee of six months from delivery"
+value = 6
+unit = "months"
+source_url = "https://www.sernac.cl/portal/604/w3-propertyvalue-8062.html"
+source_type = "government"
+quote = "dentro de los primeros seis meses de la entrega del producto o servicios"
+accessed = 2026-12-30
+confidence = "high"
+derived = "seis"
+notes = "Consumer authority SERNAC. The buyer chooses: money back, new product or free repair."
+
+[[fact]]
+id = "cl.fine.misleading_ads"
+market = "CL"
+claim = "Chile: fine for misleading advertising, upper limit"
+value = 1500
+unit = "UTM"
+source_url = "https://faolex.fao.org/docs/pdf/chi208510.pdf"
+source_type = "government"
+quote = "hará incurrir al infractor en una multa de hasta 1.500 unidades tributarias mensuales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 19.496 article 24. Consolidated text valid in March and April 2022 hosted by FAO: check the current one. Other breaches up to 300 UTM, cl.consumer.fine."
+
+[[fact]]
+id = "cl.price.inflated_reference"
+market = "CL"
+claim = "Chile: the consumer authority treats a reference price raised before a sale event as an inflated discount"
+value = "warning"
+unit = "text"
+source_url = "https://www.theclinic.cl/2024/06/28/falabella-y-paris-entre-las-empresas-que-sernac-oficiara-por-cyber-day-son-acusadas-de-inflar-precios-y-no-respetar-descuentos/"
+source_type = "secondary"
+quote = "las empresas establecen un precio de referencia “inflado” para generar un mayor porcentaje de descuento"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cyber Day 2024 checks. Keep a price log. No fixed number of days was found in the law."
+
+[[fact]]
+id = "cl.marketing.email"
+market = "CL"
+claim = "Chile: a marketing message gives a quick way to stop it, and after a stop request nothing more may be sent"
+value = "opt out"
+unit = "text"
+source_url = "https://iura.cl/19496/28-b"
+source_type = "secondary"
+quote = "deberán indicar una forma expedita en que los destinatarios podrán solicitar la suspensión de las mismas."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 19.496 article 28 B. An e-mail also names its subject and sender. Consent before is not required by this article, but see the new data law from October 2027."
+
+[[fact]]
+id = "cl.privacy.new_law_start"
+market = "CL"
+claim = "Chile: the new data protection law starts on 15 October 2027, not in December 2026"
+value = "15 October 2027"
+unit = "date"
+source_url = "https://www.cuatrecasas.com/es/latam/propiedad-intelectual/art/ley-posterga-proteccion-datos-personales"
+source_type = "secondary"
+quote = "Se posterga la entrada en vigencia de la Ley N°21.719 hasta el 15 de octubre de 2027."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 21.855, published 23 November 2026. Garrigues says the same. Guides that say 1 December 2026 are out of date. Until then the old law 19.628 applies (know-how)."
+
+[[fact]]
+id = "cl.privacy.new_law_fine"
+market = "CL"
+claim = "Chile: highest fine under the new data law from October 2027"
+value = 20000
+unit = "UTM"
+source_url = "https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica"
+source_type = "secondary"
+quote = "pueden llegar a 20.000 UTM por infracciones gravísimas"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Small firms may first get a written warning."
+
+[[fact]]
+id = "cl.ads.influencer"
+market = "CL"
+claim = "Chile: advertising must be easy to recognise as such, creator posts included"
+value = "required"
+unit = "text"
+source_url = "https://www.garrigues.com/es_ES/noticia/chile-sernac-publica-circular-publicidad-nativa-e-influencers"
+source_type = "secondary"
+quote = "la publicidad debe ser fácilmente identificable"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "SERNAC circular, resolution 534 of 16 June 2022. The guideline is voluntary, but SERNAC can act on breaches."
+
+[[fact]]
+id = "cl.ads.influencer.liability"
+market = "CL"
+claim = "Chile: the advertiser is liable for what its creators publish"
+value = "advertiser"
+unit = "text"
+source_url = "https://www.garrigues.com/es_ES/noticia/chile-sernac-publica-circular-publicidad-nativa-e-influencers"
+source_type = "secondary"
+quote = "la responsabilidad civil e infraccional recae en el anunciante"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "cl.cosmetics.registration"
+market = "CL"
+claim = "Chile: every cosmetic that is distributed or sold needs a health registration"
+value = "before sale"
+unit = "text"
+source_url = "https://ispch.gob.cl/alerta/el-instituto-de-salud-publica-isp-advierte-acerca-de-los-productos-cosmeticos-sin-registro-sanitario/"
+source_type = "government"
+quote = "cualquier producto cosmético que se distribuya y comercialice debe contar con un registro sanitario"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Public health institute ISP. An online listing repeats all label information. Check the number in the ISP database."
+
+[[fact]]
+id = "cl.electrical.authorisation"
+market = "CL"
+claim = "Chile: importers and makers of electrical goods under mandatory certification need permission to sell from the authority SEC"
+value = "before sale"
+unit = "text"
+source_url = "https://chileatiende.gob.cl/fichas/2644/1/pdf"
+source_type = "government"
+quote = "el certificado que autoriza la comercialización de productos de electricidad, gas y/o combustibles líquidos."
+accessed = 2026-12-30
+confidence = "high"
+notes = "This sheet covers goods for which no approved certifier exists; otherwise a certifier approved by SEC issues the certificate."
+
+[[fact]]
+id = "cl.electrical.sec_case"
+market = "CL"
+claim = "Chile: Mercado Libre was fined 7,000 UTM for electrical goods without the SEC seal"
+value = 7000
+unit = "UTM"
+source_url = "https://www.reporteminero.cl/noticia/noticias/2026/03/sec-multa-mercado-libre-490-millones-sello-sec"
+source_type = "secondary"
+quote = "La multa asciende a 7.000 UTM tras detectar riesgos para la seguridad de los consumidores."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "March 2026. Marketplaces now check for the seal: ask the supplier for the certificate."
+
+[[fact]]
+id = "ke.business_name.fee"
+market = "KE"
+claim = "Kenya: fee to register a business name"
+value = 950
+unit = "KES"
+source_url = "https://brs.go.ke/wp-content/uploads/2024/05/FAQs.pdf"
+source_type = "government"
+quote = "It costs Kshs. 950 to register."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Business Registration Service, FAQ of 2024, paid on eCitizen. Needed when you trade under another name than your own (know-how)."
+
+[[fact]]
+id = "ke.county_permit"
+market = "KE"
+claim = "Kenya: every business needs a yearly permit from its county"
+value = "yearly"
+unit = "text"
+source_url = "https://paybillke.com/guides/single-business-permit-kenya-2026"
+source_type = "vendor"
+quote = "Every business needs a permit from its county, renewed every year."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page does not speak of pure online shops: ask the county of your stock room."
+
+[[fact]]
+id = "ke.county_permit.nairobi_min"
+market = "KE"
+claim = "Kenya: lowest yearly business permit fee in Nairobi"
+value = 4000
+unit = "KES per year"
+source_url = "https://paybillke.com/guides/single-business-permit-kenya-2026"
+source_type = "vendor"
+quote = "In Nairobi it costs from KES 4,000 for a kiosk to KES 15,000 for a medium shop."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Trading without renewal: fine up to KES 50,000 or three months in jail, same page."
+
+[[fact]]
+id = "ke.etims.everyone"
+market = "KE"
+claim = "Kenya: everyone in business issues electronic tax invoices through eTIMS, VAT payer or not"
+value = "everyone"
+unit = "text"
+source_url = "https://www.kra.go.ke/component/kra_faq/faq/653"
+source_type = "government"
+quote = "All persons engaged in business are required to on-board eTIMS and issue electronic tax invoices."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Revenue authority KRA. Free apps exist for small traders (know-how)."
+
+[[fact]]
+id = "ke.etims.expenses"
+market = "KE"
+claim = "Kenya: costs without an eTIMS invoice may be refused as tax deductions"
+value = "may be refused"
+unit = "text"
+source_url = "https://assets.kpmg.com/content/dam/kpmgsites/ke/pdf/thought_leaderships/tax/2026/eTIMS.pdf.coredownload.inline.pdf"
+source_type = "secondary"
+quote = "Expenses not supported by compliant eTIMS invoices, and not exempt, risk being disallowed"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So buy only from suppliers who issue them. Imported goods are exempt because customs papers replace the invoice."
+
+[[fact]]
+id = "ke.turnover_tax.rate"
+market = "KE"
+claim = "Kenya: turnover tax on gross sales of a small resident business"
+value = 1.5
+unit = "percent"
+source_url = "https://businessradar.co.ke/turnover-tax-vs-income-tax-vat/"
+source_type = "secondary"
+quote = "charged under section 12C of the Income Tax Act at 1.5% of gross sales."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It is due on sales, not profit: put it into the margin. Return and payment by the 20th of the next month."
+
+[[fact]]
+id = "ke.turnover_tax.band"
+market = "KE"
+claim = "Kenya: yearly turnover band in which turnover tax applies"
+value = 1000000
+unit = "KES per year"
+source_url = "https://businessradar.co.ke/turnover-tax-vs-income-tax-vat/"
+source_type = "secondary"
+quote = "gross turnover is more than KSh 1,000,000 but does not exceed KSh 25,000,000 in a year of income."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Lower limit; upper limit KES 25 million. VAT starts at KES 5 million, ke.vat.threshold."
+
+[[fact]]
+id = "ke.import.export_declaration"
+market = "KE"
+claim = "Kenya: importers keep the export declaration of the origin country since 1 September 2026"
+value = "2026-09-01"
+unit = "date"
+source_url = "https://www.kra.go.ke/finance-act-2026-what-it-means-for-you"
+source_type = "government"
+quote = "From 1 September 2026, importers must obtain and retain an export declaration"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finance Act 2026, keep it five years. Ask the China supplier or forwarder for it before shipping."
+
+[[fact]]
+id = "ke.consumer.internet_errors"
+market = "KE"
+claim = "Kenya: right before an internet order the buyer can accept, decline and correct errors"
+value = "required"
+unit = "text"
+source_url = "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/05/Kenya_2022_Consumer-Protection-Act_EN.pdf"
+source_type = "government"
+quote = "an express opportunity to accept or decline the agreement and to correct errors immediately before entering into it."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Protection Act section 31(2). If missing, the buyer may cancel: ke.consumer.internet_cancel."
+
+[[fact]]
+id = "ke.consumer.internet_copy"
+market = "KE"
+claim = "Kenya: the shop gives the buyer a written copy of the internet agreement"
+value = "written copy"
+unit = "text"
+source_url = "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/05/Kenya_2022_Consumer-Protection-Act_EN.pdf"
+source_type = "government"
+quote = "deliver to a consumer who enters into an internet agreement a copy of the agreement in writing"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 32(1). The order e-mail with the full terms serves; the terms must also be printable (31(3)). The time limit is left to regulations."
+
+[[fact]]
+id = "ke.consumer.quality"
+market = "KE"
+claim = "Kenya: goods are deemed warranted to be of reasonably merchantable quality"
+value = "implied by law"
+unit = "text"
+source_url = "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/05/Kenya_2022_Consumer-Protection-Act_EN.pdf"
+source_type = "government"
+quote = "of a reasonably merchantable quality."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 5(1). A term that takes this away is void (5(3))."
+
+[[fact]]
+id = "ke.consumer.false_discount"
+market = "KE"
+claim = "Kenya: claiming a price advantage that does not exist is a false representation"
+value = "prohibited"
+unit = "text"
+source_url = "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/05/Kenya_2022_Consumer-Protection-Act_EN.pdf"
+source_type = "government"
+quote = "that a specific price advantage exists, if it does not;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 12(2)(k). Fine: ke.consumer.fine. Keep a log of former prices."
+
+[[fact]]
+id = "ke.privacy.notice"
+market = "KE"
+claim = "Kenya: tell people the purpose and their rights before collecting data"
+value = "before collection"
+unit = "text"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf"
+source_type = "government"
+quote = "shall, before collecting personal data, in so far as practicable, inform the data subject of"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Data Protection Act 2019 section 29."
+
+[[fact]]
+id = "ke.privacy.scope_foreign"
+market = "KE"
+claim = "Kenya: the data act also binds shops abroad that handle data of people in Kenya"
+value = "applies abroad"
+unit = "text"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf"
+source_type = "government"
+quote = "not established or ordinarily resident in Kenya, but processing personal data of data subjects located in Kenya."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 4(b)(ii)."
+
+[[fact]]
+id = "ke.privacy.breach"
+market = "KE"
+claim = "Kenya: a data breach goes to the data commissioner within 72 hours"
+value = 72
+unit = "hours"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf"
+source_type = "government"
+quote = "notify the Data Commissioner without delay, within seventy-two hours of becoming aware of such breach."
+accessed = 2026-12-30
+confidence = "high"
+derived = "seventy-two"
+notes = "Section 43."
+
+[[fact]]
+id = "ke.privacy.fine"
+market = "KE"
+claim = "Kenya: privacy fine, upper limit"
+value = 5000000
+unit = "KES"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf"
+source_type = "government"
+quote = "up to five million shillings, or in the case of an undertaking, up to one per centum of its annual turnover"
+accessed = 2026-12-30
+confidence = "high"
+derived = "five million"
+notes = "Section 63: for a firm the lower of the two counts, so 1% of turnover for a small shop."
+
+[[fact]]
+id = "ke.privacy.registration.exempt"
+market = "KE"
+claim = "Kenya: no registration with the data commissioner below KES 5 million turnover and under ten employees"
+value = 5000000
+unit = "KES per year"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-REGISTRATION-OF-DATA-CONTROLLERS-AND-DATA-PROCESSORS-REGULATIONS-2021.pdf"
+source_type = "government"
+quote = "has an annual turnover of below five million shillings or annual revenue of below five million shillings"
+accessed = 2026-12-30
+confidence = "high"
+derived = "five million"
+notes = "Regulation 13(2), both conditions. The exemption is lost for the purposes in the third schedule, direct marketing businesses among them."
+
+[[fact]]
+id = "ke.privacy.registration.marketing"
+market = "KE"
+claim = "Kenya: a business wholly or mainly in direct marketing registers whatever its size"
+value = "registers"
+unit = "text"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-REGISTRATION-OF-DATA-CONTROLLERS-AND-DATA-PROCESSORS-REGULATIONS-2021.pdf"
+source_type = "government"
+quote = "Businesses that are wholly or mainly in direct marketing."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Third schedule. A shop that sends its own customers offers is hardly 'mainly in direct marketing', but ask the commissioner if marketing is the core."
+
+[[fact]]
+id = "ke.privacy.registration.validity"
+market = "KE"
+claim = "Kenya: the data registration certificate is valid 24 months"
+value = 24
+unit = "months"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-REGISTRATION-OF-DATA-CONTROLLERS-AND-DATA-PROCESSORS-REGULATIONS-2021.pdf"
+source_type = "government"
+quote = "shall be valid for a period of twenty-four months from the date of issuance."
+accessed = 2026-12-30
+confidence = "high"
+derived = "twenty-four"
+notes = "Fee for micro and small firms KES 4,000, renewal KES 2,000 (second schedule)."
+
+[[fact]]
+id = "ke.marketing.consent"
+market = "KE"
+claim = "Kenya: personal data may be used for direct marketing when the person consented"
+value = "consent"
+unit = "text"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-GENERAL-REGULATIONS-2021-1.pdf"
+source_type = "government"
+quote = "the data subject has consented to the use or disclosure of the personal data for the purpose of direct marketing."
+accessed = 2026-12-30
+confidence = "high"
+notes = "General Regulations 2021, regulation 15(1): one of several grounds. Collect consent at checkout, unticked."
+
+[[fact]]
+id = "ke.marketing.optout"
+market = "KE"
+claim = "Kenya: put opt-out instructions in each marketing message"
+value = "each message"
+unit = "text"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-GENERAL-REGULATIONS-2021-1.pdf"
+source_type = "government"
+quote = "include instructions on how to opt out from future direct marketing, in each message."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 17(2)(e), named as a way to meet the opt-out duty."
+
+[[fact]]
+id = "ke.marketing.fine"
+market = "KE"
+claim = "Kenya: fine for commercial use of personal data without consent, upper limit"
+value = 20000
+unit = "KES"
+source_url = "https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-GENERAL-REGULATIONS-2021-1.pdf"
+source_type = "government"
+quote = "liable, on conviction, to a fine not exceeding twenty thousand shillings."
+accessed = 2026-12-30
+confidence = "high"
+derived = "twenty thousand"
+notes = "Regulation 15(4), or up to six months in prison."
+
+[[fact]]
+id = "ke.kebs.certificate"
+market = "KE"
+claim = "Kenya: imported general goods travel with a certificate of conformity from an approved inspector"
+value = "required"
+unit = "text"
+source_url = "https://thekenyatimes.com/business/kebs-lists-9-companies-to-offer-general-goods-inspection-for-imports/"
+source_type = "secondary"
+quote = "was expected to be accompanied by a Certificate of Conformity (CoC)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "New three-year contracts with nine firms run since 19 February 2026. Personal-use goods below USD 100 customs value are exempt, stock for resale is not."
+
+[[fact]]
+id = "ke.kebs.fee_min"
+market = "KE"
+claim = "Kenya: lowest fee for a certificate of conformity on route A"
+value = 300
+unit = "USD per shipment"
+source_url = "https://kebs.org/wp-content/uploads/2026/03/PVoC-Manual-Version-15.pdf"
+source_type = "government"
+quote = "0.60% of the FOB Value min USD 300 max USD 3500"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Manual version 15, 2026. A small stock order carries USD 300: consolidate, or buy from an importer who already has it."
+
+[[fact]]
+id = "ke.kebs.no_certificate"
+market = "KE"
+claim = "Kenya: a shipment without the certificate pays an inspection fee of 0.6% of customs value on arrival"
+value = 0.6
+unit = "percent"
+source_url = "https://www.kebs.org/wp-content/uploads/2026/02/PUBLIC-NOTICE-ON-EXPIRY-OF-PVOC-CONTRACTS-FOR-GENERAL-GOODS-AND-INCIDENTAL-ARRANGEMENTS-THEREOF-05_02-Edit-1.pdf"
+source_type = "government"
+quote = "an inspection fee equivalent to 0.6% of the approved customs value"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Notice of February 2026 for the gap between contracts; DHL Kenya describes the same rule later in 2026 with minimum and maximum fees."
+
+[[fact]]
+id = "ke.kebs.courier"
+market = "KE"
+claim = "Kenya: courier parcels under the council's value limit skip the export check but are inspected on arrival"
+value = "inspected on arrival"
+unit = "text"
+source_url = "https://kebs.org/wp-content/uploads/2026/03/PVoC-Manual-Version-15.pdf"
+source_type = "government"
+quote = "Goods to be subjected to destination inspection."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Annex 1 of the manual. The value limit itself is not printed there."
+
+[[fact]]
+id = "ke.health_products.registration"
+market = "KE"
+claim = "Kenya: health products may not be imported or sold without registration, food supplements included"
+value = "registration first"
+unit = "text"
+source_url = "https://faolex.fao.org/docs/pdf/ken212581.pdf"
+source_type = "government"
+quote = "A person shall not import, manufacture or sell a health product or technology in Kenya unless"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Pharmacy and Poisons rules 2022, rule 3. The fee table names food supplements, cosmetics and borderline products."
+
+[[fact]]
+id = "ke.cosmetics.standard"
+market = "KE"
+claim = "Kenya: cosmetics comply with standard KS 2937:2021"
+value = "KS 2937:2021"
+unit = "text"
+source_url = "https://www.freyrsolutions.com/index.php/blog/the-cosmetic-regulatory-landscape-of-kenya-an-overview"
+source_type = "vendor"
+quote = "All cosmetic products sold in Kenya must comply with the Kenya Standard – KS 2937:2021."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Consultant page: notification with KEBS and the KEBS mark for general cosmetics. Confirm with KEBS."
+
+[[fact]]
+id = "ke.electronics.warranty"
+market = "KE"
+claim = "Kenya: phones, tablets and laptops come with at least one year of warranty and a return policy"
+value = 1
+unit = "year"
+source_url = "https://www.businessdailyafrica.com/bd/economy/all-phones-laptops-to-have-1-year-warranty-5534754"
+source_type = "secondary"
+quote = "must now come with a minimum one-year warranty and a return policy"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "one-year"
+notes = "Communications Authority guideline, article of 22 July 2026. Fine at least KES 500,000."
+
+[[fact]]
+id = "ke.electronics.type_approval"
+market = "KE"
+claim = "Kenya: network-connected devices pass type approval before they are sold"
+value = "before sale"
+unit = "text"
+source_url = "https://www.kenyans.co.ke/news/105356-communication-authority-directs-kenyans-manufacturing-or-selling-ict-equipment-undergo?page=13"
+source_type = "secondary"
+quote = "must undergo the Type Approval process before it can be sold, distributed, or used in the country."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Notice of the Communications Authority, press report without a date. Ask the supplier for the approval of the exact model."
+
+[[fact]]
+id = "ke.ip.recordation"
+market = "KE"
+claim = "Kenya: brand rights in imported goods are recorded with the Anti-Counterfeit Authority since 1 January 2023"
+value = "1 January 2023"
+unit = "date"
+source_url = "https://www.adams.africa/kenya/kenya-update-on-the-implementation-of-recordation-of-intellectual-property-rights-for-imports/"
+source_type = "secondary"
+quote = "will be implemented on 1st January 2023"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Article of December 2022 on public notice 3/2022; how strictly it is applied today was not confirmed. Matters for branded goods, not for unbranded ones."
+
+[[gap]]
+question = "Vietnam: exact text of the duty to register an online seller of goods as a household business (Decree 168/2025 article 82) and the income limit in each province"
+tried = "Law firm pages give the fine, the procedure and the exemption list; the decree itself was not read."
+
+[[gap]]
+question = "Vietnam: fine for an own shop without the e-commerce notification in the decree itself, under Decree 444/2026 from 2027-02-01"
+tried = "Law firm article gives VND 20 to 30 million without naming the decree; LuatVietnam articles on Decree 444 cover returns and reviews only."
+
+[[gap]]
+question = "Vietnam: which children's toys and electronics need the CR conformity mark in 2027"
+tried = "Search results only; the 2025 changes to the product quality law moved these lists."
+
+[[gap]]
+question = "Vietnam: prior consent and daily limits for advertising SMS and e-mail (Decree 91/2020 chapters 2 and 3), and whether the Ministry of Public Security draft that replaces it was adopted"
+tried = "Only chapter 4 (fines for calls) was read."
+
+[[gap]]
+question = "Thailand: official text of the 2018 ministerial regulation that exempts small online sellers from direct marketing, and whether the seven-day right still binds them"
+tried = "Forvis Mazars page describes it; the consumer board PDF in the search results was not read."
+
+[[gap]]
+question = "Thailand: rule against fake reviews in force today, and duties for toys sold online (TISI number, label)"
+tried = "Baker McKenzie and Tilleke pages read: the first list has no toys, the consumer law reform is a draft that does not name reviews."
+
+[[gap]]
+question = "Thailand: right to object to direct marketing word for word (section 32 of the privacy act)"
+tried = "PwC overview lists a general right to object without naming marketing; DLA Piper country page refused automated reading."
+
+[[gap]]
+question = "Malaysia: general cooling-off right for online sales"
+tried = "None found in the 2024 e-commerce rules or in Act 599 as read; section 17 covers future services contracts only. Publish your own return terms."
+
+[[gap]]
+question = "Malaysia: fine for advertising a supplement or medicine without board approval"
+tried = "Health ministry pages read give the approval duty, no amount."
+
+[[gap]]
+question = "Malaysia: whether the sale notice and the 28-day price rule apply to online shops"
+tried = "Ministry page, FAQ and the 2019 amendment read: online shops are not named."
+
+[[gap]]
+question = "Malaysia: rule on fake reviews"
+tried = "Act 599 sections 9 and 10 ban misleading conduct in general; no text that names reviews was found."
+
+[[gap]]
+question = "Colombia: turnover limit in UVT and other conditions for VAT payers in 2027 after Law 2646"
+tried = "The Brigard Urrutia note and gerencie page read do not give a changed threshold; the law text was not read."
+
+[[gap]]
+question = "Colombia: rules for phones (homologation by the regulator CRC) and electrical goods (RETIE) in an official text"
+tried = "Search results only, not read."
+
+[[gap]]
+question = "Colombia: rule on fake reviews"
+tried = "Law 1480 bans misleading information in general; no text that names reviews was found."
+
+[[gap]]
+question = "Chile: whether a web shop run from home needs a municipal licence, in an official text"
+tried = "The Library of Congress page on licences came back without text; the tax office page speaks of a business that needs a local or office."
+
+[[gap]]
+question = "Chile: toy label and safety rules (Decree 114) and import permit for food supplements word for word"
+tried = "SERNAC toy page could not be read by automated tools; the decree page is a script page without text."
+
+[[gap]]
+question = "Chile: rule on fake reviews"
+tried = "SERNAC pages on it refused automated reading."
+
+[[gap]]
+question = "Kenya: which seller data an internet shop must show under section 31, and the refund term in days"
+tried = "The act leaves both to regulations; none were found. The act text at kenyalaw.org came back empty."
+
+[[gap]]
+question = "Kenya: disclosure duty for paid creators and rule on fake reviews"
+tried = "No Kenyan rule that names them was found. The Consumer Protection Act (section 12) bans false and misleading statements in general."
+
+[[gap]]
+question = "Kenya: value limit below which courier parcels skip the certificate of conformity, and whether stock for resale can use it"
+tried = "KEBS manual version 15 and destination inspection manual 2 read: a council limit is mentioned, no number."
+
+[[gap]]
+question = "Kenya: deadline and penalty for trading under an unregistered business name"
+tried = "Registration of Business Names Act page at kenyalaw.org came back empty."

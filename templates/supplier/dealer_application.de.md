@@ -1,5 +1,5 @@
 <!--
-To a German brand or maker. Same rule: above 65% of the shop price before tax there is nothing left for ads; the real limit is `product_must`. Never promise a selling price: agreed resale prices are a competition-law risk in the EU [F:eu.rpm.hardcore] [F:dropxl.discount.typical] [F:whitelotus.dropship.margin].
+To a German brand or maker. Ask whether the discount is off the net or the gross shop price, and for freight and return cost of bulky goods. Same rule: above 65% of the shop price before tax there is nothing left for ads; the real limit is `product_must`. Never promise a selling price: agreed resale prices are a competition-law risk in the EU [F:eu.rpm.hardcore] [F:dropxl.discount.typical] [F:whitelotus.dropship.margin].
 German dealers are asked for a trade registration and VAT id [F:hatoch.requirements]: attach both to the first mail.
 -->
 ## application

@@ -78,6 +78,9 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     ch_name = ov.pop("channel", b["channel"])
     ch, common = dict(t["channels"][ch_name]), dict(t["channels"]["common"])
     target = {"market": m, "model": b, "channel": ch, "common": common}
+    if "market.google_click_usd" in ov:       # a click price as Keyword Planner shows it; the table holds the ratio to the average behind cpa_ref
+        ov["market.google_click"] = ov.pop("market.google_click_usd") / t["channels"]["google_shopping"]["click_ref"]
+        m.setdefault("google_click", 0.0)
     for key, val in ov.items():
         scope, name = key.split(".")
         if name not in target[scope]:

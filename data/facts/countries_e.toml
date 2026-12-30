@@ -1,0 +1,1757 @@
+# Facts for new countries, part E: Romania, Greece, Portugal, Belgium, Sweden, Czechia (read 2026-12-30)
+# Pages were read through a page reader that returns quotes; table rows are written with | between cells.
+
+[[fact]]
+id = "meta.cpm.ecom.ro.2026"
+market = "RO"
+claim = "Facebook CPM for online stores in Romania"
+value = 5.38
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Romania | $5.38 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.gr.2026"
+market = "GR"
+claim = "Facebook CPM for online stores in Greece"
+value = 4.89
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Greece | $4.89 | Low"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.pt.2026"
+market = "PT"
+claim = "Facebook CPM for online stores in Portugal"
+value = 6.02
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Portugal | $6.02 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.be.2026"
+market = "BE"
+claim = "Facebook CPM for online stores in Belgium"
+value = 7.96
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Belgium | $7.96 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.se.2026"
+market = "SE"
+claim = "Facebook CPM for online stores in Sweden"
+value = 8.12
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Sweden | $8.12 | High"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.cz.2026"
+market = "CZ"
+claim = "Facebook CPM for online stores in Czechia"
+value = 5.7
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Czech Republic | $5.70 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.all.se.2026"
+market = "SE"
+claim = "Meta CPM in Sweden over all industries and objectives, average of Superads monthly medians"
+value = 20.37
+unit = "USD"
+source_url = "https://www.adamigo.ai/blog/meta-ads-cpm-cpc-benchmarks-by-country-2026"
+source_type = "secondary"
+quote = "Sweden* | 20.37 | 3% above | 11.82–48.31"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12"
+notes = "Adamigo retells the Superads country page read 2026-12-17: over $3B of spend, medians, 11 months of data for Sweden. Two and a half times the ecommerce table (meta.cpm.ecom.se.2026): read the forecast in the ad account before the test."
+
+[[fact]]
+id = "gr.vat.standard"
+market = "GR"
+claim = "Standard VAT rate in Greece"
+value = 24
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "EL | Greece | 24"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. 6 / 13 / 17 reduced, 4 super reduced. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "pt.vat.standard"
+market = "PT"
+claim = "Standard VAT rate in Portugal"
+value = 23
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "PT | Portugal | 23"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. 6 / 13 reduced. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "cz.vat.standard"
+market = "CZ"
+claim = "Standard VAT rate in Czechia"
+value = 21
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "CZ | Czechia | 21"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. 12 reduced, books 0. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "fx.eurron.ref"
+market = "EU"
+claim = "ECB reference rate, Romanian leu per euro, 29 December 2026"
+value = 5.3496
+unit = "RON per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "official"
+quote = "RON | Romanian leu | 5.3496"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Use with fx.eurusd.ref (1.0662) to reach USD: 1 RON = 0.1993, 1 CZK = 0.04344, 1 SEK = 0.09487."
+
+[[fact]]
+id = "fx.eurczk.ref"
+market = "EU"
+claim = "ECB reference rate, Czech koruna per euro, 29 December 2026"
+value = 24.544
+unit = "CZK per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "official"
+quote = "CZK | Czech koruna | 24.544"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Use with fx.eurusd.ref (1.0662) to reach USD: 1 RON = 0.1993, 1 CZK = 0.04344, 1 SEK = 0.09487."
+
+[[fact]]
+id = "fx.eursek.ref"
+market = "EU"
+claim = "ECB reference rate, Swedish krona per euro, 29 December 2026"
+value = 11.238
+unit = "SEK per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "official"
+quote = "SEK | Swedish krona | 11.2380"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Use with fx.eurusd.ref (1.0662) to reach USD: 1 RON = 0.1993, 1 CZK = 0.04344, 1 SEK = 0.09487."
+
+[[fact]]
+id = "market.cvr.ro.2025.est"
+market = "RO"
+claim = "Conversion rate estimate, Romanian online market as a whole (our arithmetic, not published)"
+value = 2.1
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/ro/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Romanian E-Commerce Market was 9.0-9.5%, while the cart abandonment rate was 77.0-77.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.25% add-to-cart midpoint x (100 - 77.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.gr.2025.est"
+market = "GR"
+claim = "Conversion rate estimate, Greek online market as a whole (our arithmetic, not published)"
+value = 2.78
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/gr/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Greek E-Commerce Market was 11.0-11.5%, while the cart abandonment rate was 75.0-75.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "11.25% add-to-cart midpoint x (100 - 75.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.pt.2025.est"
+market = "PT"
+claim = "Conversion rate estimate, Portuguese online market as a whole (our arithmetic, not published)"
+value = 2.78
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/pt/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Portuguese E-Commerce Market was 11.0-11.5%, while the cart abandonment rate was 75.0-75.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "11.25% add-to-cart midpoint x (100 - 75.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.be.2025.est"
+market = "BE"
+claim = "Conversion rate estimate, Belgian online market as a whole (our arithmetic, not published)"
+value = 3.04
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/be/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Belgian E-Commerce Market was 8.5-9.0%, while the cart abandonment rate was 65.0-65.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "8.75% add-to-cart midpoint x (100 - 65.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.cz.2025.est"
+market = "CZ"
+claim = "Conversion rate estimate, Czech online market as a whole (our arithmetic, not published)"
+value = 2.73
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/cz/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Czech E-Commerce Market was 11.0-11.5%, while the cart abandonment rate was 75.5-76.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "11.25% add-to-cart midpoint x (100 - 75.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "ro.customs.parcel_fee.end"
+market = "RO"
+claim = "Romania dropped its own 25 lei parcel fee from 1 November 2026; only the EU charges remain"
+value = "2026-11-01"
+unit = "date"
+source_url = "https://www.digi24.ro/digieconomic/consumer/romania-elimina-taxa-de-25-de-lei-pentru-coletele-de-pe-shein-si-temu-de-la-1-noiembrie-se-aplica-alte-taxe-europene-125169"
+source_type = "secondary"
+quote = "Guvernul propune eliminarea, începând cu 1 noiembrie 2026, a taxei logistice de 25 de lei"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-30"
+notes = "Press, 2026-10-30. The quote is from the draft; an update on the same page says the emergency ordinance was adopted, without its number. This overrides ro.customs.parcel_fee, which a tax blog still listed on 2026-12-12: check the Monitorul Oficial before shipping from outside the EU."
+
+[[fact]]
+id = "ro.payment.cod_share"
+market = "RO"
+claim = "Share of Romanian online orders paid in cash on delivery, by the online shop association ARMO"
+value = "60-65"
+unit = "percent"
+source_url = "https://thepaypers.com/expert-opinion/romania-2025-analysis-of-payments-and-ecommerce-trends"
+source_type = "secondary"
+quote = "with 60 to 65% of the orders being paid in cash-on-delivery"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-04-04"
+notes = "ARMO as quoted by The Paypers, April 2025. A card at the courier's terminal may be counted in it. A vendor names about 51% for peak season 2025."
+
+[[fact]]
+id = "ro.cod.return.2025"
+market = "RO"
+claim = "Share of cash on delivery orders that come back in Romania"
+value = 11
+unit = "percent"
+source_url = "https://thepaypers.com/expert-opinion/romania-2025-analysis-of-payments-and-ecommerce-trends"
+source_type = "secondary"
+quote = "cash-on-delivery purchases have an 11% return rate"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-04-04"
+notes = "Same sentence: paid online 4 to 5%. The article says returns, so refusals and later returns are mixed. No courier publishes a refusal rate."
+
+[[fact]]
+id = "ro.payment.cod.cash_at_door.2025"
+market = "RO"
+claim = "Buyers who choose to pay on delivery and end up paying the courier in cash"
+value = 60
+unit = "percent"
+source_url = "https://www.cargus.ro/wp-content/uploads/Cargus-whitepaper-Visa.pdf"
+source_type = "official"
+quote = "doar 25% plătesc de fapt cu cardul și peste 60% dintre ei ajung să plătească în numerar"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-10"
+notes = "Survey for the courier Cargus and Visa, 1,002 adults, mostly urban, 10 to 22 September 2025; more than 60%."
+
+[[fact]]
+id = "ro.payment.netopia.fee"
+market = "RO"
+claim = "Netopia card fee in lei, plus 0.30 lei an order"
+value = 1.19
+unit = "percent"
+source_url = "https://quasa.io/ro/media/netopia-sau-stripe-taxa-fixa-loveste-diferit-cosul-mic"
+source_type = "secondary"
+quote = "grila NETOPIA afișează 1,19% plus 0,30 lei"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10-13"
+notes = "Blog of 2026-10-13 citing the Netopia price page; an offer at 0.99% exists. Stripe Romania in the same article: 1.5% plus 1 leu. On Shopify an outside gateway adds the Shopify surcharge."
+
+[[fact]]
+id = "ro.delivery.cargus.1kg"
+market = "RO"
+claim = "Cargus contract price list: first kilogram, door to door, national"
+value = 27.83
+unit = "RON"
+source_url = "https://www.cargus.ro/wp-content/uploads/Cargus-Oferta-Comerciala-Clienti-Contract.pdf"
+source_type = "official"
+quote = "Preț pe primul kg al Expedierii 25,41 RON 27,83 RON"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-01"
+notes = "25.41 inside one city, 27.83 national; 2.30 for each more kilogram. Before VAT and fuel index. Published list for contract clients from 2026-01-01; volume deals are lower."
+
+[[fact]]
+id = "ro.delivery.cargus.locker.s"
+market = "RO"
+claim = "Cargus contract price list: smallest parcel to a locker or partner shop"
+value = 24.2
+unit = "RON"
+source_url = "https://www.cargus.ro/wp-content/uploads/Cargus-Oferta-Comerciala-Clienti-Contract.pdf"
+source_type = "official"
+quote = "COLET S (60cm x 37cm x 3cm) 24,20 RON"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-01"
+notes = "Up to 3 cm thick. Before VAT and fuel index. The lockers take no money, so cash on delivery needs a payment link first."
+
+[[fact]]
+id = "ro.cod.fee.cargus"
+market = "RO"
+claim = "Cargus fee to collect cash on delivery into an account"
+value = 8.47
+unit = "RON"
+source_url = "https://www.cargus.ro/wp-content/uploads/Cargus-Oferta-Comerciala-Clienti-Contract.pdf"
+source_type = "official"
+quote = "Serviciul de trimitere contra ramburs în cont colector 8,47 RON"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-01"
+notes = "Per parcel inside Romania, before VAT."
+
+[[fact]]
+id = "ro.return.fee.cargus"
+market = "RO"
+claim = "Cargus price of a consumer return"
+value = 24.2
+unit = "RON"
+source_url = "https://www.cargus.ro/wp-content/uploads/Cargus-Oferta-Comerciala-Clienti-Contract.pdf"
+source_type = "official"
+quote = "Retur consumator 24,20 RON"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-01"
+notes = "Inside Romania, before VAT. A refused parcel is taken at the same price in the model; the page names only the consumer return."
+
+[[fact]]
+id = "ro.delivery.easybox.s"
+market = "RO"
+claim = "Sameday locker to locker, parcel S up to 10 kg, public price with VAT"
+value = 17.99
+unit = "RON"
+source_url = "https://quasa.io/ro/media/fan-courier-sau-sameday-rambursul-si-lockerul-aleg-castigatorul"
+source_type = "secondary"
+quote = "17,99 lei pentru coletul S de cel mult 10 kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-30"
+notes = "Blog checked the Sameday page on 2026-11-28; a second press page gives the same price. Cash on delivery there costs 3% of the amount. This is the price for anybody, without a contract."
+
+[[fact]]
+id = "ro.returns.rate.2026"
+market = "RO"
+claim = "Upper return rate Packeta Romania expects for online orders in 2026"
+value = 15
+unit = "percent"
+source_url = "https://www.wall-street.ro/articol/ecommerce/rata-de-retur-in-online-poate-atinge-15-in-2026.html"
+source_type = "secondary"
+quote = "Rata de retur poate urca anul acesta până la 15% din comenzile online"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-29"
+notes = "Range by category 8 to 15% in the same article."
+
+[[fact]]
+id = "emag.commission.range"
+market = "RO"
+claim = "eMAG Marketplace commission by category"
+value = "7-25"
+unit = "percent"
+source_url = "https://marketplace.emag.ro/infocenter/start-selling/taxes-and-commissions/?lang=en"
+source_type = "official"
+quote = "The commission varies between 7 and 25%, depending on the category in which your products are"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The grid by category is shown only in the contract before signing. No subscription."
+
+[[fact]]
+id = "emag.payout.cycle"
+market = "RO"
+claim = "eMAG pays sellers twice a month after taking its commission"
+value = "twice a month"
+unit = "text"
+source_url = "https://marketplace.emag.ro/infocenter/start-selling/taxes-and-commissions/?lang=en"
+source_type = "official"
+quote = "You receive the money for the sale twice a month, from which eMAG keeps the related commission"
+accessed = 2026-12-30
+confidence = "high"
+notes = "An operator guide gives the days: sales of the 1st to 15th on the 17th, the rest on the 3rd."
+
+[[fact]]
+id = "emag.seller.legal_form"
+market = "RO"
+claim = "eMAG takes companies and registered sole traders, no private persons"
+value = "SRL, SA, PFA"
+unit = "text"
+source_url = "https://o1.eu/news-insights/how-to-sell-on-emag-romania-hungary-bulgaria-2026-operator-guide"
+source_type = "secondary"
+quote = "All legal forms of companies are accepted: SRL, SA, and PFA."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09"
+notes = "Guide of a paid seller service quoting eMAG in September 2026. It says foreign firms are taken in practice and that Romanian VAT registration is part of it; no eMAG page read names non-EU sellers or dropshipping."
+
+[[fact]]
+id = "kaufland.ro.status"
+market = "RO"
+claim = "Kaufland has no marketplace in Romania yet"
+value = "not on the list"
+unit = "text"
+source_url = "https://www.zf.ro/companii/retail-agrobusiness/ce-spune-grupul-kaufland-despre-lansarea-marketplace-ului-propriu-in-romania-devenim-cea-mai-mare-retea-de-marketplace-uri-din-europa-23238069"
+source_type = "secondary"
+quote = "nu se găseşte pe listă încă"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Company answer to a business paper. Kaufland storefronts: DE CZ SK PL AT FR IT ES NL. None in RO, GR, PT, BE or SE."
+
+[[fact]]
+id = "ro.packaging.registration"
+market = "RO"
+claim = "Firms that put packaging on the Romanian market register with the environment fund AFM"
+value = "AFM registration"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-rumaenien"
+source_type = "official"
+quote = "grundsätzlich bei der Verwaltung des Umweltfonds (AFM) registrieren"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Austrian Economic Chamber. It covers firms selling straight to Romanian buyers. EU firms under one tonne a year need no authorised representative until 2032 (see eu.packaging.authorised_rep.suspension); no small-seller exemption from registration is named."
+
+[[fact]]
+id = "ro.sales.periods"
+market = "RO"
+claim = "Clearance sales (soldare) are allowed in two periods a year, 45 days each at most"
+value = 45
+unit = "days"
+source_url = "https://contabilul.manager.ro/a/25548/oug-2102020-vanzarile-de-soldare-se-pot-efectua-numai-in-cursul-a-doua-perioade-pe-an.html"
+source_type = "secondary"
+quote = "cu o durata maxima de cate 45 de zile fiecare"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2020-12"
+notes = "GO 99/2000 as changed by GEO 210/2020. Binds the word soldare; ordinary promotions follow the 30-day price rule."
+
+[[fact]]
+id = "ro.season.emag_black_friday.2026"
+market = "RO"
+claim = "eMAG held Black Friday on 6 November in 2026, three weeks before the US date"
+value = "2026-11-06"
+unit = "date"
+source_url = "https://www.zf.ro/eveniment/black-friday-2026-la-emag-ziua-cu-cele-mai-multe-oferte-din-an-va-avea-loc-pe-6-noiembrie-23245961"
+source_type = "secondary"
+quote = "ziua cu cele mai multe oferte din an va avea loc pe 6 noiembrie"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "2025 was 7 November, so expect Friday 5 November 2027 (know-how) and dear ads that week."
+
+[[fact]]
+id = "boribon.discount"
+market = "RO"
+claim = "Boribon (toys, baby goods, Romania): dealer discount off the recommended price, at most"
+value = 38
+unit = "percent"
+source_url = "https://www.boribon.ro/info/acces-distribuitori"
+source_type = "official"
+quote = "Discounturi substanțiale, de până la ‑38 % față de prețul recomandat (RRP)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "'Up to'. The full price list is sent before you sign."
+
+[[fact]]
+id = "boribon.feed"
+market = "RO"
+claim = "Boribon gives dropshippers XML and CSV files with stock"
+value = "XML and CSV"
+unit = "text"
+source_url = "https://www.boribon.ro/info/acces-distribuitori"
+source_type = "official"
+quote = "Primești fișiere XML și CSV cu toate informațiile: categorii, denumiri, descrieri, imagini, stoc"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Orders by 15:00 leave the same day with your own courier label, so you need a courier contract in Romania. The form asks for a company number and IBAN."
+
+[[fact]]
+id = "boribon.returns"
+market = "RO"
+claim = "Boribon takes returned dropship goods back into its warehouse"
+value = "supplier takes them"
+unit = "text"
+source_url = "https://www.boribon.ro/info/acces-distribuitori"
+source_type = "official"
+quote = "Produsele returnate vor fi preluate în depozitul nostru, procesate"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Credit note at the end of the month."
+
+[[fact]]
+id = "avex.dropship.fee"
+market = "RO"
+claim = "Avex charges no fee for dropshipping"
+value = "no fee"
+unit = "text"
+source_url = "https://avex.ro/dropshipping.html"
+source_type = "official"
+quote = "AVEX NU percepe taxe suplimentare în vederea colaborării de tip dropshipping"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Prices only after login, no extra discount for dropshippers. Hourly XML, CSV or XLSX feed."
+
+[[fact]]
+id = "avex.dropship.who"
+market = "RO"
+claim = "Avex accepts only active registered firms"
+value = "SRL, PFA or II"
+unit = "text"
+source_url = "https://avex.ro/dropshipping.html"
+source_type = "official"
+quote = "Să fii Personă Juridică (SRL, PFA, II) activă fiscal."
+accessed = 2026-12-30
+confidence = "high"
+notes = "You also need your own contract with a national courier and prepay from a wallet."
+
+[[fact]]
+id = "bigros.dropship.fee"
+market = "RO"
+claim = "BiGROS (rugs and home) dropshipping: no subscription, no commission"
+value = "free"
+unit = "text"
+source_url = "https://drop.bigros.ro/"
+source_type = "official"
+quote = "Înregistrarea e gratuită, fără abonament și fără comision."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Your buying price shows only in the account. Feed in XML, CSV or JSON. It takes back only undelivered or uncollected parcels, not returns after delivery."
+
+[[fact]]
+id = "bigros.dropship.who"
+market = "RO"
+claim = "BiGROS works with firms from Romania and the EU"
+value = "EU firms"
+unit = "text"
+source_url = "https://drop.bigros.ro/"
+source_type = "official"
+quote = "Lucrăm cu firme din România și din UE."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gr.payment.cod_share.2025"
+market = "GR"
+claim = "Share of Greek online orders paid in cash on delivery, 2025"
+value = 50
+unit = "percent"
+source_url = "https://aftersalespro.gr/files/AfterSalesPro-Yearly-Report-2025-FREE.pdf"
+source_type = "benchmark"
+quote = "Από 60% το 2023 σε 50% το 2025 – μείωση 10 ποσοστιαίων μονάδων σε δύο χρόνια."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Real transactions of 800 e-shops and more than 3,000,000 orders. The fall is about 5 points a year."
+
+[[fact]]
+id = "gr.parcel.uncollected.2024"
+market = "GR"
+claim = "Share of all Greek online orders that the buyer never collects and that go back to the shop"
+value = 4.9
+unit = "percent"
+source_url = "https://aftersalespro.gr/files/Yearly-Report-2024.pdf"
+source_type = "benchmark"
+quote = "4.9% των παραγγελιών δεν παραλαμβάνονται"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024"
+notes = "700 e-shops, over 2,700,000 orders, every payment method together; 5.8% in 2023. With 55.4% paid on delivery that year, the refusal rate on cash orders is 8.8% at most if every uncollected parcel was a cash one."
+
+[[fact]]
+id = "gr.delivery.locker_share.2026"
+market = "GR"
+claim = "Greek buyers who use parcel lockers as their usual way to receive orders"
+value = 73.1
+unit = "percent"
+source_url = "https://www.cnn.gr/oikonomia/epixeiriseis/story/535819/greca-ti-kai-pos-agorazoun-online-oi-ellines-katanalotes-i-anodos-ton-lockers-kai-oi-pliromes"
+source_type = "secondary"
+quote = "Τα lockers αναδεικνύονται πλέον στον πιο δημοφιλή τρόπο παραλαβής, με ποσοστό 73,1%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-28"
+notes = "GR.EC.A. and ELTRUN survey 2026, 600 buyers, several answers allowed. Debit card is usual for 67.3%, Apple Pay or Google Pay for 34.4%."
+
+[[fact]]
+id = "gr.payment.viva.card.fee"
+market = "GR"
+claim = "Viva online fee in Greece for EEA consumer cards, plus 0.24 EUR"
+value = 2.19
+unit = "percent"
+source_url = "https://www.viva.com/en-gr/pricing"
+source_type = "official"
+quote = "2.19% | 0.24€"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A 0.35% surcharge may apply with some shop plugins."
+
+[[fact]]
+id = "gr.payment.iris.fee"
+market = "GR"
+claim = "Viva fee for IRIS, the Greek account to account payment, online"
+value = 0.6
+unit = "percent"
+source_url = "https://www.viva.com/en-gr/pricing"
+source_type = "official"
+quote = "IRIS Online Payments | 0.60%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Capped at 0.50 EUR for sole traders and freelancers."
+
+[[fact]]
+id = "gr.delivery.acs.2kg.counter"
+market = "GR"
+claim = "ACS counter price, parcel up to 2 kg door to door to another mainland region, with VAT"
+value = 13.37
+unit = "EUR"
+source_url = "https://www.acscourier.net/media/dz2ad1d0/timokatalogos_courier-acs-eng_-75_482026-allagi-apozimiosis-01012025-allagi-timlogou-exokou-6112024-allagi-eponymias-2162022-allagi-edras.pdf"
+source_type = "official"
+quote = "To land destinations | 13,37 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-04"
+notes = "The public ceiling, not what a shop pays. 6.80 inside a city, 8.47 inside a region, 13.91 to islands. Contract prices are not published."
+
+[[fact]]
+id = "gr.cod.fee.acs"
+market = "GR"
+claim = "ACS counter fee for cash on delivery, with VAT"
+value = 4.9
+unit = "EUR"
+source_url = "https://www.acscourier.net/media/dz2ad1d0/timokatalogos_courier-acs-eng_-75_482026-allagi-apozimiosis-01012025-allagi-timlogou-exokou-6112024-allagi-eponymias-2162022-allagi-edras.pdf"
+source_type = "official"
+quote = "Cash on Delivery | 4,90 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-04"
+notes = "Public price without a contract. The ACS economy service from Greece to Cyprus charges 2.20 EUR before VAT."
+
+[[fact]]
+id = "skroutz.starter.order_fee"
+market = "GR"
+claim = "Skroutz Marketplace: extra cost per order on the free Starter plan"
+value = 0.9
+unit = "EUR"
+source_url = "https://merchants.skroutz.gr/merchants/commissions/marketplace"
+source_type = "official"
+quote = "Επιπλέον κόστος ανά παραγγελία 0,90 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Before VAT. The Growth plan is 400 EUR a year without it. Commission percentages sit in an XLS file that did not open here."
+
+[[fact]]
+id = "skroutz.shops.in_greece"
+market = "GR"
+claim = "The Skroutz price list is for shops inside Greece"
+value = "shops in Greece"
+unit = "text"
+source_url = "https://merchants.skroutz.gr/merchants/commissions/marketplace"
+source_type = "official"
+quote = "Οι τιμές αφορούν καταστήματα εντός Ελλάδας."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No page read opens Skroutz to a shop without a Greek base; a vendor guide says Greek VAT number and Greek IBAN are required (skroutz.seller.greek_vat)."
+
+[[fact]]
+id = "skroutz.growth.yearly"
+market = "GR"
+claim = "Skroutz Marketplace Growth plan"
+value = 400
+unit = "EUR/year"
+source_url = "https://www.skroutz.gr/hc/partners/articles/472/timologiakh-politikh-skroutz-marketplace"
+source_type = "official"
+quote = "400€ ετησίως, συν ΦΠΑ"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Premium is 399 EUR a month."
+
+[[fact]]
+id = "skroutz.handling.top"
+market = "GR"
+claim = "Skroutz handling charge per order, 0 to 5 kg, highest of four order value bands"
+value = 1.2
+unit = "EUR"
+source_url = "https://www.skroutz.gr/hc/partners/articles/472/timologiakh-politikh-skroutz-marketplace"
+source_type = "official"
+quote = "0-5 kg 0,15 € 0,40 € 0,75 € 1,20 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Pickup in Athens or Thessaloniki, sale inside Greece, before VAT."
+
+[[fact]]
+id = "skroutz.cancel.no_stock"
+market = "GR"
+claim = "Skroutz may charge half the commission when a shop rejects an order for lack of stock"
+value = 50
+unit = "percent"
+source_url = "https://merchants.skroutz.gr/merchants/commissions/marketplace"
+source_type = "official"
+quote = "Διατηρούμε το δικαίωμα χρέωσης στο 50% της προμήθειας ενός προϊόντος σε περίπτωση απόρριψης της παραγγελίας λόγω έλλειψης διαθεσιμότητας."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A dropshipper without a live stock feed pays for each miss."
+
+[[fact]]
+id = "skroutz.commission.home.vendor"
+market = "GR"
+claim = "Skroutz commission for home, kitchen, garden and pet goods, vendor guide"
+value = "7-12"
+unit = "percent"
+source_url = "https://www.zunapro.com/greece/en/marketplace/skroutz"
+source_type = "vendor"
+quote = "7%–12% | Home & living, kitchen, auto parts, DIY, garden, pet supplies, sports & outdoor"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Integration vendor, not Skroutz. Same page: electronics 3 to 7%, fashion and beauty 10 to 15%."
+
+[[fact]]
+id = "skroutz.seller.greek_vat"
+market = "GR"
+claim = "Skroutz seller needs a Greek tax number, vendor guide"
+value = "Greek VAT number"
+unit = "text"
+source_url = "https://www.zunapro.com/greece/en/marketplace/skroutz"
+source_type = "vendor"
+quote = "registered with AADE"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Same page asks for a Greek IBAN. Skroutz itself only shows the identity check (eKYC). Ask Skroutz before you plan on it."
+
+[[fact]]
+id = "gr.packaging.representative"
+market = "GR"
+claim = "A firm without a base in Greece needs a representative there for the packaging register EMPA"
+value = "representative in Greece"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-griechenland"
+source_type = "official"
+quote = "einen in Griechenland ansässigen bevollmächtigten Vertreter"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Austrian Economic Chamber: applies to firms that sell straight to Greek buyers, no small quantity limit named. The EU suspension for EU firms under one tonne (eu.packaging.authorised_rep.suspension) should override it; the page says Greece has not passed its own rules yet."
+
+[[fact]]
+id = "gr.season.winter_sales.2027"
+market = "GR"
+claim = "Greek winter sales 2027 run from Monday 11 January to Saturday 27 February"
+value = "2027-01-11 to 2027-02-27"
+unit = "date"
+source_url = "https://www.iefimerida.gr/ellada/pote-xekinoyn-oi-heimerines-ekptoseis-2027"
+source_type = "secondary"
+quote = "θα παραμείνουν ενεργές μέχρι το Σάββατο 27 Φεβρουαρίου"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Start by the same page: 11 January, expected. Second Monday of the month by custom of the law. Summer 2026 ran 13 July to 31 August, so expect 12 July 2027 (know-how)."
+
+[[fact]]
+id = "megapap.dropship"
+market = "GR"
+claim = "MEGAPAP (furniture, lighting, home, Greece) ships orders to the buyer in the shop's name"
+value = "wholesale and dropshipping"
+unit = "text"
+source_url = "https://www.megapap.com/"
+source_type = "official"
+quote = "Δυνατότητα αποστολής παραγγελιών στον τελικό πελάτη με τα στοιχεία της δικής σας επιχείρησης, όπου υποστηρίζεται."
+accessed = 2026-12-30
+confidence = "high"
+notes = "XML or CSV feed, dispatch in 24 to 72 hours, sign-up form for firms. No discount or price is public."
+
+[[fact]]
+id = "pt.payment.mbway.2025"
+market = "PT"
+claim = "Portuguese online buyers who use MB WAY"
+value = 49.8
+unit = "percent"
+source_url = "https://www.ctt.pt/application/themes/pdfs/empresas/report_ecommerce_2025_pt.pdf"
+source_type = "official"
+quote = "MB WAY (49,8%)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "CTT e-Commerce Report 2025, survey, several answers allowed. PayPal 46.4%."
+
+[[fact]]
+id = "pt.payment.multibanco.2025"
+market = "PT"
+claim = "Portuguese online buyers who use a Multibanco reference"
+value = 30.6
+unit = "percent"
+source_url = "https://www.ctt.pt/application/themes/pdfs/empresas/report_ecommerce_2025_pt.pdf"
+source_type = "official"
+quote = "REFERÊNCIA MULTIBANCO | 30,6%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Paid later at a cash machine or bank app, so part of the orders is never paid (know-how)."
+
+[[fact]]
+id = "pt.payment.on_delivery.2025"
+market = "PT"
+claim = "Portuguese online buyers who use payment on delivery"
+value = 8.4
+unit = "percent"
+source_url = "https://www.ctt.pt/application/themes/pdfs/empresas/report_ecommerce_2025_pt.pdf"
+source_type = "official"
+quote = "PAGAMENTO NA ENTREGA | 8,4%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Share of buyers, not of orders. Spain 4.8% in the same report."
+
+[[fact]]
+id = "pt.order.value.2025"
+market = "PT"
+claim = "Average online purchase in Portugal"
+value = 55.9
+unit = "EUR"
+source_url = "https://www.ctt.pt/application/themes/pdfs/empresas/report_ecommerce_2025_pt.pdf"
+source_type = "official"
+quote = "€55,90"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Buyer survey of CTT."
+
+[[fact]]
+id = "pt.payment.mbway.fee.mollie"
+market = "PT"
+claim = "Mollie fee for MB WAY, plus 0.25 EUR"
+value = 1.5
+unit = "percent"
+source_url = "https://www.mollie.com/pricing"
+source_type = "official"
+quote = "1.50% + €0.25"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Stripe has the same price. A Portuguese gateway can be cheaper: 0.7% plus 0.07 EUR at ifthenpay by a blog of 2026."
+
+[[fact]]
+id = "pt.payment.multibanco.fee.stripe"
+market = "PT"
+claim = "Stripe fee for Multibanco, plus 0.25 EUR"
+value = 2.95
+unit = "percent"
+source_url = "https://stripe.com/en-at/pricing/local-payment-methods"
+source_type = "official"
+quote = "2.95% + €0.25per successful charge"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "pt.delivery.inpost.locker.1kg"
+market = "PT"
+claim = "InPost Portugal, 1 kg to a locker or pick-up shop, public price with VAT"
+value = 5.42
+unit = "EUR"
+source_url = "https://www.inpost.pt/en/send-with-us/our-shipping-rates"
+source_type = "official"
+quote = "5,42 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Prices include 23% VAT, so 4.41 EUR before it. Undated page."
+
+[[fact]]
+id = "pt.delivery.ctt.2kg.2025"
+market = "PT"
+claim = "CTT express parcel of 2 kg inside Portugal, about"
+value = 8.19
+unit = "EUR"
+source_url = "https://www.shopify.com/pt/blog/maneira-mais-barata-de-enviar-uma-encomenda"
+source_type = "secondary"
+quote = "o envio expresso de uma encomenda nacional de 2 kg pode custar cerca de 8,19 €"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07-08"
+notes = "Shopify blog of July 2025, private sender price. No CTT business price list was found open."
+
+[[fact]]
+id = "worten.commission.range"
+market = "PT"
+claim = "Worten marketplace commission by category"
+value = "7-15"
+unit = "percent"
+source_url = "https://support.channelengine.com/hc/en-us/articles/9711189737885-Worten-marketplace-guide"
+source_type = "vendor"
+quote = "a commission fee of 7-15%, depending on the product category"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Integration vendor guide; Worten shows no rate on its open seller page. Paid out twice a month."
+
+[[fact]]
+id = "worten.monthly"
+market = "PT"
+claim = "Worten marketplace fixed fee after the first 12 months"
+value = 29.99
+unit = "EUR/month"
+source_url = "https://support.channelengine.com/hc/en-us/articles/9711189737885-Worten-marketplace-guide"
+source_type = "vendor"
+quote = "a monthly fixed fee of EUR 29.99 (after the first 12 months)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Before VAT."
+
+[[fact]]
+id = "worten.seller.eu_vat"
+market = "PT"
+claim = "Worten marketplace takes only firms with a European VAT number"
+value = "EU VAT number"
+unit = "text"
+source_url = "https://support.channelengine.com/hc/en-us/articles/9711189737885-Worten-marketplace-guide"
+source_type = "vendor"
+quote = "You must have a valid European VAT number."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "No private sellers. The guide says nothing on dropshipping."
+
+[[fact]]
+id = "pt.packaging.no_threshold"
+market = "PT"
+claim = "Portugal has no small quantity or turnover limit for packaging registration"
+value = "no threshold"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-portugal"
+source_type = "official"
+quote = "Es bestehen keine mengen- oder umsatzbezogenen Schwellenwerte."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Registration at the environment agency APA through SILiAmb."
+
+[[fact]]
+id = "pt.packaging.representative"
+market = "PT"
+claim = "A foreign producer that sells at a distance to Portuguese buyers must register through a representative in Portugal"
+value = "representative in Portugal"
+unit = "text"
+source_url = "https://apoiosiliamb.apambiente.pt/sites/default/files/documentos/FAQRegisto.pdf"
+source_type = "government"
+quote = "estão obrigados a registar-se através de representantes autorizados estabelecidos em território nacional"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-07-20"
+notes = "APA FAQ version 3.10 of July 2023. Since then the EU suspended the duty for EU firms under one tonne a year (eu.packaging.authorised_rep.suspension)."
+
+[[fact]]
+id = "pt.sales.days_max"
+market = "PT"
+claim = "Days a shop may run saldos in a year"
+value = 124
+unit = "days"
+source_url = "https://www.gov.pt/servicos/realizacao-de-saldos-comunicacao"
+source_type = "government"
+quote = "Em cada estabelecimento, podem realizar-se até 124 dias de saldos por ano."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "Any dates, in one or more blocks. A free notice to ASAE at least 5 working days before; the page speaks of establishments and does not name online shops."
+
+[[fact]]
+id = "pt.guarantee.years"
+market = "PT"
+claim = "Legal guarantee on new goods in Portugal"
+value = 3
+unit = "years"
+source_url = "https://www.cuatrecasas.com/resources/guia-direito-consumo-pt-6945251a4171f179340328.pdf"
+source_type = "secondary"
+quote = "Para bens novos, a responsabilidade (garantia legal) estende-se por 3 anos a contar da entrega."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12"
+notes = "One year more than the EU minimum (eu.consumer.legal_guarantee). A defect in the first two years counts as there from the start."
+
+[[fact]]
+id = "pt.language.labels"
+market = "PT"
+claim = "Goods information and labels must be in Portuguese"
+value = "Portuguese"
+unit = "text"
+source_url = "https://www.cuatrecasas.com/resources/guia-direito-consumo-pt-6945251a4171f179340328.pdf"
+source_type = "secondary"
+quote = "Setores e rotulagem: informação em português"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12"
+notes = "Law firm guide. The base law is DL 238/86; its page did not open. The same guide asks for the electronic complaints book on the site."
+
+[[fact]]
+id = "be.payment.bancontact.2022"
+market = "BE"
+claim = "Bancontact market share in Belgian online payments"
+value = 78
+unit = "percent"
+source_url = "https://ecommercenews.eu/ecommerce-in-europe/ecommerce-belgium/"
+source_type = "secondary"
+quote = "Bancontact had a market share of 78 percent in 2022 in Belgium."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022"
+notes = "Statista retold by Ecommerce News; no newer open figure was found."
+
+[[fact]]
+id = "be.payment.bancontact.fee.stripe"
+market = "BE"
+claim = "Stripe fee for Bancontact, plus 0.25 EUR"
+value = 1.4
+unit = "percent"
+source_url = "https://stripe.com/en-at/pricing/local-payment-methods"
+source_type = "official"
+quote = "1.4% + €0.25per successful charge"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Mollie lists the same price. Klarna in Belgium 2.99% plus 0.35 EUR."
+
+[[fact]]
+id = "be.delivery.bpost.home.2kg.2027"
+market = "BE"
+claim = "bpost 2027 online price for a parcel up to 2 kg to an address in Belgium"
+value = 7.4
+unit = "EUR"
+source_url = "https://blog.iambeezy.app/fr/bpost-vs-mondial-relay-belgique-2026/"
+source_type = "secondary"
+quote = "Jusqu'à 2 kg : bpost 7,40 € en ligne (9,00 € au guichet)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "Blog that checked the bpost 2027 consumer list on 2026-12-28. No contract needed; contract prices are not published."
+
+[[fact]]
+id = "be.delivery.bpost.pickup.2kg.2027"
+market = "BE"
+claim = "bpost 2027 online price for a parcel up to 2 kg to a pick-up point or locker"
+value = 5.6
+unit = "EUR"
+source_url = "https://blog.iambeezy.app/fr/bpost-vs-mondial-relay-belgique-2026/"
+source_type = "secondary"
+quote = "dans sa grille 2027 pour les particuliers, bpost facture 5,60 € pour 0 à 2 kg vers un point d'enlèvement"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "As be.delivery.bpost.home.2kg.2027."
+
+[[fact]]
+id = "be.delivery.mondialrelay.1kg"
+market = "BE"
+claim = "Mondial Relay, 1 kg to a locker or shop in Belgium"
+value = 4.3
+unit = "EUR"
+source_url = "https://blog.iambeezy.app/fr/bpost-vs-mondial-relay-belgique-2026/"
+source_type = "secondary"
+quote = "Jusqu'à 1 kg | 5,60 € | 4,30 €"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "The cheapest open price found in Belgium."
+
+[[fact]]
+id = "be.delivery.home.2kg.dpd.2025"
+market = "BE"
+claim = "DPD list price for a 2 kg parcel to a home in Belgium, 2025"
+value = 11.43
+unit = "EUR"
+source_url = "https://bipt.be/operators/postal/observatory/price/parcel-up-to-2-kg"
+source_type = "government"
+quote = "DPD | 11.43"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Regulator BIPT, price without a contract: PostNL 9.60, GLS 11.10, bpost economy 11.60."
+
+[[fact]]
+id = "be.shop.two_delivery_options"
+market = "BE"
+claim = "An online shop selling in Belgium must offer at least two delivery options"
+value = 2
+unit = "options"
+source_url = "https://www.kvk.nl/en/international/e-commerce-in-belgium"
+source_type = "government"
+quote = "Online shops in Belgium are also required to offer 2 delivery options."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "Dutch Chamber of Commerce. For instance home and pick-up point."
+
+[[fact]]
+id = "be.language.labels"
+market = "BE"
+claim = "Product labels in Belgium must be in the language of the region where you sell"
+value = "language of the region"
+unit = "text"
+source_url = "https://www.kvk.nl/en/international/e-commerce-in-belgium"
+source_type = "government"
+quote = "The language depends on the region where you sell products."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "Dutch in Flanders, French in Wallonia, both in Brussels, German in the east. A shop for Flanders alone may use Dutch."
+
+[[fact]]
+id = "be.packaging.threshold.end"
+market = "BE"
+claim = "The Belgian 300 kg packaging limit for small sellers no longer applies under the EU packaging regulation"
+value = "300 kg limit gone"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-belgien"
+source_type = "official"
+quote = "die bisherige 300-kg-Schwelle, die nach Angaben von Fost Plus und Valipac infolge der PPWR nicht mehr anwendbar ist"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Older pages, the Dutch Chamber of Commerce among them, still say nothing is due under 300 kg. Registration runs through Fost Plus (household) or Valipac from 2027. EU firms under one tonne need no representative (eu.packaging.authorised_rep.suspension); others do."
+
+[[fact]]
+id = "be.season.winter_sales.2027"
+market = "BE"
+claim = "Belgian winter sales 2027"
+value = "2027-01-02 to 2027-01-31"
+unit = "date"
+source_url = "https://www.brussels.be/sales"
+source_type = "government"
+quote = "The 2027 winter sales take place from 2 to 31 January."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The word sales is reserved for the two periods."
+
+[[fact]]
+id = "be.season.summer_sales.2027"
+market = "BE"
+claim = "Belgian summer sales 2027"
+value = "2027-07-01 to 2027-07-31"
+unit = "date"
+source_url = "https://lexpress-franchise.com/fr-be/actualites/soldes-hiver-2027-belgique-dates/"
+source_type = "secondary"
+quote = "jeudi 1er juillet 2027"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Ends samedi 31 juillet 2027. In May 2026 the Council of State annulled three fines for sales outside the periods; the law still stands and a bill to end it is pending."
+
+[[fact]]
+id = "be.season.waiting_period"
+market = "BE"
+claim = "Before each sales period, price cuts on clothes, shoes and leather goods may not be announced"
+value = "waiting period"
+unit = "text"
+source_url = "https://www.brussels.be/sales"
+source_type = "government"
+quote = "During this waiting period, it is legally prohibited by law to have sales in the clothing, footwear and leather sector."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For winter 2 December to 1 January, one month in summer. Fashion only; Black Friday ends before it."
+
+[[fact]]
+id = "be.digital_tax.bill"
+market = "BE"
+claim = "A bill for a 3% digital services tax from 2027 sits in the Belgian parliament"
+value = 3
+unit = "percent"
+source_url = "https://regfollower.com/belgium-lower-house-reviews-legislation-for-digital-services-tax/"
+source_type = "secondary"
+quote = "3% digital services tax on major tech companies"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-23"
+notes = "Bill 56K1491001 of 2026-04-17, start named 1 January 2027, not found adopted. If it passes, expect Meta and Google to add a country fee as in France."
+
+[[fact]]
+id = "se.payment.swish.top.2026"
+market = "SE"
+claim = "Swish is the payment method Swedes used most in their last online purchase"
+value = "Swish ahead of card and invoice"
+unit = "text"
+source_url = "https://www.postnord.com/insights/sweden/sweden-spring-2026/swedish-payment-and-checkout-behavior-spring-2026/"
+source_type = "official"
+quote = "Swish has now surpassed both credit cards and invoices as the most popular and used payment method"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "PostNord spring 2026; its report shows Swish at 25% of last purchases, 20% a year before."
+
+[[fact]]
+id = "se.payment.swish.fee.stripe"
+market = "SE"
+claim = "Stripe fee for Swish, plus 0.30 EUR, capped at 0.70 EUR"
+value = 1
+unit = "percent"
+source_url = "https://stripe.com/en-at/pricing/local-payment-methods"
+source_type = "official"
+quote = "1% + €0.30per successful charge"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Swish needs SEK and a gateway account; direct bank Swish asks for a Swedish bank."
+
+[[fact]]
+id = "se.payment.klarna.fee.stripe"
+market = "SE"
+claim = "Stripe fee for Klarna in the Nordics, plus 0.40 EUR"
+value = 2.99
+unit = "percent"
+source_url = "https://stripe.com/en-at/pricing/local-payment-methods"
+source_type = "official"
+quote = "2.99% + €0.40"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "se.delivery.dhl.1kg"
+market = "SE"
+claim = "DHL parcel up to 1 kg inside Sweden, public price"
+value = 73
+unit = "SEK"
+source_url = "https://www.dhl.com/se-sv/home/frakt/skicka-paket-nu-inom-sverige-och-eu/priser-och-leveranstider.html"
+source_type = "official"
+quote = "Vikt upp till 1 kg | 73 kr"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For private senders paying by card; 99 kr to 2 kg; 1 to 3 working days. VAT status not stated. Business prices need a contract."
+
+[[fact]]
+id = "se.delivery.bring.pickup.1kg"
+market = "SE"
+claim = "Bring list price, 1 kg to a pick-up point in Sweden, contract client before discount"
+value = 196
+unit = "SEK"
+source_url = "https://www.bring.se/nyapriser/Prislista-paket-till-privatpersoner_01072026.pdf"
+source_type = "official"
+quote = "PickUp Parcel | 196"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-01"
+notes = "Before VAT and fuel. Home delivery 286. Real contracts are far lower (know-how)."
+
+[[fact]]
+id = "se.delivery.locker_second.2026"
+market = "SE"
+claim = "Parcel lockers passed service points as the second most preferred delivery in Sweden"
+value = "lockers second"
+unit = "text"
+source_url = "https://www.postnord.com/siteassets/PDF/PN_E-commerce_Spring_2026.pdf"
+source_type = "official"
+quote = "Parcel locker has grown in popularity and has overtaken service point as the second most preferred delivery method."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Home delivery stays first."
+
+[[fact]]
+id = "cdon.commission.default"
+market = "SE"
+claim = "CDON commission, default rate"
+value = 12
+unit = "percent"
+source_url = "https://e-tailize.com/integrations/selling-on-cdon/"
+source_type = "vendor"
+quote = "The default rate is 12%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Integration vendor citing the CDON help centre. Furniture 10%, media 8%, computers 4%. Charged on the price with VAT."
+
+[[fact]]
+id = "cdon.subscription"
+market = "SE"
+claim = "CDON monthly subscription"
+value = 449
+unit = "SEK/month"
+source_url = "https://e-tailize.com/integrations/selling-on-cdon/"
+source_type = "vendor"
+quote = "449 SEK | Invoiced per quarter, the same for any number of countries."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "CDON's own help page still showed 299 SEK in an undated copy. Budget the higher one."
+
+[[fact]]
+id = "cdon.seller.eu_stock"
+market = "SE"
+claim = "CDON takes only firms with their business and warehouse in the EU"
+value = "EU business and EU warehouse"
+unit = "text"
+source_url = "https://e-tailize.com/integrations/selling-on-cdon/"
+source_type = "vendor"
+quote = "Your business and your warehouse have to be in the EU, and CDON must be able to verify your online presence."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "CDON's own guideline page: 10 working days delivery at most, orders not marked sent within 7 days are cancelled."
+
+[[fact]]
+id = "fyndiq.commission"
+market = "SE"
+claim = "Fyndiq selling fee"
+value = 12.5
+unit = "percent"
+source_url = "https://e-tailize.com/integrations/selling-on-fyndiq/"
+source_type = "vendor"
+quote = "12.5% of the price excluding VAT"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "Plus 10 SEK for each product sold and 449 SEK a month before VAT."
+
+[[fact]]
+id = "fyndiq.fee.per_item"
+market = "SE"
+claim = "Fyndiq fee for each product sold"
+value = 10
+unit = "SEK"
+source_url = "https://e-tailize.com/integrations/selling-on-fyndiq/"
+source_type = "vendor"
+quote = "10 SEK, 8 DKK, 1 EUR or 10 NOK per product sold"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "Also kept after a cancellation or return, so cheap goods lose."
+
+[[fact]]
+id = "fyndiq.seller.eu_vat"
+market = "SE"
+claim = "Fyndiq asks foreign sellers for a firm registered for VAT in the EU"
+value = "EU VAT registration"
+unit = "text"
+source_url = "https://e-tailize.com/integrations/selling-on-fyndiq/"
+source_type = "vendor"
+quote = "with a company registered for VAT in the EU"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "Stock in the EU or imported there first, 20 working days at most."
+
+[[fact]]
+id = "fyndiq.new_sellers.pause"
+market = "SE"
+claim = "Fyndiq had paused new sellers in December 2026"
+value = "paused"
+unit = "text"
+source_url = "https://e-tailize.com/integrations/selling-on-fyndiq/"
+source_type = "vendor"
+quote = "a temporary pause for new sellers"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "Check its seller page before you plan on it."
+
+[[fact]]
+id = "se.packaging.no_micro_exempt"
+market = "SE"
+claim = "Sweden gives micro firms no general exemption from packaging producer duties"
+value = "no exemption"
+unit = "text"
+source_url = "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/eu-forordningen-om-forpackningar-ppwr/mikroforetag/"
+source_type = "government"
+quote = "innehåller inte något generellt undantag från skyldigheter att ta producentansvar för mikroföretag."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Register with Naturvardsverket and join an approved producer organisation. EU firms under one tonne in the country need no representative until 2032."
+
+[[fact]]
+id = "se.packaging.supervision_fee"
+market = "SE"
+claim = "Yearly Swedish supervision fee for a packaging producer"
+value = 1250
+unit = "SEK/year"
+source_url = "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/eu-forordningen-om-forpackningar-ppwr/mikroforetag/"
+source_type = "government"
+quote = "Tillsynsavgiften är 1 250 kronor per producent och kalenderår."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Not charged under one tonne of packaging a year. The producer organisation charges its own fee on top."
+
+[[fact]]
+id = "affari.dropship.fee"
+market = "SE"
+claim = "Affari of Sweden (home decor wholesaler) adds a handling fee to every dropship order"
+value = 20
+unit = "percent"
+source_url = "https://b2b.affariofsweden.com/bli-aterforsaljare"
+source_type = "official"
+quote = "På alla dropship ordrar tillkommer för närvarande en avgift på 20% av ordervärdet för att täcka hantering."
+accessed = 2026-12-30
+confidence = "high"
+notes = "On the wholesale order value; shipping 79 SEK up to 699 SEK. First order from a new customer 5,000 SEK. The dealer discount is not public."
+
+[[fact]]
+id = "affari.dropship.area"
+market = "SE"
+claim = "Affari of Sweden dropships only inside Sweden"
+value = "Sweden only"
+unit = "text"
+source_url = "https://b2b.affariofsweden.com/bli-aterforsaljare"
+source_type = "official"
+quote = "I dagsläget erbjuder vi endast dropshipping inom Sverige."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "cz.payment.cod_share.2026"
+market = "CZ"
+claim = "Czech online buyers who still choose cash on delivery"
+value = 18
+unit = "percent"
+source_url = "https://www.mediaguru.cz/kuryra-nahradila-plechova-skrin-dobirka-tim-prisla-o-svou-posledni-vyhodu"
+source_type = "secondary"
+quote = "stále ji volí přibližně 18 % zákazníků"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+notes = "Data of the payment firm Skip Pay, column by its sales director, no sample; the share is falling. ECDB still counts cash on delivery as the method most shops offer."
+
+[[fact]]
+id = "cz.cod.uncollected.vif.2026"
+market = "CZ"
+claim = "Cash on delivery orders left uncollected at the Czech shop VIF before it dropped the method"
+value = 20
+unit = "percent"
+source_url = "https://www.mediaguru.cz/kuryra-nahradila-plechova-skrin-dobirka-tim-prisla-o-svou-posledni-vyhodu"
+source_type = "secondary"
+quote = "20 % dobírkových objednávek končilo nevyzvednutých"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+notes = "One shop, the upper end."
+
+[[fact]]
+id = "cz.delivery.box_share.2026"
+market = "CZ"
+claim = "Parcels of regular Czech online buyers that go to a box or pick-up point"
+value = 76
+unit = "percent"
+source_url = "https://www.mediaguru.cz/kuryra-nahradila-plechova-skrin-dobirka-tim-prisla-o-svou-posledni-vyhodu"
+source_type = "secondary"
+quote = "Do boxů nebo výdejních míst dnes míří 76 % balíků pravidelných online zákazníků"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+notes = "A shop without Zasilkovna, PPL or Balikovna boxes loses most buyers."
+
+[[fact]]
+id = "cz.cod.refused.alza.2023"
+market = "CZ"
+claim = "Cash on delivery orders not taken over at Alza, the largest Czech shop"
+value = 9.1
+unit = "percent"
+source_url = "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-cesi-fandi-dobirkam-dokud-nedojde-na-placeni-235242"
+source_type = "secondary"
+quote = "9,1 procenta"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2023-08-14"
+notes = "Prepaid orders at Alza in the same article: 5.1%. GLS: near 10% for cash plus pick-up point, about 1% prepaid."
+
+[[fact]]
+id = "cz.cod.refused.dpd.2023"
+market = "CZ"
+claim = "Cash on delivery parcels not taken over at DPD Czechia, first half of 2023"
+value = 7.5
+unit = "percent"
+source_url = "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-cesi-fandi-dobirkam-dokud-nedojde-na-placeni-235242"
+source_type = "secondary"
+quote = "asi 7,5 procenta zásilek na dobírku"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2023-08-14"
+notes = "2.5 points more than a year before."
+
+[[fact]]
+id = "cz.delivery.ppl.pickup.2kg"
+market = "CZ"
+claim = "PPL price list, up to 2 kg to a ParcelShop or ParcelBox"
+value = 68
+unit = "CZK"
+source_url = "https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_cenik_platny_do_30_6_2026_b7a57af7b7.pdf"
+source_type = "official"
+quote = "2 kg 68,-"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-01"
+notes = "Before VAT, the monthly fuel surcharge and 1.10 CZK toll a kilogram. Box only, 50 x 40 x 38 cm: 54. The file name says valid to 30 June 2026 though the July link leads to it; the text says valid from 2026-06-01."
+
+[[fact]]
+id = "cz.delivery.ppl.home.2kg"
+market = "CZ"
+claim = "PPL price list, up to 2 kg to a private address"
+value = 189
+unit = "CZK"
+source_url = "https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_cenik_platny_do_30_6_2026_b7a57af7b7.pdf"
+source_type = "official"
+quote = "2 kg 189,-"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-01"
+notes = "Before VAT, fuel and toll. Nearly three times the pick-up price: sell pick-up first."
+
+[[fact]]
+id = "cz.cod.fee.ppl"
+market = "CZ"
+claim = "PPL fee for cash on delivery up to 1,000 CZK"
+value = 46
+unit = "CZK"
+source_url = "https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_cenik_platny_do_30_6_2026_b7a57af7b7.pdf"
+source_type = "official"
+quote = "1 000,- 46,-"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-01"
+notes = "Before VAT; 1.4% more if the buyer pays by card."
+
+[[fact]]
+id = "cz.delivery.fuel_surcharge.packeta.2026-12"
+market = "CZ"
+claim = "Zasilkovna road fuel surcharge from 1 December 2026"
+value = 19
+unit = "percent"
+source_url = "https://www.zasilkovna.cz/ceniky-a-priplatky"
+source_type = "official"
+quote = "Palivový příplatek pro silniční přepravu platný od 1.12.2026: 19%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+notes = "On top of the list price; add 1.10 CZK toll a kilogram. Its base prices for shops did not open."
+
+[[fact]]
+id = "cz.delivery.packeta.c2c.pickup"
+market = "CZ"
+claim = "Packeta price between private persons, pick-up point or Z-BOX in Czechia, with VAT"
+value = 89
+unit = "CZK"
+source_url = "https://www.packeta.com/price-list"
+source_type = "official"
+quote = "Pick-up point / Z-BOX | Czechia | 89 CZK"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-01"
+notes = "Not the shop price. Cash on delivery 26 CZK more."
+
+[[fact]]
+id = "kaufland.cz.basic.monthly"
+market = "CZ"
+claim = "Kaufland.cz Basic plan"
+value = 990
+unit = "CZK/month"
+source_url = "https://www.kauflandglobalmarketplace.com/en/conditions/"
+source_type = "official"
+quote = "€39.95 | 990 Kč"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus VAT. Plus plan 1,500 CZK."
+
+[[fact]]
+id = "kaufland.cz.commission.kitchen"
+market = "CZ"
+claim = "Kaufland.cz commission for kitchen and household, clothes, bags, shoes and pet supplies"
+value = 14
+unit = "percent"
+source_url = "https://www.kauflandglobalmarketplace.com/en/conditions/"
+source_type = "official"
+quote = "Mattresses, Kitchen & Household, Clothing, Bags & Accessories, Footwear, Pet Supplies, Camping, Fitness, SUP | 14%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On the gross price with delivery, plus VAT. Furniture, home, toys, sport and small appliances 13%, electronics 7%, jewellery 16%."
+
+[[fact]]
+id = "allegro.cz.commission.home.max"
+market = "CZ"
+claim = "Allegro.cz commission for home and garden, top of the range"
+value = 11
+unit = "percent"
+source_url = "https://help.allegro.com/fees/cs?marketplaceId=allegro-cz"
+source_type = "official"
+quote = "Dům a zahrada | 4,5% - 11%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Before VAT. Fashion up to 11.5%, beauty 8 to 10%, health 6 to 13%, electronics 2.5 to 8%, children 5 to 11.5%. No listing fee; subscription from 199.19 CZK a month is optional. Non-EEA firms: allegro.non_eea.open."
+
+[[fact]]
+id = "cz.payment.gopay.fee"
+market = "CZ"
+claim = "GoPay fee for cards and bank transfers, no fixed part"
+value = 0.95
+unit = "percent"
+source_url = "https://quasa.io/cs/media/gopay-nebo-comgate-desetina-procenta-neni-cely-ucet-e-shopu"
+source_type = "secondary"
+quote = "sazbu 0,95 % bez pevné částky za karetní platbu, online převod i QR platbu"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10-10"
+notes = "Blog of 2026-10-10 citing the GoPay list; 80 CZK a month under 50,000 CZK turnover, chargeback 990 CZK."
+
+[[fact]]
+id = "cz.language.duty"
+market = "CZ"
+claim = "Written information for the buyer must be in Czech"
+value = "Czech"
+unit = "text"
+source_url = "https://www.kurzy.cz/zakony/634-1992-zakon-o-ochrane-spotrebitele/paragraf-11/"
+source_type = "secondary"
+quote = "byly poskytnuty v českém jazyce."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Act 634/1992, section 11: product information, care and safety, complaints. Copy of the law, version of 2023-11-01."
+
+[[fact]]
+id = "cz.packaging.representative"
+market = "CZ"
+claim = "A foreign shop that sells to Czech buyers needs a representative for packaging duties"
+value = "representative in Czechia"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-tschechien"
+source_type = "official"
+quote = "ein bevollmächtigter Vertreter für die erweiterte Herstellerverantwortung in Tschechien zu bestellen"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Austrian Economic Chamber; practice through EKO-KOM still open. EU firms under one tonne are freed (eu.packaging.authorised_rep.suspension). No page read confirms that the old Czech 300 kg and 25 million CZK limit survived August 2026."
+
+[[fact]]
+id = "diamondi.dropship.margin"
+market = "CZ"
+claim = "Diamondi (diamond painting kits, Czechia): starting dropship margin off its own shop price"
+value = 26
+unit = "percent"
+source_url = "https://www.diamantove-malovani.cz/velkoobchodni-spoluprace/"
+source_type = "official"
+quote = "Začínáte na provizi 26% z ceny produktu, která je na našem e-shopu."
+accessed = 2026-12-30
+confidence = "high"
+notes = "4 points more with a monthly commitment. XML feed; ships straight to the buyer after payment. Goods share 0.74: too thin for paid ads."
+
+[[fact]]
+id = "diamondi.stock.discount"
+market = "CZ"
+claim = "Diamondi: discount when you buy stock"
+value = 30
+unit = "percent"
+source_url = "https://www.diamantove-malovani.cz/velkoobchodni-spoluprace/"
+source_type = "official"
+quote = "Vaší výhodou je základní sleva na nákup ve výši 30% z cen uvedených na našem e-shopu."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Minimum order 5,000 CZK."
+
+[[gap]]
+question = "Romania: refusal rate of cash on delivery parcels from a courier or a platform"
+tried = "Cargus and Visa survey, MerchantPro, Packeta, Semafor, capital.ro: only a return rate of 11% for cash orders (ro.cod.return.2025). Sameday, FAN Courier publish none."
+
+[[gap]]
+question = "eMAG: may a company from outside the EU sell, and is dropshipping allowed"
+tried = "The eMAG info centre pages open show neither; the page 'I want to be a partner' refused the fetch. An operator guide says foreign firms are taken. Ask eMAG in writing."
+
+[[gap]]
+question = "Skroutz: commission percentages and whether a shop outside Greece may join"
+tried = "The price page keeps the rates in an XLS that did not download; help pages list only the plan fee and the identity check."
+
+[[gap]]
+question = "Greece: courier contract price for a small shop and BOX NOW locker price"
+tried = "ACS shows counter prices only; bestprice.gr and eurosender pages name no BOX NOW price; the BOX NOW price sits behind its offer form."
+
+[[gap]]
+question = "Portugal: CTT or DPD contract price, 1 kg to a home, and the CTT cash on delivery fee"
+tried = "CTT price sheets were not found open; DHL Portugal publishes business to business only, with cash on delivery at 5% and 4.50 EUR minimum."
+
+[[gap]]
+question = "Sweden: PostNord MyPack Collect or Instabox contract price"
+tried = "The PostNord 2027 price PDFs hold no readable text; the state framework list has only home and pickup at 223.60 SEK."
+
+[[gap]]
+question = "Belgium: bpost and DPD business contract price"
+tried = "bpost business tariff PDFs point to a page whose prices load by script."
+
+[[gap]]
+question = "Czechia: Packeta price for shops, and whether the 300 kg and 25 million CZK packaging exemption is still valid in 2027"
+tried = "zasilkovna.cz links to a price file that did not open; EKO-KOM guides of August 2026 do not mention the limit."
+
+[[gap]]
+question = "Google Shopping click price for each of the six countries"
+tried = "smec publishes one European median (google.shopping.cpc.eu.2026); country values sit in a dashboard that cannot be read."
+
+[[gap]]
+question = "Published store conversion rate for RO, GR, PT, BE, CZ"
+tried = "ECDB report lists only Sweden of the six; the country pages lock the figure, so the estimates here come from add-to-cart and abandonment."
+
+[[gap]]
+question = "Belgium and Portugal: a local wholesaler with a public dropship discount"
+tried = "Several searches in Dutch, French and Portuguese; guides say purely Belgian dropship suppliers are rare. Use the EU and Dutch suppliers of data/suppliers.toml."
+
+[[gap]]
+question = "Language duty by law for shops in Romania, Greece and Sweden"
+tried = "The Romanian order PDF has no language rule, the Greek law page is behind a paywall, the Swedish agency page was not found. Treat the local language as required (know-how)."
+
+[[gap]]
+question = "Greece: law text for the sales periods and date of summer sales 2027"
+tried = "Press gives the winter dates only; the trade body page gives 13 July to 31 August for 2026."
+
+[[gap]]
+question = "Sellers from Belgium on bol: commission table"
+tried = "Not repeated here: bol facts in the repo cover Belgium as well; the table is a download."

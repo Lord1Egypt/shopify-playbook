@@ -1514,6 +1514,17 @@ campaign_name = "As on the platform"
 ad_platform = "Platform and account name"
 daily_budget = "With currency"
 test_days = "Days"
+ships_to = "Countries the shop delivers to"
+who_ships = "One true sentence: \"We pack every order ourselves\" or \"Our partner <name> in <city> packs and ships for us\""
+returns_url = "Address of the returns policy"
+governing_law = "For example \"Dutch law applies\", from the lawyer"
+founder_or_team = "Real name or names, with consent"
+start_year = "Year"
+city = "Real place of work, no virtual office"
+real_reason = "The true reason in the founder's words"
+what_we_sell = "Goods and for whom"
+own_check = "What is really done with a sample, for example \"we use it for two weeks and weigh it\""
+who_answers = "Name or role of the person who answers"
 planned_spend = "What the test is expected to spend, for example three times the break-even cost"
 max_spend = "Hard cap with currency, tax and fees included"
 stop_rule = "Number that stops it early"
@@ -1643,3 +1654,51 @@ use = "Dealer application in German"
 placeholders = ["brand_name", "decision_date", "legal_name", "niche", "quoted_price", "retail_price", "sales_country", "sample_qty", "sent_date", "store_url", "support_language", "target_price", "volume_goal", "volume_period"]
 facts = ["eu.rpm.hardcore", "dropxl.discount.typical", "hatoch.requirements", "whitelotus.dropship.margin"]
 check_before_use = ["Registration and VAT id attached", "`unit DE dealer_dropship --set model.goods_share=..` run with the offered price"]
+
+[[template]]
+id = "policies.terms.en"
+file = "policies/terms.en.md"
+language = "en"
+market = ["GB", "US", "AU", "CA", "IE"]
+use = "Terms of sale, about page and footer (draft for review)"
+placeholders = [
+  "city", "founder_or_team", "governing_law", "last_updated", "legal_address", "legal_name", "own_check", "payment_methods", "real_reason", "refund_days", "registration_number", "reply_hours", "returns_url", "ship_from_country", "ships_to", "start_year", "store_name", "support_email", "support_phone", "vat_id", "what_we_sell", "who_answers", "who_ships",
+]
+facts = ["gshop.shopify.policies", "gshop.trust.about", "gshop.misrep.fulfilment_source"]
+check_before_use = ["every sentence is true for this shop", "a local professional has read it", "same names and numbers as in the contact policy and the Google and Meta accounts"]
+
+[[template]]
+id = "policies.terms.de"
+file = "policies/terms.de.md"
+language = "de"
+market = ["DE", "AT"]
+use = "Terms of sale, about page and footer (draft for review)"
+placeholders = [
+  "city", "founder_or_team", "governing_law", "last_updated", "legal_address", "legal_name", "own_check", "payment_methods", "real_reason", "refund_days", "registration_number", "reply_hours", "returns_url", "ship_from_country", "ships_to", "start_year", "store_name", "support_email", "support_phone", "vat_id", "what_we_sell", "who_answers", "who_ships",
+]
+facts = ["gshop.shopify.policies", "gshop.trust.about", "gshop.misrep.fulfilment_source"]
+check_before_use = ["every sentence is true for this shop", "a local professional has read it", "same names and numbers as in the contact policy and the Google and Meta accounts"]
+
+[[template]]
+id = "policies.terms.nl"
+file = "policies/terms.nl.md"
+language = "nl"
+market = ["NL", "BE"]
+use = "Terms of sale, about page and footer (draft for review)"
+placeholders = [
+  "city", "founder_or_team", "governing_law", "last_updated", "legal_address", "legal_name", "own_check", "payment_methods", "real_reason", "refund_days", "registration_number", "reply_hours", "returns_url", "ship_from_country", "ships_to", "start_year", "store_name", "support_email", "support_phone", "vat_id", "what_we_sell", "who_answers", "who_ships",
+]
+facts = ["gshop.shopify.policies", "gshop.trust.about", "gshop.misrep.fulfilment_source"]
+check_before_use = ["every sentence is true for this shop", "a local professional has read it", "same names and numbers as in the contact policy and the Google and Meta accounts"]
+
+[[template]]
+id = "policies.terms.ar"
+file = "policies/terms.ar.md"
+language = "ar"
+market = ["EG", "SA", "AE", "KW", "QA", "OM", "BH", "JO"]
+use = "Terms of sale, about page and footer (draft for review)"
+placeholders = [
+  "city", "founder_or_team", "governing_law", "last_updated", "legal_address", "legal_name", "own_check", "payment_methods", "real_reason", "refund_days", "registration_number", "reply_hours", "returns_url", "ship_from_country", "ships_to", "start_year", "store_name", "support_email", "support_phone", "vat_id", "what_we_sell", "who_answers", "who_ships",
+]
+facts = ["gshop.shopify.policies", "gshop.trust.about", "gshop.misrep.fulfilment_source"]
+check_before_use = ["every sentence is true for this shop", "a local professional has read it", "same names and numbers as in the contact policy and the Google and Meta accounts"]

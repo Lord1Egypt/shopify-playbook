@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import ROOT, adtest, listings, scenario
 
-EU = ["DE", "FR", "IT", "ES", "NL", "PL"]
+EU = ["DE", "FR", "IT", "ES", "NL", "PL", "RO", "GR", "PT", "BE", "SE", "CZ"]
 ELSEWHERE = {"amazon_sa": "SA", "amazon_ae": "AE", "amazon_eg": "EG", "amazon_tr": "TR"}      # marketplaces that sell in one country only
 CAPS = {"salla": ("withdrawals stop at 5,000 SAR a day (F:salla.payout.daily-cap.sa), and VAT invoices need the Pro plan (F:salla.pro.annual.sa)", 40_000)}
 KNOWN = {"EG", "TR", "SA", "AE"}
@@ -17,9 +17,9 @@ ORDER = {"start with limits": 0, "measure first": 1, "bounded test only": 2, "do
          "too little capital": 4, "no margin": 5}
 LAST = {"digital", "high_ticket"}      # ranked after the rest: their inputs are the weakest in the repo
 LANGUAGE = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "NG": "en", "ZA": "en", "PH": "en", "IN": "en", "DE": "de", "FR": "fr", "IT": "it", "ES": "es", "MX": "es", "BR": "pt",
-            "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id", "VN": "vi", "TH": "th", "MY": "ms", "CO": "es", "CL": "es", "KE": "en"}         # the rest of the markets: ar
+            "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id", "VN": "vi", "TH": "th", "MY": "ms", "CO": "es", "CL": "es", "KE": "en", "BD": "bn", "RO": "ro", "GR": "el", "PT": "pt", "BE": "nl", "SE": "sv", "CZ": "cs"}         # the rest of the markets: ar
 MEASURE = {"cpm": "the price of 1,000 ad views (20 USD of ads to a page that sells nothing yet, or Meta's own estimate in the ad set)",
-           "google_click": "the click price (Keyword Planner, or 20 USD of clicks)",
+           "google_click": "the click price in USD (Keyword Planner, or 20 USD of clicks), as `market.google_click_usd`",
            "cod_refuse": "the share of cash parcels refused (ask the carrier for its rate in this category, in writing)",
            "local_delivery": "the delivery price (a carrier's or the marketplace's written tariff for your weight)",
            "goods_share": "a written price from a brand or wholesaler for the exact product",
@@ -145,9 +145,12 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     capital = float(intake["capital_usd"])
     ads = intake.get("ad_money", True)
     total = float(intake.get("total_loss_limit_usd") or 0.35 * capital)
-    monthly = min(float(intake.get("monthly_loss_limit_usd", capital * 0.3)), total)
+    monthly = min(float(intake.get("monthly_loss_limit_usd") or capital * 0.3), total)
     company = {x.upper() for x in intake.get("has_company_in", [])}
-    own = dict(intake.get("overrides", {}))        # the owner's own numbers, same keys as `--set`
+    given = dict(intake.get("overrides", {}))        # the owner's own numbers, same keys as `--set`
+    own, per_model = {k: v for k, v in given.items() if not isinstance(v, dict)}, {k: v for k, v in given.items() if isinstance(v, dict)}     # [overrides.dealer_dropship]: that model only
+    if odd := set(per_model) - set(scenario.tables()["models"]):
+        raise ValueError(f"[overrides.{odd.pop()}]: no such model. Models: {', '.join(scenario.tables()['models'])}")
     want = {m.upper() for m in intake.get("markets", [])}
     known = scenario.tables()["markets"]
     cards = {c["id"]: c for c in _toml("data/countries.toml")["country"]}
@@ -163,12 +166,15 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         blocked[f"market {m}"] = f"no parameters in data/model/markets.toml: this is missing data, not a verdict. Read `show {m}`, add the numbers it lists as unknown, then rerun"
     for path in _toml("data/model/paths.toml")["path"]:
         r, simulated = routes[path["route"]], path["evidence"] == "simulated"
+        base = home
         if r["residence"] != (home if home in KNOWN else "other"):
-            continue
+            base = next((c for c in sorted(company - {home}) if r["residence"] == "other" and c in r.get("home_in", []) and c not in KNOWN), None)      # through the owner's company abroad
+            if base is None:
+                continue
         if r.get("person_only") and home in company:
             blocked[r["id"]] = "only for a person without a company"
             continue
-        if home not in r.get("home_in", [home]):
+        if base not in r.get("home_in", [base]):
             continue
         if simulated and not ads:
             blocked[r["id"]] = "needs ad money, and the owner has none"
@@ -185,13 +191,13 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
             blocked[r["id"]] = f"{money:.0f} USD is under the smallest simulated budget of {budgets[0]}"
             continue
         stop = min(0.35 * bet, monthly / OVERRUN, total / (4 if money >= 25_000 else 1) / (OVERRUN if intake.get("total_loss_limit_usd") else 1))
-        for market in expand(r["sells_to"], home):
+        for market in expand(r["sells_to"], base):
             if want and market not in want:
                 continue
             for model in path["models"]:
                 if model in refuse:
                     continue
-                ov = {"common.fx_loss": r["fx_loss_pct"] / 100, **own}
+                ov = {"common.fx_loss": r["fx_loss_pct"] / 100, **own, **per_model.get(model, {})}
                 if intake.get("vat_registered") is False and market == home:       # under the limit: no VAT leaves the price, and none on costs comes back
                     ov["market.vat"] = 0.0
                 try:
@@ -211,6 +217,8 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                             "beat_share": round(c.beat_share, 3), "figures_from": f"results/feasibility.csv, row of {tier} USD with a stop at 35%", "ad_channel": scenario.tables()["models"][model]["channel"], "unsourced_inputs": f["unsourced_inputs"].split(), "first_test": first_test(c, stop)}
                 else:
                     row |= {"verdict": "listing test", "first_test": listings.first_test(c.order.price, c.order.goods + c.order.inbound, home, money)}
+                if base != home:
+                    row["through_company_in"] = f"{base}: that company is the seller. Its owner lives in {home}: have the bank, the payment provider and a tax adviser in both countries confirm it in writing first"
                 rows.append(row | {"fx_loss_pct": r["fx_loss_pct"], "_route": r, "_override": ov})
     best: dict[tuple, dict] = {}
     for x in rows:      # the same market and model can be reached by several routes: keep the one that leaves most money
@@ -222,10 +230,12 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         near = sorted((x for x in sims if ORDER[x["verdict"]] <= 3 and x["first_test"]["products_affordable_now"] >= 1),
                       key=lambda x: (ORDER[x["verdict"]], x["model"] in LAST, x["p_loss_1y"], -x["beat_share"]))[:max(12, top)]
         if near and _verdicts(near, 1200, float(intake.get("ads_per_day_usd") or "inf")):
-            sims = [x for x in sims if x in near or ORDER[x["verdict"]] > 2]       # everything shown was simulated with the owner's own figures
+            sims = [x for x in sims if x in near or ORDER[x["verdict"]] > 2 or x["first_test"]["products_affordable_now"] < 1]       # everything shown was simulated with the owner's own figures
     for x in sims:
         if ORDER[x["verdict"]] > 2:
             blocked.setdefault(f"{x['model']} {x['verdict']}", []).append(x["market"])
+        elif x["first_test"]["breakeven_cpa"] <= 0:
+            blocked.setdefault(f"{x['model']}: loses money on every order before any ad, with these numbers", []).append(x["market"])
         elif x["first_test"]["products_affordable_now"] < 1:
             blocked.setdefault(f"{x['model']}: one product test is over the stop", []).append(x["market"])
     good = sorted((x for x in sims if ORDER[x["verdict"]] <= 2 and x["first_test"]["products_affordable_now"] >= 1),
@@ -240,7 +250,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         ov = x.pop("_override", None) or {}
         if x in good:
             f = x["first_test"]
-            f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"a winner so far from {k['min_orders_to_scale']}, raise only from 10 orders"
+            f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"a winner so far from {k['min_orders_to_scale']}, raise by 30% while the last 7 days cost 70% of break-even or less"
                                     for k in adtest.table(f["breakeven_cpa"], f["median_new_store_cpa"], multiples=(1, 2, 3, 5))]
             x["product_must"] = product_bar(x["market"], x["model"], override=ov)
             n = f["products_affordable_now"]
@@ -282,6 +292,11 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         notes.append(f"{', '.join(k for k in own if k.startswith('model.'))} in `overrides` was used for every model below. A goods cost belongs to one product: put the models it does not describe in `exclude_models`")
     if monthly < total and monthly / OVERRUN < 0.35 * (capital / 4 if capital >= 25_000 else capital):
         notes.append(f"The simulated year stops for good at the monthly loss limit ({monthly:.0f} USD, taken with room for bills under way). With a pause to the next month instead, up to {total:.0f} USD can go in the year: both limits are the owner's, so ask which one ends the project")
+    if not intake.get("monthly_loss_limit_usd"):
+        notes.insert(0, f"Nobody gave a monthly loss limit: {monthly:.0f} USD was assumed. It decides which options are open, so ask the owner")
+    used = {r.get("company_in") for r in routes.values()} | {x["through_company_in"][:2] for x in rows if "through_company_in" in x}
+    if idle := sorted(company - {home} - used):
+        notes.append(f"No route here uses the owner's company in {', '.join(idle)}. That is a gap in data/routes.toml, not a verdict: write the route (payments, bank, tax) before relying on this list")
     if goods > 0:
         notes[:0] = goods_papers(str(intake.get("goods_note", "")), sorted(want | {home}))
         notes.insert(0, f"The owner already holds goods worth {goods:.0f} USD: that decision comes first and does not need this list. docs/capital.md, section on goods, then `stock`.")

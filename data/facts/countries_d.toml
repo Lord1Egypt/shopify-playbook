@@ -1,0 +1,2241 @@
+# Facts for new countries, part D: Iraq, Algeria, Tunisia, Libya, Bangladesh (read 2026-12-30)
+
+[[fact]]
+id = "iq.gdp_ppp.2025"
+market = "IQ"
+claim = "GDP per head at purchasing power parity, Iraq, 2025"
+value = 12856.6428441559
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "12856.6428441559"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "shopify.payments.iq.supported"
+market = "IQ"
+claim = "Shopify Payments available to a business in Iraq"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.iq"
+market = "IQ"
+claim = "Stripe account for a business in Iraq"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "paypal.payouts.iq.supported"
+market = "IQ"
+claim = "PayPal Payouts to receivers in Iraq"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "dz.gdp_ppp.2025"
+market = "DZ"
+claim = "GDP per head at purchasing power parity, Algeria, 2025"
+value = 18586.2607479946
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "18586.2607479946"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "shopify.payments.dz.supported"
+market = "DZ"
+claim = "Shopify Payments available to a business in Algeria"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.dz"
+market = "DZ"
+claim = "Stripe account for a business in Algeria"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "paypal.payouts.dz.supported"
+market = "DZ"
+claim = "PayPal Payouts to receivers in Algeria"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "tn.gdp_ppp.2025"
+market = "TN"
+claim = "GDP per head at purchasing power parity, Tunisia, 2025"
+value = 15233.4885842317
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "15233.4885842317"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "shopify.payments.tn.supported"
+market = "TN"
+claim = "Shopify Payments available to a business in Tunisia"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.tn"
+market = "TN"
+claim = "Stripe account for a business in Tunisia"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "paypal.payouts.tn.supported"
+market = "TN"
+claim = "PayPal Payouts to receivers in Tunisia"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "ly.gdp_ppp.2025"
+market = "LY"
+claim = "GDP per head at purchasing power parity, Libya, 2025"
+value = 17246.5927602233
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "17246.5927602233"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "shopify.payments.ly.supported"
+market = "LY"
+claim = "Shopify Payments available to a business in Libya"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.ly"
+market = "LY"
+claim = "Stripe account for a business in Libya"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "paypal.payouts.ly.supported"
+market = "LY"
+claim = "PayPal Payouts to receivers in Libya"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "bd.gdp_ppp.2025"
+market = "BD"
+claim = "GDP per head at purchasing power parity, Bangladesh, 2025"
+value = 10153.7083791829
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "10153.7083791829"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "shopify.payments.bd.supported"
+market = "BD"
+claim = "Shopify Payments available to a business in Bangladesh"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.bd"
+market = "BD"
+claim = "Stripe account for a business in Bangladesh"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "paypal.payouts.bd.supported"
+market = "BD"
+claim = "PayPal Payouts to receivers in Bangladesh"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "fx.usddzd.ref"
+market = "DZ"
+claim = "Algeria: DZD per US dollar, December 2026"
+value = 136.76
+unit = "DZD per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Algeria | Algerian Dinar | DZD | 186.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "186.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement. Official rate. Cash dollars cost about 1.86 times this, see dz.fx.parallel.2026-12-27."
+
+[[fact]]
+id = "fx.usdtnd.ref"
+market = "TN"
+claim = "Tunisia: TND per US dollar, December 2026"
+value = 3.0515
+unit = "TND per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Tunisia | Tunisian Dinar | TND | 4.15"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "4.15 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "fx.usdlyd.ref"
+market = "LY"
+claim = "Libya: LYD per US dollar, December 2026"
+value = 6.4706
+unit = "LYD per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Libya | Libyan Dinar | LYD | 8.80"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "8.80 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement. Official rate. Street dollars cost about 1.6 times this, see ly.fx.parallel.2026-10."
+
+[[fact]]
+id = "fx.usdbdt.ref"
+market = "BD"
+claim = "Bangladesh: BDT per US dollar, December 2026"
+value = 125.0
+unit = "BDT per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Bangladesh | Bangladesh Taka | BDT | 170.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "170.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "fx.usdiqd.market"
+market = "IQ"
+claim = "Iraqi dinar per US dollar on the Baghdad market, 27 December 2026"
+value = 1684
+unit = "IQD per USD"
+source_url = "https://shafaq.com/ar/اقتصـاد/الدولار-يستقر-ببغداد-ويرتفع-في-ربيل-مع-انطلاق-التداولات"
+source_type = "secondary"
+quote = "168,400 دينار عراقي مقابل 100 دولار"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+derived = "168,400 per 100 USD / 100"
+notes = "Market rate at the Kifah and Harthiya exchanges; shops sold at 1,690. The official 2025 rate in data/markets/worldbank.csv is 1,300, so a price converted at the official rate overstates income by 30%. The UK consular table quotes Iraq in USD only."
+
+[[fact]]
+id = "2checkout.restricted.iq"
+market = "IQ"
+claim = "2Checkout does not take sellers in Iraq"
+value = "restricted"
+unit = "text"
+source_url = "https://docs.2checkout.com/get-started/getting-started/help-and-faqs"
+source_type = "official"
+quote = "2Checkout does not accept PSP merchants or businesses (2Sell and 2Subscribe accounts) from several countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Iraq is on the list that follows; so are Algeria, Tunisia and Libya. Bangladesh is not on it."
+
+[[fact]]
+id = "2checkout.restricted.dz"
+market = "DZ"
+claim = "2Checkout does not take sellers in Algeria"
+value = "restricted"
+unit = "text"
+source_url = "https://docs.2checkout.com/get-started/getting-started/help-and-faqs"
+source_type = "official"
+quote = "2Checkout does not accept PSP merchants or businesses (2Sell and 2Subscribe accounts) from several countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Algeria is on the list that follows."
+
+[[fact]]
+id = "iq.tax.sales"
+market = "IQ"
+claim = "Iraq: a sales tax exists only on named items; the page lists no VAT and no general sales tax"
+value = "no general VAT"
+unit = "text"
+source_url = "https://taxsummaries.pwc.com/iraq/corporate/other-taxes"
+source_type = "secondary"
+quote = "15% on travel tickets, 15% on cars, and 20% on mobile recharge cards and internet"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "PwC, last reviewed 24 June 2026. The list also names 300% on alcohol and tobacco and 10% in better hotels and restaurants. Ordinary shop goods are not on it. Income tax still applies."
+
+[[fact]]
+id = "iq.import.duty.uniform"
+market = "IQ"
+claim = "Iraq charges one customs duty rate on imported goods since 1 December 2026"
+value = 5
+unit = "percent"
+source_url = "https://www.gtai.de/de/trade/irak/zoll/irak-zoll-fuenf-prozent-2048474"
+source_type = "government"
+quote = "Der Irak hat die Einfuhrzölle für importierte Waren auf einheitlich 5 Prozent festgesetzt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cabinet decision 677/2026, reported by the German trade agency; a customs statement in the Iraqi business press gives the same rate and date. It replaces the tables of up to 30% enforced from January 2026. Exceptions: 1% on raw materials for industry, 0% on some foods and medicines to 31 December 2026. Protection of local products under law 11/2010 stays."
+
+[[fact]]
+id = "iq.import.parcel.free_limit"
+market = "IQ"
+claim = "Iraq: free limit for duty and tax on imported parcels"
+value = 0
+unit = "USD"
+source_url = "https://zonos.com/docs/guides/de-minimis-values"
+source_type = "vendor"
+quote = "Iraq | IQ | 0 USD | 0 USD"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Zonos table. A parcel guide site names about 50 USD instead, so sources disagree and the customs text was not found. Plan for 5% duty and a clearance fee on every parcel."
+
+[[fact]]
+id = "iq.ship.flat.elryan"
+market = "IQ"
+claim = "Elryan, an Iraqi electronics store, charges the buyer one delivery price in all governorates"
+value = 5000
+unit = "IQD"
+source_url = "https://www.elryan.com/en/faq"
+source_type = "official"
+quote = "The delivery charge is 5,000 IQD for all orders across all governorates in Iraq, with no exceptions."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "About 2.97 USD at the market rate. This is the buyer's price at a large store, not a courier's price to a small seller."
+
+[[fact]]
+id = "iq.ship.interprovince.2026-10"
+market = "IQ"
+claim = "Iraq: delivery fee between provinces after the October 2026 rise"
+value = 8000
+unit = "IQD"
+source_url = "https://shafaq.com/en/society/Iraq-delivery-fees-rise-60-couriers-blame-customs"
+source_type = "secondary"
+quote = "from 5,000 to 8,000 dinars per order"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-31"
+notes = "About 4.75 USD at the market rate. Couriers blame charges at internal checkpoints around Kirkuk, Baghdad and the Kurdistan Region."
+
+[[fact]]
+id = "iq.ship.same_governorate.2023"
+market = "IQ"
+claim = "Iraq: standard courier price inside one governorate, 2023"
+value = 5000
+unit = "IQD"
+source_url = "https://www.kapita.iq/content/issue/last-mile-delivery-iraq-navigating-through-logistics-and-financial-bumps"
+source_type = "secondary"
+quote = "a standard price for shipments of 5,000 IQD per item within the same governorate"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-02-05"
+notes = "Same article: 10,000 IQD from one governorate to another. February 2023; the 2026 press report puts the inter-province price at 8,000."
+
+[[fact]]
+id = "iq.cod.share.2026"
+market = "IQ"
+claim = "Iraq: share of online purchases paid in cash on delivery, an analyst's estimate"
+value = "60-70"
+unit = "percent"
+source_url = "https://shafaq.com/en/society/Iraq-s-e-commerce-boom-fuels-growth-fraud-and-consumer-mistrust"
+source_type = "secondary"
+quote = "60-70% of online purchases still rely on cash on delivery."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-27"
+notes = "Analyst Ali Khalil in Shafaq News, no method. Vendors say more, see iq.cod.share.vendor."
+
+[[fact]]
+id = "iq.cod.share.vendor"
+market = "IQ"
+claim = "Iraq: share of online orders on cash on delivery, vendor claim"
+value = 80
+unit = "percent"
+source_url = "https://www.egrow.com/en/blog/cod-iraq-ecommerce-2026"
+source_type = "vendor"
+quote = "representing over 80% of online orders"
+accessed = 2026-12-30
+confidence = "low"
+notes = "eGrow sells cash-on-delivery software; no source named. YouCan, a store builder, says 85%."
+
+[[fact]]
+id = "iq.cod.rto.vendor"
+market = "IQ"
+claim = "Iraq: parcels refused or returned, vendor claim"
+value = "25-30"
+unit = "percent"
+source_url = "https://www.egrow.com/en/blog/cod-iraq-ecommerce-2026"
+source_type = "vendor"
+quote = "contributing to RTO rates that can reach 25-30% if not proactively managed."
+accessed = 2026-12-30
+confidence = "low"
+notes = "eGrow, no source named. No Iraqi courier publishes a rate."
+
+[[fact]]
+id = "iq.cod.loss.2023"
+market = "IQ"
+claim = "Iraq: loss that social media sellers take from orders sent but not accepted"
+value = "5-20"
+unit = "percent"
+source_url = "https://www.kapita.iq/content/issue/last-mile-delivery-iraq-navigating-through-logistics-and-financial-bumps"
+source_type = "secondary"
+quote = "generated an approximate loss of 5% - 20% depending on the quality of the product."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-02-05"
+notes = "Kapita, a Baghdad business support and research firm. A loss, not a share of parcels."
+
+[[fact]]
+id = "iq.law.ecommerce.license"
+market = "IQ"
+claim = "Iraq: an online merchant needs a licence from the Ministry of Trade before trading"
+value = "licence required"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "لا يجوز للتاجر الإلكتروني ممارسة التجارة الإلكترونية في جمهورية العراق"
+accessed = 2026-12-30
+confidence = "high"
+notes = "E-Commerce Regulation 4 of 2025, article 6, Official Gazette 4818; the sentence goes on: until a licence is obtained. Valid three years. The fee is set by the ministry and is not in the text."
+
+[[fact]]
+id = "iq.law.ecommerce.practice"
+market = "IQ"
+claim = "Iraq: state of the licensing scheme when a law firm described it"
+value = "not yet applied"
+unit = "text"
+source_url = "https://www.mondaq.com/contracts-and-commercial-law/1649696/iraqs-new-e-commerce-regulation"
+source_type = "secondary"
+quote = "the Regulation has not yet been implemented in practice."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Written in 2025. The ministry published a merchant guide in July 2026 that could not be opened, so ask whether the licence platform now takes applications."
+
+[[fact]]
+id = "iq.law.ecommerce.foreign"
+market = "IQ"
+claim = "Iraq: the e-commerce regulation also covers foreign merchants when one side is inside Iraq"
+value = "covered"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "سواء أكان عراقياً أم أجنبياً يمارس التجارة الإلكترونية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Articles 1 and 2 of Regulation 4 of 2025."
+
+[[fact]]
+id = "iq.consumer.return_policy"
+market = "IQ"
+claim = "Iraq: the store must state its exchange and return policy in detail; no general return period is fixed"
+value = "policy required, no fixed days"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "توضيح سياسة الاستبدال والإرجاع بشكل مفصل ودقيق"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 7. The store must also show full name and address, licence number, contact, privacy policy, complaint steps and delivery terms. Article 14 lists goods that cannot be cancelled unless faulty."
+
+[[fact]]
+id = "iq.law.ecommerce.suspension"
+market = "IQ"
+claim = "Iraq: longest suspension of an e-commerce licence"
+value = "up to one year"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "تعليق الإجازة الممنوحة للتاجر الإلكتروني لمدة لا تزيد على سنة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 19. Fines come from other laws (article 23)."
+
+[[fact]]
+id = "iq.gateway.fib.card"
+market = "IQ"
+claim = "First Iraqi Bank: fee on card payments through its online gateway"
+value = 1
+unit = "percent"
+source_url = "https://fib.iq/fees-and-charges/"
+source_type = "official"
+quote = "1% | Applied to transactions completed via the payment gateway (online or via app). Paid by the merchant and deducted from the settlement amount."
+accessed = 2026-12-30
+confidence = "high"
+notes = "QR payment link 0.5%, QR at the till 0.3% on the same page."
+
+[[fact]]
+id = "iq.gateway.zaincash.small"
+market = "IQ"
+claim = "ZainCash: online gateway fee for its Small Projects wallet"
+value = 1
+unit = "percent"
+source_url = "https://zaincash.iq/business-wallets"
+source_type = "official"
+quote = "Merchant payment gateway | 1% with min 500 IQD | 30 M - Monthly"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The 500 IQD minimum (0.30 USD) bites below 50,000 IQD. Opens with national ID, residence card, live photo and business evidence."
+
+[[fact]]
+id = "iq.gateway.zaincash.merchant"
+market = "IQ"
+claim = "ZainCash: online gateway fee for its Merchant wallet"
+value = 0.6
+unit = "percent"
+source_url = "https://zaincash.iq/business-wallets"
+source_type = "official"
+quote = "Merchant payment gateway | 0.6% with min 150 IQD | 500 M - Monthly"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "iq.card.foreign_fee.fib"
+market = "IQ"
+claim = "First Iraqi Bank: charge on card purchases outside Iraq, such as ads and suppliers"
+value = 6.7
+unit = "percent"
+source_url = "https://fib.iq/fees-and-charges/"
+source_type = "official"
+quote = "1320 IQD – OIF 6.7%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On every foreign charge, plus 1,320 IQD. The bank says it converts at the official central bank rate. If that is still the 1,300 of 2025, a card dollar costs about 1,390 with the fee against 1,684 on the market, so a working card is the cheap way to buy ad dollars."
+
+[[fact]]
+id = "iq.card.limit.2026-12"
+market = "IQ"
+claim = "Iraq: planned monthly limit for electronic payment cards"
+value = 10000
+unit = "USD per month"
+source_url = "https://shafaq.com/en/Economy/CBI-Three-Iraqi-banks-see-currency-restrictions-eased"
+source_type = "secondary"
+quote = "raise monthly electronic payment card limits to $10,000."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-24"
+notes = "Agreed with the US Treasury and announced on 24 December 2026; no start date read."
+
+[[fact]]
+id = "iq.card.outage.2026-09"
+market = "IQ"
+claim = "Iraq: some payment cards stopped working for online payments abroad from 19 September 2026"
+value = "some cards refused"
+unit = "text"
+source_url = "https://shafaq.com/en/Economy/Some-Iraqi-cards-lose-overseas-payment-access-Source"
+source_type = "secondary"
+quote = "Some Iraqi electronic payment cards have stopped working"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-20"
+notes = "One unnamed source; no bank named. Keep two cards from two banks on the ad account."
+
+[[fact]]
+id = "tiktok.ads.selfserve.iq"
+market = "IQ"
+claim = "TikTok: a business in Iraq can open an ad account itself"
+value = "listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Iraq is on the list. Algeria, Tunisia, Libya and Bangladesh are not."
+
+[[fact]]
+id = "iq.marketplace.miswag.seller"
+market = "IQ"
+claim = "Miswag, an Iraqi marketplace: who may sell"
+value = "registered business"
+unit = "text"
+source_url = "https://support.channelengine.com/hc/en-us/articles/38616969706653-Miswag-marketplace-guide"
+source_type = "secondary"
+quote = "To become a seller on Miswag, you must have the appropriate business registration documents and a valid bank account."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Guide by ChannelEngine. No set-up or monthly fee; a commission by category that the guide does not state; paid monthly in dinars; sellers abroad send to Miswag's local warehouse."
+
+[[fact]]
+id = "iq.cod.service.mdm"
+market = "IQ"
+claim = "MDM Express: cities in Iraq where it delivers and collects cash"
+value = "Baghdad, Basra, Mosul, Erbil and more"
+unit = "text"
+source_url = "https://mdm.express/delivery"
+source_type = "vendor"
+quote = "Baghdad · Basra · Mosul · Erbil"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Delivery and call-centre confirmation work in Iraq; its ready product catalogue for resellers is announced there but not open. Prices only on request. For a catalogue in Iraq see zambeel.countries."
+
+[[fact]]
+id = "dz.vat.standard"
+market = "DZ"
+claim = "Algeria: standard VAT"
+value = 19
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/algeria/corporate/other-taxes"
+source_type = "secondary"
+quote = "The standard VAT rate is 19%. The reduced rate is 9%, applying to various basic items listed by law."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Last reviewed July 2025; a KPMG note of October 2026 on the 2027 bill still names 19% and 9%."
+
+[[fact]]
+id = "dz.vat.company_threshold"
+market = "DZ"
+claim = "Algeria: turnover at which a company must charge VAT"
+value = "none, from the first sale"
+unit = "text"
+source_url = "https://trykintsugi.com/sales-tax-guides/africa/algeria"
+source_type = "vendor"
+quote = "Algeria has no VAT registration threshold for companies"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The same guide says a natural person up to DZD 8 million a year pays the single flat tax (IFU) in place of VAT."
+
+[[fact]]
+id = "dz.tax.autoentrepreneur.rate"
+market = "DZ"
+claim = "Algeria: tax of an auto-entrepreneur"
+value = 0.5
+unit = "percent of turnover"
+source_url = "https://zoomalgerie.com/impots-auto-entrepreneur-algerie/"
+source_type = "secondary"
+quote = "0,5 % du chiffre d'affaires"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum DZD 10,000 a year, turnover cap DZD 5 million, no separate VAT, social insurance from DZD 24,000 a year. Whether plain resale of goods fits the activity list was not confirmed."
+
+[[fact]]
+id = "dz.tax.autoentrepreneur.cap"
+market = "DZ"
+claim = "Algeria: yearly turnover cap of an auto-entrepreneur"
+value = 5000000
+unit = "DZD"
+source_url = "https://zoomalgerie.com/impots-auto-entrepreneur-algerie/"
+source_type = "secondary"
+quote = "5 000 000 DA de chiffre d'affaires annuel"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "5 000 000 in the quote"
+notes = "About 36,600 USD at the official rate."
+
+[[fact]]
+id = "dz.vat.platform_draft.2027"
+market = "DZ"
+claim = "Algeria: the draft 2027 budget puts sales through e-commerce platforms under VAT"
+value = "draft"
+unit = "text"
+source_url = "https://kpmg.com/us/en/taxnewsflash/news/2026/10/algeria-2027-finance-bill-vat-platform-reporting.html"
+source_type = "secondary"
+quote = "expressly bring sales of goods and services made through local or foreign e-commerce platforms into the scope of VAT."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-14"
+notes = "Draft of October 2026 without a start date; platforms would also report sellers' sales each year by 31 January. Whether it was adopted was not checked."
+
+[[fact]]
+id = "dz.import.duty_bands"
+market = "DZ"
+claim = "Algeria: customs duty bands"
+value = "0, 5, 15, 30, 60"
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/algeria/corporate/other-taxes"
+source_type = "secondary"
+quote = "duty-free, 5%, 15%, 30%, or 60%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Last reviewed July 2025. 19% VAT comes on top."
+
+[[fact]]
+id = "dz.import.daps"
+market = "DZ"
+claim = "Algeria: extra safeguard duty (DAPS) on a list of finished goods"
+value = "30-200"
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/algeria/corporate/other-taxes"
+source_type = "secondary"
+quote = "DAPS rates range from 30% to 200%."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A list of 2,608 goods was published for 2022. Check the tariff line before buying anything finished from China."
+
+[[fact]]
+id = "dz.import.ppi"
+market = "DZ"
+claim = "Algeria: a validated import programme (PPI) is needed before the bank and customs accept a commercial import"
+value = "required"
+unit = "text"
+source_url = "https://www.tsa-algerie.com/importations-lalgerie-ouvre-le-ppi-aux-produits-finis-les-modalites/"
+source_type = "secondary"
+quote = "obligatoire pour la domiciliation bancaire des importations et le dédouanement des produits importés"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-23"
+notes = "Filed per half year on the trade ministry's platform. Finished goods were opened in March 2026 to registered import-export operators only, with 30 April as deadline. The window for 2027 was not found."
+
+[[fact]]
+id = "dz.import.micro.cap"
+market = "DZ"
+claim = "Algeria: value a licensed micro-importer may bring in per trip"
+value = 1800000
+unit = "DZD"
+source_url = "https://sindansolutions.com/blog/micro-importation-algerie-2026-auto-entrepreneur/"
+source_type = "secondary"
+quote = "1 800 000 DA de marchandises par voyage"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "1 800 000 in the quote"
+notes = "About 13,200 USD at the official rate. At most two trips a month, carried by the traveller, with own money in a foreign currency account at BEA. Decree 25-170 of 28 June 2025. Sensitive goods excluded."
+
+[[fact]]
+id = "dz.import.micro.duty"
+market = "DZ"
+claim = "Algeria: customs duty on goods of a licensed micro-importer"
+value = 5
+unit = "percent"
+source_url = "https://sindansolutions.com/blog/micro-importation-algerie-2026-auto-entrepreneur/"
+source_type = "secondary"
+quote = "Chaque importation paie 5 % de droits de douane."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The only legal small-scale way to bring in goods for resale. A flat 0.5% tax is taken at customs as well."
+
+[[fact]]
+id = "dz.import.parcel.free_limit"
+market = "DZ"
+claim = "Algeria: value of a personal parcel that enters without duty or tax"
+value = 50000
+unit = "DZD"
+source_url = "https://www.algerie360.com/colis-aliexpress-shein-algerie-douane/"
+source_type = "secondary"
+quote = "Un colis dont la valeur ne dépasse pas 50 000 DA n’est soumis à aucun droit ni taxe."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-26"
+notes = "About 366 USD at the official rate. Personal or family use only. Zonos lists the same limit."
+
+[[fact]]
+id = "dz.import.parcel.tax"
+market = "DZ"
+claim = "Algeria: flat tax on a personal parcel above the free limit"
+value = 30
+unit = "percent"
+source_url = "https://www.algerie360.com/colis-aliexpress-shein-algerie-douane/"
+source_type = "secondary"
+quote = "Au-delà de 50 000 DA, le colis supporte une taxation forfaitaire de 30 % de la valeur de la marchandise."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-26"
+notes = "To DZD 100,000; above that, or for resale, the normal rules apply."
+
+[[fact]]
+id = "dz.import.parcel.commercial"
+market = "DZ"
+claim = "Algeria: a parcel meant for resale falls under normal import rules, not the free limit"
+value = "normal import rules"
+unit = "text"
+source_url = "https://www.algerie360.com/colis-aliexpress-shein-algerie-douane/"
+source_type = "secondary"
+quote = "Au-delà, ou pour un envoi commercial, le régime de droit commun s’applique"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-26"
+notes = "Customs also watch repeated orders in one name. This closes parcel stocking by post."
+
+[[fact]]
+id = "dz.law.ecommerce.site"
+market = "DZ"
+claim = "Algeria: an online seller must enter the trade or craft register and publish a site hosted in Algeria under .com.dz"
+value = "required"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "publication d’un site ou d’une page web hébergé en Algérie avec une extension « .com.dz »"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 8. A Shopify store alone does not meet it. Article 42 allows the domain to be suspended when a seller is not registered."
+
+[[fact]]
+id = "dz.law.ecommerce.compliance"
+market = "DZ"
+claim = "Algeria: registered online sellers that meet law 18-05"
+value = 7
+unit = "percent"
+source_url = "https://empretec.unctad.org/system/files/official-document/dtlecde2025d3_en.pdf"
+source_type = "official"
+quote = "seuls environ 7% de ces e-commerçants, soit 254 e-fournisseurs, sont en conformité"
+accessed = 2026-12-30
+confidence = "high"
+notes = "UNCTAD 2025 on 2023 data. Common neglect is no permission: article 37 and later set fines."
+
+[[fact]]
+id = "dz.consumer.late_return"
+market = "DZ"
+claim = "Algeria: days the buyer has to send back goods delivered late"
+value = 4
+unit = "working days"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "le e-consommateur peut réexpédier le produit en l’état dans un délai n’exédant pas quatre (4) jours ouvrables"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, articles 22 and 23: for late, wrong or faulty goods, at the seller's cost for wrong or faulty ones. Refund within 15 days of return. No return right for a change of mind was found."
+
+[[fact]]
+id = "dz.consumer.fine.prohibited"
+market = "DZ"
+claim = "Algeria: highest fine for selling banned goods online"
+value = 1000000
+unit = "DZD"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "est puni d’une amende de 200.000 DA à 1.000.000 DA"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 37. Gambling, alcohol, tobacco, medicines and other listed goods may not be sold online. Missing offer details cost DZD 50,000 to 500,000 (article 39)."
+
+[[fact]]
+id = "dz.cod.share.unctad"
+market = "DZ"
+claim = "Algeria: share of online purchases paid in cash on delivery"
+value = 90
+unit = "percent"
+source_url = "https://empretec.unctad.org/system/files/official-document/dtlecde2025d3_en.pdf"
+source_type = "official"
+quote = "près de 90% des paiements se font en espèces à la livraison."
+accessed = 2026-12-30
+confidence = "high"
+notes = "UNCTAD readiness study 2025; its survey of 1,338 consumers gives the same 90%."
+
+[[fact]]
+id = "dz.cod.return.vendor"
+market = "DZ"
+claim = "Algeria: average return rate on cash on delivery, vendor claim"
+value = "25-35"
+unit = "percent"
+source_url = "https://dzbuild.com/blog/reduce-cod-return-rate-algeria"
+source_type = "vendor"
+quote = "Industry average is 25–35%."
+accessed = 2026-12-30
+confidence = "low"
+notes = "DZBuild, a store builder, no source. The same vendor calls 15 to 25% normal for local goods and says above 50% for goods shipped from AliExpress. A press page states that no official figure exists."
+
+[[fact]]
+id = "dz.cod.return.local_goods"
+market = "DZ"
+claim = "Algeria: refusal rate for goods already in the country, vendor claim"
+value = "15-25"
+unit = "percent"
+source_url = "https://dzbuild.com/blog/local-dropshipping-algeria"
+source_type = "vendor"
+quote = "COD refusal stays at normal levels (15-25% instead of 50%+)"
+accessed = 2026-12-30
+confidence = "low"
+notes = "DZBuild, no source."
+
+[[fact]]
+id = "dz.ship.yalidine.estimate"
+market = "DZ"
+claim = "Algeria: Yalidine prices for Algiers home, other provinces home, and pickup desk, third-party estimate"
+value = "400-500, 500-700, 300-400"
+unit = "DZD"
+source_url = "https://dzbuild.com/blog/shipping-companies-algeria"
+source_type = "vendor"
+quote = "| Yalidine | ~400-500 DZD | ~500-700 DZD | ~300-400 DZD |"
+accessed = 2026-12-30
+confidence = "low"
+notes = "May 2026 estimates; Yalidine, Maystro and NOEST publish no price list. Middle values are 3.3, 4.4 and 2.6 USD at the official rate. The far south costs more; no figure found."
+
+[[fact]]
+id = "dz.cod.return_fee.estimate"
+market = "DZ"
+claim = "Algeria: return shipping for a refused parcel, vendor estimate"
+value = "200-300"
+unit = "DZD"
+source_url = "https://dzbuild.com/blog/local-dropshipping-algeria"
+source_type = "vendor"
+quote = "200–300 DZD"
+accessed = 2026-12-30
+confidence = "low"
+notes = "1.5 to 2.2 USD at the official rate. Maystro returns are free only in its Premium pack with returns at 20% or less; NOEST charges and adds DZD 50 a day of storage after seven days."
+
+[[fact]]
+id = "dz.cod.payout"
+market = "DZ"
+claim = "Algeria: days until ZR Express pays the collected cash, vendor claim"
+value = "5-10"
+unit = "business days"
+source_url = "https://www.egrow.com/en/blog/best-delivery-companies-algeria-2026"
+source_type = "vendor"
+quote = "often processing payments within 5-10 business days"
+accessed = 2026-12-30
+confidence = "low"
+notes = "eGrow. Yalidine 'typically within a 7-day window' on the same page; ZR's own page offers daily cash withdrawal."
+
+[[fact]]
+id = "dz.gateway.cib"
+market = "DZ"
+claim = "Algeria: fee on CIB card payments, agency estimate"
+value = "1-2"
+unit = "percent"
+source_url = "https://kolonell.com/fr/blog/paiement-en-ligne-entreprise-algerie-cib-edahabia-satim"
+source_type = "vendor"
+quote = "1 à 2 % du montant"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Set by contract with the bank and SATIM; Edahabia 1 to 1.5%. Set-up through a bank takes one to three months."
+
+[[fact]]
+id = "meta.cpm.range.dz.2026"
+market = "DZ"
+claim = "Facebook and Instagram price for 1,000 views in Algeria, agency price survey"
+value = "100-400"
+unit = "DZD"
+source_url = "https://www.helpyotek.com/fr/blog/prix-publicite-en-ligne-algerie"
+source_type = "vendor"
+quote = "100 – 400 DA"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-12"
+notes = "HelpYotek survey of October 2026, computed at DZD 240 per dollar: 0.42 to 1.67 real dollars, or 0.73 to 2.92 USD at the official rate used for the other Algerian prices. DZBuild calls 100 to 200 good. No sample stated. Clicks DZD 8 to 30."
+
+[[fact]]
+id = "tiktok.cpm.range.dz.2026"
+market = "DZ"
+claim = "TikTok price for 1,000 views in Algeria, agency price survey"
+value = "360-840"
+unit = "DZD"
+source_url = "https://www.helpyotek.com/fr/blog/prix-publicite-en-ligne-algerie"
+source_type = "vendor"
+quote = "360 – 840 DA"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-12"
+notes = "One source, which itself calls it less reliable. TikTok asks at least 20 USD a day per ad group."
+
+[[fact]]
+id = "dz.ads.card_refused"
+market = "DZ"
+claim = "Algeria: local cards on Meta, Google and TikTok"
+value = "refused"
+unit = "text"
+source_url = "https://www.helpyotek.com/fr/blog/prix-publicite-en-ligne-algerie"
+source_type = "vendor"
+quote = "Les cartes CIB et Edahabia sont refusées."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-12"
+notes = "A second site says the same: 'Algerian CIB debit cards and Edahabia prepaid cards are generally rejected at point of payment.' Ways in: a card from abroad or a reseller billed in dinars."
+
+[[fact]]
+id = "dz.ads.reseller_markup"
+market = "DZ"
+claim = "Algeria: markup of a reseller who takes dinars for ad budget"
+value = "8-20"
+unit = "percent of budget"
+source_url = "https://www.helpyotek.com/fr/blog/prix-publicite-en-ligne-algerie"
+source_type = "vendor"
+quote = "+8 à 20 % du budget"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-12"
+notes = "On top of a dollar at the parallel rate. Top-up services ask 10 to 25%. A resold account can vanish with the pixel in it."
+
+[[fact]]
+id = "dz.fx.parallel.2026-12-27"
+market = "DZ"
+claim = "Algeria: price of 100 US dollars on the parallel market, 27 December 2026"
+value = 25400
+unit = "DZD per 100 USD"
+source_url = "https://www.algerie360.com/taux-change-euro-dinar-27-decembre/"
+source_type = "secondary"
+quote = "25 400 dinars les 100 unités à la vente"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "254 per dollar against about 137 official: imported goods and ads really cost 1.86 times what the official rate shows. Changing money there is illegal; the figure is for judging prices."
+
+[[fact]]
+id = "dz.fx.allowance"
+market = "DZ"
+claim = "Algeria: yearly foreign currency allowance of an adult, for travel"
+value = 750
+unit = "EUR"
+source_url = "https://www.algerie360.com/750-e-sur-visa-et-mastercard-ce-que-les-banques-algeriennes-vous-autorisent-a-payer-en-ligne/"
+source_type = "secondary"
+quote = "fixées à 750 euros par an pour les adultes de 19 ans et plus"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Bank of Algeria instruction 07-2026. The central bank allows online purchases tied to the trip abroad. It is no budget for ads or suppliers."
+
+[[fact]]
+id = "dz.marketplace.jumia.closed"
+market = "DZ"
+claim = "Jumia left Algeria on 10 March 2026"
+value = "closed"
+unit = "text"
+source_url = "https://maghrebemergent.news/fr/e-commerce-jumia-met-fin-a-ses-activites-en-algerie/"
+source_type = "secondary"
+quote = "Jumia cessera ses activités en Algérie le 10 mars 2026."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dz.marketplace.ouedkniss"
+market = "DZ"
+claim = "Ouedkniss, the largest Algerian classifieds site: visits a day, estimate"
+value = 800000
+unit = "visits per day"
+source_url = "https://algeriatech.news/after-jumia-ecommerce-algeria-local-players/"
+source_type = "secondary"
+quote = "Ouedkniss remains Algeria's dominant digital marketplace, with an estimated 800,000 daily consultations."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Listings, not a checkout marketplace; no commission or shop price found."
+
+[[fact]]
+id = "dz.supply.shipper"
+market = "DZ"
+claim = "Shipper, an Algerian dropshipping catalogue: products and suppliers on offer"
+value = "12,000+ products, 500+ suppliers"
+unit = "text"
+source_url = "https://dzbuild.com/blog/local-dropshipping-algeria"
+source_type = "vendor"
+quote = "12,000+ products, 500+ suppliers"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Goods already in the country, dinar prices. The page also names Kimland.dz (fashion), UltimateDZ (beauty) and DropDZ."
+
+[[fact]]
+id = "dz.supply.el_eulma"
+market = "DZ"
+claim = "El Eulma near Setif is the largest wholesale market of Algeria"
+value = "largest wholesale market"
+unit = "text"
+source_url = "https://dzbuild.com/blog/local-dropshipping-algeria"
+source_type = "vendor"
+quote = "El Eulma is the largest wholesale market in Algeria"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Over 20,000 shops by the same page. Prices are not published; visit or phone."
+
+[[fact]]
+id = "tn.vat.standard"
+market = "TN"
+claim = "Tunisia: standard VAT"
+value = 19
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes"
+source_type = "secondary"
+quote = "The standard rate of VAT is 19%. Lower rates of 13% and 7% apply to specifically designated operations."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Last reviewed 29 June 2026."
+
+[[fact]]
+id = "tn.tax.autoentrepreneur.cap"
+market = "TN"
+claim = "Tunisia: yearly turnover cap of an auto-entrepreneur"
+value = 75000
+unit = "TND"
+source_url = "https://mallatech.tn/blog/patente-vendre-en-ligne-tunisie"
+source_type = "vendor"
+quote = "plafond 75 000 DT de chiffre d'affaires par an"
+accessed = 2026-12-30
+confidence = "low"
+notes = "About 24,600 USD. The page says flat-rate and auto-entrepreneur sellers are generally outside VAT; confirm with the tax office."
+
+[[fact]]
+id = "tn.tax.cod_withholding"
+market = "TN"
+claim = "Tunisia: tax that delivery firms hold back from cash collected for sellers without a tax number"
+value = 3
+unit = "percent"
+source_url = "https://fr.allafrica.com/stories/202603300356.html"
+source_type = "secondary"
+quote = "retenue à la source de 3 %, appliqué par les sociétés de livraison"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-29"
+notes = "Article 52 of the 2025 budget. An advance on income tax, not a final tax. Deductions reach the finance ministry in real time through the TEJ platform since 1 January 2026, so an undeclared shop is visible."
+
+[[fact]]
+id = "tn.import.duty.general"
+market = "TN"
+claim = "Tunisia: customs duty on a wide list of finished goods since 2018"
+value = 30
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes"
+source_type = "secondary"
+quote = "increased as of 1 January 2018 from 20% to 30%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Listed products of chapters 25 to 97. 19% VAT comes on top."
+
+[[fact]]
+id = "tn.import.duty.high"
+market = "TN"
+claim = "Tunisia: highest customs duty on products named in the 2022 budget"
+value = 50
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes"
+source_type = "secondary"
+quote = "from 0%, 15%, 30%, or 36% to 50% for others"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Another list pays 43%. Goods with proof of EU origin can enter at a lower rate under the EU agreement (know-how)."
+
+[[fact]]
+id = "tn.import.nonpriority.deposit"
+market = "TN"
+claim = "Tunisia: importers must pay non-essential goods from their own funds in advance, without bank credit"
+value = "own funds first"
+unit = "text"
+source_url = "https://www.tuniscope.com/article/428166/business/economie/banque-centrale-340100000247777"
+source_type = "secondary"
+quote = "la constitution préalable de dépôts sur fonds propres"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-27"
+notes = "Central bank circular 2026-4 of 26 March 2026. The list holds clothing, bags, cosmetics, toys, small appliances, tableware, bed linen: nearly everything a small store sells."
+
+[[fact]]
+id = "tn.import.parcel.free_limit"
+market = "TN"
+claim = "Tunisia: free limit for duty and tax on imported parcels"
+value = 0
+unit = "TND"
+source_url = "https://zonos.com/docs/guides/de-minimis-values"
+source_type = "vendor"
+quote = "Tunisia | TN | 0 TND | 0 TND"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Zonos table. French-language guides say customs tax personal parcels on a flat fraction of the estimated value; no rate in the law was found."
+
+[[fact]]
+id = "tn.law.ecommerce.nationality"
+market = "TN"
+claim = "Tunisia: an e-commerce company must be Tunisian with its seat in Tunisia"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/tunisia-ecommerce"
+source_type = "government"
+quote = "e-commerce companies operating in Tunisia be of Tunisian nationality, have their headquarters in Tunisia"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-26"
+notes = "US commercial guide, February 2026, on a 2020 law. It adds that such a company may do no other business. A foreigner needs a Tunisian company or partner."
+
+[[fact]]
+id = "tn.consumer.withdrawal"
+market = "TN"
+claim = "Tunisia: days in which an online buyer may cancel without a reason"
+value = 10
+unit = "working days"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "10 jours ouvrables, courants"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 30, from receipt of the goods. The buyer pays the return; the seller refunds within 10 working days. Late or wrong goods: article 31, the seller also refunds the costs. Fines of 500 to 5,000 dinars attach to missing information (articles 25, 27, 29)."
+
+[[fact]]
+id = "tn.cod.share.trade_gov"
+market = "TN"
+claim = "Tunisia: share of online transactions paid in cash on delivery"
+value = 80
+unit = "percent"
+source_url = "https://www.trade.gov/country-commercial-guides/tunisia-ecommerce"
+source_type = "government"
+quote = "more than 80% of online transactions are conducted on a cash-on-delivery basis"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-26"
+notes = "A lower bound. The MDWEB buyer survey of autumn 2024 says 56% choose it, 90% of those in cash."
+
+[[fact]]
+id = "tn.cod.share.mdweb"
+market = "TN"
+claim = "Tunisia: online buyers who choose cash on delivery, survey"
+value = 56
+unit = "percent"
+source_url = "https://www.tunisienumerique.com/le-e-commerce-tunisien-face-a-ses-contradictions-croissance-dusage-fragilite-economique"
+source_type = "secondary"
+quote = "Plus de 56 % des acheteurs choisissent encore le paiement à la livraison, dont 90 % en espèces."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-22"
+notes = "MDWEB barometer, wave 5, October and November 2024. Same survey: median monthly spend TND 91.4, about 30 USD."
+
+[[fact]]
+id = "tn.cod.refusal.tayara"
+market = "TN"
+claim = "Tunisia: orders refused at the door, estimate by the classifieds site Tayara"
+value = 30
+unit = "percent"
+source_url = "https://www.tunisienumerique.com/retours-ecommerce-menace-rentabilite/"
+source_type = "secondary"
+quote = "environ 30 % des commandes sont rejetées à la livraison"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07-18"
+notes = "July 2025. A second blog says 15 to 30%."
+
+[[fact]]
+id = "tn.cod.return.blog"
+market = "TN"
+claim = "Tunisia: returns on cash-on-delivery orders, blog estimate"
+value = "15-30"
+unit = "percent"
+source_url = "https://growthmerce.com/delivery-companies-in-tunisia/"
+source_type = "secondary"
+quote = "returns on COD orders are commonly estimated at 15% to 30%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "No source named."
+
+[[fact]]
+id = "tn.ship.intigo"
+market = "TN"
+claim = "INTIGO: price of a small parcel, all taxes included, by parcels in the last 30 days"
+value = "5.99-8.56"
+unit = "TND"
+source_url = "https://intigo.net/blog/comparatif-societes-livraison-tunisie-2026/"
+source_type = "official"
+quote = "TTC : de 5,99 DT à 8,56 DT le petit colis selon le volume sur 30 jours"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-21"
+notes = "1.96 to 2.81 USD; a new seller pays the top. One price for all 24 governorates, next day, a day more in remote areas."
+
+[[fact]]
+id = "tn.ship.droppex"
+market = "TN"
+claim = "Droppex: price per parcel below 50 parcels a day, before tax"
+value = 9
+unit = "TND"
+source_url = "https://intigo.net/blog/comparatif-societes-livraison-tunisie-2026/"
+source_type = "vendor"
+quote = "indique 9 TND par colis sous 50 envois par jour"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Read on the page of its rival INTIGO, checked there on 21 December 2026. Return TND 4, 3 or 2 by volume."
+
+[[fact]]
+id = "tn.ship.poste.2kg"
+market = "TN"
+claim = "Tunisian Post: parcel of 2 kg"
+value = 4.3
+unit = "TND"
+source_url = "https://intigo.net/blog/comparatif-societes-livraison-tunisie-2026/"
+source_type = "vendor"
+quote = "4,300 DT pour un colis de 2 kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "1.41 USD, TND 0.300 per extra kg. Read on INTIGO's page."
+
+[[fact]]
+id = "tn.cod.fee.intigo"
+market = "TN"
+claim = "INTIGO: cost of one cash payout to the seller"
+value = 3
+unit = "TND per payout"
+source_url = "https://intigo.net/faq/"
+source_type = "official"
+quote = "Le versement coûte 3 DT, sans commission en pourcentage sur les montants COD encaissés."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cash can be drawn the day after the driver hands it in. Aramex: about TND 3 per parcel for collection, by a blog."
+
+[[fact]]
+id = "tn.cod.return_fee.intigo"
+market = "TN"
+claim = "INTIGO: return of a refused small parcel"
+value = "free to 10% returns"
+unit = "text"
+source_url = "https://intigo.net/faq/"
+source_type = "official"
+quote = "Le retour d'un petit colis est gratuit tant que votre taux de retour sur 30 jours reste à 10 % ou moins."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Above 10% it costs TND 1.07 to 4.28 (0.35 to 1.40 USD) by rate. Plan on paying it."
+
+[[fact]]
+id = "tn.gateway.clictopay"
+market = "TN"
+claim = "ClicToPay, the banks' card gateway: commission, agency estimate"
+value = "1.5-2.5"
+unit = "percent"
+source_url = "https://kolonell.com/fr/blog/paiement-en-ligne-ecommerce-tunisie-clictopay-konnect-comparatif-2026"
+source_type = "vendor"
+quote = "Commission indicative | 1,5 à 2,5 % | 1,8 à 2,5 %"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Second figure is Konnect. Paid out in one to three days, Konnect one to seven. The official price lists were not found."
+
+[[fact]]
+id = "tn.fx.card.personal"
+market = "TN"
+claim = "Tunisia: yearly limit of the international technology card for a private person"
+value = 1000
+unit = "TND per year"
+source_url = "https://souq.tn/guides/carte-technologique-internationale/"
+source_type = "secondary"
+quote = "1 000 DT par année civile, utilisables en une ou plusieurs fois."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-25"
+notes = "About 328 USD a year for everything bought abroad online, ads included. Central bank circular 2016-09. The US commercial guide gives the same limit."
+
+[[fact]]
+id = "tn.fx.card.company"
+market = "TN"
+claim = "Tunisia: yearly limit of the international technology card for a resident company"
+value = 10000
+unit = "TND per year"
+source_url = "https://souq.tn/guides/carte-technologique-internationale/"
+source_type = "secondary"
+quote = "10 000 DT par an pour toute société résidente"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-25"
+notes = "About 3,277 USD a year. TND 100,000 with the Startup label. Online advertising is among the uses listed. Above it, buy ads through a local agency that bills in dinars."
+
+[[fact]]
+id = "tn.card.dinar_only"
+market = "TN"
+claim = "Tunisia: ordinary bank cards work in dinars only"
+value = "dinar only"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/tunisia-ecommerce"
+source_type = "government"
+quote = "Tunisian credit cards are not approved for transactions in currencies other than the dinar."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02-26"
+
+[[fact]]
+id = "tn.marketplace.jumia.closed"
+market = "TN"
+claim = "Jumia left Tunisia at the end of 2024"
+value = "closed"
+unit = "text"
+source_url = "https://managers-tn.com/2024/10/16/jumia-ferme-en-tunisie"
+source_type = "secondary"
+quote = "Cette cessation d'activité sera effective d'ici la fin du mois de Décembre 2024."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-10-16"
+
+[[fact]]
+id = "meta.cpm.range.tn.2026"
+market = "TN"
+claim = "Facebook price for 1,000 views in Tunisia, agencies' own campaigns"
+value = "3-15"
+unit = "TND"
+source_url = "https://ikigai.tn/en/journal/what-does-facebook-advertising-cost-in-tunisia/"
+source_type = "vendor"
+quote = "CPC of TND 0.15–0.80, CPM of TND 3–15 depending on targeting and timing"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-09-28"
+notes = "0.98 to 4.92 USD. Agencies tracking their own campaigns, January 2026; the January 2025 range was 3 to 8. No count of campaigns."
+
+[[fact]]
+id = "2checkout.restricted.tn"
+market = "TN"
+claim = "2Checkout does not take sellers in Tunisia"
+value = "restricted"
+unit = "text"
+source_url = "https://docs.2checkout.com/get-started/getting-started/help-and-faqs"
+source_type = "official"
+quote = "2Checkout does not accept PSP merchants or businesses (2Sell and 2Subscribe accounts) from several countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tunisia is on the list that follows."
+
+[[fact]]
+id = "2checkout.restricted.ly"
+market = "LY"
+claim = "2Checkout does not take sellers in Libya"
+value = "restricted"
+unit = "text"
+source_url = "https://docs.2checkout.com/get-started/getting-started/help-and-faqs"
+source_type = "official"
+quote = "2Checkout does not accept PSP merchants or businesses (2Sell and 2Subscribe accounts) from several countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The list prints it as Lybia."
+
+[[fact]]
+id = "ly.ads.topup.creety"
+market = "LY"
+claim = "Creety, a Libyan service, takes dinars to promote Facebook and Instagram posts"
+value = "offered"
+unit = "text"
+source_url = "https://creety.ly/"
+source_type = "vendor"
+quote = "اشحن بالدينار"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Its rate per dollar and its commission are not on the page. Not tested. Prefer a service that pays into your own ad account."
+
+[[fact]]
+id = "ly.vat.none"
+market = "LY"
+claim = "Libya has no VAT"
+value = "no VAT"
+unit = "text"
+source_url = "https://taxsummaries.pwc.com/libya/corporate/other-taxes"
+source_type = "secondary"
+quote = "There is no VAT in Libya."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Last reviewed 31 May 2026."
+
+[[fact]]
+id = "ly.import.duty.pwc"
+market = "LY"
+claim = "Libya: customs duty on ordinary goods"
+value = "abolished, 5% service charge"
+unit = "text"
+source_url = "https://taxsummaries.pwc.com/libya/corporate/other-taxes"
+source_type = "secondary"
+quote = "Customs duties were abolished in 2005, except for tobacco and tobacco products."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Last reviewed 31 May 2026; most imports pay a 5% service charge. The page does not speak of the import tax of 2026, see ly.import.tax.2026.consumer."
+
+[[fact]]
+id = "ly.import.tax.2026.consumer"
+market = "LY"
+claim = "Libya: contested import tax of 2026 on consumer goods"
+value = 12
+unit = "percent"
+source_url = "https://middle-east-online.com/en/node/805645"
+source_type = "secondary"
+quote = "12 percent on consumer goods, cleaning products and auto parts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Collected by the central bank through letters of credit since early 2026. The Tripoli government rejects it, and the Speaker said in March 2026 he told the bank to suspend it on essentials. Its state in December 2026 was not found."
+
+[[fact]]
+id = "ly.import.tax.2026.clothing"
+market = "LY"
+claim = "Libya: contested import tax of 2026 on clothing and household appliances"
+value = 25
+unit = "percent"
+source_url = "https://middle-east-online.com/en/node/805645"
+source_type = "secondary"
+quote = "up to 25 percent on building materials, clothing, household appliances and cars under 20 horsepower"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As ly.import.tax.2026.consumer. Electronics 30 to 35% in the same report."
+
+[[fact]]
+id = "ly.import.bank_channel"
+market = "LY"
+claim = "Libya: commercial imports must be paid through the banks"
+value = "outside payment banned"
+unit = "text"
+source_url = "https://libyaherald.com/2026/09/goods-imported-for-trade-outside-official-banking-channels-banned-from-30-september-minister-of-economy"
+source_type = "secondary"
+quote = "Banning the import of goods and merchandise intended for trade outside the official banking channels"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-06"
+notes = "Decision 449/2026 of 6 September, in force since 30 September 2026. Small traders with a valid licence keep a yearly import allowance; its size is not in the report. It ends the usual trade paid with street dollars and carried by agents."
+
+[[fact]]
+id = "ly.import.pts"
+market = "LY"
+claim = "Libya: foreign suppliers must register on the PTS trade system"
+value = "required above 100,000 USD a year"
+unit = "text"
+source_url = "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/october-6th/libya-mandatory-pts-registration-foreign-suppliers"
+source_type = "secondary"
+quote = "The measure applies to foreign companies supplying goods to Libya"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decision 465 of 2026: from 1 January 2027 for shipments or yearly sales of USD 1 million, from 31 March 2027 for USD 100,000. A small exporter stays below it."
+
+[[fact]]
+id = "ly.import.parcel.free_limit"
+market = "LY"
+claim = "Libya: free limit for duty and tax on imported parcels"
+value = 0
+unit = "USD"
+source_url = "https://zonos.com/docs/guides/de-minimis-values"
+source_type = "vendor"
+quote = "Libya | LY | 0 USD | 0 USD"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Zonos table; the customs text was not found."
+
+[[fact]]
+id = "ly.fx.parallel.2026-10"
+market = "LY"
+claim = "Libya: price of a US dollar on the street, 14 and 15 October 2026"
+value = 10.3
+unit = "LYD per USD"
+source_url = "https://www.riotimesonline.com/libya-parallel-market-dollar-10-dinars-2026/"
+source_type = "secondary"
+quote = "sold for 10.30 dinars (about US$1), up from 9.98 dinars"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-15"
+notes = "Official selling rate 6.4403 the same day, about 60% lower. Sales income in dinars buys far fewer dollars than the official rate shows."
+
+[[fact]]
+id = "ly.fx.personal_allowance"
+market = "LY"
+claim = "Libya: dollars a citizen may buy a year for personal use"
+value = 2000
+unit = "USD per year"
+source_url = "https://www.aljazeera.net/ebusiness/2026/1/9/%d9%85%d8%a7-%d8%aa%d8%af%d8%a7%d8%b9%d9%8a%d8%a7%d8%aa-%d8%a5%d8%ba%d9%84%d8%a7%d9%82-%d8%a7%d9%84%d8%b3%d9%88%d9%82-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b2%d9%8a%d8%a9"
+source_type = "secondary"
+quote = "2000 دولار سنويا"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-09"
+notes = "For travel, treatment and study. A blog says the bank planned to go back to 4,000 in June 2026. This is the legal ceiling for ads on a private Libyan card."
+
+[[fact]]
+id = "ly.gateway.none_global"
+market = "LY"
+claim = "Libya: global payment gateways"
+value = "none operate"
+unit = "text"
+source_url = "https://mdm.express/blog/open-online-store-libya"
+source_type = "vendor"
+quote = "Global payment gateways do not operate in Libya."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-04"
+notes = "Local card and wallet schemes exist through the banks and Moamalat."
+
+[[fact]]
+id = "ly.card.pos_fee"
+market = "LY"
+claim = "Libya: commission on local card payments at the till, outside food and health"
+value = 1.5
+unit = "percent"
+source_url = "https://www.libyaherald.com/2024/11/cbl-reduces-pos-e-payment-charges-to-1-and-1-5-percent-from-3-75-percent"
+source_type = "secondary"
+quote = "the rest of the sectors were reduced by 60 percent to become a commission rate of 1.5 percent instead of 3.75 percent"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Central bank decision of November 2024. An online gateway fee was not found."
+
+[[fact]]
+id = "ly.cod.card_at_door"
+market = "LY"
+claim = "Libya: orders paid by card or transfer at the door, seller of the service"
+value = "about a quarter"
+unit = "text"
+source_url = "https://mdm.express/blog/open-online-store-libya"
+source_type = "vendor"
+quote = "about a quarter of Libyan orders are paid by card or transfer on delivery."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-04"
+notes = "So pay on delivery is near total, but not always in cash: ask for a courier with a card terminal."
+
+[[fact]]
+id = "ly.ship.alriqa.tripoli"
+market = "LY"
+claim = "Al Riqa Sport, a Tripoli store: delivery in the centre of Tripoli"
+value = 10
+unit = "LYD"
+source_url = "https://alriqasport.com/pages/shipping-policy"
+source_type = "official"
+quote = "Tripoli center | 10"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "1.55 USD at the official rate. The buyer's price at one store; the page prints no currency."
+
+[[fact]]
+id = "ly.ship.alriqa.benghazi"
+market = "LY"
+claim = "Al Riqa Sport: delivery from Tripoli to Benghazi"
+value = 30
+unit = "LYD"
+source_url = "https://alriqasport.com/pages/shipping-policy"
+source_type = "official"
+quote = "Benghazi | 30"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "4.64 USD. Another store, iMarket, asks 15 to 20 in Tripoli, 25 in Misrata and 30 in Benghazi."
+
+[[fact]]
+id = "ly.ship.alriqa.sabha"
+market = "LY"
+claim = "Al Riqa Sport: delivery from Tripoli to Sabha in the south"
+value = 35
+unit = "LYD"
+source_url = "https://alriqasport.com/pages/shipping-policy"
+source_type = "official"
+quote = "Sabha | 35"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "5.41 USD. Kufra 60, the dearest on the list."
+
+[[fact]]
+id = "ly.ship.range.mdm"
+market = "LY"
+claim = "Libya: courier fees per parcel by company and city"
+value = "10-25"
+unit = "LYD"
+source_url = "https://mdm.express/blog/best-delivery-companies-libya-2026"
+source_type = "vendor"
+quote = "Delivery fees range from 10 to 25 LYD per shipment depending on the company and destination."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "1.55 to 3.86 USD. By a courier about its own market."
+
+[[fact]]
+id = "ly.cod.delivery_rate.mdm"
+market = "LY"
+claim = "MDM Express: parcels delivered of those sent, on its Libya page"
+value = 60
+unit = "percent"
+source_url = "https://mdm.express/affiliate"
+source_type = "vendor"
+quote = "60% Delivery success rate"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The firm shows 62% across Libya, Iraq and Lebanon on another page. A courier that admits 60% about itself is better evidence than any blog range."
+
+[[fact]]
+id = "ly.cod.confirm_rate.mdm"
+market = "LY"
+claim = "MDM Express: orders its call centre confirms"
+value = 75
+unit = "percent"
+source_url = "https://mdm.express/affiliate"
+source_type = "vendor"
+quote = "Our call center's 75% confirmation rate keeps rejection rates very low."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ly.cod.fake_orders.mdm"
+market = "LY"
+claim = "Libya: fake orders and buyers who cannot be reached, vendor claim"
+value = "15-30"
+unit = "percent"
+source_url = "https://mdm.express/blog/best-delivery-companies-libya-2026"
+source_type = "vendor"
+quote = "15–30% of all COD orders."
+accessed = 2026-12-30
+confidence = "low"
+notes = "The same page: firms that confirm reach 70 to 80% delivery, others 50 to 60%."
+
+[[fact]]
+id = "ly.cod.payout.mdm"
+market = "LY"
+claim = "MDM Express: when the collected cash is paid"
+value = "weekly"
+unit = "text"
+source_url = "https://mdm.express/delivery"
+source_type = "vendor"
+quote = "Payouts are made weekly to your registered bank account."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It says Aramex pays monthly or every two months."
+
+[[fact]]
+id = "ly.supply.mdm.open"
+market = "LY"
+claim = "MDM Express: who may sell its catalogue in Libya on cash on delivery"
+value = "any seller worldwide"
+unit = "text"
+source_url = "https://mdm.express/affiliate"
+source_type = "vendor"
+quote = "Open to any seller worldwide who wants to start or scale a COD business in Libya without holding stock."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Stock is in Libya; the firm confirms, delivers and collects. Prices in dollars: shoes 38, headphones 45, phone case 8. The service fee per order is not on the page. Not used or tested by this playbook."
+
+[[fact]]
+id = "ly.supply.mdm.refused"
+market = "LY"
+claim = "MDM Express: what a refused order costs the seller"
+value = "service fees only"
+unit = "text"
+source_url = "https://mdm.express/affiliate"
+source_type = "vendor"
+quote = "If an order is rejected at the door, you are not charged the product cost — only the relevant service fees already incurred."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Get the fee in writing first: with 40% refused it decides the margin."
+
+[[fact]]
+id = "ly.consumer.return"
+market = "LY"
+claim = "Libya: days to return goods that do not match the sale"
+value = "10 days, faulty or wrong goods"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "The consumer may return the product in its original condition if it does not conform to the terms of the sale."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 6 of 2022, article 52: ten days from delivery, refund within ten days, plus damages. No return for a change of mind. Article 48 lists what the seller must tell before the contract."
+
+[[fact]]
+id = "bd.vat.standard"
+market = "BD"
+claim = "Bangladesh: standard VAT"
+value = 15
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/bangladesh/corporate/other-taxes"
+source_type = "secondary"
+quote = "The standard VAT rate in Bangladesh is 15% for the majority of goods and services."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Last reviewed 31 July 2026."
+
+[[fact]]
+id = "bd.vat.threshold"
+market = "BD"
+claim = "Bangladesh: yearly turnover above which VAT registration is due"
+value = 5000000
+unit = "BDT"
+source_url = "https://taxsummaries.pwc.com/bangladesh/corporate/other-taxes"
+source_type = "secondary"
+quote = "VAT registration is to be obtained once turnover exceeds 5 million Bangladeshi takas (BDT)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "40,000 USD. Between BDT 3 and 5 million a 4% turnover tax applies."
+
+[[fact]]
+id = "bd.tax.turnover"
+market = "BD"
+claim = "Bangladesh: turnover tax between BDT 3 million and 5 million a year"
+value = 4
+unit = "percent"
+source_url = "https://www.pwc.com/bd/en/assets/pdfs/budget/finance-act-2026-key-amendments.pdf"
+source_type = "secondary"
+quote = "until such sector-specific turnover tax is notified, the existing 4% turnover tax continues to apply."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finance Act 2026. The plan to drop the BDT 3 million floor was not passed."
+
+[[fact]]
+id = "bd.import.duty.free_limit"
+market = "BD"
+claim = "Bangladesh: value below which an imported parcel pays no duty"
+value = 1000
+unit = "BDT"
+source_url = "https://zonos.com/docs/country-guides/asia/bangladesh"
+source_type = "vendor"
+quote = "Duty de minimis: 1000 BDT"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "8 USD. VAT has no free limit on the same page."
+
+[[fact]]
+id = "bd.import.tti.example"
+market = "BD"
+claim = "Bangladesh: all import taxes together on a finished consumer good, worked example"
+value = 96.1
+unit = "percent of customs value"
+source_url = "https://trw.co/import-duty-bangladesh/"
+source_type = "secondary"
+quote = "a total tax incidence of 96.1 per cent."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Assumes 25% duty, 5% regulatory, 20% supplementary duty, 15% VAT, 7.5% advance tax and 5% income tax. The page puts the part a registered firm never gets back at about 56%. Rates change each 1 July."
+
+[[fact]]
+id = "bd.import.duty.max"
+market = "BD"
+claim = "Bangladesh: highest customs duty in use"
+value = 25
+unit = "percent"
+source_url = "https://trw.co/import-duty-bangladesh/"
+source_type = "secondary"
+quote = "The maximum applied customs duty rate is 25 per cent."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bd.ads.vat.local"
+market = "BD"
+claim = "Bangladesh: VAT on online advertisement as a service of its own, since the Finance Act 2026"
+value = 5
+unit = "percent"
+source_url = "https://www.pwc.com/bd/en/assets/pdfs/budget/finance-act-2026-key-amendments.pdf"
+source_type = "secondary"
+quote = "Online advertisement is introduced as a separate service under Service Code S007.20, attracting VAT at 5%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For ads bought from a local seller of ad space. Ads bought from abroad: see bd.ads.vat.import."
+
+[[fact]]
+id = "bd.ads.vat.import"
+market = "BD"
+claim = "Bangladesh: VAT on services bought from abroad, such as Meta ads"
+value = 15
+unit = "percent"
+source_url = "https://www.pwc.com/bd/en/assets/pdfs/budget/finance-act-2026-key-amendments.pdf"
+source_type = "secondary"
+quote = "Imported services remain subject to 15% reverse-charge VAT."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finance Act 2026."
+
+[[fact]]
+id = "tiktok.vat.bd"
+market = "BD"
+claim = "TikTok adds VAT to ads of customers in Bangladesh without a tax number"
+value = 15
+unit = "percent"
+source_url = "https://ads.tiktok.com/resources/help/article/bangladesh-about-value-added-tax?lang=en"
+source_type = "official"
+quote = "TikTok will charge 15% Value-Added Tax"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Since 8 June 2026, for customers in Bangladesh without a valid BIN. With a BIN the buyer accounts for it. Whether Meta does the same was not read."
+
+[[fact]]
+id = "bd.ads.payment.agency"
+market = "BD"
+claim = "Bangladesh: advertisers may pay foreign platforms through local agencies without separate approval"
+value = "allowed"
+unit = "text"
+source_url = "https://images.thedailystar.net/tech-startup/news/bangladesh-bank-simplifies-payment-process-ads-facebook-google-3920096"
+source_type = "secondary"
+quote = "local ad spenders can now pay for advertisements in foreign media through local advertising agencies"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Bangladesh Bank circular of 17 June 2025."
+
+[[fact]]
+id = "bd.ads.payment.sme_card"
+market = "BD"
+claim = "Bangladesh: yearly amount a small firm may pay abroad for running costs"
+value = 3000
+unit = "USD per year"
+source_url = "https://www.tbsnews.net/node/1253761"
+source_type = "secondary"
+quote = "$3,000 annually for legitimate current expenses abroad"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-06"
+notes = "Circular of 5 October 2025. Needs SME Foundation registration; the SME Card starts with up to 600 USD."
+
+[[fact]]
+id = "meta.cpm.range.bd.2026"
+market = "BD"
+claim = "Meta price for 1,000 views of a cold audience in Bangladesh, from one agency's client accounts"
+value = "40-90"
+unit = "BDT"
+source_url = "https://portfolio-vcard-updated.pages.dev/blog/meta-ads-budget-bangladesh"
+source_type = "vendor"
+quote = "Broad cold audience (Bangladesh) | ৳40–90"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-01-30"
+notes = "0.32 to 0.72 USD. The author says the numbers are client accounts of 2025 and 2026; no count. Purchase cost BDT 120 to 350 for baskets from BDT 1,500 on the same page."
+
+[[fact]]
+id = "bd.cod.share.vendor"
+market = "BD"
+claim = "Bangladesh: share of online orders on cash on delivery, vendor claim"
+value = "80-90"
+unit = "percent"
+source_url = "https://www.egrow.com/en/blog/bangladesh-cod-whatsapp-2026"
+source_type = "vendor"
+quote = "COD still accounts for an overwhelming 80-90% of all e-commerce transactions."
+accessed = 2026-12-30
+confidence = "low"
+notes = "eGrow, no source."
+
+[[fact]]
+id = "bd.cod.rto.easysell"
+market = "BD"
+claim = "Bangladesh: cash parcels that come back, vendor claim"
+value = "20-30"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bangladesh-ecommerce-bkash-mobile-money-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "near-zero return-to-origin rates compared to 20-30% RTO on COD orders."
+accessed = 2026-12-30
+confidence = "low"
+notes = "EasySell sells an order form app. eGrow says 20 to 40%."
+
+[[fact]]
+id = "bd.cod.success.pathao"
+market = "BD"
+claim = "Pathao: delivery success the courier reports"
+value = 95
+unit = "percent"
+source_url = "https://www.thedailystar.net/business/business-plus/news/how-couriers-are-powering-e-commerce-everyday-life-3932681"
+source_type = "secondary"
+quote = "maintaining a delivery success rate of over 95 percent."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07-05"
+notes = "All parcels, prepaid included, by the courier itself. It conflicts with the 20 to 30% return claims: measure your own first 30 parcels."
+
+[[fact]]
+id = "bd.ship.paperfly.city"
+market = "BD"
+claim = "Paperfly: parcel to 1 kg inside one city"
+value = 70
+unit = "BDT"
+source_url = "https://paperfly.com.bd/charges/"
+source_type = "official"
+quote = "Standard (up to 1 KG) ৳70 ৳110 ৳130"
+accessed = 2026-12-30
+confidence = "high"
+notes = "0.56 USD. Suburb 110."
+
+[[fact]]
+id = "bd.ship.paperfly.national"
+market = "BD"
+claim = "Paperfly: parcel to 1 kg to the rest of Bangladesh"
+value = 130
+unit = "BDT"
+source_url = "https://paperfly.com.bd/charges/"
+source_type = "official"
+quote = "Standard (up to 1 KG) ৳70 ৳110 ৳130"
+accessed = 2026-12-30
+confidence = "high"
+notes = "1.04 USD; BDT 20 per extra kg."
+
+[[fact]]
+id = "bd.cod.fee.steadfast"
+market = "BD"
+claim = "Steadfast: fee on the cash it collects"
+value = 1
+unit = "percent"
+source_url = "https://steadfast.com.bd/terms-and-condition"
+source_type = "official"
+quote = "1% Cash Handling & Risk Management charge."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Paperfly takes 1% as well."
+
+[[fact]]
+id = "bd.cod.return_fee.steadfast"
+market = "BD"
+claim = "Steadfast: charge for returning a refused parcel"
+value = 0
+unit = "BDT"
+source_url = "https://steadfast.com.bd/terms-and-condition"
+source_type = "official"
+quote = "Steadfast Courier Ltd. does not charge for return parcels."
+accessed = 2026-12-30
+confidence = "high"
+derived = "no charge = 0"
+notes = "The outbound fee is still due on a cancelled parcel. Paperfly: no return charge, the one delivery charge applies."
+
+[[fact]]
+id = "bd.cod.payout"
+market = "BD"
+claim = "Bangladesh: days until couriers pay the cash, vendor claim"
+value = "48-72 hours in Dhaka, 7-10 days rural"
+unit = "text"
+source_url = "https://easysellapp.com/blogs/wiki/bangladesh-ecommerce-bkash-mobile-money-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "COD remittance in Dhaka takes 48-72 hours after delivery. Rural orders? 7-10 days."
+accessed = 2026-12-30
+confidence = "low"
+
+[[fact]]
+id = "bd.gateway.bkash.range"
+market = "BD"
+claim = "Bangladesh: merchant commission of bKash and Nagad, market comparison"
+value = "1.5-2.0 and 1.0-1.5"
+unit = "percent"
+source_url = "https://quasa.io/bn/media/bkash-na-nagad-merchant-km-charge-i-besi-bikrir-niscyta-ny"
+source_type = "secondary"
+quote = "bKash-এর মার্চেন্ট কমিশন ১.৫%–২.০% এবং Nagad-এর ১.০%–১.৫% দেখানো হয়েছে।"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Second hand; each contract differs."
+
+[[fact]]
+id = "bd.gateway.bangla_qr"
+market = "BD"
+claim = "Bangladesh: lowest fee on payments by the national Bangla QR code, VAT included"
+value = 1
+unit = "percent"
+source_url = "https://www.dhakatribune.com/business/banks/414101/bangla-qr-bb-fixes-mdr-at-1%25-for-digital"
+source_type = "secondary"
+quote = "The minimum rate of merchant discount rate (MDR) or service fee has been fixed at 1% (including VAT)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-01"
+notes = "Since 1 July 2026, for bank accounts, cards and wallets that scan the code."
+
+[[fact]]
+id = "bd.gateway.sslcommerz.setup"
+market = "BD"
+claim = "SSLCommerz: one-time set-up fee of the Basic plan"
+value = 25500
+unit = "BDT"
+source_url = "https://www.transfi.com/blog/sslcommerz-alternatives-for-cross-border-payments"
+source_type = "vendor"
+quote = "one-time, non-refundable setup fee of ৳25,500 on the Basic plan"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "204 USD, stated by a rival, which also gives 2.5% per payment. A small store starts with a wallet merchant account."
+
+[[fact]]
+id = "bd.marketplace.daraz.commission.fashion"
+market = "BD"
+claim = "Daraz Bangladesh: commission on sarees and other traditional clothing, before VAT"
+value = 17.39
+unit = "percent"
+source_url = "https://jaduz.com/en/blog/daraz-seller-account-fees-bangladesh"
+source_type = "vendor"
+quote = "Saree, panjabi, salwar kameez, unstitched three-piece | 17.39%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "20.0% with VAT. Lowest rate read 10.43% (honey), phone covers 15.65%. By a rival marketplace; the full card is not public."
+
+[[fact]]
+id = "bd.marketplace.daraz.payment_fee"
+market = "BD"
+claim = "Daraz Bangladesh: payment fee before tax"
+value = 2.69
+unit = "percent"
+source_url = "https://jaduz.com/en/blog/daraz-seller-account-fees-bangladesh"
+source_type = "vendor"
+quote = "2.69% before tax, 3.09% with tax"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+
+[[fact]]
+id = "bd.marketplace.daraz.payout"
+market = "BD"
+claim = "Daraz Bangladesh: payout cycle"
+value = "weekly, five days later"
+unit = "text"
+source_url = "https://jaduz.com/en/blog/daraz-seller-account-fees-bangladesh"
+source_type = "vendor"
+quote = "Weekly payouts, five days after each weekly cycle closes"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "An individual joins with a national ID and a cheque of an own bank account."
+
+[[fact]]
+id = "bd.law.ecommerce.dbid"
+market = "BD"
+claim = "Bangladesh: every online shop and Facebook page needs a Digital Business ID"
+value = "required"
+unit = "text"
+source_url = "https://www.thedailystar.net/business/economy/news/nid-sufficient-securing-digital-business-id-3060886"
+source_type = "secondary"
+quote = "can no longer operate e-commerce businesses in the country without having a digital business identification"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-06-30"
+notes = "2022 rule. A national ID is enough; no trade licence needed when a site or page exists. Terms must be shown in Bengali."
+
+[[fact]]
+id = "bd.consumer.delivery_days"
+market = "BD"
+claim = "Bangladesh: longest delivery time for a prepaid order in the same city"
+value = 5
+unit = "days"
+source_url = "https://www.thedailystar.net/law-our-rights/news/overview-the-digital-commerce-operation-guidelines-2021-2128871"
+source_type = "secondary"
+quote = "products delivered within the same city should be made within 5 days if payment is made"
+accessed = 2026-12-30
+confidence = "high"
+notes = "10 days to another city; hand-over to the courier within 48 hours of payment; refund within 10 days if not delivered. Digital Commerce Operation Guidelines 2021. A China parcel cannot meet this."
+
+[[fact]]
+id = "bd.supply.bikroy"
+market = "BD"
+claim = "Bikroy, the classifieds site: wholesale offer of men's shirts, 100 pieces"
+value = 100
+unit = "BDT per piece"
+source_url = "https://bikroy.com/bn/wholesale-and-bulk"
+source_type = "secondary"
+quote = "BDT 100 Per Piece"
+accessed = 2026-12-30
+confidence = "low"
+notes = "0.80 USD, one advert on 30 December 2026. The wholesale section shows public prices by piece, set or ton; quality unknown, see the goods first."
+
+[[gap]]
+question = "A Meta or TikTok ad price with a stated sample for Iraq and Libya"
+tried = "Lebesgue and Stackmatix do not list them. One blog (thesrzone) prints 2.00, 0.20 and 0.40 USD without source or date and contradicts itself on the United States, so it was not used. Two Iraqi agency pages, a Libyan media buyer's price article and a Libyan top-up service name no figure."
+
+[[gap]]
+question = "Iraq: free limit and handling fee for small parcels in the customs law"
+tried = "Zonos says 0, parcel-guide.eu says about 50 USD; the customs authority's page and tariff text give no parcel rule."
+
+[[gap]]
+question = "Iraq: licence fee of the e-commerce regulation and whether the platform is open"
+tried = "Gazette 4818 leaves the fee to the ministry; the ministry's merchant guide of July 2026 at cac.gov.iq did not open."
+
+[[gap]]
+question = "Iraq: price list, return fee and payout days of Al-Waseet, Prime, Boxy; commission of Miswag, Alsaree3, Talabat"
+tried = "Searches in Arabic and English found no published list; ChannelEngine says Miswag's commission depends on the category."
+
+[[gap]]
+question = "Algeria: price list, return fee and cash fee of Yalidine, ZR Express, Maystro and NOEST from the couriers"
+tried = "DZBuild checked each courier site in December 2026: most publish no price; ZR has a calculator only. Far south prices not found."
+
+[[gap]]
+question = "Algeria: is the 2027 finance law with platform VAT in force, and is the import programme open for finished goods in 2027"
+tried = "KPMG describes the draft of October 2026; TSA describes the window of spring 2026. The final law was not found."
+
+[[gap]]
+question = "Algeria: may an auto-entrepreneur resell goods online, and shop prices on Ouedkniss"
+tried = "The tax guide names no list of excluded activities; articles on Ouedkniss give no price."
+
+[[gap]]
+question = "Tunisia: parcel tax for goods bought online abroad and the VAT threshold in the law"
+tried = "Zonos says no free limit; French guides speak of a flat fraction without the text. PwC gives no VAT threshold."
+
+[[gap]]
+question = "Tunisia: open marketplaces with a published commission after Jumia's exit"
+tried = "Only store lists and classifieds were found."
+
+[[gap]]
+question = "Libya: rules of the 2023 decision on online stores (licence, nationality, fees)"
+tried = "Decision 7 of 2023 of the economy ministry approves a regulation for online stores; both addresses at lawsociety.ly failed."
+
+[[gap]]
+question = "Libya: are the import taxes of early 2026 still collected in December 2026"
+tried = "Libya Herald of March 2026 reports a suspension on essentials; nothing later was read."
+
+[[gap]]
+question = "Libya: return fee per refused parcel and the online card gateway fee"
+tried = "MDM Express and store pages give delivery prices only; the central bank page covers till payments."
+
+[[gap]]
+question = "Bangladesh: does Meta add 15% VAT for advertisers without a tax number, as TikTok does"
+tried = "Only older press reports on Meta were found."
+
+[[gap]]
+question = "Bangladesh: tax on ready-made clothing or cosmetics by tariff line for 2026-27"
+tried = "Only a worked example with 96.1% was read; the tariff schedule was not opened."
+
+[[gap]]
+question = "Does 2Checkout pay out to a seller in Bangladesh"
+tried = "Bangladesh is not on its list of refused countries; no page that says it is served was found."

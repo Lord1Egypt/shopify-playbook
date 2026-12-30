@@ -99,6 +99,30 @@ class Choose(unittest.TestCase):
         self.assertGreaterEqual(at.unit.contribution, 1.25 * at.median_cpa)
         self.assertLess(under.unit.contribution, 1.25 * under.median_cpa)
 
+    def test_a_company_abroad_opens_its_routes(self):
+        r = choose.choose({"residence": "EG", "capital_usd": 5000, "has_company_in": ["DE"], "markets": ["DE"]}, simulate=False)
+        dealer = next(x for x in r["options"] if x["model"] == "dealer_dropship")
+        self.assertIn("lives in EG", dealer["through_company_in"])
+        self.assertIn("Nobody gave a monthly loss limit", r["notes"][0])
+        r = choose.choose({"residence": "EG", "capital_usd": 5000, "has_company_in": ["KR"]}, simulate=False)
+        self.assertTrue(any("company in KR" in x for x in r["notes"]))
+
+    def test_an_override_can_belong_to_one_model(self):
+        """Furniture freight makes the dealer route impossible, says so, and leaves print on demand as it was."""
+        i = {"residence": "NL", "capital_usd": 3000, "markets": ["NL"]}
+        plain = choose.choose(i, simulate=False)
+        r = choose.choose({**i, "overrides": {"dealer_dropship": {"model.goods_share": 0.65, "model.base_price": 200, "market.local_delivery": 45}}}, simulate=False)
+        self.assertTrue(any(k.startswith("dealer_dropship: loses money on every order") for k in r["blocked"]))
+        pod = lambda x: next(o["product_must"] for o in x["options"] if o["model"] == "print_on_demand")     # noqa: E731
+        self.assertEqual(pod(r), pod(plain))
+        with self.assertRaisesRegex(ValueError, "no such model"):
+            choose.choose({**i, "overrides": {"dealer": {}}}, simulate=False)
+
+    def test_a_click_price_in_dollars(self):
+        cpa = lambda **k: scenario.build("NL", "dealer_dropship", {f"market.{a}": b for a, b in k.items()}).median_cpa      # noqa: E731
+        self.assertAlmostEqual(cpa(google_click_usd=0.96 * 0.44), cpa(), places=6)
+        self.assertAlmostEqual(cpa(google_click_usd=1.05) / cpa(), 1.05 / 0.96 / 0.44, places=6)
+
     def test_measure_first_says_what_to_measure(self):
         r = choose.choose({**self.i, "residence": "TR", "has_company_in": ["TR"], "markets": ["TR"], "capital_usd": 5000, "monthly_loss_limit_usd": 1000}, simulate=False)
         self.assertEqual(r["options"][0]["verdict"], "measure first")
