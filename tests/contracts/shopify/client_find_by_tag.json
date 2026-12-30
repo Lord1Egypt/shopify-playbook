@@ -1,0 +1,36 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/products",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Filter `tag:` is documented; the page has no sample with it. Search may lag behind a write by seconds: the launch keeps the id in its own file as well.",
+ "scopes": [
+  "read_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($q: String!) { products(first: 5, query: $q) { nodes { id title status } } }",
+   "variables": {
+    "q": "tag:'pb-launch-fixture'"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "products": {
+    "nodes": [
+     {
+      "id": "gid://shopify/Product/78",
+      "title": "Fixture mat",
+      "status": "DRAFT"
+     }
+    ]
+   }
+  }
+ }
+}

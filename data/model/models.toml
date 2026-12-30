@@ -194,7 +194,7 @@ stock = true
 listed = true
 markets = ["TR","EG","AE","SA","BR","MX","PK","ID","NG","PL","NL","VN","TH","MY","CO","KE"]
 base_price = { v = 35, src = "K", lo = 22, hi = 60, why = "a chosen floor, not the market: everyday goods in the price pairs sold for 4 to 5 USD, where delivery and fees eat the margin" }
-goods_share = { v = 0.4, src = "F:tr.wholesale.share.middle", lo = 0.25, hi = 0.77, why = "wholesale against the middle offer: Turkey 0.40 (10 pairs), Egypt 0.39 (11 pairs), F:eg.wholesale.share.middle; against the LOWEST offer 0.61 and 0.45" }
+goods_share = { v = 0.4, src = "F:tr.wholesale.share.middle", lo = 0.3, hi = 0.5, why = "wholesale against the middle offer: Turkey 0.40 (10 pairs), Egypt 0.39 (11 pairs), F:eg.wholesale.share.middle. The pairs ran from 0.07 to 0.77 and against the LOWEST offer 0.61 and 0.45: the range here is what is left after rb.local-listing step 3 has thrown out the rest" }
 moq = { v = 60, src = "K", lo = 12, hi = 500, why = "cartons of 12 to 500, usually 100 for cheap items, in the Turkish pairs, F:tr.wholesale.importer.order.min" }
 test_moq = { v = 20, src = "K", lo = 12, hi = 100, why = "Egypt sells from 12, F:eg.wholesale.board.order.min; Turkish importers want about 290 USD an order" }
 test_markup = { v = 1.25, src = "K", lo = 1, hi = 1.6, why = "price paid per unit in a small lot against a normal lot" }

@@ -1,0 +1,95 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Fields read on the pages of ProductSetInput, ProductVariantSetInput, FileSetInput, InventoryItemInput and ProductSetInventoryInput (names available and on_hand). List fields are synced: what is left out of variants or files is deleted on a second productSet. Pictures come from an external https address or a staged upload.",
+ "scopes": [
+  "write_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($synchronous: Boolean!, $productSet: ProductSetInput!) { productSet(synchronous: $synchronous, input: $productSet) { product { id status variants(first: 100) { nodes { id price } } } userErrors { field message } } }",
+   "variables": {
+    "synchronous": true,
+    "productSet": {
+     "title": "Fixture mat",
+     "descriptionHtml": "<p>Text</p>",
+     "vendor": "Fixture",
+     "productType": "Mats",
+     "tags": [
+      "pb-launch-fixture"
+     ],
+     "productOptions": [
+      {
+       "name": "Colour",
+       "position": 1,
+       "values": [
+        {
+         "name": "Grey"
+        }
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "optionValues": [
+        {
+         "optionName": "Colour",
+         "name": "Grey"
+        }
+       ],
+       "price": "45.00",
+       "inventoryPolicy": "DENY",
+       "inventoryItem": {
+        "tracked": true,
+        "cost": "15.20"
+       },
+       "sku": "F1",
+       "compareAtPrice": "55.00",
+       "inventoryQuantities": [
+        {
+         "locationId": "gid://shopify/Location/1",
+         "name": "available",
+         "quantity": 12
+        }
+       ]
+      }
+     ],
+     "files": [
+      {
+       "originalSource": "https://cdn.example.com/a.jpg",
+       "alt": "Mat",
+       "contentType": "IMAGE"
+      }
+     ],
+     "status": "DRAFT"
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "productSet": {
+    "product": {
+     "id": "gid://shopify/Product/78",
+     "status": "DRAFT",
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/781",
+        "price": "45.00"
+       }
+      ]
+     }
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

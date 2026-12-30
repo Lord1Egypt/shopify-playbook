@@ -84,6 +84,26 @@ class ShopifyContract(unittest.TestCase):
             sent = json.loads(self.net.calls[1]["body"])
             self.assertEqual((words(sent["query"]), sent["variables"]), (words(c["request"]["body"]["query"]), v))
 
+    def test_launch_calls_match(self):
+        """What a launch and a parcel number send, variable for variable, and what is read out of the answer."""
+        runs = {"client_create_draft": (lambda s, v: s.create_draft({k: x for k, x in v["productSet"].items() if k != "status"}), lambda r: r["status"] == "DRAFT"),
+                "client_find_by_tag": (lambda s, v: s.find_by_tag("pb-launch-fixture"), lambda r: len(r) == 1),
+                "client_locations": (lambda s, v: s.location(), lambda r: r == "gid://shopify/Location/1"),
+                "client_publications": (lambda s, v: s.online_store(), lambda r: r == "gid://shopify/Publication/244171671"),
+                "client_publish": (lambda s, v: s.publish(v["id"], v["publicationId"]), lambda r: r["publishedOnPublication"]),
+                "client_to_ship": (lambda s, v: s.to_ship(v["id"]), lambda r: r["name"] == "#1007"),
+                "client_fulfil": (lambda s, v: s.fulfil(v["fulfillment"]["lineItemsByFulfillmentOrder"][0]["fulfillmentOrderId"], *(v["fulfillment"]["trackingInfo"][k] for k in ("company", "number", "url")), True),
+                                  lambda r: r["status"] == "SUCCESS")}
+        for name, (run, ok) in runs.items():
+            c = contract(f"shopify/{name}")
+            s = self.shop(c["response"])
+            v = c["request"]["body"]["variables"]
+            self.assertTrue(ok(run(s, v)), name)
+            sent = json.loads(self.net.calls[1]["body"])
+            self.assertEqual((words(sent["query"]), sent["variables"]), (words(c["request"]["body"]["query"]), v))
+        two = {"data": {"locations": {"nodes": [{"id": "1", "name": "a", "isActive": True}, {"id": "2", "name": "b", "isActive": True}]}}}
+        self.assertIsNone(self.shop(two).location())        # a person says where
+
     def test_a_filter_that_is_ignored_is_an_error(self):
         with self.assertRaisesRegex(ShopifyError, "filter was ignored"):
             self.shop(contract("shopify/error_search_warning")["response"]).gql("query { x }")
@@ -180,6 +200,25 @@ class MetaContract(unittest.TestCase):
         m = self.meta((502, b"<html>"), {"id": "9"})
         with self.assertRaises(MetaError):
             m.create_paused_campaign("x")           # creating is never repeated blindly
+
+    def test_launch_calls_match(self):
+        """Form fields as documented, everything PAUSED, and a failed creation is not repeated."""
+        form = lambda i: {k: v[0] for k, v in urllib.parse.parse_qs(self.net.calls[i]["body"].decode()).items()}      # noqa: E731
+        want = lambda n: contract(f"meta/{n}")["request"]["form"]      # noqa: E731
+        m = self.meta(*(contract(f"meta/{n}")["response"] for n in ("adset_create_paused", "adimage_upload", "adcreative_create", "ad_create_paused")))
+        self.assertEqual(m.create_paused_adset("fixture [pb:78]", "120000000", 600, ["DE"], "200", "Example GmbH"), "120000001")
+        h = m.upload_image(b"\x89PNG")
+        self.assertEqual(m.create_link_ad("fixture ad 1", "120000001", "100", "https://example.com/p?utm_source=meta", h, "Text", "Headline"), "120000003")
+        for i, n in enumerate(("adset_create_paused", "adimage_upload", "adcreative_create", "ad_create_paused")):
+            self.assertEqual(form(i), want(n), n)
+        self.assertEqual({form(i).get("status", "PAUSED") for i in range(4)}, {"PAUSED"})
+        m = self.meta({"id": "1"})
+        m.create_paused_adset("x", "1", 600, ["US"], "2", ages=(25, 55))
+        self.assertEqual(json.loads(form(0)["targeting"])["targeting_automation"], {"advantage_audience": 0})
+        self.assertNotIn("dsa_payor", form(0))
+        m = self.meta((502, b"<html>"), {"id": "9"})
+        with self.assertRaises(MetaError):
+            m.create_paused_adset("x", "1", 600, ["US"], "2")
 
     def test_pause_all_uses_few_writes(self):
         sets = [{"id": str(i), "name": "x", "status": "ACTIVE", "effective_status": "ACTIVE", "campaign_id": "c"} for i in range(40)]

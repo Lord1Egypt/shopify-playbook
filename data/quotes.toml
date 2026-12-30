@@ -230,3 +230,13 @@ values = [
   { adtest = 10, column = "min_orders_to_continue", market = "TR", model = "marketplace_local" },
   { adtest = 10, column = "min_orders_to_scale", market = "TR", model = "marketplace_local" },
 ]
+
+[[quote]]
+file = "docs/runbooks.md"
+text = "simulated: Turkey {}%, Indonesia {}%, Thailand {}%, Egypt {}%"
+values = [
+  { result = "feasibility", where = { market = "TR", model = "marketplace_local", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "ID", model = "marketplace_local", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "TH", model = "marketplace_local", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "EG", model = "marketplace_local", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+]

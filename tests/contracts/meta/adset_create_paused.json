@@ -1,0 +1,30 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign",
+ "read": "2026-12-30",
+ "origin": "built from the documented parameters",
+ "notes": "dsa_payor and dsa_beneficiary are required for the EU (error subcodes 3858079, 3858081). promoted_object as in the sample of the advantage-shopping-campaigns page. advantage_audience: 1 opts in, 0 out, and must be given when ages are set (page audiences/reference/targeting-expansion/advantage-audience).",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/adsets",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "form": {
+   "name": "fixture [pb:78]",
+   "campaign_id": "120000000",
+   "daily_budget": "600",
+   "billing_event": "IMPRESSIONS",
+   "optimization_goal": "OFFSITE_CONVERSIONS",
+   "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+   "promoted_object": "{\"pixel_id\": \"200\", \"custom_event_type\": \"PURCHASE\"}",
+   "targeting": "{\"geo_locations\": {\"countries\": [\"DE\"]}, \"targeting_automation\": {\"advantage_audience\": 1}}",
+   "status": "PAUSED",
+   "dsa_beneficiary": "Example GmbH",
+   "dsa_payor": "Example GmbH"
+  }
+ },
+ "response": {
+  "id": "120000001",
+  "success": true
+ }
+}

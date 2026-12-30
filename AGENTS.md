@@ -30,6 +30,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Money runs short, payouts late, supplier wants cash | `cash state/cash.toml` | `data/cash.example.toml`, `rb.payout-hold`, `templates/cash/` |
 | Duties before the first order | `legal DE` (28 countries; without a code it lists them), `show <country>` | `data/legal.toml` |
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
+| Put a product on sale and start its ads | `ops launch <file> check`, `draft`, `publish`, `ads`, `start`; `ops track` | `rb.launch`, `data/launch.example.toml` |
 | Run it day by day | `ops practice new` (made-up store, same commands), `ops live read` | `rb.go-live`, `rb.daily`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |
 | New angle nobody uses | `find <topic> --kind idea` | `data/ideas.toml` (hypotheses with a cheap test each) |

@@ -1,0 +1,24 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-image",
+ "read": "2026-12-30",
+ "origin": "built from the documented parameters",
+ "notes": "Return type on the page: map of names to structs with hash and url. The page shows no sample answer: the first hash in the map is taken.",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/adimages",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "form": {
+   "bytes": "iVBORw=="
+  }
+ },
+ "response": {
+  "images": {
+   "bytes": {
+    "hash": "aabbcc",
+    "url": "https://example.com/i"
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "",
+ "scopes": [
+  "write_publications"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($id: ID!, $input: [PublicationInput!]!, $publicationId: ID!) { publishablePublish(id: $id, input: $input) { publishable { publishedOnPublication(publicationId: $publicationId) } userErrors { field message } } }",
+   "variables": {
+    "id": "gid://shopify/Product/78",
+    "input": [
+     {
+      "publicationId": "gid://shopify/Publication/244171671"
+     }
+    ],
+    "publicationId": "gid://shopify/Publication/244171671"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "publishablePublish": {
+    "publishable": {
+     "publishedOnPublication": true
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

@@ -95,6 +95,11 @@ AR = [(re.compile(a), b) for a, b in (
 STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:\+\d\d:\d\d|Z)? ?")
 
 
+def for_owner(lang: str, ar: str, en: str) -> str:
+    """The reason on the owner's phone, in a language they read."""
+    return ar if lang.split("-")[0] == "ar" else en
+
+
 def say(text: str, lang: str) -> str:
     text = STAMP.sub("", text)
     if lang.split("-")[0] == "ar":

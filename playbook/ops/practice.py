@@ -97,6 +97,15 @@ class Practice:
         (self.dir / "processed.txt").write_text("", encoding="utf-8")
         self.save()
 
+    def _runs(self, a: dict) -> bool:
+        """An ad set spends only when it, its campaign and one of its ads are on. The five from the start have no parts of their own."""
+        c = self.w.get("campaigns", {}).get(a.get("campaign"))
+        return a["active"] and (c is None or c["active"]) and ("campaign" not in a or any(x["active"] for x in self.w.get("creatives", {}).values() if x["adset"] == a["id"]))
+
+    def _new_id(self, first: str) -> str:
+        self.w["made"] = self.w.get("made", 0) + 1
+        return f"{first}{self.w['made']:05d}"
+
     def save(self) -> None:
         self.file.write_text(json.dumps(self.w), encoding="utf-8")
 
@@ -111,14 +120,14 @@ class Practice:
             rng = random.Random(w["seed"] * 1000 + w["day"])
             day = (dt.date.fromisoformat(w["start"]) + dt.timedelta(days=w["day"])).isoformat()
             for i, a in w["ads"].items():
-                if not a["active"]:
+                if not self._runs(a):
                     continue
                 x = a["budget"] * rng.uniform(0.85, 1.15)
                 w["spend"].append([day, i, round(x, 2)])
                 p = w["products"].get(a["product"])
                 if p is None or p["status"] != "ACTIVE" or w["bad_day"]:
                     continue
-                cheap = 0.35 if p["price"] < PRICE / 2 else 1
+                cheap = 0.35 if p["price"] < p.get("list", PRICE) / 2 else 1
                 lam, got, q = x / (w["cpa"][a["product"]] * cheap), 0, rng.random()
                 term = total = math.exp(-lam)
                 while q > total and got < p["stock"]:
@@ -217,13 +226,14 @@ class Practice:
     def truth(self) -> dict:
         w, out = self.w, []
         for p, x in w["products"].items():
+            be = round(BREAKEVEN * x.get("list", PRICE) / PRICE, 2)
             ads = [i for i, a in w["ads"].items() if a["product"] == p]
             spent = sum(s for _, i, s in w["spend"] if i in ads)
             n = sum(o["product"] == p for o in w["orders"])
-            out.append({"product": p, "true_cost_per_order": round(w["cpa"][p], 2), "breakeven": BREAKEVEN, "should_run": w["cpa"][p] < BREAKEVEN, "ad_runs": any(w["ads"][i]["active"] for i in ads),
-                        "spent": round(spent, 2), "orders": n, "result": round(n * BREAKEVEN - spent, 2)})
+            out.append({"product": p, "true_cost_per_order": round(w["cpa"][p], 2), "breakeven": be, "should_run": w["cpa"][p] < be, "ad_runs": any(self._runs(w["ads"][i]) for i in ads),
+                        "spent": round(spent, 2), "orders": n, "result": round(n * be - spent, 2)})
         spent = sum(s for *_, s in w["spend"])
-        return {"day": w["day"], "products": out, "spent": round(spent, 2), "result_before_refunds": round(len(w["orders"]) * BREAKEVEN - spent, 2), "broken_now": w["broken"]}
+        return {"day": w["day"], "products": out, "spent": round(spent, 2), "result_before_refunds": round(sum(x["result"] for x in out), 2), "broken_now": w["broken"]}
 
     # --- the platforms' side of the wire
 
@@ -247,11 +257,48 @@ class Practice:
         if "shopify" in self.w["broken"]:
             return 400, {"error": "app_not_installed"}
         if u.path.endswith("access_token"):
-            return 200, {"access_token": "practice", "expires_in": 86399, "scope": "read_products,write_products,read_orders,read_all_orders,read_shopify_payments_disputes,read_shopify_payments_payouts"}
+            return 200, {"access_token": "practice", "expires_in": 86399, "scope": "read_products,write_products,read_publications,write_publications,read_locations,write_merchant_managed_fulfillment_orders,read_orders,read_all_orders,read_shopify_payments_disputes,read_shopify_payments_payouts"}
         d = json.loads(body)
         q, v = d["query"], d["variables"]
         money = lambda x: {"shopMoney": {"amount": f"{x:.2f}", "currencyCode": "USD"}}        # noqa: E731
         w = self.w
+        if "productSet(" in q:
+            x = v["productSet"]
+            if not x.get("title"):
+                return 200, {"data": {"productSet": {"product": None, "userErrors": [{"field": ["title"], "message": "Title can't be blank"}]}}}
+            pid, prices = self._new_id("81000"), [float(i["price"]) for i in x["variants"]]
+            stock = [sum(n["quantity"] for n in i.get("inventoryQuantities", [])) for i in x["variants"]]
+            w["products"][pid] = {"title": x["title"], "price": prices[0], "list": prices[0], "stock": sum(stock) if x["variants"][0]["inventoryItem"]["tracked"] else 100000, "status": x["status"],
+                                  "tags": x["tags"], "more": prices[1:], "tracked": x["variants"][0]["inventoryItem"]["tracked"]}
+            w["cpa"][pid] = MEDIAN * prices[0] / PRICE * math.exp(random.Random(w["seed"] * 7 + int(pid)).gauss(0, SIGMA))
+            self.save()
+            return 200, {"data": {"productSet": {"product": {"id": f"gid://shopify/Product/{pid}", "status": x["status"], "variants": {"nodes": [
+                {"id": f"gid://shopify/ProductVariant/{pid}{n}", "price": f"{y:.2f}"} for n, y in enumerate(prices, 1)]}}, "userErrors": []}}}
+        if "products(first" in q:
+            tag = re.search(r"tag:'([^']+)'", v["q"])[1]
+            return 200, {"data": {"products": {"nodes": [{"id": f"gid://shopify/Product/{i}", "title": p["title"], "status": p["status"]} for i, p in w["products"].items() if tag in p.get("tags", [])]}}}
+        if "locations(first" in q:
+            return 200, {"data": {"locations": {"nodes": [{"id": "gid://shopify/Location/1", "name": "Practice shelf", "isActive": True}]}}}
+        if "publications(first" in q:
+            return 200, {"data": {"publications": {"edges": [{"node": {"id": "gid://shopify/Publication/1", "autoPublish": False, "supportsFuturePublishing": True}},
+                                                             {"node": {"id": "gid://shopify/Publication/2", "autoPublish": False, "supportsFuturePublishing": False}}]}}}
+        if "publishablePublish(" in q:
+            w["products"][v["id"].rsplit("/", 1)[1]]["published"] = True
+            self.save()
+            return 200, {"data": {"publishablePublish": {"publishable": {"publishedOnPublication": v["publicationId"].endswith("/1")}, "userErrors": []}}}
+        if "fulfillmentCreate(" in q:
+            f = v["fulfillment"]
+            o = next((o for o in w["orders"] if "9" + o["id"] == f["lineItemsByFulfillmentOrder"][0]["fulfillmentOrderId"].rsplit("/", 1)[1]), None)
+            if o is None or o.get("tracking"):
+                return 200, {"data": {"fulfillmentCreate": {"fulfillment": None, "userErrors": [{"field": ["fulfillment"], "message": "Fulfillment order does not exist or is closed"}]}}}
+            o["tracking"], o["changed"] = f["trackingInfo"], (dt.date.fromisoformat(w["start"]) + dt.timedelta(days=w["day"])).isoformat()
+            self.save()
+            return 200, {"data": {"fulfillmentCreate": {"fulfillment": {"id": f"gid://shopify/Fulfillment/7{o['id']}", "status": "SUCCESS", "trackingInfo": [{"url": None, **f["trackingInfo"]}]}, "userErrors": []}}}
+        if "order(id" in q:
+            o = next((o for o in w["orders"] if o["id"] == v["id"].rsplit("/", 1)[1]), None)
+            return 200, {"data": {"order": o and {"id": v["id"], "name": f"#{o['id'][-4:]}", "cancelledAt": None, "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "fulfillmentOrders": {"edges": [{"node": {
+                "id": f"gid://shopify/FulfillmentOrder/9{o['id']}", "status": "CLOSED" if o.get("tracking") else "OPEN", "supportedActions": [] if o.get("tracking") else [{"action": "CREATE_FULFILLMENT"}],
+                "lineItems": {"edges": [{"node": {"id": f"gid://shopify/FulfillmentOrderLineItem/8{o['id']}", "remainingQuantity": 0 if o.get("tracking") else 1}}]}}}]}}}}
         if "productUpdate(" in q:
             pid = v["product"]["id"].rsplit("/", 1)[1]
             w["products"][pid]["status"] = v["product"]["status"]
@@ -259,13 +306,13 @@ class Practice:
             return 200, {"data": {"productUpdate": {"product": {"id": v["product"]["id"], "status": v["product"]["status"]}, "userErrors": []}}}
         if "productVariantsBulkUpdate(" in q:
             pid = v["productId"].rsplit("/", 1)[1]
-            w["products"][pid]["price"] = float(v["variants"][0]["price"])
+            w["products"][pid]["price"] = w["products"][pid]["list"] = float(v["variants"][0]["price"])
             self.save()
             return 200, {"data": {"productVariantsBulkUpdate": {"productVariants": v["variants"], "userErrors": []}}}
         if "orders(first" in q:
             since = re.search(r">='([\d-]+)", v["q"])[1]
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "updatedAt": o["changed"] + "T12:00:00Z", "cancelledAt": None, "test": False,
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "displayFulfillmentStatus": "UNFULFILLED", "currentTotalPriceSet": money(o["total"] - o["refunded"]),
+                      "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "displayFulfillmentStatus": "FULFILLED" if o.get("tracking") else "UNFULFILLED", "currentTotalPriceSet": money(o["total"] - o["refunded"]),
                       "originalTotalPriceSet": money(o["total"]), "totalRefundedSet": money(o["refunded"]),
                       "lineItems": {"pageInfo": {"hasNextPage": False}, "nodes": [{"quantity": 1, "product": {"id": f"gid://shopify/Product/{o['product']}"},
                                                                                 "variant": {"id": f"gid://shopify/ProductVariant/{o['product']}1", "product": {"id": f"gid://shopify/Product/{o['product']}"}}}]}}
@@ -282,7 +329,8 @@ class Practice:
             pid = v["id"].rsplit("/", 1)[1]
             p = w["products"].get(pid)
             return 200, {"data": {"product": p and {"id": v["id"], "title": p["title"], "status": p["status"], "variants": {"pageInfo": {"hasNextPage": False}, "nodes": [
-                {"id": f"gid://shopify/ProductVariant/{pid}1", "price": f"{p['price']:.2f}", "inventoryQuantity": p["stock"], "inventoryItem": {"tracked": True, "unitCost": {"amount": str(LANDED)}}}]}}}}
+                {"id": f"gid://shopify/ProductVariant/{pid}{n}", "price": f"{x:.2f}", "inventoryQuantity": p["stock"] if n == 1 else 0, "inventoryItem": {"tracked": p.get("tracked", True), "unitCost": {"amount": str(LANDED)}}}
+                for n, x in enumerate([p["price"], *p.get("more", [])], 1)]}}}}
         return 200, {"data": {"shop": {"name": "Practice", "myshopifyDomain": u.netloc, "currencyCode": "USD", "ianaTimezone": "UTC", "timezoneOffsetMinutes": 0,
                                        "plan": {"publicDisplayName": "Basic", "shopifyPlus": False, "partnerDevelopment": False}}}}
 
@@ -292,8 +340,37 @@ class Practice:
         node = u.path.split("/", 2)[2]
         q = {k: v[0] for k, v in urllib.parse.parse_qs((body.decode() if method == "POST" else u.query)).items()}
         ads = {i: a for i, a in self.w["ads"].items() if a["on"] == "meta"}
-        show = lambda i: {"id": i, "name": ads[i]["name"], "status": "ACTIVE" if ads[i]["active"] else "PAUSED", "effective_status": "ACTIVE" if ads[i]["active"] else "PAUSED",       # noqa: E731
-                          "daily_budget": str(round(ads[i]["budget"] * 100)), "campaign_id": "c" + i}
+        word = lambda on: "ACTIVE" if on else "PAUSED"      # noqa: E731
+        camps, creatives = self.w.setdefault("campaigns", {}), self.w.setdefault("creatives", {})
+        show = lambda i: {"id": i, "name": ads[i]["name"], "status": word(ads[i]["active"]), "daily_budget": str(round(ads[i]["budget"] * 100)), "campaign_id": ads[i].get("campaign", "c" + i),       # noqa: E731
+                          "effective_status": "PAUSED" if not ads[i]["active"] else "CAMPAIGN_PAUSED" if not camps.get(ads[i].get("campaign"), {"active": True})["active"] else "ACTIVE"}
+        if method == "POST" and node.startswith("act_"):
+            edge, new = node.split("/")[1], None
+            if q.get("status", "PAUSED") != "PAUSED":
+                return 400, {"error": {"message": "practice: everything is created paused", "type": "OAuthException", "code": 100}}
+            if edge == "campaigns":
+                new = self._new_id("12100")
+                camps[new] = {"name": q["name"], "active": False}
+            elif edge == "adsets":
+                new, tag = self._new_id("12200"), re.search(r"\[pb:(\d+)\]", q["name"])
+                self.w["ads"][new] = {"id": new, "on": "meta", "product": tag[1] if tag else "", "budget": int(q["daily_budget"]) / 100, "active": False, "name": q["name"], "campaign": q["campaign_id"]}
+            elif edge == "adimages":
+                return 200, {"images": {"bytes": {"hash": hashlib.md5(q["bytes"].encode()).hexdigest(), "url": "https://example.invalid/i"}}}
+            elif edge == "adcreatives":
+                new = self._new_id("12300")
+            elif edge == "ads":
+                new = self._new_id("12400")
+                creatives[new] = {"name": q["name"], "active": False, "adset": q["adset_id"]}
+            self.save()
+            return 200, {"id": new}
+        if node.endswith("/campaigns") or node.endswith("/ads"):
+            return 200, {"data": [{"id": i, "name": x["name"], "status": word(x["active"]), "effective_status": word(x["active"])} for i, x in (camps if node.endswith("/campaigns") else creatives).items()]}
+        if part := camps.get(node) or creatives.get(node):
+            if method == "POST":
+                part["active"] = q["status"] == "ACTIVE"
+                self.save()
+                return 200, {"success": True}
+            return 200, {"id": node, "name": part["name"], "status": word(part["active"]), "effective_status": word(part["active"])}
         if node.endswith("/adsets"):
             return 200, {"data": [show(i) for i in ads]}
         if node.endswith("/insights"):

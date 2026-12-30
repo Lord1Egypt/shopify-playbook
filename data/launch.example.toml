@@ -1,0 +1,49 @@
+# One product from file to a running test. Copy to state/launch/<id>.toml, fill every value from this product's own papers, then:
+#   python3 -m playbook ops launch state/launch/<id>.toml check | draft | publish | ads | start      (docs/runbooks.md rb.launch)
+# [product] money is in the store's currency, [money] and daily_usd in US dollars. Leave [ads] out when there is no ad money.
+id = "wool-mat-de"                      # the file's name without .toml, never reused for another product
+
+[product]
+title = "Felt mat, 90 x 40 cm"
+description_html = "<p>Pressed wool felt, 4 mm thick, weighed at 610 g. Ships from Hamburg in 1 to 2 working days. Returns within 14 days.</p>"
+country_of_sale = "DE"
+price = 45.00
+cost = 15.20                            # shown to nobody but the admin
+# compare_at = 55.00                    # only a price really charged before, with the proof beside it
+# compare_at_proof = "sold at 55.00 from 2027-01-02 to 2027-02-10, orders 1010 to 1064"
+vendor = "Own brand"
+type = "Desk mats"
+sku = "FELT90"
+stock = 40                              # a number, "untracked", or one per variant: { "Grey" = 20, "Black" = 20 }
+options = { Colour = ["Grey", "Black"] }
+# variant_price = { "Black" = 47.00 }
+images = ["https://cdn.shopify.com/s/files/1/0000/0000/files/felt-grey.jpg"]      # https links, for example from the admin under Content > Files
+alt = "Grey felt desk mat on an oak table"
+media_rights = "own photos, 2027-01-09"
+sample_passed = 2027-01-08
+legal_read = 2027-01-09
+
+[money]                                 # `python3 -m playbook unit DE dealer_dropship --set ...` with this product's costs
+price_usd = 48.00
+landed_cost = 17.80
+breakeven_cpa = 14.60
+median_cpa = 21.00
+
+[ads]
+daily_usd = 6.0                         # what leaves the bank in a day, tax included; about 0.6 x break-even is the pace of the test
+countries = ["DE"]
+page_id = "100000000000001"
+pixel_id = "200000000000002"
+advertiser = "Example GmbH"             # legal name, shown in the EU's ad library
+store_url = "https://example.com/products/felt-mat"
+# ages = [25, 55]                       # leave out: a broad audience is the default of rb.adtest
+
+[[ads.creative]]
+image = "felt-1.jpg"                    # a file beside this one, 1080 x 1080 or larger
+headline = "Felt mat, 4 mm"
+message = "Keeps the desk quiet and the mouse smooth. Pressed wool felt, ships from Hamburg."
+
+[[ads.creative]]
+image = "felt-2.jpg"
+headline = "Two colours, one size"
+message = "90 x 40 cm, 610 g. Send it back within 14 days if it does not fit your desk."

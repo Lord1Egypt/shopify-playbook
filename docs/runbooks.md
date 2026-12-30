@@ -7,8 +7,8 @@ Unmarked thresholds and times are know-how: replace them with the owner's own nu
 
 | State | Parts |
 |---|---|
-| Built and tested against the platforms' published documentation (`tests/contracts`), never run on a real account | `playbook/ops/shopify.py`: orders, one product, disputes and payouts of Shopify Payments, set prices, set status. `meta.py`: ad sets, spend, create a PAUSED campaign, budget, pause. `tiktok.py` and `google.py`: spend per product and day, pause one tagged ad or everything. `guard.py`: limits, approvals, stop switch, log. `loop.py`: daily decisions. `live.py`: joins them into one snapshot. `practice.py`: a made-up store on the other side of the same clients. Pass `rb.go-live` first |
-| Not built | ads and ad sets by code, product creation, publishing, refunds, supplier orders, fulfilment, tracking upload, courier files, bank, Etsy, Amazon, noon, Trendyol, budgets on TikTok and Google. Do these by connector, dashboard or export, and write the action down |
+| Built and tested against the platforms' published documentation (`tests/contracts`), never run on a real account | `playbook/ops/shopify.py`: orders, one product, disputes and payouts of Shopify Payments, set prices, set status. `meta.py`: ad sets, spend, create a PAUSED campaign, budget, pause. `tiktok.py` and `google.py`: spend per product and day, pause one tagged ad or everything. `launch.py`: one product from a file to a draft, the page, paused Meta ads and the start. `parcels.py`: parcel numbers into the store. `guard.py`: limits, approvals, stop switch, log. `loop.py`: daily decisions. `live.py`: joins them into one snapshot. `practice.py`: a made-up store on the other side of the same clients. Pass `rb.go-live` first |
+| Not built | video ads and ads on TikTok or Google by code, changing a product that exists (other than price and status), refunds, supplier orders, courier files, bank, Etsy, Amazon, noon, Trendyol, budgets on TikTok and Google. Do these by connector, dashboard or export, and write the action down |
 | Blind spots of the live loop | Without Shopify Payments, disputes, late payouts and prepaid order counts go by hand into `[manual]` of `state/products.toml` (`prepaid_orders_30d`, `disputes_30d`, `payout_days_late`), or those three trips never fire. Ads elsewhere: `OTHER_ADS=tiktok,google,csv`, only those that apply; `csv` = one row a day and product in `state/other_ads.csv` (`date,usd,product,platform,orders`; tax on the ads included; `orders` only if you count them by link, code or campaign tag, else empty; a platform that is off gets a 0). All count in caps, result and cost per order, a missing day blocks raises, and every platform and product is judged like an ad set. TikTok ad groups and Google campaigns that carry the same ` [pb:PRODUCT_ID]` tag are paused by code; budgets there, Shopping campaigns with many products and platforms from the file come as a step by hand. Google Shopping rows find their product by the item id of Shopify's Google app. TikTok Smart+ needs TikTok's allowlist for a pause by API [F:tiktokapi.smartplus.allowlist], GMV Max is not in the report read here: write it in the file. Refused parcels are not seen: update `breakeven_cpa` when the rate moves. Ad sets of one product share its orders by spend, orders that came without an ad included: run one ad set per product. Untracked stock counts as unlimited. A budget on the campaign is reported but cannot be capped |
 
 **Rules for every runbook**
@@ -129,10 +129,8 @@ Steps
 2. `python3 -m playbook unit US china_dropship --set model.goods=8`. Contribution must be above zero. Price is `model.base_price` times the market's level.
 3. Fill `product_page.<language>` key by key. Only measured values. Then `ads.claim_checklist` line by line.
 4. EU and Northern Ireland: responsible person with address on the page [F:eu.gpsr.responsible_person] [F:eu.gpsr.listing_info].
-5. Create as draft (manual, by the official Shopify connector or API; not built here). API: `productCreate` with `status: DRAFT`; it takes one variant, the rest go through `productVariantsBulkCreate`, and the product stays invisible until `publishablePublish` [F:shopify.api.product_create.unpublished]. The client can send all three: `Shopify.gql(mutation, variables)`.
-6. Set cost per item and track quantity with overselling off. Dropship: enter the supplier's confirmed stock, refresh daily.
-7. Ask with `approvals.<language>` key `publish_product`. After the yes: status ACTIVE and publish.
-8. Add the product to `state/products.toml`.
+5. Go on with `rb.launch`: draft, page, paused ads, start, from one file. By hand instead: create as draft, cost per item, quantity tracked with overselling off, ask with `approvals.<language>` key `publish_product`, then status ACTIVE and the web shop, and a block in `state/products.toml`.
+6. Dropship: the stock in the store is the supplier's confirmed stock, refreshed daily.
 Check: open the page logged out on a phone: price, delivery dates, returns and stock equal the admin; add to cart works; `read` shows it with `active: true`.
 Stop if: a needed certificate names another model, a logo or character appears, or the claim list fails once.
 Undo: status DRAFT (allowed even when stopped). Orders already in must be shipped or refunded.
@@ -159,7 +157,7 @@ Steps
 2. Budget per product: judged every day, most tests end between 1 x and 5 x break-even CPA. One rule everywhere: plan the money at 3 x per product (`products_affordable_now` does), stop at 5 x whatever happens. Pace about 0.6 x a day. In the simulation the typical run loses a little less this way than with one look at 3 x or 5 x; the average result is the same within noise (results/policy_study.csv). The ad platform's minimum daily budget can force a faster pace. Example Egypt: break-even 4.84 USD, so 15 to 24 USD. Products at once = `products_affordable_now` from `choose`.
 3. All daily budgets together x 1.75 must stay under `ads_per_day`: Meta may spend 75% over on one day [F:meta.budget.daily.overspend.flex]; its developer page still says 25% [F:meta.budget.daily.overspend]. The guard refuses otherwise. With `ads_per_day = 20` that is 11.40 USD.
 4. Creative: 3 to 5 videos per product from `ads.brief_schema`, checked with `ads.claim_checklist`.
-5. Campaign: `Meta.create_paused_campaign(name)` or the Meta MCP, which also creates paused [F:meta.mcp.paused_default]. Ad set and ads: Ads Manager or MCP, not built here. Objective sales, optimise for purchase, one country, broad audience, budget on the ad set, name ending in ` [pb:PRODUCT_ID]`. One ad set per product. An active ad set without the tag is reported every day and nobody judges it.
+5. Campaign with picture ads: `rb.launch` steps 5 to 7. Video ads: Ads Manager or the Meta MCP, which creates paused [F:meta.mcp.paused_default]. Objective sales, optimise for purchase, one country, broad audience, budget on the ad set, name ending in ` [pb:PRODUCT_ID]`. One ad set per product. An active ad set without the tag is reported every day and nobody judges it.
 6. Owner approves, then switch on. Review usually ends within 24 hours [F:meta.policy.review.time].
 6b. On Google Shopping (`choose` prints `ad_channel`): `rb.google` instead of steps 4 to 7.
 7. Touch nothing until spend reaches 1 x break-even CPA. Then daily: `python3 -m playbook adtest 60 2 14 30` (spend, orders in the store, break-even, median).
@@ -169,6 +167,23 @@ Check: Meta purchases / store orders between 0.6 and 1.2; spend in the script = 
 Stop if: ten products failed, the stop loss from `choose` is spent, or the page or price changed while the ad ran.
 Undo: pause. Spent money is gone.
 Owner does: pays the ad account, verifies the business, approves `start_ads`.
+## rb.launch One product from a file to a running test
+When: `rb.product` steps 1 to 4 are done: sample passed, own pictures, true costs, country papers read. Works on Shopify and Meta; other platforms by hand.
+Needs: `rb.connect` with the launch scopes, `rb.approvals`, room under `ads_per_day`. Try it once in the practice store first (`rb.go-live` step 1): same commands.
+Steps
+1. Copy `data/launch.example.toml` to `state/launch/<id>.toml`. Every value comes from this product's papers. `[money]` from `unit` with its own costs, never the example's.
+2. `python3 -m playbook ops launch state/launch/<id>.toml check`: repair every STOPS IT line. A note that says "expect this test to fail" is meant: show it to the owner before going on.
+3. `... draft`: creates the product as a draft and writes its block into `state/products.toml`. Open the preview on a phone, line by line against `ads.claim_checklist`.
+4. `... publish` is refused the first time and writes a request: `ops requests`, the owner signs, `ops accept`, `publish` again. Then one test order through the live page (`rb.open-store`), refunded.
+5. `... ads`: pictures, campaign, ad set and ads, all paused; nothing is spent. Look at each preview in Ads Manager: picture, first line, link, page name.
+6. `... start` the same way as step 4. The owner sees the daily budget, the countries and how much the whole test may cost. It checks once more that the page is on sale, in stock, at the file's price, and that nobody changed the budget since.
+7. From the next day `ops live write` judges it. Touch nothing before one break-even is spent.
+`--dry` says what a step would do. Each step can be run again: what exists is found by its tag or name and not made twice.
+8. Orders go to the supplier by hand or by the supplier's app; append their ids to `state/processed.txt`. Parcel numbers: rows `order,company,number,url` in `state/tracking.csv`, then `ops track --dry`, then `ops track`. The store mails the customer, so rows that look wrong are left out and named. It runs during a stop too: people who paid wait for their parcel.
+Check: `ops live read` shows the product `active` and the ad set with `[pb:<product>]`; next day spend here = spend in Ads Manager.
+Stop if: "nobody knows if it happened": look in the admin or Ads Manager, `ops resolve <id>,happened` or `not-happened`, then the same step again. A policy rejection: `fail:` cards with `find rejected --kind failure`, no second copy of the ad.
+Undo: pause (`ops pause-all`, or the ad set in Ads Manager), product back to draft. Spent money and sent mails stay.
+Owner does: page, pixel and domain set-up at Meta, signs `publish` and `start`.
 ## rb.google First Google Shopping test
 When: `choose` prints `ad_channel: google_shopping`: goods people already search for by name or type.
 Needs: a written dealer price at or under `max_goods_usd` for the shop price (`unit DE dealer_dropship`, `product_must`), run twice: as it is, and with `--set market.google_click=` the click price of the category (home and garden 1.05 USD [F:gshop.bench.home.2026] against the 0.39 used as average). It must pass both. EANs in the feed, a real return address in the buyer's region, budget for about 100 clicks a product.
@@ -191,7 +206,7 @@ When: the owner has said which store and which ad accounts. Start with a test st
 Needs: the owner at a screen. Every step below is the owner's: accounts, approvals and keys. Keys go straight into the file of `rb.secrets`, never into a chat or the repo.
 Steps
 1. Test store: Dev Dashboard > Stores > Create store > type Dev. Same organization as the app, else the token fails with `shop_not_permitted`. A dev store never becomes a real one.
-2. Shopify app: Dev Dashboard > Apps > Create app > Start from Dev Dashboard. Versions page: webhooks API version 2026-10, scopes, Release. Reading: `read_orders`, `read_products`, `read_inventory`, `read_all_orders`, and with Shopify Payments `read_shopify_payments_disputes`, `read_shopify_payments_payouts`. The loop's writes add `write_products`. New scopes need a new release and the owner's approval in the store.
+2. Shopify app: Dev Dashboard > Apps > Create app > Start from Dev Dashboard. Versions page: webhooks API version 2026-10, scopes, Release. Reading: `read_orders`, `read_products`, `read_inventory`, `read_all_orders`, and with Shopify Payments `read_shopify_payments_disputes`, `read_shopify_payments_payouts`. The loop's writes add `write_products`; `rb.launch` also needs `read_publications`, `write_publications` and `read_locations`; parcel numbers need `read_merchant_managed_fulfillment_orders` and `write_merchant_managed_fulfillment_orders`. New scopes need a new release and the owner's approval in the store.
 3. App > Settings > Access requests > Protected customer data access > select it > Request access: without it orders are refused, granted at once. Names and addresses (level 2) only when orders go to a supplier by code.
 4. App > Install app > the store. App > Settings: client id and secret into the secrets file. The admin of a store no longer creates such apps [F:shopify.api.custom_apps.admin_creation].
 5. One order through the test gateway and one with a manual method, `[store] count_test_orders = true` (refused outside a dev store), then `python3 -m playbook ops live read`.
@@ -451,7 +466,7 @@ Stop if: the owner has no legal seller status there, or contribution is under ze
 Undo: set quantity zero, then close listings after open orders shipped.
 Owner does: registration, identity video, contract, brand papers.
 ## rb.local-listing Wholesale goods on a local marketplace
-When: 300 to 5,000 USD, goods from a wholesaler in the same country, a marketplace where the owner may sell. Cheapest honest test of a product: buyers are already there and the marketplace takes the money.
+When: goods from a wholesaler in the same country and a marketplace where the owner may sell. One item tested this way costs 150 to 300 USD, most of it in goods that can be sold off. A business needs about 5,000: under that the first reorder eats the stop. Not safe either: chance of a loss in the first year at 5,000, simulated: Turkey 72%, Indonesia 47%, Thailand 62%, Egypt 83%; the Gulf, Brazil, Mexico and Poland do not carry it at the usual price.
 Steps
 1. Where the owner may sell: Turkey needs a tax-registered company on Trendyol, Hepsiburada and n11 [F:trendyol.kyc.company.tr], Amazon.com.tr takes a person without one [F:amazon.tr.individual.no-company]. Egypt: `show noon`, `show jumia`, `show amazon_eg`. Elsewhere `find marketplace --kind platform`.
 2. Price floor: `python3 -m playbook floor TR marketplace_local`. Drop every item under it. The everyday goods that wholesalers push sell for 4 to 5 USD and lose money on delivery and fees alone.

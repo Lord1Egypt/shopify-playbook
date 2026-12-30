@@ -1,0 +1,23 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/ads",
+ "read": "2026-12-30",
+ "origin": "built from the documented parameters",
+ "notes": "Documented sample: name, adset_id, creative={creative_id}, status=PAUSED.",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/ads",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "form": {
+   "name": "fixture ad 1",
+   "adset_id": "120000001",
+   "creative": "{\"creative_id\": \"120000002\"}",
+   "status": "PAUSED"
+  }
+ },
+ "response": {
+  "id": "120000003",
+  "success": true
+ }
+}

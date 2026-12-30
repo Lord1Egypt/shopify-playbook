@@ -146,6 +146,46 @@ class Shopify:
         return self.gql("""query($id: ID!) { product(id: $id) { id title status
           variants(first: 100) { pageInfo { hasNextPage } nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }""", {"id": gid})["product"]
 
+    # --- a new product: always a draft first, found again by its tag, so a second run makes no second product
+
+    def find_by_tag(self, tag: str) -> list[dict]:
+        return self.gql("query($q: String!) { products(first: 5, query: $q) { nodes { id title status } } }", {"q": f"tag:'{tag}'"})["products"]["nodes"]
+
+    def location(self) -> str | None:
+        """The one place stock is counted in. None when there are several: then a person says which."""
+        nodes = [x for x in self.gql("query { locations(first: 5) { nodes { id name isActive } } }")["locations"]["nodes"] if x["isActive"]]
+        return nodes[0]["id"] if len(nodes) == 1 else None
+
+    def create_draft(self, product: dict) -> dict:
+        return self.gql("""mutation($synchronous: Boolean!, $productSet: ProductSetInput!) {
+          productSet(synchronous: $synchronous, input: $productSet) { product { id status variants(first: 100) { nodes { id price } } } userErrors { field message } } }""",
+                        {"synchronous": True, "productSet": {**product, "status": "DRAFT"}})["productSet"]["product"]
+
+    def online_store(self) -> str | None:
+        """The publication of the web shop: the only kind that can publish at a later time. None when that does not single one out."""
+        nodes = [e["node"] for e in self.gql("query { publications(first: 20) { edges { node { id autoPublish supportsFuturePublishing } } } }")["publications"]["edges"]]
+        found = [x["id"] for x in nodes if x["supportsFuturePublishing"]]
+        return found[0] if len(found) == 1 else None
+
+    def publish(self, product_gid: str, publication: str) -> dict:
+        return self.gql("""mutation($id: ID!, $input: [PublicationInput!]!, $publicationId: ID!) {
+          publishablePublish(id: $id, input: $input) { publishable { publishedOnPublication(publicationId: $publicationId) } userErrors { field message } } }""",
+                        {"id": product_gid, "input": [{"publicationId": publication}], "publicationId": publication})["publishablePublish"]["publishable"]
+
+    # --- parcels
+
+    def to_ship(self, order_gid: str) -> dict | None:
+        """The order's open hand-overs, or None when the store does not know the order."""
+        return self.gql("""query($id: ID!) { order(id: $id) { id name cancelledAt displayFinancialStatus
+          fulfillmentOrders(first: 10) { edges { node { id status supportedActions { action } lineItems(first: 50) { edges { node { id remainingQuantity } } } } } } } }""",
+                        {"id": order_gid})["order"]
+
+    def fulfil(self, fulfillment_order: str, company: str, number: str, url: str | None, notify: bool) -> dict:
+        track = {"company": company, "number": number, **({"url": url} if url else {})}
+        return self.gql("""mutation($fulfillment: FulfillmentInput!) { fulfillmentCreate(fulfillment: $fulfillment) {
+          fulfillment { id status trackingInfo(first: 10) { company number url } } userErrors { field message } } }""",
+                        {"fulfillment": {"lineItemsByFulfillmentOrder": [{"fulfillmentOrderId": fulfillment_order}], "trackingInfo": track, "notifyCustomer": notify}})["fulfillmentCreate"]["fulfillment"]
+
     def set_prices(self, product_gid: str, prices: dict[str, str]) -> dict:
         return self.gql("""mutation($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
           productVariantsBulkUpdate(productId: $productId, variants: $variants) { productVariants { id price } userErrors { field message } } }""",

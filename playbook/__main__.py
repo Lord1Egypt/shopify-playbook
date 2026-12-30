@@ -343,19 +343,15 @@ def _money_rows(name: str) -> list[tuple]:
     return out
 
 
-def _live(mode: str):
-    """read: print what the platforms say. dry: decide, touch nothing. write: act inside data/ops/policy.toml."""
+def _parts(mode: str = "write") -> dict:
+    """Environment and state files, checked. Opens nothing yet."""
     import os
 
     import datetime as dt
     import math
 
-    from .ops import loop
-    from .ops.live import LiveWorld, NoMeta, pause_reachable
+    from .ops.live import NoMeta
     from .ops.meta import Meta
-    from .ops.shopify import Shopify
-    if mode not in ("read", "dry", "write"):
-        raise SystemExit("ops live read | dry | write")
     need = ["SHOPIFY_SHOP", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "STORE_STARTED_AT"]
     if os.environ.get("OTHER_ADS", "none") == "none" or os.environ.get("META_AD_ACCOUNT_ID"):       # no Meta at all is fine when another platform is named
         need += ["META_AD_ACCOUNT_ID", "META_SYSTEM_USER_TOKEN"]
@@ -381,24 +377,48 @@ def _live(mode: str):
     wire = {"transport": _PRACTICE.http, "sleep": lambda s: None} if _PRACTICE else {}
     clock = _PRACTICE.clock if _PRACTICE else lambda: dt.datetime.now(dt.timezone.utc)
     meta, others = Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"], clock=clock, **wire) if e.get("META_AD_ACCOUNT_ID") else NoMeta(), _other_clients(names, e, wire)
-    guard, tax = _guard(), 1 + float(e.get("AD_TAX") or 0)
-    prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
     if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
         raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
+    return {"env": e, "conf": conf, "processed": set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), "costs": costs, "other": other,
+            "wire": wire, "clock": clock, "meta": meta, "others": others, "tax": 1 + float(e.get("AD_TAX") or 0)}
+
+
+def _open(p: dict):
+    """The store and the ad platforms as one world. Raises when a token or a currency is wrong."""
+    from .ops.live import LiveWorld
+    from .ops.shopify import Shopify
+    e, conf, tax = p["env"], p["conf"], p["tax"]
+    shop = Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"], **p["wire"])
+    paid_in = []
+    for c in p["others"]:
+        if (cur := c.currency()) != "USD" and not e.get(f"{c.name.upper()}_TO_USD"):
+            raise SystemExit(f"the {c.name} account runs in {cur}: set {c.name.upper()}_TO_USD, the USD value of one unit")
+        paid_in.append((c, float(e.get(f"{c.name.upper()}_TO_USD") or 1) * tax))
+    shop.token()
+    store = dict(conf.get("store", {}))
+    if store.get("count_test_orders") and not shop.info()["plan"]["partnerDevelopment"]:
+        raise SystemExit("[store] count_test_orders is for a development store only: in a real store test orders are not sales")
+    world = LiveWorld(shop, p["meta"], conf["product"], p["processed"], e["STORE_STARTED_AT"], float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None,
+                      p["costs"], "read_all_orders" in shop.scopes, conf.get("manual"), p["other"], paid_in, store, p["clock"])
+    world.fx *= tax         # all money in the loop includes the tax the platform adds
+    return world
+
+
+def _live(mode: str):
+    """read: print what the platforms say. dry: decide, touch nothing. write: act inside data/ops/policy.toml."""
+    import os
+
+    import datetime as dt
+
+    from .ops import loop
+    from .ops.live import LiveWorld, pause_reachable
+    if mode not in ("read", "dry", "write"):
+        raise SystemExit("ops live read | dry | write")
+    p = _parts(mode)
+    e, conf, meta, others, other, clock, tax, guard = p["env"], p["conf"], p["meta"], p["others"], p["other"], p["clock"], p["tax"], _guard()
+    prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
     try:
-        shop = Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"], **wire)
-        paid_in = []
-        for c in others:
-            if (cur := c.currency()) != "USD" and not e.get(f"{c.name.upper()}_TO_USD"):
-                raise SystemExit(f"the {c.name} account runs in {cur}: set {c.name.upper()}_TO_USD, the USD value of one unit")
-            paid_in.append((c, float(e.get(f"{c.name.upper()}_TO_USD") or 1) * tax))
-        shop.token()
-        store = dict(conf.get("store", {}))
-        if store.get("count_test_orders") and not shop.info()["plan"]["partnerDevelopment"]:
-            raise SystemExit("[store] count_test_orders is for a development store only: in a real store test orders are not sales")
-        world = LiveWorld(shop, meta, conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
-                          float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, "read_all_orders" in shop.scopes, conf.get("manual"), other, paid_in, store, clock)
-        world.fx *= tax         # all money in the loop includes the tax the platform adds
+        world = _open(p)
     except Exception as exc:        # an expired token ends up here: say it, watch the spend alone, and still stop what can be stopped
         class Half:
             """What is left without the store: the ad platforms."""
@@ -423,6 +443,55 @@ def _live(mode: str):
     cur, _, rate = e.get("OWNER_CURRENCY", "").partition(":")
     print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}, (cur, float(rate)) if rate else None), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
     return 0
+
+
+def _launch(file: str | None, step: str, dry: bool):
+    import os
+
+    from .ops import loop
+    from .ops.launch import STEPS, Launch
+    if not file or step not in STEPS:
+        raise SystemExit(f"ops launch <file> {' | '.join(STEPS)}. The file is a copy of data/launch.example.toml")
+    if not Path(file).is_file():
+        raise SystemExit(f"{file} is not there. Copy data/launch.example.toml to state/launch/<id>.toml")
+    g = _guard()
+    x = Launch(Path(file), g.clock().date(), os.environ.get("OWNER_LANG", "ar-EG"))
+    bad, say = x.problems(g.policy["caps_usd"], g.policy["platform"]["overspend_factor"])
+    if step == "check" or bad:
+        print(*(f"STOPS IT: {b}" for b in bad), *(f"note: {s}" for s in say), sep="\n")
+        if x.made:
+            print("made so far: " + json.dumps(x.made))
+        if not bad:
+            print("nothing in the file stands against a launch. Next: draft, publish, ads, start")
+        return 1 if bad else 0
+    p = _parts("write" if step == "start" and not dry else "read")
+    if step in ("ads", "start") and (not x.d.get("ads") or not p["env"].get("META_AD_ACCOUNT_ID")):
+        raise SystemExit("no [ads] in the file, or no META_AD_ACCOUNT_ID: this step works on Meta only. Google Shopping: rb.google")
+    world = _open(p)
+    if step == "draft":
+        out = x.draft(world.shop, g, STATE / "products.toml", dry)
+    elif step == "publish":
+        out = x.publish(world.shop, g, dry)
+    elif step == "ads":
+        out = x.ads(world.meta, g, world.fx, dry)
+    else:
+        out = x.start(world.shop, world.meta, g, loop.numbers(world.read()), world.fx, dry)
+    print(out)
+    return 0
+
+
+def _track(path: Path, dry: bool):
+    """Parcel numbers from the supplier or courier into the store: order,company,number,url. The store writes to the customer."""
+    import csv
+
+    from .ops.parcels import upload
+    if not path.is_file():
+        raise SystemExit(f"{path} is not there. One row a parcel: order,company,number,url with order = the digits of the Shopify order id")
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    done, left = upload(_open(_parts("read")).shop, _guard(), rows, STATE / "processed.txt", dry)
+    print(f"{len(done)} orders {'would get' if dry else 'got'} their parcel number", *(f"left out: {x}" for x in left), sep="\n")
+    return 1 if left else 0
 
 
 def _other_clients(names: set[str], e, wire: dict) -> list:
@@ -477,7 +546,7 @@ def c_ops(a):
     import os
     if a.what == "practice":
         return _practice_store(a.arg or "", a.more)
-    if a.more:
+    if a.more and a.what != "launch":
         raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
     if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
         _practice(a.what)
@@ -498,6 +567,10 @@ def _ops(a):
         return show(r)
     if a.what == "live":
         return _live(a.arg or "read")
+    if a.what == "launch":
+        return _launch(a.arg, a.more or "check", a.dry)
+    if a.what == "track":
+        return _track(Path(a.arg) if a.arg else STATE / "tracking.csv", a.dry)
     if a.what == "total":
         from .ops import total
         if not a.arg or not a.limit:
@@ -695,10 +768,11 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total"])
+    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/sign/truth for practice")
-    q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code")
+    q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")
+    q.add_argument("--dry", action="store_true", help="ops launch and track: say what would happen, write nothing")
     q.add_argument("--days", type=int, default=21)
     q.add_argument("--seed", type=int, default=1)
     q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")

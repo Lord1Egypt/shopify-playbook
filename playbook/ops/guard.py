@@ -31,6 +31,7 @@ from . import ed25519
 
 SPENDING = {"activate_ad", "raise_budget", "place_supplier_order", "refund", "start_subscription"}
 SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}      # these never wait for the log, a lock or a signature
+OWED = {"upload_tracking"}           # runs during a stop too, but logged and never twice: people who paid wait for it
 BUDGET = {"activate_ad", "raise_budget", "lower_budget"}        # params must hold "from" and "to", in USD a day
 ONCE = {"place_supplier_order", "refund"}                       # params must hold "order"; one write per order, ever
 EXPOSED = {"start"}                 # logged before the write: from then on the money counts as spent, whatever happens next
@@ -540,7 +541,7 @@ class Guard:
         self._shape(a)
         if a.kind in SAFE_WHEN_STOPPED and level == "auto":
             return "auto"           # before anything that could fail: stopping losses needs no log and no permission
-        if self.stopped:
+        if self.stopped and a.kind not in OWED:
             raise Refused(f"stop switch is on: {self.stopped}")
         exposed = self._exposed()
         if any(e["id"] == a.id for e in self.open_writes()):

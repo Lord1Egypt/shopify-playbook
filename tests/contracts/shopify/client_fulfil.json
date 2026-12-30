@@ -1,0 +1,53 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentCreate",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "notifyCustomer true sends the store's shipping mail.",
+ "scopes": [
+  "write_merchant_managed_fulfillment_orders"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($fulfillment: FulfillmentInput!) { fulfillmentCreate(fulfillment: $fulfillment) { fulfillment { id status trackingInfo(first: 10) { company number url } } userErrors { field message } } }",
+   "variables": {
+    "fulfillment": {
+     "lineItemsByFulfillmentOrder": [
+      {
+       "fulfillmentOrderId": "gid://shopify/FulfillmentOrder/1046000820"
+      }
+     ],
+     "trackingInfo": {
+      "company": "Cedarline Parcel",
+      "number": "CP4827159360",
+      "url": "https://tracking.example.com/track?number=CP4827159360"
+     },
+     "notifyCustomer": true
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "fulfillmentCreate": {
+    "fulfillment": {
+     "id": "gid://shopify/Fulfillment/1069019861",
+     "status": "SUCCESS",
+     "trackingInfo": [
+      {
+       "company": "Cedarline Parcel",
+       "number": "CP4827159360",
+       "url": "https://tracking.example.com/track?number=CP4827159360"
+      }
+     ]
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

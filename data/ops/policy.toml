@@ -27,6 +27,7 @@ lower_budget = "auto"
 unpublish_product = "auto"
 create_paused_campaign = "auto"
 create_draft_product = "auto"
+upload_tracking = "auto"         # the store then sends its own shipping mail; one parcel number per order, checked before
 draft_reply = "auto"
 answer_with_approved_macro = "auto"
 activate_ad = "approve"

@@ -164,6 +164,13 @@ def safely(rep: Report, do, what: str):
 MAX_TEST = 5        # break-evens: a product still undecided here is dropped
 
 
+def numbers(s: Snapshot) -> dict:
+    """What the guard wants to see before any spending."""
+    return {"read_at": s.at, "ads_daily_budget_total": sum(a.daily_budget for a in s.ads if a.active),
+            "ads_spent_today": s.spend_today if s.spend_today is not None else sum(a.spend_today for a in s.ads), "ads_spent_month": s.spend_month,
+            "net_result_total": s.net_result, "net_result_month": s.net_result_month}
+
+
 def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = True) -> Report:
     """prices: last approved price per product. The caller stores it after each approved change_price.
 
@@ -185,11 +192,9 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     rep.numbers = {"read_at": s.at.isoformat(), "net_result_total": round(s.net_result, 2), "net_result_month": round(s.net_result_month, 2), "spend_month": round(s.spend_month, 2)}
     rep.names = dict(s.names)
     caps, trips = guard.policy["caps_usd"], guard.policy["trips"]
-    budgets = sum(a.daily_budget for a in s.ads if a.active)
-    today = s.spend_today if s.spend_today is not None else sum(a.spend_today for a in s.ads)
     yesterday = s.spend_yesterday if s.spend_yesterday is not None else sum(a.spend_yesterday for a in s.ads)
-    live = {"read_at": s.at, "ads_daily_budget_total": budgets, "ads_spent_today": today, "ads_spent_month": s.spend_month,
-            "net_result_total": s.net_result, "net_result_month": s.net_result_month}
+    live = numbers(s)
+    budgets, today = live["ads_daily_budget_total"], live["ads_spent_today"]
     rep.numbers |= {"spend_today": round(today, 2), "spend_yesterday": round(yesterday, 2), "loss_limit": caps["total_loss_limit"], "disputed_usd": round(s.disputed_usd, 2)}
     cover = {p.id: p.stock / p.sells_per_day if p.sells_per_day > 0 else (float("inf") if p.stock >= 1 else 0.0) for p in s.products}
     rep.quiet = [f"product:{p.id}" for p in s.products if not p.active or cover[p.id] < trips["stock_cover_days"]]

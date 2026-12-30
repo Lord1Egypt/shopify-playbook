@@ -1,0 +1,20 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative",
+ "read": "2026-12-30",
+ "origin": "built from the documented parameters",
+ "notes": "image_hash and call_to_action.value.link are each in a sample of the page, not in one together.",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/adcreatives",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "form": {
+   "name": "fixture ad 1",
+   "object_story_spec": "{\"page_id\": \"100\", \"link_data\": {\"link\": \"https://example.com/p?utm_source=meta\", \"message\": \"Text\", \"name\": \"Headline\", \"image_hash\": \"aabbcc\", \"call_to_action\": {\"type\": \"SHOP_NOW\", \"value\": {\"link\": \"https://example.com/p?utm_source=meta\"}}}}"
+  }
+ },
+ "response": {
+  "id": "120000002"
+ }
+}

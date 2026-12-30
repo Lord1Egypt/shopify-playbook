@@ -6,6 +6,7 @@ account before the first write and compare one budget by eye in Ads Manager: a f
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import json
 import time
@@ -91,6 +92,29 @@ class Meta:
         d = self.call("POST", f"{self.account}/campaigns", {"name": name, "objective": objective, "status": "PAUSED",
                                                             "special_ad_categories": [], "is_adset_budget_sharing_enabled": "false"})
         return d["id"]
+
+    # --- a whole test campaign, every part PAUSED and found again by its name
+
+    def named(self, edge: str, name: str) -> list[dict]:
+        """Campaigns, ad sets or ads that carry exactly this name and were not deleted."""
+        return [x for x in self._all(edge, {"fields": "id,name,status,effective_status", "limit": 200}) if x.get("name") == name and x.get("status") not in ("DELETED", "ARCHIVED")]
+
+    def upload_image(self, raw: bytes) -> str:
+        images = self.call("POST", f"{self.account}/adimages", {"bytes": base64.b64encode(raw).decode()})["images"]
+        return next(iter(images.values()))["hash"]
+
+    def create_paused_adset(self, name: str, campaign: str, minor: int, countries: list[str], pixel: str, advertiser: str = "", event: str = "PURCHASE", ages: tuple[int, int] | None = None) -> str:
+        """Broad audience in the given countries, optimised for purchases on the site. advertiser: legal name, needed for ads shown in the EU."""
+        target = {"geo_locations": {"countries": countries}, "targeting_automation": {"advantage_audience": 0 if ages else 1}, **({"age_min": ages[0], "age_max": ages[1]} if ages else {})}
+        return self.call("POST", f"{self.account}/adsets", {
+            "name": name, "campaign_id": campaign, "daily_budget": minor, "billing_event": "IMPRESSIONS", "optimization_goal": "OFFSITE_CONVERSIONS", "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+            "promoted_object": {"pixel_id": pixel, "custom_event_type": event}, "targeting": target, "status": "PAUSED",
+            **({"dsa_beneficiary": advertiser, "dsa_payor": advertiser} if advertiser else {})})["id"]
+
+    def create_link_ad(self, name: str, adset: str, page: str, link: str, image: str, message: str, headline: str, button: str = "SHOP_NOW") -> str:
+        story = {"page_id": page, "link_data": {"link": link, "message": message, "name": headline, "image_hash": image, "call_to_action": {"type": button, "value": {"link": link}}}}
+        creative = self.call("POST", f"{self.account}/adcreatives", {"name": name, "object_story_spec": story})["id"]
+        return self.call("POST", f"{self.account}/ads", {"name": name, "adset_id": adset, "creative": {"creative_id": creative}, "status": "PAUSED"})["id"]
 
     def set_budget(self, adset_id: str, minor: int) -> dict:
         return self.call("POST", adset_id, {"daily_budget": minor})
