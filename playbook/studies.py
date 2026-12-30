@@ -17,7 +17,7 @@ from . import ROOT, params, scenario, sim
 
 OUT = ROOT / "results"
 KEY_CASES = [("US", "china_dropship"), ("AE", "china_dropship"), ("EG", "cod_dropship"), ("EG", "cod_stock"),
-             ("US", "marketplace_stock"), ("DE", "private_label"), ("US", "print_on_demand"), ("GB", "local_dropship")]
+             ("US", "marketplace_stock"), ("DE", "private_label"), ("US", "print_on_demand"), ("GB", "dealer_dropship")]
 
 
 def write(name: str, rows: list[dict]) -> str:
@@ -83,7 +83,7 @@ def weak_inputs(mk: str, md: str) -> list[str]:
     google = scenario.tables()["models"][md]["channel"] == "google_shopping" and "google_click" in raw
     use = (["google_click"] if google else ["cpm"]) + (["cod_refuse"] if c.order.cod_share > 0.1 else []) + (["local_delivery"] if c.order.delivery > 0 else [])
     low = ["model"] if scenario.tables()["models"][md]["confidence"] == "low" else []
-    margin = ["goods_share"] if md == "local_dropship" else []       # the whole case hangs on a dealer price nobody has published
+    margin = ["goods_share"] if md == "dealer_dropship" else []       # the whole case hangs on a brand saying yes, at a price only its letter shows
     return [k for k in use if raw[k]["src"] in ("K", "H")] + low + margin
 
 
@@ -220,11 +220,11 @@ SETUPS = {
     "5 Shopify stores, 5 countries": [(m, "china_dropship") for m in ("US", "GB", "AU", "CA", "AE")],
     "1 store, EG cash on delivery": [("EG", "cod_dropship")],
     "5 stores, EG cash on delivery": [("EG", "cod_dropship")] * 5,
-    "1 store, NL domestic supplier": [("NL", "local_dropship")],
-    "4 stores, NL domestic supplier": [("NL", "local_dropship")] * 4,
-    "5 different models and platforms": [("NL", "local_dropship"), ("EG", "cod_dropship"), ("US", "print_on_demand"),
+    "1 store, NL approved dealer": [("NL", "dealer_dropship")],
+    "4 stores, NL approved dealer": [("NL", "dealer_dropship")] * 4,
+    "5 different models and platforms": [("NL", "dealer_dropship"), ("EG", "cod_dropship"), ("US", "print_on_demand"),
                                          ("US", "marketplace_stock"), ("US", "digital")],
-    "4 European bets, one company": [("NL", "local_dropship"), ("DE", "local_dropship"), ("NL", "print_on_demand"), ("DE", "private_label")],
+    "4 European bets, one company": [("NL", "dealer_dropship"), ("DE", "dealer_dropship"), ("NL", "print_on_demand"), ("DE", "private_label")],
     "3 models that share one skill (US, GB, CA print on demand)": [(m, "print_on_demand") for m in ("US", "GB", "CA")],
 }
 
@@ -244,7 +244,7 @@ def _organic(job):
 
 def organic():
     jobs = [(mk, md, ppw, fx) for mk, md in (("US", "china_dropship"), ("US", "print_on_demand"), ("US", "digital"),
-            ("EG", "cod_dropship"), ("AE", "cod_dropship"), ("GB", "local_dropship")) for ppw in (3, 7, 21) for fx in (0.0, None)]
+            ("EG", "cod_dropship"), ("AE", "cod_dropship"), ("GB", "dealer_dropship")) for ppw in (3, 7, 21) for fx in (0.0, None)]
     return write("organic", pmap(_organic, jobs))
 
 
@@ -261,7 +261,7 @@ def _scaling(job):
 
 
 def scaling():
-    jobs = list(itertools.product([("US", "china_dropship"), ("EG", "cod_dropship"), ("GB", "local_dropship"), ("DE", "private_label")],
+    jobs = list(itertools.product([("US", "china_dropship"), ("EG", "cod_dropship"), ("GB", "dealer_dropship"), ("DE", "private_label")],
                                   (0.6, 0.7), (0.75, 0.8, 0.9, 1.0), (1.15, 1.3, 1.6)))
     return write("scaling", pmap(_scaling, jobs))
 

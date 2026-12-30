@@ -78,7 +78,7 @@ cost_inputs = ["google.shopping.cpc.eu.2026", "google.cpa.ecom.global.2026", "go
 min_test_usd = 40
 min_test_derivation = "98 clicks per product to exclude luck at 3.03% conversion x 0.37 EUR = 39 USD per product in Europe. US Shopping click price is not in the registry"
 works_when = "People already type the product name, price is at or under the first row of results, GTIN and stock data are right, delivery under 5 days"
-fails_when = "Nobody searches it yet; ten shops sell the same SKU cheaper; break-even click price (break-even CPA x conversion) is under the market click. DE local_dropship: 13.04 x 3.03% = 0.40 USD against 0.39 USD, no room for error"
+fails_when = "Nobody searches it yet; ten shops sell the same SKU cheaper; break-even click price (break-even CPA x conversion) is under the market click. DE dealer_dropship: take break-even from `unit` x 3.03% against 0.39 USD, no room for error"
 first_test = "Clean feed (title = brand + type + key attribute + size), one standard Shopping campaign, 20 products or fewer, manual or capped CPC at break-even click price, one country, search terms read daily"
 read_after = "14 days or 98 clicks per product, whichever is later"
 kill_rule = "Product: 98 clicks and 0 orders. Campaign: `python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`"

@@ -467,6 +467,26 @@ class LiveTest(unittest.TestCase):
         with self.assertRaisesRegex(TikTokError, "40001"):
             TikTok("1", "k", Scripted((200, {}, {"code": 40001, "message": "bad token"}))).running()
 
+    def test_stores_together_have_one_limit(self):
+        from playbook.ops import total
+        t = dt.datetime(2027, 1, 5, 9, tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            dirs = [str(Path(tmp) / n) for n in "abc"]
+            for d, x in zip(dirs, (-400, 150, None)):
+                Path(d).mkdir()
+                if x is not None:
+                    (Path(d) / "last.json").write_text(json.dumps({"read_at": t.isoformat(), "net_result_total": x}))
+            r = total.add_up(dirs, 300, clock=lambda: t, policy=POLICY)
+            self.assertEqual((r["total_result_usd"], r["room_left_usd"], r["stopped_now"], len(r["silent"])), (-250, 50, [], 1))
+            r = total.add_up(dirs, 200, clock=lambda: t, policy=POLICY)
+            self.assertEqual(r["stopped_now"], dirs)
+            g = Guard(Path(dirs[2]), key=b"x", policy=POLICY)
+            w = fake.FakeWorld()
+            g.clock = w.clock
+            w.advance()
+            loop.run(w, g, {}, dry_run=False)
+            self.assertFalse(any(ad.active for ad in w.ads.values()))
+
     def test_stop_everything_reaches_the_other_platform(self):
         for broken in (False, True):
             w = fake.FakeWorld(incidents={1: "runaway"}, budget=2.7)

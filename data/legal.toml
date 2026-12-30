@@ -316,3 +316,402 @@ who = "only shops that sell subscriptions"
 when = "before the first subscription"
 fine = "not sourced"
 facts = ["us.click_to_cancel.status", "us.click_to_cancel.current_rule", "us.click_to_cancel.new_rulemaking"]
+
+[[legal.SA]]
+duty = "Enter the store in the commercial register, or use the free freelance document where its activity covers the goods; then authenticate the store with the Saudi Business Center"
+who = "freelance document: Saudi citizens only and only some e-commerce activities; Saudi and GCC nationals register directly; a 100% foreign-owned trading company needs a MISA licence and 30 million SAR capital"
+when = "before_site"
+fine = "up to 1,000,000 SAR and the store can be blocked; trading behind a Saudi nominee up to 5,000,000 SAR"
+facts = ["sa.store.commercial_register", "sa.commercial_register.continuous", "sa.freelance.nationality", "sa.freelance.fee", "sa.freelance.some_activities", "sa.freelance.activity_match", "sa.store.auth.issuer", "sa.store.auth.requirement", "sa.store.auth.fee", "sa.foreign.trading_capital", "sa.foreign.reselling_is_trading", "sa.foreign.gcc_route", "sa.tasattur.penalty", "sa.penalty.max", "sa.penalty.store_block"]
+
+[[legal.SA]]
+duty = "Show on the site: name or identifier, address, contact details, commercial register name and number; terms with the total price before the contract"
+who = "all, also sellers abroad who sell to consumers in the Kingdom; the address may be left out once the store is authenticated"
+when = "before_site"
+fine = "up to 1,000,000 SAR, or blocking"
+facts = ["sa.site.register_number", "sa.site.contact", "sa.terms.pre_contract", "sa.scope.foreign_seller", "sa.penalty.max", "sa.penalty.store_block"]
+
+[[legal.SA]]
+duty = "VAT 15%: register at the limit; show prices with VAT; itemised invoice for each order; e-invoice linked to ZATCA"
+who = "resident sellers above 375,000 SAR (voluntary from 187,500); a non-resident with taxable supplies in the Kingdom has no limit; parcels shipped from abroad pay VAT at import"
+when = "before_order (invoice, VAT price); at_threshold (registration; e-invoice link above 187,500 SAR by 2027-02-01)"
+fine = "not sourced"
+facts = ["sa.vat.threshold", "sa.vat.threshold.voluntary", "sa.vat.rate", "sa.vat.nonresident", "sa.price.vat_included", "sa.invoice.required", "sa.einvoice.wave25.revenue", "sa.einvoice.wave25.deadline", "sa.import.vat_any_value"]
+
+[[legal.SA]]
+duty = "Returns: 7 days from receipt, if unused; custom-made goods are out; state who pays the return. Delivery more than 15 days late: buyer may cancel, refund plus costs"
+who = "all B2C"
+when = "before_order"
+fine = "up to 1,000,000 SAR; refund deadline in days not sourced"
+facts = ["sa.return.days", "sa.return.who_pays", "sa.return.exception.custom", "sa.delivery.late.days", "sa.delivery.late.refund", "sa.penalty.max"]
+
+[[legal.SA]]
+duty = "Discount licence before each sale; show the licence with barcode and the price before and after on every product"
+who = "all stores, online included (source: Salla help page)"
+when = "before any sale"
+fine = "fine exists, amount not sourced"
+facts = ["sa.discount.licence", "sa.discount.prices_shown", "sa.ads.false_claims"]
+
+[[legal.SA]]
+duty = "Privacy notice [L]; consent before any promotional e-mail, SMS or WhatsApp; no customer data to others without consent"
+who = "all"
+when = "before_site; consent before the first campaign"
+fine = "up to 5,000,000 SAR, doubled on repeat"
+facts = ["sa.pdpl.fine.max", "sa.pdpl.marketing_consent", "sa.privacy.no_sharing"]
+
+[[legal.SA]]
+duty = "Hire only creators with a Mawthooq licence (15,000 SAR for 3 years, paid by the creator [L]); adverts name the seller and are part of the contract"
+who = "all who pay creators; foreigners outside the GCC need their own licence"
+when = "before the first creator post"
+fine = "not sourced"
+facts = ["sa.ads.mawthooq.business_duty", "sa.ads.mawthooq.foreigners", "sa.ads.mawthooq.fee", "sa.ads.mawthooq.duration", "sa.ads.binding", "sa.ads.false_claims"]
+
+[[legal.SA]]
+duty = "Certificates by category: SABER product and shipment certificates (regulated goods), SFDA listing (cosmetics), SFDA registration (food), SFDA marketing authorisation (medical devices), G mark (toys, listed electrical goods)"
+who = "importers; cosmetics only through the manufacturer or its authorised agent"
+when = "before_order, before the goods ship"
+fine = "shipment refused or delayed; amounts not sourced"
+facts = ["sa.saber.pcoc", "sa.saber.shipment_cert", "sa.saber.access", "sa.cosmetics.listing", "sa.cosmetics.listing_applicant", "sa.cosmetics.clearance_fault", "sa.food.product_registration", "sa.medical.mda", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
+
+[[legal.SA]]
+duty = "Arabic warnings, safety instructions and manuals; country of origin on every imported item"
+who = "all importers"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["sa.label.arabic_warnings", "sa.label.arabic_manual", "sa.label.origin"]
+
+[[legal.AE]]
+duty = "Commercial licence that includes the e-commerce activity; corporate tax registration"
+who = "all sellers based in the UAE; corporate tax is 0% up to 375,000 AED taxable income but registration still applies [L]"
+when = "before_site"
+fine = "late corporate tax registration 10,000 AED"
+facts = ["ae.ecom.licence.required", "ae.corptax.threshold", "ae.corptax.rate", "ae.corptax.late_registration.penalty", "ae.corptax.sbr.revenue_cap"]
+
+[[legal.AE]]
+duty = "Show on the site: licence data, address, contact numbers, prices, delivery and payment fees, terms, and a complaints channel"
+who = "all digital traders, free zones included for sales outside the zone [L: scope]"
+when = "before_site"
+fine = "written warning first; terms or cost breaches rise to 100,000 AED with 40 days of closure"
+facts = ["ae.site.seller_details", "ae.site.price_fees", "ae.price.display", "ae.ecom.complaints_channel", "ae.ecom.fine.terms.max"]
+
+[[legal.AE]]
+duty = "Product data, adverts, contracts and the consumer invoice in Arabic (add other languages beside it [L])"
+who = "all B2C"
+when = "before_site"
+fine = "100,000 AED for a non-Arabic invoice, doubled on repeat"
+facts = ["ae.arabic.consumer_data", "ae.arabic.invoice.fine"]
+
+[[legal.AE]]
+duty = "VAT 5%: register at the limit, tax invoice within 14 days, detailed invoice for every online order"
+who = "resident sellers above 375,000 AED (voluntary from 187,500); a non-resident selling inside the UAE from the first sale"
+when = "before_order (invoice); at_threshold (registration)"
+fine = "late VAT registration 10,000 AED; missing invoice up to 30,000 AED"
+facts = ["ae.vat.rate", "ae.vat.threshold", "ae.vat.threshold.voluntary", "ae.vat.nonresident", "ae.vat.invoice_days", "ae.vat.late_registration.penalty", "ae.ecom.fine.invoice.max"]
+
+[[legal.AE]]
+duty = "Return policy: the law sets no cooling-off days; accept returns of defective, wrong or uselessly late goods and write your own day count"
+who = "all B2C"
+when = "before_order"
+fine = "up to 20,000 AED for blocking returns"
+facts = ["ae.return.window", "ae.delivery.late", "ae.ecom.fine.returns.max"]
+
+[[legal.AE]]
+duty = "Marketing: let the buyer accept or refuse promotions; no marketing calls without approval or to Do Not Call numbers; privacy notice [L]"
+who = "all; the call rules hit phone sales and order-confirmation upsells [L]"
+when = "before the first campaign"
+fine = "calls: 75,000 AED without approval, 50,000 AED for a listed number, up to 150,000 AED"
+facts = ["ae.marketing.choice", "ae.telemarketing.no_approval.fine", "ae.telemarketing.dncr.fine", "ae.pdpl.regulations_pending"]
+
+[[legal.AE]]
+duty = "Hire only creators who hold the advertiser permit; no misleading adverts"
+who = "creators and digital marketers; a personal account that promotes its owner's products is exempt"
+when = "before the first creator post"
+fine = "first offence 10,000 AED"
+facts = ["ae.ads.permit.enforced", "ae.ads.permit.scope", "ae.ads.permit.own_products", "ae.ads.permit.fee", "ae.ads.permit.fine", "ae.ads.misleading"]
+
+[[legal.AE]]
+duty = "Certificates by category: ECAS (regulated goods), Montaji (every imported consumer product sold in Dubai), G mark (toys, listed electrical goods)"
+who = "importers and local sellers"
+when = "before_order, before the goods ship"
+fine = "not sourced"
+facts = ["ae.ecas.regulated", "ae.montaji.registration", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
+
+[[legal.EG]]
+duty = "Commercial register entry and tax card; tax registration within 30 days of the first activity; e-invoice or e-receipt"
+who = "everyone who sells for trade, home sellers included; the simplified tax scheme is open up to 20 million EGP a year"
+when = "before_site"
+fine = "not registering can be treated as evasion"
+facts = ["eg.commercial_register.required", "eg.commercial_register.home_address", "eg.ecom.income_tax.register_days", "eg.sme_tax.turnover_cap", "eg.sme_tax.einvoice", "eg.einvoice.fee", "eg.tax_card.temporary", "eg.nonregistration.evasion"]
+
+[[legal.EG]]
+duty = "VAT 14%: register at the limit; exporters from day one; foreign shops and platforms register too"
+who = "sellers above 500,000 EGP a year; exporters have no limit"
+when = "at_threshold; exporters before_order"
+fine = "not sourced"
+facts = ["eg.vat.rate", "eg.vat.threshold", "eg.vat.export_register", "eg.ecom.nonresident_register"]
+
+[[legal.EG]]
+duty = "Seller identification (commercial register number, trademark, contact details) on adverts, invoices, contracts and the site; Arabic texts; an invoice for each order"
+who = "all"
+when = "before_site"
+fine = "10,000 to 500,000 EGP, or the product value if higher"
+facts = ["eg.supplier.identification", "eg.documents.arabic", "eg.invoice.required", "eg.ads.arabic", "eg.penalty.identification.max"]
+
+[[legal.EG]]
+duty = "Show the final price in every advert and listing (no 'price in DM'); on sale show both prices, the percentage, terms and duration"
+who = "all"
+when = "before_site"
+fine = "up to 500,000 EGP, or the product value if higher; misleading advert up to 2,000,000 EGP"
+facts = ["eg.price_display.fine.max", "eg.white_friday.markdown_display", "eg.penalty.misleading_ads.max"]
+
+[[legal.EG]]
+duty = "Returns: 14 days from receipt, 30 days for a defect, refund within 7 days of getting the goods back; buyer pays change-of-mind shipping"
+who = "all B2C"
+when = "before_order"
+fine = "up to 500,000 EGP, or the product value if higher"
+facts = ["eg.return.days", "eg.return.distance.days", "eg.return.defect.days", "eg.refund.deadline.days", "eg.return.shipping.who_pays", "eg.penalty.return.max"]
+
+[[legal.EG]]
+duty = "Deliver by the agreed date, or within 30 days if none is set; after that the buyer cancels free of charge"
+who = "all B2C"
+when = "before_order"
+fine = "up to 1,000,000 EGP"
+facts = ["eg.delivery.late.days", "eg.penalty.late_delivery.max"]
+
+[[legal.EG]]
+duty = "Personal data law: licence for electronic marketing, prior consent, free opt-out, stored proof of consent"
+who = "all who send marketing SMS, e-mail or WhatsApp"
+when = "before the first campaign; enforcement date 2026-11-01 has passed"
+fine = "marketing breaches up to 2,000,000 EGP; no licence up to 5,000,000 EGP"
+facts = ["eg.pdpl.deadline", "eg.pdpl.marketing_licence", "eg.pdpl.marketing_consent", "eg.pdpl.consent_log", "eg.pdpl.fine.marketing.max", "eg.pdpl.fine.licence.max"]
+
+[[legal.EG]]
+duty = "Creators: paid posts say so clearly; notify the Consumer Protection Agency before a contest or giveaway; health adverts need approval or a registered product"
+who = "all who pay creators or run contests; no creator licence found in the 2025 guide"
+when = "before the first creator post or contest"
+fine = "misleading advert up to 2,000,000 EGP"
+facts = ["eg.influencer.no_code", "eg.influencer.disclosure", "eg.contest.notice", "eg.ads.medicine_approval", "eg.penalty.misleading_ads.max"]
+
+[[legal.EG]]
+duty = "Approvals by category: NTRA (phones, routers, telecom), EDA (cosmetics, medical devices), GOEIC factory registration (listed goods), food importer licence and supplement registration"
+who = "importers"
+when = "before the goods ship"
+fine = "goods held or refused [L]"
+facts = ["eg.import.phones.ntra", "eg.cosmetics.import_docs", "eg.import.cosmetics_supplements", "eg.medical.eda", "eg.medical.local_rep", "eg.goeic.factory_registration", "eg.food.importer_licence", "eg.food.supplement_registration"]
+
+[[legal.EG]]
+duty = "Arabic product label on the goods before import"
+who = "importers"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["eg.label.arabic", "eg.label.no_later"]
+
+[[legal.TR]]
+duty = "Tax certificate as sole trader or company; ETBIS entry within 30 days; e-invoice at the limit"
+who = "all sellers with an own store; home-made goods under the esnaf exemption skip the company up to the yearly cap [L: scope]"
+when = "before_site; e-invoice at_threshold (500,000 TRY gross sales a year)"
+fine = "ETBIS: 182,927 to 914,644 TRY in 2027"
+facts = ["tr.store.tax-certificate", "tr.etbis.notify_days", "tr.etbis.fine.min.2027", "tr.etbis.fine.max.2027", "tr.einvoice.ecom_threshold", "tr.esnaf.online_limit.any_product", "tr.kdv.standard", "tr.kdv.textile"]
+
+[[legal.TR]]
+duty = "Seller details under 'İletişim', reached from the home page: trade name, MERSIS number, head office address, KEP, e-mail, phone"
+who = "merchants; an esnaf shows name, tax number and address instead of trade name and MERSIS"
+when = "before_site"
+fine = "3,654 to 18,291 TRY in 2027"
+facts = ["tr.site.contact_page", "tr.site.details.merchant", "tr.site.details.esnaf", "tr.site.info_missing", "tr.site.info_missing.fine.2027"]
+
+[[legal.TR]]
+duty = "Checkout: total price and terms before payment details, a step to correct errors, instant order confirmation"
+who = "all"
+when = "before_order"
+fine = "up to 36,584 TRY in 2027"
+facts = ["tr.order.confirm_total"]
+
+[[legal.TR]]
+duty = "Withdrawal notice: 14 days (one more year if the notice is missing); name a return carrier or carry every return cost; ship within 30 days"
+who = "all B2C; opened hygiene goods are out"
+when = "before_order"
+fine = "5,078 TRY per transaction in 2027; refund deadline in days not sourced"
+facts = ["tr.return.days", "tr.return.no_notice_years", "tr.return.shipping", "tr.return.shipping.no_carrier", "tr.return.hygiene", "tr.return.rules.effective", "tr.delivery.max_days", "tr.distance.fine.2027"]
+
+[[legal.TR]]
+duty = "Crossed-out price = lowest price of the 10 days before the discount; 'buy 2 get 1' offers follow the same rule"
+who = "all"
+when = "before any sale; since 2026-08-01"
+fine = "1,385,301 to 13,853,020 TRY for misleading internet advertising in 2027"
+facts = ["tr.discount.lowest_10_days", "tr.discount.rule.effective", "tr.ads.internet.fine.min.2027", "tr.ads.internet.fine.max.2027"]
+
+[[legal.TR]]
+duty = "Paid posts carry 'Reklam' or 'Tanıtım' and the advertiser; reviews only from real buyers; disclose AI people and AI use that sways the buyer"
+who = "all; no separate creator licence found"
+when = "before the first creator post; reviews before_site"
+fine = "1,385,301 to 13,853,020 TRY in 2027"
+facts = ["tr.influencer.label", "tr.reviews.buyers_only", "tr.ads.ai_disclosure", "tr.ads.internet.fine.min.2027", "tr.ads.internet.fine.max.2027"]
+
+[[legal.TR]]
+duty = "Register with IYS and load consents before any marketing SMS, e-mail or call; honour opt-outs"
+who = "all who send marketing; messages to merchants and esnaf need no prior consent"
+when = "before the first campaign"
+fine = "18,291 TRY, up to ten times for bulk sending; ignored opt-out up to 54,877 TRY (2027)"
+facts = ["tr.iys.registration", "tr.iys.b2b-exempt", "tr.marketing.no_consent.fine.2027", "tr.marketing.optout.fine.2027"]
+
+[[legal.TR]]
+duty = "KVKK privacy notice and data security; VERBIS entry at the limit; notify the standard contract when data goes abroad"
+who = "all; VERBIS only from 50 staff or 100 million TRY balance sheet, or with special-category data as core business"
+when = "before_site; VERBIS at_threshold"
+fine = "2026: notice up to 1,709,200 TRY, security up to 17,092,242 TRY, contract up to 1,806,177 TRY"
+facts = ["tr.verbis.exempt.staff", "tr.kvkk.notice.fine.max.2026", "tr.kvkk.security.fine.max.2026", "tr.kvkk.transfer.fine.max.2026"]
+
+[[legal.TR]]
+duty = "Checks by category: TAREKS (toys, baby and consumer goods), TSE (CE electrical goods), batteries, medical devices; cosmetics need a responsible person and notification to the medicines agency; Turkish manual and warranty certificate"
+who = "importers; parcels sent straight from abroad to buyers lost the simplified customs route"
+when = "before the goods ship"
+fine = "5,013 TRY per product without a Turkish manual (2027)"
+facts = ["tr.tareks.consumer_goods", "tr.import.electrical_tse", "tr.import.toys_inspection", "tr.import.batteries_inspection", "tr.import.medical_inspection", "tr.cosmetics.responsible_person", "tr.cosmetics.notification", "tr.manual.turkish", "tr.import.any_value", "tr.import.simplified.end_date"]
+
+[[legal.CA]]
+duty = "Register the business with the province and get a CRA business number [L]"
+who = "sellers based in Canada; a foreign seller shipping parcels from abroad has no presence to register [L]"
+when = "before_site"
+fine = "not sourced"
+facts = []
+
+[[legal.CA]]
+duty = "GST/HST: register at the limit; add provincial sales tax rules (Quebec, BC, Saskatchewan, Manitoba) [L]"
+who = "a foreign seller only for goods already stored in Canada; the same 30,000 CAD line for small sellers based in Canada [L]"
+when = "at_threshold (30,000 CAD in 12 months)"
+fine = "not sourced"
+facts = ["ca.gst.threshold", "ca.gst.qualifying_goods", "ca.deminimis.standard", "ca.deminimis.cusma_duty", "ca.deminimis.cusma_tax"]
+
+[[legal.CA]]
+duty = "Before payment show seller name, address, phone, goods, full price, delivery date and refund policy [L: list]; send a contract copy within 15 days"
+who = "all B2C; Ontario from 50 CAD; other provinces have like rules [L]"
+when = "before_order"
+fine = "missing information or copy opens a free cancellation of 7 to 30 days"
+facts = ["ca.qc.contract_copy", "ca.qc.cancel.missing_info", "ca.on.online.threshold", "ca.on.contract_copy"]
+
+[[legal.CA]]
+duty = "Deliver on the stated date: 30 days late (or 30 days after purchase with no date) lets the buyer cancel; refund within 15 days. No general change-of-mind right [L]: write your own policy"
+who = "all B2C (Quebec and Ontario sourced)"
+when = "before_order"
+fine = "Quebec: card chargeback if the refund is late"
+facts = ["ca.qc.cancel.late_delivery", "ca.qc.refund_days", "ca.on.cancel.late_delivery", "ca.on.refund_days"]
+
+[[legal.CA]]
+duty = "First price includes every mandatory fee, only government taxes on top; was-price must be a real earlier price [L: volume and time test]; no false claims"
+who = "all"
+when = "before_site"
+fine = "company: up to 10 million CAD, 3 times the benefit or 3% of world revenue; individual: 750,000 CAD"
+facts = ["ca.price.drip", "ca.competition.penalty.company", "ca.competition.penalty.person"]
+
+[[legal.CA]]
+duty = "Quebec: French site, terms, invoices and adverts, no worse than the English ones [L]; French for descriptive words inside a trademark on the product"
+who = "businesses that operate in Quebec and sell there; whether a store with no Quebec presence is caught is not confirmed"
+when = "before_site if you ship to Quebec"
+fine = "3,000 to 30,000 CAD, doubled then tripled on repeat"
+facts = ["ca.qc.site_french", "ca.qc.french.fine.max", "ca.qc.trademark_label"]
+
+[[legal.CA]]
+duty = "English and French on the label of prepackaged goods: identity, net quantity; dealer name and place of business"
+who = "all prepackaged consumer goods"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["ca.label.bilingual", "ca.label.dealer"]
+
+[[legal.CA]]
+duty = "Marketing e-mail and SMS (CASL): consent, sender details, unsubscribe done in 10 business days; an abandoned cart gives no consent"
+who = "all who send marketing to Canada"
+when = "before the first campaign"
+fine = "up to 10 million CAD per violation for a business"
+facts = ["ca.casl.requirements", "ca.casl.unsubscribe_days", "ca.casl.abandoned_cart", "ca.casl.penalty.business"]
+
+[[legal.CA]]
+duty = "Privacy notice and breach records; for Quebec, tracking and profiling (ad pixels) off until the visitor opts in"
+who = "all; the Quebec rule for shops with Quebec customers [L: scope]"
+when = "before_site"
+fine = "federal up to 100,000 CAD per offence; Quebec up to 25 million CAD or 4% of world turnover"
+facts = ["ca.pipeda.breach_fine", "ca.qc.privacy.fine", "ca.qc.privacy.profiling_off"]
+
+[[legal.CA]]
+duty = "Product safety: check the category rules (toys, children's goods, batteries, electrical goods [L]) and report incidents; cosmetics have their own notification [L]"
+who = "every seller to Canada, wherever based"
+when = "before_order"
+fine = "not sourced"
+facts = ["ca.product_safety.foreign_seller", "ca.product_safety.incidents"]
+
+[[legal.CA]]
+duty = "Creators disclose pay and free products [L]"
+who = "all who use creators"
+when = "before the first creator post"
+fine = "deceptive marketing penalties apply"
+facts = ["ca.competition.penalty.company", "ca.competition.penalty.person"]
+
+[[legal.AU]]
+duty = "ABN and business name registration [L]"
+who = "sellers based in Australia; a foreign seller can take the simplified GST registration without an ABN [L]"
+when = "before_site"
+fine = "not sourced"
+facts = []
+
+[[legal.AU]]
+duty = "GST 10%: register at the limit, charge it at checkout on imported goods up to 1,000 AUD, prices with GST"
+who = "all; a foreign seller counts only sales to Australia"
+when = "at_threshold (75,000 AUD/year)"
+fine = "not sourced"
+facts = ["au.gst.threshold", "au.gst.rate", "au.gst.low_value_limit", "au.gst.who_collects"]
+
+[[legal.AU]]
+duty = "Consumer guarantees: refund or replacement at the buyer's choice for a major fault; no 'no refunds' or shortened claims in the policy [L: wording]. No legal change-of-mind right [L]"
+who = "all, foreign stores included"
+when = "before_order"
+fine = "greater of 50 million AUD, 3 times the benefit [L] or 30% of turnover in the breach period"
+facts = ["au.consumer.major_problem", "au.consumer.overseas_sellers", "au.acl.max_penalty", "au.acl.max_penalty_turnover", "au.accc.fake_was_price.case"]
+
+[[legal.AU]]
+duty = "Total price first, with tax and every unavoidable fee, a delivery fee nobody can avoid included [inference]; no card surcharge; was-price only if the item truly sold at it just before"
+who = "all"
+when = "before_site"
+fine = "79,200 AUD paid by one online retailer in June 2026 (4 notices); court maximum as above"
+facts = ["au.price.total", "au.price.delivery_outside_price", "au.price.lowest_shown", "au.price.card_surcharge", "au.price.was_price", "au.accc.fake_was_price.case"]
+
+[[legal.AU]]
+duty = "No fake local shop, no edited reviews, creators disclose pay [L: creators]"
+who = "all; dropship stores posing as a closing local boutique are an enforcement target"
+when = "before_site"
+fine = "court maximum as above; complaints go to Meta and Shopify too"
+facts = ["au.accc.ghost_stores.conduct", "au.accc.ghost_stores.platforms", "au.accc.ghost_stores.reports", "au.consumer.reviews", "au.acl.max_penalty"]
+
+[[legal.AU]]
+duty = "Do not take money for goods you cannot deliver in the stated or a reasonable time [L]"
+who = "all"
+when = "before_order"
+fine = "court maximum as above [L]"
+facts = ["au.acl.max_penalty"]
+
+[[legal.AU]]
+duty = "Receipt with ABN or ACN, item, date and price"
+who = "all sales above 75 AUD; below that on request within 7 days"
+when = "before_order"
+fine = "not sourced"
+facts = ["au.receipt.threshold"]
+
+[[legal.AU]]
+duty = "Marketing e-mail and SMS: consent, business name, unsubscribe done in 5 working days; no promotions inside order or shipping mails without an unsubscribe"
+who = "all who send marketing to Australia"
+when = "before the first campaign"
+fine = "702,900 AUD in one retailer case of March 2026"
+facts = ["au.spam.consent", "au.spam.identify", "au.spam.unsubscribe_days", "au.spam.lululemon_case"]
+
+[[legal.AU]]
+duty = "Privacy policy under the Privacy Act"
+who = "shops above 3 million AUD turnover, and any that trade in personal data; a 2026 draft would narrow the exemption"
+when = "at_threshold; a short notice is wise from day one [L]"
+fine = "not sourced"
+facts = ["au.privacy.exempt_turnover"]
+
+[[legal.AU]]
+duty = "Mandatory safety standards and bans by category (button batteries, toys, electrical goods [L: list]); report recalls and incidents within 2 days"
+who = "all online sellers"
+when = "before_order"
+fine = "not sourced"
+facts = ["au.product_safety.online", "au.product_safety.report_days"]

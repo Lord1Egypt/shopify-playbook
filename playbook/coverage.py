@@ -155,7 +155,7 @@ def results() -> str:
                "`base_price` moves the price with goods cost fixed: that is a better product, not a higher tag on the same one.\n\n" + _md(["market", "model", "now", "1st", "2nd", "3rd", "4th"], rows))
 
     rows = [[r["market"], r["model"], r["rule"], _p(r["p_loss"]), _p(r["p_winner"]), _usd(r["profit_p50"]), f"{_usd(r['profit_mean'])} ± {_usd(2 * float(r['profit_mean_se']))}"]
-            for r in search.results("policy_study", max_loss="0.35", max_tests="10") if (r["market"], r["model"]) in (("US", "china_dropship"), ("EG", "cod_dropship"), ("GB", "local_dropship"))]
+            for r in search.results("policy_study", max_loss="0.35", max_tests="10") if (r["market"], r["model"]) in (("US", "china_dropship"), ("EG", "cod_dropship"), ("GB", "dealer_dropship"))]
     out.append("## Rules for ending a product test, 5,000 USD\n\nThe means differ less than their error: no rule wins clearly. The daily check loses less in the typical run.\n\n"
                + _md(["market", "model", "rule", "loss", "found a winner", "median", "mean ± error"], rows))
 

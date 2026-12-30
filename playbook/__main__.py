@@ -306,6 +306,8 @@ def _live(mode: str):
     if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
         raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
     rep = loop.run(world, _guard(), prices, dry_run=mode != "write")
+    if rep.numbers:
+        (STATE / "ops" / "last.json").write_text(json.dumps(rep.numbers), encoding="utf-8")
     cur, _, rate = e.get("OWNER_CURRENCY", "").partition(":")
     print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}, (cur, float(rate)) if rate else None), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
     return 0
@@ -321,6 +323,11 @@ def c_ops(a):
         return show(r)
     if a.what == "live":
         return _live(a.arg or "read")
+    if a.what == "total":
+        from .ops import total
+        if not a.arg or not a.limit:
+            raise SystemExit("ops total <state/ops folder>,<state/ops folder>,... --limit <USD the owner accepts to lose over all stores>")
+        return show(total.add_up(a.arg.split(","), a.limit))
     g = _guard()
     if a.what == "stop":
         g.stop(a.arg or "owner")
@@ -372,6 +379,9 @@ def c_ops(a):
 
 
 def main(argv=None) -> int:
+    import signal
+    if hasattr(signal, "SIGPIPE"):
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)      # `| head` ends the program quietly
     p = argparse.ArgumentParser(prog="python3 -m playbook", description=__doc__)
     s = p.add_subparsers(dest="cmd", required=True)
 
@@ -458,7 +468,8 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "live", "stop", "requests", "approve", "mandate", "resolve", "log"])
+    q.add_argument("what", choices=["rehearse", "live", "stop", "requests", "approve", "mandate", "resolve", "log", "total"])
+    q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, or kind,per_day,total,days")
     q.add_argument("--days", type=int, default=21)
     q.add_argument("--seed", type=int, default=1)

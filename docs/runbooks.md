@@ -69,7 +69,7 @@ Steps, Shopify
 4. Policies: `policies.<country>`. Dropshippers must publish refund and shipping information [F:shopify.dropshipping.refund_policy] [F:shopify.dropshipping.shipping_info]. EU: withdrawal button [F:eu.consumer.withdrawal_button].
 5. One free theme, one product (`rb.product`), contact page with a real address. No other apps than the gateway, courier and reviews.
 6. EU and UK: a consent banner first, no ad pixel before an opt-in (`legal DE`, `legal GB`). Then Meta pixel and server events through the official Meta app; send one test purchase.
-7. `python3 -m playbook legal <country>` for every country sold into (DE, FR, NL, ES, IT, GB, US): all `before_site` and `before_order` lines done or marked by the adviser. German order button "zahlungspflichtig bestellen", Impressum with register court, LUCID number, withdrawal button: without them each order is a risk, not a sale.
+7. `python3 -m playbook legal <country>` for every country sold into (DE, FR, NL, ES, IT, GB, US, SA, AE, EG, TR, CA, AU): all `before_site` and `before_order` lines done or marked by the adviser. German order button "zahlungspflichtig bestellen", Impressum with register court, LUCID number, withdrawal button: without them each order is a risk, not a sale.
 Steps, COD-local (Egypt and similar)
 1. Compare `python3 -m playbook show easyorders` with `python3 -m playbook show shopify`. EasyOrders: no subscription, 0.04 USD an order [F:easyorders.regular.per-order.eg]. The live loop reads Shopify only: on another builder it does not run, work from exports.
 2. Courier contract: fee per area, refused parcel fee, days to pay, cash limit, inspection at the door. Refused parcels are the seller's cost [F:bosta.refused.shipping.liability.eg].
@@ -121,7 +121,7 @@ Steps
 4. Creative: 3 to 5 videos per product from `ads.brief_schema`, checked with `ads.claim_checklist`.
 5. Campaign: `Meta.create_paused_campaign(name)` or the Meta MCP, which also creates paused [F:meta.mcp.paused_default]. Ad set and ads: Ads Manager or MCP, not built here. Objective sales, optimise for purchase, one country, broad audience, budget on the ad set, name ending in ` [pb:PRODUCT_ID]`. One ad set per product. An active ad set without the tag is reported every day and nobody judges it.
 6. Owner approves, then switch on. Review usually ends within 24 hours [F:meta.policy.review.time].
-6b. On Google Shopping (`choose` prints `ad_channel`): Merchant Center feed approved, one Standard Shopping campaign, one ad group per product, manual or capped clicks at `break-even x expected conversion`, negative keywords twice a week, daily look with the same `adtest` line. The loop does not read it: spend goes to `state/other_ads.csv`.
+6b. On Google Shopping (`choose` prints `ad_channel`): `rb.google` instead of steps 4 to 7.
 7. Touch nothing until spend reaches 1 x break-even CPA. Then daily: `python3 -m playbook adtest 60 2 14 30` (spend, orders in the store, break-even, median).
 8. Decision: `kill` = pause, `keep testing` = leave, `scale` = `rb.scale`. Undecided at 5 x break-even = pause. The `keep_kill` table has the exact line per spend.
 9. COD: placed orders for the daily look, delivered orders before any raise over 3 x the test budget (`tactic.cod.own-rate-first-100`).
@@ -129,6 +129,23 @@ Check: Meta purchases / store orders between 0.6 and 1.2; spend in the script = 
 Stop if: ten products failed, the stop loss from `choose` is spent, or the page or price changed while the ad ran.
 Undo: pause. Spent money is gone.
 Owner does: pays the ad account, verifies the business, approves `start_ads`.
+## rb.google First Google Shopping test
+When: `choose` prints `ad_channel: google_shopping`: goods people already search for by name or type.
+Needs: a written dealer price at 65% or less of the shop price before tax, EANs in the feed, a real return address in the buyer's region, budget for about 100 clicks a product.
+Steps
+1. Footer first: real company name and address, contact, who ships and from which country, refund policy, terms [F:gshop.shopify.policies] [F:gshop.shopify.contact] [F:gshop.trust.about]. A virtual head office, or hiding where goods come from, counts as misrepresentation [F:gshop.misrep.virtual_address] [F:gshop.misrep.fulfilment_source]; so does a return window that starts at purchase [F:gshop.misrep.return_window]. That suspension is rarely lifted [F:gshop.misrep.reinstatement].
+2. Feed: price equal on feed, page and checkout [F:gshop.price.match]; shipping cost filled in [F:gshop.shopify.shipping_missing]; the maker's GTIN or none, never an invented one [F:gshop.gtin.wrong] [F:gshop.gtin.missing]; images of 500 x 500 or more, enforced from 2027-01-31 [F:gshop.image.min_px.date].
+3. Verify the advertiser the day the account opens: 5 working days [F:gads.verification.review_days]; the account pauses when the deadline passes [F:gads.verification.deadline].
+4. Get the free listings approved before paying for a click (know-how). Rejected: fix everything, then ask once; a review takes up to 14 days and a second failure locks the button for a week or more [F:gshop.review.days] [F:gshop.review.cooldown].
+5. One Standard Shopping campaign, 10 to 30 products, one ad group per product, manual or capped clicks. Highest click price = `breakeven_cpa` x expected conversion: 2% for a new shop (know-how; established European shops 4% [F:gshop.cvr.eu.2026q3]). If the market click costs more than that, the product fails before it starts.
+6. Budget: one day can spend twice the daily budget, a month at most 30.4 times [F:gads.budget.daily_max] [F:gads.budget.month_cap]. Under `ads_per_day` count it double. One row a day and product in `state/other_ads.csv`.
+7. Search terms twice a week: exclude other brands, "used", "repair", "free". Daily `python3 -m playbook adtest <spend> <orders> <break-even> <median>`; 100 to 150 clicks without an order = out (know-how).
+8. Europe: an outside comparison service from about 125 USD of spend a month; vendors claim up to 20% on the bid [F:gshop.css.margin.vendor], one Shopify app costs 25 USD a month [F:gshop.css.app.monthly].
+9. Target ROAS only from 15 conversions in 30 days [F:gshop.troas.min_conv]; Performance Max from about 30 [F:gpmax.min_conv.smec]: in a European panel it converted no better, 3.5% against 4.0% [F:gpmax.cvr.eu.2026q3].
+Check: spend in the file = spend in Google Ads; orders tagged with the campaign in the store.
+Stop if: account suspended (freeze, no second account), dealer price or stock not confirmed for a week, break-even click price under the market's.
+Undo: pause the campaign; free listings stay.
+Owner does: opens and verifies both accounts, pays, signs with the supplier.
 ## rb.go-live From rehearsal to live writes
 When: before the first write by code, and again after an API version, currency or product id change.
 Needs: `rb.secrets` done.
@@ -141,7 +158,7 @@ Steps
 5. Live, first two weeks: `python3 -m playbook ops live write`. Without a signature the guard lets it only pause ads, lower budgets and unpublish. Raises become requests.
 6. Then single approvals. The owner runs `python3 -m playbook ops requests` and `python3 -m playbook ops approve <id>` in the executor's account. Valid 24 hours, for one write, for exactly those numbers.
 7. After 10 good approvals of one kind: a mandate, `python3 -m playbook ops mandate raise_budget,5,50,7` (kind, USD a day, USD in total, days; at most 14 days). Allowed kinds are in `policy.toml`.
-8. Test the switch once: `python3 -m playbook ops stop "test"`, see that a raise is refused, the owner deletes `state/ops/STOP`.
+8. The switch has two strengths: `ops stop "reason"` blocks new spending and leaves running ads on; `ops stop "PAUSE ALL reason"` also pauses every ad at the next `live write`. Test it once: `python3 -m playbook ops stop "test"`, see that a raise is refused, the owner deletes `state/ops/STOP`.
 Check: `python3 -m playbook ops log --days 20` says "log intact". Approvals and mandates are in the log too.
 Stop if: any write did not read back, the log is broken, or the owner cannot say why an action ran.
 Undo: `ops stop`, then stage 2.
@@ -155,6 +172,7 @@ Steps
 3. Orders: hand each new paid or confirmed order to the supplier or courier, then append its Shopify id to `state/processed.txt`.
 4. Dry run, read it, then live: `python3 -m playbook ops live dry`, `python3 -m playbook ops live write`.
 5. What the loop does. Stop everything: spend over 110% of the daily cap, month cap, month or total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or over 10% refunds (from 10 orders on), the latter also unpublishes. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%, or undecided after 5 x; from 10 orders on, lower by 30% when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less, never while something is wrong. A write that crashed halfway blocks its own repeat: look at the platform, then `python3 -m playbook ops resolve <id>,happened` or `<id>,not-happened`.
+5b. Several stores: `python3 -m playbook ops total store1/state/ops,store2/state/ops --limit 2000`. At the limit it puts `PAUSE ALL` in every store; run each `live write` again and it pauses every ad.
 6. Send the owner the printed text, plus the hand checks. One message a day.
 7. Answer customers with `support.<language>`; refunds are asked with `approvals.<language>` key `refund`.
 Check: Ads Manager shows the pauses and budgets; the log has `done` for each and no `start` without an end.

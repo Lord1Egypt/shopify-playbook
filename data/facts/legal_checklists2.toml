@@ -1,0 +1,1324 @@
+# Facts behind the "before the first order" legal list: SA, AE, EG, TR, CA, AU. Older facts for these markets sit in law_mena_tr.toml and law_west.toml.
+
+[[fact]]
+id = "sa.site.register_number"
+market = "SA"
+claim = "KSA: the store must show the name and number of its commercial registration"
+value = "required"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "name and number of his commercial registration"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 6; name or identifier, address and contact details are listed with it"
+
+[[fact]]
+id = "sa.site.contact"
+market = "SA"
+claim = "KSA: the store must show its contact information"
+value = "required"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "his contact information"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 6"
+
+[[fact]]
+id = "sa.scope.foreign_seller"
+market = "SA"
+claim = "KSA e-commerce law also covers sellers abroad who offer goods to consumers in the Kingdom"
+value = "covered"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "offer products or services to consumers in the Kingdom"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 2; applies when the offer can be accessed from the Kingdom"
+
+[[fact]]
+id = "sa.terms.pre_contract"
+market = "SA"
+claim = "KSA: a statement of terms must be given before the contract (total price with tax and delivery, delivery, warranty)"
+value = "required"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "A service provider shall provide the consumer with a statement that includes the terms and conditions"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 7"
+
+[[fact]]
+id = "sa.return.who_pays"
+market = "SA"
+claim = "KSA: the buyer pays the cost of a change-of-mind return unless agreed otherwise"
+value = "buyer"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "the consumer shall bear the cost of rescinding the contract unless agreed otherwise"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 13; the right applies only if the item was not used"
+
+[[fact]]
+id = "sa.delivery.late.refund"
+market = "SA"
+claim = "KSA: after the 15-day delay the buyer gets the money back plus costs caused by the delay"
+value = "refund plus costs"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "demand a refund of amounts paid under the contract and any other costs incurred due to such delay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 14"
+
+[[fact]]
+id = "sa.privacy.no_sharing"
+market = "SA"
+claim = "KSA e-commerce law: customer data may not go to other parties, paid or free, without consent or a legal duty"
+value = "prohibited"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "nor disclose the same to other entities, whether at no cost or for a consideration"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 5; bears on customer-list uploads to ad platforms"
+
+[[fact]]
+id = "sa.penalty.store_block"
+market = "SA"
+claim = "KSA: the ministry can block the store, in part or fully, for a time or for good"
+value = "possible"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "Blocking the e-shop, partially or completely, temporarily or permanently, in coordination with the competent authority."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law art. 18; can be added to the fine"
+
+[[fact]]
+id = "sa.discount.licence"
+market = "SA"
+claim = "KSA: a discount licence is needed before any sale, also for online stores"
+value = "required"
+unit = "text"
+source_url = "https://help.salla.sa/en/article/discount-license-before-a-sale/hzlj3bucgngiyzyxjre6k5rh"
+source_type = "vendor"
+quote = "The license is mandatory for every commercial establishment and online store."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Salla help centre, not the ministry; show the licence and its barcode on the site"
+
+[[fact]]
+id = "sa.discount.prices_shown"
+market = "SA"
+claim = "KSA: a sale must show the price before and after on every product"
+value = "both prices"
+unit = "text"
+source_url = "https://help.salla.sa/en/article/discount-license-before-a-sale/hzlj3bucgngiyzyxjre6k5rh"
+source_type = "vendor"
+quote = "Show the price before and after the discount on every product."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.einvoice.wave25.deadline"
+market = "SA"
+claim = "KSA e-invoicing wave 25: last day to integrate with ZATCA"
+value = "2027-02-01"
+unit = "date"
+source_url = "https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx"
+source_type = "government"
+quote = "by no later than February 1, 2027."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.label.arabic_warnings"
+market = "SA"
+claim = "KSA: warnings and safety instructions on goods must be in Arabic, or Arabic and English"
+value = "Arabic"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/saudi-arabia-labelingmarking-requirements"
+source_type = "government"
+quote = "All markings pertaining to warnings and safety instructions must be in Arabic or in Arabic and English."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.label.arabic_manual"
+market = "SA"
+claim = "KSA: instruction manuals must be in Arabic, or Arabic and English"
+value = "Arabic"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/saudi-arabia-labelingmarking-requirements"
+source_type = "government"
+quote = "Instruction manuals or pamphlets must be in Arabic language or in both Arabic and English."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.label.origin"
+market = "SA"
+claim = "KSA: country of origin must be marked on all imported goods"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/saudi-arabia-labelingmarking-requirements"
+source_type = "government"
+quote = "The country of origin (COO) must be indicated on all imported goods in either Arabic or English"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.site.seller_details"
+market = "AE"
+claim = "UAE: the store must publish its address, contact numbers and website, plus its digital trader licence"
+value = "required"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2150/download"
+source_type = "government"
+quote = "its address, contact numbers, details of its physical address and its website."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree-Law 14/2023 art. 6(9)"
+
+[[fact]]
+id = "ae.site.price_fees"
+market = "AE"
+claim = "UAE: price of goods, delivery fees and payment fees must be stated"
+value = "required"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2150/download"
+source_type = "government"
+quote = "specifying the price of goods and services"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree-Law 14/2023 art. 5(5); digital contract or terms must be available too"
+
+[[fact]]
+id = "ae.marketing.choice"
+market = "AE"
+claim = "UAE: the buyer must have the choice to accept or refuse marketing campaigns"
+value = "required"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2150/download"
+source_type = "government"
+quote = "The option to receive or refuse to receive promotional or marketing campaigns"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree-Law 14/2023 art. 6(4)"
+
+[[fact]]
+id = "ae.delivery.late"
+market = "AE"
+claim = "UAE: return right when late delivery makes the goods useless to the buyer; no fixed day count"
+value = "no fixed days"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2150/download"
+source_type = "government"
+quote = "Delayed receipt of goods and services, as a result of which it would not be possible to benefit from such goods or services."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree-Law 14/2023 art. 7"
+
+[[fact]]
+id = "ae.ecom.fine.terms.max"
+market = "AE"
+claim = "UAE: top fine for missing terms or breaking the stated specification, time, value or delivery cost"
+value = 100000
+unit = "AED"
+source_url = "https://uaelegislation.gov.ae/en/legislations/3989/download"
+source_type = "government"
+quote = "A fine of not less than AED 20,000 (Twenty Thousand Dirhams) and not more than AED 100,000 (One Hundred Thousand Dirhams), and temporary closure"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cabinet Resolution 200 of 2025; first breach is a written warning with up to 15 days to fix; this is the fourth breach, with 40 days of closure"
+
+[[fact]]
+id = "ae.ecom.fine.invoice.max"
+market = "AE"
+claim = "UAE: top fine for not giving a detailed invoice on an online sale"
+value = 30000
+unit = "AED"
+source_url = "https://uaelegislation.gov.ae/en/legislations/3989/download"
+source_type = "government"
+quote = "A fine of not less than AED 10,000 (Ten Thousand Dirhams) and not more than AED 30,000 (Thirty Thousand Dirhams), and temporary closure"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cabinet Resolution 200 of 2025; first breach is a written warning with up to 15 days to fix; this is the fourth breach"
+
+[[fact]]
+id = "ae.ecom.fine.returns.max"
+market = "AE"
+claim = "UAE: top fine for blocking a return or replacement bought online"
+value = 20000
+unit = "AED"
+source_url = "https://uaelegislation.gov.ae/en/legislations/3989/download"
+source_type = "government"
+quote = "A fine of not less than AED 10,000 (Ten Thousand Dirhams) and not more than AED 20,000 (Twenty Thousand Dirhams), and temporary closure"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cabinet Resolution 200 of 2025; first breach is a written warning with up to 15 days to fix; this is the fourth breach"
+
+[[fact]]
+id = "ae.ecom.complaints_channel"
+market = "AE"
+claim = "UAE: a store without a complaints channel commits a breach"
+value = "required"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/3989/download"
+source_type = "government"
+quote = "Failure to allocate a mechanism for handling complaints."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cabinet Resolution 200 of 2025; first breach is a written warning with up to 15 days to fix; second breach costs AED 2,000 to 5,000"
+
+[[fact]]
+id = "ae.arabic.consumer_data"
+market = "AE"
+claim = "UAE: product data, adverts and contracts for consumers must be in Arabic"
+value = "required"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2157/regulations/730/download"
+source_type = "government"
+quote = "fails to write data, advertisements and contracts related to the consumer in Arabic."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fine schedule of the consumer protection rules (Cabinet Resolution 66/2023); doubles on repetition; table layout is hard to read, so check the row; other languages may be added [check]"
+
+[[fact]]
+id = "ae.price.display"
+market = "AE"
+claim = "UAE: prices must be announced clearly"
+value = "required"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2157/regulations/730/download"
+source_type = "government"
+quote = "fails to announce the prices of goods and services clearly and legibly."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fine schedule of the consumer protection rules (Cabinet Resolution 66/2023); doubles on repetition; table layout is hard to read, so check the row; AED 100,000 fine read in the same row"
+
+[[fact]]
+id = "ae.ads.misleading"
+market = "AE"
+claim = "UAE: goods advertised in a misleading way are a consumer-law breach"
+value = "prohibited"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2157/regulations/730/download"
+source_type = "government"
+quote = "advertised in a misleading way."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fine schedule of the consumer protection rules (Cabinet Resolution 66/2023); doubles on repetition; table layout is hard to read, so check the row; AED 250,000 fine read in the same row"
+
+[[fact]]
+id = "ae.vat.nonresident"
+market = "AE"
+claim = "UAE: a non-resident seller has no VAT threshold and registers from the first UAE supply"
+value = "no threshold"
+unit = "text"
+source_url = "https://chambers.com/practice-guides/guides/indirect-tax-2026/uae/law-and-practice"
+source_type = "secondary"
+quote = "Non-residents have no threshold and must register from their first UAE supply"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Goods shipped from abroad to the buyer are imports, where the importer of record pays import VAT"
+
+[[fact]]
+id = "ae.vat.invoice_days"
+market = "AE"
+claim = "UAE: days to issue a tax invoice after the supply"
+value = 14
+unit = "days"
+source_url = "https://chambers.com/practice-guides/guides/indirect-tax-2026/uae/law-and-practice"
+source_type = "secondary"
+quote = "A registrant must issue a tax invoice within 14 days of the date of supply"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ae.vat.late_registration.penalty"
+market = "AE"
+claim = "UAE: fine for late VAT registration"
+value = 10000
+unit = "AED"
+source_url = "https://chambers.com/practice-guides/guides/indirect-tax-2026/uae/law-and-practice"
+source_type = "secondary"
+quote = "Late registration attracts a fixed AED10,000 penalty."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eg.supplier.identification"
+market = "EG"
+claim = "Egypt: adverts, invoices, contracts and electronic documents carry the seller's identification (commercial register number, trademark, contact details)"
+value = "required"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "identification details, in particular:"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Executive regulation art. 4; English translation by a law firm"
+
+[[fact]]
+id = "eg.penalty.identification.max"
+market = "EG"
+claim = "Egypt: top fine for missing seller identification, Arabic text or price display"
+value = 500000
+unit = "EGP"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "A fine of not less than EGP 10,000 and not more than EGP 500,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 64, or the value of the product if higher"
+
+[[fact]]
+id = "tr.site.info_missing.fine.2027"
+market = "TR"
+claim = "Turkey 2027: top fine when seller details, contract steps or privacy rules are missing on the site"
+value = 18291
+unit = "TRY"
+source_url = "https://www.erdem-erdem.av.tr/bilgi-bankasi/e-ticaret-ve-perakende-ticaret-idari-para-cezalari-2027-icin-guncellendi"
+source_type = "secondary"
+quote = "3.654 TL ile 18.291 TL"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6563 art. 12/1-a; from 3,654 TRY; law-firm summary of the official notice of 2026-12-16"
+
+[[fact]]
+id = "tr.site.info_missing"
+market = "TR"
+claim = "Turkey: seller details, contract steps and privacy rules must be on the site"
+value = "required"
+unit = "text"
+source_url = "https://hukukcularevi.com/e-ticaret-sitesi-cezalari-2027-hangi-eksiklik-kac-tl-ticaret-bakanligi-savunma-itiraz-pazaryeri-magaza-fahis-fiyat-6563-12-6585-18-kabahatler-27/"
+source_type = "secondary"
+quote = "Tanıtıcı bilgiler, sözleşme adımları veya gizlilik kuralları sitede yok"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Row of a fine table: breach of Law 6563 art. 3"
+
+[[fact]]
+id = "tr.order.confirm_total"
+market = "TR"
+claim = "Turkey: total price and contract terms must be clear before payment details are entered"
+value = "required"
+unit = "text"
+source_url = "https://hukukcularevi.com/e-ticaret-sitesi-cezalari-2027-hangi-eksiklik-kac-tl-ticaret-bakanligi-savunma-itiraz-pazaryeri-magaza-fahis-fiyat-6563-12-6585-18-kabahatler-27/"
+source_type = "secondary"
+quote = "Ödeme bilgisinden önce toplam bedel ve sözleşme şartları açıkça görünmüyor"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Row of a fine table: breach of Law 6563 art. 4; order confirmation and an error-correction step are required too, up to 36,584 TRY in 2027"
+
+[[fact]]
+id = "tr.marketing.no_consent.fine.2027"
+market = "TR"
+claim = "Turkey 2027: top fine for a marketing SMS or e-mail without prior consent; up to ten times for bulk sending"
+value = 18291
+unit = "TRY"
+source_url = "https://hukukcularevi.com/e-ticaret-sitesi-cezalari-2027-hangi-eksiklik-kac-tl-ticaret-bakanligi-savunma-itiraz-pazaryeri-magaza-fahis-fiyat-6563-12-6585-18-kabahatler-27/"
+source_type = "secondary"
+quote = "Önceden onay almadan reklam SMS’i veya e-postası gönderiliyor"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "amount column 3.654-18.291 in the same row; bulk up to 182.910"
+notes = "Law 6563 art. 6"
+
+[[fact]]
+id = "tr.marketing.optout.fine.2027"
+market = "TR"
+claim = "Turkey 2027: top fine for ignoring an opt-out or hiding campaign conditions"
+value = 54877
+unit = "TRY"
+source_url = "https://www.erdem-erdem.av.tr/bilgi-bankasi/e-ticaret-ve-perakende-ticaret-idari-para-cezalari-2027-icin-guncellendi"
+source_type = "secondary"
+quote = "7.315 TL ile 54.877 TL"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.etbis.fine.max.2027"
+market = "TR"
+claim = "Turkey 2027: top fine for missing ETBIS notification"
+value = 914644
+unit = "TRY"
+source_url = "https://www.erdem-erdem.av.tr/bilgi-bankasi/e-ticaret-ve-perakende-ticaret-idari-para-cezalari-2027-icin-guncellendi"
+source_type = "secondary"
+quote = "182.927 TL ile 914.644 TL"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.distance.fine.2027"
+market = "TR"
+claim = "Turkey 2027: fine per transaction for refusing the 14-day return right, not refunding or not informing the buyer"
+value = 5078
+unit = "TRY/transaction"
+source_url = "https://hukukcularevi.com/tuketici-kanunu-cezalari-6502-77-idari-para-cezasi-tablosu/"
+source_type = "secondary"
+quote = "İnternet alışverişinde 14 günlük cayma hakkını tanımamak"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "amount column in the same row: 5.078 TL"
+notes = "Law 6502 art. 48 and 77"
+
+[[fact]]
+id = "tr.ads.internet.fine.max.2027"
+market = "TR"
+claim = "Turkey 2027: top fine for misleading or hidden advertising on the internet and social media, influencer posts included"
+value = 13853020
+unit = "TRY"
+source_url = "https://hukukcularevi.com/tuketici-kanunu-cezalari-6502-77-idari-para-cezasi-tablosu/"
+source_type = "secondary"
+quote = "İnternette yanıltıcı veya örtülü reklam"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "range in the same row: 1.385.301 TL to 13.853.020 TL"
+notes = "Law 6502 art. 61 and 77"
+
+[[fact]]
+id = "tr.ads.internet.fine.min.2027"
+market = "TR"
+claim = "Turkey 2027: lowest fine for misleading advertising on the internet and social media"
+value = 1385301
+unit = "TRY"
+source_url = "https://hukukcularevi.com/tuketici-kanunu-cezalari-6502-77-idari-para-cezasi-tablosu/"
+source_type = "secondary"
+quote = "İnternet, sosyal medya ve uydu televizyonu"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "range in the same row: 1.385.301 TL to 13.853.020 TL"
+
+[[fact]]
+id = "tr.manual.turkish"
+market = "TR"
+claim = "Turkey 2027: fine per product sold without a Turkish user manual"
+value = 5013
+unit = "TRY/product"
+source_url = "https://hukukcularevi.com/tuketici-kanunu-cezalari-6502-77-idari-para-cezasi-tablosu/"
+source_type = "secondary"
+quote = "Türkçe tanıtma ve kullanma kılavuzu vermemek"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "amount column in the same row: 5.013 TL"
+notes = "Law 6502 art. 55; a missing warranty certificate costs the same"
+
+[[fact]]
+id = "tr.discount.rule.effective"
+market = "TR"
+claim = "Turkey: start of the 10-day reference price rule"
+value = "2026-08-01"
+unit = "date"
+source_url = "https://ticaret.gov.tr/haberler/ticaret-bakanligindan-indirimli-satis-reklamlarinda-seffafligi-artiracak-yeni-duzenleme"
+source_type = "government"
+quote = "1 Ağustos 2026 tarihi itibarıyla yürürlüğe giriyor."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tr.influencer.label"
+market = "TR"
+claim = "Turkey: paid posts must carry the word Reklam or Tanıtım and the advertiser"
+value = "Reklam or Tanıtım"
+unit = "text"
+source_url = "https://www.alomaliye.com/2026/07/01/sosyal-medya-ve-indirim-reklamlarina-yeni-kurallar/amp/"
+source_type = "secondary"
+quote = "Paylaşımlarda “Reklam” ya da “Tanıtım” ifadelerinden birine yer verilmesi zorunlu tutuldu."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "In force since 2026-08-01"
+
+[[fact]]
+id = "tr.reviews.buyers_only"
+market = "TR"
+claim = "Turkey: only people who bought the product may review it on the site"
+value = "buyers only"
+unit = "text"
+source_url = "https://www.alomaliye.com/2026/07/01/sosyal-medya-ve-indirim-reklamlarina-yeni-kurallar/amp/"
+source_type = "secondary"
+quote = "İnternette tüketici değerlendirmelerine yalnızca ilgili mal veya hizmeti satın alanların yorum yapmasına izin verilecek."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "In force since 2026-08-01; imported supplier reviews break this [check]"
+
+[[fact]]
+id = "tr.ads.ai_disclosure"
+market = "TR"
+claim = "Turkey: AI use in adverts that affects the buyer, or a lifelike digital person, must be disclosed"
+value = "required"
+unit = "text"
+source_url = "https://www.alomaliye.com/2026/07/01/sosyal-medya-ve-indirim-reklamlarina-yeni-kurallar/amp/"
+source_type = "secondary"
+quote = "bu husus açık, anlaşılır ve ayırt edilebilir şekilde belirtilir."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "In force since 2026-08-01"
+
+[[fact]]
+id = "tr.einvoice.ecom_threshold"
+market = "TR"
+claim = "Turkey: online sellers move to e-invoice above this yearly gross sales, from 1 July of the next year"
+value = 500000
+unit = "TRY/year"
+source_url = "https://birfatura.com/e-fatura-zorunlulugu/"
+source_type = "vendor"
+quote = "e-Ticaret, gayrimenkul ve motorlu araç ticareti yapan firmalarda bu sınır 500.000 TL'dir."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Limit for 2025 sales; vendor page"
+
+[[fact]]
+id = "ca.competition.penalty.company"
+market = "CA"
+claim = "Canada: civil penalty for deceptive marketing by a company, first order (or 3 times the benefit, if greater)"
+value = 10000000
+unit = "CAD"
+source_url = "https://laws.justice.gc.ca/eng/acts/C-34/page-12.html"
+source_type = "government"
+quote = "$10,000,000 and, for each subsequent order, $15,000,000, and"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.competition.penalty.person"
+market = "CA"
+claim = "Canada: civil penalty for deceptive marketing by an individual, first order (or 3 times the benefit, if greater)"
+value = 750000
+unit = "CAD"
+source_url = "https://laws.justice.gc.ca/eng/acts/C-34/page-12.html"
+source_type = "government"
+quote = "$750,000 and, for each subsequent order, $1,000,000, and"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.price.drip"
+market = "CA"
+claim = "Canada: a first price that grows by mandatory fees is misleading; only government charges such as sales tax may come on top"
+value = "prohibited"
+unit = "text"
+source_url = "https://competition-bureau.canada.ca/en/node/43"
+source_type = "government"
+quote = "Drip pricing involves offering a product at a price that is unattainable"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.label.bilingual"
+market = "CA"
+claim = "Canada: label information on prepackaged goods must be in English and French; the dealer name may be in one"
+value = "both languages"
+unit = "text"
+source_url = "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._417/section-6.html?txthl=act"
+source_type = "government"
+quote = "in both official languages"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Packaging and Labelling Regulations s. 6(2)"
+
+[[fact]]
+id = "ca.label.dealer"
+market = "CA"
+claim = "Canada: a prepackaged product shows its identity, net quantity and the dealer name and place of business"
+value = "required"
+unit = "text"
+source_url = "https://competition-bureau.canada.ca/labelling/prepackaged-non-food-consumer-products/packaging-and-labelling-requirements"
+source_type = "government"
+quote = "the dealer name and place of business"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.qc.site_french"
+market = "CA"
+claim = "Quebec: a business that operates in Quebec and sells there needs its site in French"
+value = "required"
+unit = "text"
+source_url = "https://educaloi.qc.ca/en/understanding-the-law/language-legislation-does-your-website-comply"
+source_type = "secondary"
+quote = "every enterprise that operates in Quebec, and offers goods or services here"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Whether a store with no presence in Quebec is caught is not stated"
+
+[[fact]]
+id = "ca.qc.french.fine.max"
+market = "CA"
+claim = "Quebec: top fine for a first language breach by a business; doubled on repeat, tripled after"
+value = 30000
+unit = "CAD"
+source_url = "https://educaloi.qc.ca/en/understanding-the-law/language-legislation-does-your-website-comply"
+source_type = "secondary"
+quote = "between $3,000 and $30,000"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ca.qc.trademark_label"
+market = "CA"
+claim = "Quebec: a generic word or description inside a trademark on the product must also appear in French"
+value = "required"
+unit = "text"
+source_url = "https://www.nortonrosefulbright.com/en-ca/insights/publications/2025/06/reforme-de-la-charte-de-la-langue-francaise"
+source_type = "secondary"
+quote = "it must appear in French on the product or on a medium permanently attached to the product."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Since 2025-06-01; older stock may be sold until 2027-06-01"
+
+[[fact]]
+id = "ca.qc.privacy.fine"
+market = "CA"
+claim = "Quebec privacy law: top court fine (or 4% of world turnover, if greater)"
+value = 25000000
+unit = "CAD"
+source_url = "https://www.mccarthy.ca/en/insights/publications/privacy-laws-doing-business-in-canada-2026"
+source_type = "secondary"
+quote = "up to C$25 million or 4% of worldwide turnover for the preceding fiscal year, whichever is greater."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ca.qc.privacy.profiling_off"
+market = "CA"
+claim = "Quebec: tracking that identifies, locates or profiles must be off by default, cookies included"
+value = "opt-in"
+unit = "text"
+source_url = "https://www.mccarthy.ca/en/insights/publications/privacy-laws-doing-business-in-canada-2026"
+source_type = "secondary"
+quote = "this requirement does extend to browser cookies"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The firm calls this the prevailing reading; it hits ad pixels"
+
+[[fact]]
+id = "ca.pipeda.breach_fine"
+market = "CA"
+claim = "Canada federal privacy law: top fine per offence for not reporting or recording a data breach"
+value = 100000
+unit = "CAD"
+source_url = "https://www.mccarthy.ca/en/insights/publications/privacy-laws-doing-business-in-canada-2026"
+source_type = "secondary"
+quote = "may give rise to penal fines of up to C$100,000 per offence."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "au.price.total"
+market = "AU"
+claim = "Australia: the shown price includes tax, duties and every unavoidable or pre-selected fee"
+value = "all-in price"
+unit = "text"
+source_url = "https://www.accc.gov.au/business/pricing/price-displays"
+source_type = "government"
+quote = "Businesses must display a total price that includes taxes, duties and all unavoidable or pre-selected extra fees."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.price.lowest_shown"
+market = "AU"
+claim = "Australia: with two prices shown, the lower one must be charged"
+value = "lower price"
+unit = "text"
+source_url = "https://www.accc.gov.au/business/pricing/price-displays"
+source_type = "government"
+quote = "If more than one price is displayed for an item, the business must charge the lowest price,"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.price.card_surcharge"
+market = "AU"
+claim = "Australia: no surcharge on Visa, Mastercard, American Express or eftpos payments"
+value = "prohibited"
+unit = "text"
+source_url = "https://www.accc.gov.au/business/pricing/price-displays"
+source_type = "government"
+quote = "Businesses can no longer charge a surcharge for payments made using Visa, Mastercard, American Express or eftpos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "From 2026-10-01"
+
+[[fact]]
+id = "au.accc.fake_was_price.case"
+market = "AU"
+claim = "Australia: penalties one online retailer paid over strikethrough prices and its returns policy, June 2026"
+value = 79200
+unit = "AUD"
+source_url = "https://www.accc.gov.au/media-release/online-retailer-hsk-united-pays-penalties-for-allegedly-misleading-pricing-and-returns-policy"
+source_type = "government"
+quote = "has paid $79,200 in penalties"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-26"
+notes = "Four infringement notices, so 19,800 each"
+
+[[fact]]
+id = "au.spam.consent"
+market = "AU"
+claim = "Australia: consent comes before any marketing e-mail or SMS"
+value = "required"
+unit = "text"
+source_url = "https://www.acma.gov.au/avoid-sending-spam"
+source_type = "government"
+quote = "If you plan to send marketing messages or emails, you must first have consent from the person who will receive them."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.spam.unsubscribe_days"
+market = "AU"
+claim = "Australia: working days to act on an unsubscribe"
+value = 5
+unit = "working days"
+source_url = "https://www.acma.gov.au/avoid-sending-spam"
+source_type = "government"
+quote = "honours a request to unsubscribe within 5 working days"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.spam.identify"
+market = "AU"
+claim = "Australia: marketing messages name the business and give contact details"
+value = "required"
+unit = "text"
+source_url = "https://www.acma.gov.au/avoid-sending-spam"
+source_type = "government"
+quote = "accurately identify your name or business name"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.privacy.exempt_turnover"
+market = "AU"
+claim = "Australia: Privacy Act small-business line; a 2026 draft would take the exemption from any business that trades in personal information"
+value = 3000000
+unit = "AUD/year"
+source_url = "https://jws.com.au/what-we-think/second-tranche-of-australian-privacy-act-reform-exposure-draft-legislation-key-proposals-and-practical-implications"
+source_type = "secondary"
+quote = "with a turnover of under A$3 million"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Exposure draft, comments closed 2026-09-18, no start date"
+
+[[fact]]
+id = "ae.arabic.invoice.fine"
+market = "AE"
+claim = "UAE: fine for not issuing the consumer invoice in Arabic; doubles on repetition"
+value = 100000
+unit = "AED"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2157/regulations/730/download"
+source_type = "government"
+quote = "fails to issue the invoice in Arabic."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "fine column of the same row: 100,000"
+notes = "Cabinet Resolution 66/2023, art. 8(4); a 2024 law-firm article gives the same amount"
+
+[[fact]]
+id = "sa.einvoice.wave25.revenue"
+market = "SA"
+claim = "KSA e-invoicing phase 2 (link to ZATCA) now reaches sellers above this VAT-subject revenue"
+value = 187500
+unit = "SAR/year"
+source_url = "https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx"
+source_type = "government"
+quote = "exceeded (SAR 187,500)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Revenue in any of 2022 to 2025; ZATCA notifies the seller"
+
+[[fact]]
+id = "tr.discount.lowest_10_days"
+market = "TR"
+claim = "Turkey: the crossed-out price is the lowest price of this many days before the discount"
+value = 10
+unit = "days"
+source_url = "https://ticaret.gov.tr/haberler/ticaret-bakanligindan-indirimli-satis-reklamlarinda-seffafligi-artiracak-yeni-duzenleme"
+source_type = "government"
+quote = "indirimin başlangıç tarihinden önceki son on gün içinde uygulanan en düşük fiyatın esas alınması zorunlu hale getirilmiştir."
+accessed = 2026-12-30
+confidence = "high"
+derived = "son on gün = last ten days"
+notes = "Conditional offers (buy 2 get 1) follow the same rules"
+
+[[fact]]
+id = "eg.documents.arabic"
+market = "EG"
+claim = "Egypt: consumer documents, invoices and contracts must be in Arabic; another language may be added"
+value = "Arabic"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "must be in Arabic and clearly legible"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 181/2018 art. 5; English translation by a law firm"
+
+[[fact]]
+id = "tr.verbis.exempt.staff"
+market = "TR"
+claim = "Turkey: no VERBIS (data register) entry below this staff number and 100 million TRY balance sheet, unless the core business is special-category data"
+value = 50
+unit = "employees"
+source_url = "https://www.alomaliye.com/2026/01/13/kisisel-verileri-koruma-kurulunun-2025-1572-sayili-kararinin-uygulama-esaslari/"
+source_type = "secondary"
+quote = "yıllık çalışan sayısı 50’den az ve yıllık mali bilanço toplamı 100 milyon Türk lirasından az"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The other privacy duties (notice, security) still apply"
+
+[[fact]]
+id = "tr.kvkk.notice.fine.max.2026"
+market = "TR"
+claim = "Turkey 2026: top fine for a missing privacy notice (KVKK)"
+value = 1709200
+unit = "TRY"
+source_url = "https://hukukcularevi.com/sirketler-icin-kvkk-uyusmazliklari-merkezi-kurul-cezasi-veri-ihlali-72-saat-yurt-disina-aktarim-standart-sozlesme-verbis-2026-ceza-tutarlari/"
+source_type = "secondary"
+quote = "85.437 – 1.709.200 TL"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The site calculates 2,184,870 TRY for 2027; the KVKK table could not be read"
+
+[[fact]]
+id = "tr.kvkk.security.fine.max.2026"
+market = "TR"
+claim = "Turkey 2026: top fine for weak data security (KVKK)"
+value = 17092242
+unit = "TRY"
+source_url = "https://hukukcularevi.com/sirketler-icin-kvkk-uyusmazliklari-merkezi-kurul-cezasi-veri-ihlali-72-saat-yurt-disina-aktarim-standart-sozlesme-verbis-2026-ceza-tutarlari/"
+source_type = "secondary"
+quote = "256.357 – 17.092.242 TL"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.kvkk.transfer.fine.max.2026"
+market = "TR"
+claim = "Turkey 2026: top fine for not notifying the standard contract for sending data abroad"
+value = 1806177
+unit = "TRY"
+source_url = "https://hukukcularevi.com/sirketler-icin-kvkk-uyusmazliklari-merkezi-kurul-cezasi-veri-ihlali-72-saat-yurt-disina-aktarim-standart-sozlesme-verbis-2026-ceza-tutarlari/"
+source_type = "secondary"
+quote = "90.308 – 1.806.177 TL"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Matters for a store hosted abroad, such as Shopify [check]"
+
+[[fact]]
+id = "tr.site.contact_page"
+market = "TR"
+claim = "Turkey: seller details stand under the heading İletişim, reached directly from the home page"
+value = "home page"
+unit = "text"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/elektronik-ticaret-araci-hizmet-saglayici-ve-elektronik-ticaret-hizmet-saglayicilar-hakkinda-1"
+source_type = "secondary"
+quote = "kendine ait elektronik ticaret ortamının ana sayfasında doğrudan ulaşılabilecek şekilde"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Regulation on e-commerce providers art. 5(1)"
+
+[[fact]]
+id = "tr.site.details.merchant"
+market = "TR"
+claim = "Turkey: a merchant shows trade name, MERSIS number and head office address"
+value = "required"
+unit = "text"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/elektronik-ticaret-araci-hizmet-saglayici-ve-elektronik-ticaret-hizmet-saglayicilar-hakkinda-1"
+source_type = "secondary"
+quote = "Tacir için ticaret unvanı, MERSİS numarası ve merkez adresi"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Plus KEP address, e-mail, phone and any business or brand name"
+
+[[fact]]
+id = "tr.site.details.esnaf"
+market = "TR"
+claim = "Turkey: a craftsman or small trader (esnaf) shows name, tax number and head office address instead"
+value = "lighter list"
+unit = "text"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/elektronik-ticaret-araci-hizmet-saglayici-ve-elektronik-ticaret-hizmet-saglayicilar-hakkinda-1"
+source_type = "secondary"
+quote = "esnaf ve sanatkâr için adı ve soyadı, vergi kimlik numarası ve merkez adresi"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Plus KEP address, e-mail and phone"
+
+[[fact]]
+id = "ae.telemarketing.no_approval.fine"
+market = "AE"
+claim = "UAE: first fine for a company that makes marketing calls without prior approval"
+value = 75000
+unit = "AED"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2523/regulations/823/download"
+source_type = "government"
+quote = "Failure to obtain prior approval to practice telemarketing activities from the competent authority."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "first-violation column of the same row: 75,000"
+notes = "Then 100,000 and 150,000; the text speaks of calls, not of SMS or social media"
+
+[[fact]]
+id = "ae.telemarketing.dncr.fine"
+market = "AE"
+claim = "UAE: first fine for a marketing call to a number in the Do Not Call Register"
+value = 50000
+unit = "AED"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2523/regulations/823/download"
+source_type = "government"
+quote = "Calling for the purpose of marketing products or services for consumers whose numbers are included in the DNCR."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "first-violation column of the same row: 50,000"
+notes = "Then 75,000 and 150,000"
+
+[[fact]]
+id = "ae.pdpl.regulations_pending"
+market = "AE"
+claim = "UAE federal data law (Decree-Law 45/2021): implementing regulations still not issued in the 2026 guide"
+value = "pending"
+unit = "text"
+source_url = "https://chambers.com/practice-guides/guides/data-protection-privacy-2026/uae/trends-and-developments"
+source_type = "secondary"
+quote = "The Implementing Regulations, intended to clarify key aspects of the law, have yet to be issued."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The same guide says obligations are already binding; a new federal data authority was reported in June 2026, not read"
+
+[[fact]]
+id = "sa.vat.nonresident"
+market = "SA"
+claim = "KSA: a non-resident with taxable supplies in the Kingdom registers for VAT whatever the turnover"
+value = "no threshold"
+unit = "text"
+source_url = "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf"
+source_type = "government"
+quote = "regardless purposes VAT for register must Kingdom the in resident-non are who persons Taxable"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The PDF text layer comes out in reversed word order; section 3.2.1. Orders shipped from abroad pay VAT at import instead (4.2.1)"
+
+[[fact]]
+id = "sa.price.vat_included"
+market = "SA"
+claim = "KSA: consumer prices on sites, apps and social media must include VAT"
+value = "required"
+unit = "text"
+source_url = "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf"
+source_type = "government"
+quote = "VAT include must"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The PDF text layer comes out in reversed word order; section 4.2.3"
+
+[[fact]]
+id = "ca.qc.cancel.late_delivery"
+market = "CA"
+claim = "Quebec: buyer may cancel when the goods are not there this many days after purchase and no date was set"
+value = 30
+unit = "days"
+source_url = "https://www.opc.gouv.qc.ca/en/consumer/topic/purchase/online-purchase/cancelling/condition/"
+source_type = "government"
+quote = "within 30 days following the purchase date, if the delivery date was not specified in the contract."
+accessed = 2026-12-30
+confidence = "high"
+notes = "With a written date: 30 days after that date"
+
+[[fact]]
+id = "ca.qc.cancel.missing_info"
+market = "CA"
+claim = "Quebec: days the buyer may cancel after getting a contract that lacks required information"
+value = 7
+unit = "days"
+source_url = "https://www.opc.gouv.qc.ca/en/consumer/topic/purchase/online-purchase/cancelling/condition/"
+source_type = "government"
+quote = "7 days after you receive a copy of contract"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.qc.contract_copy"
+market = "CA"
+claim = "Quebec: days to send the buyer a copy of the contract"
+value = 15
+unit = "days"
+source_url = "https://www.opc.gouv.qc.ca/en/consumer/topic/purchase/online-purchase/cancelling/condition/"
+source_type = "government"
+quote = "The merchant did not send you a copy of the contract within 15 days after the purchase."
+accessed = 2026-12-30
+confidence = "high"
+notes = "If missed, the buyer may cancel up to 30 days after purchase"
+
+[[fact]]
+id = "ca.qc.refund_days"
+market = "CA"
+claim = "Quebec: days to refund after a cancellation notice; the card issuer can be asked for a chargeback after that"
+value = 15
+unit = "days"
+source_url = "https://www.opc.gouv.qc.ca/en/consumer/topic/purchase/online-purchase/cancelling/condition/"
+source_type = "government"
+quote = "The merchant must reimburse you within 15 days after the notice was sent."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.on.online.threshold"
+market = "CA"
+claim = "Ontario: online purchase rules start above this total"
+value = 50
+unit = "CAD"
+source_url = "https://www.cleo.on.ca/en/publications/otmshop/all"
+source_type = "secondary"
+quote = "the total charges are more than $50"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Legal education body, not the ministry"
+
+[[fact]]
+id = "ca.on.contract_copy"
+market = "CA"
+claim = "Ontario: days for the buyer to get a written copy of the online agreement"
+value = 15
+unit = "days"
+source_url = "https://www.cleo.on.ca/en/publications/otmshop/all"
+source_type = "secondary"
+quote = "You must receive your copy within 15 days after you made the agreement."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "If missed, the buyer can cancel up to 30 days after the agreement"
+
+[[fact]]
+id = "ca.on.cancel.late_delivery"
+market = "CA"
+claim = "Ontario: buyer may cancel when delivery starts this many days late"
+value = 30
+unit = "days"
+source_url = "https://www.cleo.on.ca/en/publications/otmshop/all"
+source_type = "secondary"
+quote = "If the seller is more than 30 days late in starting to deliver the goods"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ca.on.refund_days"
+market = "CA"
+claim = "Ontario: days to refund after a cancellation"
+value = 15
+unit = "days"
+source_url = "https://www.cleo.on.ca/en/publications/otmshop/all"
+source_type = "secondary"
+quote = "they have 15 days to refund all payments that you made."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ca.product_safety.foreign_seller"
+market = "CA"
+claim = "Canada: product safety law binds online sellers to Canadians wherever they are based"
+value = "applies"
+unit = "text"
+source_url = "https://www.canada.ca/en/health-canada/services/consumer-product-safety/legislation-guidelines/guidelines-policies/selling-consumer-products-cosmetics-online.html"
+source_type = "government"
+quote = "No matter where you are located in the world"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.product_safety.incidents"
+market = "CA"
+claim = "Canada: online sellers must report product incidents to Health Canada"
+value = "required"
+unit = "text"
+source_url = "https://www.canada.ca/en/health-canada/services/consumer-product-safety/legislation-guidelines/guidelines-policies/selling-consumer-products-cosmetics-online.html"
+source_type = "government"
+quote = "Comply with incident reporting requirements for consumer products"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.product_safety.online"
+market = "AU"
+claim = "Australia: online sellers must meet the mandatory safety standards and may not sell banned products"
+value = "required"
+unit = "text"
+source_url = "https://productsafety.gov.au/product-safety-laws/compliance/selling-online"
+source_type = "government"
+quote = "comply with Australian mandatory safety standards"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Look up the product type in the mandatory standards list before buying stock (button batteries and toys are in it [check])"
+
+[[fact]]
+id = "au.product_safety.report_days"
+market = "AU"
+claim = "Australia: days to notify the ACCC of a recall or safety incident"
+value = 2
+unit = "days"
+source_url = "https://productsafety.gov.au/product-safety-laws/compliance/selling-online"
+source_type = "government"
+quote = "Notify the ACCC within 2 days if you take recall action, or if a safety incident has occurred."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.receipt.threshold"
+market = "AU"
+claim = "Australia: a receipt with ABN or ACN, item, date and price is due on every sale above this"
+value = 75
+unit = "AUD"
+source_url = "https://www.accc.gov.au/business/selling-products-and-services/receipts-bills-proof-of-purchase"
+source_type = "government"
+quote = "Businesses must give consumers a receipt for anything that costs over $75."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Below that, on request within 7 days"
+
+[[fact]]
+id = "au.price.delivery_outside_price"
+market = "AU"
+claim = "Australia: delivery may stay out of the product price when free click and collect is offered; a delivery fee nobody can avoid belongs in the total price"
+value = "only if avoidable"
+unit = "text"
+source_url = "https://www.accc.gov.au/business/pricing/price-displays"
+source_type = "government"
+quote = "the business does not need to include the delivery charges in the prices displayed for its products."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Condition on the page: consumers can also choose the option to click and collect for free. An online-only store has no such option; that its unavoidable delivery fee goes into the total is our reading of the total-price rule"
+
+[[fact]]
+id = "au.price.was_price"
+market = "AU"
+claim = "Australia: a was-price is misleading when the item did not sell at it for a reasonable period right before the sale"
+value = "misleading"
+unit = "text"
+source_url = "https://www.accc.gov.au/business/pricing/price-displays"
+source_type = "government"
+quote = "the items were not sold at that price for a reasonable period right before the sale started, or"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No fixed day count"
+
+[[fact]]
+id = "au.spam.lululemon_case"
+market = "AU"
+claim = "Australia: spam penalty for order and shipping e-mails that carried sales links and no unsubscribe"
+value = 702900
+unit = "AUD"
+source_url = "https://www.acma.gov.au/articles/2026-03/lululemon-penalised-702k-spam-breaches"
+source_type = "government"
+quote = "marketing messages must have an unsubscribe option"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+derived = "amount $702,900 on the same page"
+notes = "More than 370,000 e-mails; keep service mails free of promotions"
+
+[[fact]]
+id = "eg.influencer.no_code"
+market = "EG"
+claim = "Egypt: no separate influencer code; general advertising rules apply to creators"
+value = "general rules"
+unit = "text"
+source_url = "https://practiceguides.chambers.com/practice-guides/advertising-marketing-2025/egypt"
+source_type = "secondary"
+quote = "While Egypt does not have a dedicated influencer code, general advertising rules fully apply."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "No licence is mentioned; check 2026 changes"
+
+[[fact]]
+id = "eg.influencer.disclosure"
+market = "EG"
+claim = "Egypt: paid or sponsored posts must say so clearly"
+value = "required"
+unit = "text"
+source_url = "https://practiceguides.chambers.com/practice-guides/advertising-marketing-2025/egypt"
+source_type = "secondary"
+quote = "Influencer posts, paid partnerships or sponsored content must include clear language indicating the commercial relationship."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+
+[[fact]]
+id = "eg.ads.arabic"
+market = "EG"
+claim = "Egypt: adverts aimed at Egyptians must use Arabic"
+value = "required"
+unit = "text"
+source_url = "https://practiceguides.chambers.com/practice-guides/advertising-marketing-2025/egypt"
+source_type = "secondary"
+quote = "Where the target audience is Egyptian, Arabic must be used."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+
+[[fact]]
+id = "eg.ads.medicine_approval"
+market = "EG"
+claim = "Egypt: medicine adverts need Ministry of Health approval; supplements must be registered before advertising"
+value = "required"
+unit = "text"
+source_url = "https://practiceguides.chambers.com/practice-guides/advertising-marketing-2025/egypt"
+source_type = "secondary"
+quote = "Advertisements for licensed prescription and non-prescription drugs must be approved by the Ministry of Health."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+
+[[gap]]
+question = "KSA: discount licence fee, free days per year and fine amount; deadline in days to refund after a return"
+tried = "Salla help page read to the end (no amounts); the law PDF gives no refund deadline; ministry service page not read"
+
+[[gap]]
+question = "KSA: Arabic text of the e-commerce executive regulations on site language and invoice content"
+tried = "not read inside the fetch limit"
+
+[[gap]]
+question = "UAE: is a permit needed for online discounts (Dubai DET and other emirates), its fee, and the rule on a before-price"
+tried = "search found only old press and vendor pages; none read"
+
+[[gap]]
+question = "UAE: text of Federal Decree-Law 45/2021 on fines and on marketing consent, and the 2026 federal data authority"
+tried = "DLA Piper page refused by robots check; Chambers guide gives no fine"
+
+[[gap]]
+question = "Egypt: does an online-only store need an extra registration with the Consumer Protection Agency, and is there a creator licence in 2026"
+tried = "Chambers 2025 guide names none; no 2026 source read"
+
+[[gap]]
+question = "Turkey: refund deadline in days after a withdrawal notice; official KVKK fine table; 2027 KVKK amounts"
+tried = "kvkk.gov.tr and mevzuat.gov.tr refused by robots check; law-firm pages give no refund deadline"
+
+[[gap]]
+question = "Turkey: is there a separate licence for creators or influencers"
+tried = "not found in the pages read; only the disclosure rule is confirmed"
+
+[[gap]]
+question = "Canada: volume and time test for a was-price (share of sales, months) and the text of section 74.01"
+tried = "bureau guide file is an archive notice; the law page read holds only section 74.1; law-firm page redirected at the fetch limit"
+
+[[gap]]
+question = "Canada: GST/HST rule for a small seller based in Canada, and influencer disclosure wording"
+tried = "not read inside the fetch limit"
+
+[[gap]]
+question = "Australia: maximum court penalty under the Spam Act, and ABN or business-name display on the site"
+tried = "ACMA page read gives no amount; ASIC page not read"
+

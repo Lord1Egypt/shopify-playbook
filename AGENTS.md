@@ -27,7 +27,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Owner with no money but a skill | `etsy`, `organic` | `docs/capital.md` plan 0, `templates/service/` |
 | Text for pages, support, policies, ads, approvals | `find <topic> --kind template` | `templates/index.toml` first, then one file |
 | Money runs short, payouts late, supplier wants cash | `cash state/cash.toml` | `data/cash.example.toml`, `rb.payout-hold` |
-| Duties before the first order | `legal DE` (DE, FR, NL, ES, IT, GB, US), `show <country>` | `data/legal.toml` |
+| Duties before the first order | `legal DE` (DE, FR, NL, ES, IT, GB, US, SA, AE, EG, TR, CA, AU), `show <country>` | `data/legal.toml` |
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Run it day by day | `ops rehearse`, `ops live read` | `docs/runbooks.md`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |

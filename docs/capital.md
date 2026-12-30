@@ -57,7 +57,7 @@ Without ad money: fixed cost must be 0 until the 20th order. Marketplace and Ets
 1. Second store only when the first pays its fixed cost and one person can be away for a week. Under 25,000 it does not improve the odds.
 2. Good reasons for a second store: another country with its own currency and law, another buyer, another failure risk (platform, processor, supplier). Bad reason: "more niches".
 3. Same owner, same address, all stores declared. Several stores never serve to get round a ban, a one-account rule or a rating.
-4. Per store: own processor account, own ad account, own P&L, own copy of the repo folder with its own `policy.toml` and `state/` (the loop runs one store). Shared: supplier terms, support macros, designs, the test log.
+4. Per store: own processor account, own ad account, own P&L, own copy of the repo folder with its own `policy.toml` and `state/` (the loop runs one store). `python3 -m playbook ops total <folder>,<folder> --limit <USD>` after the daily runs adds them up and stops all at the owner's total loss. Shared: supplier terms, support macros, designs, the test log.
 5. Cost of five Shopify stores = five plans [F:shopify.multistore.plan_per_store]. From 25,000 put the money where `docs/coverage.md` shows the highest share of winning stores and a written supplier price exists: with an EU company, domestic-supplier stores in two or three countries. Mix models to spread what the simulation cannot know (a platform ban, a law, a supplier), not to raise the odds: `bets 25000 NL:local_dropship DE:local_dropship ...` compares sets. Elsewhere Shopify (paid traffic) + Etsy (own designs) + a marketplace + a local COD page + a digital product.
 
 ## The owner already holds goods

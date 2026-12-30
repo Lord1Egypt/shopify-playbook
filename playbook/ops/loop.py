@@ -80,6 +80,7 @@ class Report:
     dry_run: bool = False
     running: int = 0        # ads that may still spend after this pass
     running_usd: float = 0.0
+    numbers: dict = field(default_factory=dict)     # what `ops total` adds up over several stores
 
 
 MAX_TEST = 5        # break-evens: a product still undecided here is dropped
@@ -97,6 +98,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         rep.trips.append(f"cannot read the platforms ({exc!r:.200}): look at the ad account by hand now")
         rep.stopped = guard.stopped
         return rep
+    rep.numbers = {"read_at": s.at.isoformat(), "net_result_total": round(s.net_result, 2), "net_result_month": round(s.net_result_month, 2), "spend_month": round(s.spend_month, 2)}
     caps, trips = guard.policy["caps_usd"], guard.policy["trips"]
     budgets = sum(a.daily_budget for a in s.ads if a.active)
     today = s.spend_today if s.spend_today is not None else sum(a.spend_today for a in s.ads)
@@ -165,6 +167,8 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         if old and abs(p.price / old - 1) * 100 > trips["price_change_pct"]:
             stop_all.append(f"price of {p.id} is {p.price} but the approved price is {old}")
             wrong_price.append(p)
+    if guard.stopped and "PAUSE ALL" in guard.stopped:      # the owner or `ops total` wants no spending, not only no new spending
+        stop_all.append("the stop switch says PAUSE ALL")
     if stop_all:
         rep.trips += stop_all
         if not dry_run:

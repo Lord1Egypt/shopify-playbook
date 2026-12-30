@@ -1,0 +1,1386 @@
+[[fact]]
+id = "gshop.review.days"
+market = "global"
+claim = "Merchant Center account review can take up to this long"
+value = 14
+unit = "days"
+source_url = "https://support.google.com/merchants/answer/13585221?hl=en"
+source_type = "official"
+quote = "The review may take up to 2 weeks to complete."
+accessed = 2026-12-30
+confidence = "high"
+derived = '2 weeks = 14 days'
+notes = "Another line on the same page gives 7 business days for some reviews"
+
+[[fact]]
+id = "gshop.review.cooldown"
+market = "global"
+claim = "After a second failed review Merchant Center may lock the review button for a week, and longer each time"
+value = 7
+unit = "days"
+source_url = "https://support.google.com/merchants/answer/13585221?hl=en"
+source_type = "official"
+quote = "If your issues aren’t resolved by the second review attempt, a one-week cool down period may begin."
+accessed = 2026-12-30
+confidence = "high"
+derived = 'one week = 7 days'
+notes = "Fix everything before the first request"
+
+[[fact]]
+id = "gshop.review.no_bypass"
+market = "global"
+claim = "Google support cannot shorten the Merchant Center cool-down"
+value = "cannot be bypassed"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/13585221?hl=en"
+source_type = "official"
+quote = "Google support can’t bypass or shorten the cool down period."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.review.disagree_once"
+market = "global"
+claim = "A merchant may get one chance only to dispute a Merchant Center issue"
+value = 1
+unit = "attempt"
+source_url = "https://support.google.com/merchants/answer/13585221?hl=en"
+source_type = "official"
+quote = "You may only have one chance to disagree with the issue."
+accessed = 2026-12-30
+confidence = "high"
+derived = '"one chance" = 1'
+notes = "Request a review after a fix instead of disputing, unless Google is plainly wrong"
+
+[[fact]]
+id = "gshop.misrep.reinstatement"
+market = "global"
+claim = "Misrepresentation suspensions are lifted only in compelling circumstances"
+value = "rarely"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "Accounts are only reinstated in compelling circumstances"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies to the egregious branch; see F:google.merchant.suspension.egregious"
+
+[[fact]]
+id = "gshop.misrep.identity"
+market = "global"
+claim = "False business name, identity or contact details count as misrepresentation"
+value = "prohibited"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "Present a false identity, business name, or contact information"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A store with a borrowed address or invented founder is exposed"
+
+[[fact]]
+id = "gshop.misrep.return_window"
+market = "global"
+claim = "International return window that starts at purchase rather than delivery is listed as misrepresentation"
+value = "prohibited"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "Setting international return windows to begin on the purchase date rather than the actual delivery date"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Direct hit on slow cross-border dropship return policies"
+
+[[fact]]
+id = "gshop.trust.policies"
+market = "global"
+claim = "Google asks for detailed shipping, returns and privacy policies on the site"
+value = "recommended"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/13693865?hl=en"
+source_type = "official"
+quote = "provide detailed information about your policies including shipping, returns and privacy policies"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.trust.about"
+market = "global"
+claim = "Google asks for an about-us page as a trust signal"
+value = "recommended"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/13693865?hl=en"
+source_type = "official"
+quote = "Include an “about us” page on your website to show your authenticity"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.gtin.wrong"
+market = "global"
+claim = "A wrong GTIN gets the product disapproved; leaving it out does not"
+value = "disapproved"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "If you submit a product with an incorrect GTIN value, your product will be disapproved."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Never invent or reuse a barcode from another listing"
+
+[[fact]]
+id = "gshop.gtin.missing"
+market = "global"
+claim = "A product that has a GTIN but is sent without it may get less visibility"
+value = "limited visibility"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "Products with a GTIN but submitted without one may have limited visibility"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Ask the dropship supplier for the EAN column in the feed before choosing them"
+
+[[fact]]
+id = "gshop.mpn.required"
+market = "global"
+claim = "MPN is required when the maker assigned no GTIN"
+value = "required"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "Required (Only if your product does not have a manufacturer assigned GTIN)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.identifier_exists.false_no"
+market = "global"
+claim = "identifier_exists = no on a product that does have identifiers risks disapproval"
+value = "may be disapproved"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "If a product does have unique product identifiers, don’t submit this attribute with a value of “no” or the product may be disapproved."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.price.match"
+market = "global"
+claim = "Feed price must equal landing page, structured data and checkout price"
+value = "must match"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "match with the price from your landing page, structured data, and at checkout."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Currency converters and discount apps break this"
+
+[[fact]]
+id = "gshop.image.min_px"
+market = "global"
+claim = "New minimum product image size for every category"
+value = 500
+unit = "pixels per side"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "new image size requirements of at least 500 x 500 pixels for all product images."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Enforced from 2027-01-31, F:gshop.image.min_px.date"
+
+[[fact]]
+id = "gshop.image.min_px.date"
+market = "global"
+claim = "Date the 500 x 500 image rule starts being enforced"
+value = "2027-01-31"
+unit = "date"
+source_url = "https://support.google.com/merchants/answer/7052112?hl=en"
+source_type = "official"
+quote = "Enforcement of the new requirements will begin January 31, 2027."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Check supplier feed images now"
+
+[[fact]]
+id = "gshop.quota.items"
+market = "global"
+claim = "Default Merchant Center product quota per scope for a normal account"
+value = 150000
+unit = "products"
+source_url = "https://support.google.com/merchants/answer/16564100?hl=en"
+source_type = "official"
+quote = "150,000 quota per scope"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Catalogue size is not a limit for a small store"
+
+[[fact]]
+id = "gshop.quota.health"
+market = "global"
+claim = "Quota increase needs disapproved or pending products under this share"
+value = 20
+unit = "percent"
+source_url = "https://support.google.com/merchants/answer/16564100?hl=en"
+source_type = "official"
+quote = "generally under 20%"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.troas.min_conv"
+market = "global"
+claim = "Conversions needed before target ROAS on Search or Shopping"
+value = 15
+unit = "conversions/30 days"
+source_url = "https://support.google.com/google-ads/answer/6268637?hl=en"
+source_type = "official"
+quote = "At least 15 conversions in the past 30 days at the conversion tracking level."
+accessed = 2026-12-30
+confidence = "high"
+notes = "At a 2 to 4% conversion rate that is about 375 to 750 clicks"
+
+[[fact]]
+id = "gads.budget.daily_max"
+market = "global"
+claim = "Google Ads may spend this multiple of the average daily budget on one day"
+value = 2
+unit = "x daily budget"
+source_url = "https://support.google.com/google-ads/answer/1704443?hl=en"
+source_type = "official"
+quote = "On a given day, your campaign might spend up to twice your average daily budget to take advantage of fluctuations of traffic."
+accessed = 2026-12-30
+confidence = "high"
+derived = '"twice" = 2'
+notes = "Set a test budget as total / 30.4, or use a campaign total budget"
+
+[[fact]]
+id = "gads.budget.month_cap"
+market = "global"
+claim = "Google Ads monthly charge cap as a multiple of the daily budget"
+value = 30.4
+unit = "x daily budget"
+source_url = "https://support.google.com/google-ads/answer/1704443?hl=en"
+source_type = "official"
+quote = "At the end of the month, you will have spent no more than 30.4 times your average daily budget."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.experiment.weeks"
+market = "global"
+claim = "Default length of a Standard Shopping versus Performance Max experiment"
+value = 12
+unit = "weeks"
+source_url = "https://support.google.com/google-ads/answer/13825980"
+source_type = "official"
+quote = "If you choose to have an end date, the end date will automatically be set to 12 weeks from the selected start date."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Too long and too costly for a first product test; use it only once sales are steady"
+
+[[fact]]
+id = "gshop.css.required.eu"
+market = "EU"
+claim = "In CSS countries every Shopping ad and free listing runs through a comparison shopping service"
+value = "required"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/12653197?hl=en"
+source_type = "official"
+quote = "must be used to place Shopping ads and free product listings on Google on behalf of merchants in the following countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "21 countries incl. UK, CH, NO, PL. Google Shopping is the default CSS"
+
+[[fact]]
+id = "gshop.css.margin.official"
+market = "EU"
+claim = "Google Shopping (the default CSS) deducts a margin from each bid"
+value = "fixed percentage"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/12653197?hl=en"
+source_type = "official"
+quote = "deducting a fixed percentage margin from each merchant bid"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Google does not print the number on this page; vendors print up to 20%, F:gshop.css.margin.vendor"
+
+[[fact]]
+id = "gshop.css.margin.vendor"
+market = "EU"
+claim = "Bid advantage of an outside CSS over Google's default one"
+value = 20
+unit = "percent"
+source_url = "https://www.channable.com/blog/20-percent-margin-advantage-google-css"
+source_type = "vendor"
+quote = "a margin advantage of up to 20% in the Shopping auction"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-09"
+notes = "Seller of a CSS service. The gain is a stronger bid, so the click price falls only if bids are lowered"
+
+[[fact]]
+id = "gshop.css.several"
+market = "EU"
+claim = "A merchant may use several CSSs at once"
+value = "allowed"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/12653197?hl=en"
+source_type = "official"
+quote = "You can also participate via several CSSs at the same time."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.cvr.eu.2026-12"
+market = "EU"
+claim = "Conversion rate of Standard Shopping, European online shops"
+value = 4.5
+unit = "percent"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/metrics/ctr-and-conv-rate/"
+source_type = "benchmark"
+quote = "the corresponding Conversion Rates for these campaigns are currently tracking at 4.5%, 4.5%, and 6% respectively."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "Order is PMax, Shopping, Search. Agency clients, mostly established shops, December peak; a new store will be lower"
+
+[[fact]]
+id = "gshop.cvr.eu.2026q3"
+market = "EU"
+claim = "Conversion rate of Standard Shopping in July and August 2026"
+value = 4.0
+unit = "percent"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/reports/Q3_2026/"
+source_type = "benchmark"
+quote = "Shopping Conversion Rate also improved, rising from ~3.2% in Q2 to peak near 4.0% in July and August,"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same panel, over EUR 650M spend. Use 3.2 as the off-peak figure"
+
+[[fact]]
+id = "gpmax.cvr.eu.2026q3"
+market = "EU"
+claim = "Conversion rate of Performance Max in Q2 and Q3 2026"
+value = 3.5
+unit = "percent"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/reports/Q3_2026/"
+source_type = "benchmark"
+quote = "Conversion rates stayed flat, hovering consistently around 3.5% across both quarters."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Not higher than Standard Shopping in the same panel"
+
+[[fact]]
+id = "gshop.roas.eu.2026q3"
+market = "EU"
+claim = "Best Standard Shopping ROAS reached in Q3 2026, European shops"
+value = 6.8
+unit = "ratio"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/reports/Q3_2026/"
+source_type = "benchmark"
+quote = "By late August, ROAS peaked at approximately 6.8, marking a distinct late-quarter performance improvement compared to Q2."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Peak, not average; platform-reported; brand searches included"
+
+[[fact]]
+id = "gshop.aov.eu.2026q3"
+market = "EU"
+claim = "Average order value on Standard Shopping, late August 2026"
+value = 98
+unit = "EUR"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/reports/Q3_2026/"
+source_type = "benchmark"
+quote = "However, it rebounded sharply through August, reaching ~98 by late August."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Low of about 78 in mid-July"
+
+[[fact]]
+id = "gshop.shopify.policies"
+market = "global"
+claim = "Shopify Google channel: refund policy and terms of service are compulsory"
+value = "required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements"
+source_type = "official"
+quote = "You need to add a Refund Policy and Terms of Service to your online store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Must be linked in the footer menu"
+
+[[fact]]
+id = "gshop.shopify.contact"
+market = "global"
+claim = "Shopify Google channel: at least one contact method on a page"
+value = "required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements"
+source_type = "official"
+quote = "You need to include at least one contact method such as email address, phone number, mailing address, or a contact form."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.shopify.currency"
+market = "global"
+claim = "Shopify Google channel: selling currency must match the target country"
+value = "required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements"
+source_type = "official"
+quote = "You need to ship to one of the supported countries, and you need to sell in a currency that matches the country."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.shopify.shipping_missing"
+market = "global"
+claim = "Offer without shipping data is disapproved where shipping cost is compulsory"
+value = "disapproved"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements"
+source_type = "official"
+quote = "If your offers don't include shipping information, then the offer is disapproved."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "puckator.dropship.min_wholesale"
+market = "GB"
+claim = "Puckator (UK gifts) minimum bulk order; its dropship site is separate"
+value = 50
+unit = "GBP"
+source_url = "https://www.puckator-dropship.co.uk/getting-started-with-dropship"
+source_type = "official"
+quote = "The minimum wholesale order value is £50 excluding VAT."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gshop.misrep.fulfilment_source"
+market = "global"
+claim = "Hiding where orders are really fulfilled, to mislead buyers or dodge verification, is an unacceptable business practice"
+value = "prohibited"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "source of product fulfillment to mislead users or evade verification"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page never uses the word dropshipping. Reading: the model is not banned, hiding it is. State ship-from country and real delivery days"
+
+[[fact]]
+id = "gshop.misrep.virtual_address"
+market = "global"
+claim = "A false or virtual headquarters address while working from an undisclosed region is an unacceptable business practice"
+value = "prohibited"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "Displaying a false or virtual physical address as your headquarters while operating entirely from an undisclosed region"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Matters for an owner in Egypt with a US LLC or UK Ltd: show the registered company and say where it is run from"
+
+[[fact]]
+id = "gads.verification.review_days"
+market = "global"
+claim = "Google Ads advertiser verification review time"
+value = 5
+unit = "business days"
+source_url = "https://support.google.com/adspolicy/answer/15588490?hl=en"
+source_type = "official"
+quote = "It can take up to 5 business days to review your task. In rare cases, review time can take up to 30 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Start verification before the launch date"
+
+[[fact]]
+id = "gads.verification.deadline"
+market = "global"
+claim = "Google Ads account is paused when the verification deadline passes"
+value = "account paused"
+unit = "text"
+source_url = "https://support.google.com/adspolicy/answer/15588490?hl=en"
+source_type = "official"
+quote = "Your account will be paused if you don’t get verified by the deadline."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page also says the deadline cannot be extended"
+
+[[fact]]
+id = "googleads.api.standard_review"
+market = "global"
+claim = "Google Ads API Standard access review time"
+value = 10
+unit = "business days"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "10 business days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "One small store needs only Explorer or Basic, see F:googleads.api.explorer_ops"
+
+[[fact]]
+id = "googleads.api.explorer_auto"
+market = "global"
+claim = "Google Ads API Explorer access is approved automatically in most cases"
+value = "automatic"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "automated review and approval in most cases"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Explorer blocks account creation and linking, user management, planning (keyword ideas) and billing methods; campaign services are not on that list"
+
+[[fact]]
+id = "googleads.api.manage_scope"
+market = "global"
+claim = "Google Ads API permitted use covers creating and managing campaigns, ad groups, ads and keywords"
+value = "allowed"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "access to all services of the API for creating and managing Google Ads campaigns, ad groups, ads, and keywords"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Text sits in the Standard access section. An agent needs the API for changes because the official MCP server cannot edit, F:googleads.mcp.no_campaigns"
+
+[[fact]]
+id = "gpmax.uplift.google_claim"
+market = "global"
+claim = "Google claim: moving from Standard Shopping to Performance Max raised conversion value at similar ROAS"
+value = 25
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/11546049"
+source_type = "vendor"
+quote = "drove a 25% increase in conversion value, on average, at a similar ROAS"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Seller's own figure, no sample on the page. In an independent panel the conversion rate was not higher, F:gpmax.cvr.eu.2026q3"
+
+[[fact]]
+id = "gpmax.min_conv.smec"
+market = "EU"
+claim = "Agency advice: conversions a month a Performance Max campaign needs"
+value = 30
+unit = "conversions/month"
+source_url = "https://smarter-ecommerce.com/blog/en/google-ads/state-of-performance-max-campaigns-2025/"
+source_type = "benchmark"
+quote = "at least 30 monthly conversions, and ideally 60 or more"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "From over 500 advertiser accounts. Twice the bar Google gives for target ROAS on Shopping, F:gshop.troas.min_conv"
+
+[[fact]]
+id = "gpmax.shopping_share.smec"
+market = "EU"
+claim = "Low end of the share of Performance Max cost that goes to product feed ads"
+value = 74
+unit = "percent"
+source_url = "https://smarter-ecommerce.com/blog/en/google-ads/state-of-performance-max-campaigns-2025/"
+source_type = "benchmark"
+quote = "Typically between 74% and 97% of PMax costs come from feed-based ads."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "Median 90. So for a store Performance Max is mostly Shopping with less control"
+
+[[fact]]
+id = "gads.invalid.ecom.detected"
+market = "global"
+claim = "Invalid click share on e-commerce Google Ads accounts, found by a click-fraud tool"
+value = 18.3
+unit = "percent"
+source_url = "https://fraudblocker.com/articles/click-fraud/ecommerce-industry"
+source_type = "vendor"
+quote = "E-commerce invalid click rate is 18.3%:"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Sells the cure. 200+ accounts, 7 million clicks, Q1 2026; no split for Shopping"
+
+[[fact]]
+id = "gads.invalid.ecom.google"
+market = "global"
+claim = "Share of clicks Google itself flagged as invalid in the same accounts"
+value = 10.8
+unit = "percent"
+source_url = "https://fraudblocker.com/articles/click-fraud/ecommerce-industry"
+source_type = "vendor"
+quote = "Google’s filters flagged 10.8% of clicks as invalid."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Same sample as F:gads.invalid.ecom.detected"
+
+[[fact]]
+id = "gshop.css.app.monthly"
+market = "EU"
+claim = "Shopify app that moves Shopping ads to an outside CSS, per Merchant Center account"
+value = 25
+unit = "USD/month"
+source_url = "https://apps.shopify.com/google-css-shopxyz-comparison-shopping-partner?locale=de"
+source_type = "official"
+quote = "Du zahlst 25 USD pro Monat für jedes verbundene Google Merchant-Konto. 30-Tage-Geld-zurück-Garantie."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "At a full 20% gain it pays back above about 125 USD of European Shopping spend a month"
+
+[[fact]]
+id = "gshop.bench.home.2026"
+market = "global"
+claim = "Google Shopping click price, home and garden"
+value = 1.05
+unit = "USD/click"
+source_url = "https://foundrycro.com/blog/google-shopping-benchmarks-by-category-2026/"
+source_type = "secondary"
+quote = "Home and Garden $1.05 2.9% 4.5x"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Conversion 2.9%, ROAS 4.5. Blend of five published sources, no sample or weighting given"
+
+[[fact]]
+id = "gshop.bench.pet.2026"
+market = "global"
+claim = "Google Shopping click price, pet supplies"
+value = 0.65
+unit = "USD/click"
+source_url = "https://foundrycro.com/blog/google-shopping-benchmarks-by-category-2026/"
+source_type = "secondary"
+quote = "Pet Supplies $0.65 2.3% 4.5x"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Conversion 2.3%. Same weak blend as F:gshop.bench.home.2026"
+
+[[fact]]
+id = "gshop.bench.toys.2026"
+market = "global"
+claim = "Google Shopping click price, toys and games"
+value = 0.70
+unit = "USD/click"
+source_url = "https://foundrycro.com/blog/google-shopping-benchmarks-by-category-2026/"
+source_type = "secondary"
+quote = "Toys and Games $0.70 2.3% 4.5x"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Conversion 2.3%. Same weak blend as F:gshop.bench.home.2026"
+
+[[fact]]
+id = "dropxl.discount.best"
+market = "EU"
+claim = "dropXL best discount off vidaXL web price excluding VAT, by country"
+value = "16% to 30%"
+unit = "text"
+source_url = "https://www.dropxl.com/pricing.html"
+source_type = "official"
+quote = "16% to 30%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Highest discount, not average; the page says it is not guaranteed on every product"
+
+[[fact]]
+id = "dropxl.discount.typical"
+market = "EU"
+claim = "dropXL typical discount range off vidaXL web price"
+value = "12% to 20%"
+unit = "text"
+source_url = "https://www.dropxl.com/pricing.html"
+source_type = "official"
+quote = "Discounts range from 12% to 20%, depending on the products and offers available."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Goods share 0.80 to 0.88 if you sell at vidaXL's own price"
+
+[[fact]]
+id = "dropxl.account.per_country"
+market = "EU"
+claim = "dropXL needs a separate paid account for every country"
+value = 30
+unit = "EUR/month/country"
+source_url = "https://www.dropxl.com/pricing.html"
+source_type = "official"
+quote = "Each country has its own dropXL account at €30 per month."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropxl.returns.handled"
+market = "EU"
+claim = "dropXL handles return requests itself"
+value = "supplier handles"
+unit = "text"
+source_url = "https://www.dropxl.com/pricing.html"
+source_type = "official"
+quote = "Hassle-free returns: dropXL handles return requests, so you can focus on more important tasks."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Who pays the return freight is not on this page"
+
+[[fact]]
+id = "costway.dropship.discount.l1"
+market = "US"
+claim = "Costway dropship discount, entry level"
+value = 18
+unit = "percent"
+source_url = "https://www.costway.com/points/dropship"
+source_type = "official"
+quote = "Dropship Level 1 monthly sales amount <=5400 18%off"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Goods share 0.82 at Costway's own price"
+
+[[fact]]
+id = "costway.dropship.discount.l3"
+market = "US"
+claim = "Costway dropship discount, top level"
+value = 22
+unit = "percent"
+source_url = "https://www.costway.com/points/dropship"
+source_type = "official"
+quote = "Dropship Level 3 monthly sales amount>54000 22%off"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Volume adds only 4 points"
+
+[[fact]]
+id = "shadusa.dropship.discount"
+market = "US"
+claim = "Shad (motorcycle luggage) dropship margin off MSRP"
+value = 35
+unit = "percent"
+source_url = "https://dealers.shadusa.com/pages/shad-usa-wholesale-programs"
+source_type = "official"
+quote = "Enjoy margins starting at 35% off MSRP."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Goods share 0.65; advertised price is locked at MSRP"
+
+[[fact]]
+id = "shadusa.dropship.fee"
+market = "US"
+claim = "Shad dropship fee per order"
+value = 5
+unit = "USD/order"
+source_url = "https://dealers.shadusa.com/pages/shad-usa-wholesale-programs"
+source_type = "official"
+quote = "Only a $5 fee per order, keeping your costs low."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "whitelotus.dropship.margin"
+market = "US"
+claim = "White Lotus Home (bedding) margin on dropship orders"
+value = 35
+unit = "percent"
+source_url = "https://www.whitelotushome.com/white-lotus-home-information-center/wholesale-info.html"
+source_type = "official"
+quote = "Drop-Ship 35% eCommerce (Etsy, etc.) Free to the U.S. (Not AK/HI)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "US shipping included"
+
+[[fact]]
+id = "whitelotus.wholesale.margin"
+market = "US"
+claim = "White Lotus Home margin for shops that buy stock"
+value = 50
+unit = "percent"
+source_url = "https://www.whitelotushome.com/white-lotus-home-information-center/wholesale-info.html"
+source_type = "official"
+quote = "Wholesale 50% Retail Stores Free to the U.S. (Not AK/HI)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same brand: dropship costs the seller 15 points of margin"
+
+[[fact]]
+id = "vector.dropship.discount"
+market = "US"
+claim = "Vector Optics dropship discount in year one"
+value = 20
+unit = "percent"
+source_url = "https://vector2007.com/pages/dropshipping-program"
+source_type = "official"
+quote = "exclusive 20% discount"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Weapon-sight category, banned or limited in ads; used here only as a margin data point"
+
+[[fact]]
+id = "vector.dropship.min_year2"
+market = "US"
+claim = "Vector Optics: yearly orders below this end dropship access in year two"
+value = 10000
+unit = "USD/year"
+source_url = "https://vector2007.com/pages/dropshipping-program"
+source_type = "official"
+quote = "Less than $10,000"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bcw.dropship.discount"
+market = "US"
+claim = "BCW (collectible supplies) wholesale discount, upper limit"
+value = 50
+unit = "percent"
+source_url = "https://www.bcwsupplies.com/dropshipping"
+source_type = "official"
+quote = "wholesale prices are up to 50% off MSRP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No dropship fee. Up to, so the average is lower"
+
+[[fact]]
+id = "accentdecor.dropship.price"
+market = "US"
+claim = "Accent Decor: dropship item price is above its normal wholesale price"
+value = "higher than wholesale"
+unit = "text"
+source_url = "https://www.accentdecor.com/media/wysiwyg/dropship.pdf"
+source_type = "official"
+quote = "Dropship item pricing is higher than standard wholesale pricing."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Never put a brand's bulk wholesale price in a dropship margin"
+
+[[fact]]
+id = "etuhome.dropship.returns"
+market = "US"
+claim = "etuHOME takes no returns on dropship orders"
+value = "no returns"
+unit = "text"
+source_url = "https://wholesale.etuhome.com/pages/dropship-terms-and-conditions"
+source_type = "official"
+quote = "etúHOME does not accept returns on Dropship Orders."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The seller eats every change-of-mind return"
+
+[[fact]]
+id = "westpaw.dropship.closed"
+market = "US"
+claim = "West Paw (pet brand) approves no new dropship-only shops"
+value = "closed"
+unit = "text"
+source_url = "https://www.westpaw.com/pages/retailer-faq"
+source_type = "official"
+quote = "West Paw is not approving new Drop-Ship only retailers at this time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "It dropships only for shops that also buy stock"
+
+[[fact]]
+id = "gofit.dropship.closed"
+market = "US"
+claim = "GoFit (fitness brand) stopped dropship for new accounts"
+value = "closed"
+unit = "text"
+source_url = "https://cdn.shopify.com/s/files/1/0073/0005/5111/files/Dealer_Program_Details1.pdf"
+source_type = "official"
+quote = "Drop ship services are NO LONGER AVAILABLE for new accounts."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "robapinzas.dropship.discount"
+market = "ES"
+claim = "Robapinzas (Spain) dropship discount off its own retail price"
+value = 20
+unit = "percent"
+source_url = "https://www.robapinzas.com/secciones/ver/450/CONDICIONES-DROPSHIPPING"
+source_type = "official"
+quote = "El Descuento para clientes Dropshipping se establece en un 20% sobre el importe del pedido"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Returns are credited as a discount code, not cash"
+
+[[fact]]
+id = "robapinzas.returns.credit"
+market = "ES"
+claim = "Robapinzas refunds dropship returns only as store credit"
+value = "store credit"
+unit = "text"
+source_url = "https://www.robapinzas.com/secciones/ver/450/CONDICIONES-DROPSHIPPING"
+source_type = "official"
+quote = "Las devoluciones de los clientes se abonarán a los clientes DROPSHIPPING SIEMPRE con un código de DESCUENTO"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "consumiblestpv.dealer.discount"
+market = "ES"
+claim = "Consumiblestpv (till supplies, Spain) dealer discount on hardware"
+value = 5
+unit = "percent"
+source_url = "https://www.consumiblestpv.com/precios-para-distribuidores"
+source_type = "official"
+quote = "Salvo hardware que será un 5%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The fetched answer put standard items at 3 to 10% by order size (not kept as a quote); ships to the end customer in the dealer's name; minimum order 75 EUR"
+
+[[fact]]
+id = "hurtprzem.dropship.discount"
+market = "PL"
+claim = "Hurtownia Przemyslowa (Poland) dropship discount off its shop price"
+value = "5% to 20%"
+unit = "text"
+source_url = "https://www.hurtowniaprzemyslowa.pl/hurt-i-dropshipping-pm-43.html"
+source_type = "official"
+quote = "Rabaty wynoszą od 5% do 20% od naszych cen w sklepie HurtowniaPrzemyslowa.pl"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No purchase minimum; 2 PLN packing fee per normal parcel"
+
+[[fact]]
+id = "dropshipperspl.below_srp"
+market = "PL"
+claim = "Dropshippers.pl wholesale price below suggested retail price"
+value = "25-45"
+unit = "percent"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "vendor"
+quote = "średnio 25–45 procent poniżej sugerowanej ceny detalicznej"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "No minimum order, no sign-up fee"
+
+[[fact]]
+id = "dropshipperspl.margin_after_costs"
+market = "PL"
+claim = "Dropshippers.pl own estimate of margin left after Allegro commission and shipping"
+value = "18-30"
+unit = "percent"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "vendor"
+quote = "Marża wyjściowa po prowizji Allegro i wysyłce mieści się w przedziale 18–30 procent"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Before ads. Its own worked example leaves about 9 PLN on a 99 PLN item"
+
+[[fact]]
+id = "pair.dropshipperspl.99"
+market = "PL"
+claim = "Dealer and retail price pair, Dropshippers.pl example item"
+value = 0.596
+unit = "dealer net / retail net"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "vendor"
+quote = "produkt za 99 zł brutto kupiony za 48 zł netto"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "48 / (99 / 1.23)"
+notes = "Polish VAT 23% taken out of the retail price; an example, not a listed product"
+
+[[fact]]
+id = "hatoch.reseller.discount"
+market = "DE"
+claim = "Hatoch (Germany) reseller discount on single items"
+value = 15
+unit = "percent"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "15 Prozent"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Off its own shop price, code WIEDERVERKAUF15; cartons get 5%. Goods share 0.85 before the per-order fee"
+
+[[fact]]
+id = "hatoch.dropship.fee"
+market = "DE"
+claim = "Hatoch dropship handling fee per order, net"
+value = 4.90
+unit = "EUR/order"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "Abwicklungspauschale von 4,90 Euro netto"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hatoch.requirements"
+market = "DE"
+claim = "Hatoch asks resellers for a trade registration not older than 12 months (and a VAT ID)"
+value = "required"
+unit = "text"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "Gewerbeanmeldung oder Handelsregisterauszug, nicht älter als zwölf Monate"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hatoch.returns"
+market = "DE"
+claim = "Hatoch dropship returns go through the seller"
+value = "seller handles"
+unit = "text"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "Rücksendungen laufen über Sie, nicht über uns."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A seller in Egypt needs a German return address"
+
+[[fact]]
+id = "meintierdiscount.dropship.fee"
+market = "DE"
+claim = "MeinTierDiscount (German pet supplies) dropship surcharge per order"
+value = 2.00
+unit = "EUR/order"
+source_url = "https://www.meintierdiscount.de/Informationen-fuer-Wiederverkaeufer,7978c.htm"
+source_type = "official"
+quote = "Gegen einen geringen Aufpreis in Höhe von 2,00 EUR je Auftrag versenden wir auch per Dropshipping"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On top of 5.99 EUR shipping; needs a German trade registration or equivalent"
+
+[[fact]]
+id = "hill.dropship.min_turnover"
+market = "GB"
+claim = "Hill Interiors (UK home) expected yearly dropship turnover"
+value = 4000
+unit = "GBP/year"
+source_url = "https://www.hill-interiors.com/dropship"
+source_type = "official"
+quote = "We ask that you turnover at least £4,000 per year using our dropship service."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hill.dropship.price_floor"
+market = "GB"
+claim = "Hill Interiors: listings must stay within this distance of RRP"
+value = 20
+unit = "percent"
+source_url = "https://www.hill-interiors.com/dropship"
+source_type = "official"
+quote = "All products should be listed at prices within 20% of a products RRP."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hill.dropship.delivery"
+market = "GB"
+claim = "Hill Interiors dropship delivery up to 10 kg"
+value = 6.99
+unit = "GBP/order"
+source_url = "https://www.hill-interiors.com/dropship"
+source_type = "official"
+quote = "Up to 10kg: £6.99"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Two-man delivery up to 35 kg is 49.99 GBP; VAT added"
+
+[[fact]]
+id = "awdropship.fee"
+market = "GB"
+claim = "AW Dropship (UK gifts, aromatherapy) has no subscription"
+value = "free"
+unit = "text"
+source_url = "https://www.aw-dropship.com/dropshipping-guides/how-to-choose-a-dropshipping-supplier-uk"
+source_type = "official"
+quote = "Free registration for trading businesses, no subscription fee."
+accessed = 2026-12-30
+confidence = "high"
+notes = "VAT and delivery are added at checkout; prices need a login"
+
+[[fact]]
+id = "maptools.dropship.fee"
+market = "US"
+claim = "MapTools dropship fee per order"
+value = 5.00
+unit = "USD/order"
+source_url = "https://maptools.com/bundles/maptoolsstaticpages/pdfs/wholesale/WholesalePrices_Feb2026.pdf"
+source_type = "official"
+quote = "But we will charge a $5.00 per order drop ship fee."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+notes = "First order 100 USD at wholesale, then no minimum"
+
+[[fact]]
+id = "pair.maptools.acreage"
+market = "US"
+claim = "Dealer and retail price pair, MapTools acreage estimator"
+value = 0.536
+unit = "dealer / retail"
+source_url = "https://maptools.com/bundles/maptoolsstaticpages/pdfs/wholesale/WholesalePrices_Feb2026.pdf"
+source_type = "official"
+quote = "AcreageEst24/C 824249150247 US 14.45 7.75"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+derived = "7.75 / 14.45"
+notes = "Add the 5 USD order fee: single cheap items lose money"
+
+[[fact]]
+id = "pair.maptools.corner"
+market = "US"
+claim = "Dealer and retail price pair, MapTools corner rulers"
+value = 0.531
+unit = "dealer / retail"
+source_url = "https://maptools.com/bundles/maptoolsstaticpages/pdfs/wholesale/WholesalePrices_Feb2026.pdf"
+source_type = "official"
+quote = "AdvCorner/C 824249150049 US 8.95 4.75"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+derived = "4.75 / 8.95"
+
+[[fact]]
+id = "pair.maptools.set"
+market = "US"
+claim = "Dealer and retail price pair, MapTools set of 4 rulers"
+value = 0.512
+unit = "dealer / retail"
+source_url = "https://maptools.com/bundles/maptoolsstaticpages/pdfs/wholesale/WholesalePrices_Feb2026.pdf"
+source_type = "official"
+quote = "AdventureSet/P Adventure Set of 4 Map Rulers 824249110012 US 19.45 9.95"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+derived = "9.95 / 19.45"
+
+[[fact]]
+id = "pair.brandsgateway.versace"
+market = "EU"
+claim = "Dealer and list price pair, BrandsGateway handbag example"
+value = 0.40
+unit = "dealer / list price"
+source_url = "https://brandsgateway.com/content-hubs/dropshipping-partner/high-profit-margins"
+source_type = "vendor"
+quote = "wholesale price of €452 [...] retail price of €1,130"
+accessed = 2026-12-30
+confidence = "low"
+derived = "452 / 1130"
+notes = "Page says illustrative only. List price is not the street price; designer goods sell far below it"
+
+[[fact]]
+id = "pair.mbira.basket-xs"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home wall basket XS"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "The Mwana X S 10–20 cm Tabletop, shelf, gifting £15 £7.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "7.50 / 15"
+notes = "Bulk price, 100 GBP opening order, no dropship named. If the RRP includes 20% UK VAT and trade excludes it (page does not say), the share of net price is 0.60"
+
+[[fact]]
+id = "pair.mbira.basket-s"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home wall basket S"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "The Mukoma S 20–30 cm Centrepiece, small wall £25 £12.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "12.50 / 25"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.basket-m"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home wall basket M"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "The Amai M 30–40 cm Core wall piece, feature shelf £35 £17.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "17.50 / 35"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.basket-l"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home wall basket L"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "The Baba L 40–50 cm Statement wall, entryways £45 £22.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "22.50 / 45"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.basket-xl"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home wall basket XL"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "The Ambuya X L 50–65 cm Hero piece, large rooms £65 £32.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "32.50 / 65"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.basket-xxl"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home wall basket XXL"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "The Sekuru X X L 65–80 cm Gallery wall, hotel lobbies £90 £45.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "45.00 / 90"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.storage-s"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home storage basket small"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "Small Ø 25 · H 20 cm Towels, blankets, small items £25 £12.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "12.50 / 25"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.storage-m"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home storage basket medium"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "Medium Ø 30 · H 25 cm Laundry, magazines £35 £17.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "17.50 / 35"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.storage-l"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home storage basket large"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "Large Ø 35 · H 30 cm Throws, logs, toys £40 £20.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "20.00 / 40"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.metal-goat"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home metal goat"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "Goat Recycled metal · handmade £20 £10.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "10.00 / 20"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.metal-meerkat"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home metal meerkat"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "Meerkat Recycled metal · handmade £40 £20.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "20.00 / 40"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[fact]]
+id = "pair.mbira.metal-birdfeeder"
+market = "GB"
+claim = "Trade and retail price pair, Mbira Home metal bird feeder"
+value = 0.50
+unit = "trade / RRP"
+source_url = "https://cdn.asp.events/CLIENT_Clarion__276DEED2_5056_B733_833D26F38F26C456/sites/home-gift-buyer-s-festiva/media/libraries/exhibitor-pdf--brochures/187616-mbira-home-wholesale-lookbook.pdf"
+source_type = "official"
+quote = "Rooster Birdfeeder Recycled metal · handmade £50 £25.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+derived = "25.00 / 50"
+notes = "Same supplier and rule as F:pair.mbira.basket-xs; counts as one data point"
+
+[[gap]]
+question = "Does Google say in words that dropshipping is allowed on Shopping?"
+tried = "Misrepresentation page read twice and product data spec read: the word does not appear. Nearest rule is F:gshop.misrep.fulfilment_source. Shopping policy index pages not read"
+
+[[gap]]
+question = "Measured Performance Max versus Standard Shopping result on new accounts, with ROAS and sample"
+tried = "Optmyzr study (9,199 accounts, 24,702 campaigns) keeps the figures in charts that could not be read; smec gives conversion rate and click price only, for established shops; Google's 25% has no sample"
+
+[[gap]]
+question = "Google Shopping click price and conversion rate by category from one named sample"
+tried = "Only a blended table with no weighting was found (foundrycro.com); smec gives a European total only; no country split"
+
+[[gap]]
+question = "Invalid click share for Shopping campaigns alone"
+tried = "fraudblocker.com gives all e-commerce campaigns together; no split"
+
+[[gap]]
+question = "Spend limit put on new Google Ads accounts"
+tried = "Only the spending-limit and verification pages turned up in search; no amount printed on what was read"
+
+[[gap]]
+question = "Exact percentage Google Shopping (its own CSS) deducts from bids"
+tried = "Google help says a fixed percentage; only vendors print 20%"
+
+[[gap]]
+question = "Real dealer and retail pairs from login-walled dropship suppliers (Syncee, Matterhorn, AW Dropship, Ancient Wisdom, BigBuy, Avasam)"
+tried = "Syncee product page shows 'See the wholesale price', aw-dropship.com and ancientwisdom.biz ask for a login. A free trade account read by the owner would settle it: export 30 items with cost and retail price"
+
+[[gap]]
+question = "Dealer margin of Dutch, French and Turkish dropship suppliers"
+tried = "Searches in Dutch, French and Turkish returned only general articles; no supplier page with a number. hurtowniadbg.pl (PL) could not be fetched, robots.txt unreadable"
+
+[[gap]]
+question = "Google Merchant Center shipping-attribute rule by country in Google's own words"
+tried = "Product data spec text past character 100,000 not read; Shopify's wording is in F:gshop.shopify.shipping_missing"
+

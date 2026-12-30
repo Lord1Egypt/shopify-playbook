@@ -40,19 +40,19 @@ evidence = "simulated"
 
 [[path]]
 route = "eg-us-llc-wyoming"
-models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
+models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
 platforms = ["shopify", "woocommerce"]
 evidence = "simulated"
 
 [[path]]
 route = "eg-us-llc-delaware-atlas"
-models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
+models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
 platforms = ["shopify", "woocommerce"]
 evidence = "simulated"
 
 [[path]]
 route = "eg-uk-ltd"
-models = ["china_dropship", "local_dropship", "print_on_demand", "private_label"]
+models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label"]
 platforms = ["shopify", "woocommerce", "onbuy"]
 evidence = "simulated"
 
@@ -76,7 +76,7 @@ evidence = "simulated"
 
 [[path]]
 route = "tr-sole-trader-iyzico-marketplaces"
-models = ["cod_stock", "local_dropship", "marketplace_stock", "private_label"]
+models = ["cod_stock", "dealer_dropship", "local_dropship", "marketplace_stock", "private_label"]
 platforms = ["ikas", "trendyol", "hepsiburada", "amazon_tr"]
 evidence = "simulated"
 
@@ -124,7 +124,7 @@ evidence = "simulated"
 
 [[path]]
 route = "other-supported-country-sole-trader"
-models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "marketplace_stock", "digital", "high_ticket"]
+models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label", "marketplace_stock", "digital", "high_ticket"]
 platforms = ["shopify", "woocommerce", "etsy", "ebay", "amazon_us"]
 evidence = "simulated"
 
@@ -136,7 +136,7 @@ evidence = "simulated"
 
 [[path]]
 route = "other-us-llc"
-models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
+models = ["china_dropship", "dealer_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
 platforms = ["shopify", "woocommerce"]
 evidence = "simulated"
 

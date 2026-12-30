@@ -68,20 +68,40 @@ fixed_month = { v = 60, src = "K", lo = 20, hi = 200, why = "store plus packing 
 test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
 
 [local_dropship]
-confidence = "medium"        # ad cost sourced; dealer margin is not
-title = "Dropship from a domestic supplier"
+confidence = "medium"        # ad cost and dealer discounts sourced; conversion of a new store is not
+title = "Dropship from an open domestic catalogue"
 channel = "google_shopping"
 supply = "domestic"
 goods_mode = "share"
 stock = false
 markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR"]
 base_price = { v = 85, src = "K", lo = 50, hi = 150, why = "domestic catalogues skew to home, pet, hobby" }
-goods_share = { v = 0.58, src = "K", lo = 0.48, hi = 0.7, why = "wholesale price as a share of net price" }
+goods_share = { v = 0.8, src = "D", lo = 0.7, hi = 0.9, why = "open programmes give 5 to 22% off the shop price: F:costway.dropship.discount.l1, F:dropxl.discount.typical, F:robapinzas.dropship.discount, F:hurtprzem.dropship.discount, F:hatoch.reseller.discount" }
 return_rate = { v = 0.09, src = "K", lo = 0.05, hi = 0.18, why = "between furniture and apparel; US online average is 19.3% with apparel, F:returns.online.rate.us" }
 return_cost = { v = 9, src = "K", lo = 5, hi = 20, why = "return label and restocking" }
 resale = { v = 0.5, src = "K", lo = 0, hi = 0.9, why = "supplier credit; a large EU supplier refunds nothing on non-faulty returns, F:bigbuy.returns.not_faulty" }
 dispute_rate = { v = 0.003, src = "K", lo = 0.001, hi = 0.006, why = "fast delivery" }
 handling = { v = 1.5, src = "K", lo = 0.5, hi = 3, why = "support" }
+life_mult = { v = 3, src = "H", lo = 1, hi = 6, why = "search demand is stable" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.7, hi = 1.6, why = "same as the benchmark; same products sold by others push it up" }
+fixed_month = { v = 135, src = "K", lo = 80, hi = 250, why = "store plus supplier app, F:spocket.pro.monthly" }
+test_cost = { v = 30, src = "K", lo = 0, hi = 150, why = "feed work and sample" }
+
+[dealer_dropship]
+confidence = "medium"        # ad cost and dealer discounts sourced; conversion of a new store is not
+title = "Dropship as an approved dealer of a brand or maker"
+channel = "google_shopping"
+supply = "domestic"
+goods_mode = "share"
+stock = false
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR"]
+base_price = { v = 85, src = "K", lo = 50, hi = 150, why = "domestic catalogues skew to home, pet, hobby" }
+goods_share = { v = 0.62, src = "D", lo = 0.5, hi = 0.68, why = "approved dealers get 35 to 50% off: F:shadusa.dropship.discount, F:whitelotus.dropship.margin, F:pair.dropshipperspl.99, F:pair.maptools.acreage, F:bcw.dropship.discount" }
+return_rate = { v = 0.09, src = "K", lo = 0.05, hi = 0.18, why = "between furniture and apparel; US online average is 19.3% with apparel, F:returns.online.rate.us" }
+return_cost = { v = 9, src = "K", lo = 5, hi = 20, why = "return label and restocking" }
+resale = { v = 0.5, src = "K", lo = 0, hi = 0.9, why = "supplier credit; a large EU supplier refunds nothing on non-faulty returns, F:bigbuy.returns.not_faulty" }
+dispute_rate = { v = 0.003, src = "K", lo = 0.001, hi = 0.006, why = "fast delivery" }
+handling = { v = 5, src = "D", lo = 2.5, hi = 7, why = "order fee of 2 to 5, F:shadusa.dropship.fee, F:hatoch.dropship.fee, F:meintierdiscount.dropship.fee, plus support" }
 life_mult = { v = 3, src = "H", lo = 1, hi = 6, why = "search demand is stable" }
 cpa_adj = { v = 1.0, src = "H", lo = 0.7, hi = 1.6, why = "same as the benchmark; same products sold by others push it up" }
 fixed_month = { v = 135, src = "K", lo = 80, hi = 250, why = "store plus supplier app, F:spocket.pro.monthly" }
