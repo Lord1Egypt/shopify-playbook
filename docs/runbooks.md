@@ -245,6 +245,7 @@ Owner does: compares, approves, signs.
 ## rb.daily Daily loop
 When: every day at a fixed hour after the ad account's day closed, plus a second live run in the evening.
 Needs: stage from `rb.go-live`; `state/products.toml`; `state/processed.txt` up to date.
+Short way: `python3 -m playbook ops day dry`, read it, `python3 -m playbook ops day write`. It runs steps 3 and 4 in order, keeps what the owner gets apart from what is for you, and one failing part does not hide the other. Exit code 1 means that something failed. A scheduler may run `ops day write` only from stage 4 of `rb.go-live` on, and somebody must read its output the same day: `10 7 * * * cd <repo> && set -a && . <secrets file> && python3 -m playbook ops day write >> state/day.log 2>&1`.
 Steps
 1. `python3 -m playbook ops log --days 5`: last run finished, switch off.
 2. `docs/failures.md`, the ten first-hour lines. By hand, because the code does not see them: disputes and payouts outside Shopify Payments, payouts due against bank, COD cash with the courier, notices from platforms, test checkout, yesterday's row for every platform in `state/other_ads.csv`, parcels that have a number and no scan for 3 days.

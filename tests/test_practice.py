@@ -222,6 +222,25 @@ class Weeks(unittest.TestCase):
         self.assertIn("on sale again", self.ops("publish", pid))
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_a_day_in_one_command(self):
+        self.new()
+        p = self.world()
+        p.w["cpa"] = {k: 1.0 for k in p.w["cpa"]}
+        p.next(3)
+        dry = self.ops("day", "dry")
+        self.assertFalse((self.state / "practice" / "handoff").exists())
+        out = self.ops("day", "write")
+        owner, mine = out.split("--- for you")
+        self.assertIn("pay the supplier", owner)
+        self.assertNotIn("look first", owner)
+        self.assertIn("written: ", mine)
+        self.assertIn("not to be sent", dry)
+        self.world().hit("shopify_token")              # the store is closed to us: both parts say so, neither hides the other
+        out = self.ops("day", "write")
+        self.assertIn("orders to who ships FAILED", out)
+        self.assertIn("Shopify", out.split("--- for you")[0])
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_an_error_inside_the_daily_check_is_no_silence(self):
         """Whatever breaks: said the first time, everything off the second time."""
         from unittest import mock

@@ -494,6 +494,38 @@ def _live(mode: str):
     return 0
 
 
+def _day(mode: str):
+    """The whole day in one command, for a person's model or a scheduler: ads and money, new orders to who ships, promises. One part failing never hides the others.
+    First what the owner gets, then what is for the model. Exit code 1: something failed, read it."""
+    import contextlib
+    import io
+    if mode not in ("dry", "write"):
+        raise SystemExit("ops day dry | write")
+    owner, mine, bad = [], [], 0
+    for name, step in (("ads and money", lambda: _live(mode)), ("orders to who ships", lambda: _handoff(mode == "dry"))):
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                bad |= bool(step())
+        except SystemExit as exc:
+            out.write(f"\n({name}: {exc})")
+            bad = 1
+        except Exception as exc:        # nobody may be at the screen: said, and the next part still runs
+            out.write(f"\n({name} FAILED: {exc!r:.300})")
+            bad = 1
+        text = out.getvalue().strip()
+        if step is not None and name == "ads and money":
+            owner += [x for x in text.splitlines() if not x.startswith("(")]
+            mine += [x for x in text.splitlines() if x.startswith("(")]
+        else:
+            head, _, pay = text.partition("the owner pays:\n")
+            owner += ["", *pay.splitlines()] if pay else []
+            mine += head.splitlines()
+    print("--- to the owner" + (" (dry run: not to be sent)" if mode == "dry" else ""), *owner, "", "--- for you", *mine, sep="\n")
+    print("Still by hand: customer mail (`rb.support`), notices of the platforms, money that should have arrived at the bank or from the courier, parcels with a number and no scan for 3 days, a test checkout once a week.")
+    return bad
+
+
 def _shop():
     """The store alone, for steps that touch no ads: a broken ad token must not keep a parcel number from a customer."""
     import os
@@ -913,6 +945,8 @@ def _ops(a):
             if d["trips"] or d["asks"] or d["done"] or d["refused"]:
                 print(f"--- day {d['day']}, daily budget {d['budget']:.2f} USD\n{d['text']}" + "".join(f"\n(refused) {x}" for x in d["refused"]))
         return show(r)
+    if a.what == "day":
+        return _day(a.arg or "dry")
     if a.what == "live":
         return _live(a.arg or "read")
     if a.what == "launch":
@@ -1142,7 +1176,7 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish"])
+    q.add_argument("what", choices=["rehearse", "practice", "day", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/buy/sign/truth for practice")
     q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")
