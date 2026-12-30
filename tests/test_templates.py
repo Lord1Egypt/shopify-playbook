@@ -136,7 +136,7 @@ class Sources(unittest.TestCase):
 
     def test_the_courier_table_holds_what_the_facts_say(self):
         """rb.cod: every number of a cell stands in a fact the cell cites, and the fact is about that country."""
-        text = (ROOT / "docs/runbooks.md").read_text(encoding="utf-8").split("| Country | Parcel |")[1]
+        text = (ROOT / "docs/couriers.md").read_text(encoding="utf-8").split("| Country | Parcel |")[1]
         rows = [[c.strip() for c in x.strip("| ").split(" | ")] for x in text.splitlines() if re.match(r"\| [A-Z]{2} \|", x)]
         self.assertGreater(len(rows), 25)
         worked_out = {("LY", 40.0), ("MX", 15.0), ("MX", 30.0), ("BD", 2.0), ("BD", 3.0)}      # 100 minus the delivered share, 48 to 72 hours in days
