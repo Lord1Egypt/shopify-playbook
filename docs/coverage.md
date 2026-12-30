@@ -32,19 +32,19 @@ START = the model says start with limits. measure = looks good only because key 
 | US | small | test | test | test | test | test | test | test | test | test |
 | GB | small | no | test | test | test | test | test | test | test | test |
 | DE | small | test | test | test | test | test | test | measure (digital) | measure (digital) | measure (digital) |
-| FR | small | test | test | test | test | test | measure (digital) | measure (digital) | measure (digital) | measure (digital) |
+| FR | small | no | test | test | test | test | measure (digital) | measure (digital) | measure (digital) | measure (digital) |
 | IT | small | no | no | test | test | test | test | test | test | test |
 | ES | small | no | no | test | test | test | test | test | test | test |
 | NL | small | test | test | test | test | test | test | test | test | test |
 | PL | small | no | no | no | no | test | test | test | test | test |
 | CA | small | test | test | test | test | test | test | test | test | test |
-| AU | small | test | test | test | test | test | test | test | test | test |
+| AU | small | no | test | test | test | test | test | test | test | test |
 | SA | small | no | no | test | test | test | test | test | test | test |
 | AE | small | no | test | test | test | test | test | test | test | test |
 | KW | small | no | no | test | test | test | test | test | test | test |
 | QA | small | no | no | test | test | test | test | test | test | test |
 | EG | small | test | test | test | test | test | test | test | test | test |
-| TR | small | no | test | test | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) |
+| TR | small | no | no | test | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) |
 | MA | small | no | no | no | no | no | no | test | test | test |
 | IN | small | test | test | test | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) | measure (cod_stock) |
 
@@ -52,15 +52,15 @@ START = the model says start with limits. measure = looks good only because key 
 
 | model | confidence of inputs | 1,000 | 5,000 | 50,000 | 1,000,000 |
 |---|---|---|---|---|---|
-| china_dropship | medium | 6 test, 8 no | 6 test, 8 no | 7 test, 7 no | 7 test, 7 no |
+| china_dropship | medium | 6 test, 8 no | 6 test, 8 no | 6 test, 8 no | 7 test, 7 no |
 | cod_dropship | low | 5 test, 2 no | 5 test, 2 no | 5 test, 2 no | 5 test, 2 no |
-| cod_stock | low | 3 test, 5 no | 2 measure, 4 test, 2 no | 2 measure, 6 test | 2 measure, 6 test |
+| cod_stock | low | 3 test, 5 no | 2 measure, 3 test, 3 no | 2 measure, 6 test | 2 measure, 6 test |
 | local_dropship | medium | 9 test, 2 no | 11 test | 11 test | 11 test |
 | print_on_demand | medium | 6 test, 4 no | 6 test, 4 no | 6 test, 4 no | 6 test, 4 no |
 | private_label | medium | 15 small | 15 no | 11 test, 4 no | 12 test, 3 no |
 | marketplace_stock | medium | 9 small, 1 loss | 9 no, 1 loss | 2 test, 7 no, 1 loss | 4 test, 5 no, 1 loss |
 | high_ticket | low | 1 test, 2 no, 2 small | 5 test | 5 test | 5 test |
-| digital | low | 9 test | 9 test | 2 measure, 7 test | 2 measure, 7 test |
+| digital | low | 8 test, 1 no | 9 test | 2 measure, 7 test | 2 measure, 7 test |
 
 ## Share of new stores that get an order for less than break-even (break-even CPA / median new-store CPA, USD)
 
