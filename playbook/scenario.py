@@ -56,6 +56,8 @@ class Case:
     gmv_cap: float          # most one product can sell a day in this market, USD
     organic_share: float = 0.0      # orders that cost no ad money once the listing ranks: already inside median_cpa
     click: float = 0.0              # USD a click behind median_cpa, Google Shopping only
+    ad_tax: float = 0.0        # tax, platform fee and card markup on top of the spend the ad manager shows, already inside median_cpa
+    goods_hold_vat: bool = False    # the goods cost is what the seller pays with VAT, because no VAT comes back
     repeat: float = 0.0        # orders a new buyer adds later; their goods are bought later too, not out of the test lot
 
     @property
@@ -78,8 +80,28 @@ def one_name(override: dict | None) -> dict:
     return {"channel" if k == "model.channel" else k: v for k, v in (override or {}).items()}
 
 
+def model_terms(market: str, model: str, override: dict | None) -> dict:
+    """An owner knows money, not shares: price_usd = what the buyer pays, goods_usd = what one order's goods cost. Both become the names of the tables here."""
+    ov = one_name(override)
+    if not {"price_usd", "goods_usd"} & set(ov):
+        return ov
+    if market not in tables()["markets"] or model not in tables()["models"]:
+        return {k: v for k, v in ov.items() if k not in ("price_usd", "goods_usd")}
+    m, b = tables()["markets"][market], tables()["models"][model]
+    if (p := ov.pop("price_usd", None)) is not None:
+        ov["model.base_price"] = p / ov.get("market.price_level", m["price_level"])
+    if (g := ov.pop("goods_usd", None)) is not None:
+        price = ov.get("model.base_price", b["base_price"]) * ov.get("market.price_level", m["price_level"])
+        if not isinstance(g, (int, float)) or not 0 <= g < price:
+            raise ValueError(f"goods_usd = {g}: goods of one order have to cost less than its price, {price:.2f} USD")
+        tax = 1 + ov.get("common.cost_vat", 0.0)
+        ov |= {"model.goods": g / tax} if b["goods_mode"] == "abs" else {"model.goods_share": g * (1 + ov.get("market.vat", m["vat"])) / price}
+    return ov
+
+
 def build(market: str, model: str, override: dict | None = None, t: dict | None = None) -> Case:
     """override: {"market.cpm": 9, "model.goods": 5, "common.entrant": 1.0, "channel": "meta", "channel.cpa_ref": 30}
+    In money, for every model: {"price_usd": 38, "goods_usd": 9}, see `model_terms`.
     Three that are in no table: model.repeat_orders_90d = orders a new buyer places again within 90 days without an ad, 0 unless given: the unit is then
     one NEW BUYER, later orders included (money of day 90 counted on day 1); common.ad_markup = what a reseller or card adds to ad money; common.cost_vat = VAT rate a seller who is not registered
     pays on costs that the tables hold before VAT and never gets back (use it with market.vat = 0)."""
@@ -89,7 +111,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     if market not in t["models"][model]["markets"]:
         raise NotApplicable(f"{model} is not offered in {market}")
     m, b = dict(t["markets"][market]), {"repeat_orders_90d": 0.0, **t["models"][model]}
-    ov = one_name(override)
+    ov = model_terms(market, model, override)
     ch_name = ov.pop("channel", b["channel"])
     if ch_name == "common" or ch_name not in t["channels"]:
         raise KeyError(f"channel {ch_name}: no such channel. Channels: {', '.join(c for c in t['channels'] if c != 'common')}")
@@ -99,9 +121,10 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         ov["market.google_click"] = ov.pop("market.google_click_usd") / t["channels"]["google_shopping"]["click_ref"]
         m.setdefault("google_click", 0.0)
     for key, val in ov.items():
-        scope, name = key.split(".")
-        if name not in target[scope]:
-            raise KeyError(f"override {key}: no such parameter")
+        scope, _, name = key.partition(".")
+        if name not in target.get(scope, {}):
+            right = {"model.goods": "model.goods_share", "model.goods_share": "model.goods"}.get(key, "")
+            raise KeyError(f"override {key}: no such parameter" + (f" in {model}: it takes {right}, or goods_usd=<USD> for any model" if right and right.split(".")[1] in b else ""))
         target[scope][name] = val
 
     if not 0 <= (repeat := b["repeat_orders_90d"]) <= 3:
@@ -172,7 +195,8 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
                 int(b.get("test_moq", 0)), b.get("test_markup", 1.0), landed,
                 common["scale_beta"], scale_ref, common["fatigue_days"] * b.get("life_mult", 1.0), common["overhead_share"],
                 common["gmv_cap_us"] * size ** 2 * m["price_level"] / (1 + repeat), b.get("organic_share", 0.0),
-                local * ch["click_ref"] * on_top if ch_name == "google_shopping" else 0.0, repeat)
+                local * ch["click_ref"] * on_top if ch_name == "google_shopping" else 0.0,
+                (1 + (m.get("ad_tax", 0.0) if m["vat"] == 0 else 0.0)) * on_top - 1, common["cost_vat"] > 0, repeat)
 
 
 def all_cases(override: dict | None = None):

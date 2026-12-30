@@ -189,5 +189,40 @@ class Log(unittest.TestCase):
             self.assertIn("rejected on 2026-12-30", again["notes"][0])
 
 
+class Shelf(unittest.TestCase):
+    """data/candidates.toml: products somebody looked at, with the prices of one day."""
+
+    def test_the_shelf_is_found_shown_and_linted(self):
+        import contextlib
+        import io
+        from playbook import __main__ as cli, records, search
+        self.assertEqual(records.lint_candidates(), [])
+        passed, refused = ([r for r in search.rows() if r["kind"] == k and r["file"] == "data/candidates.toml"] for k in ("candidate", "rejected"))
+        self.assertGreaterEqual((len(passed), len(refused)), (16, 70))
+        self.assertIn("eg.cand.tailor-scissors-pair", {r["id"] for r in search.find("scissors", "candidate")})
+        self.assertIn("eg.rej.digital-kitchen-scale-10-kg", {r["id"] for r in search.find("kitchen scale", "rejected")})
+        self.assertTrue(all(r["market"] == "TR" for r in search.find("TR", "candidate")))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["show", "eg.cand.toilet-tablets-3"])
+        self.assertIn("does not pay the ads", out.getvalue())       # cheap goods, but the order is too small for a parcel
+
+    def test_the_lint_catches_a_bad_row(self):
+        import datetime as dt
+        import tempfile
+        from pathlib import Path
+        from playbook import ROOT, records
+        text = (ROOT / "data" / "candidates.toml").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "data").mkdir()
+            f = Path(d) / "data" / "candidates.toml"
+            for old, new, says in (("wholesale_local = 160.6", "wholesale_local = 260.6", "belongs under"), ('currency = "EGP"', 'currency = "XXX"', "no rate"), ("read = 2026-12-30", 'read = "today"', "TOML date"),
+                                   ("sellers_seen = 9\n", "", "missing"), ('price_basis = "guess', 'price_basis = "maybe', "seen or guess")):
+                f.write_text(text.replace(old, new, 1), encoding="utf-8")
+                self.assertTrue(any(says in e for e in records.lint_candidates(Path(d))), says)
+            f.write_text(text, encoding="utf-8")
+            self.assertTrue(records.lint_candidates(Path(d), dt.date(2026, 12, 1)))
+
+
 if __name__ == "__main__":
     unittest.main()

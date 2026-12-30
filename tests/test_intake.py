@@ -62,12 +62,12 @@ class Money(unittest.TestCase):
         self.assertAlmostEqual(choose.first_test(meta, 1e9)["ads_per_product_usd"], 3 * meta.unit.contribution, places=2)
 
     def test_under_the_vat_limit_the_vat_on_costs_stays(self):
-        """Romania, own stock: 13.45 with every cost before VAT, 12.08 with 21% on courier, cash fee and way back."""
-        o = scenario.build("RO", "cod_stock", {"market.vat": 0.0, "common.cost_vat": 0.21})
+        """Romania, own stock, cash fee held at 1.69: 13.45 with every cost before VAT, 12.08 with 21% on courier, cash fee and way back."""
+        o = scenario.build("RO", "cod_stock", {"market.vat": 0.0, "common.cost_vat": 0.21, "market.cod_fee": 1.69})
         self.assertAlmostEqual(o.unit.contribution, 12.08, places=2)
         self.assertAlmostEqual(o.order.delivery, 27.83 * 0.1993 * 1.21, places=2)
-        cash = lambda **k: next((x for x in pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, **k)["options"] if x["model"] == "cod_dropship"), None)       # noqa: E731
-        self.assertEqual(cash(overrides={"common.ad_markup": 0.0})["first_test"]["breakeven_cpa"], 6.27)
+        cash = lambda **k: next((x for x in pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, overrides={"market.cod_fee": 1.69, **k})["options"] if x["model"] == "cod_dropship"), None)       # noqa: E731
+        self.assertEqual(cash(**{"common.ad_markup": 0.0})["first_test"]["breakeven_cpa"], 6.27)
         self.assertIsNone(cash())       # with 21% VAT on the ads, which the owner owes and never gets back, the test closes
         parcel, plain = (scenario.build("DE", "china_dropship", {"market.vat": 0.0, "common.cost_vat": x}) for x in (0.19, 0.0))
         self.assertAlmostEqual(parcel.unit_landed, 1.19 * plain.unit_landed, places=6)
@@ -88,7 +88,7 @@ class Channel(unittest.TestCase):
 
     def test_an_owner_is_told_of_the_cheaper_channel(self):
         r = pick("RO", 3000, markets=["RO"])
-        self.assertTrue(any("cod_stock in RO" in n and "on Google Shopping 17.06 (26%)" in n for n in r["notes"]))
+        self.assertTrue(any("cod_stock in RO" in n and "on Google Shopping 17.06 (28%)" in n for n in r["notes"]))
         r = pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, overrides={"cod_dropship": {"channel": "google_shopping"}})
         self.assertEqual(next(o for o in r["options"] if o["model"] == "cod_dropship")["ad_channel"], "google_shopping")
 
@@ -244,9 +244,55 @@ class Rank(unittest.TestCase):
         self.assertTrue(r["answer"].startswith("first ask whether the store at shopify already sells"))
         r = pick("US", 1_000_000, 200_000, store_sales_month_usd=80_000, store_profit_month_usd=11_300)
         self.assertTrue(r["answer"].startswith("the running store first"))
-        self.assertIn("143,0", r["running_store"]["compare"])
+        self.assertIn("135,6", r["running_store"]["compare"])
         self.assertIn("rb.go-live", r["running_store"]["steps"][0])
+        self.assertNotIn("worth", r["running_store"]["compare"])        # 925 USD for a store that earns 1,100 a month: nobody asked, and the assumptions were not named
+        for profit, word in ((-400, "loses 400"), (0, "earns nothing")):
+            r = pick("US", 5000, 1500, store_sales_month_usd=3000, store_profit_month_usd=profit)["running_store"]
+            self.assertIn(word, r["loses"])
+            self.assertNotIn("compare", r)
+        r = pick("TR", 10_000, 3000, store_sales_month_usd=9000, store_profit_month_usd=1100, store_and_ads_accounts=["trendyol"])["running_store"]
+        self.assertIn("No code here reads trendyol", r["steps"][0])
+        self.assertIn("--counts", r["steps"][1])
         self.assertNotIn("running_store", pick("US", 1_000_000, 200_000))
+
+    def test_zero_is_an_answer_and_a_negative_sum_is_refused(self):
+        """0 was read as "not given", and -5 USD of ads a day earned money on paper."""
+        r = pick("EG", 5000, 2000, monthly_loss_limit_usd=0)
+        self.assertEqual((r["monthly_loss_limit_usd"], r["options"]), (0, []))
+        self.assertFalse([n for n in r["notes"] if "Nobody gave" in n])
+        r = pick("EG", 5000, 2000, ads_per_day_usd=0)
+        self.assertEqual(r["options"], pick("EG", 5000, 2000, ad_money=False)["options"])
+        for key, bad in (("ads_per_day_usd", -5), ("monthly_loss_limit_usd", -300), ("total_loss_limit_usd", -100), ("capital_usd", float("nan")), ("capital_usd", -5000)):
+            with self.assertRaisesRegex(ValueError, key):
+                choose.choose({"residence": "MA", "capital_usd": 5000, "total_loss_limit_usd": 2000, key: bad}, simulate=False)
+
+    def test_the_table_does_not_open_what_the_card_allowance_closes(self):
+        a, b = (pick("MA", 5000, 2000, simulate=s, markets=["MA", "FR", "AE"]) for s in (False, True))
+        self.assertEqual((a["options"], b["options"]), ([], []))
+        self.assertIn("card allowance of MA", a["answer"])
+        self.assertTrue(any("Rerun without --table" in k for k in a["blocked"]))
+
+    def test_the_tests_are_counted_for_the_product_that_has_to_be_found_too(self):
+        """`choose` counted 9 tests of the average product, `win` asked for one that costs almost twice as much to test: together over the stop."""
+        o = next(o for o in pick("EG", 1500, 600, markets=["EG"], vat_registered=False)["options"] if o["model"] == "cod_dropship")
+        dear = next(p for p in o["product_must"]["by_price"] if p["max_goods_usd"])
+        self.assertGreater(dear["test_money_per_product_usd"], o["first_test"]["all_in_per_product_usd"])
+        self.assertLess(dear["products_that_fit_your_stop"], o["first_test"]["products_affordable_now"])
+        self.assertIn("overrides.cod_dropship", o["release_rule"])
+        self.assertIn(f"--stop {o['stop_this_bet_after_losing_usd']:g}", o["win"])
+        self.assertIn("market.vat=0.0", o["win"])
+        o2 = next(o for o in pick("EG", 1500, 600, markets=["EG"], vat_registered=False, overrides={"cod_dropship": {"price_usd": 38.33, "goods_usd": 8.88}})["options"] if o["model"] == "cod_dropship")
+        self.assertAlmostEqual(o2["first_test"]["breakeven_cpa"], 12.78, delta=0.4)
+        self.assertLessEqual(o2["release_first_usd"], o["stop_this_bet_after_losing_usd"])
+        self.assertIn("costs 0", o["monthly_bills_are"])
+        self.assertAlmostEqual(o["first_test"]["ads_per_product_as_the_ads_manager_shows_it_usd"], o["first_test"]["ads_per_product_usd"] / 1.14, delta=0.02)
+
+    def test_hands_off_and_short(self):
+        r = pick("EG", 1500, 600, markets=["EG"], wants_hands_off=True)
+        self.assertTrue(any("Nothing here does" in n for n in r["notes"][:2]))
+        self.assertTrue(all(o["stays_by_hand"] for o in r["options"]))
+        self.assertLess(len(str(choose.short(r))), len(str(r)) / 3)
 
     def test_ads_a_day_have_a_ceiling(self):
         self.assertEqual(choose.ads_ceiling(1071), 300)
@@ -283,7 +329,7 @@ class Places(unittest.TestCase):
         for m, x in table.items():
             for c in x["cards"]:
                 self.assertIn("marketplace", cards[c]["kind"], (m, c))
-        for home, there in (("BD", ["daraz"]), ("PL", ["allegro", "kaufland"]), ("ID", []), ("CZ", ["allegro", "kaufland"])):
+        for home, there in (("BD", ["daraz"]), ("PL", ["allegro", "kaufland"]), ("ID", ["shopee"]), ("GR", ["skroutz"]), ("NG", ["jumia_africa"]), ("IE", []), ("CZ", ["allegro", "kaufland"])):
             for o in pick(home, 25_000, markets=[home])["options"]:
                 if o["model"] == "marketplace_local":
                     self.assertEqual(o["platforms"], there, home)
@@ -325,7 +371,7 @@ class Assumed(unittest.TestCase):
         o = next(o for o in pick("HU", 5000, 1500, markets=["HU"])["options"] if o["model"] == "cod_stock")
         for w in ("3.61", "7.22", "8.61 instead of 12.14", "28% of stores win instead of 42%"):
             self.assertIn(w, o["delivery_assumed"])
-        r = pick("BD", 25_000, 6000, markets=["BD"])
+        r = pick("BD", 25_000, 6000, markets=["BD"], ads_per_day_usd=100)
         o = next(o for o in r["options"] if o["model"] == "cod_dropship")
         self.assertIn("From 24% on", o["refusals_assumed"])
         c = scenario.build("BD", "cod_dropship", {"market.cod_refuse": 0.25})

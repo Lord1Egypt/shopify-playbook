@@ -9,6 +9,7 @@ total_loss_limit_usd = 350  # required, ask: the most of that money the owner ac
 ad_money = true             # false = no paid ads at all
 # ads_per_day_usd = 20      # most the owner will ever spend on ads in a day. Without it: the yearly card allowance of the home country where a law sets one (data/ad_allowance.toml), else 300 or a seventh of the stop
 hours_per_week = 15
+# wants_hands_off = true    # the owner expects it to run mostly by itself: `choose` then says what no code here does
 languages = ["ar", "en"]    # languages the owner can check customer texts in; `choose` marks markets that need another one
 markets = []                # restrict to these ISO codes; empty = every market the routes reach
 exclude_models = []         # model ids from data/model/models.toml the owner refuses
@@ -22,12 +23,14 @@ goods_plan = ""             # goods the owner makes or wants to sell and does no
 # vat_registered = false    # when the owner sells under the VAT limit of the home country: no VAT leaves the price, but VAT on goods, imports and couriers stays a cost
 store_and_ads_accounts = [] # platforms where accounts already exist
 # store_sales_month_usd = 0    # sales of a store that already runs, a month. It then comes before every new one
-# store_profit_month_usd = 0   # what stays of it after all costs
+# store_profit_month_usd = 0   # what stays of it after all costs, below zero when it loses
 
 # The owner's own numbers in place of the repo's, same names as `--set`. They apply to every option that has the parameter.
 # A cost that belongs to one kind of business goes under its model: [overrides.dealer_dropship]
 # [overrides]
 # "model.fixed_month" = 0       # no paid apps or page builder
+# price_usd = 38                # what the buyer pays for one order of YOUR product, and what its goods cost: these two size the tests
+# goods_usd = 9
 # "model.test_cost" = 5
 # "model.repeat_orders_90d" = 0.3   # orders a new buyer places again within 90 days without an ad. Only as measured on 50 own buyers or more, never as a hope
 # [overrides.cod_stock]

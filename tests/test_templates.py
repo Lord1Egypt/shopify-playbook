@@ -165,6 +165,19 @@ class Content(unittest.TestCase):
                 self.assertIn("DRAFT, HAVE A LOCAL PROFESSIONAL REVIEW", TEXT[f].split("-->")[0])
                 self.assertEqual(list(sections(TEXT[f])), ["terms", "about", "footer"] if "/terms." in f else ["checkout_box", "order_mail", "policy_page"] if "/digital." in f else ["shipping", "returns", "privacy", "contact"])
 
+    def test_a_small_seller_never_claims_that_vat_is_in_the_price(self):
+        """The Egyptian policy page said so for everybody, the product page of the same shop left it out."""
+        for f in ("eg.ar", "sa.ar", "gb.en"):
+            shipping = sections(TEXT[f"policies/{f}.md"])["shipping"]
+            self.assertIn("{{tax_line}}", shipping, f)
+            self.assertNotRegex(shipping, r"ضريب|VAT", f)
+
+    def test_a_buyer_who_never_answered_is_not_told_that_they_cancelled(self):
+        for lang, words in (("en", "as you asked"), ("ar-EG", "زي ما طلبت"), ("ar-SA", "حسب رغبتك"), ("tr", "steğiniz üzerine")):
+            got = sections(TEXT[f"whatsapp/{lang}.md"])
+            self.assertIn(words, got["cod_cancelled"])
+            self.assertNotIn(words, got["cod_no_answer"])
+
     def test_languages_carry_the_same_messages(self):
         for family, optional in (("whatsapp", set()), ("support", set()), ("flows", set()), ("product_page", {"product_safety"})):
             files = [f"{family}/{lang}.md" for lang in LANGUAGES if f"{family}/{lang}.md" in TEXT]

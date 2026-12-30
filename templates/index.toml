@@ -219,7 +219,7 @@ use = "Shipping, returns, privacy summary and contact policy (draft for review)"
 placeholders = [
   "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
   "order_retention", "payment_providers", "privacy_email", "registration_number", "reply_hours", "return_address", "return_exclusions",
-  "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours", "support_phone",
+  "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours", "tax_line", "support_phone",
   "transfer_countries", "vat_id",
 ]
 facts = [
@@ -357,9 +357,10 @@ placeholders = [
   "ad_platforms", "cod_fee", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address",
   "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
   "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
-  "support_hours", "support_whatsapp", "transfer_countries", "vat_id",
+  "support_hours", "tax_line", "support_whatsapp", "transfer_countries", "vat_id",
 ]
 facts = [
+  "sa.vat.threshold",
   "sa.delivery.late.days", "sa.import.deminimis", "sa.import.vat_any_value", "sa.invoice.required", "sa.pdpl.fine.max",
   "sa.pdpl.marketing_consent", "sa.penalty.max", "sa.return.days", "sa.return.exception.custom", "sa.store.auth.issuer",
   "sa.store.commercial_register",
@@ -896,6 +897,36 @@ facts = []
 check_before_use = ["Same quantity, currency and trade term in every column", "Duty from data/facts, not from the supplier"]
 
 [[template]]
+id = "wholesale.export_offer.en"
+file = "wholesale/export_offer.en.md"
+language = "en"
+market = ["global"]
+use = "First trade letter of a maker outside the EU to an importer or shop: price list, trade term, customs code, origin, papers, lead time, sample (rb.export)"
+placeholders = ["agent_name", "buyer_name", "contact_reason", "customs_code", "dimensions", "incoterm", "lead_time_days", "materials", "min_qty", "origin_country", "origin_line", "papers_line", "price_list", "price_valid_until", "product_name", "sample_terms", "seller_name", "trade_payment_method", "weight"]
+facts = []
+check_before_use = ["Price list covers cost, packing and post", "Every paper named is in hand or marked as missing", "The buyer trades in this category and was found by hand"]
+
+[[template]]
+id = "wholesale.export_offer.fr"
+file = "wholesale/export_offer.fr.md"
+language = "fr"
+market = ["FR", "BE"]
+use = "First trade letter of a maker outside the EU to an importer or shop: price list, trade term, customs code, origin, papers, lead time, sample (rb.export)"
+placeholders = ["agent_name", "buyer_name", "contact_reason", "customs_code", "dimensions", "incoterm", "lead_time_days", "materials", "min_qty", "origin_country", "origin_line", "papers_line", "price_list", "price_valid_until", "product_name", "sample_terms", "seller_name", "trade_payment_method", "weight"]
+facts = []
+check_before_use = ["Price list covers cost, packing and post", "Every paper named is in hand or marked as missing", "The buyer trades in this category and was found by hand"]
+
+[[template]]
+id = "wholesale.export_offer.de"
+file = "wholesale/export_offer.de.md"
+language = "de"
+market = ["DE", "AT"]
+use = "First trade letter of a maker outside the EU to an importer or shop: price list, trade term, customs code, origin, papers, lead time, sample (rb.export)"
+placeholders = ["agent_name", "buyer_name", "contact_reason", "customs_code", "dimensions", "incoterm", "lead_time_days", "materials", "min_qty", "origin_country", "origin_line", "papers_line", "price_list", "price_valid_until", "product_name", "sample_terms", "seller_name", "trade_payment_method", "weight"]
+facts = []
+check_before_use = ["Price list covers cost, packing and post", "Every paper named is in hand or marked as missing", "The buyer trades in this category and was found by hand"]
+
+[[template]]
 id = "wholesale.en"
 file = "wholesale/en.md"
 language = "en"
@@ -1330,6 +1361,12 @@ shipping_cost = "With currency, or 'free' if it really is"
 cod_fee = "Cash-on-delivery fee with currency; write 0 and the currency if none"
 tax_statement = "Fragment after the price, e.g. 'VAT included'; US: 'plus sales tax where it applies'"
 vat_sentence = "Full sentence on VAT; if not VAT-registered, don't say VAT is included"
+origin_country = "Country where the goods are made"
+origin_line = "Empty, or the origin proof the home country gives, e.g. 'We put the origin declaration on the invoice'"
+incoterm = "EXW, FCA or DAP with the place. Not DDP: the maker would be the importer"
+customs_code = "Heading or code of the goods, checked in the EU's TARIC table"
+papers_line = "Papers in hand for this very item, then the ones still missing, named as missing"
+lead_time_days = "Days from payment or deposit until the goods can leave, as measured on the last lot"
 tax_line = "Empty, or 'price includes VAT' in the page's language. Only for a seller registered for VAT; thresholds eg.vat.threshold, sa.vat.threshold"
 customs_statement = "Full sentence: who pays duty and tax. Say 'nothing to pay on delivery' only if the parcel ships duty-paid"
 return_window_days = "Days from delivery. At least the legal minimum: EG eg.return.distance.days, SA sa.return.days, TR tr.return.days, EU eu.consumer.withdrawal_days, GB uk.consumer.cancel_days; US and AE are the store's choice"

@@ -162,9 +162,11 @@ class Words(Store):
 
         from playbook import __main__ as cli
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            for x in ("germany", "UK"):
-                with self.assertRaisesRegex(SystemExit, "two-letter code"):
+            for x in ("germany", "D1"):
+                with self.assertRaisesRegex(SystemExit, "two-letter ISO code"):
                     cli.main(["legal", "FR", "--goods", "mug", "--seller", x])
+            cli.main(["legal", "FR", "--goods", "mug", "--seller", "UK"])       # read as GB
+            out.truncate(0), out.seek(0)
             cli.main(["unit", "TR", "cod_stock", "--set", "model.repeat_orders_90d=0.5"])
         d = json.loads(out.getvalue())
         self.assertAlmostEqual(d["breakeven_roas"], d["inputs"]["price"] / d["breakeven_cpa"], places=1)

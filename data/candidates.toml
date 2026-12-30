@@ -1,0 +1,1190 @@
+# Product candidates looked at on 2026-12-30: 16 that passed the price check and 77 that did not. Kinds `candidate` and `rejected` in `find` and `show`; `show <id>` computes break-even and test money now.
+# Pass = wholesale at most 0.45 of the LOWEST shop price before tax. It says that the goods are cheap enough, not that the product sells: nothing here was sampled, ordered or advertised.
+# Read both prices again on the page before money moves: they are one day's prices, and some pages came as a stored copy (notes).
+# price_basis: "seen" = the shop price is one that a shop asks for this very content. "guess: ..." = the reader's own sum, for example two single pieces added up; no shop shows that price.
+# Shop prices hold tax: EG 14%, SA 15%, AE 5%, TR 20% (textiles 10%), DE 19%, GB 20%, US none. Wholesale as shown; where VAT is not said, assume it is not in.
+# Not read, because the sites refuse robots: Amazon.eg, Amazon.sa, search pages of noon and Jumia, most list pages of Trendyol and Akakce.
+# One Egyptian wholesale board is behind most EG rows (egygomla.com): its gadget supplier is marked under review, less than a month on the board, payment in advance, no cash on delivery, delivery extra. Buy one lot of 12 with an invoice first.
+
+[[candidate]]
+id = "eg.cand.diffuser-pair"
+market = "EG"
+name = "USB ultrasonic aroma diffuser, wood look (فواحة أروما)"
+offer = "2 diffusers, one light and one dark wood: bedroom and living room. A buyer takes two because one covers one room"
+model = "marketplace_local"
+wholesale_local = 160.6
+wholesale_note = "80.30 per piece at 12 pieces, 2 in the order; VAT not said, delivery extra"
+wholesale_url = "https://egygomla.com/p/foaha-aroma-bkhar-shkl-khshbi"
+retail_low_local = 600.0
+retail_mid_local = 860.0
+retail_urls = ["https://www.jumia.com.eg/slp/wood-grain-diffuser-brown"]
+price_basis = "guess: two single diffusers added up, no shop asks it"
+sellers_seen = 9
+currency = "EGP"
+papers = "electrics: factory registered with GOEIC [F:eg.goeic.factory_registration]; ask for the importer's papers"
+difference = "pair in two finishes, Arabic label, own video of the steam in a real room; no oil sold with it (cosmetics and perfume rules)"
+kill = "tank under 150 ml, no importer paper, or the same model on Jumia under 200"
+read = 2026-12-30
+notes = "Goods are 0.31 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Single wood look models on the page: 300 to 1,100, middle 430 (9 offers). One small wood diffuser at 39 is left out as another thing (for home, office, car; rating 2.9): check it by hand. Capacity, watt and cable are not on the wholesale page."
+
+[[candidate]]
+id = "eg.cand.tailor-scissors-pair"
+market = "EG"
+name = "Tailor scissors 8 inch, stainless steel (مقص خياطة)"
+offer = "2 scissors: one kept for fabric, one for paper and kitchen, because paper blunts the fabric blade"
+model = "marketplace_local"
+wholesale_local = 193.6
+wholesale_note = "96.80 per piece at 12 pieces, 2 in the order; VAT not said, delivery extra"
+wholesale_url = "https://egygomla.com/p/mks-khiata-wtfsil-ahtrafi-excellent-cutting"
+retail_low_local = 640.0
+retail_mid_local = 1470.0
+retail_urls = ["https://www.jumia.com.eg/slp/scissors-for-tailoring-fabric-cutting"]
+price_basis = "guess: two single scissors added up, no shop asks it"
+sellers_seen = 12
+currency = "EGP"
+papers = "none found with legal --goods"
+difference = "pair with a chalk or tape measure, video cutting 6 layers of jeans, sharpening tip in the box"
+kill = "sample does not cut 4 layers of cotton clean to the tip, or a second 8 inch steel pair appears under 250"
+read = 2026-12-30
+notes = "Goods are 0.34 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Lowest single 320 (10 inch, rating 4.3 from 4), middle 735 of 12. A known maker's 8 inch costs 680. The words EXCELLENT CUTTING are on it: ask whether that is somebody's mark."
+
+[[candidate]]
+id = "eg.cand.cabinet-locks-20"
+market = "EG"
+name = "Transparent cabinet and drawer locks, adhesive (قفل أمان)"
+offer = "20 locks (5 packs of 4) for a whole flat: kitchen, bathroom, fridge, chest of drawers"
+model = "marketplace_local"
+wholesale_local = 143.0
+wholesale_note = "28.60 per pack of 4 at 12 packs, 5 packs in the order; VAT not said, delivery extra"
+wholesale_url = "https://egygomla.com/p/kfl-aman-mtadd-alastkhdam-4-kta"
+retail_low_local = 660.0
+retail_mid_local = 1495.0
+retail_urls = ["https://www.jumia.com.eg/ar/mlp-baby-cabinet-lock/"]
+price_basis = "guess: five packs of 4 added up, no shop asks it"
+sellers_seen = 40
+currency = "EGP"
+papers = "repo reads child goods as toys: GOEIC factory registration [F:eg.goeic.factory_registration]; ask the authority whether a lock counts"
+difference = "count for a flat instead of 3 or 4 pieces, Arabic map of where to put them, spare adhesive pads"
+kill = "adhesive lets go after 48 hours on melamine, or paint comes off with it"
+read = 2026-12-30
+notes = "Goods are 0.25 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Lowest pack of 4 is 132; packs of 3 cluster at 299 and one pack of 5 is 299. Middle taken as 299 per pack. Promise a door that stays shut, not a safe child."
+
+[[candidate]]
+id = "eg.cand.snack-tray-pair"
+market = "EG"
+name = "Rotating snack server, 5 containers with gold look lids (طقم تسالي دوّار)"
+offer = "2 rotating servers for Ramadan and Eid guests: one for nuts, one for sweets"
+model = "marketplace_local"
+wholesale_local = 583.0
+wholesale_note = "291.50 per piece at 12 pieces, 2 in the order; VAT not said, delivery extra"
+wholesale_url = "https://egygomla.com/p/tkm-tsali-doar-5-kta-tag"
+retail_low_local = 1500.0
+retail_mid_local = 1550.0
+retail_urls = ["https://www.jumia.com.eg/slp/rotating-snack-box"]
+price_basis = "guess: two single servers added up, no shop asks it"
+sellers_seen = 2
+currency = "EGP"
+papers = "touches food: repo has no rule for food contact in Egypt; ask for the maker's food grade paper"
+difference = "pair in two colours, gift box, own photo on a Ramadan table"
+kill = "only passes against the 5 part model: if buyers accept the acrylic dishes at 200 to 455, drop it"
+read = 2026-12-30
+notes = "Goods are 0.44 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Just inside the limit. Two offers of this type: 750 and 800 a piece; about 27 other snack dishes cost 200 to 850, most of them under 455. Season: Ramadan 2027 starts around 8 February (know-how), so stock by mid January and none left after Eid. The word Taj is on both pages: do not use it as your brand."
+
+[[candidate]]
+id = "eg.cand.toilet-tablets-3"
+market = "EG"
+name = "Fizzing toilet cleaning tablets (أقراص تنظيف التواليت)"
+offer = "3 packs, 36 tablets if a pack holds 12: a refill, bought again"
+model = "marketplace_local"
+wholesale_local = 49.5
+wholesale_note = "16.50 per pack at 12 packs, 3 in the order; tablets per pack not said; VAT not said"
+wholesale_url = "https://egygomla.com/p/akras-tnzif-altoalit"
+retail_low_local = 172.5
+retail_mid_local = 267.0
+retail_urls = ["https://www.jumia.com.eg/ar/slp/%D8%A7%D9%82%D8%B1%D8%A7%D8%B5-%D8%AA%D9%86%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D8%A7%D8%B6"]
+price_basis = "guess: lowest is 1.5 times a double pack; 36 tablets are listed at 200, 267 and 311, no shop asks it"
+sellers_seen = 37
+currency = "EGP"
+papers = "no rule in the repo for cleaning chemicals in Egypt: ask before selling"
+difference = "6 month pack together with washing machine tablets, Arabic dosing card"
+kill = "pack holds fewer than 10 tablets, or no safety sheet from the supplier"
+read = 2026-12-30
+notes = "Goods are 0.33 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Lowest is 2 packs of 12 at 115, so 57.50 a pack; 36 tablets are listed at 200, 267 and 311. Good only as a part of a bigger order."
+
+[[candidate]]
+id = "eg.cand.washer-tablets-3"
+market = "EG"
+name = "Washing machine cleaning tablets, 12 a box (أقراص تنظيف الغسالة)"
+offer = "3 boxes, 36 tablets: a refill, bought again"
+model = "marketplace_local"
+wholesale_local = 52.8
+wholesale_note = "17.60 per box of 12 at 12 boxes, 3 in the order; VAT not said"
+wholesale_url = "https://egygomla.com/products?group=cleaning"
+retail_low_local = 147.0
+retail_mid_local = 199.0
+retail_urls = ["https://www.jumia.com.eg/washing-machine-cleaners/?oos=1"]
+price_basis = "guess: lowest is three single boxes added up; 36 tablets sell at 197 and 199, no shop asks it"
+sellers_seen = 19
+currency = "EGP"
+papers = "no rule in the repo for cleaning chemicals in Egypt: ask before selling"
+difference = "only as an addition to a cleaning pack"
+kill = "alone it cannot pay a parcel: never ship it single"
+read = 2026-12-30
+notes = "Goods are 0.41 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Corrects fact eg.retail.washer_tablets.jumia (250, one listing): 12 listings of 12 tablets run from 49 to 485, middle 107; 36 tablets sell at 197 and 199. The share of 0.07 in the repo becomes about 0.41 of the lowest price before tax."
+
+[[candidate]]
+id = "eg.cand.knife-sharpener"
+market = "EG"
+name = "Three stage manual knife sharpener (مسن سكاكين)"
+offer = "1 sharpener, as the added item in a scissors or kitchen order"
+model = "marketplace_local"
+wholesale_local = 22.0
+wholesale_note = "per piece at 12 pieces; VAT not said"
+wholesale_url = "https://egygomla.com/"
+retail_low_local = 110.0
+retail_mid_local = 162.5
+retail_urls = ["https://www.jumia.com.eg/slp/stage-diamond-ceramic-handheld-knife-sharpener"]
+price_basis = "seen"
+sellers_seen = 4
+currency = "EGP"
+papers = "none found with legal --goods"
+difference = "before and after cut of a tomato, bundle with the scissors pair"
+kill = "alone it cannot pay a parcel: never ship it single"
+read = 2026-12-30
+notes = "Goods are 0.23 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Wholesale price from the board's front page today; the shop page came as a stored copy without a date, same prices as the repo fact. Adds about 110 of price to an order for 22 of goods."
+
+[[candidate]]
+id = "sa.cand.pushup-board"
+market = "SA"
+name = "Foldable push up board with colour positions"
+offer = "1 board, 19 x 63 cm, with handles"
+model = "marketplace_local"
+wholesale_local = 23.0
+wholesale_note = "per piece excluding 15% VAT, minimum 70 pieces (1,610 SAR), 20 in a carton"
+wholesale_url = "https://wholesalesacenter.com/wholesale/sports"
+retail_low_local = 68.24
+retail_mid_local = 72.0
+retail_urls = ["https://www.kanbkam.com/sa/en/noaovo-home-workout-equipment-push-up-board-9-in-1-multifunctional-pushup-bar-system-fitness-floor-chest-muscle-exercise-professional-equipment-burn-fat-strength-training-arm-B0BQXR2W97"]
+price_basis = "seen"
+sellers_seen = 4
+currency = "SAR"
+papers = "none found with legal --goods; SABER only if the product is on the list [F:sa.saber.pcoc]"
+difference = "30 day Arabic plan, bundle with a rope from the same list (12.90) and a mat (25.50)"
+kill = "order stays under about 180 SAR: the parcel and fees eat it"
+read = 2026-12-30
+notes = "Goods are 0.39 of the lowest shop price before tax. sellers_seen counts offers on the page, not firms. Boards on the comparison page: 68.24 (out of stock), 72, 85.38, 128.30; it once sold at 35, which would break the limit. The page of noon did not load. Passes on goods share, fails on order size."
+
+[[candidate]]
+id = "tr.cand.quill-seal-set"
+market = "TR"
+name = "feather dip pen set with wax seal stamp (muhurlu divit kalem seti)"
+offer = "one gift box: feather pen, 5 nibs, ink, stand and seal stamp. Bought as a present for a teacher, a graduate or a partner"
+model = "cod_stock"
+wholesale_local = 400.0
+wholesale_note = "per set, page shows a VAT amount of 0.00 and no VAT rate, no order under 2,500 TRY for the whole shop"
+wholesale_url = "https://www.toptanhediyelikciniz.com/urunler/toptan-muhurlu-divit-kalem-seti-9364/"
+retail_low_local = 1227.98
+retail_mid_local = 1438.94
+retail_urls = ["https://www.trendyol.com/mirazzo-gift-shop/vintage-hokka-divit-kalem-ve-muhur-seti-tuylu-kaligrafi-kalemi-hediyelik-kirmizi-alk6462-p-1224846532", "https://www.trendyol.com/hepbimoda/simli-tuy-divit-kalem-mum-muhur-kaligrafi-divit-seti-ozel-kutulu-hediyelik-kalem-p-634755249"]
+price_basis = "seen"
+sellers_seen = 2
+currency = "TRY"
+papers = "none found with legal --goods; ask the wholesaler for the ink's safety sheet (know-how)"
+difference = "seal with the buyer's initial, a printed card with six letters to copy, a video of the wax being pressed"
+kill = "the sample is not the model with a seal, or the wholesaler adds 20% VAT and the best price you can get is under 1,000 TRY"
+read = 2026-12-30
+notes = "Share 0.39 of the lowest shop price before tax. Mid is the middle of 2 offers with a seal. Sets WITHOUT a seal start at 372.81 TRY, so the seal must be the first picture. The Mirazzo set carries the code ALK6462, and toptanturkiye.com sells that code at 715 TRY with VAT, which would fail: the 400 TRY set is the same kind, not proven the same item. A reviewer calls one of the retail sets poor quality. Stock not shown. Weight not shown."
+
+[[candidate]]
+id = "tr.cand.journal-quill-box"
+market = "TR"
+name = "boxed gift: personalised journal with feather dip pen (kutulu kisiye ozel defter divit kalem seti)"
+offer = "one box: 160 page journal with the buyer's name on the cover, feather pen, ink, stand. A gift that needs no second item"
+model = "cod_stock"
+wholesale_local = 475.0
+wholesale_note = "per set with the name on it, page shows a VAT amount of 0.00 and no VAT rate, no order under 2,500 TRY for the whole shop"
+wholesale_url = "https://www.toptanhediyelikciniz.com/urunler/toptan-kutulu-kisiye-ozel-defter-divit-kalem-seti-9363/"
+retail_low_local = 1734.37
+retail_mid_local = 2659.56
+retail_urls = ["https://www.trendyol.com/ciyu-ticaret/sevgiliye-ozel-nostaljik-tuylu-kalem-ve-defter-hediye-seti-p-1235284489", "https://www.trendyol.com/mirazzo-gift-shop/vintage-hokka-divit-kalem-ve-muhur-seti-tuylu-kaligrafi-kalemi-hediyelik-kirmizi-alk6462-p-1224846532"]
+price_basis = "seen"
+sellers_seen = 2
+currency = "TRY"
+papers = "none found with legal --goods; cover called leather without saying real or imitation, so never write real leather"
+difference = "name and date on the cover, choice of three covers, first page filled in by you"
+kill = "the wholesaler needs more than 3 days to put a name on, or two live sellers show the same box under 1,100 TRY"
+read = 2026-12-30
+notes = "Share 0.33 of the lowest shop price before tax. Both retail prices were read in the lists of similar goods on the pages named in retail_urls, not on their own pages. The nearest cheaper thing is a calligraphy course set with a notebook at 1,102.34 TRY; against that the share is 0.52 and the product fails. A buyer who puts a plain journal (349) and a plain quill (489.90) together pays 839. So the name and the box carry the price. Personalised goods cannot go back to stock: count returns and refused parcels as a full loss."
+
+[[candidate]]
+id = "tr.cand.flower-wall-panels"
+market = "TR"
+name = "artificial flower wall panels, 12 pieces of 25 x 25 cm (yapay cicekli duvar paneli)"
+offer = "set of 12 panels, 0.75 square metre, for a photo corner, a salon wall or an engagement at home. Buyers of a wall need 2 or 4 sets"
+model = "cod_stock"
+wholesale_local = 300.0
+wholesale_note = "12 x 25.00 TRY, price in a full carton of 300 (7,500 TRY), order minimum 15,000 TRY, VAT not said"
+wholesale_url = "https://enfaithalat.com/urun/ra-613-yapay-cicekli-duvar-paneli"
+retail_low_local = 1125.0
+retail_mid_local = 1125.0
+retail_urls = ["https://www.trendyol.com/mutlu-adim/40x60cm-cicek-panosu-panel-0-24m2-ortanca-cicekli-p-684471396", "https://www.trendyol.com/yapay-cicek-deposu/yapay-lux-duvar-cicegi-ortanca-ve-gul-zemin-kaplama-duvari-40x60-cm-pudra-pembe-p-32700215"]
+price_basis = "guess: three panels of another size with the same area added up, no shop asks it"
+sellers_seen = 2
+currency = "TRY"
+papers = "none found with legal --goods"
+difference = "sold by the finished wall (1, 2 or 4 square metres) with the number of panels counted for the buyer, fixing strips in the box, video of a wall going up in ten minutes"
+kill = "the sample is a thin green mat with a few flowers, or a set of 12 needs more than a 5 desi parcel"
+read = 2026-12-30
+notes = "Share 0.32 of the lowest shop price before tax. Retail is by area: 3 panels of 40 x 60 cm (0.72 square metre) at 375 TRY each, from 2 sellers (375 three times, 999 once). No shop price for the 25 x 25 cm size could be read, and green panels without flowers may be far cheaper. Material, colour and weight are not on the wholesale page: order one carton only after a sample. Wedding and engagement season is spring and summer (know-how)."
+
+[[candidate]]
+id = "tr.cand.first-home-box"
+market = "TR"
+name = "first home kitchen box of 5 small helpers"
+offer = "one box: wooden paper towel stand, drying mat 35 x 50 cm, folding stove splash guard, 6 metal spoon straws, double sided lint remover. A cheap present for a new flat or a student"
+model = "marketplace_local"
+wholesale_local = 190.0
+wholesale_note = "20 + 60 + 40 + 55 + 15 TRY, each in a full carton (110, 100, 100, 200, 500 pieces: 30,700 TRY for one carton of each), order minimum 15,000 TRY, VAT not said"
+wholesale_url = "https://enfaithalat.com/katalog"
+retail_low_local = 736.9
+retail_mid_local = 925.47
+retail_urls = ["https://www.trendyol.com/montetoys/ahsap-kagit-havluluk-rulo-havlu-standi-p-988833580", "https://www.trendyol.com/beyzana/bulasik-kurutma-mati-super-su-emici-tezgah-ustu-bulasiklik-mikrofiber-paspas-p-791301719", "https://www.trendyol.com/kiesa/ocak-arkasi-yag-sicrama-onleyici-aluminyum-koruyucu-katlanir-yag-sicratmaz-folyo-84-x-32-5-cm-p-1056421563", "https://www.trendyol.com/enfa/kasikli-pipet-seti-6-li-paslanmaz-celik-metalik-renk-p-674904420", "https://www.trendyol.com/single/cift-tarafli-tiftik-ve-tuy-toplayici-pratik-ve-etkili-temizlik-1-adet-p-1211770753"]
+price_basis = "guess: the lowest prices of the five parts added up, a ceiling, no shop asks it"
+sellers_seen = 30
+currency = "TRY"
+papers = "food contact for the straws: this repo has no rule for TR, ask first or leave them out"
+difference = "nobody sells this set, so no one can be cheaper on the same picture; one box, one card, one video"
+kill = "a test listing at 740 TRY gets no order after 100 clicks: people may not pay the sum of the parts"
+read = 2026-12-30
+notes = "Share 0.31 of the lowest shop price before tax. Retail = sum of the lowest prices of the five parts (149 + 149 + 112 + 197 + 129.90) and sum of their middles. This is the ceiling, not a price anyone pays today. The straws and the lint remover prices come from the repo facts tr.retail.spoon_straws.trendyol and tr.retail.lint_remover.trendyol, read the same day; the other three were read for this file. The towel stand is described as a figure in red and green wood, so it may be a Christmas item: look first. The parts alone are too cheap to carry a parcel."
+
+[[candidate]]
+id = "us.cand.drawn-pet-portrait"
+market = "US"
+name = "hand drawn pet portrait as a print, with the file"
+offer = "your own drawing from the buyer's photo, name under it, printed 8 x 10 inch and sent, file by mail the same day"
+model = "print_on_demand"
+wholesale_local = 10.49
+wholesale_note = "Printful matte poster 8 x 10 inch 5.50 USD (repo fact printful.poster.8x10.base) plus 4.99 USD US shipping for the first one; next one 5.90. No tax. Your drawing time is not in it"
+wholesale_url = "https://www.printful.com/shipping"
+retail_low_local = 45.0
+retail_mid_local = 45.0
+retail_urls = ["https://socialprintstudio.com/products/pet-portrait", "https://www.ebay.de/itm/404775232019"]
+price_basis = "seen"
+sellers_seen = 2
+currency = "USD"
+papers = "none for a paper print that this repo knows; Etsy wants the production partner named (know-how)"
+difference = "your own drawing hand and one clear style, proof by mail within a day, second print for the grandparents at 5.90 USD cost"
+kill = "a portrait takes you more than 45 minutes, or ten finished samples for friends' pets bring no paid order in 30 days on Etsy"
+read = 2026-12-30
+notes = "Share 0.23 of the lowest shop price before tax. Order 45.00 USD. 45 USD is the starting price of one shop, read as a stored copy; the second offer is a British canvas at 50.35 GBP whose listing has ended. Automatic photo canvases cost 19.79 USD (Chewy, out of stock), so sell the drawing, not the print. The repo floor for print on demand in the US is 81 USD with paid ads: only free Etsy search or own followers can carry this. AI pictures need to be said on Etsy, check the policy."
+
+[[candidate]]
+id = "us.cand.arabic-letters-file"
+market = "US"
+name = "Arabic alphabet learning bundle as printable files"
+offer = "80 to 120 pages: tracing, joining letters, first words, answer sheets. Bought by parents who teach at home and by weekend schools"
+model = "digital"
+wholesale_local = 0.0
+wholesale_note = "own file: no cost per piece. Shop and payment fees come on top"
+wholesale_url = "https://www.teachshare.com/browse/arabic/worksheets/10-to-20"
+retail_low_local = 18.96
+retail_mid_local = 18.96
+retail_urls = ["https://www.teachshare.com/browse/arabic/worksheets/10-to-20", "https://payhip.com/b/DlMxr"]
+price_basis = "seen"
+sellers_seen = 2
+currency = "USD"
+papers = "none for a file that this repo knows"
+difference = "written by a native speaker: right letter joining, sound files, a plan of 10 weeks, a licence for a whole class at a higher price"
+kill = "under 5 sales in 60 days with 10 listings on two teacher marketplaces"
+read = 2026-12-30
+notes = "Share 0.0 of the lowest shop price before tax. Order 18.96 USD. The wholesale page is also the price page because a file has no supplier. 18.96 USD is one bundle of 121 pages, struck price 27.93, stored copy. A smaller tracing file sells for 119 Indian rupees on Payhip and has no review. The repo floor for files in the US with paid ads is 67 USD, so no ads. Do not print it: a printed 74 page workbook sells at 9.99 USD while one copy costs 12.92 to print and send."
+
+[[candidate]]
+id = "us.cand.ramadan-class-pack"
+market = "US"
+name = "Ramadan and Eid classroom activity pack as printable files"
+offer = "100 or more activities in one file for class or family"
+model = "digital"
+wholesale_local = 0.0
+wholesale_note = "own file: no cost per piece. Shop and payment fees come on top"
+wholesale_url = "https://www.teachshare.com/browse/arabic/worksheets/10-to-20"
+retail_low_local = 6.99
+retail_mid_local = 10.0
+retail_urls = ["https://www.teachshare.com/browse/arabic/worksheets/10-to-20", "https://www.etsy.com/listing/4614828387"]
+price_basis = "seen"
+sellers_seen = 2
+currency = "USD"
+papers = "none for a file that this repo knows"
+difference = "made for one school year and one reading level, Arabic and English side by side"
+kill = "not online by the middle of January, or no sale in the first two weeks"
+read = 2026-12-30
+notes = "Share 0.0 of the lowest shop price before tax. Order 6.99 USD. Two offers: 13.00 USD (120 activities) and 6.99 USD (5 planners, shop one month old, 7 sales). Middle is the mean of the two. Ramadan 2027 starts around 8 February (know-how, check the date), so there are about five weeks. Small money: a first listing to learn with, not a shop."
+
+[[candidate]]
+id = "de.cand.euer-excel-bundle"
+market = "DE"
+name = "Excel bundle for very small businesses: income and expense sheet, invoice, cash book (EUER Vorlage Kleinunternehmer)"
+offer = "3 Excel files with instructions in plain German"
+model = "digital"
+wholesale_local = 0.0
+wholesale_note = "own file: no cost per piece. Shop and payment fees come on top"
+wholesale_url = "https://www.etsy.com/de/listing/4525552253"
+retail_low_local = 24.8
+retail_mid_local = 24.8
+retail_urls = ["https://www.etsy.com/de/listing/4525552253"]
+price_basis = "seen"
+sellers_seen = 1
+currency = "EUR"
+papers = "none for a file that this repo knows; say on the page that it is no tax advice and no certified bookkeeping software"
+difference = "one trade per version (hairdresser, food truck, translator), formulas that check the yearly limits, updates each January"
+kill = "you cannot get a German speaker to check the words, or a tax office term is wrong"
+read = 2026-12-30
+notes = "Share 0.0 of the lowest shop price before tax. Order 26.98 USD. 24.80 EUR is the bundle of 3 of one shop that has made 1 sale in 6 months: the price is asked, not proven. The single sheet asks 12.00, invoice and cash book 6.40 each. January is the season (know-how). Repo floor for files in DE with paid ads is 38 USD, about 35 EUR: no ads."
+
+[[rejected]]
+id = "eg.rej.digital-kitchen-scale-10-kg"
+name = "Digital kitchen scale 10 kg"
+market = "EG"
+wholesale_local = 93.5
+retail_low_local = 144.0
+currency = "EGP"
+why = "Goods 0.74 of the lowest shop price before tax. 29 offers from 144 to 500."
+urls = ["https://egygomla.com/products?group=housewares", "https://www.jumia.com.eg/slp/kitchen-scale_"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.cotton-bed-sheet-set-4"
+name = "Cotton bed sheet set 4 pieces, large"
+market = "EG"
+wholesale_local = 710.0
+retail_low_local = 600.0
+currency = "EGP"
+why = "Goods 1.35 of the lowest shop price before tax. One piece minimum at the board, yet Jumia sells such sets at 600 to 719: retail is under wholesale."
+urls = ["https://egygomla.com/products?group=home-textiles", "https://www.jumia.com.eg/ar/slp/%D8%B7%D9%82%D9%85-%D9%85%D9%84%D8%A7%D8%A1%D8%A7%D8%AA-%D8%B3%D8%B1%D9%8A%D8%B1-%D9%82%D8%B7%D9%86%D9%8A%D8%A9-%D9%85%D9%83%D9%88%D9%86-%D9%85%D9%86-4-%D9%82%D8%B7%D8%B9"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.sofa-cover-set-jumbo-4"
+name = "Sofa cover set jumbo 4 pieces"
+market = "EG"
+wholesale_local = 1590.0
+retail_low_local = 1300.0
+currency = "EGP"
+why = "Goods 1.39 of the lowest shop price before tax. Sets of 4 at 1,300 to 2,000 on Jumia."
+urls = ["https://egygomla.com/products?group=home-textiles", "https://www.jumia.com.eg/ar/mlp-sofa-cover/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.kitchen-oil-proof-sticker-roll"
+name = "Kitchen oil proof sticker roll"
+market = "EG"
+wholesale_local = 134.2
+retail_low_local = 105.0
+currency = "EGP"
+why = "Goods 1.46 of the lowest shop price before tax. 60 x 300 cm at 105 and 60 x 500 cm at 121 in shops; roll size not on the wholesale page."
+urls = ["https://egygomla.com/p/rol-astikr-almtbkh-wrk-lask-dd-almia-waldhon-shkl-fakha", "https://www.jumia.com.eg/slp/oil-resistant-kitchen-sticker"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.drawer-and-shelf-liner-roll"
+name = "Drawer and shelf liner roll"
+market = "EG"
+wholesale_local = 86.9
+retail_low_local = 90.0
+currency = "EGP"
+why = "Goods 1.10 of the lowest shop price before tax. Roll size not on the wholesale page. Reopen if it is 10 m: those sell at 245 to 370."
+urls = ["https://egygomla.com/p/rol-mfrsh-adrag-wrfof-mshma", "https://www.jumia.com.eg/shelf-liners/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.couple-bathrobe-set"
+name = "Couple bathrobe set"
+market = "EG"
+wholesale_local = 1110.0
+retail_low_local = 1460.0
+currency = "EGP"
+why = "Goods 0.87 of the lowest shop price before tax. Shop price is two single robes at the lowest 730 each; well known robes cost 1,430."
+urls = ["https://egygomla.com/products?group=home-textiles", "https://www.jumia.com.eg/ar/mlp-towel-bathrobe/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.soap-dispenser-with-sponge-holder"
+name = "Soap dispenser with sponge holder"
+market = "EG"
+wholesale_local = 96.8
+retail_low_local = 87.98
+currency = "EGP"
+why = "Goods 1.25 of the lowest shop price before tax. Shops sell it under the wholesale price."
+urls = ["https://egygomla.com/products?group=housewares", "https://www.jumia.com.eg/ar/mlp-k-soap-dispenser/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.triangle-mop-360-degrees"
+name = "Triangle mop 360 degrees"
+market = "EG"
+wholesale_local = 85.8
+retail_low_local = 99.0
+currency = "EGP"
+why = "Goods 0.99 of the lowest shop price before tax. 17 mops on the page, many under 200."
+urls = ["https://egygomla.com/products?group=housewares", "https://www.jumia.com.eg/ar/slp/%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%AA%D9%86%D8%B8%D9%8A%D9%81-%D9%85%D8%AB%D9%84%D8%AB%D9%8A%D8%A9"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.handheld-steam-cleaner"
+name = "Handheld steam cleaner"
+market = "EG"
+wholesale_local = 561.0
+retail_low_local = 710.0
+currency = "EGP"
+why = "Goods 0.90 of the lowest shop price before tax. 15 offers, middle 1,400. Reopen if the sample equals the 1,400 models."
+urls = ["https://egygomla.com/products?group=electrical", "https://www.jumia.com.eg/ar/steam-cleaners-steam-mops-accessories/generic/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.accordion-wall-drying-rack"
+name = "Accordion wall drying rack"
+market = "EG"
+wholesale_local = 480.0
+retail_low_local = 490.0
+currency = "EGP"
+why = "Goods 1.12 of the lowest shop price before tax. Nearest is a folding wall rack with 47 reviews at 490; steel ones 700 to 1,795. Shop page copy of 13 October 2026."
+urls = ["https://egygomla.com/products?group=housewares", "https://www.jumia.com.eg/slp/wall-mounted-foldable-aluminum-alloy-clothes-drying-rack"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.oval-tempered-glass-oven-tray"
+name = "Oval tempered glass oven tray set, 3 pieces"
+market = "EG"
+wholesale_local = 725.0
+retail_low_local = 1600.0
+currency = "EGP"
+why = "Goods 0.52 of the lowest shop price before tax. Near miss. Reopen at 630 or less; heavy and it breaks."
+urls = ["https://egygomla.com/products?group=housewares", "https://www.jumia.com.eg/ar/slp/%D8%B7%D9%82%D9%85-%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D8%B2%D8%AC%D8%A7%D8%AC%D9%8A%D8%A9-%D9%85%D9%83%D9%88%D9%86-%D9%85%D9%86-3-%D9%82%D8%B7%D8%B9"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.cotton-coverlet-240-x-220"
+name = "Cotton coverlet 240 x 220, one piece"
+market = "EG"
+wholesale_local = 385.0
+retail_low_local = 850.0
+currency = "EGP"
+why = "Goods 0.52 of the lowest shop price before tax. Near miss. Reopen at 335, or if the sample equals the coverlets at 1,071 and more; a minimum of one piece makes that a cheap test."
+urls = ["https://egygomla.com/products?group=home-textiles", "https://www.jumia.com.eg/ar/slp/%D9%83%D9%88%D9%81%D8%B1%D8%AA%D9%87-%D8%B3%D8%B1%D9%8A%D8%B1-%D9%82%D8%B7%D9%86"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.women-winter-pajama-set"
+name = "Women winter pajama set"
+market = "EG"
+wholesale_local = 525.0
+retail_low_local = 470.0
+currency = "EGP"
+why = "Goods 1.27 of the lowest shop price before tax. 39 sets, middle 1,054, but plain ones cost less than wholesale."
+urls = ["https://egygomla.com/products?group=fashion&category=womens-clothing", "https://www.jumia.com.eg/ar/mlp-women-winter-pajamas/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.women-bag-with-two-handles"
+name = "Women bag with two handles 23 x 33 cm"
+market = "EG"
+wholesale_local = 110.0
+retail_low_local = 199.0
+currency = "EGP"
+why = "Goods 0.63 of the lowest shop price before tax. 0.42 against the next offers at 299; the 199 one has a rating of 1. Reopen after a sample."
+urls = ["https://egygomla.com/products?group=fashion&category=footwear-bags", "https://www.jumia.com.eg/ar/womens-shoulder-bags/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.velvet-reception-abaya"
+name = "Velvet reception abaya"
+market = "EG"
+wholesale_local = 350.0
+retail_low_local = 599.0
+currency = "EGP"
+why = "Goods 0.67 of the lowest shop price before tax. No velvet one on the shop page: plain cotton from 599, chiffon sets 1,741 to 2,642. Reopen when three velvet offers over 900 are found; minimum is one piece."
+urls = ["https://egygomla.com/p/abaih-astkbal-haidi-mstord-kod-27793", "https://www.jumia.com.eg/ar/slp/%D8%B9%D8%A8%D8%A7%D8%A1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.men-melton-tracksuit-lined"
+name = "Men melton tracksuit, lined"
+market = "EG"
+wholesale_local = 350.0
+retail_low_local = 659.0
+currency = "EGP"
+why = "Goods 0.61 of the lowest shop price before tax. Middle of 28 offers 899: 0.44 there. Sizes bring returns."
+urls = ["https://egygomla.com/", "https://www.jumia.com.eg/ar/slp/%D8%A8%D8%AF%D9%84%D8%A9-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D9%85%D9%86-%D9%85%D9%8A%D9%84%D8%AA%D9%88%D9%86"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.travel-hand-bag-with-two"
+name = "Travel hand bag with two zips"
+market = "EG"
+wholesale_local = 148.5
+retail_low_local = 199.0
+currency = "EGP"
+why = "Goods 0.85 of the lowest shop price before tax. 22 offers, folding ones at 199 and 200."
+urls = ["https://egygomla.com/p/shnta-sfr-hand-bag-2-sosta", "https://www.jumia.com.eg/slp/collapsible-duffel-bag-personal-item"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.velvet-prayer-rug"
+name = "Velvet prayer rug"
+market = "EG"
+wholesale_local = 145.0
+retail_low_local = 287.0
+currency = "EGP"
+why = "Goods 0.58 of the lowest shop price before tax. Sets of 2 at 424 make it worse."
+urls = ["https://egygomla.com/products?group=home-textiles", "https://www.jumia.com.eg/ar/slp/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%B3%D8%AC%D8%A7%D8%AF%D8%AA%D9%8A%D9%86-%D8%B5%D9%84%D8%A7%D8%A9"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.trolley-bag-set-3-pieces"
+name = "Trolley bag set, 3 pieces"
+market = "EG"
+wholesale_local = 2960.0
+retail_low_local = 3150.0
+currency = "EGP"
+why = "Goods 1.07 of the lowest shop price before tax. 11 sets on the page, middle 3,999."
+urls = ["https://egygomla.com/products?group=fashion&category=footwear-bags", "https://www.jumia.com.eg/ar/luggage-sets/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.window-screen-repair-tape"
+name = "Window screen repair tape"
+market = "EG"
+wholesale_local = 17.6
+retail_low_local = 32.89
+currency = "EGP"
+why = "Goods 0.61 of the lowest shop price before tax. The cheap one has 82 reviews. Shop page copy of 13 October 2026."
+urls = ["https://egygomla.com/products?group=building", "https://www.jumia.com.eg/mlp-window-net/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.folding-aluminium-laptop-stand"
+name = "Folding aluminium laptop stand"
+market = "EG"
+wholesale_local = 68.2
+retail_low_local = 147.0
+currency = "EGP"
+why = "Goods 0.53 of the lowest shop price before tax. Next aluminium one costs 400, few offers. Reopen at 58."
+urls = ["https://egygomla.com/products?group=electrical", "https://www.jumia.com.eg/slp/laptop-stand-creative-folding-storage-bracket-aluminum-alloy-silver"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.mini-nail-gun-with-nails"
+name = "Mini nail gun with nails"
+market = "EG"
+wholesale_local = 187.0
+retail_low_local = 699.0
+currency = "EGP"
+why = "Goods 0.30 of the lowest shop price before tax. The price would pass, but the page does not say whether the nails hold a powder charge, which would make them explosive goods. Reopen only with proof that it is a hammer type."
+urls = ["https://egygomla.com/p/msds-msamir-mini-mini-nail-gun", "https://www.jumia.com.eg/nailers-staplers/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.microfibre-cloths-pack-of-3"
+name = "Microfibre cloths, pack of 3"
+market = "EG"
+wholesale_local = 37.4
+retail_low_local = 70.0
+currency = "EGP"
+why = "Goods 0.61 of the lowest shop price before tax. 20 small cloths sell at 100."
+urls = ["https://egygomla.com/products?group=home-textiles", "https://www.jumia.com.eg/slp/microfiber-cleaning-towels-3-pieces"]
+read = 2026-12-30
+
+[[rejected]]
+id = "eg.rej.multi-cable-kit-in-a"
+name = "Multi cable kit in a box"
+market = "EG"
+wholesale_local = 37.4
+retail_low_local = 85.0
+currency = "EGP"
+why = "Goods 0.50 of the lowest shop price before tax. The repo fact (158, one sold out listing) is too high: two offers at 85."
+urls = ["https://egygomla.com/products?group=electrical", "https://www.jumia.com.eg/slp/multifunctional-data-cable-storage-box"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.hard-pet-carrier-44-x"
+name = "Hard pet carrier 44 x 31 x 27 cm"
+market = "SA"
+wholesale_local = 20.9
+retail_low_local = 43.45
+currency = "SAR"
+why = "Goods 0.55 of the lowest shop price before tax. Nearly the same size sells at 63.25 in another shop (0.38). Minimum 70."
+urls = ["https://wholesalesacenter.com/wholesale/pets", "https://funnypets.sa/en/categories/1352215/cat-carriers", "https://homeutensils.com.sa/products/%D9%82%D9%81%D8%B5-%D8%AA%D9%86%D9%82%D9%84-%D9%84%D9%84%D9%82%D8%B7%D8%B7-%D9%88%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D9%85%D9%86-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.folding-plastic-cabinet-5-levels"
+name = "Folding plastic cabinet, 5 levels, 60 cm wide"
+market = "SA"
+wholesale_local = 151.7
+retail_low_local = 169.53
+currency = "SAR"
+why = "Goods 1.03 of the lowest shop price before tax. Retail on noon is almost wholesale (stored copy of 22 December)."
+urls = ["https://wholesalesacenter.com/wholesale/furniture", "https://www.noon.com/saudi-ar/5-tier-foldable-plastic-storage-cabinet-with-flip-doors-and-wheels-60cm-wide-stackable-collapsible-organizer-bins-for-clothes-toys-office-supplies/Z92C438C40B91306EAA3EZ/p/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.car-cover-xl"
+name = "Car cover XL"
+market = "SA"
+wholesale_local = 25.4
+retail_low_local = 61.16
+currency = "SAR"
+why = "Goods 0.48 of the lowest shop price before tax. Near miss; a minimum of 70 in one size is the bigger risk."
+urls = ["https://wholesalesacenter.com/wholesale/auto", "https://www.noon.com/saudi-ar/waterproof-car-cover-xl/N44018027A/p/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.rechargeable-incense-burner-14-x"
+name = "Rechargeable incense burner, 14 x 7 cm, gift box"
+market = "SA"
+wholesale_local = 23.6
+retail_low_local = 40.0
+currency = "SAR"
+why = "Goods 0.68 of the lowest shop price before tax. noon sells the same size at 49 (0.55); electrics and battery papers on top. Reopen at 15."
+urls = ["https://wholesalesacenter.com/wholesale/decor", "https://www.kanbkam.com/sa/ar/rechargeable-electric-bukhoorusb-portable-mini-incense-burnerincense-holder-aroma-diffuser-for-car-home-gift-Z88AA1755046B342CFD41Z", "https://www.noon.com/saudi-ar/arabian-electronic-aromatherapy-incense-burner-for-home-car-rechargeable-usb-type-c-portable-electric-incense-burner-14x7x7cm/Z4ECCD3E4E58AAB728A19Z/p/"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.gravity-pet-waterer-38-l"
+name = "Gravity pet waterer 3.8 L"
+market = "SA"
+wholesale_local = 24.7
+retail_low_local = 59.0
+currency = "SAR"
+why = "Goods 0.48 of the lowest shop price before tax. Near miss; together with a feeder it gets worse, because sets of 2 sell at 89.99."
+urls = ["https://wholesalesacenter.com/wholesale/pets", "https://supermarket.kanbkam.com/sa/ar/halamodo-automatic-cat-feeder-automatic-dog-water-dispenser-38l-double-bowl-design-for-cats-or-small-pets-blue-feeder-B094VL5L3M"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.cooler-box-set-7-and"
+name = "Cooler box set 7 and 22 L"
+market = "SA"
+wholesale_local = 94.9
+retail_low_local = 109.97
+currency = "SAR"
+why = "Goods 0.99 of the lowest shop price before tax. Shop price is for a branded 22 L box alone."
+urls = ["https://wholesalesacenter.com/wholesale/sports", "https://www.kanbkam.com/sa/ar/fresh-refrigerator-suitable-for-trips-22l-litersbluefr0071-B08575NHKC"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.hand-cart-cheapest-of-four"
+name = "Hand cart, cheapest of four"
+market = "SA"
+wholesale_local = 64.4
+retail_low_local = 139.0
+currency = "SAR"
+why = "Goods 0.53 of the lowest shop price before tax. Compared with a branded 90 kg cart in a chain shop; the load of the wholesale one was not seen."
+urls = ["https://wholesalesacenter.com/wholesale/tools", "https://www.saco.sa/category/moving/stanley/cargo/transport-trolleys-c-866"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.trampoline-12-m-with-net"
+name = "Trampoline 1.2 m with net"
+market = "SA"
+wholesale_local = 88.4
+retail_low_local = 140.0
+currency = "SAR"
+why = "Goods 0.73 of the lowest shop price before tax. Child product: Gulf type certificate and G mark needed [F:gcc.gmark.toys]. The size of the shop one is not shown."
+urls = ["https://wholesalesacenter.com/wholesale/sports", "https://www.kanbkam.com/sa/ar/trampoline-N12901837A"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.picnic-mat-largest-of-three"
+name = "Picnic mat, largest of three"
+market = "SA"
+wholesale_local = 41.2
+retail_low_local = 95.0
+currency = "SAR"
+why = "Goods 0.50 of the lowest shop price before tax. Against a mat of 200 x 200 cm; the size of the wholesale one was not seen, and 150 x 200 cm sells at 59.86."
+urls = ["https://wholesalesacenter.com/wholesale/sports", "https://www.noon.com/saudi-ar/camping-mat-200-200-cm/Z4CF0FCCB1D57C962BF62Z/p/", "https://www.kanbkam.com/sa/ar/2m2m-extra-large-picnic-blanket-3layer-thickening-waterproof-camping-blanket-sandproof-picnic-blanket-for-beach-washable-wearresistant-soft-and-comfortable-Z21D8ED043605FE518ABAZ"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.car-mat-set-4-pieces"
+name = "Car mat set, 4 pieces"
+market = "SA"
+wholesale_local = 24.4
+retail_low_local = 42.0
+currency = "SAR"
+why = "Goods 0.67 of the lowest shop price before tax. Sets of 5 at 42 to 59.50."
+urls = ["https://wholesalesacenter.com/wholesale/auto", "https://www.kanbkam.com/sa/ar/5piece-car-floor-mat-set-N40157320A"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.jump-starter-in-a-case"
+name = "Jump starter in a case, 6,000 mAh"
+market = "SA"
+wholesale_local = 62.7
+retail_low_local = 154.3
+currency = "SAR"
+why = "Goods 0.47 of the lowest shop price before tax. Near miss, and the biggest order seen in the Gulf. Lithium battery and SABER papers, 4,389 SAR for the minimum lot. Reopen at 60 with papers."
+urls = ["https://wholesalesacenter.com/wholesale/auto", "https://www.kanbkam.com/sa/ar/tawa-mini-portable-car-jump-starter-1200000-mah-emergency-multifunction-usb-power-bank-battery-charger-jump-starter-Z5163E955A666887D5DB2Z"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.booster-cable-800-a-22"
+name = "Booster cable 800 A, 2.2 m"
+market = "SA"
+wholesale_local = 18.0
+retail_low_local = 24.9
+currency = "SAR"
+why = "Goods 0.83 of the lowest shop price before tax. Offers at 24.90 to 139, most without a stated current."
+urls = ["https://wholesalesacenter.com/wholesale/auto", "https://www.kanbkam.com/sa/ar/car-battery-booster-cable-Z5AC7ED21B0AA928F201EZ"]
+read = 2026-12-30
+
+[[rejected]]
+id = "sa.rej.car-sunshade-set-5-pieces"
+name = "Car sunshade set, 5 pieces (2 pairs for the sides, 1 rear)"
+market = "SA"
+wholesale_local = 22.53
+retail_low_local = 34.99
+currency = "SAR"
+why = "Goods 0.74 of the lowest shop price before tax. Sum of three lots (5 + 5.88 + 11.65), each with a minimum of 100."
+urls = ["https://wholesalesacenter.com/wholesale/auto", "https://www.kanbkam.com/sa/ar/5-pcsset-auto-sun-visor-uv-protection-car-sun-shield-shade-car-window-curtains-sunshade-car-styling-coversblack-color-cvr0147-B0839Q3V15"]
+read = 2026-12-30
+
+[[rejected]]
+id = "ae.rej.tow-rope-4-m"
+name = "Tow rope 4 m"
+market = "AE"
+wholesale_local = 33.2
+retail_low_local = 22.16
+currency = "AED"
+why = "Goods 1.50 of the lowest shop price before tax. The wholesaler's price at 12 pieces is above retail; both with VAT."
+urls = ["https://caraccessoriesdubai.com/c/car-car-tools-emergency", "https://www.kanbkam.com/ae/en/car-towing-rope-5-ton-with-safety-hooks-vehicle-recovery-rope-for-hauling-with-4-meter-length-ZA5497A90A1C8B82D919DZ"]
+read = 2026-12-30
+
+[[rejected]]
+id = "ae.rej.kinetic-tow-rope-6-m"
+name = "Kinetic tow rope 6 m, 13.2 ton"
+market = "AE"
+wholesale_local = 433.2
+retail_low_local = 319.0
+currency = "AED"
+why = "Goods 1.36 of the lowest shop price before tax. Wholesale above retail, both with VAT."
+urls = ["https://caraccessoriesdubai.com/c/car-car-tools-emergency", "https://www.kanbkam.com/ae/en/car-towing-rope-5-ton-with-safety-hooks-vehicle-recovery-rope-for-hauling-with-4-meter-length-ZA5497A90A1C8B82D919DZ"]
+read = 2026-12-30
+
+[[rejected]]
+id = "ae.rej.booster-cables-500-a"
+name = "Booster cables 500 A"
+market = "AE"
+wholesale_local = 99.6
+retail_low_local = 66.4
+currency = "AED"
+why = "Goods 1.50 of the lowest shop price before tax. Wholesale above retail (500 A, 3 m), both with VAT."
+urls = ["https://caraccessoriesdubai.com/c/car-car-tools-emergency", "https://www.kanbkam.com/ae/en/jump-start-car-battery-booster-cable-N30032100A"]
+read = 2026-12-30
+
+[[rejected]]
+id = "ae.rej.portable-jump-starter"
+name = "Portable jump starter"
+market = "AE"
+wholesale_local = 221.0
+retail_low_local = 105.0
+currency = "AED"
+why = "Goods 2.10 of the lowest shop price before tax. Wholesale above retail, both with VAT; the wholesale one also charges phones without a cable."
+urls = ["https://caraccessoriesdubai.com/c/car-car-tools-emergency", "https://www.kanbkam.com/ae/en/jump-start-car-battery-booster-cable-N30032100A"]
+read = 2026-12-30
+
+[[rejected]]
+id = "ae.rej.umbrella-sunshade-for-the-windscreen"
+name = "Umbrella sunshade for the windscreen"
+market = "AE"
+wholesale_local = 39.7
+retail_low_local = 39.95
+currency = "AED"
+why = "Goods 0.99 of the lowest shop price before tax. Same price as retail, both with VAT. Shop page copy of 28 December."
+urls = ["https://caraccessoriesdubai.com/c/car-car-interior-accessories", "https://www.kanbkam.com/ae/en/foldable-car-sunshade-N48696355A"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.4-cushion-covers-and-1"
+name = "4 cushion covers and 1 runner, printed set"
+market = "TR"
+wholesale_local = 328.69
+retail_low_local = 624.9
+currency = "TRY"
+why = "6.45 USD before VAT, at 50.96 TRY. Share 0.58 of the lowest offer before 10% VAT. FIRST ONE TO REOPEN: only 1 of the 6 five piece sets read is that cheap, the other 5 cost 1,263 to 1,296 TRY (share 0.28 to 0.29). The maker forbids its own designs on marketplaces but prints yours; the price for own prints is not on the page: ask"
+urls = ["https://realhomestoptan.com/urun/realhomes-41-ozel-tasarim-dijital-baskili-runner-kirlent-kilifi-seti-30/", "https://www.trendyol.com/jungle/bahar-yaz-kirlent-set-botanik-cicek-lavanta-desenli-mor-lila-4-lu-kirlent-kilifi-ve-runner-set-takim-p-692075347"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.womens-winter-terry-socks-6"
+name = "women's winter terry socks, 6 pairs"
+market = "TR"
+wholesale_local = 143.0
+retail_low_local = 299.99
+currency = "TRY"
+why = "0.48 before tax on both sides (260 TRY a dozen before VAT, 10 dozen of one kind). Near miss; the middle of 6 pair packs is higher (549.90 seen), so a gift box could pass. Season ends in February"
+urls = ["https://www.corapfabrikasi.com/toptan-ucuz-bayan-corap", "https://www.trendyol.com/nettofit/6-li-kislik-kadin-yun-lu-uyku-corabi-soft-touch-p-66957090"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.womens-seamless-wool-socks-6"
+name = "women's seamless wool socks, 6 pairs"
+market = "TR"
+wholesale_local = 198.0
+retail_low_local = 398.08
+currency = "TRY"
+why = "0.50 before tax on both sides (360 TRY a dozen before VAT). Nine packs of the like at 398 to 500 TRY"
+urls = ["https://www.corapfabrikasi.com/toptan-ucuz-bayan-corap", "https://www.trendyol.com/nettofit/6-li-kislik-kadin-yun-lu-uyku-corabi-soft-touch-p-66957090"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.womens-grip-socks-for-pilates"
+name = "women's grip socks for pilates, 4 pairs"
+market = "TR"
+wholesale_local = 183.33
+retail_low_local = 228.0
+currency = "TRY"
+why = "one seller asks 114 TRY for 2 pairs, so 0.80. Middle offers are 225 to 285 TRY for 2 pairs and brands get 678 for 3: only a brand could carry it"
+urls = ["https://www.corapfabrikasi.com/toptan-ucuz-bayan-corap", "https://www.trendyol.com/busso/yoga-pilates-corabi-3-cift-kaydirmaz-tabanli-siyah-p-112608990", "https://www.akakce.com/corap/kadin-spor-corap.html"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.plain-low-cut-socks-10"
+name = "plain low cut socks, 10 pairs"
+market = "TR"
+wholesale_local = 128.33
+retail_low_local = 149.9
+currency = "TRY"
+why = "0.86. More than ten offers between 150 and 200 TRY for 10 pairs, no room at all"
+urls = ["https://www.corapfabrikasi.com/toptan-ucuz-erkek-corap", "https://www.trendyol.com/hankarayel/ekonomik-duz-corap-seti-10-cift-p-827612518"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.mens-stretch-boxers-12-pieces"
+name = "men's stretch boxers, 12 pieces (Menbox 1052)"
+market = "TR"
+wholesale_local = 631.62
+retail_low_local = 610.0
+currency = "TRY"
+why = "the so called wholesale price is ABOVE the shop price: Menbox itself sells 12 for 620 TRY on Trendyol"
+urls = ["https://www.toptanicgiyim.com/kategori/erkek-boxer-short", "https://www.trendyol.com/menbox/12-li-likrali-erkek-boxer-karisik-desen-p-332032139"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.hammam-cloths-80-x-175"
+name = "hammam cloths (pestemal) 80 x 175 cm, 10 pieces"
+market = "TR"
+wholesale_local = 660.0
+retail_low_local = 1023.0
+currency = "TRY"
+why = "0.65 with VAT on both sides; single ones start at 105.98 TRY"
+urls = ["https://www.oteltekstilcisi.com/index.php/urun/ekose-hamam-pestamali/", "https://www.trendyol.com/melis-home/10-adet-hamam-pestemali-80-x-175-gelin-hamami-kirmizi-klasik-p-58903596"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.hotel-bath-towels-70-x"
+name = "hotel bath towels 70 x 140 cm, 4 pieces"
+market = "TR"
+wholesale_local = 897.6
+retail_low_local = 599.0
+currency = "TRY"
+why = "wholesale is above retail: 4 towels of 80 x 150 cm sell for 599 TRY (weight of those not compared)"
+urls = ["https://www.oteltekstilcisi.com/index.php/urun-kategori/banyo-grubu/", "https://www.trendyol.com/melis-home/10-adet-hamam-pestemali-80-x-175-gelin-hamami-kirmizi-klasik-p-58903596"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.feather-dip-pen-set-without"
+name = "feather dip pen set without seal"
+market = "TR"
+wholesale_local = 250.0
+retail_low_local = 489.9
+currency = "TRY"
+why = "0.61 against the plain set at 489.90. The set WITH a seal passes, see tr.cand.quill-seal-set"
+urls = ["https://www.toptanhediyelikciniz.com/kategoriler/hediyelik-esya-1/", "https://www.trendyol.com/mirazzo-gift-shop/vintage-hokka-divit-kalem-ve-muhur-seti-tuylu-kaligrafi-kalemi-hediyelik-kirmizi-alk6462-p-1224846532"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.wooden-hourglass-15-minutes"
+name = "wooden hourglass, 15 minutes"
+market = "TR"
+wholesale_local = 300.0
+retail_low_local = 233.71
+currency = "TRY"
+why = "wholesale is above retail (models not proven the same)"
+urls = ["https://www.toptanhediyelikciniz.com/kategoriler/hediyelik-esya-1/", "https://www.trendyol.com/akyildiz-home-hediyelik/15-dakikalik-dekoratif-kum-saati-p-1166342540"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.pair-of-vintage-journals-with"
+name = "pair of vintage journals with tree of life clasp"
+market = "TR"
+wholesale_local = 260.0
+retail_low_local = 698.0
+currency = "TRY"
+why = "share 0.447 only just passes and the order does not: the repo's marketplace model leaves 0.55 USD per order before ads, a typical new seller pays 0.98. One seller has the same name word for word at 379.84 for one. A personalised wrap notebook costs 299. Good filler for the order minimum of the quill sets"
+urls = ["https://www.toptanhediyelikciniz.com/urunler/toptan-vintage-hayat-agaci-motifli-deri-kapakli-ajanda-yaprak-aks-9359/", "https://www.trendyol.com/mobgift/yaprak-tasarimli-retro-deri-defter-p-280723009"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.glass-chess-set"
+name = "glass chess set"
+market = "TR"
+wholesale_local = 715.0
+retail_low_local = 1011.5
+currency = "TRY"
+why = "0.71 with VAT on both sides. Twelve glass sets from 1,012 to 3,880 TRY: a cheaper source would make it interesting, order value is good"
+urls = ["https://www.toptanturkiye.com/kategori/toptan-masa-ve-salon-oyunlari", "https://www.trendyol.com/mobgift/cam-satranc-takimi-35x35-cm-p-699316819"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.singing-bowl-19-cm-metal"
+name = "singing bowl 19 cm, metal, printed"
+market = "TR"
+wholesale_local = 1512.0
+retail_low_local = 1905.59
+currency = "TRY"
+why = "0.79. Wholesale read on a stored copy of 26 October"
+urls = ["https://www.toptanturkiye.com/kategori/toptan-meditasyon-tibet-cani-canagi-singing-bowl", "https://www.trendyol.com/mia/3-renk-motifli-tibet-meditasyon-canagi-meditasyon-kasesi-singing-bowl-19-cm-cap-p-795406200"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.shaman-drum-30-cm"
+name = "shaman drum 30 cm"
+market = "TR"
+wholesale_local = 945.0
+retail_low_local = 2255.99
+currency = "TRY"
+why = "pair not proven: 0.42 with VAT on both sides, but the wholesale price is a stored copy of 26 October, its product page did not open and the shop drums are 37 cm and 45 cm. Worth one more look"
+urls = ["https://www.toptanturkiye.com/kategori/toptan-meditasyon-tibet-cani-canagi-singing-bowl", "https://www.trendyol.com/bademuzik/el-yapimi-saman-davulu-ozel-desenli-kilif-ve-tokmak-dahil-p-993402777"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.metal-wind-chime-with-blue"
+name = "metal wind chime with blue eye beads, 2 pieces"
+market = "TR"
+wholesale_local = 122.0
+retail_low_local = 560.0
+currency = "TRY"
+why = "pair not proven: 0.22 with VAT on both sides, but the wholesale price (61 TRY for 28 cm) is a stored copy of 26 October, its product page did not open and no shop chime of 28 cm was read. Worth one more look"
+urls = ["https://www.toptanturkiye.com/kategori/toptan-ruzgar-canlari", "https://www.trendyol.com/piramigo/feng-shui-metal-ruzgar-cani-p-331627953"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.wooden-foot-roller"
+name = "wooden foot roller"
+market = "TR"
+wholesale_local = 125.0
+retail_low_local = 199.0
+currency = "TRY"
+why = "0.75 before tax; 14 offers on one page"
+urls = ["https://www.toptananadolu.com/toptan-ahsap-urunler", "https://www.trendyol.com/woodbay/ahsap-silindirli-ayak-masaj-aleti-dogal-refleksoloji-masaj-rolleri-masaj-rulosu-p-1078607292"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.steel-thermos-500-ml-with"
+name = "steel thermos 500 ml with 3 cups, gift set"
+market = "TR"
+wholesale_local = 300.0
+retail_low_local = 638.9
+currency = "TRY"
+why = "0.56 before tax, and 638.90 already has the buyer's name on it"
+urls = ["https://www.toptananadolu.com/toptan-kamp-malzemeleri", "https://www.trendyol.com/megame/paslanmaz-celik-termos-mavi-renk-3-bardakli-termos-seti-canta-hediyeli-p-212581344"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.picnic-blanket-that-folds-into"
+name = "picnic blanket that folds into a bag"
+market = "TR"
+wholesale_local = 300.0
+retail_low_local = 455.0
+currency = "TRY"
+why = "0.73 before 10% tax, size of the wholesale one not said. Middle offer is 759 TRY: ask for the size in spring"
+urls = ["https://www.toptananadolu.com/toptan-kamp-malzemeleri", "https://www.trendyol.com/orcamp/piknik-ortusu-cantali-p-802271812"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.dish-drying-mats-3-pieces"
+name = "dish drying mats, 3 pieces"
+market = "TR"
+wholesale_local = 180.0
+retail_low_local = 349.9
+currency = "TRY"
+why = "0.62 before tax against a set of 3 in a bigger size"
+urls = ["https://enfaithalat.com/katalog", "https://www.trendyol.com/beyzana/bulasik-kurutma-mati-super-su-emici-tezgah-ustu-bulasiklik-mikrofiber-paspas-p-791301719"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.folding-stove-splash-guard-2"
+name = "folding stove splash guard, 2 pieces"
+market = "TR"
+wholesale_local = 80.0
+retail_low_local = 224.0
+currency = "TRY"
+why = "share 0.43 passes, the order does not: about 4 USD cannot pay a parcel. Use it inside a box"
+urls = ["https://enfaithalat.com/katalog", "https://www.trendyol.com/kiesa/ocak-arkasi-yag-sicrama-onleyici-aluminyum-koruyucu-katlanir-yag-sicratmaz-folyo-84-x-32-5-cm-p-1056421563"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.long-handled-bath-brush-2"
+name = "long handled bath brush, 2 pieces"
+market = "TR"
+wholesale_local = 90.0
+retail_low_local = 354.56
+currency = "TRY"
+why = "share 0.30 passes, the order does not: at 7 USD the repo's marketplace model earns nothing before ads. One shop price only"
+urls = ["https://enfaithalat.com/urun/enf-756a-cift-tarafli-uzun-sapli-banyo-fircasi", "https://www.trendyol.com/buffer/2-si-1-arada-cift-tarafli-uzun-sapli-fircali-banyo-vucut-sirt-fircasi-banyo-lifi-p-882297302"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.silicone-heel-socks-1-pair"
+name = "silicone heel socks, 1 pair"
+market = "TR"
+wholesale_local = 25.0
+retail_low_local = 49.9
+currency = "TRY"
+why = "0.60 before tax, and shops promise to heal cracked heels, which is a medical claim"
+urls = ["https://enfaithalat.com/katalog?kategori=temizlik", "https://www.trendyol.com/genel-markalar/silikon-patik-yumusak-rahatlatici-corap-patik-cift-topuk-catlak-giderici-ayak-bakim-corapi-2-adet-p-263834711"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.over-door-rack-6-chrome"
+name = "over door rack, 6 chrome hooks"
+market = "TR"
+wholesale_local = 45.0
+retail_low_local = 119.0
+currency = "TRY"
+why = "0.45 before tax and a rack with 12 hooks sells for 139.90 TRY"
+urls = ["https://enfaithalat.com/urun/ra-639-6-li-krom-aski", "https://www.trendyol.com/celik-ayna/6-li-metal-siyah-kristal-top-kapi-arkasi-askilik-p-652730446"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.large-hair-claws-6-pieces"
+name = "large hair claws, 6 pieces"
+market = "TR"
+wholesale_local = 540.0
+retail_low_local = 98.66
+currency = "TRY"
+why = "90 TRY each before VAT at a fashion wholesaler against 98.66 TRY for SIX on Trendyol"
+urls = ["https://www.toptansepeti.com.tr/", "https://www.trendyol.com/c-e-design/kadin-6-li-kahve-buyuk-xl-mandal-toka-seti-p-449760604"]
+read = 2026-12-30
+
+[[rejected]]
+id = "tr.rej.soy-candle-making-kit-1"
+name = "soy candle making kit, 1 kg"
+market = "TR"
+wholesale_local = 570.0
+retail_low_local = 759.9
+currency = "TRY"
+why = "wax (450 TRY a kilo in the 5 kg block) and 30 ml of scent (4,000 TRY a litre) alone are 0.75 of the cheapest soy kit with VAT on both sides, before dye, wick and box"
+urls = ["https://solmanstore.com/toptan", "https://www.trendyol.com/alze-kimya-hobi/mum-baslangic-seti-soya-parafini-3-boya-3-esans-fitil-ve-termometre-ile-p-848401807"]
+read = 2026-12-30
+
+[[rejected]]
+id = "us.rej.4-hammam-cloths-sent-from"
+name = "4 hammam cloths sent from Turkey"
+market = "US"
+wholesale_local = 18.38
+retail_low_local = 39.6
+currency = "USD"
+why = "264 TRY of goods (5.18 USD) plus 0.88 kg at the LOWEST express rate of 15 USD a kilo: 0.46, before duty (textiles 0% to 32%) and customs fee. At 40 USD a kilo it is 1.02. Only stock sent by sea could change it"
+urls = ["https://www.oteltekstilcisi.com/index.php/urun/ekose-hamam-pestamali/", "https://www.shipentegra.com/blog/how-to-ship-from-turkey-to-the-united-states", "https://shop.globein.com/products/pestemal-bath-towel-set-of-4"]
+read = 2026-12-30
+
+[[rejected]]
+id = "us.rej.pet-photo-printed-on-canvas"
+name = "pet photo printed on canvas, automatic"
+market = "US"
+wholesale_local = 21.54
+retail_low_local = 19.79
+currency = "USD"
+why = "canvas from 14.75 plus 6.79 shipping costs more than a finished 16 x 20 inch one at a pet chain (19.79, list price 32.99, out of stock)"
+urls = ["https://printify.com/blog/cheapest-print-on-demand-products/", "https://www.printful.com/shipping", "https://www.chewy.com/frisco-personalized-portrait-gallery/dp/277270"]
+read = 2026-12-30
+
+[[rejected]]
+id = "gb.rej.pet-portrait-on-canvas-12"
+name = "pet portrait on canvas 12 x 12 inch"
+market = "GB"
+wholesale_local = 15.84
+retail_low_local = 50.35
+currency = "GBP"
+why = "pair not proven: 0.38 before 20% VAT, but 14.75 USD is Printful's starting price without a size, and the only listing read had ended with 1 sold"
+urls = ["https://printify.com/blog/cheapest-print-on-demand-products/", "https://www.printful.com/shipping", "https://www.ebay.de/itm/404775232019"]
+read = 2026-12-30
+
+[[rejected]]
+id = "gb.rej.personalised-star-map-unframed"
+name = "personalised star map, unframed"
+market = "GB"
+wholesale_local = 8.3
+retail_low_local = 17.1
+currency = "GBP"
+why = "0.58 before 20% VAT (5.50 plus 5.79 USD for 8 x 10 inch), against a seller with 123,688 items sold"
+urls = ["https://www.printful.com/shipping", "https://www.ebay.de/itm/195419629436"]
+read = 2026-12-30
+
+[[rejected]]
+id = "gb.rej.framed-map-print"
+name = "framed map print"
+market = "GB"
+wholesale_local = 16.0
+retail_low_local = 17.5
+currency = "GBP"
+why = "Prodigi asks 16.00 GBP for the smallest frame before tax and shipping; a shop sells one framed and delivered for 17.50"
+urls = ["https://www.prodigi.com/products/wall-art/framed-prints/classic-frames/", "https://riwaya.co.uk/islamic-art/buy-islamic-wall-arts/islamic-prints-set-arabic-prints-muslim-prints-set-of-3-islamic-art-islamic-wall-art-set-islamic-posters-islamic-prints-islamic-home-decor"]
+read = 2026-12-30
+
+[[rejected]]
+id = "gb.rej.arabic-calligraphy-print-unframed"
+name = "Arabic calligraphy print, unframed"
+market = "GB"
+wholesale_local = 8.3
+retail_low_local = 15.0
+currency = "GBP"
+why = "0.66 before 20% VAT, and the shops' prints at 15.00 to 25.00 are gold foil, which this printer price does not include"
+urls = ["https://www.printful.com/shipping", "https://riwaya.co.uk/islamic-art/buy-islamic-wall-arts/islamic-prints-set-arabic-prints-muslim-prints-set-of-3-islamic-art-islamic-wall-art-set-islamic-posters-islamic-prints-islamic-home-decor"]
+read = 2026-12-30
+
+[[rejected]]
+id = "gb.rej.islamic-wall-art-set-of"
+name = "Islamic wall art, set of 3 as a file"
+market = "GB"
+wholesale_local = 0.0
+retail_low_local = 5.0
+currency = "GBP"
+why = "no goods cost, but 5.00 GBP for a set of 3 and 2.50 for one: too little per sale to be worth the listing work"
+urls = ["https://riwaya.co.uk/islamic-art/buy-islamic-wall-arts/islamic-prints-set-arabic-prints-muslim-prints-set-of-3-islamic-art-islamic-wall-art-set-islamic-posters-islamic-prints-islamic-home-decor"]
+read = 2026-12-30
+
+[[rejected]]
+id = "us.rej.crochet-animal-patterns-3-in"
+name = "crochet animal patterns, 3 in one file"
+market = "US"
+wholesale_local = 0.0
+retail_low_local = 5.95
+currency = "USD"
+why = "no goods cost, but 5.95 USD for three patterns; each needs days of testing"
+urls = ["https://www.lovecrafts.com/en-us/p/amigurumi-crochet-pattern-bundle-yummy-critters-stuffed-animals-pdf-digital-download-crochet-pattern-by-yarndogs"]
+read = 2026-12-30
+
+[[rejected]]
+id = "de.rej.mug-with-a-name"
+name = "mug with a name"
+market = "DE"
+wholesale_local = 10.53
+retail_low_local = 14.72
+currency = "EUR"
+why = "0.85 before 19% VAT (Printful mug 6.07 plus 5.39 USD shipping). A seller in Germany adds glitter and a gift box at 16.00, or 14.72 when two are bought"
+urls = ["https://www.printful.com/shipping", "https://www.ebay.de/itm/387595843365"]
+read = 2026-12-30
+
+[[rejected]]
+id = "us.rej.printed-arabic-tracing-workbook"
+name = "printed Arabic tracing workbook"
+market = "US"
+wholesale_local = 12.92
+retail_low_local = 9.99
+currency = "USD"
+why = "one copy costs more than the shop price: 5.48 print (100 pages, 8.5 x 11 inch) plus 1.75 handling plus 5.69 shipping at Lulu. Sell the file"
+urls = ["https://blog.lulu.com/print-on-demand-costs-for-authors/", "https://blackwells.co.uk/bookshop/product/Arabic-Alphabet-Workbook-by-Omar-Jamil/9798686081178"]
+read = 2026-12-30

@@ -23,7 +23,7 @@ from .search import EU
 
 LOG = ROOT / "data" / "rejected_products.toml"      # created by the first log_rejections call
 ORDER = ["bounded paid test", "order samples", "change supplier", "not enough data", "reject", "blocked"]
-CLASSES = {"electrics", "radio", "battery", "button_cell", "toys", "cosmetics", "food", "supplement", "medical", "food_contact", "textiles"}
+CLASSES = {"electrics", "radio", "battery", "button_cell", "toys", "cosmetics", "food", "supplement", "medical", "food_contact", "textiles", "wood"}
 IMPORTED = {"china", "stock"}       # supply kinds where the seller is the importer
 SHIPPING = {"china": "market.china_ship", "stock": "model.freight", "pod": "model.pod_ship", "domestic": "market.local_delivery"}
 DUTY = {"china": "market.china_duty_pct", "stock": "market.bulk_duty_pct"}
@@ -36,8 +36,8 @@ def config() -> dict:
 
 
 def words_hit(words: list[str], text: str) -> list[str]:
-    """Hint words found in a text. A word counts from its beginning ("led" is in "led lamp", not in "handled"); one written with a space at its end counts only whole ("brace " is not in "bracelet")."""
-    return [w for w in words if re.search(r"(?<!\w)" + re.escape(w.strip()) + (r"(?!\w)" if w.endswith(" ") else ""), text.lower())]
+    """Hint words found in a text. A word counts from its beginning ("led" is in "led lamp", not in "handled"); one written with a space at its end counts only whole ("brace " is not in "bracelet"). The Arabic article in front of a word does not hide it."""
+    return [w for w in words if re.search(r"(?<!\w)(?:ال)?" + re.escape(w.strip()) + (r"(?!\w)" if w.endswith(" ") else ""), text.lower())]
 
 
 def reason(what: str, undo: str) -> dict:

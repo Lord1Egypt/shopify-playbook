@@ -121,7 +121,7 @@ def build() -> str:
         _md(["market", "order", "0.50", "0.55", "0.60", "0.65", "0.70", "0.80"], dealer),
         "## Wholesale goods on a local marketplace: the lowest shop price that carries the fees\n\n"
         "USD, tax included, by wholesale price as a share of the shop price before tax. At this price the break-even cost per order is 1.25 times what a typical new listing pays for ads (that ad figure is the weak part: read it off the first 100 clicks). "
-        "Measured shares: 0.40 in Turkey and 0.39 in Egypt against the middle offer, 0.61 and 0.45 against the lowest [F:tr.wholesale.share.middle] [F:eg.wholesale.share.middle] [F:tr.wholesale.share.lowest] [F:eg.wholesale.share.lowest]. Not worth starting under the floor.",
+        "Measured shares: 0.40 in Turkey and 0.42 in Egypt against the middle offer, 0.61 and 0.45 against the lowest [F:tr.wholesale.share.middle] [F:eg.wholesale.share.middle] [F:tr.wholesale.share.lowest] [F:eg.wholesale.share.lowest]. Not worth starting under the floor.",
         _md(["market", "0.30", "0.40", "0.50", "0.60", "marketplace fee", "delivery", "payout days"], listed),
         "## Data behind each market", _md(["market", "country card", "facts", "ad price (CPM)", "simulated", "open checks on the card"], data),
         "## Who can sell on what\n\nFirst word of `seller_access` on the platform card; read the card before relying on it.",
@@ -186,12 +186,12 @@ def results() -> str:
         cell = lambda lever, text: text if lever in ok else f"({text})" if text else "-"      # noqa: E731,B023
         num = lambda x: f"{float(x):.2f}" if x else ""      # noqa: E731
         rows.append([r["market"], r["model"], _p(r["p_loss"]), f"{num(r['break_even'])} / {num(r['ad_cost'])}", f"{num(r['goods_now'])} to {cell('goods', num(r['goods_needed']))}" if r["goods_needed"] else "-",
-                     cell("price", num(r["price_needed"])), cell("ads", num(r["ad_cost_needed"])), cell("repeat", num(r["repeat_needed"])),
+                     cell("price", num(r["price_needed"])), r.get("price_tests") or "-", cell("ads", num(r["ad_cost_needed"])), cell("repeat", num(r["repeat_needed"])),
                      cell("goods_and_ads", f"{num(r['both_goods'])} and {num(r['both_ad_cost'])}" if r["both_goods"] and float(r["both_goods"]) else "")])
     out.append("## What has to be true for an even chance at 5,000\n\nOne lever at a time, solved until half of the simulated years end above zero; the solved figure counts as known (a written quote, a tested price, 100 clicks). USD per order. "
-               "In brackets: outside every value seen for this model, so do not plan on it. `win <market> <model> <capital> --target 0.4` for your own case with `--set`.\n\n"
-               + _md(["market", "model", "loss now", "break-even / ad cost now", "goods cost, now to needed", "price needed, same goods", "ad cost needed", "repeat orders per buyer in 90 days", "goods and ads together"], rows)
-               + f"\n\nThe other {shut} cases that were tried have no such move inside the values seen, and cases that lose in 98% of years or more were not tried: another market or model, not a better product.")
+               "In brackets: outside the range this repo holds for the parameter, mostly its own guess, so do not plan on it. Tests: products of that price that fit under a stop of 1,750. `win <market> <model> <capital>` for your own case with `--stop` and `--set`.\n\n"
+               + _md(["market", "model", "loss now", "break-even / ad cost now", "goods cost, now to needed", "price needed, same goods", "tests at that price", "ad cost needed", "repeat orders per buyer in 90 days", "goods and ads together"], rows)
+               + f"\n\nThe other {shut} cases that were tried have no such move inside the ranges, and cases that lose in 98% of years or more were not tried: another market or model, not a better product.")
 
     table = search.results("caps")
     rows = []

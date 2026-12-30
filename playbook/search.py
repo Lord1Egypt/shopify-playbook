@@ -110,10 +110,28 @@ def country_test(r: dict) -> dict:
     return out
 
 
+def candidate_now(r: dict) -> dict:
+    """What one order of this product leaves today, at its lowest and its middle shop price, with no VAT taken off the wholesale price."""
+    from . import choose, facts as fx, scenario
+    usd, out = fx.usd_per(r["currency"]), {}
+    for label, price in (("lowest_shop_price", r["retail_low_local"]), ("middle_shop_price", r["retail_mid_local"])):
+        try:
+            c = scenario.build(r["market"], r["model"], {"price_usd": price * usd, "goods_usd": r["wholesale_local"] * usd})
+        except (scenario.NotApplicable, KeyError, ValueError) as exc:
+            return {"not_computed": str(exc)}
+        out[label] = {"price_usd": round(c.order.price, 2), "goods_usd": round(c.order.goods, 2), "break_even_per_order": round(c.unit.contribution, 2), "typical_ad_cost_per_order": round(c.median_cpa, 2),
+                      "share_of_stores_that_beat_it": round(c.beat_share, 2), "test_money_usd": choose.first_test(c, 1e9).get("all_in_per_product_usd")}
+    pays = [k for k, v in out.items() if v["break_even_per_order"] >= v["typical_ad_cost_per_order"]]
+    return out | {"model": r["model"], "says": ("pays a typical new listing's ads at both prices" if len(pays) == 2 else "pays them only at the middle price" if pays else "does not pay the ads of a typical new store at either price: only without ads, or inside a bigger order"),
+                  "before_money": "read the wholesale and the shop page again, order one sample, ask whether VAT is inside the wholesale price"}
+
+
 def line(r: dict) -> str:
     if r["kind"] == "fact":
         return f"F:{r['id']} = {r['value']} {r['unit']} [{r['market']}] ({r['confidence']}, read {r['accessed']}) {r.get('claim') or r.get('claim_ar')} <{r['source_url']}>"
     head = r.get("title") or r.get("name") or r.get("claim") or r.get("trigger") or r.get("practice") or r.get("lesson") or r.get("what_happened") or r.get("use") or r.get("what") or r.get("idea") or ""
+    if r["kind"] in ("candidate", "rejected") and "wholesale_local" in r:
+        head = f"{r['name']} [{r['market']}] wholesale {r['wholesale_local']:g}, shops from {r['retail_low_local']:g} {r['currency']}, read {r['read']}" + (f": {r['why']}" if "why" in r else "")
     if r["kind"] == "event":
         head = f"{r.get('date') or r.get('start')} {r.get('end') or ''} prepare by {r.get('prepare_by')}: {head}"
     return f"{r['kind']}:{r.get('id')} {str(head)[:240]} ({r['file']})"
@@ -144,6 +162,19 @@ def dealer_recipe(market: str) -> str:
     return (f"{known or 'No'} card{'s' * (known != 1)} of a brand with its own dealers fit{'s' * (known == 1)} {market}. Find more (know-how): 1. web search `<niche> {DEALER_WORDS.get(lang, 'become a dealer, become a stockist')}`; "
             f"2. the exhibitor list of the niche's trade fair, filtered to {market}; 3. the brand pages of three shops that already sell the niche: brands found in all three sell through dealers. "
             f"Then `supplier.dealer_application.{lang if lang in letters else 'en'}` to ten of them. A yes needs a price list, single orders shipped from their own warehouse, and EANs")
+
+
+LOT_KINDS = {"china_marketplace", "wholesaler_market", "liquidation"}      # sell a lot to a shop; the others send single parcels to its buyers
+
+
+def closed_to_parcels(market: str, found: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Where parcels from abroad are closed (china_parcel = "blocked"): cards with stock in the country, cards that send parcels from outside and so fall away, cards for a lot that has to be imported."""
+    from . import scenario
+    if scenario.tables()["markets"].get(market, {}).get("china_parcel") != "blocked":
+        return found, [], []
+    home = [r for r in found if _reaches(r["ships_from"], market)]
+    away = [r for r in found if r not in home]
+    return home, [r for r in away if r["subkind"] not in LOT_KINDS], [r for r in away if r["subkind"] in LOT_KINDS]
 
 
 def suppliers(into: str | None = None, ships_from: str | None = None, kind: str | None = None, max_share: float | None = None) -> list[dict]:

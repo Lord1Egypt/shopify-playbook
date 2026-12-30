@@ -123,7 +123,7 @@ def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator | N
     Draw k of a parameter depends on its name and the seed alone: stores that share a table share its unknowns, and fixing one input
     with `--set` leaves every other draw as it was, so two results can be compared."""
     raw = {n: params.load_raw(n) for n in ("markets", "channels", "models")}
-    fixed = override or {}
+    fixed = scenario.model_terms(market, model, override)
     ch = fixed.get("channel", raw["models"][model]["channel"])
     pools = {"market": raw["markets"][market], "model": raw["models"][model],
              "channel": raw["channels"][ch], "common": raw["channels"]["common"]}

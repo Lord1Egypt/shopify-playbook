@@ -102,7 +102,10 @@ cosmetics = ["cosmetic", "argan", "skin", "soap", "deodorant", "nail polish", "s
 supplement = ["vitamin", "gummies", "collagen", "protein", "supplement"]
 medical = ["posture", "brace ", "orthopedic", "orthopaedic", "pain ", "thermometer", "hearing"]
 textiles = ["textile", "clothing", "clothes", "apparel", "shirt", "t-shirt", "dress ", "dresses", "hoodie", "scarf", "socks", "towel", "bedding", "fabric"]
-food_contact = ["bottle", "lunch box", "cutlery", "mug", "pan ", "kitchen"]
+food_contact = ["bottle", "lunch box", "cutlery", "mug", "pan ", "kitchen", "tableware", "cutting board", "chopping board", "bread board", "breadboard", "cheese board", "serving board", "wood board", "wooden board", "bowl", "spoon", "spatula", "mortar", "plate ", "plates", "cup ", "cups",
+  "geschirr", "küche", "schneidebrett", "brettchen", "schüssel", "salatschüssel", "löffel", "kochlöffel", "besteck", "mörser", "teller", "vaisselle", "cuisine", "planche à", "planche a decouper", "saladier", "bol ", "bols", "cuillère", "cuillere", "couvert", "mortier", "assiette",
+  "مطبخ", "معلقة", "معالق", "ملعقة", "ملاعق", "طبق", "أطباق", "اطباق", "سلطانية", "لوح تقطيع", "ألواح تقطيع", "هاون", "أواني", "اواني", "كوباية"]
+wood = ["wood", "timber", "teak", "olive wood", "olivewood", "holz", "olivenholz", "buchenholz", "eichenholz", "bois ", "خشب"]
 
 # Documents. class "any" = every physical product. when: "import" = only if you are the importer; "always" = hold a copy whoever imported.
 # markets "EU" = every member state, "*" = everywhere. A class with no row here takes the rows of data/legal.toml that name it in `goods`.
@@ -514,11 +517,29 @@ who = "Turkish importer"
 facts = ["tr.import.medical_inspection"]
 
 [[document]]
+id = "doc.wood.eu"
+class = "wood"
+markets = ["EU"]
+when = "always"
+document = "EU deforestation rule (it takes over from the timber rule), kitchen goods of heading 4419 included: due diligence statement with species, country and plot of the wood, filed before the goods enter; a seller behind the importer keeps its reference number [K]. Start as last known, moved twice: 30 December 2026 for large and medium firms, 30 June 2027 for micro and small ones [K]. No fact here holds it: read the date on the Commission's page before the first order"
+who = "importer; maker gives the data"
+facts = []
+
+[[document]]
+id = "doc.wood.fr-de"
+class = "wood"
+markets = ["DE", "FR"]
+when = "always"
+document = "If the wood touches food: France and Germany have national rules and advice on which woods and finishes may do so. They were not read here, so this is a gap [K]: ask the maker for a test or a written statement on the wood (olive, beech, acacia) and its oil that names the country"
+who = "manufacturer; importer"
+facts = []
+
+[[document]]
 id = "doc.food-contact.eu"
 class = "food_contact"
 markets = ["EU"]
 when = "always"
-document = "For polyamide or melamine from China: declaration and lab report per consignment. For other materials: the maker's food-contact declaration"
+document = "The maker's food-contact declaration for this very item, oil, lacquer and glue on wood included [K]. Polyamide or melamine from China on top of it: declaration and lab report per consignment"
 who = "manufacturer; importer"
 facts = ["eu.foodcontact.china_declaration"]
 

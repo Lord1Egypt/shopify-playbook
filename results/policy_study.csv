@@ -47,54 +47,54 @@ US,china_dropship,"one look at 5 break-evens, keep at 70%",0.35,10,0.9587,0.1128
 US,china_dropship,"one look at 5 break-evens, keep at 70%",0.35,25,0.949,0.134,-1879,-1805,2932,4726,1052,11.89
 US,china_dropship,"one look at 5 break-evens, keep at 70%",0.6,10,0.957,0.1217,-2629,-1621,-265.8,4543,1114,11.13
 US,china_dropship,"one look at 5 break-evens, keep at 70%",0.6,25,0.9353,0.1872,-3125,-3045,2.218e+04,5290,1342,19.39
-AE,china_dropship,"daily check, kill under 5%",0.2,10,0.9487,0.254,-1123,-1040,2375,817.8,282.8,7.825
-AE,china_dropship,"daily check, kill under 5%",0.2,25,0.9457,0.2587,-1131,-1059,3778,802.7,252.7,8.524
-AE,china_dropship,"daily check, kill under 5%",0.35,10,0.9375,0.3063,-1844,-1269,9438,802.3,297.1,10.38
-AE,china_dropship,"daily check, kill under 5%",0.35,25,0.9233,0.3688,-1877,-1799,1.318e+04,611.6,294.1,14.94
-AE,china_dropship,"daily check, kill under 5%",0.6,10,0.936,0.3247,-2305,-1270,1.123e+04,924.3,328.8,11.07
-AE,china_dropship,"daily check, kill under 5%",0.6,25,0.9083,0.4397,-3110,-3002,1.792e+04,346.8,353.6,21.67
-AE,china_dropship,"daily check, kill under 10%",0.2,10,0.9475,0.2522,-1123,-1039,2655,852.3,271.6,8.102
-AE,china_dropship,"daily check, kill under 10%",0.2,25,0.9427,0.2637,-1129,-1058,5115,830.5,274,8.994
-AE,china_dropship,"daily check, kill under 10%",0.35,10,0.9387,0.3085,-1847,-1251,8360,863.5,319.7,10.64
-AE,china_dropship,"daily check, kill under 10%",0.35,25,0.9265,0.362,-1877,-1800,1.264e+04,534.9,299,15.42
-AE,china_dropship,"daily check, kill under 10%",0.6,10,0.94,0.3212,-2290,-1257,8719,715,281.1,11.16
-AE,china_dropship,"daily check, kill under 10%",0.6,25,0.9105,0.4495,-3108,-2945,1.579e+04,197.7,335.6,22.05
-AE,china_dropship,"daily check, kill under 15%",0.2,10,0.9515,0.25,-1117,-1037,-70.85,713,243.6,8.116
-AE,china_dropship,"daily check, kill under 15%",0.2,25,0.9443,0.2592,-1126,-1057,5040,739.9,272.9,9.041
-AE,china_dropship,"daily check, kill under 15%",0.35,10,0.9415,0.2888,-1843,-1236,6782,651.9,259.3,10.81
-AE,china_dropship,"daily check, kill under 15%",0.35,25,0.9243,0.3503,-1873,-1800,1.335e+04,747.6,321.5,15.83
-AE,china_dropship,"daily check, kill under 15%",0.6,10,0.9423,0.3045,-2275,-1238,8646,677.8,265.9,11.33
-AE,china_dropship,"daily check, kill under 15%",0.6,25,0.9157,0.4348,-3112,-2903,1.62e+04,130.5,332.4,22.37
-AE,china_dropship,"kill under 10%, no raise before 10 orders",0.2,10,0.951,0.243,-1121,-1041,-35.88,584.2,258.4,7.973
-AE,china_dropship,"kill under 10%, no raise before 10 orders",0.2,25,0.9447,0.2522,-1130,-1059,6757,681.8,248.6,8.665
-AE,china_dropship,"kill under 10%, no raise before 10 orders",0.35,10,0.947,0.3127,-1843,-1271,3977,672.9,272.6,10.4
-AE,china_dropship,"kill under 10%, no raise before 10 orders",0.35,25,0.9277,0.362,-1874,-1800,1.125e+04,557.8,306.7,15.36
-AE,china_dropship,"kill under 10%, no raise before 10 orders",0.6,10,0.9417,0.312,-2296,-1258,6434,664.2,287.7,11.07
-AE,china_dropship,"kill under 10%, no raise before 10 orders",0.6,25,0.9187,0.4447,-3111,-2961,1.722e+04,161.7,333.6,21.79
-AE,china_dropship,"kill under 10%, no raise before 20 orders",0.2,10,0.9557,0.2472,-1124,-1041,-177.1,571.3,237.9,7.842
-AE,china_dropship,"kill under 10%, no raise before 20 orders",0.2,25,0.9507,0.2552,-1129,-1059,-65.45,588.6,239.1,8.603
-AE,china_dropship,"kill under 10%, no raise before 20 orders",0.35,10,0.9463,0.3095,-1846,-1267,3457,532.7,269,10.51
-AE,china_dropship,"kill under 10%, no raise before 20 orders",0.35,25,0.935,0.3645,-1874,-1801,8658,290.6,275.4,15.13
-AE,china_dropship,"kill under 10%, no raise before 20 orders",0.6,10,0.9443,0.317,-2297,-1266,5435,538.1,261.6,11.01
-AE,china_dropship,"kill under 10%, no raise before 20 orders",0.6,25,0.926,0.4447,-3113,-3000,1.354e+04,-193.3,297.1,21.79
-AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.2,10,0.9505,0.1725,-1125,-1045,-36.66,776.5,262.6,7.571
-AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.2,25,0.9507,0.1755,-1129,-1057,-63.43,739.7,279.4,7.833
-AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.35,10,0.9463,0.2258,-1851,-1407,4040,484.8,280,10.27
-AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.35,25,0.93,0.261,-1880,-1805,1.255e+04,435.9,306,13.48
-AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.6,10,0.9423,0.24,-2427,-1405,8062,527.8,292.6,11
-AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.6,25,0.9183,0.3345,-3122,-3024,1.547e+04,-89.06,345.4,20.72
-AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.2,10,0.9473,0.448,-1128,-1048,3294,734.8,265.6,7.459
-AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.2,25,0.9437,0.4515,-1132,-1058,4425,791.2,290.1,7.818
-AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.35,10,0.9365,0.5527,-1853,-1432,9330,663.6,280.6,10.27
-AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.35,25,0.9237,0.5917,-1880,-1805,1.385e+04,635.1,319.3,13.33
-AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.6,10,0.9315,0.5775,-2481,-1427,1.254e+04,760.9,303.8,11.02
-AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.6,25,0.9038,0.7003,-3119,-3023,1.683e+04,29.09,336.4,20.42
-AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.2,10,0.9473,0.134,-1126,-1047,4867,1082,327,6.716
-AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.2,25,0.946,0.1353,-1127,-1052,5704,1108,300.9,6.897
-AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.35,10,0.9383,0.177,-1856,-1600,1.219e+04,950,322.2,9.989
-AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.35,25,0.9277,0.203,-1879,-1801,1.497e+04,891.1,331.9,11.99
-AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.6,10,0.939,0.184,-2638,-1605,1.167e+04,765.4,347.9,10.99
-AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.6,25,0.912,0.26,-3125,-3038,1.93e+04,113.8,363.2,19.24
+AE,china_dropship,"daily check, kill under 5%",0.2,10,0.9523,0.2213,-1125,-1042,-107.7,549.4,238.8,7.836
+AE,china_dropship,"daily check, kill under 5%",0.2,25,0.9455,0.225,-1132,-1060,3523,721.7,258,8.642
+AE,china_dropship,"daily check, kill under 5%",0.35,10,0.9477,0.274,-1843,-1276,2674,406.9,262.8,10.24
+AE,china_dropship,"daily check, kill under 5%",0.35,25,0.9305,0.3202,-1879,-1801,1.161e+04,464.5,323.7,14.95
+AE,china_dropship,"daily check, kill under 5%",0.6,10,0.945,0.2878,-2301,-1275,4746,410.3,277.4,10.85
+AE,china_dropship,"daily check, kill under 5%",0.6,25,0.9223,0.406,-3112,-3000,1.332e+04,-222.2,337.6,21.64
+AE,china_dropship,"daily check, kill under 10%",0.2,10,0.9555,0.2087,-1117,-1038,-142.1,659.4,247.2,7.936
+AE,china_dropship,"daily check, kill under 10%",0.2,25,0.9487,0.2203,-1124,-1057,2590,697.5,289.9,8.812
+AE,china_dropship,"daily check, kill under 10%",0.35,10,0.9533,0.2657,-1842,-1241,-96.62,460.1,292,10.34
+AE,china_dropship,"daily check, kill under 10%",0.35,25,0.9347,0.3123,-1873,-1801,1.001e+04,324.9,298,15.54
+AE,china_dropship,"daily check, kill under 10%",0.6,10,0.9475,0.2755,-2270,-1242,2888,411,255.3,10.95
+AE,china_dropship,"daily check, kill under 10%",0.6,25,0.9243,0.3915,-3111,-2919,1.306e+04,-222.4,307.2,21.98
+AE,china_dropship,"daily check, kill under 15%",0.2,10,0.9565,0.2092,-1117,-1038,-187.4,632.1,292.8,8.007
+AE,china_dropship,"daily check, kill under 15%",0.2,25,0.9513,0.2218,-1124,-1056,-49.88,689.6,293.3,8.9
+AE,china_dropship,"daily check, kill under 15%",0.35,10,0.947,0.2682,-1844,-1241,3074,588.9,295.9,10.6
+AE,china_dropship,"daily check, kill under 15%",0.35,25,0.938,0.3225,-1873,-1800,1.006e+04,376.8,303.8,15.61
+AE,china_dropship,"daily check, kill under 15%",0.6,10,0.95,0.272,-2276,-1239,9.149,441.8,271.8,11.03
+AE,china_dropship,"daily check, kill under 15%",0.6,25,0.9265,0.3962,-3111,-2922,1.251e+04,-160.1,309.1,22.12
+AE,china_dropship,"kill under 10%, no raise before 10 orders",0.2,10,0.961,0.2172,-1119,-1039,-435.8,561.2,273.5,7.811
+AE,china_dropship,"kill under 10%, no raise before 10 orders",0.2,25,0.9585,0.2283,-1125,-1057,-1000,582.3,307.1,8.724
+AE,china_dropship,"kill under 10%, no raise before 10 orders",0.35,10,0.9547,0.269,-1843,-1251,-130.8,253.6,259,10.34
+AE,china_dropship,"kill under 10%, no raise before 10 orders",0.35,25,0.9425,0.3277,-1875,-1802,5068,46.85,251.2,15.36
+AE,china_dropship,"kill under 10%, no raise before 10 orders",0.6,10,0.951,0.2767,-2278,-1245,-57.45,380.9,278.6,10.89
+AE,china_dropship,"kill under 10%, no raise before 10 orders",0.6,25,0.928,0.394,-3111,-2964,1.039e+04,-300.5,316.8,21.93
+AE,china_dropship,"kill under 10%, no raise before 20 orders",0.2,10,0.961,0.2115,-1119,-1039,-465.6,303.8,213.3,7.827
+AE,china_dropship,"kill under 10%, no raise before 20 orders",0.2,25,0.961,0.221,-1125,-1057,-1001,221.5,204,8.591
+AE,china_dropship,"kill under 10%, no raise before 20 orders",0.35,10,0.9545,0.2762,-1843,-1248,-140.8,156.2,232.9,10.44
+AE,china_dropship,"kill under 10%, no raise before 20 orders",0.35,25,0.9383,0.3265,-1875,-1803,7739,13.18,232.9,15.44
+AE,china_dropship,"kill under 10%, no raise before 20 orders",0.6,10,0.9555,0.2785,-2286,-1247,-119.8,128.7,233.9,10.86
+AE,china_dropship,"kill under 10%, no raise before 20 orders",0.6,25,0.9347,0.4062,-3111,-2976,8807,-633.5,262.8,21.89
+AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.2,10,0.9565,0.1643,-1127,-1044,-168,491.5,243.3,7.466
+AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.2,25,0.953,0.168,-1131,-1057,-100.4,567.4,241.1,7.816
+AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.35,10,0.9513,0.1975,-1847,-1398,-44.61,364,262.2,10.21
+AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.35,25,0.9397,0.2382,-1882,-1805,8537,427.8,314.4,13.34
+AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.6,10,0.9507,0.2107,-2434,-1388,-30.58,150.1,247.2,10.95
+AE,china_dropship,"one look at 3 break-evens, keep at 70%",0.6,25,0.928,0.3045,-3118,-3025,1.127e+04,-473.1,314.3,20.68
+AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.2,10,0.9503,0.439,-1127,-1045,-10.37,635,258.9,7.407
+AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.2,25,0.9477,0.4422,-1131,-1056,1622,615.2,249.4,7.731
+AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.35,10,0.9457,0.5268,-1854,-1430,4912,377.8,256.8,10.17
+AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.35,25,0.9295,0.57,-1882,-1806,1.014e+04,317.2,289.8,13.43
+AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.6,10,0.9415,0.5545,-2457,-1415,6001,357.4,281.2,10.93
+AE,china_dropship,"one look at 3 break-evens, keep at 100%",0.6,25,0.918,0.6795,-3122,-3021,1.173e+04,-280.7,333.5,20.43
+AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.2,10,0.955,0.1318,-1127,-1050,-118.7,712.6,268.2,6.641
+AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.2,25,0.9515,0.1325,-1128,-1054,-129.3,604.9,252.8,6.873
+AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.35,10,0.9505,0.1615,-1857,-1582,-26.83,530.5,327.7,9.834
+AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.35,25,0.935,0.1847,-1880,-1804,1.259e+04,590,318.2,12.02
+AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.6,10,0.9475,0.1762,-2620,-1580,4092,419.7,335,10.89
+AE,china_dropship,"one look at 5 break-evens, keep at 70%",0.6,25,0.9265,0.2567,-3124,-3038,1.537e+04,-226.2,354.8,19.19
 EG,cod_dropship,"daily check, kill under 5%",0.2,10,0.799,0.6128,-920.6,-451.7,3.123e+04,4989,493.1,12.84
 EG,cod_dropship,"daily check, kill under 5%",0.2,25,0.7585,0.7077,-1064,-1001,3.308e+04,5340,533.2,21.17
 EG,cod_dropship,"daily check, kill under 5%",0.35,10,0.802,0.6155,-919,-448.8,3.261e+04,5106,514.5,12.8

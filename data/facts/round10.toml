@@ -1,0 +1,3010 @@
+# Round 10: parcels from China, cash on delivery costs, marketplace access, CPM. Read 2026-12-30.
+# Quotes were read through a page reader that returns extracts, not from the raw HTML.
+
+[[fact]]
+id = "line.cn-us.soorce.air.kg"
+market = "US"
+claim = "Air line from China to the United States: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-gb.soorce.air.kg"
+market = "GB"
+claim = "Air line from China to the United Kingdom: price per kg, handling fee per order and days in the quote"
+value = 5.92
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$5.92/kg+ $3.52 per order · 5–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-de.soorce.air.kg"
+market = "DE"
+claim = "Air line from China to Germany: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-fr.soorce.air.kg"
+market = "FR"
+claim = "Air line from China to France: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-it.soorce.air.kg"
+market = "IT"
+claim = "Air line from China to Italy: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-es.soorce.air.kg"
+market = "ES"
+claim = "Air line from China to Spain: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-nl.soorce.air.kg"
+market = "NL"
+claim = "Air line from China to the Netherlands: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-pl.soorce.air.kg"
+market = "PL"
+claim = "Air line from China to Poland: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ca.soorce.air.kg"
+market = "CA"
+claim = "Air line from China to Canada: price per kg, handling fee per order and days in the quote"
+value = 6.48
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$6.48/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-au.soorce.air.kg"
+market = "AU"
+claim = "Air line from China to Australia: price per kg, handling fee per order and days in the quote"
+value = 7.32
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.32/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-jo.soorce.air.kg"
+market = "JO"
+claim = "Air line from China to Jordan: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 5–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-bh.soorce.air.kg"
+market = "BH"
+claim = "Air line from China to Bahrain: price per kg, handling fee per order and days in the quote"
+value = 7.32
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.32/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-om.soorce.air.kg"
+market = "OM"
+claim = "Air line from China to Oman: price per kg, handling fee per order and days in the quote"
+value = 7.32
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.32/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-mx.soorce.air.kg"
+market = "MX"
+claim = "Air line from China to Mexico: price per kg, handling fee per order and days in the quote"
+value = 9.58
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$9.58/kg+ $3.52 per order · 7–14 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-pk.soorce.air.kg"
+market = "PK"
+claim = "Air line from China to Pakistan: price per kg, handling fee per order and days in the quote"
+value = 6.34
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$6.34/kg+ $2.82 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-id.soorce.air.kg"
+market = "ID"
+claim = "Air line from China to Indonesia: price per kg, handling fee per order and days in the quote"
+value = 6.76
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$6.76/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ng.soorce.air.kg"
+market = "NG"
+claim = "Air line from China to Nigeria: price per kg, handling fee per order and days in the quote"
+value = 8.17
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.17/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-za.soorce.air.kg"
+market = "ZA"
+claim = "Air line from China to South Africa: price per kg, handling fee per order and days in the quote"
+value = 10.14
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$10.14/kg+ $2.82 per order · 7–16 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ph.soorce.air.kg"
+market = "PH"
+claim = "Air line from China to the Philippines: price per kg, handling fee per order and days in the quote"
+value = 4.93
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$4.93/kg+ $2.11 per order · 5–9 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-vn.soorce.air.kg"
+market = "VN"
+claim = "Air line from China to Vietnam: price per kg, handling fee per order and days in the quote"
+value = 4.23
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$4.23/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-th.soorce.air.kg"
+market = "TH"
+claim = "Air line from China to Thailand: price per kg, handling fee per order and days in the quote"
+value = 4.51
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$4.51/kg+ $2.11 per order · 3–6 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-my.soorce.air.kg"
+market = "MY"
+claim = "Air line from China to Malaysia: price per kg, handling fee per order and days in the quote"
+value = 4.23
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$4.23/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-co.soorce.air.kg"
+market = "CO"
+claim = "Air line from China to Colombia: price per kg, handling fee per order and days in the quote"
+value = 9.86
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$9.86/kg+ $3.52 per order · 8–15 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-cl.soorce.air.kg"
+market = "CL"
+claim = "Air line from China to Chile: price per kg, handling fee per order and days in the quote"
+value = 9.15
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$9.15/kg+ $3.52 per order · 8–15 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ke.soorce.air.kg"
+market = "KE"
+claim = "Air line from China to Kenya: price per kg, handling fee per order and days in the quote"
+value = 9.58
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$9.58/kg+ $2.82 per order · 5–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-iq.soorce.air.kg"
+market = "IQ"
+claim = "Air line from China to Iraq: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 5–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-tn.soorce.air.kg"
+market = "TN"
+claim = "Air line from China to Tunisia: price per kg, handling fee per order and days in the quote"
+value = 11.27
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$11.27/kg+ $3.52 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ly.soorce.air.kg"
+market = "LY"
+claim = "Air line from China to Libya: price per kg, handling fee per order and days in the quote"
+value = 11.97
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$11.97/kg+ $3.52 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-bd.soorce.air.kg"
+market = "BD"
+claim = "Air line from China to Bangladesh: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ro.soorce.air.kg"
+market = "RO"
+claim = "Air line from China to Romania: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-gr.soorce.air.kg"
+market = "GR"
+claim = "Air line from China to Greece: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-pt.soorce.air.kg"
+market = "PT"
+claim = "Air line from China to Portugal: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-be.soorce.air.kg"
+market = "BE"
+claim = "Air line from China to Belgium: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-se.soorce.air.kg"
+market = "SE"
+claim = "Air line from China to Sweden: price per kg, handling fee per order and days in the quote"
+value = 8.45
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.45/kg+ $3.52 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-cz.soorce.air.kg"
+market = "CZ"
+claim = "Air line from China to Czechia: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-at.soorce.air.kg"
+market = "AT"
+claim = "Air line from China to Austria: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ie.soorce.air.kg"
+market = "IE"
+claim = "Air line from China to Ireland: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-dk.soorce.air.kg"
+market = "DK"
+claim = "Air line from China to Denmark: price per kg, handling fee per order and days in the quote"
+value = 8.45
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.45/kg+ $3.52 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-hu.soorce.air.kg"
+market = "HU"
+claim = "Air line from China to Hungary: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-bg.soorce.air.kg"
+market = "BG"
+claim = "Air line from China to Bulgaria: price per kg, handling fee per order and days in the quote"
+value = 7.75
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.75/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-sg.soorce.air.kg"
+market = "SG"
+claim = "Air line from China to Singapore: price per kg, handling fee per order and days in the quote"
+value = 4.51
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$4.51/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-pe.soorce.air.kg"
+market = "PE"
+claim = "Air line from China to Peru: price per kg, handling fee per order and days in the quote"
+value = 9.86
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$9.86/kg+ $3.52 per order · 8–15 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ar.soorce.air.kg"
+market = "AR"
+claim = "Air line from China to Argentina: price per kg, handling fee per order and days in the quote"
+value = 13.38
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$13.38/kg+ $3.52 per order · 8–15 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-lk.soorce.air.kg"
+market = "LK"
+claim = "Air line from China to Sri Lanka: price per kg, handling fee per order and days in the quote"
+value = 7.04
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$7.04/kg+ $2.82 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-gh.soorce.air.kg"
+market = "GH"
+claim = "Air line from China to Ghana: price per kg, handling fee per order and days in the quote"
+value = 8.45
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.45/kg+ $2.82 per order · 7–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-nz.soorce.air.kg"
+market = "NZ"
+claim = "Air line from China to New Zealand: price per kg, handling fee per order and days in the quote"
+value = 8.17
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.17/kg+ $2.82 per order · 6–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-jp.soorce.air.kg"
+market = "JP"
+claim = "Air line from China to Japan: price per kg, handling fee per order and days in the quote"
+value = 4.23
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$4.23/kg+ $2.11 per order · 3–6 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-eg.soorce.air.kg"
+market = "EG"
+claim = "Air line from China to Egypt: price per kg, handling fee per order and days in the quote"
+value = 8.45
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.45/kg+ $3.52 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-tr.soorce.air.kg"
+market = "TR"
+claim = "Air line from China to Turkey: price per kg, handling fee per order and days in the quote"
+value = 8.45
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.45/kg+ $2.82 per order · 5–10 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ma.soorce.air.kg"
+market = "MA"
+claim = "Air line from China to Morocco: price per kg, handling fee per order and days in the quote"
+value = 10.56
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$10.56/kg+ $3.52 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-in.soorce.air.kg"
+market = "IN"
+claim = "Air line from China to India: price per kg, handling fee per order and days in the quote"
+value = 8.45
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.45/kg+ $2.82 per order · 6–12 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-sa.soorce.air.kg"
+market = "SA"
+claim = "Air line from China to Saudi Arabia: price per kg, handling fee per order and days in the quote"
+value = 6.34
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$6.34/kg+ $2.11 per order · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-ae.soorce.air.kg"
+market = "AE"
+claim = "Air line from China to the UAE: price per kg, handling fee per order and days in the quote"
+value = 6.76
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$6.76/kg3–7 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel. No handling fee is printed for the UAE; the Gulf neighbours pay 2.11."
+
+[[fact]]
+id = "line.cn-qa.soorce.air.kg"
+market = "QA"
+claim = "Air line from China to Qatar: price per kg, handling fee per order and days in the quote"
+value = 8.17
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.17/kg+ $2.11 per order · from 25 kg · 4–8 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel. Air to Qatar starts at 25 kg, so it is no price for a single parcel."
+
+[[fact]]
+id = "line.cn-kw.soorce.air.kg"
+market = "KW"
+claim = "Air line from China to Kuwait: price per kg, handling fee per order and days in the quote"
+value = 8.17
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$8.17/kg+ $2.11 per order · 5–9 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "line.cn-br.soorce.air.kg"
+market = "BR"
+claim = "Air line from China to Brazil: price per kg, handling fee per order and days in the quote"
+value = 10.14
+unit = "USD/kg"
+source_url = "https://soorce.net/shipping-rates"
+source_type = "vendor"
+quote = "$10.14/kg+ $3.52 per order · 8–15 days"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-14"
+notes = "Sourcing agent, one table for about 210 countries, updated 14 November 2026. It says duties and taxes are paid, billed on the higher of actual and volumetric weight. Door to door, no line for single consumer parcels, no carrier and no tracking promise named: ask for a quote on a real 0.4 kg parcel."
+
+[[fact]]
+id = "post.cn-us.eub.kg"
+market = "US"
+claim = "China Post e-Youbao (ePacket) parcel to the United States, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 76
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "美国 | 0-2KG（起重50g) | 76 | 12"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 76 x 0.4 + 12 = 42 CNY = 6.34 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-au.eub.kg"
+market = "AU"
+claim = "China Post e-Youbao (ePacket) parcel to Australia, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 60
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "澳大利亚 | 0-2KG | 60 | 21"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 60 x 0.4 + 21 = 45 CNY = 6.73 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-fr.eub.kg"
+market = "FR"
+claim = "China Post e-Youbao (ePacket) parcel to France, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 60
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "法国 | 0-2KG | 60 | 21"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 60 x 0.4 + 21 = 45 CNY = 6.73 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-de.eub.kg"
+market = "DE"
+claim = "China Post e-Youbao (ePacket) parcel to Germany, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 60
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "德国 | 0-2KG | 60 | 21"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 60 x 0.4 + 21 = 45 CNY = 6.73 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-ca.eub.kg"
+market = "CA"
+claim = "China Post e-Youbao (ePacket) parcel to Canada, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "加拿大 | 0-2KG | 65 | 21"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 21 = 47 CNY = 7.03 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-gb.eub.kg"
+market = "GB"
+claim = "China Post e-Youbao (ePacket) parcel to the United Kingdom, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "英国 | 0-2KG | 65 | 19"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 19 = 45 CNY = 6.73 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-sa.eub.kg"
+market = "SA"
+claim = "China Post e-Youbao (ePacket) parcel to Saudi Arabia, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 50
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "沙特 | 0-2KG | 50 | 28"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 50 x 0.4 + 28 = 48 CNY = 7.18 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-my.eub.kg"
+market = "MY"
+claim = "China Post e-Youbao (ePacket) parcel to Malaysia, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 50
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "马来西亚 | 0-2KG | 50 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 50 x 0.4 + 24 = 44 CNY = 6.58 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-sg.eub.kg"
+market = "SG"
+claim = "China Post e-Youbao (ePacket) parcel to Singapore, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 50
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "新加坡 | 0-2KG | 50 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 50 x 0.4 + 24 = 44 CNY = 6.58 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-at.eub.kg"
+market = "AT"
+claim = "China Post e-Youbao (ePacket) parcel to Austria, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "奥地利 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-be.eub.kg"
+market = "BE"
+claim = "China Post e-Youbao (ePacket) parcel to Belgium, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "比利时 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-dk.eub.kg"
+market = "DK"
+claim = "China Post e-Youbao (ePacket) parcel to Denmark, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "丹麦 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-hu.eub.kg"
+market = "HU"
+claim = "China Post e-Youbao (ePacket) parcel to Hungary, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "匈牙利 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-it.eub.kg"
+market = "IT"
+claim = "China Post e-Youbao (ePacket) parcel to Italy, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "意大利 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-nl.eub.kg"
+market = "NL"
+claim = "China Post e-Youbao (ePacket) parcel to the Netherlands, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "荷兰 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-nz.eub.kg"
+market = "NZ"
+claim = "China Post e-Youbao (ePacket) parcel to New Zealand, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 75
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "新西兰 | 0-2KG（起重50g) | 75 | 11"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 75 x 0.4 + 11 = 41 CNY = 6.13 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-pl.eub.kg"
+market = "PL"
+claim = "China Post e-Youbao (ePacket) parcel to Poland, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "波兰 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-se.eub.kg"
+market = "SE"
+claim = "China Post e-Youbao (ePacket) parcel to Sweden, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "瑞典 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-tr.eub.kg"
+market = "TR"
+claim = "China Post e-Youbao (ePacket) parcel to Turkey, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 65
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "土耳其 | 0-2KG | 65 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 65 x 0.4 + 24 = 50 CNY = 7.47 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-ie.eub.kg"
+market = "IE"
+claim = "China Post e-Youbao (ePacket) parcel to Ireland, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 70
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "爱尔兰 | 0-2KG | 70 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 70 x 0.4 + 24 = 52 CNY = 7.77 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-pt.eub.kg"
+market = "PT"
+claim = "China Post e-Youbao (ePacket) parcel to Portugal, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 70
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "葡萄牙 | 0-2KG | 70 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 70 x 0.4 + 24 = 52 CNY = 7.77 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-mx.eub.kg"
+market = "MX"
+claim = "China Post e-Youbao (ePacket) parcel to Mexico, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 95
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "墨西哥 | 0-2KG | 95 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 95 x 0.4 + 24 = 62 CNY = 9.27 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-br.eub.kg"
+market = "BR"
+claim = "China Post e-Youbao (ePacket) parcel to Brazil, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 80
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "巴西 | 0-2KG | 80 | 27"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 80 x 0.4 + 27 = 59 CNY = 8.82 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-es.eub.kg"
+market = "ES"
+claim = "China Post e-Youbao (ePacket) parcel to Spain, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 60
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "西班牙 | 0-2KG | 60 | 16"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 60 x 0.4 + 16 = 40 CNY = 5.98 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-jp.eub.kg"
+market = "JP"
+claim = "China Post e-Youbao (ePacket) parcel to Japan, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 40
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "日本 | 0-2KG（起重50g) | 40 | 14"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 40 x 0.4 + 14 = 30 CNY = 4.48 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-gr.eub.kg"
+market = "GR"
+claim = "China Post e-Youbao (ePacket) parcel to Greece, up to 2 kg: yuan per kg, fee per parcel in the quote"
+value = 60
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/eubg.html"
+source_type = "vendor"
+quote = "希腊 | 0-2KG | 60 | 24"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-28"
+notes = "List price at a Guangzhou agent from 28 September 2026, valid from Guangzhou; tracked, no claims, no return service. Duty and VAT not included. 0.4 kg = 60 x 0.4 + 24 = 48 CNY = 7.18 USD at 0.1495. The page promises 7 to 10 working days, 7 to 15 to Saudi Arabia."
+
+[[fact]]
+id = "post.cn-eg.registered.kg"
+market = "EG"
+claim = "China Post registered small packet to Egypt: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "埃及 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ma.registered.kg"
+market = "MA"
+claim = "China Post registered small packet to Morocco: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "摩洛哥 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-tn.registered.kg"
+market = "TN"
+claim = "China Post registered small packet to Tunisia: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "突尼斯 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-dz.registered.kg"
+market = "DZ"
+claim = "China Post registered small packet to Algeria: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "阿尔及利亚 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ng.registered.kg"
+market = "NG"
+claim = "China Post registered small packet to Nigeria: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "尼日利亚 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ke.registered.kg"
+market = "KE"
+claim = "China Post registered small packet to Kenya: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "肯尼亚 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-gh.registered.kg"
+market = "GH"
+claim = "China Post registered small packet to Ghana: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "加纳 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-co.registered.kg"
+market = "CO"
+claim = "China Post registered small packet to Colombia: yuan per kg, registration fee in the quote"
+value = 176
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "哥伦比亚 | 176.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 176 x 0.4 + 11 = 81.4 CNY = 12.17 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ae.registered.kg"
+market = "AE"
+claim = "China Post registered small packet to the UAE: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "阿联酋 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-pk.registered.kg"
+market = "PK"
+claim = "China Post registered small packet to Pakistan: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "巴基斯坦 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-in.registered.kg"
+market = "IN"
+claim = "China Post registered small packet to India: yuan per kg, registration fee in the quote"
+value = 71.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "印度 | 71.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 71.5 x 0.4 + 11 = 39.6 CNY = 5.92 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-jo.registered.kg"
+market = "JO"
+claim = "China Post registered small packet to Jordan: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "约旦 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-iq.registered.kg"
+market = "IQ"
+claim = "China Post registered small packet to Iraq: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "伊拉克 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-za.registered.kg"
+market = "ZA"
+claim = "China Post registered small packet to South Africa: yuan per kg, registration fee in the quote"
+value = 106
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "南非 | 106.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 106 x 0.4 + 11 = 53.4 CNY = 7.98 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-cl.registered.kg"
+market = "CL"
+claim = "China Post registered small packet to Chile: yuan per kg, registration fee in the quote"
+value = 115
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "智利 | 115.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 115 x 0.4 + 11 = 57.0 CNY = 8.52 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-pe.registered.kg"
+market = "PE"
+claim = "China Post registered small packet to Peru: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "秘鲁 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ar.registered.kg"
+market = "AR"
+claim = "China Post registered small packet to Argentina: yuan per kg, registration fee in the quote"
+value = 110
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "阿根廷 | 110.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 110 x 0.4 + 11 = 55.0 CNY = 8.22 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-th.registered.kg"
+market = "TH"
+claim = "China Post registered small packet to Thailand: yuan per kg, registration fee in the quote"
+value = 71.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "泰国 | 71.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 71.5 x 0.4 + 11 = 39.6 CNY = 5.92 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-vn.registered.kg"
+market = "VN"
+claim = "China Post registered small packet to Vietnam: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "越南 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ro.registered.kg"
+market = "RO"
+claim = "China Post registered small packet to Romania: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "罗马尼亚 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-bg.registered.kg"
+market = "BG"
+claim = "China Post registered small packet to Bulgaria: yuan per kg, registration fee in the quote"
+value = 81
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "保加利亚 | 81.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 81 x 0.4 + 11 = 43.4 CNY = 6.49 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-cz.registered.kg"
+market = "CZ"
+claim = "China Post registered small packet to Czechia: yuan per kg, registration fee in the quote"
+value = 80
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "捷克（跟踪小包，LF开头) | 80 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 80 x 0.4 + 11 = 43.0 CNY = 6.43 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-bd.registered.kg"
+market = "BD"
+claim = "China Post registered small packet to Bangladesh: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "孟加拉国 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-lk.registered.kg"
+market = "LK"
+claim = "China Post registered small packet to Sri Lanka: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "斯里兰卡 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-kw.registered.kg"
+market = "KW"
+claim = "China Post registered small packet to Kuwait: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "科威特 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-qa.registered.kg"
+market = "QA"
+claim = "China Post registered small packet to Qatar: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "卡塔尔 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-bh.registered.kg"
+market = "BH"
+claim = "China Post registered small packet to Bahrain: yuan per kg, registration fee in the quote"
+value = 120
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "巴林 | 120.00 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 120 x 0.4 + 11 = 59.0 CNY = 8.82 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-om.registered.kg"
+market = "OM"
+claim = "China Post registered small packet to Oman: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "阿曼 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-ph.registered.kg"
+market = "PH"
+claim = "China Post registered small packet to the Philippines: yuan per kg, registration fee in the quote"
+value = 90.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "菲律宾 | 90.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 90.5 x 0.4 + 11 = 47.2 CNY = 7.06 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "post.cn-id.registered.kg"
+market = "ID"
+claim = "China Post registered small packet to Indonesia: yuan per kg, registration fee in the quote"
+value = 71.5
+unit = "CNY/kg"
+source_url = "https://goodhope86.com/express/szpy.html"
+source_type = "vendor"
+quote = "印度尼西亚 | 71.50 | 11"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated list of a Guangzhou agent. The agent itself answers no tracking questions and takes no returns (无查询，无退件). Duty not included. 0.4 kg = 71.5 x 0.4 + 11 = 39.6 CNY = 5.92 USD at 0.1495. Days on the page: 5 to 10 to Asian neighbours, 7 to 15 to Europe and the US, 7 to 30 elsewhere."
+
+[[fact]]
+id = "line.cn-ae.fishgoo.eub.2kg"
+market = "AE"
+claim = "Postal line (EUB) from China to the UAE, 2 kg, cheapest route of a shopping agent"
+value = 14.21
+unit = "USD/parcel"
+source_url = "https://blog.fishgoo.com/taobao-agent-shipping-guide/"
+source_type = "vendor"
+quote = "$14.21"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Captured 21 December 2026. 31.90 USD at 5 kg, so about 5.90 per kg and 2.41 a parcel: 0.4 kg comes to about 4.8 USD. 9 to 20 working days. Duties and taxes not included."
+
+[[fact]]
+id = "line.cn-ae.fishgoo.eub.5kg"
+market = "AE"
+claim = "Postal line (EUB) from China to the UAE, 5 kg"
+value = 31.9
+unit = "USD/parcel"
+source_url = "https://blog.fishgoo.com/taobao-agent-shipping-guide/"
+source_type = "vendor"
+quote = "$31.90"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Used with the 2 kg price to split the per kg part from the fixed part."
+
+[[fact]]
+id = "line.cn-ae.fishgoo.eub.days"
+market = "AE"
+claim = "Postal line (EUB) from China to the UAE: working days"
+value = "9-20"
+unit = "working days"
+source_url = "https://blog.fishgoo.com/taobao-agent-shipping-guide/"
+source_type = "vendor"
+quote = "9-20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "About 13 to 28 calendar days: slower than the 7 to 18 in the model."
+
+[[fact]]
+id = "line.cn-sa.fishgoo.eub.2kg"
+market = "SA"
+claim = "Postal line (EUB) from China to Saudi Arabia, 2 kg, cheapest route of a shopping agent"
+value = 17.92
+unit = "USD/parcel"
+source_url = "https://blog.fishgoo.com/taobao-agent-shipping-guide/"
+source_type = "vendor"
+quote = "$17.92"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Captured 21 December 2026, 10 to 20 working days. The dated list price of the same service gives 128 CNY = 19.1 USD for 2 kg, F:post.cn-sa.eub.kg: the two agree."
+
+[[fact]]
+id = "line.cn-sa.fishgoo.eub.days"
+market = "SA"
+claim = "Postal line (EUB) from China to Saudi Arabia: working days"
+value = "10-20"
+unit = "working days"
+source_url = "https://blog.fishgoo.com/taobao-agent-shipping-guide/"
+source_type = "vendor"
+quote = "10-20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "About 14 to 28 calendar days."
+
+[[fact]]
+id = "line.cn-sea.wl123.500g"
+market = "GLOBAL"
+claim = "Small parcel line from China to Vietnam, Singapore, the Philippines, Malaysia, Thailand: price per 0.5 kg"
+value = "12-16"
+unit = "CNY per 0.5 kg"
+source_url = "https://www.wl123.com/wu-liu-wiki/bai-ke-zhi-shi/17902.html"
+source_type = "secondary"
+quote = "12–16元/0.5kg"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-14"
+notes = "Logistics portal, range over several public offers of 2025 and 2026. 14 CNY = 2.09 USD. 3 to 6 days. Duty not included."
+
+[[fact]]
+id = "line.cn-eu.wl123.500g"
+market = "EU"
+claim = "Small parcel line from China to the UK, Germany, France: price per 0.5 kg"
+value = "18-26"
+unit = "CNY per 0.5 kg"
+source_url = "https://www.wl123.com/wu-liu-wiki/bai-ke-zhi-shi/17902.html"
+source_type = "secondary"
+quote = "18–26元/0.5kg"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-14"
+notes = "Same portal; the same range is given for the US. 22 CNY = 3.29 USD, 7 to 9 days. A low offer: the dated postal price is twice as high."
+
+[[fact]]
+id = "line.cn-gulf.wl123.days"
+market = "AE"
+claim = "Small parcel line from China to the Middle East (UAE and others): days"
+value = "8-12"
+unit = "days"
+source_url = "https://www.wl123.com/wu-liu-wiki/bai-ke-zhi-shi/17902.html"
+source_type = "secondary"
+quote = "8–12天"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-14"
+notes = "Same portal; first weight 80 to 120 CNY, COD line about 18 CNY a parcel in the same row, without the weight."
+
+[[fact]]
+id = "line.cn-jp.wl123.500g"
+market = "JP"
+claim = "Small parcel line from China to Japan: first 0.5 kg"
+value = 54
+unit = "CNY"
+source_url = "https://www.wl123.com/wu-liu-wiki/bai-ke-zhi-shi/17902.html"
+source_type = "secondary"
+quote = "首重0.5kg约54元"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-14"
+notes = "21 CNY for each further 0.5 kg, 3 to 6 days. 54 CNY = 8.07 USD."
+
+[[fact]]
+id = "line.cn-ae.haulkit.1kg"
+market = "AE"
+claim = "Cheapest agent line from China to the UAE, 1 kg parcel"
+value = 19
+unit = "USD/parcel"
+source_url = "https://haulkit.app/guides/shipping-from-china-cost"
+source_type = "secondary"
+quote = "$19"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-28"
+notes = "Read in October 2026 from the calculators of four shopping agents; 25 to 45 days on that line. Far above the postal line, so agents differ by a factor of two."
+
+[[fact]]
+id = "freight.air.cn-ng.gig.kg"
+market = "NG"
+claim = "Air cargo China to Lagos at GIG Logistics"
+value = 10.5
+unit = "USD/kg"
+source_url = "https://cargixhub.com/blog/china-to-africa-shipping-times-costs-2026"
+source_type = "secondary"
+quote = "USD 10.5/kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-10"
+notes = "Published price read by the blog on 6 October 2026; depot to depot, no small parcel fee named. 11.5 to 15.5 at G-Line."
+
+[[fact]]
+id = "freight.air.cn-ke.aquantuo.kg"
+market = "KE"
+claim = "Air cargo China to Nairobi at Aquantuo"
+value = 15
+unit = "USD/kg"
+source_url = "https://cargixhub.com/blog/china-to-africa-shipping-times-costs-2026"
+source_type = "secondary"
+quote = "USD 15/kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-10"
+notes = "Read by the blog on 6 October 2026; about 11 days by air to Nairobi in the same text. 0.4 kg = 6 USD before any parcel fee."
+
+[[fact]]
+id = "freight.air.cn-gh.aquantuo.kg"
+market = "GH"
+claim = "Air cargo China to Accra at Aquantuo"
+value = 14
+unit = "USD/kg"
+source_url = "https://cargixhub.com/blog/china-to-africa-shipping-times-costs-2026"
+source_type = "secondary"
+quote = "USD 14/kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-10"
+notes = "Least weight 30 kg; Blue Sprint 18 USD per kg. For stock, not for single parcels."
+
+[[fact]]
+id = "ae.cod.fee.quiqup"
+market = "AE"
+claim = "Quiqup fee on cash and card collected at the door"
+value = 2.5
+unit = "percent"
+source_url = "https://www.quiqup.com/terms-of-service/quiqup-services-and-fees-schedule---self-service-26-07-15"
+source_type = "official"
+quote = "2.5% of the value collected for all cash and card payments processed will be applied on each transaction."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-15"
+notes = "Before 5% VAT. At an order of 43.65 USD = 1.09 USD."
+
+[[fact]]
+id = "ae.delivery.quiqup.next_day"
+market = "AE"
+claim = "Quiqup next day delivery inside one emirate or to another"
+value = 22
+unit = "AED/parcel"
+source_url = "https://www.quiqup.com/terms-of-service/quiqup-services-and-fees-schedule---self-service-26-07-15"
+source_type = "official"
+quote = "AED 22"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-15"
+notes = "Before 5% VAT and a fuel surcharge from 1 August 2026. Remote areas AED 37 in three days."
+
+[[fact]]
+id = "ae.cod.return_fee.quiqup"
+market = "AE"
+claim = "Quiqup charge for a refused or undelivered parcel brought back"
+value = "full delivery fee"
+unit = "text"
+source_url = "https://www.quiqup.com/terms-of-service/quiqup-services-and-fees-schedule---self-service-26-07-15"
+source_type = "official"
+quote = "RTO orders are charged the full delivery fee."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-15"
+notes = "So AED 22 = 5.99 USD a refusal on top of the way out, against AED 5 at Zambeel, F:zambeel.return-fee.ae. For stock of your own take the higher one."
+
+[[fact]]
+id = "ae.cod.fee.market.samvertex"
+market = "AE"
+claim = "Usual cash on delivery fee of UAE fulfilment firms"
+value = "1.5-3"
+unit = "percent"
+source_url = "https://samvertex-web.pages.dev/blog/cod-logistics-uae/"
+source_type = "vendor"
+quote = "Most UAE 3PLs charge between 1.5 and 3 percent of the order value as a COD handling fee."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-28"
+notes = "A fulfilment firm about its rivals."
+
+[[fact]]
+id = "ae.cod.rto.samvertex"
+market = "AE"
+claim = "UAE: share of cash on delivery orders that come back"
+value = 20
+unit = "percent"
+source_url = "https://samvertex-web.pages.dev/blog/cod-logistics-uae/"
+source_type = "vendor"
+quote = "a 20 percent return-to-origin rate compared to 6 to 8 percent for prepaid orders."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-28"
+notes = "No sample stated. All causes, buyer not reached (30% of cases) included."
+
+[[fact]]
+id = "sa.cod.fee.oto.max"
+market = "SA"
+claim = "Highest cash on delivery fee among ten Saudi couriers through OTO, Naqel"
+value = 14
+unit = "SAR/order"
+source_url = "https://www.tryoto.com/otopedia/blog/%D8%A7%D8%B1%D8%AE%D8%B5-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D8%AD%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+source_type = "vendor"
+quote = "14.00 (Highest COD Fee)"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-06-15"
+notes = "The ten fees: 3, 4, 6, 6, 6, 8, 8, 8, 8, 14; middle 7 SAR = 1.87 USD. The page is of June 2025 and its own date line was left as a placeholder: check in the OTO account."
+
+[[fact]]
+id = "ma.cod.return.sendit"
+market = "MA"
+claim = "Sendit Morocco: charge for a refused or cancelled parcel"
+value = "free"
+unit = "text"
+source_url = "https://centrelivraison.com/en/guides/delivery-companies-morocco-comparison"
+source_type = "secondary"
+quote = "refusals and cancellations free"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "Read by a comparison site on the company page on 21 October 2026. 19 DH inside Casablanca, 35 DH to other big cities."
+
+[[fact]]
+id = "ma.cod.return.coliaty"
+market = "MA"
+claim = "Coliaty Morocco: charge for a refused parcel"
+value = "5-10"
+unit = "MAD/parcel"
+source_url = "https://centrelivraison.com/en/guides/delivery-companies-morocco-comparison"
+source_type = "secondary"
+quote = "return free, refusal 5 to 10 DH"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "5 to 10 DH = 0.49 to 0.99 USD. 20 DH inside Casablanca, 35 DH elsewhere."
+
+[[fact]]
+id = "ma.cod.return.cathedis"
+market = "MA"
+claim = "Cathedis Morocco: returns are free only up to a share of the parcels"
+value = "10 or 20 percent of parcels"
+unit = "text"
+source_url = "https://centrelivraison.com/en/guides/delivery-companies-morocco-comparison"
+source_type = "secondary"
+quote = "free up to 10% (Silver) or 20% (Gold) of parcels"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "With 30% refusals the parcels above the limit are charged; that price is not published."
+
+[[fact]]
+id = "ma.cod.return.forcelog"
+market = "MA"
+claim = "Forcelog Morocco: return charge"
+value = 0
+unit = "MAD/parcel"
+source_url = "https://centrelivraison.com/en/guides/delivery-companies-morocco-comparison"
+source_type = "secondary"
+quote = "return 0 DH"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "Ameex prints the same."
+
+[[fact]]
+id = "ma.cod.fee.amana"
+market = "MA"
+claim = "Amana (Morocco post): fee to pay the collected cash back"
+value = 12
+unit = "MAD/parcel"
+source_url = "https://centrelivraison.com/en/guides/delivery-companies-morocco-comparison"
+source_type = "secondary"
+quote = "same day via Al Barid Bank, 12 DH"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "The only fee for collected cash that any of 20 Moroccan couriers prints. 12 DH = 1.18 USD."
+
+[[fact]]
+id = "ma.delivery.big_cities.2026"
+market = "MA"
+claim = "Morocco: delivery from Casablanca to other big cities at Sendit, Forcelog, Ameex, Coliaty"
+value = 35
+unit = "MAD/parcel"
+source_url = "https://centrelivraison.com/en/guides/delivery-companies-morocco-comparison"
+source_type = "secondary"
+quote = "35 DH"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "18 to 20 DH inside Casablanca, 39 to 45 DH to remote places. 35 DH = 3.45 USD, close to the 3.5 in the model."
+
+[[fact]]
+id = "ma.cod.return.consonews.2026"
+market = "MA"
+claim = "Morocco: return rate of online orders outside food can reach"
+value = "30-40"
+unit = "percent"
+source_url = "https://consonews.ma/news/hightech-section5/e-commerce-marocain-jusqua-40-de-retours-dans-un-marche-encore-domine-par-le-paiement-a-la-livraison"
+source_type = "secondary"
+quote = "Dans le e-commerce non alimentaire, le taux de retour peut atteindre 30% à 40%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10-29"
+notes = "Press article, names no study. \"Can reach\": an upper range, not a mean."
+
+[[fact]]
+id = "ma.cod.rto.egrow"
+market = "MA"
+claim = "Morocco: cash on delivery orders that come back, vendor range"
+value = "20-35"
+unit = "percent"
+source_url = "https://www.egrow.com/en/blog/cash-on-delivery-morocco-seller-guide-2026"
+source_type = "vendor"
+quote = "often between 20% and 35%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-14"
+notes = "Another page of the same vendor says 25 to 35%. No sample."
+
+[[fact]]
+id = "tr.cod.fee.aras.minimum"
+market = "TR"
+claim = "Turkey: least cash on delivery fee per parcel at Aras"
+value = "8-12"
+unit = "TRY/parcel"
+source_url = "https://www.zunapro.com/turkey/tr/blog/e-ticaret-kargo-anlasmalari-kargo-entegrasyonu-rehberi"
+source_type = "vendor"
+quote = "koli başına 8-12 TL alt sınır"
+accessed = 2026-12-30
+confidence = "low"
+notes = "The same guide gives 1.0 to 2.5% of the amount collected. 1.75% of 31.95 USD = 0.56 USD. Undated page of 2026."
+
+[[fact]]
+id = "tr.cod.fee.ticimax"
+market = "TR"
+claim = "Turkey: cash on delivery fee at Yurtici Kargo"
+value = "5-10"
+unit = "TRY/parcel"
+source_url = "https://www.ticimax.com/blog/kapida-odemeli-satis-nasil-yapilir-kapida-odeme-rehberi"
+source_type = "vendor"
+quote = "Genellikle işlem ücreti 5- 10 TL arasında değişmektedir."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-11-06"
+notes = "MNG 7 TL. The page was updated in November 2025 but its text is of 2020, so the figures may be old. Money paid 3 working days after delivery."
+
+[[fact]]
+id = "tr.delivery.failed.bravery"
+market = "TR"
+claim = "Turkey: deliveries that fail because nobody is at home"
+value = "8-12"
+unit = "percent"
+source_url = "https://braverytechnology.com/tr/blog/e-ticaret-lojistik/"
+source_type = "secondary"
+quote = "evde bulunamama nedeniyle başarısız olan teslimatlarin oranı Türkiye’de %8-12 arasında"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-11"
+notes = "Not a refusal rate and no source named. The only figure near it that was found."
+
+[[fact]]
+id = "tr.cod.return.two_ways"
+market = "TR"
+claim = "Turkey: a failed cash on delivery parcel is charged both ways"
+value = "both ways"
+unit = "text"
+source_url = "https://braverytechnology.com/tr/blog/e-ticaret-lojistik/"
+source_type = "secondary"
+quote = "kargo firması iki yon ücret kesiyor"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-11"
+notes = "So the cost of a refusal is one more outbound price."
+
+[[fact]]
+id = "pk.cod.return.leopards_retail"
+market = "PK"
+claim = "Leopards Courier Pakistan: retail COD service charges no return fee"
+value = "no return fees"
+unit = "text"
+source_url = "https://pk.leopardscourier.com/business/ecommerce-economy"
+source_type = "official"
+quote = "No hidden charges—no return fees, taxes, fuel surcharges, or GST."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Retail COD only; the page gives no price and business accounts have their own terms. Money within a week. Undated."
+
+[[fact]]
+id = "id.cod.return_fee.jne"
+market = "ID"
+claim = "JNE Indonesia: charge for a parcel that comes back, share of the way out"
+value = 50
+unit = "percent"
+source_url = "https://help.kiriminaja.com/article/mengatasi-dan-memahami-pengembalian-paket-kebijakan-dan-cara?embed=true"
+source_type = "vendor"
+quote = "50% dari ongkos kirim"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+notes = "Table of the KiriminAja shipping platform. SiCepat and Anteraja also 50%. The way out is charged as well."
+
+[[fact]]
+id = "id.cod.return_fee.jnt"
+market = "ID"
+claim = "J&T Express Indonesia: charge for a parcel that comes back, share of the way back"
+value = 100
+unit = "percent"
+source_url = "https://help.kiriminaja.com/article/mengatasi-dan-memahami-pengembalian-paket-kebijakan-dan-cara?embed=true"
+source_type = "vendor"
+quote = "100% dari ongkos pulang*"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+notes = "Price of the way from the buyer to the sender. TIKI and Pos Indonesia 100% of the way out."
+
+[[fact]]
+id = "id.cod.return_fee.free"
+market = "ID"
+claim = "Indonesia: couriers that bring a refused parcel back free of charge"
+value = "ID Express, Ninja Xpress, SAP Express"
+unit = "text"
+source_url = "https://help.kiriminaja.com/article/mengatasi-dan-memahami-pengembalian-paket-kebijakan-dan-cara?embed=true"
+source_type = "vendor"
+quote = "Tidak dipungut biaya retur"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+notes = "SPX and Lion Parcel free for a limited time only. Choosing the courier decides this cost."
+
+[[fact]]
+id = "in.cod.fee.delhivery"
+market = "IN"
+claim = "Delhivery India: cash on delivery fee per order, or 1.5% if that is more"
+value = 35
+unit = "INR/order"
+source_url = "https://www.clickpost.ai/blog/ecommerce-shipping-cost-statistics-india"
+source_type = "vendor"
+quote = "Delhivery's rate card commonly sets at ₹35 or 1.5% of order value, whichever is higher."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-12"
+notes = "35 INR = 0.38 USD, and the same as 1.5% at 2,333 INR. The article links no rate card."
+
+[[fact]]
+id = "in.cod.return_fee.2026"
+market = "IN"
+claim = "India: charge for a returned parcel"
+value = "32-90"
+unit = "INR/parcel"
+source_url = "https://www.clickpost.ai/blog/ecommerce-shipping-cost-statistics-india"
+source_type = "vendor"
+quote = "usually billed at or near the forward rate, so ₹32 to ₹90 per returned parcel."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-12"
+notes = "The worked example takes 55 INR = 0.59 USD."
+
+[[fact]]
+id = "ng.cod.failure.easysell"
+market = "NG"
+claim = "Nigeria: cash on delivery orders that fail"
+value = "15-20"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/nigeria-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "15-20% of all COD deliveries fail before anyone even opens the door."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-02"
+notes = "Above 25% in smaller cities. Read as addresses and calls that fail, so refusals at the door may come on top. No sample."
+
+[[fact]]
+id = "ng.delivery.lagos.easysell"
+market = "NG"
+claim = "Nigeria: courier fee in Lagos with collection of the cash"
+value = "3-5"
+unit = "USD/order"
+source_url = "https://easysellapp.com/blogs/wiki/nigeria-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "$3-5"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-02"
+notes = "Worked example for an order of 25 USD. The cash fee sits inside."
+
+[[fact]]
+id = "ro.cod.fee.sameday.2026"
+market = "RO"
+claim = "Sameday Romania: cash on delivery fee"
+value = 3
+unit = "percent"
+source_url = "https://quasa.io/ro/media/fan-courier-sau-sameday-rambursul-si-lockerul-aleg-castigatorul"
+source_type = "secondary"
+quote = "rambursul adaugă 3% din suma încasată"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-30"
+notes = "Read on 28 November 2026. At 33.75 USD = 1.01 USD."
+
+[[fact]]
+id = "ro.cod.fee.fanbox.2026"
+market = "RO"
+claim = "FANbox Romania: cash on delivery fee into an account"
+value = 0.9
+unit = "percent"
+source_url = "https://quasa.io/ro/media/fan-courier-sau-sameday-rambursul-si-lockerul-aleg-castigatorul"
+source_type = "secondary"
+quote = "serviciul de ramburs în cont colector costă 0,9% din valoarea încasată"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-30"
+notes = "At 33.75 USD = 0.30 USD, perhaps before VAT. Locker parcel 22.99 lei with VAT for a private sender."
+
+[[fact]]
+id = "bg.cod.fee.speedy.min"
+market = "BG"
+claim = "Speedy Bulgaria: least cash on delivery fee, paid at an office or by bank transfer, with VAT"
+value = 0.61
+unit = "EUR/parcel"
+source_url = "https://services.speedy.bg/priceList/?lang=en"
+source_type = "official"
+quote = "2.4% of the COD amount, no less than 0.61 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-30"
+notes = "0.92 EUR when the courier brings the cash. At 31.50 USD the 2.4% gives 0.76 USD. Valid on 30 December 2026."
+
+[[fact]]
+id = "bg.return.speedy.who"
+market = "BG"
+claim = "Speedy Bulgaria: a refused parcel goes back the same day and the sender pays"
+value = "sender pays"
+unit = "text"
+source_url = "https://services.speedy.bg/priceList/?lang=en"
+source_type = "official"
+quote = "All shipments refused by the consignee shall be returned to the sender on the day of the refusal at sender's expense."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-30"
+notes = "No separate price for the way back; locker to locker to 3 kg costs 2.65 EUR with VAT, delivery to an address 2.56 EUR more."
+
+[[fact]]
+id = "dz.cod.return.maystro"
+market = "DZ"
+claim = "Maystro Algeria: returns are free with its Premium pack below a return rate"
+value = "20 percent or less"
+unit = "text"
+source_url = "https://dzbuild.com/blog/shipping-companies-algeria"
+source_type = "secondary"
+quote = "Free with the Premium pack, if your monthly return rate is 20% or less"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-26"
+notes = "Read on 26 December 2026. DHD and most partners of Zimou also print free returns; NOEST charges an amount it does not publish."
+
+[[fact]]
+id = "dz.courier.no_public_price"
+market = "DZ"
+claim = "Algeria: none of eight couriers prints a price list"
+value = "no public price"
+unit = "text"
+source_url = "https://dzbuild.com/blog/shipping-companies-algeria"
+source_type = "secondary"
+quote = "No price published on their site"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-26"
+notes = "So every Algerian delivery price in the repo is an estimate until a courier answers."
+
+[[fact]]
+id = "vn.cod.refusal.wl123"
+market = "VN"
+claim = "Vietnam: refusal rate of cash on delivery orders from Chinese sellers"
+value = "10-15"
+unit = "percent"
+source_url = "https://www.wl123.com/wu-liu-wiki/bai-ke-zhi-shi/21515.html"
+source_type = "secondary"
+quote = "10%-15%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-03"
+notes = "Logistics portal, no sample; 15 to 30% for Southeast Asia as a whole on the same page."
+
+[[fact]]
+id = "my.marketplace.shopee.id_local"
+market = "MY"
+claim = "Shopee Malaysia: identity paper of a private seller"
+value = "NRIC or MyPR"
+unit = "text"
+source_url = "https://www.bigseller.pro/blog/articleDetails/3237/shopee-seller-verification.htm"
+source_type = "vendor"
+quote = "Submit both front and back of your NRIC or MyPR, if applicable"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-07"
+notes = "The bank account must carry the same name. A firm shows an SSM business profile valid at least 6 months. 45 days to finish the check."
+
+[[fact]]
+id = "my.marketplace.shopee.id_foreigner"
+market = "MY"
+claim = "Shopee Malaysia: a foreigner needs a pass that allows business"
+value = "employment pass or multiple-entry visa"
+unit = "text"
+source_url = "https://www.bigseller.pro/blog/articleDetails/3237/shopee-seller-verification.htm"
+source_type = "vendor"
+quote = "A valid employment pass or multiple-entry visa that allows business activities"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-07"
+notes = "Valid at least 3 more months. Student, dependant and single entry visas are refused."
+
+[[fact]]
+id = "my.marketplace.shopee.foreign_company"
+market = "MY"
+claim = "Shopee Malaysia: a foreign company cannot open a local shop"
+value = "Cross-Border Program only"
+unit = "text"
+source_url = "https://www.bigseller.pro/blog/articleDetails/3237/shopee-seller-verification.htm"
+source_type = "vendor"
+quote = "foreign companies must apply through the Cross-Border Program"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-07"
+notes = "Which countries the programme takes was not read."
+
+[[fact]]
+id = "my.marketplace.shopee.late_rate"
+market = "MY"
+claim = "Shopee Malaysia: share of late parcels in 7 days above which a shop is punished"
+value = 15
+unit = "percent"
+source_url = "https://www.bigseller.com/blog/articleDetails/shopee-malaysia-shipping-policy.4401.htm"
+source_type = "vendor"
+quote = "Previously, the threshold was 10%, but it has now been revised to 15%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-16"
+notes = "Called temporary. The fast handover rate counts for penalty points since 11 May 2026. New sellers get 120 days of grace on the shortest dispatch time."
+
+[[fact]]
+id = "my.marketplace.shopee.dropship"
+market = "MY"
+claim = "Shopee Malaysia: dropshipping is not banned by name, but every method must meet the platform rules"
+value = "not settled"
+unit = "text"
+source_url = "https://cjdropshipping.com/blogs/dropshipping-knowledge/dropship-shopee-malaysia"
+source_type = "vendor"
+quote = "should not assume that every traditional dropshipping method is automatically permitted."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-02"
+notes = "A dropshipping agent, not Shopee. Shopee pages did not open, so ask the seller centre in writing."
+
+[[fact]]
+id = "id.marketplace.shopee.shops_per_ktp"
+market = "ID"
+claim = "Shopee Indonesia: shops one identity card (KTP) can open"
+value = "hingga lima toko"
+unit = "text"
+source_url = "https://www.bloombergtechnoz.com/detail-news/87352/syarat-buka-toko-di-shopee-1-ktp-bisa-berapa-toko/2"
+source_type = "secondary"
+quote = "Satu KTP dapat membuka hingga lima toko."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Five shops, each with its own phone number. A firm shows NIB, NPWP and its deed. The page says nothing on foreigners."
+
+[[fact]]
+id = "id.marketplace.shopee.order_fee.first50"
+market = "ID"
+claim = "Shopee Indonesia: first orders of a new shop without the processing fee"
+value = 50
+unit = "orders"
+source_url = "https://katadata.co.id/amp/digital/e-commerce/687dc73f0685d/shopee-resmi-kenakan-biaya-proses-pesanan-rp-1250-ke-pedagang/"
+source_type = "secondary"
+quote = "biaya proses pesanan tak akan dikenakan 50 pesanan pertama yang diterima penjual baru atau kategori Non-Star"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07"
+notes = "The fee is Rp 1,250, F:id.marketplace.shopee.order_fee."
+
+[[fact]]
+id = "th.marketplace.shopee.commission.most"
+market = "TH"
+claim = "Shopee Thailand: sale fee for ordinary shops in most categories, with VAT"
+value = 16.05
+unit = "percent"
+source_url = "https://www.relevantaudience.com/ecommerce-marketing/shopee-tiktok-shop-seller-fees-thailand/"
+source_type = "secondary"
+quote = "16.05%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "Beauty, health, food, home. In force since 4 August 2026. With the 3.21% payment fee 19.26%."
+
+[[fact]]
+id = "th.marketplace.shopee.commission.clothing"
+market = "TH"
+claim = "Shopee Thailand: sale fee for ordinary shops on clothing, shoes and bags, with VAT"
+value = 17.12
+unit = "percent"
+source_url = "https://www.relevantaudience.com/ecommerce-marketing/shopee-tiktok-shop-seller-fees-thailand/"
+source_type = "secondary"
+quote = "17.12%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "With the payment fee 20.33%."
+
+[[fact]]
+id = "th.marketplace.shopee.commission.phones"
+market = "TH"
+claim = "Shopee Thailand: sale fee for ordinary shops on phones, tablets, laptops, with VAT"
+value = 7.49
+unit = "percent"
+source_url = "https://www.relevantaudience.com/ecommerce-marketing/shopee-tiktok-shop-seller-fees-thailand/"
+source_type = "secondary"
+quote = "7.49%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "The lowest band."
+
+[[fact]]
+id = "th.marketplace.shopee.transaction_fee"
+market = "TH"
+claim = "Shopee Thailand: payment fee, with VAT"
+value = 3.21
+unit = "percent"
+source_url = "https://www.relevantaudience.com/ecommerce-marketing/shopee-tiktok-shop-seller-fees-thailand/"
+source_type = "secondary"
+quote = "3.21%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "3% before VAT."
+
+[[fact]]
+id = "th.marketplace.shopee.order_fee"
+market = "TH"
+claim = "Shopee Thailand: fixed fee per order, with VAT"
+value = 1.07
+unit = "THB/order"
+source_url = "https://www.relevantaudience.com/ecommerce-marketing/shopee-tiktok-shop-seller-fees-thailand/"
+source_type = "secondary"
+quote = "The fixed 1.07 baht per order is not in the percentages."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "0.032 USD."
+
+[[fact]]
+id = "vn.marketplace.shopee.payment_fee"
+market = "VN"
+claim = "Shopee Vietnam: payment fee on card and instalment orders, with VAT"
+value = 4.91
+unit = "percent"
+source_url = "https://cellphones.com.vn/sforum/cac-loai-phi-shopee"
+source_type = "secondary"
+quote = "Thẻ tín dụng/ghi nợ, trả góp: khoảng 4.91%/đơn (đã gồm VAT)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-01"
+notes = "4 to 5% for cash on delivery and wallets. It comes on top of the fixed fee, F:vn.marketplace.shopee.fixed_fee.fashion."
+
+[[fact]]
+id = "vn.marketplace.shopee.id"
+market = "VN"
+claim = "Shopee Vietnam: identity paper at registration"
+value = "citizen card or passport"
+unit = "text"
+source_url = "https://shopee.vn/blog/cach-mo-shop-tren-shopee/"
+source_type = "official"
+quote = "chọn loại giấy tờ (CCCD/Hộ chiếu)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-04-18"
+notes = "Tax code, and a business licence for a household or firm. The page is silent on foreigners. Since 1 July 2025 Shopee withholds and pays the tax of private and household sellers."
+
+[[fact]]
+id = "sg.marketplace.shopee.who"
+market = "SG"
+claim = "Shopee Singapore: who may register"
+value = "NRIC or FIN, or an ACRA firm"
+unit = "text"
+source_url = "https://www.worldfirst.com/sg/blog/international-transactions/shopee-seller-guide-selling-internationally-from-singapore/"
+source_type = "vendor"
+quote = "Individual sellers can register with an NRIC or FIN, while businesses register with an ACRA-registered entity."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-15"
+notes = "FIN is the number of a foreigner who lives there. A Singapore bank account receives the money."
+
+[[fact]]
+id = "sg.marketplace.shopee.sip"
+market = "SG"
+claim = "Shopee lists goods of Singapore shops in three neighbour countries"
+value = "Malaysia, Thailand, Philippines"
+unit = "text"
+source_url = "https://www.worldfirst.com/sg/blog/international-transactions/shopee-seller-guide-selling-internationally-from-singapore/"
+source_type = "vendor"
+quote = "the programme that lets Singapore sellers list on Shopee Malaysia, Shopee Thailand and Shopee Philippines."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-15"
+notes = "One Singapore shop reaches four countries."
+
+[[fact]]
+id = "sg.marketplace.shopee.sip.payout"
+market = "SG"
+claim = "Shopee International Platform: working days until the money is released"
+value = 15
+unit = "working days"
+source_url = "https://www.worldfirst.com/sg/blog/international-transactions/shopee-seller-guide-selling-internationally-from-singapore/"
+source_type = "vendor"
+quote = "releases the payment to your seller wallet within 15 working days of the delivery being confirmed."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-15"
+notes = "For orders from the neighbour countries only."
+
+[[fact]]
+id = "shopee.api.account"
+market = "GLOBAL"
+claim = "Shopee Open Platform: account needed for the API"
+value = "individual or registered business seller"
+unit = "text"
+source_url = "https://www.odoo.com/documentation/19.0/applications/sales/sales/shopee_connector/setup.html"
+source_type = "vendor"
+quote = "active Shopee seller account (Individual or Registered Business)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Partner id and key from the app list; one shop works with one Odoo database only."
+
+[[fact]]
+id = "shopee.api.min_orders"
+market = "GLOBAL"
+claim = "Shopee Open Platform: many countries ask for a number of orders before API access"
+value = "minimum number of orders"
+unit = "text"
+source_url = "https://www.odoo.com/documentation/19.0/applications/sales/sales/shopee_connector/setup.html"
+source_type = "vendor"
+quote = "Many regions require a minimum number of orders within a specific time frame"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The number is not given. Plan on file upload by hand for the first months."
+
+[[fact]]
+id = "skroutz.payout.days"
+market = "GR"
+claim = "Skroutz pays shops"
+value = "1st and 15th of each month"
+unit = "text"
+source_url = "https://support.channelengine.com/hc/en-us/articles/11977428792349"
+source_type = "vendor"
+quote = "1st and 15th of each month"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "The same guide names a setup fee, once as 469 and once as 496 EUR; the Skroutz price list read shows none."
+
+[[fact]]
+id = "skroutz.feed.every"
+market = "GR"
+claim = "Skroutz reads the price and stock file of a shop every"
+value = 15
+unit = "minutes"
+source_url = "https://base.com/en-US/help/knowledgebase/skroutz-integration-setup"
+source_type = "vendor"
+quote = "currently occurs every 15 minutes"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Prices change only through the file, orders come through an API key from the Skroutz panel."
+
+[[fact]]
+id = "skroutz.feed.min_offers"
+market = "GR"
+claim = "Skroutz checks a new shop only when its file holds at least"
+value = 20
+unit = "offers"
+source_url = "https://base.com/en-US/help/knowledgebase/skroutz-integration-setup"
+source_type = "vendor"
+quote = "you need to add at least 20 product offers to it."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A one product shop does not pass."
+
+[[fact]]
+id = "worten.seller.form"
+market = "PT"
+claim = "Worten marketplace takes firms and sole traders, no private person"
+value = "companies and sole traders"
+unit = "text"
+source_url = "https://www.worten.es/i/f5501d5811619328b0b750c0933eb36aaba93c35"
+source_type = "official"
+quote = "solo las personas jurídicas o los empresarios individuales pueden registrarse como Vendedores"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Clause 3.5 of the seller terms for worten.pt and worten.es. The seller must be registered for tax where it sits or ships from."
+
+[[fact]]
+id = "worten.seller.documents"
+market = "PT"
+claim = "Worten marketplace asks for a certificate of VAT registration in the EU"
+value = "EU VAT certificate, commercial register extract"
+unit = "text"
+source_url = "https://www.worten.es/i/f5501d5811619328b0b750c0933eb36aaba93c35"
+source_type = "official"
+quote = "Certificado de registro de IVA en la UE"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Annex II. A firm outside the EU therefore needs an EU VAT number first."
+
+[[fact]]
+id = "worten.payout.cycle"
+market = "PT"
+claim = "Worten pays sellers in two cycles a month"
+value = "every 15 days"
+unit = "text"
+source_url = "https://www.worten.es/i/f5501d5811619328b0b750c0933eb36aaba93c35"
+source_type = "official"
+quote = "dos ciclos mensuales de 15 (quince) en 15 (quince) días"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Annex IV. An order without a confirmation of the buyer counts as received 21 days after acceptance plus the lead time."
+
+[[fact]]
+id = "worten.order.confirm_hours"
+market = "PT"
+claim = "Worten: hours to accept an order"
+value = 72
+unit = "hours"
+source_url = "https://www.worten.es/i/f5501d5811619328b0b750c0933eb36aaba93c35"
+source_type = "official"
+quote = "72 (setenta y dos) horas a partir de la recepción del pedido"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Then 2 days to ship plus the lead time you declared, 30 days at most. Breaches suspend the shop. The commission is taken on the total with shipping; 29.99 EUR a month before VAT."
+
+[[fact]]
+id = "cdon.service_fee.se"
+market = "SE"
+claim = "CDON service fee per product sold in Sweden, before VAT"
+value = 20
+unit = "SEK/product"
+source_url = "https://support.cdon.com/hc/en-us/article_attachments/36231055361300"
+source_type = "official"
+quote = "SEK 20 per Product on sales to Customers in Sweden."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-11-01"
+notes = "Terms v 2024.4. Clause 13.10 also sets DKK 15 in Denmark, NOK 20 in Norway, 2 EUR in Finland. 20 SEK = 1.90 USD, 15 DKK = 2.14 USD. Per product, so a set sold as one product pays once."
+
+[[fact]]
+id = "cdon.commission.base"
+market = "SE"
+claim = "CDON takes its commission on gross sales"
+value = "gross sales"
+unit = "text"
+source_url = "https://support.cdon.com/hc/en-us/article_attachments/36231055361300"
+source_type = "official"
+quote = "calculated on Gross Sales for all Product orders"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-11-01"
+notes = "Clause 13.3: returns and refunds do not lower the commission. The terms print no rate."
+
+[[fact]]
+id = "cdon.stock.rule"
+market = "SE"
+claim = "CDON: goods must be in stock or come through an equal supply solution"
+value = "in stock or equivalent"
+unit = "text"
+source_url = "https://support.cdon.com/hc/en-us/article_attachments/36231055361300"
+source_type = "official"
+quote = "kept in stock, or equivalent supply solution"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-11-01"
+notes = "Clause 5.2.3, the nearest text to a dropshipping rule. With 10 working days of delivery at most, only stock near the buyer passes."
+
+[[fact]]
+id = "cdon.payout.second"
+market = "SE"
+claim = "CDON pays on the 14th and the 28th of each month"
+value = "14th and 28th"
+unit = "text"
+source_url = "https://support.cdon.com/hc/en-us/articles/37264885835156-Key-guidelines-when-selling-on-CDON"
+source_type = "official"
+quote = "The second payment occurs on the 28th each month regardless of the amount of your sales since the last payment."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The payment of the 14th needs 3,000 SEK, NOK or DKK of sales. By the terms an order enters a period 14 days after it was sent. A vendor guide says the 10th and 25th."
+
+[[fact]]
+id = "cdon.delivery.max"
+market = "SE"
+claim = "CDON: longest delivery time"
+value = 10
+unit = "working days"
+source_url = "https://support.cdon.com/hc/en-us/articles/37264885835156-Key-guidelines-when-selling-on-CDON"
+source_type = "official"
+quote = "The maximum delivery time on CDON is 10 working days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Orders not marked as sent within 7 days are cancelled. This closes slow lines from China."
+
+[[fact]]
+id = "cdon.onboarding.papers"
+market = "SE"
+claim = "CDON: papers for a new shop"
+value = "company registration, VAT certificate, ID with selfie, bank statement"
+unit = "text"
+source_url = "https://support.cdon.com/hc/en-us/articles/28512225457044-Onboarding-process-on-CDON"
+source_type = "official"
+quote = "Company registration certificate"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Then a form for the tax reporting rule DAC7 and product compliance papers. Login comes within a couple of weeks."
+
+[[fact]]
+id = "nz.marketplace.trademe.who"
+market = "NZ"
+claim = "Trade Me: where a seller must be"
+value = "New Zealand or Australia"
+unit = "text"
+source_url = "https://www.trademe.co.nz/help/757/sellers-outside-new-zealand"
+source_type = "official"
+quote = "To sell on Trade Me you must be located in New Zealand or Australia, or have specific written authorisation from Trade Me."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sellers outside New Zealand must offer the built-in payment. Older help page, undated."
+
+[[fact]]
+id = "nz.marketplace.trademe.possession"
+market = "NZ"
+claim = "Trade Me: professional sellers must hold the goods"
+value = "goods in possession"
+unit = "text"
+source_url = "https://www.trademe.co.nz/c/marketplace/article/professional-seller-obligations"
+source_type = "official"
+quote = "Items must be in your possession."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fits the ban on dropshipping without approval, F:nz.marketplace.trademe.dropship."
+
+[[fact]]
+id = "nz.marketplace.trademe.payout"
+market = "NZ"
+claim = "Trade Me: money from the built-in payment reaches a New Zealand bank account"
+value = "the same day"
+unit = "text"
+source_url = "https://help.trademe.co.nz/hc/en-us/articles/360007264471"
+source_type = "official"
+quote = "Transfer the money to your New Zealand bank account the same day"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Transfers leave at 9:00, 15:00 and 21:00; checks can take more than 24 hours."
+
+[[fact]]
+id = "nz.marketplace.trademe.api"
+market = "NZ"
+claim = "Trade Me API is for in-trade sellers with their own goods"
+value = "in-trade sellers only"
+unit = "text"
+source_url = "https://help.trademe.co.nz/hc/en-us/articles/7498025705753-Using-the-Trade-Me-API"
+source_type = "official"
+quote = "in-trade sellers to list their own products on Trade Me Marketplace"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Approval through the developer site; since 10 April 2026 no other new applications for Marketplace."
+
+[[fact]]
+id = "nz.marketplace.trademe.api.limit"
+market = "NZ"
+claim = "Trade Me API: calls per hour for one app and user"
+value = 1000
+unit = "calls/hour"
+source_url = "https://developer.trademe.co.nz/api-overview/rate-limiting"
+source_type = "official"
+quote = "Authenticated API calls are limited to 1,000 calls an hour, charged per consumer application per user."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Answer 429 above it. Catalogue calls do not count."
+
+[[fact]]
+id = "ke.marketplace.jumia.documents"
+market = "KE"
+claim = "Jumia Kenya: paper of a private seller"
+value = "copy of ID, passport or national ID"
+unit = "text"
+source_url = "https://vendorhub.jumia.co.ke/Seller%20Registration/"
+source_type = "official"
+quote = "A copy of your ID (Passport, National ID)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page says anyone can sell. A firm adds its registration (CR12), KRA PIN and a company bank statement. Undated."
+
+[[fact]]
+id = "ke.marketplace.jumia.payout.weekly"
+market = "KE"
+claim = "Jumia Kenya pays every week"
+value = "Wednesday"
+unit = "text"
+source_url = "https://vendorhub.jumia.co.ke/how-to-get-paid/"
+source_type = "official"
+quote = "Weekly payments are done every Wednesday for orders delivered the previous week."
+accessed = 2026-12-30
+confidence = "high"
+notes = "To a bank account or M-PESA. Monthly payers get it on the 8th working day. Another page of the same hub says every two weeks or monthly, F:ke.marketplace.jumia.payout: read your contract."
+
+[[fact]]
+id = "ke.marketplace.jumia.commission.cookware"
+market = "KE"
+claim = "Jumia Kenya 2026: commission on cookware sets"
+value = 15
+unit = "percent"
+source_url = "https://vendorhub.jumia.co.ke/commissions/"
+source_type = "official"
+quote = "15%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Sheet by category path, read in part. Also power banks and smart watches. VAT not mentioned."
+
+[[fact]]
+id = "ke.marketplace.jumia.commission.plates"
+market = "KE"
+claim = "Jumia Kenya 2026: commission on dinner plates"
+value = 18
+unit = "percent"
+source_url = "https://vendorhub.jumia.co.ke/commissions/"
+source_type = "official"
+quote = "18%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Also perfume and bicycles for children. The highest rate seen is 20% on books."
+
+[[fact]]
+id = "ke.marketplace.jumia.commission.phones"
+market = "KE"
+claim = "Jumia Kenya 2026: commission on phones"
+value = 6
+unit = "percent"
+source_url = "https://vendorhub.jumia.co.ke/commissions/"
+source_type = "official"
+quote = "6%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Televisions and laptops 8%, fridges 10%, irons and kettles 12%."
+
+[[fact]]
+id = "ng.marketplace.jumia.commission.vat"
+market = "NG"
+claim = "Jumia Nigeria: VAT sits inside the printed commission"
+value = 7.5
+unit = "percent"
+source_url = "https://vendorhub.jumia.com.ng/commissions-copy/"
+source_type = "official"
+quote = "7.5% VAT has been included in the commission fee to allow for easy calculation of applicable fees."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-11"
+notes = "So add nothing for VAT."
+
+[[fact]]
+id = "ng.marketplace.jumia.commission.phones"
+market = "NG"
+claim = "Jumia Nigeria: commission on phones and tablets in the example of the 2026 page"
+value = 6
+unit = "percent"
+source_url = "https://vendorhub.jumia.com.ng/commissions-copy/"
+source_type = "official"
+quote = "with 6% Commission."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-11"
+notes = "The sum beside it uses 6.5%, NGN 325 on a phone of 5,000. The table by category is a picture."
+
+[[fact]]
+id = "ng.marketplace.jumia.shipping_contribution"
+market = "NG"
+claim = "Jumia Nigeria: sellers pay a part of the shipping of each item, by category"
+value = "by category, amounts in a picture"
+unit = "text"
+source_url = "https://vendorhub.jumia.com.ng/fees-copy/"
+source_type = "official"
+quote = "The shipping cost contribution is a fee that is charged to support the logistics involved in moving items ordered from one point to another."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-15"
+notes = "Rates since 15 January 2026, 7.5% VAT inside; the only amount in text is NGN 4,300 for an item over 50 kg. Items on Jumia Express and items marked drop shipping pay different amounts."
+
+[[fact]]
+id = "gh.marketplace.jumia.commission.vat"
+market = "GH"
+claim = "Jumia Ghana: VAT sits inside the printed commission"
+value = "included"
+unit = "text"
+source_url = "https://vendorhub.jumia.com.gh/commissions-2/"
+source_type = "official"
+quote = "NB: Please note that the commission fees are VAT inclusive."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-15"
+notes = "The table by category is a picture; 20% on fashion and GHS 8 of shipping in the example."
+
+[[fact]]
+id = "jumia.global.documents"
+market = "GLOBAL"
+claim = "Jumia for Chinese and other cross-border firms: papers"
+value = "business licence, Payoneer account, ID of the legal representative, sales proof of another shop"
+unit = "text"
+source_url = "https://www.payoneer.com/zh-hans/seller-green-channel/jumia/"
+source_type = "vendor"
+quote = "注册公司名下的其他跨境店铺季度流水截图"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A page for Chinese sellers. No open list of admitted countries was found."
+
+[[fact]]
+id = "jumia.global.payout"
+market = "GLOBAL"
+claim = "Jumia pays cross-border sellers in dollars"
+value = "every two weeks"
+unit = "text"
+source_url = "https://www.payoneer.com/zh-hans/seller-green-channel/jumia/"
+source_type = "vendor"
+quote = "每两周回款一次"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Through Payoneer."
+
+[[fact]]
+id = "jumia.global.local_currency"
+market = "GLOBAL"
+claim = "Jumia: sellers from abroad may take local money weekly instead of dollars every two weeks"
+value = "weekly in local money"
+unit = "text"
+source_url = "https://vendor.jumia.com/?p=1131"
+source_type = "official"
+quote = "Local currency is collected weekly, while USD is collected every two weeks."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For Nigeria, Ghana, Kenya, Senegal, Ivory Coast, Uganda; the bank account must carry the name of the local firm, or use a collection service."
+
+[[fact]]
+id = "meta.cpm.superads.conversion.ar.2026"
+market = "AR"
+claim = "Facebook CPM in Argentina, conversion campaigns, mean of twelve monthly medians"
+value = 7.51
+unit = "USD"
+source_url = "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/argentina/conversion/facebook?range=custom"
+source_type = "benchmark"
+quote = "Argentina's CPM averaged 7.51, compared with 19.38 for the global benchmark"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "December 2025 to November 2026, months from 4.29 to 11.97, accounts of the Superads tool (3 billion USD of spend in all countries; number of Argentine accounts not given). Superads runs above Lebesgue: Brazil 4.48 against 2.63, India 3.25 against 1.36."
+
+[[fact]]
+id = "meta.cpm.superads.all.ar.2026"
+market = "AR"
+claim = "Facebook CPM in Argentina, all campaign goals, mean of monthly medians"
+value = 3.62
+unit = "USD"
+source_url = "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/argentina"
+source_type = "benchmark"
+quote = "Argentina's median CPM averaged about $3.62,"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10"
+notes = "Months from 0.20 to 16.79, so few accounts. The page header says October 2025 to September 2026, the text July 2025 to July 2026."
+
+[[fact]]
+id = "meta.cpm.range.pk.2026"
+market = "PK"
+claim = "Facebook CPM range in Pakistan, agency blog"
+value = "0.60-1.80"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Pakistan | $0.60 - $1.80 | +14%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix prints ranges only and names no data source, method or sample."
+
+[[fact]]
+id = "meta.cpm.range.id.2026"
+market = "ID"
+claim = "Facebook CPM range in Indonesia, agency blog"
+value = "1.00-2.80"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Indonesia | $1.00 - $2.80 | +10%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix prints ranges only and names no data source, method or sample."
+
+[[fact]]
+id = "meta.cpm.range.ng.2026"
+market = "NG"
+claim = "Facebook CPM range in Nigeria, agency blog"
+value = "0.80-2.20"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Nigeria | $0.80 - $2.20 | +15%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix prints ranges only and names no data source, method or sample."
+
+[[fact]]
+id = "meta.cpm.ecom.ng.2026"
+market = "NG"
+claim = "Facebook CPM in Nigeria for online shops, range"
+value = "2000-5000"
+unit = "NGN"
+source_url = "https://grey.co/blog/facebook-ads-cost-nigeria"
+source_type = "secondary"
+quote = "N2,000-N5,000"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "1.43 to 3.57 USD at 0.0007145. The page says its ranges rest on Nigerian advertiser data in 2026, without a number of accounts."
+
+[[fact]]
+id = "meta.cpm.conversion.ng.2026"
+market = "NG"
+claim = "Facebook CPM in Nigeria for campaigns with a purchase goal, range"
+value = "5000-15000"
+unit = "NGN"
+source_url = "https://grey.co/blog/facebook-ads-cost-nigeria"
+source_type = "secondary"
+quote = "N5,000-N15,000+"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "3.57 to 10.72 USD. Same page, table by goal: a purchase campaign costs three times a reach campaign."
+
+[[gap]]
+question = "Tracked parcel price from China per country out of the price file of YunExpress, 4PX, Yanwen, SDH or CJ"
+tried = "YunExpress rate card is on Scribd behind a sign-in, runtodropship and the Sup guide print no table, SFC and shipforwarder show calculators only, two PFC pages and gjkdwl came back empty, looperbuy could not be read. Used instead: a dated e-Youbao list, a China Post list, one sourcing agent with 210 countries, one shopping agent."
+
+[[gap]]
+question = "China to Algeria and to Libya: a parcel line with a price"
+tried = "The sourcing agent prints no price for Algeria; China Post does not accept parcels to Libya in the agent list. Algeria rests on one undated postal price."
+
+[[gap]]
+question = "Real days to the door from China by country, measured"
+tried = "Only promises of carriers and agents were found; none counts customs stops."
+
+[[gap]]
+question = "Egypt: COD fee and price of the way back at Bosta, Mylerz, J&T, Aramex"
+tried = "Bosta Shopify pages and plugin show no price; no price page in search. Only the rule that the shop pays the shipping of a refused order, F:bosta.refused.shipping.liability.eg."
+
+[[gap]]
+question = "Saudi Arabia: what couriers charge for a refused parcel, and a refusal rate with a sample"
+tried = "OTO table has no return column, Zid terms name none; no courier page with a price found."
+
+[[gap]]
+question = "Kenya and Nigeria: COD fee and price of the way back from a named courier"
+tried = "brands.ng on GIG and the Kolonell Kenya article name neither (the latter prices in FCFA); thekenyatimes tables on G4S and Wells Fargo not opened."
+
+[[gap]]
+question = "Greece and Hungary: price of the way back for a refused parcel, contract COD fee"
+tried = "ACS price lists read cover only small items or name no return price; Foxpost terms of August 2026 point to a price annex that was not in the text; the GLS annex holds no price."
+
+[[gap]]
+question = "Iraq and Tunisia: price of the way back and COD fee"
+tried = "Shafaq gives only delivery prices; nothing newer than the facts already in the repo."
+
+[[gap]]
+question = "Refusal rates with a stated sample for EG, SA, AE, MA, TR, PK, NG, KE, DZ, IQ"
+tried = "Vendors and press only, none with a sample. Markaz, a Pakistani reseller platform, writes that no audited national figure exists."
+
+[[gap]]
+question = "Shopee: own fee pages, dropshipping rule and payout days in ID, MY, TH, VN, SG; which foreign countries its cross-border programme takes"
+tried = "Search gave third parties; the WorldFirst pages speak of sellers already on Shopee Singapore."
+
+[[gap]]
+question = "Skroutz: written rule for a shop without a Greek tax number, and on dropshipping"
+tried = "ChannelEngine asks only for a VAT number; the Zunapro guide did not open. The only official line read: prices are for shops inside Greece, F:skroutz.shops.in_greece."
+
+[[gap]]
+question = "Worten: commission by category"
+tried = "The terms point to the settings page of the platform."
+
+[[gap]]
+question = "Jumia Nigeria and Ghana: commission by category, papers in Nigeria, dropshipping rule, vendor API"
+tried = "The tables are pictures; the Nigerian FAQ speaks only of JumiaPay; no API page read."
+
+[[gap]]
+question = "Meta CPM with a sample for JO, BH, OM, PK, ID, VN, TH, KE, IQ, LY, PE, LK, GH"
+tried = "Lebesgue has none of them, Superads showed only Argentina in search, AdAmigo has 15 other countries, Stackmatix prints ranges for PK, ID, NG, VN, TH, KE, PE, AR and lacks JO, BH, OM, IQ, LY, LK, GH; Adligator refused the page. A Kenyan guide says that no official figure exists."
+
+[[gap]]
+question = "Which woods, oils and glues may touch food under French and German national rules (boards, bowls, spoons), and what a test of them costs"
+tried = "Not searched. EU level holds only the plastics import rule in this repo, F:eu.foodcontact.china_declaration."
+
+[[gap]]
+question = "Start date for micro and small firms and list of customs codes (heading 4419 among them) of the EU deforestation rule"
+tried = "Not searched. The legal lists carry the last known dates marked [K]."
+
+[[gap]]
+question = "Exact page text behind the corrected Jumia prices of washing machine tablets and the cable kit in Egypt"
+tried = "A reader noted the prices on 2026-12-30 without keeping the text; the site could not be opened again from here."

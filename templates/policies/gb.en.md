@@ -5,12 +5,13 @@ VAT: a seller based outside the UK registers from the first sale [F:uk.vat.overs
 Northern Ireland needs an EU-style responsible operator [F:uk.ni.gpsr.reo]: keep BT postcodes excluded until that is in place, or delete that line.
 Penalty ceiling [F:uk.dmcc.max_penalty_pct] [F:uk.dmcc.max_penalty_fixed].
 NOT IN FACTS (know-how, reviewer confirms): refund of standard outbound delivery on cancellation; who may be made to pay return postage; short-term right to reject faulty goods; UK GDPR wording and ICO registration.
+{{tax_line}} = "Prices include VAT." only for a seller registered for VAT, else leave it out.
 -->
 ## shipping
 ### Delivery
 **Sent from.** {{ship_from_country}}.
 **When.** Dispatched within {{dispatch_days}} working days by {{courier_name}}, usually delivered {{delivery_days_min}} to {{delivery_days_max}} working days later. The dates at checkout are the ones we commit to.
-**Cost.** {{shipping_cost}}, shown before you pay. Prices include VAT and any import charges, so there is nothing to pay at the door.
+**Cost.** {{shipping_cost}}, shown before you pay. {{tax_line}} Prices include any import charges, so there is nothing to pay at the door.
 **Where.** Great Britain. We don't currently deliver to Northern Ireland.
 **If we're late.** We write before the date with a new one. You can cancel instead and get a full refund.
 

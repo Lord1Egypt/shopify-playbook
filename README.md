@@ -1,6 +1,6 @@
 # shopify-playbook
 
-An operating base for a model that plans, starts and runs online stores: Shopify and 51 other platforms, 57 countries (57 with a legal checklist), capital from 0 to 100M USD, with or without ad money.
+An operating base for a model that plans, starts and runs online stores: Shopify and 57 other platforms, 57 countries (57 with a legal checklist), capital from 0 to 100M USD, with or without ad money.
 
 - Model: start at [AGENTS.md](AGENTS.md).
 - المالك: [OWNER.ar.md](OWNER.ar.md).
@@ -9,6 +9,7 @@ An operating base for a model that plans, starts and runs online stores: Shopify
 |---|---|
 | Decisions on one page | [docs/00-essence.md](docs/00-essence.md) |
 | What is covered, and how well | [docs/coverage.md](docs/coverage.md) (generated) |
+| Weeks, hours, money and gates for four usual owners | [docs/plans.md](docs/plans.md) |
 | Money plans, stock on hand, buying a store | [docs/capital.md](docs/capital.md) |
 | Product and supplier search | [docs/product.md](docs/product.md) |
 | Who sells to you, terms and price level (48 cards) | `python3 -m playbook suppliers`, `data/suppliers.toml` |

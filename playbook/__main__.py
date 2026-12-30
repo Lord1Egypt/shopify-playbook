@@ -56,7 +56,7 @@ def c_init(a):
 def c_check(a):
     from . import facts, params, quotes, records
     reg = facts.load()
-    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check(a.fix_quotes)
+    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_candidates() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check(a.fix_quotes)
     for e in errs:
         print(e)
     print(f"{len(reg.facts)} facts, {len(reg.gaps)} open gaps, {len(facts.stale(reg))} older than {facts.STALE_DAYS} days, {len(errs)} errors")
@@ -65,7 +65,10 @@ def c_check(a):
 
 def c_suppliers(a):
     from . import search
-    found = search.suppliers(a.into, a.ships_from, a.kind, a.max_share)
+    into = (a.into or "").upper()
+    found, parcels, lots = search.closed_to_parcels(into, search.suppliers(a.into, a.ships_from, a.kind, a.max_share))
+    if parcels or lots:
+        print(f"{into} is closed to parcels from abroad: no duty-free value to plan on, `show {into}` under import. Only cards with stock in {into} are listed.\n")
     priced, ask = [r for r in found if r.get("goods_share")], [r for r in found if not r.get("goods_share")]
     for r in priced:
         print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | goods share {'-'.join(f'{x:.2f}' for x in dict.fromkeys(r['goods_share']))} | use when: {r['use_when']}")
@@ -74,6 +77,10 @@ def c_suppliers(a):
     for r in ask:
         print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | use when: {r['use_when']}")
     print(f"\n{len(priced)} cards with a price, {len(ask)} without. Whole card: `show <id>`. A share under 0.65 only gets a supplier on the list. Whether ads can be paid is decided by `product_must` for your shop price and click price (`unit <country> <model>`).")
+    if parcels:
+        print(f"Left out, they send parcels from outside {into}: {', '.join(r['id'] for r in parcels)}")
+    if lots:
+        print(f"Only for a lot that you import yourself, with duty and papers first: {', '.join(r['id'] for r in lots)}")
     if a.into:
         print(search.dealer_recipe(a.into.upper()))
     return 0 if found else 1
@@ -98,6 +105,8 @@ def c_show(a):
     r = search.get(a.id)
     if r and r["kind"] == "country":
         r = {**r, "first_test": search.country_test(r)}
+    if r and r["kind"] == "candidate":
+        r = {**r, "now": search.candidate_now(r)}
     show(r if r else {"error": f"no record {a.id}"})
     return 0 if r else 1
 
@@ -132,10 +141,13 @@ def _case(a):
     """One line instead of a traceback for a wrong market, model or name."""
     from . import scenario
     try:
+        a.set = [[f"{k}={v}" for k, v in scenario.model_terms(a.market.upper(), a.model, pairs(a.set)).items()]]       # price_usd and goods_usd in the table's own names from here on
         return scenario.build(a.market.upper(), a.model, pairs(a.set))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
     except (KeyError, scenario.NotApplicable) as exc:
         ids = ", ".join(scenario.tables()["models"])
-        raise SystemExit(f"{exc}. Names come from data/model/*.toml as market.X, model.X, common.X or channel.X; models: {ids}")
+        raise SystemExit(f"{exc.args[0] if exc.args else exc}. Money for any model: price_usd=38 goods_usd=9. Other names come from data/model/*.toml as market.X, model.X, common.X or channel.X; models: {ids}")
 
 
 def c_unit(a):
@@ -149,7 +161,7 @@ def c_unit(a):
                             "delivered": round(c.unit.contribution / max(c.unit.delivered, 1e-9), 2),
                             "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order, c.unit), 2) if c.unit.contribution > 0 else None,
           "median_new_store_cpa": round(c.median_cpa, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
-          "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
+          "goods_figures": choose.goods_are(c), "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
 
 
 def c_floor(a):
@@ -170,7 +182,10 @@ def c_win(a):
     """What has to be true before this case stops losing in most years."""
     from . import win
     c = _case(a)
-    show(win.conditions(c.market, a.model, a.capital, a.target, pairs(a.set)))
+    try:
+        show(win.conditions(c.market, a.model, a.capital, a.target, pairs(a.set), stop=a.stop, ads_per_day=a.ads_per_day))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
 
 
 def c_sim(a):
@@ -252,9 +267,10 @@ def c_legal(a):
     if not cc:
         return print(f"Lists, one per country the store sells into: {', '.join(c for c in lists if c != 'EU')}. EU = what holds in every member state.\n"
                      "`legal DE` prints one; `legal DE --goods \"face cream\" --seller MA` the papers for these goods and for a seller from there.")
-    seller = (a.seller or "").upper()
-    if seller and (not re.fullmatch("[A-Z]{2}", seller) or seller in ("EU", "UK")):      # any other word would count as "sits abroad"
-        raise SystemExit(f"--seller {a.seller}: the two-letter code of the country the seller sits in, as DE, MA or GB")
+    if a.seller and not (len(a.seller) == 2 and a.seller.isascii() and a.seller.isalpha()):
+        raise SystemExit(f"--seller {a.seller}: give the two-letter ISO code of the country the seller sits in, for example DE, MA or GB")
+    if (a.seller or "").upper() == "UK":
+        a.seller = "GB"
     if a.goods:
         kinds = goods.classes(a.goods)
         print(f"Papers for \"{a.goods}\" in {cc}" + (f", read as: {', '.join(kinds).replace('_', ' ')}" if kinds else "") + ". They come on top of the general list: `legal " + cc + "`.\n")
@@ -282,7 +298,8 @@ def c_legal(a):
 def c_choose(a):
     from . import choose
     try:
-        show(choose.choose(choose.load_intake(a.intake), a.top, not a.table))
+        r = choose.choose(choose.load_intake(a.intake), a.top, not a.table)
+        show(choose.short(r) if a.short else r)
     except (KeyError, ValueError) as exc:
         raise SystemExit(f"{a.intake}: {exc.args[0] if exc.args else exc}") from None
 
@@ -1562,7 +1579,7 @@ def main(argv=None) -> int:
     def case(q):
         q.add_argument("market")
         q.add_argument("model", help="id from data/model/models.toml")
-        q.add_argument("--set", action="append", nargs="+", default=[], metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
+        q.add_argument("--set", action="append", nargs="+", default=[], metavar="scope.name=value", help="e.g. price_usd=38 goods_usd=9 market.cpm=9 common.entrant=1")
         return q
 
     q = add("fx", c_fx, "amount in another currency, monthly rate: `fx 45 EUR` or `fx 45 EUR EGP`")
@@ -1579,7 +1596,7 @@ def main(argv=None) -> int:
     q.add_argument("--fix-quotes", action="store_true", help="after a study: put moved numbers into the prose, then read those sentences again")
     q = add("find", c_find, "search every record")
     q.add_argument("words", nargs="+")
-    q.add_argument("--kind", help="fact, tactic, avoid, experience, failure, platform, country, route, template, fix, chain")
+    q.add_argument("--kind", help="fact, tactic, avoid, experience, failure, platform, country, route, template, candidate, rejected, fix, chain")
     q.add_argument("--market")
     q.add_argument("--limit", type=int, default=12)
     add("show", c_show, "print one record in full").add_argument("id")
@@ -1594,6 +1611,8 @@ def main(argv=None) -> int:
     q = case(add("win", c_win, "what goods cost, price, ad cost or repeat rate stops a case from losing in most years (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--target", type=float, default=0.5, help="share of losing years to get down to, 0.5 by default")
+    q.add_argument("--stop", type=float, help="the owner's stop in USD, as in `choose`; default 35%% of capital")
+    q.add_argument("--ads-per-day", type=float, help="never more than this many USD of ads a day")
     q = case(add("sim", c_sim, "first-year cash simulation (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
@@ -1619,6 +1638,7 @@ def main(argv=None) -> int:
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)
     q.add_argument("--table", action="store_true", help="fast: use the table in results/ instead of simulating each option at the owner's own money and stop")
+    q.add_argument("--short", action="store_true", help="only what the owner hears first: loss, typical year, stop, release, tests, what stays by hand")
     add("product", c_product, "score product candidates from a TOML file, format in data/product.example.toml").add_argument("file")
     q = add("etsy", c_etsy, "Etsy order economics and listing test")
     q.add_argument("price", type=float)
@@ -1658,7 +1678,7 @@ def main(argv=None) -> int:
     q.add_argument("orders", nargs="?", help="Shopify order export")
     q.add_argument("--ads", help="Meta export")
     q.add_argument("--other-spend", type=float, default=0.0, help="spend on Google, TikTok and others in the same days and currency; without it their orders flatter Meta")
-    q.add_argument("--counts", help="no export: placed=40,delivered=22,average=850,ads=3200 in store currency")
+    q.add_argument("--counts", help="no export: placed=40,delivered=22,average=850,ads=3200,refunded=300 in store currency; prepaid=5, or prepaid=all where a marketplace takes the money")
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
     q.add_argument("--goods", type=float, help="everything per order until the goods are ready to go out, USD: price, freight, duty; for dropshipping from China also the parcel")
     q.add_argument("--vat-registered", action="store_true", help="Egypt: the ad tax comes back and VAT leaves the price")

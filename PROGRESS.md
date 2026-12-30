@@ -3,11 +3,13 @@
 State on 2026-12-30, evening. Usable: a model that saw only this repo can take an owner from the intake to a launched product in the practice store.
 
 ## Verified
-- 422 automated tests in 20 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
-- 5,168 facts, each with source, date and exact quote; the linter checks that the number is in the quote. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
+- 438 automated tests in 20 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
+- 5,382 facts with source, date and quote; the linter checks that the number is in the quote. Two Egyptian shop prices carry a reader's note instead of page text and say so. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
 - Numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
 - The clients for Shopify, Meta, TikTok and Google Ads answer 79 request and answer samples from the platforms' documentation (`tests/contracts`); a made-up store runs behind them for weeks (`ops practice`).
-- Seven rounds with fresh models that saw only this repo: 25 owner or operator runs, 4 attacks on money, approvals and customer data. High findings are closed with a test each. The largest: an order could reach the supplier twice, a changed budget ran under an old signature, the test order counted as a sale and kept a losing ad alive, `--dry` was ignored by commands that write, EU owners were sent to a US company.
+- Eight rounds with fresh models that saw only this repo: 29 owner or operator runs, 5 attacks on code, money, approvals and customer data. High findings are closed with a test each. The largest: an order could reach the supplier twice, a changed budget ran under an old signature, the test order counted as a sale and kept a losing ad alive, `--dry` was ignored by commands that write, EU owners were sent to a US company.
+- `choose` and `win` agree on one owner: same stop, same VAT, and the number of tests is counted again for the dearer product that `win` asks for.
+- A shelf of 93 products looked at on one day (`data/candidates.toml`): 16 pass the price check, 9 of them also pay the ads of a typical new listing. None sampled.
 - Errors of the simulator found on the way, all fixed: runs that share a draw counted as independent, stock lots past the loss limit, ad tax paid twice, suppliers assumed at 0.62 of the shop price where open catalogues ask 0.80 to 0.95, goods for repeat orders eaten out of the test lot.
 
 ## Known limits
@@ -17,6 +19,8 @@ State on 2026-12-30, evening. Usable: a model that saw only this repo can take a
 - With `OWNER_KEY` instead of the phone key, whoever runs the executor could sign. Use `rb.approvals`.
 - The simulated owner learns nothing from failed tests: with 5 to 10% cheaper orders after each test, the Dutch dealer case would lose in 62 to 70% of years instead of about 88%.
 - Customer texts and approval pages in German, Turkish, French, Dutch, Romanian, Italian and Spanish were not read by a native speaker.
+- Parcel prices from China come from price lists of agents, the widest one says that duty is in its price: read as if it were not, so cost is too high at worst. Cash fees and refusals in the Gulf, Morocco, Nigeria and Vietnam rest on vendor claims.
+- Hours in `docs/plans.md` are guesses; nobody measured one.
 - VAT inside carrier prices is known for some countries only: list and exceptions at `CARRIER_BEFORE_VAT` in `playbook/scenario.py`.
 
 ## Not verified
