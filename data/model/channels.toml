@@ -34,6 +34,7 @@ aov_ref = { v = 600, src = "K", lo = 300, hi = 1200, why = "typical furniture ba
 cpm_ref = { v = 16.08, src = "D", why = "US figure, so the US CPM is the base" }
 
 [marketplace_ads]
-cpa_ref = { v = 12, src = "K", lo = 6, hi = 25, why = "about 1.2 USD a click at 10% conversion on a marketplace listing; unsourced" }
-aov_ref = { v = 30, src = "K", lo = 20, hi = 45, why = "typical marketplace basket" }
-cpm_ref = { v = 16.08, src = "D", why = "US figure" }
+cpa_ref = { v = 11.78, src = "F:amazon.ads.cpo.smallsellers.2026" }
+aov_ref = { v = 35.7, src = "D", why = "11.78 ad cost per order / 33% ACoS, F:amazon.ads.acos.smallsellers.2026" }
+cpm_ref = { v = 16.08, src = "D", why = "sample is mostly US" }
+elasticity = { v = 0.71, src = "D", lo = 0.5, hi = 0.9, why = "ln(20.18/8.04) / ln(80/22) across price bands, F:amazon.ads.cpo.price.60to100.2026 and F:amazon.ads.cpo.price.15to30.2026" }

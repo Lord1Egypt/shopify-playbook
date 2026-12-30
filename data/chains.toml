@@ -1,0 +1,107 @@
+# Failure chains run through the simulator (python3 -m playbook study stress).
+# Every chain is hypothetical in size and timing; `seen_in` names documented cases with the same shape.
+# shocks: [kind, offset_days, duration_days, size]. Kinds are defined in playbook/sim.py (class Shock).
+# A fix changes the operator's policy or softens a shock; the study reports which fix saves most.
+
+[[chain]]
+id = "viral_stockout_hold"
+title = "Viral ad, supplier runs out, refunds, processor holds payouts, no cash for ads"
+shocks = [["viral", 0, 6, 4], ["stockout", 4, 14, 1], ["refund_wave", 12, 1, 0.25], ["hold", 14, 60, 1], ["ads_off", 14, 20, 1]]
+seen_in = ["exp.stripe-147k-refunded-appliances"]
+
+[[chain]]
+id = "payout_hold"
+title = "Processor holds every payout for 90 days"
+shocks = [["hold", 0, 90, 1]]
+seen_in = ["exp.stripe-147k-refunded-appliances", "exp.trendyol-317k-try-held"]
+
+[[chain]]
+id = "ad_account_ban"
+title = "Main ad account disabled for 45 days, then higher costs on a new pixel"
+shocks = [["ads_off", 0, 45, 1], ["cpa", 45, 60, 1.5]]
+seen_in = ["exp.amazon-section3-retail-arbitrage"]
+
+[[chain]]
+id = "tariff_step"
+title = "Landed cost up 35% overnight and it stays"
+shocks = [["goods", 0, 400, 1.35]]
+seen_in = ["exp.etsy-needle-minders-tariffs"]
+
+[[chain]]
+id = "bad_batch"
+title = "Defective batch: 40% of a month refunded, replacement bill, ratings push ad cost up"
+shocks = [["refund_wave", 0, 1, 0.4], ["bill", 0, 1, 1500], ["cpa", 3, 45, 1.4]]
+seen_in = ["exp.amazon-8-figure-to-bankruptcy"]
+
+[[chain]]
+id = "q4_squeeze"
+title = "Ad cost up 60% for the peak season, then a refund wave in January"
+shocks = [["cpa", 0, 45, 1.6], ["refund_wave", 50, 1, 0.2]]
+seen_in = []
+
+[[chain]]
+id = "refusal_spike"
+title = "Refusals and unconfirmed orders cut collected cash by a third for six weeks (COD markets)"
+shocks = [["refuse", 0, 42, 0.33]]
+seen_in = ["exp.india-fashion-41-percent-returns"]
+
+[[chain]]
+id = "currency_drop"
+title = "Local currency falls 20%: imports and dollar-billed ads cost more, prices lag two months"
+shocks = [["goods", 0, 60, 1.2], ["cpa", 0, 60, 1.2]]
+seen_in = []
+
+[[chain]]
+id = "agent_runaway_budget"
+title = "Automation bug multiplies ad spend by ten for three days with no extra orders"
+shocks = [["runaway", 0, 3, 9]]
+seen_in = []
+
+[[chain]]
+id = "agent_wrong_price"
+title = "Automation publishes a wrong currency: two days of orders at a third of the price"
+shocks = [["viral", 0, 2, 3], ["refuse", 0, 2, 0.67]]
+seen_in = []
+
+[[chain]]
+id = "perfect_storm"
+title = "Peak ad cost, late parcels, disputes, payout hold and ad ban within a month"
+shocks = [["cpa", 0, 30, 1.5], ["refund_wave", 15, 1, 0.3], ["hold", 18, 90, 1], ["ads_off", 25, 45, 1], ["bill", 30, 1, 2000]]
+seen_in = []
+
+[[fix]]
+id = "none"
+title = "No preparation"
+
+[[fix]]
+id = "reserve_35"
+title = "Keep 35% of starting capital untouched"
+policy = { cash_reserve = 0.35 }
+
+[[fix]]
+id = "two_processors"
+title = "Half the sales through a second processor or COD"
+policy = { second_gateway = 0.5 }
+
+[[fix]]
+id = "daily_cap"
+title = "Hard daily ad cap at 2% of starting capital, enforced on the ad platform"
+policy = { spend_cap_share = 0.02 }
+soften = { runaway = 0.1 }
+
+[[fix]]
+id = "slow_scaling"
+title = "Raise budgets 15% at a time, not 30%"
+policy = { scale_up = 1.15 }
+
+[[fix]]
+id = "pause_on_stockout"
+title = "Stock sync that pauses ads the hour a supplier runs out"
+swap = { stockout = "ads_off" }
+
+[[fix]]
+id = "all_guards"
+title = "Reserve, second processor, daily cap and stock sync together"
+swap = { stockout = "ads_off" }
+policy = { cash_reserve = 0.35, second_gateway = 0.5, spend_cap_share = 0.02 }
+soften = { runaway = 0.1 }

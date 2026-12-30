@@ -26,16 +26,17 @@ RESERVE_DAYS = 90   # how long a rolling reserve is kept
 @dataclass(frozen=True)
 class Policy:
     slots: int = 1              # products worked on at the same time
-    test_mult: float = 2.5      # test budget per product, in break-even CPAs
+    test_mult: float = 3.0      # test budget per product, in break-even CPAs
     test_days: int = 5
     min_daily: float = 5.0
-    keep_below: float = 1.0     # keep a product when observed CPA <= keep_below * break-even
+    keep_below: float = 0.7     # keep a product when observed CPA <= keep_below * break-even
     scale_up: float = 1.3
     scale_down: float = 0.7
-    scale_when: float = 0.75    # scale when recent CPA <= this share of break-even
+    scale_when: float = 0.70    # scale when recent CPA <= this share of break-even
+    trim_when: float = 0.80     # cut budget above this share: the last dollar costs more than the average one
     cash_reserve: float = 0.15  # share of capital never put into ads or stock
     max_loss: float = 0.6       # stop when this share of capital is gone
-    max_tests: int = 12         # stop after this many products if the business is still below its starting money
+    max_tests: int = 10         # stop after this many products if the business is still below its starting money
     stock_evidence: float = 15  # orders a product must have before a factory lot is bought
     spend_cap: float = float("inf")     # USD per day over all products
     set_aside: bool = True      # keep money for VAT, refunds and returns already owed out of the ad budget
@@ -82,6 +83,7 @@ class Result:
             p_started=float(np.mean(self.tests > 0)), p_winner=float(np.mean(self.winners > 0)),
             profit_p5=float(q[0]), profit_p25=float(q[1]), profit_p50=float(q[2]), profit_p75=float(q[3]),
             profit_p95=float(q[4]), profit_mean=float(np.mean(p)),
+            profit_mean_se=float(np.std(p) / np.sqrt(len(p))),
             tests_mean=float(np.mean(self.tests)), ad_spend_p50=float(np.median(self.ad_spend)),
             peak_spend_p95=float(np.percentile(self.peak_spend, 95)),
             crunch_days_mean=float(np.mean(self.crunch_days)),
@@ -110,7 +112,7 @@ def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator, ov
 
 def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365, runs: int = 1000, seed: int = 0,
              shocks: list[Shock] | None = None, trigger: tuple[int, int] = (60, 200), keep_curve: bool = False,
-             luck: bool = True) -> Result:
+             luck: bool = True, skill_z: np.ndarray | None = None, trigger_day: np.ndarray | None = None) -> Result:
     rng = np.random.default_rng(seed)
     n = len(cases)
     R, S = max(1, runs // n) * n, policy.slots
@@ -151,7 +153,9 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         pend = np.zeros((R, S))
     rows = np.arange(R)
 
-    skill = rng.normal(0, 1, R) * sigma * np.sqrt(opsh) if luck else np.zeros(R)
+    if skill_z is None:     # pass the same skill_z to several stores to give them the same operator
+        skill_z = rng.normal(0, 1, R) if luck else np.zeros(R)
+    skill = skill_z[:R] * sigma * np.sqrt(opsh)
     psig = (sigma * np.sqrt(1 - opsh))[:, None]
 
     def new_cpa(shape):
@@ -182,7 +186,8 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
     if stopped.any():   # a model with no margin still costs the set-up before anyone notices
         cash[stopped] -= fixed[stopped] + test_cost[stopped]
 
-    trig = rng.integers(trigger[0], trigger[1] + 1, R) if shocks else None
+    # trigger_day lets a caller give each run its own day; a day past the horizon means the shock never comes
+    trig = (rng.integers(trigger[0], trigger[1] + 1, R) if trigger_day is None else trigger_day[:R]) if shocks else None
 
     for t in range(days):
         m_cpa, m_up, m_in = np.ones(R), np.ones(R), np.ones(R)
@@ -314,7 +319,8 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         peak = np.maximum(peak, day_spend)
 
         ran = spend > 0
-        age += ran
+        age += ran | ((state != IDLE) & ~ads_on[:, None])       # the trend moves on while the account is banned
+        budget = np.where(~ads_on[:, None] & (state == SCALE), np.minimum(budget, test_daily[:, None]), budget)     # learning is lost
         spent += spend
         got += demand
         ew_s = ew_s * decay + spend
@@ -332,7 +338,7 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         scaling = (state == SCALE) & ran & ~good
         if t % 3 == 0:
             budget = np.where(scaling & (est <= policy.scale_when * B) & (f[:, None] > 0.95), budget * policy.scale_up, budget)
-            budget = np.where(scaling & (est > B), budget * policy.scale_down, budget)
+            budget = np.where(scaling & (est > policy.trim_when * B), budget * policy.scale_down, budget)
         bad |= scaling & (ew_s > 3 * B) & (est > 1.3 * B)
         bad |= scaling & (budget < 0.4 * test_daily[:, None])
         if bad.any():

@@ -110,13 +110,13 @@ goods_mode = "abs"
 stock = true
 markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR"]
 base_price = { v = 49, src = "K", lo = 35, hi = 80, why = "branded version of an impulse product" }
-goods = { v = 7, src = "K", lo = 4, hi = 12, why = "factory price at a few hundred units" }
+goods = { v = 6, src = "K", lo = 2.5, hi = 12, why = "factory price with packaging; plain items list at 1.2 to 6.2, F:price.yoga-mat-tpe.made-in-china.moq100, F:price.water-bottle-steel-logo.made-in-china.moq500" }
 freight = { v = 2.0, src = "K", lo = 1, hi = 4, why = "0.35 kg by sea or air; air quote 7.5 USD/kg, F:cj.stocking.us.air.per-kg" }
 test_moq = { v = 30, src = "K", lo = 10, hi = 80, why = "generic version bought in small quantity to test demand before branding" }
 test_markup = { v = 2.0, src = "K", lo = 1.4, hi = 3, why = "small lot by air against a factory lot" }
 moq = { v = 300, src = "K", lo = 50, hi = 1000, why = "20 to 50 for small factories, 500 to 2000 for large, F:alibaba.private-label.moq.small" }
 lead_days = { v = 45, src = "K", lo = 25, hi = 90, why = "production plus freight" }
-return_rate = { v = 0.08, src = "K", lo = 0.04, hi = 0.18, why = "non-apparel" }
+return_rate = { v = 0.06, src = "K", lo = 0.04, hi = 0.18, why = "home 5.2%, electronics 9%, footwear 16%: F:returns.home.global, F:returns.electronics.global; US apparel is 31%, F:returns.apparel.us" }
 return_cost = { v = 7, src = "K", lo = 4, hi = 12, why = "return label and check" }
 resale = { v = 0.6, src = "K", lo = 0.3, hi = 0.9, why = "resellable share" }
 rto_resale = { v = 0.9, src = "K", lo = 0.7, hi = 1.0, why = "back to stock" }
@@ -138,7 +138,7 @@ base_price = { v = 32, src = "K", lo = 22, hi = 50, why = "usual private label b
 goods = { v = 6, src = "K", lo = 3.5, hi = 10, why = "factory price" }
 freight = { v = 1.5, src = "K", lo = 0.8, hi = 3, why = "sea freight share" }
 commission = { v = 0.15, src = "F:amazon.referral.home.us", mul = 0.01 }
-fulfil_fee = { v = 5.0, src = "K", lo = 3.2, hi = 8, why = "US-level pick, pack, deliver and storage; scaled by local delivery cost / 7" }
+fulfil_fee = { v = 6.0, src = "K", lo = 3.2, hi = 8, why = "US-level pick, pack, deliver and storage; a large-standard item is 7.32 in 2027, F:fba.us.iron.large-standard.2027; scaled by local delivery cost relative to the US" }
 organic_share = { v = 0.4, src = "H", lo = 0.1, hi = 0.7, why = "share of orders that arrive without an ad once ranked" }
 test_moq = { v = 80, src = "K", lo = 30, hi = 200, why = "test lot sent to the marketplace warehouse" }
 test_markup = { v = 1.7, src = "K", lo = 1.2, hi = 2.5, why = "small lot by air against a factory lot" }

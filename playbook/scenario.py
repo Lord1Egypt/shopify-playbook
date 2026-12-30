@@ -81,7 +81,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     net = price / (1 + m["vat"])
     goods = b["goods"] if b["goods_mode"] == "abs" else b["goods_share"] * net
     inbound = duty_pct = duty_fixed = delivery = 0.0
-    pay_pct, pay_fixed = m["pay_pct"], m["pay_fixed"]
+    pay_pct, pay_fixed = m["pay_pct"] + m["ext_gateway_fee"], m["pay_fixed"]
     platform_pct = b.get("commission", 0.0)
     if b["supply"] == "china":
         inbound, duty_pct, duty_fixed = m["china_ship"], m["china_duty_pct"], m["china_duty_fixed"]
@@ -90,8 +90,8 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     elif b["supply"] == "pod":
         inbound = b["pod_ship"]
     elif b["supply"] == "stock":
-        inbound, duty_pct = b["freight"], m["china_duty_pct"]
-        delivery = b["fulfil_fee"] * m["local_delivery"] / 7 if "fulfil_fee" in b else m["local_delivery"]
+        inbound, duty_pct = b["freight"], m["bulk_duty_pct"]
+        delivery = b["fulfil_fee"] * m["local_delivery"] / t["markets"]["US"]["local_delivery"] if "fulfil_fee" in b else m["local_delivery"]
         if "fulfil_fee" in b:
             pay_pct = pay_fixed = 0.0           # marketplace commission covers payment
     cod = 0.0 if b["supply"] in ("none", "china", "pod") else m["cod_share"]
@@ -108,7 +108,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"],
     )
     cpa = (ch["cpa_ref"] * m["cpm"] / ch["cpm_ref"]
-           * (price / m["price_level"] / ch["aov_ref"]) ** common["elasticity"]
+           * (price / m["price_level"] / ch["aov_ref"]) ** ch.get("elasticity", common["elasticity"])
            * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
     if cod == 0:
         cpa *= m["prepaid_adj"]
