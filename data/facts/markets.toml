@@ -1921,3 +1921,43 @@ tried = "أمريكا وبريطانيا وكندا وتركيا والإمار�
 question = "طرق الدفع في مصر والسعودية والإمارات من Worldpay GPR 2026"
 tried = "نص الـ PDF اللي اتقرا فيه أوروبا بس من الدول المطلوبة، وجزء الشرق الأوسط ماظهرش."
 
+[[fact]]
+id = "uk.vat.standard"
+market = "GB"
+claim = "UK standard VAT rate"
+value = 20
+unit = "percent"
+source_url = "https://www.gov.uk/vat-rates"
+source_type = "government"
+quote = "Standard rate | 20% | Most goods and services"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fx.eurusd.ref"
+market = "global"
+claim = "EUR/USD reference rate, USD per 1 EUR, ECB, 2026-12-29"
+value = 1.0662
+unit = "USD per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "government"
+quote = "USD | US dollar | 1.0662"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Reference only; card and PSP conversion adds a markup. Refresh before pricing."
+
+[[fact]]
+id = "fx.gbpusd.ref"
+market = "global"
+claim = "GBP/USD cross rate, USD per 1 GBP, from ECB rates of 2026-12-29"
+value = 1.2782
+unit = "USD per GBP"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "government"
+quote = "GBP | Pound sterling | 0.83415"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+derived = "1.0662 USD per EUR / 0.83415 GBP per EUR = 1.2782"
+notes = "Refresh before pricing."

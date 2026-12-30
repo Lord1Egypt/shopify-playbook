@@ -1,0 +1,1419 @@
+# Tactics an operator can test, and practices to avoid. Reader: an AI model running a store.
+#
+# How to read a record
+#   claim, numbers, quote, who, gains_from_claim, date, evidence: from source_url. `quote` is verbatim, sometimes a fragment.
+#   evidence grades the SOURCE (A controlled test or large dataset, B platform or law page, C first-hand account, D opinion),
+#   not how well it transfers. Most A studies ran at large retailers: treat the size of the effect as a ceiling, not a forecast.
+#   markets: where the author of this file would test it. It is not where the study ran; that is in `who` or `numbers`.
+#   min_budget_usd, cost_to_test_usd, how_to_test, pass_if, drop_when: TEST DESIGN CHOICES of this repo, not sourced facts.
+#     min_budget_usd   = cash needed including the traffic, if the store has none
+#     cost_to_test_usd = extra cash when the traffic or orders already exist (apps, messages, discounts)
+# Sample sizes per arm (two-sided 5%, 80% power, computed for this file):
+#   conversion 1.5% -> 1.8%: 28,300   1.5% -> 2.25%: 5,130   2% -> 3%: 3,820   3% -> 4.5%: 2,510
+#   refusal 30% -> 20%: 291   25% -> 15%: 247   30% -> 15%: 118   post-purchase take 6% -> 9%: 1,210
+# So a store under about 10,000 sessions a month cannot prove a 20% conversion lift. It can prove changes in COD refusal,
+# in refund rate and in reply rate. Test those first; for the rest take the published result as the prior and move on.
+
+# ---------------------------------------------------------------- measurement and test selection
+
+[[tactic]]
+id = "tactic.test.skip-cosmetic"
+stage = "conversion"
+claim = "Do not spend traffic on button, colour, call-to-action or back-to-top tests; spend it on stock, proof, offer and abandonment"
+who = "Will Browne and Mike Swarbrick Jones, Qubit Digital; method assured by PwC UK"
+gains_from_claim = "Qubit sold testing and personalisation software"
+source_url = "https://www.gwern.net/doc/economics/advertising/2017-browne.pdf"
+date = "2017-06-22"
+evidence = "A"
+quote = "cosmetic changes have a far smaller impact on revenue than treatments grounded in behavioural psychology."
+numbers = "6,700 experiments, about 2,600 in 29 types. Mean revenue per visitor: colour 0.0%, buttons -0.2%, calls to action -0.3%, back to top -0.4%, mobile navigation -1.7%; only 8 of 29 types more likely than not to help"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Selection rule, not a test. Rank the backlog by the study's mean uplift x own margin. Queue an item only if own traffic can detect it within 6 weeks (see header sizes)."
+pass_if = "Every running test has expected uplift above 1% or touches refusal, refund or price"
+drop_when = "A bug or an accessibility fault makes the cosmetic change a repair; then ship it without a test"
+risk = "Oldest source here (2017), large retailers. Mobile layouts changed since."
+
+[[tactic]]
+id = "tactic.test.expect-losers"
+stage = "conversion"
+claim = "Budget for most site tests not winning, and run them at least 21 days"
+who = "Pasula, Dramiga, Shah, Halim, Dooskin (Squoosh AI)"
+gains_from_claim = "Squoosh AI sells a tool that predicts test results"
+source_url = "https://arxiv.org/pdf/2611.25200"
+date = "2026-11"
+evidence = "A"
+quote = "We screened 412 historical website A/B tests and evaluated four systems on the 318 that ran longer than 21 days."
+numbers = "Variant won 137 of 318 (43.1%), original won 113 (35.5%), inconclusive 68 (21.4%). Retail and e-commerce: 40 wins of 94"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Fix metric, sample size and end date before launch; no reading before the end except for harm. Keep a ledger: hypothesis, arms, n, result."
+pass_if = "Own win rate over the last 10 tests is near 40%. Far above it means peeking or a broken split"
+drop_when = "Traffic cannot fill the planned sample in 8 weeks"
+risk = "Private test set, sources undisclosed. Win means direction, not statistical proof."
+
+# ---------------------------------------------------------------- paid traffic
+
+[[tactic]]
+id = "tactic.meta.manual-vs-advantage"
+stage = "traffic"
+claim = "Test manual Meta sales campaigns against Advantage+; do not assume Advantage+ wins"
+who = "Haus, incrementality testing company; author Tyler Horner"
+gains_from_claim = "Haus sells incrementality tests"
+source_url = "https://www.haus.io/blog/the-meta-report-lessons-from-640-haus-incrementality-experiments"
+date = "2025-07-28"
+evidence = "A"
+quote = "58% of brands saw higher iROAS on Manual campaigns than Advantage+ in head-to-head tests."
+numbers = "640 experiments since 2024. Account-wide lift to primary KPI 19% on average. Average advertiser spends 14 million USD a year on Meta"
+markets = ["global"]
+min_budget_usd = 1500
+cost_to_test_usd = 0
+how_to_test = "Meta A/B test tool, audience split, same creatives, same daily budget, purchase optimisation, 14 days. Each arm needs about 50 purchases; cut the price band or wait if CPA makes that unaffordable."
+pass_if = "One arm's cost per purchase is at least 20% lower with 50 or more purchases per arm"
+drop_when = "Gap under 20% at the end: keep the setup that takes less work and stop testing structure"
+risk = "58% is close to a coin toss, and brands were very large. A small account has fewer signals, which may favour automation."
+notes = "The page carries an editor's note that a July 2026 re-run reversed its original finding on the Incremental Attribution setting, so do not use that part."
+
+[[tactic]]
+id = "tactic.meta.optimise-purchase"
+stage = "traffic"
+claim = "Optimise Meta for purchase, not for traffic, view content or add to cart"
+who = "Haus"
+gains_from_claim = "Haus sells incrementality tests"
+source_url = "https://www.haus.io/blog/the-meta-report-lessons-from-640-haus-incrementality-experiments"
+date = "2025-07-28"
+evidence = "A"
+quote = "upper-funnel optimization is associated with a 46% lower DTC iROAS compared to bottom-funnel campaigns"
+numbers = "Gap narrows to 22% after the post-treatment window"
+markets = ["global"]
+min_budget_usd = 300
+cost_to_test_usd = 0
+how_to_test = "Default to purchase from day one. Only if there are fewer than 10 purchases in 7 days, run add-to-cart optimisation beside it for 7 days on equal budget and compare cost per PURCHASE, never cost per click."
+pass_if = "Purchase optimisation has equal or lower cost per delivered order"
+drop_when = "Purchase ad set cannot spend its budget for 3 days: raise bid room or broaden audience before moving up the funnel"
+risk = "In COD markets the pixel counts orders, not deliveries: send delivered orders back as a separate event, or the system learns to find refusers."
+
+[[tactic]]
+id = "tactic.meta.gen-image-variants"
+stage = "creative"
+claim = "Feed Meta more distinct creatives; retrieval now ranks far more ads per person"
+who = "Meta engineering blog"
+gains_from_claim = "Meta sells the ads and the creative tools"
+source_url = "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/"
+date = "2024-12-02"
+evidence = "B"
+quote = "businesses using image generation are seeing a +7% increase in conversions."
+numbers = "Andromeda: +6% recall in retrieval, +8% ads quality on selected segments. Advertisers new to Advantage+ creative who turned on AI targeting: 22% higher ROAS. All are Meta's own estimates"
+markets = ["global"]
+min_budget_usd = 600
+cost_to_test_usd = 50
+how_to_test = "One ad set, 6 creatives that differ in concept (problem, demo, proof, price, unboxing, comparison), not in colour or crop. 14 days. Rank by cost per purchase, then make 3 new versions of the top concept."
+pass_if = "At least one new concept takes 20% of spend at or under target cost per purchase"
+drop_when = "A concept has spent 1.5x target cost per purchase with no purchase"
+risk = "No public source gives a tested 'right number' of creatives. Counts such as 20 or 50 a week are agency opinion."
+
+[[tactic]]
+id = "tactic.creative.genai-images"
+stage = "creative"
+claim = "AI-generated ad images can beat a designer's on click-through when trained on past ad results"
+who = "Remi Daviet (INSEAD) and Yohei Nishimura (Wisconsin), Marketing Science"
+gains_from_claim = "Academic authors of the system"
+source_url = "https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/AI-Generated-Ads-Outperform-Human-Designers-in-Live-Campaign-Advantage-Holds-18-Months-Later"
+date = "2026-08-04"
+evidence = "A"
+quote = "the AI-generated portfolio recorded a mean click-through rate of 0.98% with a standard deviation of 0.26%"
+numbers = "Human designer 0.65%, AI tuned for looks only 0.78%. 18 months later 3.38% vs 3.24%. Live Instagram campaign, one outdoor-activities company"
+markets = ["global"]
+min_budget_usd = 300
+cost_to_test_usd = 30
+how_to_test = "4 AI images against 4 of the best current images, same copy and landing page, equal budget through the A/B tool, 7 days. Judge on cost per add to cart; confirm on purchases."
+pass_if = "AI arm's cost per add to cart is at least 15% lower"
+drop_when = "Clicks rise but add to cart per click falls by more than 20%"
+risk = "The result is clicks, not sales, in one firm. The image must show the real product: a render that differs from what ships causes refunds and policy strikes."
+
+[[tactic]]
+id = "tactic.tiktok.lagged-read"
+stage = "traffic"
+claim = "Judge TikTok over the test plus about 9 days after it, not on same-week ROAS"
+who = "Haus"
+gains_from_claim = "Haus sells incrementality tests"
+source_url = "https://www.haus.io/blog/the-tiktok-report"
+date = "2025-12-04"
+evidence = "A"
+quote = "lift blooms by 247% on average in the second half and post-treatment window"
+numbers = "Average experiment 21 days, post-treatment window 9 days; a further 68% lift to the primary KPI in that window; value 1.9x when all sales channels are counted"
+markets = ["US", "GB", "EU", "GCC", "EG"]
+min_budget_usd = 1000
+cost_to_test_usd = 0
+how_to_test = "Run TikTok in half the governorates or states, matched on past orders, for 21 days. Stop. Count all store orders by region, not platform-attributed ones, until day 30."
+pass_if = "Extra contribution margin in treated regions through day 30 exceeds spend"
+drop_when = "No difference in total orders by day 30"
+risk = "A beginner with 500 USD cannot wait 30 days on weak data. With a small budget use TikTok to pick creatives, not to prove profit."
+
+[[tactic]]
+id = "tactic.pmax.exclude-brand"
+stage = "traffic"
+claim = "Exclude your own brand terms from Performance Max when the goal is new customers"
+who = "Haus"
+gains_from_claim = "Haus sells incrementality tests"
+source_url = "https://www.haus.io/blog/pmax-experiments-including-excluding-branded-search-terms"
+date = "2024-08-20"
+evidence = "A"
+quote = "We found that excluding brand terms drove more incremental revenue in 50% of experiments."
+numbers = "24% more incremental revenue on average without brand terms; new-customer acquisition cost 19% to 60% lower in the subset that measured it. Above 238 USD order value, including brand gave 27% more"
+markets = ["global"]
+min_budget_usd = 1000
+cost_to_test_usd = 0
+how_to_test = "Add a brand exclusion list to the campaign. Compare 28 days before and after on new-customer orders (first-time emails or phones), not on reported ROAS, which will fall."
+pass_if = "New-customer orders per dollar rise by 15% or more"
+drop_when = "Total store orders fall by more than 10% over 28 days with stable other traffic"
+risk = "Useless for a store nobody searches by name. Check the search-terms report first: under 5% brand clicks means skip."
+
+[[tactic]]
+id = "tactic.search.brand-only-if-contested"
+stage = "traffic"
+claim = "Pay for your own brand name on Google only when rivals or marketplaces bid on it"
+who = "Haus, Tyler Horner"
+gains_from_claim = "Haus sells incrementality tests"
+source_url = "https://www.haus.io/blog/when-is-branded-search-worth-the-investment"
+date = "2025-09-29"
+evidence = "A"
+quote = "82% of brands facing high competition measured significant lift on branded search"
+numbers = "35% of brands with low competition measured lift. Incrementality factor 0.37 vs 0.09"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Open auction insights for the brand term. No rival above 10% impression share: pause brand ads for 14 days and count total orders from brand organic plus paid."
+pass_if = "Total brand-search orders hold within 5% with ads off: keep them off"
+drop_when = "Orders fall by more than 10%: turn back on, exact match only"
+risk = "A factor of 0.09 means about 1 in 11 attributed sales was caused by the ad. Do not report brand ROAS as acquisition."
+
+[[tactic]]
+id = "tactic.creators.nano-first"
+stage = "traffic"
+claim = "Buy many small creators (nano) before one large one"
+who = "Beichert, Bayerl, Goldenberg, Lanz, Journal of Marketing"
+gains_from_claim = "Academic; data from a direct-to-consumer firm"
+source_url = "https://www.eur.nl/en/news/small-influencers-big-impact-why-nano-influencers-generate-more-sales"
+date = "2026-11-23"
+evidence = "A"
+quote = "approximately 1.5 per cent of a nano-influencer's followers went on to make a purchase"
+numbers = "0.2% for macro-influencers. Nearly 1.9 million products sold, more than 17 million EUR revenue"
+markets = ["global"]
+min_budget_usd = 300
+cost_to_test_usd = 300
+how_to_test = "15 creators with 1,000 to 10,000 followers: free product plus 10% to 20% commission on their own code. No flat fee. 21 days. Track delivered orders per code and ask for paid-usage rights in writing up front."
+pass_if = "Product, shipping and commission cost per delivered order is below the store's Meta cost per order"
+drop_when = "Fewer than 3 of 15 creators bring any order"
+risk = "Follower-to-buyer rate depends on fit; discount codes leak to coupon sites. Paid or gifted posts must be labelled as ads."
+
+[[tactic]]
+id = "tactic.seo.ai-referrals-realistic"
+stage = "traffic"
+claim = "Make product pages readable by AI assistants, but do not move budget there: volume is tiny and value is below search and email"
+who = "Maximilian Kaiser and Christian Schulze, Marketing Science"
+gains_from_claim = "Academic"
+source_url = "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0489"
+date = "2026-04-21"
+evidence = "A"
+quote = "One year after launch, oLLM exhibits conversion rates and revenue per session above paid social"
+numbers = "973 sites, 12 months: 50,251 ChatGPT-referred transactions against 164,875,690 in total. Organic search 13% and affiliate 86% likelier to convert than ChatGPT referrals. Stronger in complex product categories"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Add Product structured data (price, stock, shipping, returns), a specification table and a plain-text answer to the 5 most asked questions on the top 10 pages. Segment sessions by assistant referrer for 90 days."
+pass_if = "Assistant sessions convert at or above the store average and exceed 1% of sessions"
+drop_when = "Under 0.2% of sessions after 90 days: keep the data, stop the work"
+risk = "Data ends in 2025; the channel is moving quickly. Paid 'AI visibility' tools have no published sales result."
+
+# ---------------------------------------------------------------- conversion
+
+[[tactic]]
+id = "tactic.page.true-stock-pointer"
+stage = "conversion"
+claim = "Show real low-stock counts on product pages"
+who = "Qubit Digital meta-analysis"
+gains_from_claim = "Qubit sold testing software"
+source_url = "https://www.gwern.net/doc/economics/advertising/2017-browne.pdf"
+date = "2017-06-22"
+evidence = "A"
+quote = "We have found little evidence for a single treatment causing the double digit increases in revenue"
+numbers = "Scarcity +2.9% revenue per visitor on average, 84% chance of a positive effect: the best of 29 types. Real countdowns +1.5%, 70%"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Show the count only when live inventory is 5 or fewer, read from the inventory field. Effect too small for a small store to prove: ship it if the number is true."
+pass_if = "Displayed count equals inventory on 20 random checks"
+drop_when = "Stock is held by a supplier with no live feed: then the number is a guess, so do not show it"
+risk = "An invented number is a deceptive practice, see avoid.fake-countdown."
+
+[[tactic]]
+id = "tactic.page.first-five-reviews"
+stage = "conversion"
+claim = "Get the first 5 genuine reviews on each product before scaling spend, starting with the expensive ones"
+who = "Spiegel Research Center, Northwestern University"
+gains_from_claim = "Academic; the original work was done with the review vendor PowerReviews"
+source_url = "https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales"
+date = "2017, page dated 2025-12-04"
+evidence = "A"
+quote = "The marginal benefit of additional reviews begins diminishing rapidly after the first five reviews."
+numbers = "Purchase likelihood with five reviews 270% greater than with none. Displaying reviews: +190% conversion on a cheaper product, +380% on a dearer one. Verified-buyer badge +15% odds"
+markets = ["global"]
+min_budget_usd = 100
+cost_to_test_usd = 50
+how_to_test = "Ask every buyer once 5 to 7 days after delivery, by WhatsApp or email, for a photo review. Same request to all buyers; a small coupon is allowed only if it does not depend on the rating and is disclosed. Compare conversion before and after the 5th review."
+pass_if = "At least 8% of delivered buyers leave a review; conversion after the 5th review is up 20%"
+drop_when = "Under 3% reply after 100 requests: change channel or timing"
+risk = "The effect is correlational: good products collect reviews faster. Importing a supplier's reviews from another listing as your own buyers' is a deceptive review."
+
+[[tactic]]
+id = "tactic.page.keep-bad-reviews"
+stage = "conversion"
+claim = "Publish critical reviews; purchase likelihood peaks below a perfect score"
+who = "Spiegel Research Center, Northwestern University"
+gains_from_claim = "Academic; worked with PowerReviews"
+source_url = "https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales"
+date = "2017, page dated 2025-12-04"
+evidence = "A"
+quote = "purchase likelihood typically peaks at ratings in the 4.0 – 4.7 range"
+numbers = "Peak at 4.0 to 4.7, not 5.0"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Turn off any star filter in the review app. Answer each review of 3 stars or less within 48 hours with the fix. Watch refund reasons for the same defect."
+pass_if = "Average stays at 4.0 or more on 20 or more reviews"
+drop_when = "Average under 3.8 on 20 reviews: this is a product fault, stop its ads"
+risk = "Hiding negative reviews breaks the US review rule, see avoid.fake-reviews."
+
+[[tactic]]
+id = "tactic.checkout.total-cost-early"
+stage = "conversion"
+claim = "Show shipping, tax and COD fee on the product page and in the cart, before checkout"
+who = "Baymard Institute, US shopper survey"
+gains_from_claim = "Baymard sells UX research and audits"
+source_url = "https://baymard.com/blog/cart-abandonment-rate"
+date = "2026-10-28"
+evidence = "A"
+quote = "40% Extra costs too high (shipping, tax, fees)"
+numbers = "Other reasons: 12% could not see total cost up front, 20% delivery too slow, 19% did not trust site with card, 13% returns policy"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Put 'Delivered to [city]: X, arrives [date]' under the price. Compare checkout-started to order-placed rate for 28 days before and after, same traffic mix."
+pass_if = "Checkout completion up by 5 percentage points or more, orders per session not down"
+drop_when = "Orders per session fall by more than 10%: fold shipping into the price and retest"
+risk = "A survey of stated reasons, not an experiment. In the EU, UK and US hidden mandatory fees are also a legal problem."
+
+[[tactic]]
+id = "tactic.checkout.fewer-fields-guest"
+stage = "conversion"
+claim = "Guest checkout with the fewest fields; ask for an account after the order"
+who = "Baymard Institute"
+gains_from_claim = "Baymard sells UX research and audits"
+source_url = "https://baymard.com/blog/cart-abandonment-rate"
+date = "2026-10-28"
+evidence = "A"
+quote = "the average US checkout flow contains 23.48 form elements displayed to users by default."
+numbers = "18% left because an account was required, 17% because checkout was long. Baymard estimates 35.26% possible conversion gain for a large site: a projection from usability work, not a measured test"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Cut to name, phone, address, city, payment (plus email where law or flows need it). Hide coupon box and second address line behind links. For COD keep one address landmark field: it lowers failed delivery. 28 days before and after."
+pass_if = "Checkout completion up by 5 percentage points, failed-address rate not up"
+drop_when = "Failed or wrong-address deliveries rise by 2 percentage points"
+risk = "One-page COD forms with too few fields raise fake orders. Judge on delivered orders."
+
+[[tactic]]
+id = "tactic.checkout.shop-pay-visible"
+stage = "conversion"
+claim = "On Shopify Payments stores, turn on Shop Pay even if few buyers use it"
+who = "Shopify, citing a study by an unnamed Big Three consulting firm"
+gains_from_claim = "Shopify sells the checkout"
+source_url = "https://www.shopify.com/enterprise/blog/shopify-checkout"
+date = "2026-11-30"
+evidence = "C"
+quote = "The mere presence of Shop Pay, according to the study, can increase lower funnel conversion by 5%."
+numbers = "Up to 50% better than guest checkout when used; Shopify checkout 15% better than rivals on average. Method and samples not published"
+markets = ["US", "GB", "CA", "AU", "EU"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Enable, then read share of orders and completion rate by payment method for 30 days."
+pass_if = "Shop Pay takes 10% or more of orders"
+drop_when = "Never needed: it has no extra fee inside Shopify Payments; check the current fee fact first"
+risk = "Shop Pay users are repeat online buyers, so the 50% is mostly selection. Not available without Shopify Payments, so irrelevant for an Egypt-registered store."
+
+[[tactic]]
+id = "tactic.page.fit-information"
+stage = "conversion"
+claim = "Give fit advice (garment measurements, model size, size recommender) on clothing and shoes"
+who = "Santiago Gallino and Antonio Moreno, M&SOM"
+gains_from_claim = "Academic"
+source_url = "https://ideas.repec.org/a/inm/ormsom/v20y2018i4p767-787.html"
+date = "2018"
+evidence = "A"
+quote = "Our results show that offering virtual fit information increases conversion rates and order value,"
+numbers = "Randomised field experiments. Lower fulfilment cost from returns and from ordering several sizes; the abstract gives no percentages"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 30
+how_to_test = "Measure 3 samples per size yourself (supplier charts are often wrong). Publish centimetres, model height and size worn, and 'between sizes, take X'. Compare size-related refunds and refusals per 100 delivered, 60 days each side."
+pass_if = "Size-related returns fall by 25% or more"
+drop_when = "No change after 100 delivered orders: the problem is the product, not the chart"
+risk = "Chart from a different batch creates new returns. Remeasure at each supplier change."
+
+[[tactic]]
+id = "tactic.page.delivery-date-promise"
+stage = "conversion"
+claim = "Show an exact delivery date, and only as fast as you can keep"
+who = "Cui, Lu, Sun, Golden, M&SOM; experiment at Collage.com"
+gains_from_claim = "Academic, with the retailer"
+source_url = "https://ideas.repec.org/a/inm/ormsom/v26y2024i1p233-251.html"
+date = "2024"
+evidence = "A"
+quote = "a faster promise increases sales and profits, but it also increases product returns and reduces customer retention."
+numbers = "Displayed estimates varied exogenously; difference-in-differences"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Promise the day by which 80% of the last 100 parcels to that city arrived. After 30 days compare with the 90% day. Track orders, refusals, 'where is my order' messages, refunds."
+pass_if = "Contribution per session after refunds is higher with the 80% date"
+drop_when = "More than 20% of parcels miss the promise"
+risk = "Long supplier shipping hidden until after payment is the classic cause of disputes and account loss."
+
+[[tactic]]
+id = "tactic.service.presale-ai-chat"
+stage = "conversion"
+claim = "Answer pre-sale questions instantly with an AI agent in the buyer's language"
+who = "Study of GenAI at a large cross-border platform, arXiv 2510.12049"
+gains_from_claim = "Academic with the platform"
+source_url = "https://arxiv.org/html/2510.12049v5"
+date = "2025-10"
+evidence = "A"
+quote = "where GenAI increases sales by 16.3% relative to the control group"
+numbers = "44,614 consumers, Sep to Oct 2023, for the chatbot. Other flows: search rewriting +2.9%, product descriptions +2.1%, push messages +1.6% (not significant), Google ad titles no effect"
+markets = ["global"]
+min_budget_usd = 50
+cost_to_test_usd = 50
+how_to_test = "Bot on site chat and WhatsApp, answering only from product data, shipping table and policy; hand to a human on refund, complaint or unknown. Switch on alternate days for 28 days. Metric: delivered orders per 100 chats started."
+pass_if = "Delivered orders per 100 chats up by 15% and wrong answers under 2% of a 100-chat audit"
+drop_when = "Wrong answers on price, stock or delivery reach 5%"
+risk = "If nobody answered before, much of the gain is availability rather than AI: a fast human may do the same. The seller is bound by what the bot promises. Say it is automated where law requires."
+
+[[tactic]]
+id = "tactic.page.ai-descriptions"
+stage = "conversion"
+claim = "Use AI to write and localise product descriptions; expect about 2%, not a jump"
+who = "Study of GenAI at a large cross-border platform, arXiv 2510.12049"
+gains_from_claim = "Academic with the platform"
+source_url = "https://arxiv.org/html/2510.12049v5"
+date = "2025-10"
+evidence = "A"
+quote = "automated Product Description generation raises sales by 2.1%"
+numbers = "4,772,937 consumers, Dec 2023. Gains come from conversion, not basket size, and are larger for less experienced buyers"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "Write from verified supplier specifications and own sample photos only. Local dialect for Arabic headlines, standard Arabic for specifications. Too small to test alone: ship to all pages, audit 20 for false claims."
+pass_if = "No false material, size, origin or health claim in the audit"
+drop_when = "The source specification is missing: get a sample first"
+risk = "Invented specifications become refund and misrepresentation cases."
+
+# ---------------------------------------------------------------- offer
+
+[[tactic]]
+id = "tactic.offer.threshold-not-blanket"
+stage = "offer"
+claim = "Avoid blanket free-shipping promotions; they raise volume and returns and can lose money. Use a threshold and judge on profit"
+who = "Shehu, Papies, Neslin, Journal of Marketing Research"
+gains_from_claim = "Academic"
+source_url = "https://research-api.cbs.dk/ws/portalfiles/portal/67886147/edlira_shehu_et_al_free_shipping_promotions_and_product_returns_acceptedversion.pdf"
+date = "2020"
+evidence = "A"
+quote = "Because of higher returns and lost shipping revenue, profits decrease by .7%."
+numbers = "Field experiment on 760,395 customers; order volume +11% in the simulation; mean weekly return share .386 vs .366 in free-shipping weeks"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 100
+how_to_test = "Set the threshold at 1.3x median order value. Alternate by week for 6 weeks: threshold vs flat fee. Metric: contribution per session after shipping, returns and refusals."
+pass_if = "Contribution per session up by 5%, average order value up by 10%"
+drop_when = "Share of orders just above the threshold does not grow in 3 weeks"
+risk = "Weeks differ (salary days, holidays), so alternate rather than block. The threshold must be worth it against real parcel cost."
+
+[[tactic]]
+id = "tactic.offer.bundle-co-viewed"
+stage = "offer"
+claim = "Build bundles from items that are bought or viewed together, not from slow stock"
+who = "Scalable Bundle Recommendations, Management Science"
+gains_from_claim = "Academic with a large retailer"
+source_url = "https://pubsonline.informs.org/doi/10.1287/mnsc.2022.01864"
+date = "2022 submission, published later"
+evidence = "A"
+quote = "and provides an expected improvement of 35% ($5 per 100 visits) in revenue from bundle recommendations"
+numbers = "4,500 focal products in a field experiment with a large retailer. 35% is on bundle revenue only, not on store revenue"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "With under 200 orders, make 2 bundles by hand: main product plus its consumable, and a 2-pack. Discount only out of saved shipping. 28 days. Metric: contribution per order and share of orders with a bundle."
+pass_if = "10% or more of orders take a bundle and contribution per order is up 10%"
+drop_when = "Under 3% take-up after 100 orders"
+risk = "2-packs lift COD order value and the loss when refused. A bundle across two suppliers doubles shipping."
+
+[[tactic]]
+id = "tactic.price.test-down-too"
+stage = "offer"
+claim = "Test price in both directions on profit per visitor; a cut can earn more"
+who = "Anonymous home-goods brand, told by Intelligems"
+gains_from_claim = "Intelligems sells price-testing software"
+source_url = "https://www.intelligems.io/resources/customer-stories/home-goods-price-cut"
+date = "undated, read 2026-12-30"
+evidence = "C"
+quote = "profit per visitor jumped over 60%"
+numbers = "About 529 USD against 499 USD; conversion +80%, gross profit per visitor +65%, over 1,000 orders"
+markets = ["global"]
+min_budget_usd = 1500
+cost_to_test_usd = 100
+how_to_test = "Three prices (-10%, now, +10%) by visitor split with a price-test app, or by alternate weeks if there is no app. 300 orders per arm for a 25% change in conversion at usual rates. Metric: contribution per visitor after ads and refunds."
+pass_if = "Best arm beats current by 10% on contribution per visitor"
+drop_when = "300 orders per arm and all within 5%: take the higher price"
+risk = "One cherry-picked winner and an 80% rise from a 6% cut is unusual; the crossing of 500 may explain it. Never vary price by personal data. EU rule: a shown 'was' price must be the lowest of the last 30 days."
+
+[[tactic]]
+id = "tactic.retention.subscription"
+stage = "retention"
+claim = "Offer a subscription only on true consumables, and count its cost"
+who = "Iyengar, Park, Yu, Journal of Marketing Research; reported by Wharton Magazine"
+gains_from_claim = "Academic"
+source_url = "https://magazine.wharton.upenn.edu/issues/fall-winter-2022/are-subscription-programs-paying-off-for-retailers"
+date = "2022-10-21"
+evidence = "A"
+quote = "Twenty-seven dollars: The increase in average customer spending per month after joining."
+numbers = "14% of members spent most and also cost the retailer most"
+markets = ["US", "GB", "EU", "GCC"]
+min_budget_usd = 0
+cost_to_test_usd = 50
+how_to_test = "Show 'one time' and 'every N weeks, 10% off, cancel any time' on one product used up within 60 days. Metric: contribution per customer at day 90 against one-time buyers of the same month."
+pass_if = "10% or more of buyers subscribe and at least 60% take the 2nd parcel"
+drop_when = "Under 3% subscribe after 200 orders"
+risk = "The study is a paid membership programme at one retailer, not product replenishment. Needs saved cards, so it does not fit COD markets. Cancel must be as easy as joining."
+
+# ---------------------------------------------------------------- retention
+
+[[tactic]]
+id = "tactic.cart.reminder-late"
+stage = "retention"
+claim = "Send the first cart reminder a day after abandonment; test it against the usual one-hour reminder"
+who = "Li, Luo, Lu, Moriguchi, Journal of Marketing"
+gains_from_claim = "Academic"
+source_url = "https://ximarketing.github.io/class/papers/retargeting.pdf"
+date = "2021"
+evidence = "A"
+quote = "a late ECR ad received one to three days after cart abandonment has a positive incremental impact on customer purchases."
+numbers = "Purchase rate with email vs no email: 30 min 13.1% vs 15.2%; 1 h 13.4% vs 16.7%; 24 h 8.3% vs 6.0%; 72 h 4.8% vs 1.8%. Two field experiments on 40,500 customers, a third by SMS on 23,900"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 20
+how_to_test = "Three random arms: 1 hour, 24 hours, no message. Metric: orders per abandoned cart within 7 days. Needs about 1,000 abandoned carts per arm; under that, use 24 hours as the default."
+pass_if = "24-hour arm beats no message by 2 percentage points and is not below the 1-hour arm"
+drop_when = "No arm beats no message: stop paying for messages"
+risk = "Contradicts common app defaults, whose attributed revenue has no control group. Marketing messages need consent."
+
+[[tactic]]
+id = "tactic.referral.remind-referred"
+stage = "retention"
+claim = "Tell referred customers that they were referred when asking them to refer"
+who = "Rachel Gershon and Zhenling Jiang, reported by the American Marketing Association"
+gains_from_claim = "Academic"
+source_url = "https://www.ama.org/2026/03/02/referral-contagion-capturing-the-full-roi-of-referral-programs/"
+date = "2026-03-02"
+evidence = "A"
+quote = "referred customers make between 31% and 57% more referrals than those acquired through other channels"
+numbers = "Reminder in a field experiment with over 10 million referred customers: about 21% more referrals"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 50
+how_to_test = "After delivery, send all happy buyers one referral offer paid on the friend's DELIVERED order. Referred buyers get the extra line 'a friend sent you here'. 60 days."
+pass_if = "Referral orders are 5% or more of orders and reward cost is under half of the paid cost per order"
+drop_when = "Under 1% of orders after 300 deliveries"
+risk = "Large app programme, not a small shop. In COD markets self-referral fraud is easy: match phone, address and device."
+
+[[tactic]]
+id = "tactic.whatsapp.winback"
+stage = "retention"
+claim = "Win back buyers inactive for 180 days by WhatsApp rather than by email or push"
+who = "Styli (Gulf fashion store), told by WhatsApp"
+gains_from_claim = "WhatsApp sells the messages"
+source_url = "https://whatsappbusiness.com/resources/success-stories/styli/"
+date = "2024-10 to 2024-12"
+evidence = "C"
+quote = "Higher conversion rate for marketing messages on WhatsApp compared to email*"
+numbers = "50% higher conversion than email, 67% higher than push, 17x click-through of email. Self-reported, no absolute rates, no holdout"
+markets = ["SA", "AE", "KW", "BH", "EG", "IN"]
+min_budget_usd = 50
+cost_to_test_usd = 50
+how_to_test = "Opted-in buyers, random halves: WhatsApp template vs nothing. One message, split by language. Cost per message from F:whatsapp.marketing.eg.2027 or the market's fact. 7-day delivered orders."
+pass_if = "Contribution from extra delivered orders is 3x message cost"
+drop_when = "Blocks or reports over 1%, or quality rating leaves green"
+risk = "Compared with other channels, not with no message, so true lift is unknown. Needs opt-in. The source also uses a purchase timer: use one only if the offer truly ends."
+
+[[tactic]]
+id = "tactic.returns.partial-refund-keep"
+stage = "operations"
+claim = "For cheap items with a fault, offer a partial refund and let the buyer keep it"
+who = "Fang, Wu, Yuan, Zhang, Marketing Science"
+gains_from_claim = "Academic with a cross-border platform"
+source_url = "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618"
+date = "2026-09-23"
+evidence = "A"
+quote = "We study a returnless partial refund policy, which lets customers keep products while receiving claim-dependent partial refunds."
+numbers = "853,521 customers randomised, Aug 2024 to Jan 2025. Net gain 1.44 USD per customer in 30 days, 4.41 in 90. Best average refund about 41% of price. Later return requests +15.5%"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "When return cost exceeds 40% of item value: offer 30%, then 50%, with photo proof, always beside the full legal return option. Alternate weeks against normal returns. Metric: refund plus shipping cost per claim, and repeat claims."
+pass_if = "Cost per claim down by 25% and at least half accept"
+drop_when = "One buyer claims twice in 90 days, or claims per 100 orders rise by a quarter"
+risk = "Buyer must keep any legal right to a full refund: never present the partial offer as the only choice."
+
+# ---------------------------------------------------------------- live selling
+
+[[tactic]]
+id = "tactic.live.demo-products"
+stage = "traffic"
+claim = "Sell by live stream products that need showing or questions"
+who = "Chen, Hu, Lu, Hong, Production and Operations Management; reported by UIC Business"
+gains_from_claim = "Academic"
+source_url = "https://business.uic.edu/news-stories/how-live-streaming-drives-online-sales-and-why-strategy-matters/"
+date = "2026-01-21"
+evidence = "A"
+quote = "On average, retailers who adopt live streaming experience sales increases of more than 40 percent."
+numbers = "More than 40% sales increase for adopters"
+markets = ["US", "GB", "EG", "SA", "AE", "SEA"]
+min_budget_usd = 100
+cost_to_test_usd = 60
+how_to_test = "8 streams of 60 minutes in 4 weeks, same two evening slots, one host, 5 products, real unit in hand, price in COD terms. Cost the host's hours. Metric: delivered contribution per host hour."
+pass_if = "By stream 8, contribution per hour is above the host's wage"
+drop_when = "Streams 5 to 8 average under 2 orders"
+risk = "The page does not say how adopters were compared; those who chose to stream may differ, so read 40% as an upper bound. Live COD orders are impulse orders: confirm each one."
+
+[[tactic]]
+id = "tactic.live.qa-first"
+stage = "conversion"
+claim = "In a stream, put live question-and-answer first; lotteries second"
+who = "Wang, Liu, Yang, Wang, Information Systems Research; UBC release"
+gains_from_claim = "Academic"
+source_url = "https://www.eurekalert.org/news-releases/1097754"
+date = "2025-09-10"
+evidence = "A"
+quote = "This feature led to a 25-per-cent increase in the number of products sold and an 86-per-cent jump in revenue."
+numbers = "Real-time Q&A in a grocery retailer's digital-streamer test. Lottery: +17% products, +70% revenue"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Alternate streams: scripted pitch vs reading and answering comments every 2 minutes with a helper typing. 4 of each."
+pass_if = "Orders per 100 viewers up by 20% in Q&A streams"
+drop_when = "Fewer than 5 questions per stream: audience is too small, fix traffic first"
+risk = "The test was on AI streamers in China. Lotteries and paid draws are regulated in many countries: skip unless checked."
+
+[[tactic]]
+id = "tactic.live.ai-assistant"
+stage = "operations"
+claim = "An AI assistant that answers viewers during a live stream cuts returns more than it lifts sales"
+who = "Randomised field experiment, Information Systems Research, isre.2023.0103"
+gains_from_claim = "Academic with a live-selling platform"
+source_url = "https://pubsonline.informs.org/doi/full/10.1287/isre.2023.0103"
+date = "undated on page"
+evidence = "A"
+quote = "implementing an AI streaming assistant increases sales by 3.00% and reduces the product return rates by 12.55%."
+numbers = "Sales +3.00%, return rate -12.55%"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 20
+how_to_test = "During streams, a model reads comments and posts size, price, shipping and return answers from the product sheet. Alternate streams. Metric: refusals and returns per 100 orders."
+pass_if = "Refusals and returns down by 10% over 200 orders"
+drop_when = "Platform forbids automated replies, or wrong answers exceed 2%"
+risk = "Only through the platform's official tools or API; unofficial bots get accounts restricted."
+
+# ---------------------------------------------------------------- season and COD
+
+[[tactic]]
+id = "tactic.season.ramadan-acquire-early"
+stage = "traffic"
+claim = "In the Gulf, acquire customers in the two weeks before Ramadan, not during it"
+who = "AppsFlyer"
+gains_from_claim = "AppsFlyer sells attribution software"
+source_url = "https://www.appsflyer.com/blog/measurement-analytics/ramadan-2026-gulf-strategy/"
+date = "2026, data 2025-02-17 to 2025-04-13"
+evidence = "A"
+quote = "In the UAE and Saudi Arabia, pre-Ramadan users deliver around 20% higher retention across Day 7, 14, and 30."
+numbers = "370 apps in UAE, Saudi Arabia and Qatar. Saudi consumer spending 4.6 billion USD in the week before Ramadan 2025, over a third above the week before"
+markets = ["SA", "AE", "QA", "KW", "EG"]
+min_budget_usd = 300
+cost_to_test_usd = 0
+how_to_test = "Ramadan 2027 is expected on 8 February 2027 (F:season.ramadan.2027.start; moon sighting decides). Stock landed by mid January, 60% of the season's prospecting spend from 25 January to 7 February, then WhatsApp to those buyers. Compare cost per delivered order by week."
+pass_if = "Cost per delivered order in the two weeks before is below that of Ramadan weeks 1 and 2"
+drop_when = "Stock is not in the country by 25 January: skip the season"
+risk = "App installs, not web orders, and no Egypt in the sample (Egypt online value grew 19% in Ramadan 2026: F:eg.season.ramadan_growth.2026). Couriers slow down in the last ten days and stop at Eid: refusals rise when gifts arrive late."
+
+[[tactic]]
+id = "tactic.cod.prepaid-discount-math"
+stage = "finance"
+claim = "Do the arithmetic before giving a prepaid discount: those who switch were mostly going to accept the parcel anyway"
+who = "Edesy"
+gains_from_claim = "Edesy sells automated COD confirmation calls, a rival method"
+source_url = "https://edesy.in/blog/prepaid-discount-vs-cod-fee-vs-confirmation-2026.md"
+date = "2026"
+evidence = "D"
+quote = "Net: ₹100 worse off under these assumptions, because most switchers were good orders anyway."
+numbers = "Worked example with assumed figures, not data: 10 of 100 COD orders switch, 2 of the 10 would have been refused"
+markets = ["EG", "SA", "AE", "IN", "MA", "PK"]
+min_budget_usd = 0
+cost_to_test_usd = 30
+how_to_test = "Show 'pay now, save X' to random half of checkouts, X = 25% of the cost of one refusal. 300 orders per arm. Metric: contribution per 100 orders placed, refused parcels included."
+pass_if = "Contribution per 100 orders is higher in the discount arm"
+drop_when = "Prepaid share rises but refusals per 100 orders do not fall"
+risk = "Card fees and refunds also cost. In Egypt offer Instapay and wallets, not only cards."
+
+[[tactic]]
+id = "tactic.cod.risk-hide-cod"
+stage = "operations"
+claim = "Hide COD from high-risk buyers (past refusal, repeated fake orders, bad address) instead of from everyone"
+who = "Razorpay, about its client Cookd"
+gains_from_claim = "Razorpay sells the checkout that does this"
+source_url = "https://razorpay.com/blog/magic-checkout-case-study-cookd/"
+date = "2024-03-04"
+evidence = "C"
+quote = "showcasing a remarkable 46% reduction in RTO rates"
+numbers = "70% of the brand's orders were COD, 30% prepaid. No absolute refusal rates, no control group"
+markets = ["EG", "SA", "AE", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 10
+how_to_test = "Keep own list of phones with one refusal. On their next order allow COD only after a deposit. Log every blocked order and the reason. 60 days."
+pass_if = "Refusals per 100 shipped fall by 20% while blocked orders stay under 5% of all"
+drop_when = "More than 1 in 3 blocked buyers complain and later pay in advance: rule is too strict"
+risk = "Do not share or buy lists of customers' phones: Egypt's data law and Gulf data laws require a legal basis. Rules by district punish honest buyers."
+
+[[tactic]]
+id = "tactic.cod.partial-advance"
+stage = "operations"
+claim = "Take a small advance (shipping cost) before sending a COD parcel"
+who = "Cashfree, about its client Auranic"
+gains_from_claim = "Cashfree sells the checkout"
+source_url = "https://www.cashfree.com/case-study/how-auranic-reduced-rto-by-90-while-improving-checkout-conversions-with-cashfree-one-click-checkout/"
+date = "2026-02-16"
+evidence = "C"
+quote = "RTO reduced from 30% to just 2%"
+numbers = "Inconsistent source: elsewhere it says 90%+ before and 3% after. Advance only described as a small amount. ClickPost estimates (not measured) that taking 20% to 30% up front costs 4% to 7% of checkout completion on dear carts. Conversion +30% since August 2025 came with a new checkout, so it is not the effect of the advance"
+markets = ["EG", "SA", "AE", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Randomise by order number: odd = normal COD, even = pay shipping (Instapay, wallet, card) to confirm, deducted from the total. 250 orders per arm. Metric: contribution per 100 orders PLACED, so lost orders count."
+pass_if = "Contribution per 100 placed is higher with the advance"
+drop_when = "More than 35% of the advance arm never pays after 2 reminders"
+risk = "Unknown store asking for money first looks like a scam in Egypt: use it first for repeat refusers, custom goods and orders above 1.5x the average. Refund the advance if you fail to deliver."
+
+[[tactic]]
+id = "tactic.cod.confirm-before-ship"
+stage = "operations"
+claim = "Confirm each COD order by a WhatsApp button before paying for shipping; call only those who do not answer"
+who = "Egyptian Streets, about the app Cartsaver"
+gains_from_claim = "Article promotes an app that sells verification"
+source_url = "https://egyptianstreets.com/2025/12/23/how-an-egyptian-app-is-tackling-cash-on-delivery-fraud-with-whatsapp/"
+date = "2025-12-23"
+evidence = "D"
+quote = "Early adopters report significant reductions in fake orders"
+numbers = "No reduction figure is given. 25 to 30% of COD orders are said to fail in some markets. A utility message costs 0.0041 USD in Egypt (F:whatsapp.utility.eg.2027)"
+markets = ["EG", "SA", "AE", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "Randomise by order number: ship at once vs confirm first (item, total, address, day, buttons Confirm / Change / Cancel; reminder at 3 h; call at 20 h). 300 orders per arm. Metric: delivered orders and shipping loss per 100 PLACED."
+pass_if = "Refusal of shipped parcels falls by 8 points and delivered orders per 100 placed do not fall by more than 3"
+drop_when = "Confirmation delays dispatch by more than one day on median"
+risk = "The most repeated COD advice, with no published controlled test found. The visible drop in refusal is partly just moving refusals to cancellations; that still saves shipping."
+
+[[tactic]]
+id = "tactic.cod.fee"
+stage = "offer"
+claim = "Charge a visible COD fee; it pays only if few buyers leave"
+who = "Edesy"
+gains_from_claim = "Edesy sells automated confirmation calls"
+source_url = "https://edesy.in/blog/prepaid-discount-vs-cod-fee-vs-confirmation-2026.md"
+date = "2026"
+evidence = "D"
+quote = "Net: ₹1,360 better off on paper, but the abandonment assumption carries the whole result."
+numbers = "Worked example per 100 orders with assumed figures, no data"
+markets = ["SA", "AE", "EG", "MA", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Random half of checkouts see the fee equal to the courier's own COD fee (see F:zid.cod.fee.sa for Saudi Arabia). Name it before the last step. 300 orders in the no-fee arm. Metric: contribution per 100 checkouts started."
+pass_if = "Contribution per 100 checkouts started is up"
+drop_when = "Checkout completion falls by more than 8 percentage points"
+risk = "Show it early: a fee revealed at the end is a hidden cost (F:google.merchant.hidden.costs)."
+
+[[tactic]]
+id = "tactic.cod.move-to-prepaid"
+stage = "finance"
+claim = "Every order moved from COD to prepaid is far likelier to be delivered, but part of the gap is who chooses prepaid"
+who = "ClickPost, shipping software, data from Indian brands"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "A"
+quote = "37.51% of COD orders ended as RTO, compared with 5.28% of prepaid orders."
+numbers = "Brands with at least 1,000 COD shipments. India only"
+markets = ["EG", "SA", "AE", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Put wallet, Instapay and card before COD in the list, with 'faster dispatch' as the reason to prepay. After the order, one WhatsApp link to pay now. Measure prepaid share and refusals per 100 placed for 30 days before and after."
+pass_if = "Prepaid share up by 5 points and refusals per 100 placed down by 1.5"
+drop_when = "Checkout completion falls by 5 points"
+risk = "Do not expect 5% refusal from converted COD buyers; they are the doubtful ones."
+
+[[tactic]]
+id = "tactic.upsell.pre-checkout-popup"
+stage = "offer"
+claim = "Test one relevant add-on offer before checkout; it converts better than after payment"
+who = "Zipify, study of its apps"
+gains_from_claim = "Zipify sells the upsell apps"
+source_url = "https://salestechstar.com/?p=268486"
+date = "2026, data 2025-11 to 2026-10"
+evidence = "A"
+quote = "the rate ranged from 2.4% on the thank-you page to 13.3% in a pre-checkout pop-up"
+numbers = "123.9 million offer views, 16,600 Shopify stores. Post-purchase page 8.7%"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 30
+how_to_test = "One accessory at 20% to 40% of the main price, shown once on add to cart, closable in one tap. Alternate weeks on and off for 6 weeks. Metric: contribution per session, not take rate."
+pass_if = "Take rate 8% or more and orders per session not down by more than 3%"
+drop_when = "Checkout-started per session falls by 5%"
+risk = "Take rate ignores buyers the pop-up drove away: the study has no off arm. No pre-ticked boxes: they are unlawful in the EU and UK."
+
+[[tactic]]
+id = "tactic.upsell.post-purchase"
+stage = "offer"
+claim = "On card-paid stores put a one-click offer between payment and thank-you page: it cannot harm the first order"
+who = "Zipify, study of its apps"
+gains_from_claim = "Zipify sells the upsell apps"
+source_url = "https://salestechstar.com/?p=268486"
+date = "2026, data 2025-11 to 2026-10"
+evidence = "A"
+quote = "It brought in 56% of all upsell revenue ($150.1 million)"
+numbers = "8.7% take rate on the post-purchase page; 13,614 stores used it"
+markets = ["US", "GB", "CA", "AU", "EU"]
+min_budget_usd = 0
+cost_to_test_usd = 30
+how_to_test = "Offer the same product again at 15% to 25% off, or its consumable. 500 orders. Metric: extra contribution per order, app fee and split shipments included."
+pass_if = "Take rate 5% or more and extra contribution above app cost"
+drop_when = "Under 2% after 500 orders with two different offers"
+risk = "Average of stores that pay for the app. Works on stored card details, so not for COD: there, add the item during the WhatsApp confirmation instead."
+
+[[tactic]]
+id = "tactic.product.preorder"
+stage = "product"
+claim = "Take deposits on a pre-order to prove demand before buying stock, inside the shipping-date rules"
+who = "Shopify Help Center"
+gains_from_claim = "Shopify earns from sales; page states rules"
+source_url = "https://help.shopify.com/en/manual/products/purchase-options/pre-orders/setup"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "you must provide a revised shipment date and explain the customer's right to cancel or obtain a refund."
+numbers = "With no date stated you must expect to ship within 30 days. Local payment methods such as Klarna and iDEAL cannot buy pre-orders"
+markets = ["US", "GB", "EU", "AE"]
+min_budget_usd = 300
+cost_to_test_usd = 300
+how_to_test = "One product page with real sample photos, exact ship date, 'pre-order' in the title and button, 20% deposit. 300 USD of purchase-optimised ads. Refund everyone within 48 hours if you do not buy."
+pass_if = "Paid deposits cover the minimum order quantity, or cost per deposit is under 50% of unit contribution"
+drop_when = "300 USD spent and fewer than 5 deposits"
+risk = "A processor may hold funds until delivery on a new account. Never take pre-orders for goods with no confirmed supplier. No independent evidence was found that deposits predict later sales."
+
+[[tactic]]
+id = "tactic.creative.ugc-brief"
+stage = "creative"
+claim = "Buy user-style videos per piece with usage rights instead of influencer posts when you need ad material"
+who = "Collabstr 2026 report"
+gains_from_claim = "Collabstr is the marketplace that takes a fee"
+source_url = "https://collabstr.com/2026-influencer-marketing-report"
+date = "2026"
+evidence = "A"
+quote = "UGC - $154"
+numbers = "Average paid per collaboration: UGC 154 USD, TikTok post 186, Instagram post 193, YouTube 255. 21,000 collaborations in 2025. Price data only, not performance"
+markets = ["global"]
+min_budget_usd = 600
+cost_to_test_usd = 300
+how_to_test = "2 creators, 1 video each with 3 different first lines and the raw files. That gives 6 openings. Test against the best current ad at equal budget for 7 days on cost per add to cart."
+pass_if = "One opening beats the current ad by 20% on cost per purchase within 14 days"
+drop_when = "None of 6 beats the control: change the promise, not the creator"
+risk = "A scripted testimonial by someone who never used the product is a false testimonial. Buy paid-ad rights for 6 months or more in writing."
+
+[[tactic]]
+id = "tactic.marketplace.reviews-gate"
+stage = "product"
+claim = "On Amazon, price a new listing for weak ads: listings with few reviews convert less and pay more per sale"
+who = "SellrBox data reported by PPC Land"
+gains_from_claim = "SellrBox sells Amazon ad tools"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+date = "2026-12-12"
+evidence = "A"
+quote = "while products with fewer than 50 converted about 6% at 38%"
+numbers = "Under 50 reviews: about 6% conversion, 38% of ad sales spent on ads. 500+ reviews: 9.2% and 28%. 54 sellers, Aug to Nov 2026"
+markets = ["US", "GB", "DE", "AE", "SA", "EG"]
+min_budget_usd = 400
+cost_to_test_usd = 400
+how_to_test = "Before listing, compute margin with 38% ad share. If negative, do not list. If listed: exact-match terms only, 15 USD a day for 21 days, stop terms with 20 clicks and no sale."
+pass_if = "Ad share under 38% by day 21 and rating 4.0 or more on the first 10 reviews"
+drop_when = "Conversion under 3% after 200 clicks"
+risk = "54 sellers is a small sample. Never ask for positive reviews or pay for them: only the platform's own request button."
+
+[[tactic]]
+id = "tactic.retention.flows-before-campaigns"
+stage = "retention"
+claim = "Build automated flows (welcome, cart, after delivery, win-back) before sending any newsletter"
+who = "Klaviyo benchmarks"
+gains_from_claim = "Klaviyo sells the software"
+source_url = "https://klaviyo.com/au/products/email-marketing/benchmarks"
+date = "2026-02-03"
+evidence = "A"
+quote = "13× higher placed order rates than campaigns."
+numbers = "Over 183,000 customers. Revenue per recipient nearly 18x campaigns. No control group: people in a flow were already buying"
+markets = ["US", "GB", "EU", "GCC", "EG"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Free tier covers 250 profiles (F:klaviyo.free.emails). Build 4 flows. Hold out a random 10% from each for 90 days and compare total orders per person."
+pass_if = "People in flows order 10% more per person than the holdout"
+drop_when = "No difference with 500 people per side: keep only cart and delivery messages"
+risk = "Attributed revenue overstates the effect. Consent rules apply in Egypt, Saudi Arabia and the EU."
+
+[[tactic]]
+id = "tactic.etsy.offsite-ads"
+stage = "traffic"
+claim = "For made or designed goods, use Etsy's pay-per-sale ads as a first external traffic source"
+who = "Etsy fees policy"
+gains_from_claim = "Etsy earns the fee"
+source_url = "https://www.etsy.com/legal/fees/"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "The standard fee you will pay is 15% on Attributed Orders, unless the 12% fee applies as described below."
+numbers = "15% only when an ad leads to a sale; add listing fee 0.20 USD, 6.5% transaction, payment fee"
+markets = ["US", "GB", "EU", "EG", "TR"]
+min_budget_usd = 10
+cost_to_test_usd = 10
+how_to_test = "20 listings at a price that survives all fees plus 15%. 60 days. Compare contribution per order with Meta's cost per order on the own store."
+pass_if = "10 orders in 60 days at positive contribution"
+drop_when = "Under 200 views per listing after 60 days"
+risk = "Etsy bans dropshipping and reselling (F:etsy.policy.dropship), so only for goods you make or design."
+
+[[tactic]]
+id = "tactic.ai.agentic-catalogue"
+stage = "traffic"
+claim = "List the catalogue in AI shopping channels at no monthly fee"
+who = "Shopify Help Center, Agentic plan"
+gains_from_claim = "Shopify earns the payment fee"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-agentic-plan"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "The Agentic plan has no monthly subscription fee."
+numbers = "No published sales figures for small stores"
+markets = ["US"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Turn on, complete titles, attributes, GTIN, shipping and return fields for the top 20 products, read orders by channel after 90 days."
+pass_if = "Any profitable order; it costs nothing to keep"
+drop_when = "Catalogue errors take more than an hour a week"
+risk = "See tactic.seo.ai-referrals-realistic: volume is small. Check country availability of payment first."
+
+[[tactic]]
+id = "tactic.whatsapp.ctwa-free-window"
+stage = "traffic"
+claim = "Reply inside the free window opened by a click-to-WhatsApp ad: selling messages in it cost nothing"
+who = "Meta developer documentation, WhatsApp pricing"
+gains_from_claim = "Meta sells the ads that open the window"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+date = "2026"
+evidence = "B"
+quote = "The FEP window may remain open for up to 7 days."
+numbers = "FEP = free entry point. Outside it a marketing message costs 0.0741 USD in Egypt, 0.0662 in Saudi Arabia (F:whatsapp.marketing.eg.2027, F:whatsapp.marketing.sa.2027)"
+markets = ["EG", "SA", "AE", "KW", "TR", "MA"]
+min_budget_usd = 200
+cost_to_test_usd = 20
+how_to_test = "Same creative and budget: ad to product page vs ad to WhatsApp with a reply in under 5 minutes and a price in the first message. 14 days, 40 orders per arm. Metric: ad plus labour cost per DELIVERED order."
+pass_if = "WhatsApp arm is 15% cheaper per delivered order, labour included"
+drop_when = "Median first reply is over 15 minutes, or under 10% of chats become orders after 200 chats"
+risk = "Cost per chat is not cost per order. Answering by hand caps volume at the hours available."
+
+[[tactic]]
+id = "tactic.b2b.permission-mail"
+stage = "traffic"
+claim = "Sell packs to shops, gyms, clinics and offices by individually written mail, within the anti-spam rules"
+who = "US FTC, CAN-SPAM compliance guide"
+gains_from_claim = "Regulator"
+source_url = "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "Each separate email in violation of the CAN-SPAM Act is subject to penalties of up to $53,088."
+numbers = "Opt-outs honoured within 10 business days; postal address required"
+markets = ["US", "EG", "AE", "SA"]
+min_budget_usd = 60
+cost_to_test_usd = 60
+how_to_test = "60 businesses picked by hand where the product is plainly useful, one tailored message with a photo, wholesale price and a free sample on request; one follow-up after 5 days. Human sends, no scraping, no bulk tool."
+pass_if = "6 replies, 2 sample requests, 1 paid order above 10 units in 30 days"
+drop_when = "Under 3 replies from 60"
+risk = "Canada and many EU states need prior consent even for businesses, and Egypt's data law requires consent for marketing (F:eg.pdpl.marketing_consent): visit, call or use the shop's own contact form there."
+
+# ---------------------------------------------------------------- practices to avoid
+
+[[avoid]]
+id = "avoid.fake-reviews"
+stage = "conversion"
+practice = "Writing, buying or importing reviews that are not from your buyers; hiding negative ones; coupons only for five stars"
+why_not = "Illegal in the US and UK, misleading advertising in Egypt; also unnecessary, since five genuine reviews give most of the gain"
+consequence = "US: up to 53,088 USD per violation. UK: banned outright, penalty up to 10% of turnover or 300,000 GBP. Egypt: up to 2,000,000 EGP for misleading advertising"
+source_url = "https://search.ftc.gov/system/files/ftc_gov/pdf/2025-Fake-Review-Warning-Template.pdf"
+quote = "could impose civil penalties of up to $53,088 per violation."
+notes = "F:us.ftc.fake_reviews.penalty, F:uk.dmcc.fake_reviews, F:eg.penalty.misleading_ads.max. Importing AliExpress reviews of another seller's item belongs here."
+
+[[avoid]]
+id = "avoid.new-account-after-ban"
+stage = "account"
+practice = "Opening new ad accounts, pages or business managers after a restriction"
+why_not = "Meta treats it as a separate violation, evading enforcement"
+consequence = "Ad account, Page, user account and Business Account can all be restricted from advertising"
+source_url = "https://transparency.meta.com/policies/ad-standards/business-assets/evading-enforcement"
+quote = "Attempt to create new business assets after we've restricted business assets previously for policy violations"
+notes = "Do instead: appeal once with documents, fix the cause, sell through channels that do not need the account (WhatsApp list, marketplaces, search)."
+
+[[avoid]]
+id = "avoid.false-address"
+stage = "account"
+practice = "Virtual office or invented address, false company name, claiming local stock while shipping from abroad"
+why_not = "Google Merchant Center lists a false or virtual headquarters address and misstated shipping origin as misrepresentation"
+consequence = "Suspension without prior warning, and no return to listing"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+quote = "a false or virtual physical address as your headquarters while operating entirely from an undisclosed region"
+notes = "Payment providers check the same facts. State the real country and the real delivery time."
+
+[[avoid]]
+id = "avoid.offers-not-available"
+stage = "offer"
+practice = "Advertising a price, stock or promotion that the product page does not honour"
+why_not = "Forbidden by Google and by TikTok's rule on mismatched promotion, price or discount"
+consequence = "Google: warning at least 7 days before suspension; TikTok: prohibited in ad content and landing pages"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+quote = "Promising products or promotional offers that aren't available for users is not allowed"
+notes = "F:tiktok.policy.price.mismatch. Automation must push price changes to feed and ads in the same job."
+
+[[avoid]]
+id = "avoid.retail-arbitrage-dropship"
+stage = "supplier"
+practice = "Listing on eBay, Amazon or Walmart, then buying from another retailer or marketplace that ships to the buyer"
+why_not = "All three ban it; the buyer receives another shop's box and invoice"
+consequence = "Breach of selling policy; the exact sanction was not on the pages read. Plan for removal of the listing and selling limits"
+source_url = "https://www.ebay.com/help/Selling/-/Drop_shipping?id=4176"
+quote = "listing an item on eBay and then purchasing the item from another retailer or marketplace"
+notes = "F:ebay.policy.dropship.banned, F:amazon.policy.dropship, F:walmart.policy.dropship. Etsy and bol.com ban dropshipping as such."
+
+[[avoid]]
+id = "avoid.counterfeit-lookalikes"
+stage = "product"
+practice = "Selling replicas, or products carrying a brand's logo, character or design without licence"
+why_not = "Ad platforms, Stripe and customs all act on it, and it is a crime in many countries"
+consequence = "US statutory damages 1,000 to 200,000 USD per mark, up to 2,000,000 if wilful; ad and payment accounts closed; parcels seized"
+source_url = "https://transparency.meta.com/policies/ad-standards/intellectual-property-infringement/copyright-and-trademarks"
+quote = "Promote or sell counterfeits, knockoffs, or replicas of another company's products"
+notes = "F:us.ip.counterfeit.damages_standard_max, F:us.ip.counterfeit.damages_willful_max, F:stripe.restricted.counterfeit. Search the design in the trademark register before the first sample."
+
+[[avoid]]
+id = "avoid.whatsapp-cold-blast"
+stage = "retention"
+practice = "Buying phone lists and sending WhatsApp or SMS offers to people who never opted in"
+why_not = "WhatsApp requires opt-in naming the business; Egypt and Saudi Arabia require prior consent for marketing"
+consequence = "Number rate-limited, which also slows order confirmation; Saudi data-law fines up to 5,000,000 SAR"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in"
+quote = "Our systems will rate limit businesses if the business’s quality is low for a sustained period of time."
+notes = "F:whatsapp.optin.statement, F:eg.pdpl.marketing_consent, F:sa.pdpl.fine.max. Use one number for orders and another for offers."
+
+[[avoid]]
+id = "avoid.false-was-price"
+stage = "offer"
+practice = "Raising the price before a sale, or a permanent 'was' price nobody ever paid"
+why_not = "EU law fixes the reference price of an announced discount"
+consequence = "Fines by national authorities; ads and listings rejected for misleading prices"
+source_url = "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-pricing/index_en.htm"
+quote = "the lowest price that they charged for the discounted item in the last 30 days"
+notes = "F:eu.pricing.discount_30_days. Freeze prices 31 days before White Friday."
+
+[[avoid]]
+id = "avoid.hidden-fees"
+stage = "conversion"
+practice = "Showing shipping, COD fee, duty or an automatic subscription only at the last step or after payment"
+why_not = "Google bans undisclosed payment model or full cost; the EU requires the all-in price; it is also the most named reason for leaving a cart"
+consequence = "Merchant Center suspension, chargebacks, loss of the payment account"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+quote = "Failure to clearly and conspicuously disclose the payment model or full expense that a user will bear"
+notes = "F:google.merchant.hidden.costs, F:eu.pricing.total_price. For cross-border parcels say who pays customs."
+
+[[avoid]]
+id = "avoid.long-shipping-hidden"
+stage = "operations"
+practice = "Taking orders with 20-day delivery without saying so, and going silent when it slips"
+why_not = "The US rule makes the seller, not the supplier, answer for the shipping date and requires consent to a delay"
+consequence = "Up to 53,088 USD per violation in the US; Egypt fines late delivery up to 1,000,000 EGP; disputes close the payment account first"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+quote = "the person soliciting the order, not the agent fulfilling it, is the seller under the Rule."
+notes = "F:us.ftc.shipping_rule.penalty, F:eg.penalty.late_delivery.max, F:visa.vamp.ratio.2026"
+
+# ---------------------------------------------------------------- third batch
+
+[[tactic]]
+id = "tactic.cod.rescue-first-failed-attempt"
+stage = "operations"
+claim = "Contact the buyer within 2 to 4 hours of the first failed delivery; after the second failure most of the value is gone"
+who = "ClickPost, shipping software, data from Indian brands"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "A"
+quote = "20.2% of orders that hit one NDR end as RTO, rising to 45.5% after a second NDR and 88.5% after three or more."
+numbers = "NDR = failed delivery attempt. 97% of returned parcels start with one. ClickPost says one-tap WhatsApp messages settle 35% to 45% of cases in two hours (own claim, sample not given)"
+markets = ["EG", "SA", "AE", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "Poll the courier status every hour. On a failed attempt send buttons: Today / Tomorrow / Change address / Cancel. Call after 2 hours of silence. Randomise by order number against the courier's normal retry; 100 failed parcels per arm."
+pass_if = "Parcels delivered after a failed attempt rise by 15 points"
+drop_when = "The courier does not act on rescheduling requests: change courier, the message cannot help"
+risk = "Couriers sometimes record 'customer absent' without trying: ask the buyer whether anyone came, and use the answers as evidence with the courier."
+
+[[tactic]]
+id = "tactic.cod.zone-rules"
+stage = "operations"
+claim = "Price or restrict COD by delivery zone, from your own refusal rate by zone"
+who = "ClickPost, shipping software, data from Indian brands"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "A"
+quote = "shows a 23.73% RTO rate in Tier 3 pincodes compared with 10.92% in metros among COD-heavy brands"
+numbers = "Small towns fail about twice as often as big cities. Address problems cause 18% to 26% of returned parcels in ClickPost's model"
+markets = ["EG", "SA", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "After 300 shipped orders, table refusals and shipping cost by governorate or city. Where contribution per order placed is negative: exclude the zone from ads first, then ask for the shipping cost in advance."
+pass_if = "Contribution per order placed turns positive in the changed zones"
+drop_when = "Fewer than 30 orders in a zone: no rule yet, the rate is noise"
+risk = "Indian data. In Egypt test it; do not assume Upper Egypt refuses more until your own table says so."
+
+[[tactic]]
+id = "tactic.creators.partnership-ads"
+stage = "creative"
+claim = "Run creator videos from the creator's handle (partnership ads) rather than the same style from the brand's page"
+who = "Agentio, reported by Tubefilter"
+gains_from_claim = "Agentio sells creator advertising"
+source_url = "https://www.tubefilter.com/2026/08/13/agentio-study-meta-partnership-ads-creator-marketing/amp/"
+date = "2026-08-13"
+evidence = "A"
+quote = "Compared to licensed, user-generated content, Partnership Ads deliver 19% better clickthrough rates."
+numbers = "65,000 partnership ads, 130 million USD of spend. Clicks only; no sales or cost-per-order result in the article"
+markets = ["global"]
+min_budget_usd = 400
+cost_to_test_usd = 150
+how_to_test = "Same video, two ads: creator handle vs brand page. Equal budget through the A/B tool, 10 days. Metric: cost per purchase; with fewer than 40 purchases per arm use cost per add to cart."
+pass_if = "Creator-handle arm is 15% cheaper"
+drop_when = "Difference under 10%: use whichever is cheaper to license"
+risk = "Observational comparison by a seller of the format. Put permission length and spend limit in writing; the ad stops if the creator withdraws access."
+
+[[tactic]]
+id = "tactic.tiktok.spark-authorised"
+stage = "creative"
+claim = "Boost organic posts that already worked (Spark Ads), your own or a creator's with an authorisation code"
+who = "TikTok Ads Help Center"
+gains_from_claim = "TikTok sells the ads"
+source_url = "https://ads.tiktok.com/resources/help/article/spark-ads?lang=en"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "Publish ads using organic posts made by other creators (with their authorization)"
+numbers = "The official page gives no performance comparison with normal ads. Percentages repeated online were not found on it"
+markets = ["US", "GB", "EU", "SA", "AE", "EG"]
+min_budget_usd = 300
+cost_to_test_usd = 0
+how_to_test = "Post 10 organic videos in 14 days. Boost only the top 2 by 6-second view rate, against the same files as normal ads, equal budget for 7 days (minimum budgets: F:tiktok.budget.min.adgroup)."
+pass_if = "Spark arm's cost per add to cart is 15% lower"
+drop_when = "No organic post passes the account's median views by 3x"
+risk = "Authorisation expires; ask for 60 days or more."
+
+[[tactic]]
+id = "tactic.tiktokshop.open-collab"
+stage = "traffic"
+claim = "Where TikTok Shop is open to you, recruit creators through open collaboration: you pay only on sales"
+who = "TikTok Ads Help Center"
+gains_from_claim = "TikTok earns a fee on each sale"
+source_url = "https://ads.tiktok.com/resources/help/article/about-open-collaborations-in-seller-center?lang=en"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "An open collaboration allows you to make products in your shop available for TikTok creators to promote"
+numbers = "Commission can be set from 1% to 80% of GMV per order; an agency article puts most brands at 10% to 15% (F:tiktokshop.affiliate.commission.range). No performance figures published"
+markets = ["US", "GB", "EU", "SEA", "SA"]
+min_budget_usd = 200
+cost_to_test_usd = 200
+how_to_test = "One product with 65% gross margin or more. Open plan at 15%, target plan at 20% for 20 chosen creators, 20 free samples. 45 days. Metric: contribution per order after platform fee, commission, sample and returns."
+pass_if = "8 of 20 creators post and 30 orders arrive at positive contribution"
+drop_when = "Under 5 posts from 20 samples, or refund rate over 10%"
+risk = "Dropshipping is banned in at least one TikTok Shop market (F:tiktokshop.th.policy.dropship) and the shop needs a local entity. You answer for creators' false claims."
+
+[[tactic]]
+id = "tactic.whatsapp.optimise-for-purchase"
+stage = "traffic"
+claim = "Optimise click-to-WhatsApp ads for purchase, not for conversations"
+who = "VIP Leather Craft (Indonesia), told by WhatsApp"
+gains_from_claim = "WhatsApp and Meta sell the ads"
+source_url = "https://whatsappbusiness.com/resources/success-stories/vip-leather-craft/"
+date = "2024-12-09 to 2024-12-23"
+evidence = "C"
+quote = "21% lower cost per purchase for ads that click to WhatsApp with purchase optimization"
+numbers = "28% more sales. A/B test in Meta Ads Manager over 15 days; order count not given"
+markets = ["EG", "SA", "AE", "KW", "TR", "MA"]
+min_budget_usd = 300
+cost_to_test_usd = 0
+how_to_test = "Send a purchase event back to Meta when a chat order is confirmed (better: delivered). A/B tool, conversation goal vs purchase goal, 14 days, 40 orders per arm."
+pass_if = "Cost per delivered order at least 15% lower"
+drop_when = "Fewer than 10 purchase events a week: stay on conversations until the event volume grows"
+risk = "One brand chosen by the vendor. Needs the WhatsApp Business Platform or an app that reports orders back."
+
+[[tactic]]
+id = "tactic.page.mobile-speed"
+stage = "conversion"
+claim = "Remove slow apps and heavy images on mobile before buying traffic"
+who = "55 and Deloitte, study commissioned by Google"
+gains_from_claim = "Google commissioned it"
+source_url = "https://web.dev/case-studies/milliseconds-make-millions"
+date = "2020-06-24"
+evidence = "A"
+quote = "increases conversion rates by 8.4% for retail sites"
+numbers = "Per 0.1 second faster on mobile. 37 brand sites, over 30 million sessions, 30 days at the end of 2019. Add to basket from product page +9.1%"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Measure mobile LCP on the 3 top pages on a mid-range phone and 4G. Uninstall unused apps and their leftover code, serve images under 150 KB, load chat and reviews after interaction. Re-measure."
+pass_if = "Mobile LCP under 2.5 seconds on the ad landing page"
+drop_when = "Already under 2.5 seconds: stop, work on the offer"
+risk = "Correlation over time, not a randomised test; do not expect 8.4% per 0.1 second. Old data."
+
+[[tactic]]
+id = "tactic.checkout.instalments"
+stage = "conversion"
+claim = "Offer instalments (Tabby, Tamara, Klarna) when the basket is large enough to carry the fee"
+who = "Stijn Maesen and Dionysius Ang, Journal of Marketing"
+gains_from_claim = "Academic"
+source_url = "https://www.eurekalert.org/news-releases/1072617"
+date = "2025-02-04, paper 2024-09"
+evidence = "A"
+quote = "an increase in purchase incidence of approximately 9%"
+numbers = "Purchase amounts about 10% higher"
+markets = ["SA", "AE", "KW", "US", "GB", "EU"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Compute first: 9% more orders and 10% larger baskets against the provider's fee on ALL instalment orders, including those who would have paid by card. Turn on, show 'or 4 payments of X' under the price, compare contribution per session 28 days each side."
+pass_if = "Contribution per session after fees is up by 5%"
+drop_when = "Instalment share is high but orders per session are flat: you are paying the fee for the same buyers"
+risk = "One large retailer. Encourages debt: keep the terms visible and do not push it on low-income buyers."
+
+[[tactic]]
+id = "tactic.product.mine-reviews"
+stage = "product"
+claim = "Read existing marketplace reviews for unmet needs before choosing a product or a supplier"
+who = "Artem Timoshenko and John Hauser (MIT), Marketing Science"
+gains_from_claim = "Academic"
+source_url = "https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Can-machine-learning-deliver-critical-market-insights-on-consumer-needs-faster-and-cheaper"
+date = "2019-02-07"
+evidence = "A"
+quote = "UGC does at least as well as traditional methods based on a representative set of customers,"
+numbers = "Compared with customer interviews, for finding customer needs. It says nothing about sales"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "Collect 200 reviews of 3 stars or less from the 5 best sellers in the category, by reading pages the site allows. Classify each complaint. Pick the most frequent one that a supplier can fix. Order 3 samples and check that fault first."
+pass_if = "One fixable complaint covers 15% or more of the negative reviews and the sample does not have it"
+drop_when = "Complaints concern price or delivery only, or the fault is in the design"
+risk = "Marketplaces restrict automated collection: use permitted access and small volumes. Quoting other people's reviews on your page is not allowed."
+
+[[tactic]]
+id = "tactic.product.search-demand"
+stage = "product"
+claim = "Check that people already search for the product before spending on it"
+who = "Gauri Kulkarni, University of Maryland dissertation"
+gains_from_claim = "Academic"
+source_url = "https://drum.lib.umd.edu/handle/1903/10240"
+date = "2010"
+evidence = "A"
+quote = "We find that search data offers significant forecasting power in opening-weekend box-office revenues."
+numbers = "Tested on films, not on shop goods"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "In Google Trends compare the product term with a product whose sales you know, 5 years, target country, local-language spelling included. Then Keyword Planner for monthly volume and top-of-page bid."
+pass_if = "Flat or rising over 24 months, and bid x 50 clicks (one order at 2% conversion) is under unit contribution before ads"
+drop_when = "A single spike under 12 months old, or the peak has passed by over 40%"
+risk = "Impulse products sold by video may have no searches at all: then this test cannot reject them, use the ad test. In Arabic, low volume can be a spelling problem."
+
+[[tactic]]
+id = "tactic.seo.free-listings"
+stage = "traffic"
+claim = "Submit the full catalogue to Google's free product listings"
+who = "Google Merchant Center Help"
+gains_from_claim = "Google sells Shopping ads beside them"
+source_url = "https://support.google.com/merchants/answer/13692890?hl=en"
+date = "undated, read 2026-12-30"
+evidence = "B"
+quote = "can appear across Google for free."
+numbers = "48 countries and regions; surfaces: Search, Shopping tab, Images, Lens, YouTube. Display is not guaranteed. No independent figure on sales found"
+markets = ["US", "GB", "EU", "TR", "SA", "AE", "EG"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Check that the target country is on the page's list. Connect the feed, fill GTIN, brand, material, size, shipping and returns, real local price. Read free-listing clicks and orders for 60 days by product."
+pass_if = "Any orders; it is free. Products with clicks and no orders become price tests"
+drop_when = "Never, unless account warnings appear: then fix those first, since they also stop ads"
+risk = "The feed is what triggers misrepresentation reviews: have address, returns and contact pages complete before submitting."
+
+[[tactic]]
+id = "tactic.seo.localise-copy"
+stage = "traffic"
+claim = "Rewrite product copy for the target country's words, sizes and units instead of reusing one language version"
+who = "SearchPilot"
+gains_from_claim = "SearchPilot sells SEO testing"
+source_url = "https://searchpilot.com/resources/blog/7-winning-seo-tests"
+date = "2021-12-15, updated 2024-02-19"
+evidence = "A"
+quote = "The result was a 24% increase in organic traffic."
+numbers = "One e-commerce customer, UK copy localised for the US. Chosen from winning tests"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "Split product pages into two similar halves. Localise one: local terms (Egyptian and Gulf Arabic differ), local sizes, currency. Compare search clicks in Search Console 6 weeks before and after between halves."
+pass_if = "Localised half gains 10% more clicks than the other"
+drop_when = "Under 500 search clicks a month in total: ship to all pages, there is nothing to measure"
+risk = "Winners published by a vendor. New stores have almost no organic traffic to lift."
+
+[[tactic]]
+id = "tactic.seo.open-tabs"
+stage = "traffic"
+claim = "Show product details as open text instead of hiding them in tabs or accordions"
+who = "SearchPilot"
+gains_from_claim = "SearchPilot sells SEO testing"
+source_url = "https://searchpilot.com/resources/blog/7-winning-seo-tests"
+date = "2021-12-15, updated 2024-02-19"
+evidence = "A"
+quote = "The result was a 12% increase in organic traffic."
+numbers = "One site"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Open description, dimensions, shipping and returns on half of the product pages. Compare search clicks and add-to-cart rate for 6 weeks."
+pass_if = "Search clicks up by 5% and add-to-cart rate not lower"
+drop_when = "Add-to-cart rate falls on mobile: put the text below the button"
+risk = "Single test, traffic only."
+
+[[tactic]]
+id = "tactic.season.white-friday-basket"
+stage = "offer"
+claim = "For White Friday in the Gulf plan for bigger baskets (bundles, gift sets) rather than coupons"
+who = "Flowwow and Admitad, reported by Khaleej Times"
+gains_from_claim = "Admitad sells affiliate marketing, Flowwow is a gift marketplace"
+source_url = "https://www.khaleejtimes.com/uae/uae-shopping-trends-white-friday-2025-mena"
+date = "2025-11-27"
+evidence = "A"
+quote = "In the UAE, the average order value increased from about $95 to roughly $103"
+numbers = "Over 4.5 million orders in Novembers 2023 and 2024. Sale-period value +40%, orders +20%. MENA basket 33.5 to 38 USD. Only 14% used coupons, 21% cashback or loyalty"
+markets = ["AE", "SA", "KW", "QA", "EG"]
+min_budget_usd = 500
+cost_to_test_usd = 0
+how_to_test = "Freeze prices by 20 October. Build 3 gift bundles. Collect opted-in contacts from 1 November. Sell from about 19 November (Amazon.ae ran 19 to 30 November 2026: F:season.white_friday.amazon_ae.2026). Cap daily ad spend at the level where cost per delivered order stays under target."
+pass_if = "Contribution for the 12 days beats the best normal 12 days by 30%, after refusals"
+drop_when = "By day 3 cost per order is 40% above October: stop prospecting, sell to own list only"
+risk = "Affiliate-network data, not all shops. Ad prices and courier delays rise at the same time; COD refusals are counted in December."
+
+[[tactic]]
+id = "tactic.returns.longer-window"
+stage = "offer"
+claim = "Give a longer return window rather than accepting more kinds of returns"
+who = "Janakiraman, Syrdal, Freling, Journal of Retailing meta-analysis"
+gains_from_claim = "Academic"
+source_url = "https://www.sciencedaily.com/releases/2016/01/160119141921.htm"
+date = "2016-01-19"
+evidence = "A"
+quote = "leniency in time reduced return rates"
+numbers = "21 papers. Lenient policies raised purchases more than returns; leniency in scope increased returns"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Move from 14 to 30 days and say so beside the button; keep exclusions strict (hygiene, custom). Compare conversion and returns per 100 delivered over 60 days each side."
+pass_if = "Returns per 100 delivered do not rise and conversion does not fall"
+drop_when = "Returns rise by more than 3 points"
+risk = "Mostly physical retail and older studies. The legal minimum always applies (EU withdrawal right, Egypt's consumer law)."
+
+[[tactic]]
+id = "tactic.finance.runway-35-days"
+stage = "finance"
+claim = "Plan cash for more than a month before the first sale; do not read week one as failure of the business"
+who = "Shopify"
+gains_from_claim = "Shopify sells the subscription"
+source_url = "https://www.shopify.com/news/journey-to-first-sale"
+date = "2025-04-22"
+evidence = "A"
+quote = "on average, Shopify merchants make their first sale within 35 days* of signing up."
+numbers = "Global sign-ups during 2024. The average says nothing about those who never sell"
+markets = ["global"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Set two clocks. Product clock: stop a product at 1.5x to 2x target cost per order with no sale. Business clock: 3 products or 90 days, whichever is first, then review."
+pass_if = "Subscriptions and tools for 90 days are paid from cash that is not the ad budget"
+drop_when = "3 products failed on the product clock: change the category or the market, not the button"
+risk = "Average hides a long tail; includes merchants with an existing audience."
+
+[[avoid]]
+id = "avoid.fake-countdown"
+stage = "offer"
+practice = "A countdown that restarts, 'only 3 left' that is invented, a sale that never ends"
+why_not = "Regulators treat it as an unfair commercial practice"
+consequence = "Italy fined the shop deghi.it 2 million EUR on 25 June 2026 for renewing the same offers with a new timer"
+source_url = "https://en.agcm.it/en/media/press-releases/2026/6/PS13027"
+quote = "a 2 million euro fine on Deghi S.p.A."
+notes = "UK maximum: 10% of turnover or 300,000 GBP (F:uk.dmcc.max_penalty_pct). A real deadline that is kept is legal and worked in tests (see tactic.page.true-stock-pointer). Countdown apps often restart per visitor by default: check."
+
+[[avoid]]
+id = "avoid.cloaking"
+stage = "account"
+practice = "Showing the reviewer or Google a clean page and the buyer another one; redirects by country or IP to hide the real offer"
+why_not = "Named as circumventing systems in Google Ads policy"
+consequence = "Suspension on detection without prior warning, and no return to Google Ads"
+source_url = "https://support.google.com/adspolicy/answer/15938075?hl=en"
+quote = "This suspension occurs upon detection and without prior warning."
+notes = "Normal localisation of currency and language is not cloaking as long as the offer is the same. Check that geo-redirect apps do not send the crawler elsewhere."
+
+[[avoid]]
+id = "avoid.rival-trademark-in-ad"
+stage = "traffic"
+practice = "Putting a rival's brand name in ad text or on a page to look like them"
+why_not = "Google does not restrict bidding on a trademark as a keyword, but restricts its use in the ad of a direct competitor"
+consequence = "Ad restricted after a complaint, lasting for the whole domain; warning at least 7 days before suspension. Separate court risk by country"
+source_url = "https://support.google.com/adspolicy/answer/6118?hl=en"
+quote = "Using trademarks in an ad from a direct competitor"
+notes = "Bidding on a rival's name is allowed by Google but not always by local courts. Resellers of the genuine item may name it if the page clearly sells it and says they are a reseller."
+
+[[avoid]]
+id = "avoid.copied-creatives"
+stage = "creative"
+practice = "Downloading a competitor's or creator's video or photos and running them as ads"
+why_not = "The owner holds the copyright; a complaint takes down the ad and the listing. It also shows a product that may differ from yours"
+consequence = "Takedown and strikes on the ad account; on Etsy photos used by other sellers are banned in listings. The amount of legal damages was not researched"
+source_url = "https://www.etsy.com/legal/sellers/"
+quote = "not stock photos, artistic renderings, or photos used by other sellers or sites."
+notes = "Ad libraries are for studying the promise, hook and format. Rebuild with your own sample. Supplier photos need written permission."
+
+[[avoid]]
+id = "avoid.bought-accounts"
+stage = "account"
+practice = "Buying or renting aged ad, seller or payment accounts, or using someone else's identity documents"
+why_not = "The account is in another person's name: identity rules are broken from day one, and the seller can take it back"
+consequence = "TikTok lists temporary or permanent suspension from all ByteDance platforms for misrepresented identity. Money in a payment account under another name may be unrecoverable"
+source_url = "https://ads.tiktok.com/help/article/actor-policy?lang=en"
+quote = "Abusing TikTok for Business features, intending to deceive or misrepresent identities, credentials or affiliations."
+notes = "The page read does not name account sales in those words; this is the rule that covers them. If a country is not supported, open a real company in one that is (see payment facts)."

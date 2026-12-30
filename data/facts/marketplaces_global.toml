@@ -1084,45 +1084,521 @@ accessed = 2026-12-30
 confidence = "high"
 notes = "مصر والسعودية والإمارات ما ظهروش بالاسم في الجزء اللي اتقرا. ده عن الدفع، مش موافقة على التسجيل"
 
-[[gap]]
-question = "هل Amazon بيقبل تسجيل بائع من مصر أو السعودية أو الإمارات أو تركيا على Amazon.com وأوروبا؟"
-tried = "sellercentral.amazon.com G201468460 و sellercentral-europe 200405020 اتفتحوا بس رجعوا من غير قايمة الدول"
+[[fact]]
+id = "tiktokshop.th.policy.dropship"
+market = "TH"
+claim = "TikTok Shop Platform Abuse Policy (Thailand) bans dropshipping, in a narrow sense"
+value = "not allowed"
+unit = "text"
+source_url = "https://seller-th.tiktok.com/university/essay?knowledge_id=6837797185619713"
+source_type = "official"
+quote = "TikTok Shop ไม่อนุญาตให้ดำเนินการขายสินค้าแบบดร็อปชิปปิ้งบนแพลตฟอร์มของเรา"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-04-30"
+notes = "Translation: TikTok Shop does not allow dropshipping on our platform. The same page defines it as using the platform's shipping subsidy or logistics to fulfil orders that were NOT made on TikTok Shop, so this text is not a ban on having a supplier ship TikTok orders. Do not quote it as one."
 
-[[gap]]
-question = "هل البائع من مصر أو السعودية أو الإمارات أو تركيا مؤهل يبيع ويقبض من eBay؟"
-tried = "export.ebay.com/en introducing-managed-payments اتقرت ومافيهاش قايمة دول"
+[[fact]]
+id = "tiktokshop.seller.residency"
+market = "global"
+claim = "A TikTok Shop seller must live in the country of the shop"
+value = "residency required"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/requirements-to-register-as-a-seller-on-tiktok-shop?lang=en"
+source_type = "official"
+quote = "You must reside in the country you choose for your shop."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Closes TikTok Shop US/UK/EU to a seller resident in Egypt unless a cross-border programme or a local company with a local representative applies."
 
-[[gap]]
-question = "قايمة دول Etsy Payments كاملة، وهل السعودية فيها؟"
-tried = "help.etsy.com 360002120927 و115015672808 اتقروا: السعودية مش مذكورة، والقايمة الكاملة في مقال تاني ما اتفتحش"
+[[fact]]
+id = "amazon.policy.dropship.allowed"
+market = "US"
+claim = "Dropshipping is allowed on Amazon inside the Drop Shipping Policy"
+value = "allowed with conditions"
+unit = "text"
+source_url = "https://sell.amazon.com/blog/dropshipping-on-amazon"
+source_type = "official"
+quote = "dropshipping is allowed in the Amazon store as long as you follow Amazon's Drop Shipping Policy"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-08-10"
 
-[[gap]]
-question = "مبلغ رسوم فتح محل Etsy (shop set-up fee) ونسبة الـ payment reserve"
-tried = "صفحات Etsy الرسمية بتقول إن الرسوم موجودة من غير رقم، والنسبة بتظهر جوه الحساب بس"
+[[fact]]
+id = "amazon.policy.dropship.supplier_agreement"
+market = "US"
+claim = "Amazon dropshipping needs a supplier agreement naming you as seller of record"
+value = "required"
+unit = "text"
+source_url = "https://sell.amazon.com/blog/dropshipping-on-amazon"
+source_type = "official"
+quote = "an agreement with your supplier identifying you as the seller of record."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-08-10"
+notes = "Get it in writing before listing; retail purchases (AliExpress, Walmart) cannot give it. No packaging, slip or invoice may name a third party, and you process the returns."
 
-[[gap]]
-question = "سياسة TikTok Shop عن الدروب شيبنج بالنص، وعدد أيام التسوية للبائع الجديد"
-tried = "seller-us knowledge_id 1331308753078058 مافيهاش كلمة dropshipping، و3995852763531009 بتسمّي الفترات من غير أيام، و1167036928444174 ومقال settlement-periods رجعوا فاضيين. seller-my 6837754772457217 (Platform Abuse Policy) اتطلب واترفض: ميزانية WebFetch خلصت"
+[[fact]]
+id = "etsy.payments.country.payoneer_list"
+market = "global"
+claim = "Etsy Payments through Payoneer covers sellers in Egypt"
+value = "Argentina, Brazil, Chile, China, Egypt and others"
+unit = "text"
+source_url = "https://www.etsy.com/legal/etsy-payments/"
+source_type = "official"
+quote = "Etsy Payments via Payoneer is currently available to sellers in Argentina, Brazil, Chile, China, Egypt"
+accessed = 2026-12-30
+confidence = "high"
+notes = "United Arab Emirates is later in the same sentence. Türkiye and Morocco are in the direct list. Saudi Arabia, Kuwait, Qatar and Jordan are not named anywhere in the policy, and none of them is in the fee table by bank country, so a shop cannot be opened from there."
 
-[[gap]]
-question = "TikTok Shop: الدول المتاحة للبائعين، وهل فيها السعودية أو تركيا أو مصر، والـ API والموافقة"
-tried = "ads.tiktok.com requirements-to-register-as-a-seller-on-tiktok-shop اتطلب واترفض: ميزانية WebFetch المشتركة خلصت (HTTP 403)"
+[[fact]]
+id = "etsy.processing.eg"
+market = "EG"
+claim = "Etsy payment processing fee for a seller banked in Egypt (plus 0.30 USD an order)"
+value = 6.5
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+source_type = "official"
+quote = "6.5% + 0.30 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Table row Egypt. With the 6.5% transaction fee, an Egyptian shop pays 13% + 0.30 + 0.20 listing before ads and currency conversion."
+
+[[fact]]
+id = "tiktokshop.uk.settlement.new.days"
+market = "GB"
+claim = "TikTok Shop UK pays a new seller this many days after delivery"
+value = 31
+unit = "days after delivery"
+source_url = "https://seller-uk.tiktok.com/university/essay?knowledge_id=7753847099475714&lang=en-GB"
+source_type = "official"
+quote = "Funds are released 31 days from the delivery date."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-15"
+notes = "Applies to sellers in the probation Beginner status. Cash model: product, freight and ads are funded for delivery time + 31 days."
+
+[[fact]]
+id = "tiktokshop.uk.settlement.standard.days"
+market = "GB"
+claim = "TikTok Shop UK standard settlement after probation"
+value = 8
+unit = "days after delivery"
+source_url = "https://seller-uk.tiktok.com/university/essay?knowledge_id=7753847099475714&lang=en-GB"
+source_type = "official"
+quote = "Funds are released 8 days from the delivery date."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-15"
+
+[[fact]]
+id = "kaufland.basic.monthly"
+market = "EU"
+claim = "Kaufland Global Marketplace Basic plan, one storefront up"
+value = 39.95
+unit = "EUR/month"
+source_url = "https://www.kauflandglobalmarketplace.com/en/conditions/"
+source_type = "official"
+quote = "from €39.95"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus VAT. Plus plan 59.95 EUR. Commission 7% to 16% by category, 13% for all other categories (PL 4% to 12%, 10% other); read on the same page but not captured as a verbatim string."
+
+[[fact]]
+id = "kaufland.non_eu.vat"
+market = "EU"
+claim = "A non-EU seller needs a local tax registration and VAT ID for each Kaufland country"
+value = "VAT ID for each sales channel"
+unit = "text"
+source_url = "https://www.kauflandglobalmarketplace.com/en/seller-registration/"
+source_type = "official"
+quote = "As a non-EU seller, you must carry out a country-specific tax registration and upload a VAT ID for each sales channel."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Non-EU sellers are accepted, but VAT registration and filing cost comes before the first sale. The page says nothing about dropshipping."
+
+[[fact]]
+id = "kaufland.de.packaging"
+market = "DE"
+claim = "Packaging registration number required to sell on Kaufland.de"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.kauflandglobalmarketplace.com/en/seller-registration/"
+source_type = "official"
+quote = "Uploading the registration numbers for packaging is mandatory for sales on Kaufland.de."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bol.policy.dropship"
+market = "NL"
+claim = "bol bans dropshipping outright"
+value = "not allowed"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/idp/dropshipping"
+source_type = "official"
+quote = "That's why dropshipping is not allowed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "bol defines it as selling items without having them in stock yourself. Shipping from own stock or a fulfilment centre inside the EU is fine."
+
+[[fact]]
+id = "bol.policy.no_order_after_sale"
+market = "NL"
+claim = "bol bans buying the item only after the customer orders"
+value = "not allowed"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/idp/dropshipping"
+source_type = "official"
+quote = "Only ordering items from elsewhere after a customer has placed an order"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bol.seller.country"
+market = "EU"
+claim = "bol accepts only companies registered in the EU"
+value = "registered EU company required"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/nl/cdp/verkopen-via-bol-als-eu-partner"
+source_type = "official"
+quote = "Een geregistreerde EU-onderneming hebben (dit is verplicht)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For EU partners outside NL/BE the page also expects 500,000 EUR sales potential in 12 months, Dutch customer service and a certified API partner. Egypt, SA, AE, TR companies are out without an EU entity."
+
+[[fact]]
+id = "bol.fee.model"
+market = "EU"
+claim = "bol charges commission on sold items only, no subscription"
+value = "commission only"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/nl/cdp/verkopen-via-bol-als-eu-partner"
+source_type = "official"
+quote = "Je betaalt alleen commissiekosten voor je verkochte artikelen."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No rate on this page."
+
+[[fact]]
+id = "faire.commission.first.intl"
+market = "global"
+claim = "Faire takes this share of the first order from each new retailer, brands outside North America"
+value = 25
+unit = "percent"
+source_url = "https://www.faire.com/support/articles/360040446591"
+source_type = "official"
+quote = "This means that the first order rate of 25% only applies to the first order from a new customer."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.commission.reorder.intl"
+market = "global"
+claim = "Faire commission on reorders, brands outside North America"
+value = 15
+unit = "percent"
+source_url = "https://www.faire.com/support/articles/360040446591"
+source_type = "official"
+quote = "The standard commission rate for reorders orders from the Faire marketplace is 15%."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.payout.next_day.fee"
+market = "global"
+claim = "Faire next-day payout fee"
+value = 3
+unit = "percent"
+source_url = "https://www.faire.com/support/articles/360040446591"
+source_type = "official"
+quote = "Please be aware that next day payments incur a 3% processing fee."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ACH Net 30 payout is free, so the fee buys 30 days of cash."
+
+[[fact]]
+id = "faire.payout.us_bank"
+market = "global"
+claim = "Brands in countries without Faire payouts need a US bank account"
+value = "US based bank account"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/360040446591"
+source_type = "official"
+quote = "will need to provide a US based bank account and will be paid in USD via an ACH deposit."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page does not list the countries."
+
+[[fact]]
+id = "mercadolibre.listing.fee"
+market = "global"
+claim = "Mercado Libre Global Selling listing fee"
+value = "free"
+unit = "text"
+source_url = "https://global-selling.mercadolibre.com/landing/pricing"
+source_type = "official"
+quote = "Listing products in Mercado Libre is always free."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tabs exist for MX, BR, CL, CO, AR; the commission rates load by script and were not readable."
+
+[[fact]]
+id = "temu.local.countries"
+market = "global"
+claim = "Temu local seller programme markets named first"
+value = "US, MX, GB, DE, FR and others"
+unit = "text"
+source_url = "https://www.digitalcommerce360.com/2026/04/30/sell-locally-and-now-into-regional-markets-temus-local-seller-program-explained-2026-update/"
+source_type = "secondary"
+quote = "currently available in: United States, Mexico, United Kingdom, Germany, France"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-30"
+notes = "Sponsored article, not a Temu page; the list goes on and the rest was not captured. Aimed at sellers who hold stock locally."
+
+[[fact]]
+id = "temu.local.fulfilment"
+market = "global"
+claim = "Temu local seller programme is for local stock and delivery"
+value = "local warehousing"
+unit = "text"
+source_url = "https://www.digitalcommerce360.com/2026/04/30/sell-locally-and-now-into-regional-markets-temus-local-seller-program-explained-2026-update/"
+source_type = "secondary"
+quote = "sell through local warehousing and delivery."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-30"
+notes = "Sponsored article. No fee and no dropshipping rule given."
+
+[[fact]]
+id = "tiktokshop.us.policy.retail_arbitrage"
+market = "US"
+claim = "TikTok Shop US treats buying from another online retailer and shipping to its customer as fraud"
+value = "fraudulent shipping behavior"
+unit = "text"
+source_url = "https://seller-us.tiktok.com/university/essay?knowledge_id=6837879804970754&lang=en"
+source_type = "official"
+quote = "Purchasing products from another online retailer and having the order shipped directly to a TikTok Shop customer"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-16"
+notes = "Listed under Fraudulent Shipping Behavior. The word dropshipping is not used: AliExpress/Amazon-to-customer is out, while a wholesale supplier or 3PL shipping for you is not named here."
+
+[[fact]]
+id = "tiktokshop.us.policy.no_marketplace_source"
+market = "US"
+claim = "TikTok Shop US also bans listing products fulfilled from another marketplace"
+value = "not allowed"
+unit = "text"
+source_url = "https://seller-us.tiktok.com/university/essay?knowledge_id=6837879804970754&lang=en"
+source_type = "official"
+quote = "Listing products that are fulfilled, bought, and arranged from another retailer or e-commerce marketplace"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-16"
+
+[[fact]]
+id = "tiktokshop.us.tracking.sla"
+market = "US"
+claim = "TikTok Shop US needs valid tracking inside the dispatch deadline"
+value = "required"
+unit = "text"
+source_url = "https://seller-us.tiktok.com/university/essay?knowledge_id=6837879804970754&lang=en"
+source_type = "official"
+quote = "valid tracking is assigned to orders within the dispatch SLA."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-16"
+notes = "The deadline itself is in the Fulfillment Policy, not on this page."
+
+[[fact]]
+id = "tiktokshop.us.seller_shipping.status"
+market = "US"
+claim = "TikTok Shop US halted its plan to end seller-arranged shipping"
+value = "seller shipping still allowed (Feb 2026)"
+unit = "text"
+source_url = "https://www.modernretail.co/operations/tiktok-halts-plan-to-end-independent-shipping-for-u-s-sellers-after-backlash/"
+source_type = "secondary"
+quote = "At this time, Seller Shipping remains unchanged, and previously shared deadlines are not going into effect."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-18"
+notes = "TikTok email quoted by Modern Retail. Paused, not cancelled: treat forced platform logistics as a live risk for any 3PL or supplier-shipped TikTok plan."
+
+[[fact]]
+id = "allegro.non_eea.open"
+market = "PL"
+claim = "Allegro has a registration path for businesses with a tax number from outside the EEA"
+value = "accepted"
+unit = "text"
+source_url = "https://help.allegro.com/en/sell/a/registration-for-sellers-outside-the-european-economic-area-Pgbk3OdYgh6"
+source_type = "official"
+quote = "tax identification number of your business was issued outside the European Economic Area"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Turkey, China and Hong Kong are named as examples; Egypt, SA and AE are neither named nor excluded. One account, 500 offers at most at the start."
+
+[[fact]]
+id = "allegro.non_eea.docs.age"
+market = "PL"
+claim = "Company documents for Allegro must be recent"
+value = 4
+unit = "months"
+source_url = "https://help.allegro.com/en/sell/a/registration-for-sellers-outside-the-european-economic-area-Pgbk3OdYgh6"
+source_type = "official"
+quote = "be issued within the last 4 months"
+accessed = 2026-12-30
+confidence = "high"
+notes = "In English and the native language, or with a licensed translation."
+
+[[fact]]
+id = "allegro.payout.currency"
+market = "PL"
+claim = "Allegro pays out in zloty"
+value = "PLN account required"
+unit = "text"
+source_url = "https://help.allegro.com/en/sell/a/registration-for-sellers-outside-the-european-economic-area-Pgbk3OdYgh6"
+source_type = "official"
+quote = "A bank account used for payouts must accept money transfers in PLN."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payoneer, WorldFirst, LianLian Global and PingPong are named as options."
+
+[[fact]]
+id = "onbuy.standard.monthly"
+market = "GB"
+claim = "OnBuy (now under OnCommerce) Standard plan"
+value = 25
+unit = "GBP/month"
+source_url = "https://www.oncommerce.com/gb/pricing/"
+source_type = "official"
+quote = "£25p/m"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Partner 69 and Professional 249 GBP a month on a discount until Jan 2028 (list 129 and 499). Page states no seller country or dropshipping rule."
+
+[[fact]]
+id = "onbuy.commission.standard"
+market = "GB"
+claim = "OnBuy selling fee for most products, delivery charge included"
+value = 15
+unit = "percent"
+source_url = "https://www.oncommerce.com/gb/pricing/"
+source_type = "official"
+quote = "Standard selling fee (most products): 15%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Table row as read; from 4 February 2026. Consumer electronics 7%, tools and DIY 13%, jewellery 20%."
+
+[[fact]]
+id = "amazon.seller.countries.eg_tr"
+market = "global"
+claim = "Egypt and Turkey appear in a third-party copy of the Amazon seller-registration country list"
+value = "EG and TR listed"
+unit = "text"
+source_url = "https://amzsupport.freshdesk.com/support/solutions/articles/47001050511-countries-accepted-for-seller-registration"
+source_type = "secondary"
+quote = "Find below the list of countries currently accepted to register for selling on Amazon."
+accessed = 2026-12-30
+confidence = "low"
+derived = "list items Egypt and Turkey are under this sentence"
+notes = "Undated agency help desk, not Amazon. Saudi Arabia and the UAE are absent from this copy, which may simply be old: do not treat that as a no. The live answer is the country dropdown at Amazon sign-up."
+
+[[fact]]
+id = "amazon.seller.countries.count"
+market = "global"
+claim = "Countries accepted for Amazon seller registration (May 2021)"
+value = 188
+unit = "countries"
+source_url = "https://marketplacepulse.com/articles/amazon-opens-doors-to-sellers-from-nearly-100-more-countries"
+source_type = "secondary"
+quote = "Amazon has expanded the list of countries accepted to register for selling on Amazon to 188 countries."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-05-26"
+
+[[fact]]
+id = "amazon.seller.countries.sa_ae"
+market = "global"
+claim = "UAE and Saudi Arabia were added to the Amazon seller-registration list in 2021"
+value = "accepted"
+unit = "text"
+source_url = "https://marketplacepulse.com/articles/amazon-opens-doors-to-sellers-from-nearly-100-more-countries"
+source_type = "secondary"
+quote = "United Arab Emirates, and Saudi Arabia."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-05-26"
+notes = "Named among the newly added countries. Amazon own list pages (G201468460, 200405020) load without the list; confirm in the sign-up country dropdown."
+
+[[fact]]
+id = "ebay.registration_country.locked"
+market = "global"
+claim = "eBay managed-payments sellers cannot change their registration country"
+value = "not changeable"
+unit = "text"
+source_url = "https://export.ebay.com/en/first-steps/how-use-ebay-seller-account/changing-registration-country/"
+source_type = "official"
+quote = "Managed Payments sellers can’t change their registration country at the moment."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Choose the country/entity before opening the account; moving later means a new account without its feedback history."
+
+[[fact]]
+id = "allegro.api.public_app.review"
+market = "PL"
+claim = "Every public Allegro API app is reviewed by Allegro"
+value = "review required"
+unit = "text"
+source_url = "https://developer.allegro.pl/tutorials/poziomy-dostepu-aplikacji-1no20nGEqhR"
+source_type = "official"
+quote = "każdy wniosek o aplikację publiczną przechodzić będzie przez proces weryfikacji zespołu Allegro"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A private app for your own company is active on first registration with no review; about 200k requests a day (read on the same page, not captured verbatim)."
+
+[[fact]]
+id = "allegro.api.public_app.review_days"
+market = "PL"
+claim = "Allegro public app review time, once 5 users have authorised it"
+value = 14
+unit = "business days"
+source_url = "https://developer.allegro.pl/tutorials/poziomy-dostepu-aplikacji-1no20nGEqhR"
+source_type = "official"
+quote = "Standardowo do 14 dni roboczych od momentu uzyskania co najmniej autoryzacji 5 użytkowników Allegro."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bol.api.auth"
+market = "NL"
+claim = "bol Retailer API credentials are self-service for an active seller"
+value = "OAuth 2.0 client credentials"
+unit = "text"
+source_url = "https://api.bol.com/retailer/public/Retailer-API/authentication.html"
+source_type = "official"
+quote = "can be acquired through the Seller Dashboard (SDD)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Client Credentials flow for a direct connection; no approval step described. Technical contact details must be filled in first."
+
+[[fact]]
+id = "bol.api.token.seconds"
+market = "NL"
+claim = "bol API access token lifetime in the documented sample"
+value = 299
+unit = "seconds"
+source_url = "https://api.bol.com/retailer/public/Retailer-API/authentication.html"
+source_type = "official"
+quote = "\"expires_in\": 299"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cache the token; bol warns against asking for a new one on each request."
 
 [[gap]]
 question = "Amazon Selling Partner MCP: مين يقدر يستخدمه وإيه اللي بيكتبه؟"
 tried = "سجل الـ connectors بيعرضه بأدوات call_read_only_tool وcall_write_tool، بس صفحة claude.com/marketplace/connectors/amazon-selling-partner اتطلبت واترفضت: ميزانية WebFetch خلصت"
-
-[[gap]]
-question = "Kaufland وbol وOnBuy وAllegro: الاشتراك والعمولة ودول البائعين وسياسة الدروب شيبنج"
-tried = "kauflandglobalmarketplace.com/en/conditions/ و /en/seller-registration/، partnerplatform.bol.com/de/idp/dropshipping و /en/idp/commission، onbuy.com/sell/ اتطلبوا واترفضوا: ميزانية WebFetch خلصت. allegro.pl/regulamin/en طلع في البحث وما اتطلبش"
-
-[[gap]]
-question = "Mercado Libre Global Selling وFaire: العمولة ودول البائعين وطريقة القبض"
-tried = "global-selling.mercadolibre.com/landing/pricing وfaire.com/support/articles/360040446591 و360015893392 اتطلبوا واترفضوا: ميزانية WebFetch خلصت"
-
-[[gap]]
-question = "Temu للبائعين: الدول والرسوم وشرط المخزون المحلي"
-tried = "digitalcommerce360.com 2026-04-30 (مصدر ثانوي) اتطلب واترفض: ميزانية WebFetch خلصت. مافيش صفحة رسمية من Temu اتلقت"
 
 [[gap]]
 question = "AliExpress وAlibaba للبائعين، Facebook/Instagram Shops، Shopee، Lazada، Redbubble، Amazon Merch: الرسوم والدول والسياسات"
@@ -1137,6 +1613,47 @@ question = "رسوم eBay من غير Store، وeBay بريطانيا وأورو
 tried = "اتقرت صفحات أمريكا بس. صفحة eBay 4809 بتاعة أصحاب الـ Store"
 
 
+
 [[gap]]
-question = "نسبة payment processing على Etsy لبائع من مصر كام؟"
-tried = "help.etsy.com 115015628847 اتقرت، بس السؤال كان عن أمريكا وبريطانيا وألمانيا وتركيا والإمارات؛ سطر مصر ما اتسحبش قبل ما ميزانية WebFetch تخلص"
+question = "Amazon current official country list for seller registration, and which stores Egypt can open"
+tried = "sellercentral G201468460 and sellercentral-europe 200405020 load without the list. Only secondary pages read (amazon.seller.countries.*). The full Drop Shipping Policy sits behind Seller Central login; sell.amazon.com/blog/dropshipping-on-amazon only summarises it"
+
+[[gap]]
+question = "eBay: can a seller registered in Egypt, Saudi Arabia, the UAE or Turkey sell and be paid?"
+tried = "pages.ebay.com/ebay-is-managing-payments, export.ebay.com changing-registration-country and payoneer.com/get-paid-by-ebay read: none names the countries. Next: the eBay sign-up form itself"
+
+[[gap]]
+question = "Etsy shop set-up fee amount and payment reserve percent"
+tried = "Official pages state the fee exists without an amount; secondary search titles say it varies by shop (15 to 29 USD), pages not read. It shows during shop opening"
+
+[[gap]]
+question = "TikTok Shop US: settlement days, dispatch deadline, ship-from rule"
+tried = "seller-us 1167036928444174 and 3995852763531009 give no days; seller.tiktok.com settlement article returns an empty page; 6837879804970754 refers to the Fulfillment Policy for the deadline. UK days are recorded"
+
+[[gap]]
+question = "TikTok Shop: official list of seller countries (Saudi, Turkey, Egypt?) and API app approval"
+tried = "ads.tiktok.com register-requirements page has no country list; partner.tiktokshop.com app-review-process needs JavaScript and came back empty; seller-developer-onboarding-onepager not read (fetch budget)"
+
+[[gap]]
+question = "Kaufland: dropshipping rule and API key/approval steps"
+tried = "conditions, seller-registration and sellerapi.kaufland.com/?page=kss read: no word on dropshipping, API auth pages (Signature Calculator, Rate limits) not read"
+
+[[gap]]
+question = "bol commission rates; Allegro commission rates and dropshipping rule"
+tried = "partnerplatform.bol.com/nl/idp/commissie not read; Allegro help page for non-EEA sellers has neither; the allegro.pl non-EEA article failed at the site"
+
+[[gap]]
+question = "OnBuy: seller countries, dropshipping rule, API auth"
+tried = "oncommerce.com/gb/pricing states none; docs.api.onbuy.com overview has no auth text; Seller Terms v3.0.0 PDF on cdn.onbuy.com not read"
+
+[[gap]]
+question = "Mercado Libre Global Selling: commission percent, seller countries, payout provider, API app rules"
+tried = "landing/pricing loads rates by script; help page 31800 and devsite create-application failed at the site"
+
+[[gap]]
+question = "Faire: eligible brand countries, dropshipping rule, API access"
+tried = "support article 29881314074139 failed at the site; faire.com/tos-brand not read. 360040446591 gives fees only"
+
+[[gap]]
+question = "Temu local seller: official fee, full country list, dropshipping rule"
+tried = "No Temu-owned page found by search; one sponsored article read (temu.local.*)"

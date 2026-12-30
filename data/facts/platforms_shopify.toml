@@ -1627,49 +1627,545 @@ confidence = "high"
 
 # Gaps
 
-[[gap]]
-question = "هل رسوم البوابة الخارجية (2%/1%/0.6%) بتتحسب على أوردرات الدفع عند الاستلام COD والدفع اليدوي؟ دي أهم نقطة لمصر والخليج"
-tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview و .../pricing-plans/FAQ"
+[[fact]]
+id = "shopify.third_party_fee.manual_payments"
+market = "global"
+claim = "No Shopify third-party transaction fee on manual payment methods, cash on delivery included"
+value = "not charged"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview"
+source_type = "official"
+quote = "Manual payment methods aren't charged third-party transaction fees."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page lists the exempt methods as: cash, cash on delivery (COD), and bank transfers. So a COD order in EG/SA/AE costs 0% Shopify fee on every plan; the 2/1/0.6% applies only to orders paid through a third-party gateway. Same sentence on the pricing-plans FAQ page."
 
-[[gap]]
-question = "هل كل متجر محتاج اشتراك لوحده، وكام تكلفة تشغيل 5 متاجر؟"
-tried = "صفحة الأسعار مفيهاش كلام عن كذا متجر. نتايج بحث من community بس ومش مصدر. ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/FAQ"
+[[fact]]
+id = "shopify.third_party_fee.trigger"
+market = "global"
+claim = "What triggers the third-party transaction fee"
+value = "third-party payment provider used"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview"
+source_type = "official"
+quote = "When you use a third-party payment provider to accept customer payments."
+accessed = 2026-12-30
+confidence = "high"
 
-[[gap]]
-question = "سعر المتجر الإضافي في Plus بعد الـ 9 المجانية"
-tried = "صفحة خطة Plus في Help Center وصفحة shopify.com/plus/pricing اتقروا، والسعر مش مكتوب في أي واحدة"
+[[fact]]
+id = "shopify.dropshipping.refund_policy"
+market = "global"
+claim = "Dropshipping stores must publish an accurate refund policy"
+value = "required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/compliance/legal/dropshipping"
+source_type = "official"
+quote = "you must add a publicly accessible refund policy that's current and accurate for your online store."
+accessed = 2026-12-30
+confidence = "high"
 
-[[gap]]
-question = "سعر خطة Starter وعمولتها، وهل لسه متاحة للجديد؟"
-tried = "shopify.com/pricing وshopify.com/starter اتقروا ومفيهمش أي ذكر لسعر Starter. ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-starter-plan"
+[[fact]]
+id = "shopify.dropshipping.shipping_info"
+market = "global"
+claim = "Dropshipping stores must publish processing and shipping information"
+value = "required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/compliance/legal/dropshipping"
+source_type = "official"
+quote = "you must add publicly accessible processing and shipping information to your online store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The help page has a guide for dropshippers, so the model itself is supported by Shopify; the page only adds duties (safety, recalls, shipping, refunds, VAT)."
+
+[[fact]]
+id = "shopify.dropshipping.disclose_third_party"
+market = "global"
+claim = "Telling customers a third party ships, and from where, is advice and not a rule"
+value = "recommended"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/compliance/legal/dropshipping"
+source_type = "official"
+quote = "it's good practice to tell your customers that products will be shipped by a third-party and the shipping origin."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.aup.legality"
+market = "global"
+claim = "AUP: nothing illegal where you do business"
+value = "not allowed"
+unit = "text"
+source_url = "https://www.shopify.com/legal/aup"
+source_type = "official"
+quote = "You can't use Shopify to do anything that's illegal where you do business."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The AUP is now principle-based: the page read has no dropshipping rule and no list of banned products."
+
+[[fact]]
+id = "shopify.aup.enforcement"
+market = "global"
+claim = "AUP: bad faith can lead to action on the whole account"
+value = "account-level action"
+unit = "text"
+source_url = "https://www.shopify.com/legal/aup"
+source_type = "official"
+quote = "We expect you to act in good faith. If you don't, account-level action may be appropriate."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Matters for multi-store setups under one account."
+
+[[fact]]
+id = "shopify.payments.terms.reserve_terms"
+market = "global"
+claim = "Shopify alone sets the terms of a reserve on Shopify Payments"
+value = "at Shopify discretion"
+unit = "text"
+source_url = "https://www.shopify.com/legal/terms-shopify-payments"
+source_type = "official"
+quote = "We, in our discretion, will set the terms of any Reserve Account and notify you of such terms"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No fixed percent or day count found in the terms page read."
+
+[[fact]]
+id = "shopify.payments.terms.product_change_notice"
+market = "global"
+claim = "Notice owed to Shopify Payments before changing products or services sold"
+value = 30
+unit = "days"
+source_url = "https://www.shopify.com/legal/terms-shopify-payments"
+source_type = "official"
+quote = "You agree to give us at least thirty (30) days prior notification of your intent to change your current product"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Quote is the start of a longer sentence. Matters for stores that rotate winning products: an unannounced category change can trigger review."
+
+[[fact]]
+id = "shopify.payments.terms.info_hold"
+market = "global"
+claim = "Payouts can be held while Shopify waits for documents it asked for"
+value = "hold until information supplied"
+unit = "text"
+source_url = "https://www.shopify.com/legal/terms-shopify-payments"
+source_type = "official"
+quote = "The Payment Processors may hold funds in your Shopify Payments Account while awaiting the information requested above."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.payments.min_age"
+market = "global"
+claim = "Minimum age for a Shopify Payments account"
+value = 18
+unit = "years"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/eligibility"
+source_type = "official"
+quote = "You must be at least 18 years old to set up a Shopify Payments account."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.payments.prohibited.varies"
+market = "global"
+claim = "Prohibited product list for Shopify Payments is regional and not exhaustive"
+value = "varies by region"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/eligibility"
+source_type = "official"
+quote = "The list of prohibited products and services isn't exhaustive and it varies depending on your region."
+accessed = 2026-12-30
+confidence = "high"
+notes = "High-level categories on the page: regulated goods (cannabis, prescription drugs, tobacco, firearms), financial products and crypto, adult content, pseudo pharmaceuticals with unverified health claims, gambling, counterfeits. Health-claim gadgets and supplements are the usual dropshipping risk."
+
+[[fact]]
+id = "shopify.starter.new_stores"
+market = "global"
+claim = "Starter plan is closed to new stores"
+value = "not available to new stores"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-starter-plan"
+source_type = "official"
+quote = "The Starter plan isn't available to new stores."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Any budget that assumes a 5 USD Shopify start is invalid; the cheapest full store is Basic."
+
+[[fact]]
+id = "shopify.api.graphql.restore.standard"
+market = "global"
+claim = "GraphQL Admin API restore rate, standard plans"
+value = 100
+unit = "points/second"
+source_url = "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits"
+source_type = "official"
+quote = "100 points/second"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Per app and store pair; bucket 2,000 points."
+
+[[fact]]
+id = "shopify.api.graphql.restore.advanced"
+market = "global"
+claim = "GraphQL Admin API restore rate, Advanced plan"
+value = 200
+unit = "points/second"
+source_url = "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits"
+source_type = "official"
+quote = "200 points/second"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Bucket 4,000 points."
+
+[[fact]]
+id = "shopify.api.graphql.restore.plus"
+market = "global"
+claim = "GraphQL Admin API restore rate, Plus"
+value = 1000
+unit = "points/second"
+source_url = "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits"
+source_type = "official"
+quote = "1,000 points/second"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Bucket 20,000 points."
+
+[[fact]]
+id = "shopify.api.graphql.query.max_cost"
+market = "global"
+claim = "Highest cost of one GraphQL query on any plan"
+value = 1000
+unit = "points"
+source_url = "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits"
+source_type = "official"
+quote = "A single query may not exceed a cost of 1,000 points, regardless of plan limits."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A mutation costs 10 points by default, so about 10 writes a second sustained on Basic/Grow. Use bulk operations for catalogue syncs."
+
+[[fact]]
+id = "shopify.api.array.max"
+market = "global"
+claim = "Largest array input on any Shopify API"
+value = 250
+unit = "items"
+source_url = "https://shopify.dev/docs/api/usage/limits"
+source_type = "official"
+quote = "Input arguments that accept an array have a maximum size of 250, on every Shopify API."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.api.variants.daily_limit"
+market = "global"
+claim = "New variants a day once a store has 500,000 variants (non-Plus)"
+value = 10000
+unit = "variants/day"
+source_url = "https://shopify.dev/docs/api/usage/limits"
+source_type = "official"
+quote = "Once a store has 500,000 product variants, no more than 10,000 new variants can be created per day, on any API."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.api.version.support_months"
+market = "global"
+claim = "Minimum support window of a stable API version"
+value = 12
+unit = "months"
+source_url = "https://shopify.dev/docs/api/usage/versioning"
+source_type = "official"
+quote = "Each stable version is supported for a minimum of 12 months, with at least nine months of overlap between consecutive versions."
+accessed = 2026-12-30
+confidence = "high"
+notes = "On 2026-12-30: latest stable 2026-10, release candidate 2027-01, oldest supported 2026-01."
+
+[[fact]]
+id = "shopify.api.version.cadence_months"
+market = "global"
+claim = "A new API version ships every three months"
+value = 3
+unit = "months"
+source_url = "https://shopify.dev/docs/api/usage/versioning"
+source_type = "official"
+quote = "Shopify releases a new API version every three months at 5pm UTC on the first day of the quarter."
+accessed = 2026-12-30
+confidence = "high"
+derived = "three = 3"
+
+[[fact]]
+id = "shopify.api.version.fall_forward"
+market = "global"
+claim = "Calls to a retired API version are silently answered by the oldest supported one"
+value = "falls forward"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/versioning"
+source_type = "official"
+quote = "If your app targets an inaccessible version, Shopify falls forward and responds using the oldest accessible stable version."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No hard failure: automation must check the returned version header or it will break on changed fields."
+
+[[fact]]
+id = "shopify.webhook.retries"
+market = "global"
+claim = "Webhook retries after a failed delivery"
+value = 8
+unit = "retries in 4 hours"
+source_url = "https://shopify.dev/docs/apps/build/webhooks/troubleshoot"
+source_type = "official"
+quote = "Shopify retries failed webhook calls up to eight times in a four-hour period"
+accessed = 2026-12-30
+confidence = "high"
+derived = "eight = 8"
+notes = "A listener that is down more than 4 hours loses events: run a daily reconciliation query."
+
+[[fact]]
+id = "shopify.webhook.timeout"
+market = "global"
+claim = "Webhook receiver must answer within"
+value = 5
+unit = "seconds"
+source_url = "https://shopify.dev/docs/apps/build/webhooks/troubleshoot"
+source_type = "official"
+quote = "If your app doesn't respond within five seconds, the delivery fails."
+accessed = 2026-12-30
+confidence = "high"
+derived = "five = 5"
+
+[[fact]]
+id = "shopify.webhook.removal"
+market = "global"
+claim = "Persistent failures remove the webhook subscription"
+value = "subscription removed"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/webhooks/troubleshoot"
+source_type = "official"
+quote = "if failures persist, the subscription is removed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Must be created again; check that subscriptions exist on a schedule."
+
+[[fact]]
+id = "shopify.mcp.storefront.tools_removed"
+market = "global"
+claim = "Old Storefront MCP catalog and cart tools are gone"
+value = "removed"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/storefront-mcp/servers/storefront"
+source_type = "official"
+quote = "The catalog and cart tools on `https://{shop}/api/mcp` were removed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tutorials using /api/mcp are dead. Replacements: Storefront Catalog MCP (search_catalog, lookup_catalog, get_product), Cart MCP (create_cart, get_cart, update_cart, cancel_cart), Ask MCP (ask_business)."
+
+[[fact]]
+id = "shopify.mcp.storefront.endpoint"
+market = "global"
+claim = "Current per-store buyer-side MCP endpoint"
+value = "https://{shop}/api/ucp/mcp"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/storefront-mcp/servers/storefront"
+source_type = "official"
+quote = "UCP now provides these capabilities at `https://{shop}/api/ucp/mcp`."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Every request needs an agent profile; checkout requests must also be authenticated or signed."
+
+[[fact]]
+id = "shopify.devstore.max"
+market = "global"
+claim = "Dev stores allowed per organization"
+value = 250
+unit = "stores"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/stores/development-stores"
+source_type = "official"
+quote = "Organizations are limited to 250 dev stores."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.devstore.no_convert"
+market = "global"
+claim = "A dev store can never become a live store"
+value = "not convertible"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/stores/development-stores"
+source_type = "official"
+quote = "Dev stores can't be converted to production stores."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Also not transferable to a client. Build the real store on a trial or a client transfer store, and keep dev stores for tests."
+
+[[fact]]
+id = "shopify.devstore.no_real_payments"
+market = "global"
+claim = "No real sales on a dev store"
+value = "not supported"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/stores/development-stores"
+source_type = "official"
+quote = "Real transactions through active payment providers, Store Credit, and Gift Cards aren't supported."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.transferstore.quantity"
+market = "global"
+claim = "Client transfer stores a partner can create"
+value = "unlimited"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/stores/client-transfer-stores"
+source_type = "official"
+quote = "You can create unlimited client transfer stores."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plan is chosen at hand-over, no real transactions before that, only $0 apps installable, custom apps blocked, transfer offer expires after 7 days."
+
+[[fact]]
+id = "shopify.transferstore.plan_at_transfer"
+market = "global"
+claim = "The owner picks and pays a plan when the transfer store is handed over"
+value = "plan chosen on transfer"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/stores/client-transfer-stores"
+source_type = "official"
+quote = "Your client selects a plan when they receive the transfer."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page also says the store gets no promotions or free trial after transfer."
+
+[[fact]]
+id = "shopify.payments.review.consequences"
+market = "global"
+claim = "What a bad Shopify Payments review can lead to"
+value = "declined, deactivated, holds, reserves, delays"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-business-practices"
+source_type = "official"
+quote = "your account might be declined, deactivated, or subject to restrictions such as payout holds, reserves, or payout delays."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.payments.review.fulfilment_signal"
+market = "global"
+claim = "Shopify Payments compares real shipping times with what the store promised"
+value = "reviewed signal"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-business-practices"
+source_type = "official"
+quote = "Shipping and fulfillment timelines compared to promises"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page has no rule against dropshipping. The exposure is a promised delivery time the supplier cannot meet, inflated claims, fake reviews, and chargebacks."
+
+[[fact]]
+id = "shopify.payments.review.reviews_signal"
+market = "global"
+claim = "Shopify Payments checks whether reviews and testimonials are real"
+value = "reviewed signal"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-business-practices"
+source_type = "official"
+quote = "Authenticity of testimonials, reviews, and endorsements."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Imported AliExpress reviews are a payment risk as well as a legal one."
+
+[[fact]]
+id = "shopify.payments.review.chargeback_signal"
+market = "global"
+claim = "Chargeback rate counts in risk scoring, no public threshold"
+value = "one of many signals"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-business-practices"
+source_type = "official"
+quote = "Chargeback rate is one of many signals used to assess risk."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.payments.hold.model_reason"
+market = "global"
+claim = "An unsupported business model is a stated reason for a payout hold"
+value = "possible hold reason"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/account-holds"
+source_type = "official"
+quote = "your business type or model might not be supported on Shopify Payments."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page gives no maximum hold length: payouts wait until the hold is resolved. Keep a second gateway approved before scaling ads."
+
+[[fact]]
+id = "shopify.payments.ae.crn"
+market = "AE"
+claim = "UAE company registration number needed for Shopify Payments"
+value = "required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-arab-emirates/requirements"
+source_type = "official"
+quote = "A CRN is required to be eligible for Shopify Payments in the UAE."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Accepted types: LLC, Free Zone LLC, Sole Establishment, Free Zone Sole Establishment. The page names no Shopify plan requirement."
+
+[[fact]]
+id = "shopify.payments.ae.sole_establishment_doc"
+market = "AE"
+claim = "A freelancer permit is an accepted document for a UAE sole establishment"
+value = "accepted"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-arab-emirates/requirements"
+source_type = "official"
+quote = "Trade license or freelancer permit"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cheapest UAE route to Shopify Payments if the permit gives a CRN; check with the free zone first."
+
+[[fact]]
+id = "shopify.mcp.dev.auth"
+market = "global"
+claim = "Shopify Dev MCP server needs no login and runs locally"
+value = "no authentication"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/devmcp"
+source_type = "official"
+quote = "The server runs locally and doesn't require authentication"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Docs and schema help only. Install: npx -y @shopify/dev-mcp@latest"
+
+[[fact]]
+id = "shopify.ai_toolkit.store_tasks"
+market = "global"
+claim = "Shopify AI Toolkit lets an agent run store-management tasks through Shopify CLI"
+value = "supported"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/devmcp"
+source_type = "official"
+quote = "prepare and run supported store-management tasks through Shopify CLI's authenticated store context"
+accessed = 2026-12-30
+confidence = "high"
+notes = "This is the official route for an agent that must change a store. Claude Code plugin: shopify-ai-toolkit@claude-plugins-official"
+
+[[fact]]
+id = "shopify.multistore.plan_per_store"
+market = "global"
+claim = "Below Plus, each Shopify store needs its own paid plan"
+value = "one plan per store"
+unit = "text"
+source_url = "https://community.shopify.com/t/does-one-basic-plan-cover-multiple-stores-on-shopify/188977/3"
+source_type = "secondary"
+quote = "each store is unique and as such needs to have its own subscription."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Forum answer, author role not shown; no official sentence found. The Help Center billing page only says non-Plus organizations are billed and invoiced separately. 5 Basic stores: 195 USD/month in US pricing billed monthly (shopify.basic.monthly.us x 5), 135 in EG/SA/TR (shopify.basic.monthly.eg x 5). Plus covers 1 main store + 9 expansion stores from 2,300 USD/month (shopify.plus.monthly.from.us), so plan cost alone never justifies Plus for 5 Basic or Grow stores."
 
 [[gap]]
 question = "أسعار الخطط باليورو في الاتحاد الأوروبي"
 tried = "shopify.com/de/pricing رجعت أسعار بالدولار زي أمريكا (39/105/399) والإجابة ما كانتش نص حرفي، فما اتسجلتش. السعر الفعلي باليورو لتاجر ألماني مش مؤكد"
-
-[[gap]]
-question = "هل Shopify Payments في الإمارات متاح لـ Basic وGrow؟"
-tried = "الـ changelog (26 أغسطس 2026) بيقول Advanced وكان Plus بس. صفحة shopify.com/ae/pricing عارضة عمولات لـ Basic وGrow. صفحات الـ Help Center للإمارات ما ذكرتش خطة. مفيش نص صريح"
-
-[[gap]]
-question = "سياسة الاستخدام المقبول AUP وقواعد الدروب شيبنج عند Shopify وشروط Shopify Payments (الحجز والأنشطة الممنوعة)"
-tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.shopify.com/legal/aup و https://help.shopify.com/en/manual/compliance/legal/dropshipping و https://www.shopify.com/legal/terms-shopify-payments و https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/eligibility"
-
-[[gap]]
-question = "حدود GraphQL Admin API (نقاط في الثانية لكل خطة) وحد الـ variants اليومي"
-tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.dev/docs/api/usage/limits"
-
-[[gap]]
-question = "دورة إصدارات الـ API ومدة دعم كل نسخة"
-tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.dev/docs/api/usage/versioning"
-
-[[gap]]
-question = "إعادة محاولات الـ webhooks والـ timeout وإلغاء الاشتراك"
-tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.dev/docs/apps/build/webhooks/troubleshoot"
-
-[[gap]]
-question = "Dev MCP وStorefront MCP: الأدوات والحدود، وهل الـ agent يقدر يعدل المتجر بيهم"
-tried = "اتقرت صفحة Agentic commerce وCheckout MCP بس. صفحة Dev MCP ما اتقرتش، وميزانية WebFetch خلصت"
 
 [[gap]]
 question = "رسوم وإمكانيات Shopify Magic وSidekick"
@@ -1692,10 +2188,6 @@ question = "الحد الأدنى للمبيعات ورسوم Shopify Collective
 tried = "صفحتين الشروط للتاجر والمورد اتقروا ومفيهمش حد مبيعات ولا رسوم"
 
 [[gap]]
-question = "الـ development stores: مجانية وحدودها"
-tried = "صفحة how-to-earn ما ذكرتهاش، وما اتقرتش صفحة تانية قبل ما الميزانية تخلص"
-
-[[gap]]
 question = "رقم GMV بالدولار لـ Q2 وQ3 2026"
 tried = "بيان Q2 على sec.gov اتقري والأداة ذكرت 115,567 مليون دولار بس من غير نص حرفي، فما اتسجلش كـ fact. بيان Q3: ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm"
 
@@ -1706,3 +2198,23 @@ tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في ال
 [[gap]]
 question = "متوسط معدل التحويل المنشور من Shopify"
 tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.shopify.com/blog/ecommerce-conversion-rate"
+
+[[gap]]
+question = "Longest time Shopify Payments can hold money after an account is closed, and any reserve percent"
+tried = "terms-shopify-payments (characters 0 to 111,632), account-holds and acceptable-business-practices read: no number of days and no percent for a closed account"
+
+[[gap]]
+question = "Price of an extra Plus store beyond the 9 included"
+tried = "Help Center Plus plan page and shopify.com/plus/pricing read earlier: no price. A second search found only community threads and regional copies of the pricing page"
+
+[[gap]]
+question = "Can UAE Basic and Grow stores use Shopify Payments?"
+tried = "Conflict, not settled: the 2026-08-26 changelog opens it to Advanced (Plus only before); help pages (eligibility, UAE requirements) state no plan; shopify.com/ae/pricing shows card rates for Basic and Grow. Plan for Advanced (399 USD/month) or ask Shopify support before paying"
+
+[[gap]]
+question = "Are dev stores and client transfer stores free of charge? Official one-store-one-plan sentence?"
+tried = "Dev store page only mentions a \"free for partners and developers\" plan setting; client transfer page gives no price; organization billing page has no per-store sentence"
+
+[[gap]]
+question = "Tool names of the Dev MCP server"
+tried = "shopify.dev/docs/apps/build/devmcp lists none; Shopify/shopify-ai-toolkit on GitHub not read"

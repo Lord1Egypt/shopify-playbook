@@ -2117,10 +2117,6 @@ question = "أسعار اشتراك موردي XML في تركيا وأسعار 
 tried = "BirFatura بيقول فيه اشتراك من غير رقم؛ صفحة منتج fimkastore رجعت client_error"
 
 [[gap]]
-question = "أسعار ومينيمم منتجات بعينها على Alibaba"
-tried = "صفحات المنتج والـ showroom بترجع metadata بس من غير أسعار"
-
-[[gap]]
 question = "توثيق AliExpress DS API الرسمي وصلاحية التوكن"
 tried = "البحث رجع شروحات طرف تالت بس، ومتقريتش؛ صفحة خطوات الربط عند DSers حولت لعنوان جديد ومتقرتش"
 
@@ -2128,3 +2124,516 @@ tried = "البحث رجع شروحات طرف تالت بس، ومتقريتش�
 question = "سعر مجات وتيشيرتات وهوديز Printful الأساسي"
 tried = "صفحات المنتجات والكتالوج بترجع من غير أسعار؛ استخدم Printful API أو أسعار Printify هنا كبديل للحسبة"
 
+
+# --- Unit price comparison, round 2 (list prices by source)
+[[fact]]
+id = "price.posture-corrector.alibaba.moq1"
+market = "CN"
+claim = "Posture corrector on Alibaba, sample-size order"
+value = 2.2
+unit = "USD/unit"
+source_url = "https://www.alibaba.com/discover/posture-corrector-man.html"
+source_type = "vendor"
+quote = "Invisible Double X-Strap Posture Corrector for Women Men ... $1.70-2.20 ... MOQ: 1 piece"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-19"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. MOQ 1. CJ high end for the same item is cj.cogs.posture-corrector.high"
+
+[[fact]]
+id = "price.posture-corrector.alibaba.moq150"
+market = "CN"
+claim = "Posture corrector on Alibaba at MOQ 150"
+value = 2.3
+unit = "USD/unit"
+source_url = "https://www.alibaba.com/discover/posture-corrector-man.html"
+source_type = "vendor"
+quote = "Breathable Mesh Spine Protecting Improving Comfortable Back Support Posture Corrector ... $1.80-2.30 ... MOQ: 150 pieces"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-19"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. MOQ 150: almost no saving over MOQ 1 on this item"
+
+[[fact]]
+id = "price.yoga-mat-tpe.made-in-china.moq100"
+market = "CN"
+claim = "Foldable TPE yoga mat on Made-in-China at MOQ 100"
+value = 4.1
+unit = "USD/unit"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Eco_Mat_Yoga.html"
+source_type = "vendor"
+quote = "Wholesale Eco-Friendly Foldable Anti-Slip TPE Yoga Mat for Home Gym Fitness ... US$3.65-4.10 ... 100 pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-24"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. About 0.8-1.2 kg and bulky: bill by volume weight"
+
+[[fact]]
+id = "price.yoga-mat-tpe.made-in-china.moq50"
+market = "CN"
+claim = "Printed foldable TPE yoga mat on Made-in-China at MOQ 50"
+value = 4.0
+unit = "USD/unit"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Eco_Mat_Yoga.html"
+source_type = "vendor"
+quote = "Custom Fitness Yoga Mat Exercise Anti Slip Thick Printed Eco Friendly Foldable TPE Yoga Mat ... US$3.00-4.00 ... 50 Pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-24"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. MOQ 50"
+
+[[fact]]
+id = "price.yoga-mat-tpe.globalsources.moq100"
+market = "CN"
+claim = "Non-slip TPE yoga mat on Global Sources at MOQ 100"
+value = 6.2
+unit = "USD/unit"
+source_url = "https://www.globalsources.com/category/yoga-mats-for-sale-price_24236/"
+source_type = "vendor"
+quote = "US$ 6.20 / Piece 100 Pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-08"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. Item named only in the link slug (non-slip-tpe-yoga-mat). About 50% above Made-in-China for the same description"
+
+[[fact]]
+id = "price.yoga-mat.globalsources.moq500"
+market = "CN"
+claim = "Cheapest yoga mat listing on Global Sources at MOQ 500"
+value = 1.18
+unit = "USD/unit"
+source_url = "https://www.globalsources.com/category/yoga-mats-for-sale-price_24236/"
+source_type = "vendor"
+quote = "US$ 0.87 - 1.18 / Piece 500 Pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-08"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. Material not shown; a price this low suggests thin foam, order a sample first"
+
+[[fact]]
+id = "price.resistance-loop-set.made-in-china.moq50"
+market = "CN"
+claim = "Loop resistance band set on Made-in-China at MOQ 50"
+value = 1.26
+unit = "USD/set"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Resistance_Band_Set.html"
+source_type = "vendor"
+quote = "Loop Resistance Band Set for Enhanced Fitness and Stretching Exercises ... US$1.06-1.26 ... 50 Sets"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-20"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. CJ high end: cj.cogs.resistance-bands.high"
+
+[[fact]]
+id = "price.resistance-tube-set11.made-in-china.moq100"
+market = "CN"
+claim = "11-piece tube resistance set on Made-in-China at MOQ 100"
+value = 4.59
+unit = "USD/set"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Resistance_Band_Set.html"
+source_type = "vendor"
+quote = "11PCS Gym Tube Yoga Pull Rope Resistance Pilates Latex Band Set ... US$3.33-4.59 ... 100 Pieces"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-20"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.resistance-tube-set11.made-in-china.moq2"
+market = "CN"
+claim = "11-piece resistance set on Made-in-China at MOQ 2"
+value = 8.5
+unit = "USD/set"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Resistance_Band_Set.html"
+source_type = "vendor"
+quote = "11-Piece Resistance Bands Set for Yoga Home Workouts and Physical Therapy ... US$7.00-8.50 ... 2 Sets"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-20"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. Against the MOQ 100 listing: small order costs about 85% more per set"
+
+[[fact]]
+id = "price.car-phone-mount-magnetic.globalsources.moq2"
+market = "CN"
+claim = "Magnetic dashboard phone mount on Global Sources at MOQ 2"
+value = 3.04
+unit = "USD/unit"
+source_url = "https://www.globalsources.com/category/mobile-phone-holders-for-sale-price_19905/?isShow=true"
+source_type = "vendor"
+quote = "US$ 2.72 - 3.04 / Piece 2 Pieces"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-19"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. Item named in the link slug (Magnetic-Phone-Mount-for-Car-Dashboard)"
+
+[[fact]]
+id = "price.car-phone-mount-vent.globalsources.moq300"
+market = "CN"
+claim = "Air-vent phone holder on Global Sources at MOQ 300"
+value = 1.4
+unit = "USD/unit"
+source_url = "https://www.globalsources.com/category/mobile-phone-holders-for-sale-price_19905/?isShow=true"
+source_type = "vendor"
+quote = "US$ 1.20 - 1.40 / Piece 300 Pieces"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-19"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. Item named in the link slug (AIR-VENT-HOLDER)"
+
+[[fact]]
+id = "price.phone-stand.globalsources.moq1000"
+market = "CN"
+claim = "Basic phone/tablet stand on Global Sources at MOQ 1000"
+value = 0.4
+unit = "USD/unit"
+source_url = "https://www.globalsources.com/category/mobile-phone-holders-for-sale-price_19905/?isShow=true"
+source_type = "vendor"
+quote = "US$ 0.40 / Piece 1000 Pieces"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-19"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.water-bottle-steel16oz.dollardays.us"
+market = "US"
+claim = "16 oz vacuum steel bottle, US stock wholesaler"
+value = 10.81
+unit = "USD/unit"
+source_url = "https://www.dollardays.com/wholesale-water-bottles.html"
+source_type = "vendor"
+quote = "16 oz Stainless Steel Vacuum Insulated Water Bottle ... As low as $10.81 ... 16"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Case of 16. Already in the US: no duty, no import. Lowest tier price"
+
+[[fact]]
+id = "price.water-bottle-plastic21oz.dollardays.us"
+market = "US"
+claim = "21 oz flip-top plastic bottle, US stock wholesaler"
+value = 2.19
+unit = "USD/unit"
+source_url = "https://www.dollardays.com/wholesale-water-bottles.html"
+source_type = "vendor"
+quote = "Flip Top Plastic Water Bottles - 21 oz, Assorted Colors ... As low as $2.19 ... 36"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Case of 36. Already in the US"
+
+[[fact]]
+id = "price.plush-8in.dollardays.us"
+market = "US"
+claim = "8 inch unicorn plush, US stock wholesaler"
+value = 7.99
+unit = "USD/unit"
+source_url = "https://www.dollardays.com/wholesale-miscellaneous-stuffed-animals.html"
+source_type = "vendor"
+quote = "Unicorn Plush Toys - Assorted, 8\" ... $7.99 ... 12"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-29"
+notes = "Case of 12. Licensed plush on the same page is dearer and needs no import, but resale on marketplaces can be gated by brand"
+
+
+# --- Round 2: phone cases, bands on Alibaba, inspection
+[[fact]]
+id = "price.phone-case-clear.alibaba.moq10"
+market = "CN"
+claim = "Soft clear phone case on Alibaba at MOQ 10"
+value = 0.28
+unit = "USD/unit"
+source_url = "https://www.alibaba.com/discover/phons-case.html"
+source_type = "vendor"
+quote = "1.5mm Soft Transparent Clear Phone Case Bulk Wholesale for iPhone 17 16 ... $0.28 ... MOQ: 10 pieces"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.phone-case-magnetic.alibaba.moq10"
+market = "CN"
+claim = "Clear magnetic phone case on Alibaba at MOQ 10"
+value = 0.45
+unit = "USD/unit"
+source_url = "https://www.alibaba.com/discover/phons-case.html"
+source_type = "vendor"
+quote = "Transparent Magnetic Phone Case for iPhone 18 17 Air 16 Pro Max ... $0.45 ... MOQ: 10 pieces"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.phone-case-silicone.alibaba.moq5"
+market = "CN"
+claim = "Microfibre-lined silicone case with logo on Alibaba at MOQ 5"
+value = 1.2
+unit = "USD/unit"
+source_url = "https://www.alibaba.com/discover/phons-case.html"
+source_type = "vendor"
+quote = "Silicone Phone case Microfiber Inside Custom logo Back Cover Silicon for iphone ... $1.20 ... MOQ: 5 pieces"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.phone-case-custom-print.alibaba.moq1"
+market = "CN"
+claim = "Custom sublimation phone case on Alibaba at MOQ 1"
+value = 1.45
+unit = "USD/unit"
+source_url = "https://www.alibaba.com/discover/phons-case.html"
+source_type = "vendor"
+quote = "High-quality Custom Design 3D 2 in 1 Sublimation Back Moblie Phone Case ... $1.45 ... MOQ: 1 piece"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.resistance-loop-set.alibaba.moq50"
+market = "CN"
+claim = "5-level loop band set with logo on Alibaba at MOQ 50"
+value = 2.12
+unit = "USD/set"
+source_url = "https://www.alibaba.com/discover/resistence-loop-bands.html"
+source_type = "vendor"
+quote = "OEM Smooth Texture 5 Levels Resistance Loop Bands Set Custom Logo Printed ... $1.89-2.12 ... MOQ: 50 sets"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-22"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. Made-in-China loop set at the same MOQ: price.resistance-loop-set.made-in-china.moq50 (contents may differ)"
+
+[[fact]]
+id = "price.resistance-fabric-set3.alibaba.moq100"
+market = "CN"
+claim = "Fabric hip band set of 3 on Alibaba at MOQ 100"
+value = 4.4
+unit = "USD/set"
+source_url = "https://www.alibaba.com/discover/resistence-loop-bands.html"
+source_type = "vendor"
+quote = "Set of 3 Resistance Bands Wholesale Hip Booty Fabric Loop Band for ... $3.80-4.40 ... MOQ: 100 sets"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-22"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "inspection.cn.man-day.low"
+market = "CN"
+claim = "Third-party inspection in China, low end per man-day"
+value = 100
+unit = "USD/man-day"
+source_url = "https://owlsourcing.com/?p=18142"
+source_type = "vendor"
+quote = "Usually, the cost of inspection services in China is between $100 and $400 per man-day."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "On 500 units one man-day adds about 0.2-0.8 USD/unit"
+
+[[fact]]
+id = "inspection.cn.man-day.high"
+market = "CN"
+claim = "Third-party inspection in China, high end per man-day"
+value = 400
+unit = "USD/man-day"
+source_url = "https://owlsourcing.com/?p=18142"
+source_type = "vendor"
+quote = "Usually, the cost of inspection services in China is between $100 and $400 per man-day."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+
+
+# --- Round 2: steel bottles, agent fees
+[[fact]]
+id = "price.water-bottle-steel.made-in-china.moq100"
+market = "CN"
+claim = "Vacuum steel bottle on Made-in-China at MOQ 100"
+value = 2.32
+unit = "USD/unit"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Stainless_Steel_Water_Bottles.html"
+source_type = "vendor"
+quote = "Rendy Colors Stainless Steel Tumbler, Vacuum Insulated Water Bottle for Office Travel ... US$2.23-2.32 ... 100 Pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. US-stock equivalent: price.water-bottle-steel16oz.dollardays.us. About 0.3-0.4 kg, bulky"
+
+[[fact]]
+id = "price.water-bottle-steel.made-in-china.moq50"
+market = "CN"
+claim = "Magnetic vacuum steel bottle on Made-in-China at MOQ 50"
+value = 2.5
+unit = "USD/unit"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Stainless_Steel_Water_Bottles.html"
+source_type = "vendor"
+quote = "Double-Wall Stainless Steel Magnetic Vacuum Insulated Magsafe Water Bottle Mug For Gym ... US$2.00-2.50 ... 50 Pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "price.water-bottle-steel-logo.made-in-china.moq500"
+market = "CN"
+claim = "Vacuum steel bottle with custom logo on Made-in-China at MOQ 500"
+value = 2.8
+unit = "USD/unit"
+source_url = "https://www.made-in-china.com/products-search/hot-china-products/Stainless_Steel_Water_Bottles.html"
+source_type = "vendor"
+quote = "Custom Logo Magnetic Cap Stainless Steel Vacuum Water Bottle ... US$2.30-2.80 ... 500 Pieces (MOQ)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EXW/FOB list price, freight and duty excluded; value = top of the range, the price to expect at MOQ. "
+
+[[fact]]
+id = "agent.fee.2k-order.low"
+market = "CN"
+claim = "Sourcing agent commission on a 2,000 USD order, low end"
+value = 8
+unit = "percent"
+source_url = "https://statrys.com/blog/china-sourcing-agent-cost"
+source_type = "secondary"
+quote = "a USD 2,000 order typically carries an 8 to 10% commission"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-26"
+
+[[fact]]
+id = "agent.fee.20k-order.low"
+market = "CN"
+claim = "Sourcing agent commission on a 20,000 USD order, low end"
+value = 4
+unit = "percent"
+source_url = "https://statrys.com/blog/china-sourcing-agent-cost"
+source_type = "secondary"
+quote = "a USD 20,000 order typically runs 4 to 6%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-26"
+
+[[fact]]
+id = "agent.fee.100k-order.low"
+market = "CN"
+claim = "Sourcing agent commission above 100,000 USD, low end"
+value = 3
+unit = "percent"
+source_url = "https://statrys.com/blog/china-sourcing-agent-cost"
+source_type = "secondary"
+quote = "orders above USD 100,000 typically settle at 3 to 4%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-26"
+
+[[fact]]
+id = "agent.fee.upfront.low"
+market = "CN"
+claim = "Sourcing agent flat supplier-search fee, low end"
+value = 500
+unit = "USD/project"
+source_url = "https://statrys.com/blog/china-sourcing-agent-cost"
+source_type = "secondary"
+quote = "commonly USD 500 to USD 1,000 upfront to identify and qualify suppliers"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-26"
+notes = "Not worth it under about 10,000 USD of stock"
+
+[[fact]]
+id = "agent.fee.free-model.hidden"
+market = "CN"
+claim = "Markup hidden in unit price when an agent says the service is free, low end"
+value = 10
+unit = "percent"
+source_url = "https://statrys.com/blog/china-sourcing-agent-cost"
+source_type = "secondary"
+quote = "10-30% hidden in unit price"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-26"
+notes = "Test: ask for the factory invoice, or quote the same item on Made-in-China"
+
+[[fact]]
+id = "agent.fee.range.jingsourcing"
+market = "CN"
+claim = "Sourcing agent fee range stated by an agent, low end"
+value = 5
+unit = "percent"
+source_url = "https://jingsourcing.com/b-sourcing-agent-fees/"
+source_type = "vendor"
+quote = "sourcing agent fees typically range from 5% to 15%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-04"
+
+
+# --- Round 2: EU stock, weights, buyer protection
+[[fact]]
+id = "price.plush-small.clubmartin.eu.1pc"
+market = "DE"
+claim = "Small plush elephant, German B2B stock, 1 piece"
+value = 4.99
+unit = "EUR/unit"
+source_url = "https://www.clubmartin.com/Bags-Accessories/Soft-Toys-Figures/"
+source_type = "vendor"
+quote = "Mbw MiniFeet® Soft Toy Elephant Linus ... 4,99 €"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EU stock: no import step. Net or gross not stated on the listing"
+
+[[fact]]
+id = "price.plush-small.clubmartin.eu.25pc"
+market = "DE"
+claim = "Small plush elephant, German B2B stock, from 25 pieces"
+value = 4.19
+unit = "EUR/unit"
+source_url = "https://www.clubmartin.com/Bags-Accessories/Soft-Toys-Figures/"
+source_type = "vendor"
+quote = "Mbw MiniFeet® Soft Toy Elephant Linus ... 4,99 € ... 4,51 € ... 4,19 €"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Breaks at 15 (4.51) and 25 (4.19). 16% saving at 25 pieces. Net or gross not stated"
+
+[[fact]]
+id = "weight.yoga-mat-tpe-6mm"
+market = "global"
+claim = "Shipping weight driver: 6 mm TPE yoga mat, 175 x 61 cm"
+value = 1200
+unit = "g"
+source_url = "https://en.yiwugo.com/product/detail/927400029.html"
+source_type = "vendor"
+quote = "each pad weighs approximately 1200 grams"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "At 10.75 USD/kg air to the US (December 2026) freight is 12.90 USD, three times the mat (about 4 USD): sea or local stock only"
+
+[[fact]]
+id = "alibaba.trade-assurance.cost"
+market = "global"
+claim = "Alibaba Trade Assurance cost to the buyer"
+value = "no cost"
+unit = "text"
+source_url = "https://sc01.alicdn.com/kf/Hecf5553758054f109987e4261e84eb57z.pdf"
+source_type = "official"
+quote = "all at no cost"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Alibaba's own guide PDF. Covers orders placed and paid on Alibaba.com only; a supplier asking for payment elsewhere removes the cover"
+
+[[gap]]
+question = "Unit prices from DHgate and AliExpress for the same items"
+tried = "DHgate search was rejected by the search tool, a second search returned no DHgate page; AliExpress product pages were not tried"
+
+[[gap]]
+question = "Turkish wholesale unit prices (matara, kilif, oyuncak)"
+tried = "pazarama toptan-urun and toptanbulurum list retail goods or two items; koctas tahtakale page returns no products; n11 toptanservis sells grocery packs at retail. toptan sites with prices need an account"
+
+[[gap]]
+question = "Egyptian wholesale unit prices online"
+tried = "Arabic search returned market guides (almaal.org, projectsegy.com, albanknote) and retail pages (Jumia, talabat), no wholesale price list. Needs written quotes from Attaba, Mosky, Darb El Barabra"
+
+[[gap]]
+question = "China unit price for portable blender, pet hair remover, massage gun, plush toy"
+tried = "Global Sources pages for these returned client_error; the Alibaba massage gun page listed hand massagers; use cj.cogs.*.high as the ceiling meanwhile"
+
+[[gap]]
+question = "Sample cost norm and QIMA list price"
+tried = "owlsourcing gives a 100-400 USD man-day range without naming QIMA; qima.com/fast-inspection refused by fetch budget; no page read states a sample price norm"

@@ -1314,10 +1314,6 @@ tried = "https://baymard.com/lists/cart-abandonment-rate اتقرت مرتين. 
 question = "نسب التحويل حسب البلد والجهاز من Dynamic Yield"
 tried = "https://marketing.dynamicyield.com/benchmarks بتحول على صفحة تسويقية في Mastercard من غير أرقام."
 
-[[gap]]
-question = "نسبة تحويل المتاجر في مصر والسعودية والإمارات وتركيا"
-tried = "Littledata و IRP Commerce مش بيقسموا حسب البلد، ومفيش مصدر بعينة واضحة ظهر في البحث."
-
 # ميزانيات ومرحلة التعلم
 
 [[fact]]
@@ -1601,16 +1597,8 @@ confidence = "high"
 notes = "لو مفيش وسيلة دفع على الحساب، الرسائل بتقف. ورسائل utility جوه النافذة بقت بفلوس كمان من نفس التاريخ."
 
 [[gap]]
-question = "نص سياسات إعلانات Meta: الادعاءات المضللة، الصفات الشخصية، قبل وبعد، التخسيس، التقليد، والممارسات غير المقبولة"
-tried = "ميزانية القراءة المشتركة (web-fetch) خلصت قبل ما الصفحة تتقرى. الصفحات اللي ظهرت في البحث: transparency.meta.com تحت /policies/ad-standards/ (unacceptable-business-practices و privacy-violations-personal-attributes و health-wellness)."
-
-[[gap]]
 question = "تأثير درجة تقييم العملاء (feedback score) على الإعلانات عند Meta، وتقييد الحسابات"
 tried = "ميزانية القراءة المشتركة (web-fetch) خلصت قبل ما الصفحة تتقرى. ظهر about.fb.com (2018) ومقالات طرف تالت، وما اتقروش."
-
-[[gap]]
-question = "أقل ميزانية يومية رسمية على Meta"
-tried = "صفحة budgets في developers.facebook.com مفيهاش أرقام الحد الأدنى. وصفحة minimum_budgets (Ad Account Minimum Budgets) ظهرت في البحث وما اتقرتش."
 
 [[gap]]
 question = "عدد الأحداث الرسمي لمرحلة التعلم من Meta"
@@ -1625,33 +1613,1566 @@ question = "ضريبة القيمة المضافة في مصر على إعلان
 tried = "صفحة ضرايب Google اتقرت لأول 100,000 حرف بس، والسعودية والإمارات ما ظهروش في الجزء ده. ضريبة Meta و TikTok ما اتبحثش فيها."
 
 [[gap]]
-question = "سياسات إعلانات TikTok (ادعاءات مضللة، إدارة الوزن، ملكية فكرية) وسياسة Misrepresentation في Google Ads"
-tried = "ميزانية القراءة المشتركة (web-fetch) خلصت قبل ما الصفحة تتقرى. الصفحات الرسمية ظهرت في البحث على ads.tiktok.com و support.google.com/adspolicy."
-
-[[gap]]
 question = "CPM على Meta في تركيا"
 tried = "جدول Lebesgue (50 بلد) مفيهوش تركيا، وصفحة get-ryze كاتبة إن مفيش رقم منشور."
 
 [[gap]]
-question = "CPM و CPC على TikTok حسب البلد، و CPC على Meta"
-tried = "Triple Whale بتنشر رقم عام من غير بلد ومن غير CPC. Lebesgue عندها CPC حسب المجال، بس النص الحرفي ما رجعش."
-
-[[gap]]
-question = "أرقام CPM و CPC على Pinterest و Snapchat"
-tried = "ما اتبحثش عنها قبل ما ميزانية القراءة تخلص."
-
-[[gap]]
-question = "أسعار المؤثرين ونسب عمولة الأفلييت"
-tried = "ما اتبحثش عنها قبل ما ميزانية القراءة تخلص."
-
-[[gap]]
-question = "قاعدة الموافقة المسبقة (opt-in) في واتساب، و CAN-SPAM، وقواعد رسائل SMS"
-tried = "ما اتبحثش عنها قبل ما ميزانية القراءة تخلص."
-
-[[gap]]
-question = "أسعار Klaviyo و Omnisend و Brevo، ونسب Omnisend للإيميل الأوتوماتيك"
-tried = "تقرير Omnisend 2026 رجع client_error. صفحات الأسعار ما اتقرتش."
-
-[[gap]]
 question = "ملف أسعار واتساب الرسمي من Meta بالدولار"
 tried = "صفحة Meta بتشاور على ملفات CSV و PDF من غير لينكات، وجدول whatsappbusiness.com تفاعلي وما حملش. الأسعار المسجلة من مزود الخدمة Gallabox، ونسب Salesforce بين البلاد متسقة معاها."
+
+[[fact]]
+id = "amazon.ads.cpm.global.2026"
+market = "global"
+claim = "Median CPM on Amazon Ads"
+value = 8.0
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "CPM | $8.00 | $7.27 | +9.96%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cvr.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks"
+value = 10.52
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "CVR | 10.52% | 10.66% | -1.32%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners. About 7x the Meta median in the same dataset family (meta.cvr.ecom.global.2026)."
+
+[[fact]]
+id = "amazon.ads.roas.global.2026"
+market = "global"
+claim = "Median ROAS on Amazon Ads"
+value = 3.02
+unit = "x"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "ROAS | 3.02 | 3.06 | -1.28%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners. ROAS 3.02 equals ACoS of about 33%."
+
+[[fact]]
+id = "amazon.ads.cpa.global.2026"
+market = "global"
+claim = "Median cost per order on Amazon Ads"
+value = 14.44
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "median CPA increased 6.51% to $14.44"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners. Referral and FBA fees come on top; Meta median CPA is meta.cpa.ecom.global.2026."
+
+[[fact]]
+id = "amazon.ads.cvr.beauty.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks, Beauty"
+value = 13.69
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "Beauty | 13.69% | -2.88%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cvr.home.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks, Home and Garden"
+value = 7.02
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "Home and Garden | 7.02% | +6.19%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cvr.apparel.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks, Apparel"
+value = 6.76
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "Apparel and Accessories | 6.76% | -1.28%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cvr.pets.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks, Pets"
+value = 16.67
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "Pets and Animals | 16.67% | +13.10%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cvr.electronics.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks, Electronics"
+value = 4.96
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "Electronics | 4.96% | +6.27%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cvr.toys.global.2026"
+market = "global"
+claim = "Median conversion rate of Amazon Ads clicks, Toys"
+value = 7.13
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/amazon-benchmarks.md"
+source_type = "benchmark"
+quote = "Toys, Art, and Collectibles | 7.13% | -3.44%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "Sample: 3,000+ brands using Triple Whale and advertising on Amazon, 2025-11-01 to 2026-10-31. Paying customers of an analytics tool, not beginners."
+
+[[fact]]
+id = "amazon.ads.cpc.smallsellers.2026"
+market = "global"
+claim = "Median cost per click, small Amazon sellers"
+value = 0.89
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "The median Astra business paid $0.89 per click, converted 6.9% of clicks into orders and ran an ACOS of 33%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study reported by PPC Land. Small sample: about 90 mostly US seller accounts, Nov 2025 to Oct 2026. Sellers are smaller than the Triple Whale sample, so closer to a newcomer. P25 0.50, P75 1.43 USD."
+
+[[fact]]
+id = "amazon.ads.cvr.smallsellers.2026"
+market = "global"
+claim = "Median ad conversion rate, small Amazon sellers"
+value = 6.9
+unit = "percent"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "The median Astra business paid $0.89 per click, converted 6.9% of clicks into orders and ran an ACOS of 33%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study reported by PPC Land. Small sample: about 90 mostly US seller accounts, Nov 2025 to Oct 2026. Sellers are smaller than the Triple Whale sample, so closer to a newcomer. P25 3.7, P75 11.4 percent. Plan with this, not with the 10.5 percent brand figure."
+
+[[fact]]
+id = "amazon.ads.acos.smallsellers.2026"
+market = "global"
+claim = "Median ACoS, small Amazon sellers"
+value = 33
+unit = "percent"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "The median Astra business paid $0.89 per click, converted 6.9% of clicks into orders and ran an ACOS of 33%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study reported by PPC Land. Small sample: about 90 mostly US seller accounts, Nov 2025 to Oct 2026. Sellers are smaller than the Triple Whale sample, so closer to a newcomer. P25 24, P75 57 percent."
+
+[[fact]]
+id = "amazon.ads.cpo.smallsellers.2026"
+market = "global"
+claim = "Median ad cost per ad order, small Amazon sellers"
+value = 11.78
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "Cost per ad order | $6.14 | $11.78 | $26.42 | 85"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study reported by PPC Land. Small sample: about 90 mostly US seller accounts, Nov 2025 to Oct 2026. Sellers are smaller than the Triple Whale sample, so closer to a newcomer. Columns: P25, median, P75, number of businesses."
+
+[[fact]]
+id = "amazon.ads.acos.under50reviews.2026"
+market = "global"
+claim = "ACoS for products with fewer than 50 reviews on Amazon"
+value = 38
+unit = "percent"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "while products with fewer than 50 converted about 6% at 38%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "Aug to Nov 2026, same study. Products with 500+ reviews: 28 percent ACoS and 9.2 percent conversion. A new listing starts about 10 ACoS points worse."
+
+[[fact]]
+id = "amazon.ads.acos.100usd.2026"
+market = "global"
+claim = "ACoS for products priced 100 USD and over on Amazon"
+value = 18
+unit = "percent"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "Products at $100 and over converted 2.7% of clicks and still produced the lowest ACOS, 18%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study reported by PPC Land. Small sample: about 90 mostly US seller accounts, Nov 2025 to Oct 2026. Sellers are smaller than the Triple Whale sample, so closer to a newcomer. 23 businesses in this band. Cheap products convert more but lose more margin to ads."
+
+[[fact]]
+id = "amazon.ads.cpc.adbadger.2026"
+market = "global"
+claim = "Average CPC on Amazon Ads"
+value = 1.22
+unit = "USD"
+source_url = "https://www.adbadger.com/blog/amazon-advertising-stats/"
+source_type = "benchmark"
+quote = "The current average CPC on Amazon is $1.22 for 2026."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-09-10"
+notes = "Ad Badger app data, sample size not published. The page gives slightly different ACoS and CVR values in different sections."
+
+[[fact]]
+id = "amazon.ads.acos.adbadger.2026"
+market = "global"
+claim = "Average ACoS on Amazon Ads"
+value = 29.6
+unit = "percent"
+source_url = "https://www.adbadger.com/blog/amazon-advertising-stats/"
+source_type = "benchmark"
+quote = "29.6% is the platform average, and most accounts sit between 25% and 36%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-09-10"
+notes = "Ad Badger app data, sample size not published. The page gives slightly different ACoS and CVR values in different sections."
+
+[[fact]]
+id = "meta.policy.deceptive.claims"
+market = "global"
+claim = "Meta ads: exaggerated product-success claims are banned"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/fraud-scams/unacceptable-business-practices/"
+source_type = "official"
+quote = "Use deceptive or exaggerated claims about the success of a product or service"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies when used to mislead people into buying or sharing data. Quote is the opening of the bullet."
+
+[[fact]]
+id = "meta.policy.health.claims.deceptive"
+market = "global"
+claim = "Meta ads: exaggerated health-benefit claims are banned"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/fraud-scams/unacceptable-business-practices/"
+source_type = "official"
+quote = "Use deceptive or exaggerated claims about health-related benefits"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Quote is the opening of the bullet."
+
+[[fact]]
+id = "meta.policy.celebrity.bait"
+market = "global"
+claim = "Meta ads: using a famous person to bait clicks is banned"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/fraud-scams/unacceptable-business-practices/"
+source_type = "official"
+quote = "Use the image of a famous person and misleading tactics in order to bait people into engaging with an ad"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Covers AI or ripped celebrity clips in product videos."
+
+[[fact]]
+id = "meta.policy.personal.attributes"
+market = "global"
+claim = "Meta ads: copy may not imply you know a personal attribute of the viewer"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/"
+source_type = "official"
+quote = "Imply that the advertiser is aware of someone's personal attributes or the personal attributes of their family"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rewrite rule for hooks: describe the product or problem, never \"you have X\"."
+
+[[fact]]
+id = "meta.policy.personal.attributes.example"
+market = "global"
+claim = "Meta ads: example of rejected health hook"
+value = "rejected example"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/"
+source_type = "official"
+quote = "Depression getting you down? Get help now."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page lists it as non-compliant. Any \"Suffering from X?\" hook is the same pattern."
+
+[[fact]]
+id = "meta.policy.before.after.cosmetic"
+market = "global"
+claim = "Meta ads: before/after for cosmetic products falls under the health policy limits"
+value = "restricted"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness"
+source_type = "official"
+quote = "General cosmetic products, procedures, surgeries depicting before and after transformation"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page holds overlapping policy versions; read the live page before launch. Default: no before/after creative."
+
+[[fact]]
+id = "meta.policy.weightloss.sidebyside"
+market = "global"
+claim = "Meta ads: side-by-side weight-loss comparison listed as not allowed"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness"
+source_type = "official"
+quote = "Side-by-side comparison after the use of a product or transformation for weight loss"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.policy.health.age18"
+market = "global"
+claim = "Meta ads: weight-loss and cosmetic ads must target 18+"
+value = "18+ targeting"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness"
+source_type = "official"
+quote = "must be targeted to people at least 18 years or older"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Set age_min = 18 in the ad set for beauty and wellness products."
+
+[[fact]]
+id = "meta.policy.counterfeit"
+market = "global"
+claim = "Meta ads: counterfeits, knockoffs and replicas are banned"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/intellectual-property-infringement/copyright-and-trademarks"
+source_type = "official"
+quote = "Promote or sell counterfeits, knockoffs, or replicas of another company's products"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Check supplier listings for look-alike logos before launching."
+
+[[fact]]
+id = "meta.policy.review.time"
+market = "global"
+claim = "Meta ad review normally finishes within 24 hours"
+value = 24
+unit = "hours"
+source_url = "https://transparency.meta.com/policies/ad-standards/"
+source_type = "official"
+quote = "typically completed within 24 hours, although it may take longer in some cases"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Submit at least a day before a planned launch."
+
+[[fact]]
+id = "meta.policy.review.landing"
+market = "global"
+claim = "Meta ad review also covers the landing page"
+value = "landing page reviewed"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/"
+source_type = "official"
+quote = "an ad's associated landing page or other destinations"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Store claims must match ad claims."
+
+[[fact]]
+id = "meta.policy.assets.integrity"
+market = "global"
+claim = "Meta: business assets must comply with the Account Integrity standard"
+value = "required"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/"
+source_type = "official"
+quote = "Business assets must comply with the Community Standard on Account Integrity."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A restricted asset cannot advertise at all."
+
+[[fact]]
+id = "meta.policy.circumvention"
+market = "global"
+claim = "Meta: evading enforcement is itself a violation"
+value = "prohibited"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/"
+source_type = "official"
+quote = "Helping anyone evade or circumvent our enforcement of our policies or terms of service is also prohibited."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Bought or rented ad accounts after a ban are a second violation, not a fix."
+
+[[fact]]
+id = "meta.policy.appeal"
+market = "global"
+claim = "Meta: route to appeal a rejected ad or restricted asset"
+value = "Account Quality"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/"
+source_type = "official"
+quote = "can request a review of the decision in Account Quality"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.budget.min.api.lowfreq"
+market = "global"
+claim = "Meta minimum daily budget is read per account and currency from the API"
+value = "GET act_ID/minimum_budgets"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/reference/minimum-budget"
+source_type = "official"
+quote = "The minimum daily budget for an ad set optimized for low frequency actions like mobile app installs"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Field min_daily_budget_low_freq. No public number exists: call the endpoint at account setup and store the answer. Sibling fields: min_daily_budget_imp, _high_freq, _video_views; each row has its currency."
+
+[[fact]]
+id = "tiktok.policy.before.after"
+market = "global"
+claim = "TikTok ads: before/after comparisons are listed as not allowed"
+value = "prohibited"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "Product effect comparisons, such as before-and-after results"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11"
+
+[[fact]]
+id = "tiktok.policy.price.mismatch"
+market = "global"
+claim = "TikTok ads: price or discount in the ad must match the landing page"
+value = "prohibited mismatch"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "Ad content and landing pages that contain mismatched or inconsistent information on the promotion, price, discounts"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11"
+notes = "Automation must update ads when store price changes."
+
+[[fact]]
+id = "tiktok.policy.exaggerated"
+market = "global"
+claim = "TikTok ads: no promised or exaggerated product effects"
+value = "prohibited"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "Ad content and landing pages must not promise or exaggerate results concerning a product's effect."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11"
+
+[[fact]]
+id = "tiktok.policy.site.mismatch"
+market = "global"
+claim = "TikTok ads: ad must match the product website"
+value = "prohibited mismatch"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "Ad content that is inconsistent with the product's website"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11"
+
+[[fact]]
+id = "tiktok.policy.circumvention"
+market = "global"
+claim = "TikTok ads: circumventing ad systems is not allowed"
+value = "prohibited"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/actor-policy?lang=en"
+source_type = "official"
+quote = "We do not allow advertisers to circumvent, evade, or interfere with our advertising systems and processes."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-08"
+
+[[fact]]
+id = "google.ads.misrep.suspension"
+market = "global"
+claim = "Google Ads: unacceptable business practices means suspension without warning"
+value = "immediate suspension"
+unit = "text"
+source_url = "https://support.google.com/adspolicy/answer/15938071?hl=en"
+source_type = "official"
+quote = "This suspension occurs upon detection and without prior warning."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole account, not one ad. No warning period, unlike google.merchant.warning.days."
+
+[[fact]]
+id = "google.ads.misrep.hiding"
+market = "global"
+claim = "Google Ads: hiding or misrepresenting business info is banned"
+value = "prohibited"
+unit = "text"
+source_url = "https://support.google.com/adspolicy/answer/15938071?hl=en"
+source_type = "official"
+quote = "Scamming people by hiding or misrepresenting info about your business, products or services isn’t allowed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Put real business name, address, shipping times and returns on the store before the first ad."
+
+[[fact]]
+id = "whatsapp.optin.statement"
+market = "global"
+claim = "WhatsApp: opt-in text must say the person agrees to receive messages"
+value = "opt-in required"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in"
+source_type = "official"
+quote = "Businesses must clearly state that a person is opting in to receive communication from the business"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Add an unticked checkbox at checkout or form; store timestamp and text shown."
+
+[[fact]]
+id = "whatsapp.optin.name"
+market = "global"
+claim = "WhatsApp: opt-in text must name the business"
+value = "business name required"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in"
+source_type = "official"
+quote = "Businesses must clearly state the business’s name that a person is opting in to receive messages from"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "whatsapp.quality.ratelimit"
+market = "global"
+claim = "WhatsApp: low quality for a sustained period limits sending"
+value = "rate limit"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in"
+source_type = "official"
+quote = "Our systems will rate limit businesses if the business’s quality is low for a sustained period of time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Blocks and reports drive quality; stop marketing sends when quality drops."
+
+[[fact]]
+id = "creator.price.instagram.paid.2026"
+market = "global"
+claim = "Average price actually paid per creator collaboration, Instagram"
+value = 193
+unit = "USD"
+source_url = "https://collabstr.com/2026-influencer-marketing-report"
+source_type = "benchmark"
+quote = "Instagram - $193"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Collabstr platform data for 2025: 472,000+ packages and 21,000 collaborations. Final payout, not asking price. Usage rights and product cost come on top."
+
+[[fact]]
+id = "creator.price.tiktok.paid.2026"
+market = "global"
+claim = "Average price actually paid per creator collaboration, TikTok"
+value = 186
+unit = "USD"
+source_url = "https://collabstr.com/2026-influencer-marketing-report"
+source_type = "benchmark"
+quote = "TikTok - $186"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Collabstr platform data for 2025: 472,000+ packages and 21,000 collaborations. Final payout, not asking price. Usage rights and product cost come on top."
+
+[[fact]]
+id = "creator.price.youtube.paid.2026"
+market = "global"
+claim = "Average price actually paid per creator collaboration, YouTube"
+value = 255
+unit = "USD"
+source_url = "https://collabstr.com/2026-influencer-marketing-report"
+source_type = "benchmark"
+quote = "YouTube - $255"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Collabstr platform data for 2025: 472,000+ packages and 21,000 collaborations. Final payout, not asking price. Usage rights and product cost come on top."
+
+[[fact]]
+id = "creator.price.ugc.paid.2026"
+market = "global"
+claim = "Average price actually paid per creator collaboration, UGC"
+value = 154
+unit = "USD"
+source_url = "https://collabstr.com/2026-influencer-marketing-report"
+source_type = "benchmark"
+quote = "UGC - $154"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Collabstr platform data for 2025: 472,000+ packages and 21,000 collaborations. Final payout, not asking price. Usage rights and product cost come on top."
+
+[[fact]]
+id = "seo.aio.ctr.drop.2025"
+market = "global"
+claim = "AI Overview on the page: lower CTR for the top organic result"
+value = 58
+unit = "percent"
+source_url = "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update"
+source_type = "benchmark"
+quote = "the presence of an AI Overview now correlates with a 58% lower average clickthrough rate for the top-ranking page."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "300,000 keywords, Dec 2023 against Dec 2025, informational keywords. Drop shrinks by position: 32.6 at position 5, 19.4 at position 10. Blog how-to traffic is a poor zero-budget bet; product and category queries were not in this sample."
+
+[[fact]]
+id = "omnisend.free.emails"
+market = "global"
+claim = "Omnisend free plan: 500 emails a month to at most 250 contacts"
+value = 500
+unit = "emails/month"
+source_url = "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans"
+source_type = "official"
+quote = "Send up to 500 emails/month to a maximum of 250 unique contacts."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "omnisend.standard.from"
+market = "global"
+claim = "Omnisend Standard, starting price"
+value = 16
+unit = "USD/month"
+source_url = "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans"
+source_type = "official"
+quote = "Starting at $16/month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Email cap is contacts x 12 per billing cycle."
+
+[[fact]]
+id = "omnisend.pro.from"
+market = "global"
+claim = "Omnisend Pro, starting price"
+value = 59
+unit = "USD/month"
+source_url = "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans"
+source_type = "official"
+quote = "Starting at $59/month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fair use cap: 60x contacts per cycle."
+
+[[fact]]
+id = "omnisend.sms.from"
+market = "global"
+claim = "Omnisend SMS, lowest advertised price per message"
+value = 0.007
+unit = "USD/SMS"
+source_url = "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans"
+source_type = "official"
+quote = "as low as $0.007/SMS"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Lowest US-volume rate, SMS is a Pro add-on; price depends on country. Credits expire after 60 days."
+
+[[fact]]
+id = "tiktok.iroas.dtc.2026q1"
+market = "US"
+claim = "TikTok ads: incremental ROAS is lower than the platform reports"
+value = 3.6
+unit = "x"
+source_url = "https://commonthreadco.com/pages/q1-2026-channel-mix-benchmark"
+source_type = "benchmark"
+quote = "TikTok's 4.5x reported ROAS drops to 3.6x incremental."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "299 DTC brands, Q1 2026. Same table: Pinterest 6.57x reported, 2.76x incremental; Snapchat 6.18x reported, 1.85x incremental. Never scale Pinterest or Snapchat on platform ROAS."
+
+[[fact]]
+id = "amazon.ads.cpo.price.lt15.2026"
+market = "global"
+claim = "Ad cost per ad order on Amazon, product price under 15 USD"
+value = 4.99
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "Under $15 | 42 | $0.53 | 9.8% | 37% | $4.99"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study via PPC Land, Nov 2025 to Nov 2026. Row columns: price band, businesses, CPC, ad conversion rate, ACoS, ad cost per order. Put this in the unit-economics check before sourcing the product."
+
+[[fact]]
+id = "amazon.ads.cpo.price.15to30.2026"
+market = "global"
+claim = "Ad cost per ad order on Amazon, product price 15 to 30 USD"
+value = 8.04
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "$15 to $30 | 68 | $0.78 | 8.2% | 37% | $8.04"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study via PPC Land, Nov 2025 to Nov 2026. Row columns: price band, businesses, CPC, ad conversion rate, ACoS, ad cost per order. Put this in the unit-economics check before sourcing the product."
+
+[[fact]]
+id = "amazon.ads.cpo.price.30to60.2026"
+market = "global"
+claim = "Ad cost per ad order on Amazon, product price 30 to 60 USD"
+value = 12.65
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "$30 to $60 | 55 | $0.96 | 6.8% | 25% | $12.65"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study via PPC Land, Nov 2025 to Nov 2026. Row columns: price band, businesses, CPC, ad conversion rate, ACoS, ad cost per order. Put this in the unit-economics check before sourcing the product."
+
+[[fact]]
+id = "amazon.ads.cpo.price.60to100.2026"
+market = "global"
+claim = "Ad cost per ad order on Amazon, product price 60 to 100 USD"
+value = 20.18
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "$60 to $100 | 30 | $0.99 | 3.8% | 24% | $20.18"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "SellrBox/Astra study via PPC Land, Nov 2025 to Nov 2026. Row columns: price band, businesses, CPC, ad conversion rate, ACoS, ad cost per order. Put this in the unit-economics check before sourcing the product."
+
+[[fact]]
+id = "amazon.ads.cpc.eu.2026"
+market = "EU"
+claim = "Median cost per click on Amazon Ads in UK, DE, FR, ES, IT"
+value = 0.94
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "Europe (UK, Germany, France, Spain, Italy) | 14 | $0.94 | 6.9% | 31% | $8.70"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-12"
+notes = "Only 14 accounts. Columns: accounts, CPC, conversion, ACoS, ad cost per order."
+
+[[fact]]
+id = "amazon.ads.cpc.us.2026"
+market = "US"
+claim = "Median cost per click on Amazon Ads in the US"
+value = 0.99
+unit = "USD"
+source_url = "https://ppc.land/amazon-clicks-cost-no-more-at-christmas-sellrbox-data-from-54-sellers-shows/"
+source_type = "secondary"
+quote = "United States | 68 | $0.99 | 6.8% | 37% | $13.23"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "68 accounts. Columns: accounts, CPC, conversion, ACoS, ad cost per order."
+
+[[fact]]
+id = "organic.views.tiktok.lt2k.2026"
+market = "global"
+claim = "Average views per organic short video on tiktok, accounts under 2,000 followers"
+value = 2429
+unit = "views/post"
+source_url = "https://www.merca20.com/tiktok-is-the-best-platform-for-starting-from-scratch-small-accounts-get-nearly-2500-views-per-video/"
+source_type = "secondary"
+quote = "Among accounts with fewer than 2,000 followers, videos posted on TikTok receive an average of 2,429 views."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Short Video Report 2026: 6,177,375 videos, 375,462 accounts. MEAN, not median: a few viral videos lift it, so a typical new account sees less. Metricool users post on purpose, not a random sample."
+
+[[fact]]
+id = "organic.views.reels.lt2k.2026"
+market = "global"
+claim = "Average views per organic short video on reels, accounts under 2,000 followers"
+value = 1484
+unit = "views/post"
+source_url = "https://www.merca20.com/tiktok-is-the-best-platform-for-starting-from-scratch-small-accounts-get-nearly-2500-views-per-video/"
+source_type = "secondary"
+quote = "Instagram generates 1,484 views per Reel, while YouTube Shorts reaches approximately 1,290."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Short Video Report 2026: 6,177,375 videos, 375,462 accounts. MEAN, not median: a few viral videos lift it, so a typical new account sees less. Metricool users post on purpose, not a random sample."
+
+[[fact]]
+id = "organic.views.shorts.lt2k.2026"
+market = "global"
+claim = "Average views per organic short video on shorts, accounts under 2,000 followers"
+value = 1290
+unit = "views/post"
+source_url = "https://www.merca20.com/tiktok-is-the-best-platform-for-starting-from-scratch-small-accounts-get-nearly-2500-views-per-video/"
+source_type = "secondary"
+quote = "Instagram generates 1,484 views per Reel, while YouTube Shorts reaches approximately 1,290."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Short Video Report 2026: 6,177,375 videos, 375,462 accounts. MEAN, not median: a few viral videos lift it, so a typical new account sees less. Metricool users post on purpose, not a random sample."
+
+[[fact]]
+id = "organic.views.tiktok.2kto10k.2026"
+market = "global"
+claim = "Average views per organic short video on tiktok, accounts with 2,000 to 10,000 followers"
+value = 11429
+unit = "views/post"
+source_url = "https://www.merca20.com/tiktok-is-the-best-platform-for-starting-from-scratch-small-accounts-get-nearly-2500-views-per-video/"
+source_type = "secondary"
+quote = "TikTok records an average of 11,429 views per video, compared with 6,635 on Instagram and 5,466 on YouTube Shorts."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Short Video Report 2026: 6,177,375 videos, 375,462 accounts. MEAN, not median: a few viral videos lift it, so a typical new account sees less. Metricool users post on purpose, not a random sample."
+
+[[fact]]
+id = "organic.views.reels.2kto10k.2026"
+market = "global"
+claim = "Average views per organic short video on reels, accounts with 2,000 to 10,000 followers"
+value = 6635
+unit = "views/post"
+source_url = "https://www.merca20.com/tiktok-is-the-best-platform-for-starting-from-scratch-small-accounts-get-nearly-2500-views-per-video/"
+source_type = "secondary"
+quote = "TikTok records an average of 11,429 views per video, compared with 6,635 on Instagram and 5,466 on YouTube Shorts."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Short Video Report 2026: 6,177,375 videos, 375,462 accounts. MEAN, not median: a few viral videos lift it, so a typical new account sees less. Metricool users post on purpose, not a random sample."
+
+[[fact]]
+id = "organic.views.shorts.2kto10k.2026"
+market = "global"
+claim = "Average views per organic short video on shorts, accounts with 2,000 to 10,000 followers"
+value = 5466
+unit = "views/post"
+source_url = "https://www.merca20.com/tiktok-is-the-best-platform-for-starting-from-scratch-small-accounts-get-nearly-2500-views-per-video/"
+source_type = "secondary"
+quote = "TikTok records an average of 11,429 views per video, compared with 6,635 on Instagram and 5,466 on YouTube Shorts."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Short Video Report 2026: 6,177,375 videos, 375,462 accounts. MEAN, not median: a few viral videos lift it, so a typical new account sees less. Metricool users post on purpose, not a random sample."
+
+[[fact]]
+id = "organic.views.tiktok.drop.2026"
+market = "global"
+claim = "TikTok organic views per video fell in 2026"
+value = 48
+unit = "percent"
+source_url = "https://marketing4ecommerce.net/en/metricool-study-social-media-tik-tok-views-decline/"
+source_type = "secondary"
+quote = "48% drop in views per video"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-03"
+notes = "Metricool, first nine months 2026 against 2025, 2.2 million accounts on nine platforms. Older organic-TikTok income stories overstate what a new account gets now."
+
+[[fact]]
+id = "tiktokshop.affiliate.commission.range"
+market = "US"
+claim = "TikTok Shop open-collaboration commission most brands set"
+value = "10-15%"
+unit = "percent of price"
+source_url = "https://www.shortformnation.com/blog/tiktok-shop-affiliate-commission-rates-what-brands-should-offer-2026-data"
+source_type = "secondary"
+quote = "Most brands set Open Collaboration rates between 10-15%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-03"
+notes = "Agency article, no sample size. Commission stacks on TikTok Shop fee; include both in margin."
+
+[[fact]]
+id = "affiliate.commission.shopify.range"
+market = "global"
+claim = "Commission range most Shopify affiliate programs pay"
+value = "5-30%"
+unit = "percent of sale"
+source_url = "https://uppromote.com/blog/state-of-affiliate-marketing-on-shopify/"
+source_type = "vendor"
+quote = "Most Shopify affiliate programs pay 5% to 30% of each sale"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-09-25"
+notes = "Range from an affiliate-app vendor, not a measured average. Same page: physical products 5-20%, fashion and beauty 8-18%, electronics 1-10%."
+
+[[fact]]
+id = "seo.ctr.pos1.2026"
+market = "global"
+claim = "Median Google organic CTR at position 1, May to Aug 2026"
+value = 9.0
+unit = "percent"
+source_url = "https://seranking.com/blog/google-organic-ctr-benchmarks/"
+source_type = "benchmark"
+quote = "Across 655,479 position #1 observations, the median CTR was 15.9% in January to April 2025 and 9.0% in May to August 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Google Search Console data, 33,553 websites in US, FR, DE, ES, NL, non-branded queries, median. Positions 4 to 10 not published. Do not reuse CTR tables from before 2026 in SEO forecasts."
+
+[[fact]]
+id = "seo.ctr.pos2.2026"
+market = "global"
+claim = "Median Google organic CTR at position 2, May to Aug 2026"
+value = 4.0
+unit = "percent"
+source_url = "https://seranking.com/blog/google-organic-ctr-benchmarks/"
+source_type = "benchmark"
+quote = "At position #2, median CTR fell from 5.6% to 4.0%, a 29% decline."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Google Search Console data, 33,553 websites in US, FR, DE, ES, NL, non-branded queries, median. Positions 4 to 10 not published."
+
+[[fact]]
+id = "seo.ctr.pos3.2026"
+market = "global"
+claim = "Median Google organic CTR at position 3, May to Aug 2026"
+value = 3.0
+unit = "percent"
+source_url = "https://seranking.com/blog/google-organic-ctr-benchmarks/"
+source_type = "benchmark"
+quote = "At #3, it dropped from 4.6% to 3.0%, a 35% decline."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Google Search Console data, 33,553 websites in US, FR, DE, ES, NL, non-branded queries, median. Positions 4 to 10 not published."
+
+[[fact]]
+id = "organic.views.tiktok.median.1week"
+market = "global"
+claim = "MEDIAN views per TikTok post, 1 post a week"
+value = 489
+unit = "views/post"
+source_url = "https://buffer.com/resources/how-often-should-you-post-on-tiktok/"
+source_type = "benchmark"
+quote = "1 Post | 489 | 3,722 | 7.6x"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-08"
+notes = "Buffer, 11.4 million TikTok posts, 150,000+ accounts of all sizes, 2025. Columns: posts per week, median views, 90th percentile views, ratio. Predates the 2026 drop in organic.views.tiktok.drop.2026. Use this, not the mean of about 2,429, to size a zero-budget plan."
+
+[[fact]]
+id = "organic.views.tiktok.median.2to5week"
+market = "global"
+claim = "MEDIAN views per TikTok post, 2 to 5 posts a week"
+value = 506
+unit = "views/post"
+source_url = "https://buffer.com/resources/how-often-should-you-post-on-tiktok/"
+source_type = "benchmark"
+quote = "2–5 Posts | 506 | 6,983 | 13.8x"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-08"
+notes = "Buffer, 11.4 million TikTok posts, 150,000+ accounts of all sizes, 2025. Columns: posts per week, median views, 90th percentile views, ratio. Predates the 2026 drop in organic.views.tiktok.drop.2026. Posting more does not lift the median."
+
+[[fact]]
+id = "organic.views.tiktok.p90.2to5week"
+market = "global"
+claim = "90th percentile views per TikTok post, 2 to 5 posts a week"
+value = 6983
+unit = "views/post"
+source_url = "https://buffer.com/resources/how-often-should-you-post-on-tiktok/"
+source_type = "benchmark"
+quote = "2–5 Posts | 506 | 6,983 | 13.8x"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-08"
+notes = "Buffer, 11.4 million TikTok posts, 150,000+ accounts of all sizes, 2025. Columns: posts per week, median views, 90th percentile views, ratio. Predates the 2026 drop in organic.views.tiktok.drop.2026. Posting more raises the top-10% result: 3,722 at 1 a week, 10,092 at 6-10, 14,401 at 11+. Zero-budget path is a volume game on outliers."
+
+[[fact]]
+id = "store.speed.cvr.per100ms"
+market = "global"
+claim = "Each extra 100 ms of load time goes with lower conversion"
+value = 3.5
+unit = "percent"
+source_url = "https://www.shopify.com/au/enterprise/blog/store-speed-conversion"
+source_type = "official"
+quote = "every 100 milliseconds slower a store loads, conversion tends to be about 3.5% lower."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Shopify internal data, 28 days around Jan-Feb 2026, slowest 5% of stores excluded, sample size not given. Correlation, the page says it is not proven causation. Mature stores see about a third of the effect."
+
+[[fact]]
+id = "store.speed.cvr.lcp25.vs15"
+market = "global"
+claim = "Stores with 2.5 s LCP convert less than stores with 1.5 s LCP"
+value = 30
+unit = "percent"
+source_url = "https://www.shopify.com/au/enterprise/blog/store-speed-conversion"
+source_type = "official"
+quote = "stores with 2.5 second LCP report roughly 30% lower conversion than stores with 1.5 second LCP."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Shopify internal data, 28 days around Jan-Feb 2026, slowest 5% of stores excluded, sample size not given. Correlation, the page says it is not proven causation. Mature stores see about a third of the effect. Target LCP of 1.5 s on mobile before buying traffic; cut apps and hero video first."
+
+[[fact]]
+id = "market.cvr.de.2025"
+market = "DE"
+claim = "Average online conversion rate, Germany, whole market"
+value = 3.33
+unit = "percent"
+source_url = "https://static.ecdb.com/media/2026/07/ecdb-e-commerce-kpi-and-benchmarks-report-2026-14366.pdf"
+source_type = "benchmark"
+quote = "Germany | 3.33% | €120 | 64.6% | 9.2% | 12.4×"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "ECDB modelled market averages for 2025, no sample size; includes big marketplaces and known brands, so a new store should expect far less (see store.cvr.shopify.median.2026). Columns: conversion, AOV, cart abandonment, return rate, purchases a year."
+
+[[fact]]
+id = "market.cvr.gb.2025"
+market = "GB"
+claim = "Average online conversion rate, UK, whole market"
+value = 3.67
+unit = "percent"
+source_url = "https://static.ecdb.com/media/2026/07/ecdb-e-commerce-kpi-and-benchmarks-report-2026-14366.pdf"
+source_type = "benchmark"
+quote = "UK | 3.67% | €106 | 63.2% | 10.0% | 18.6×"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "ECDB modelled market averages for 2025, no sample size; includes big marketplaces and known brands, so a new store should expect far less (see store.cvr.shopify.median.2026). Columns: conversion, AOV, cart abandonment, return rate, purchases a year."
+
+[[fact]]
+id = "market.cvr.fr.2025"
+market = "FR"
+claim = "Average online conversion rate, France, whole market"
+value = 3.36
+unit = "percent"
+source_url = "https://static.ecdb.com/media/2026/07/ecdb-e-commerce-kpi-and-benchmarks-report-2026-14366.pdf"
+source_type = "benchmark"
+quote = "France | 3.36% | €104 | 71.1% | 7.0% | 10.5×"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "ECDB modelled market averages for 2025, no sample size; includes big marketplaces and known brands, so a new store should expect far less (see store.cvr.shopify.median.2026). Columns: conversion, AOV, cart abandonment, return rate, purchases a year."
+
+[[fact]]
+id = "market.cvr.us.2025"
+market = "US"
+claim = "Average online conversion rate, US, whole market"
+value = 3.4
+unit = "percent"
+source_url = "https://static.ecdb.com/media/2026/07/ecdb-e-commerce-kpi-and-benchmarks-report-2026-14366.pdf"
+source_type = "benchmark"
+quote = "US | 3.40% | €137 | 71.9% | 11.9% | 27.7×"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "ECDB modelled market averages for 2025, no sample size; includes big marketplaces and known brands, so a new store should expect far less (see store.cvr.shopify.median.2026). Columns: conversion, AOV, cart abandonment, return rate, purchases a year."
+
+[[fact]]
+id = "market.cvr.se.2025"
+market = "SE"
+claim = "Average online conversion rate, Sweden, whole market"
+value = 2.51
+unit = "percent"
+source_url = "https://static.ecdb.com/media/2026/07/ecdb-e-commerce-kpi-and-benchmarks-report-2026-14366.pdf"
+source_type = "benchmark"
+quote = "Sweden | 2.51% | €107 | 75.5% | 8.3% | 12.3×"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "ECDB modelled market averages for 2025, no sample size; includes big marketplaces and known brands, so a new store should expect far less (see store.cvr.shopify.median.2026). Columns: conversion, AOV, cart abandonment, return rate, purchases a year."
+
+[[fact]]
+id = "market.cvr.nl.2025"
+market = "NL"
+claim = "Average online conversion rate, Netherlands, whole market"
+value = 3.99
+unit = "percent"
+source_url = "https://static.ecdb.com/media/2026/07/ecdb-e-commerce-kpi-and-benchmarks-report-2026-14366.pdf"
+source_type = "benchmark"
+quote = "Netherlands | 3.99% | €76 | 59.9% | 7.6% | 13.5×"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "ECDB modelled market averages for 2025, no sample size; includes big marketplaces and known brands, so a new store should expect far less (see store.cvr.shopify.median.2026). Columns: conversion, AOV, cart abandonment, return rate, purchases a year."
+
+[[fact]]
+id = "klaviyo.free.emails"
+market = "global"
+claim = "Klaviyo free plan: 500 emails a month, up to 250 active profiles"
+value = 500
+unit = "emails/month"
+source_url = "https://www.klaviyo.com/pricing?contacts=500"
+source_type = "official"
+quote = "Up to 250 active profiles and 500 emails per month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "klaviyo.email.500profiles"
+market = "global"
+claim = "Klaviyo Email plan, 500 active profiles"
+value = 20
+unit = "USD/month"
+source_url = "https://www.klaviyo.com/pricing?contacts=500"
+source_type = "official"
+quote = "$20/month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Includes up to 5,000 email sends a month."
+
+[[fact]]
+id = "klaviyo.sms.us.from"
+market = "US"
+claim = "Klaviyo SMS, lowest price per message"
+value = 0.011
+unit = "USD/SMS"
+source_url = "https://www.klaviyo.com/pricing?contacts=500"
+source_type = "official"
+quote = "SMS starts at $0.011 per message from a toll-free number"
+accessed = 2026-12-30
+confidence = "high"
+notes = "US rate; other countries differ."
+
+[[fact]]
+id = "brevo.free.daily"
+market = "global"
+claim = "Brevo free plan daily email limit"
+value = 300
+unit = "emails/day"
+source_url = "https://help.brevo.com/hc/en-us/articles/208589409"
+source_type = "official"
+quote = "300 daily email sends"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Unused sends do not roll over. Largest free sending allowance of the three tools here."
+
+[[fact]]
+id = "brevo.starter.from"
+market = "global"
+claim = "Brevo Starter, starting price"
+value = 9
+unit = "USD/month"
+source_url = "https://help.brevo.com/hc/en-us/articles/208589409"
+source_type = "official"
+quote = "Starting from $9 per month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "First tier 5,000 sends a month. Logo removal is an add-on."
+
+[[fact]]
+id = "brevo.standard.from"
+market = "global"
+claim = "Brevo Standard, starting price"
+value = 18
+unit = "USD/month"
+source_url = "https://help.brevo.com/hc/en-us/articles/208589409"
+source_type = "official"
+quote = "Starting from $18 per month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No Brevo logo on emails."
+
+[[fact]]
+id = "sms.twilio.eg"
+market = "EG"
+claim = "Twilio outbound SMS to Egypt, per segment"
+value = 0.3959
+unit = "USD/SMS"
+source_url = "https://www.twilio.com/en-us/sms/pricing/eg"
+source_type = "official"
+quote = "$0.3959"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Charged per segment; Carrier fees may be added. Far above whatsapp.utility.eg.2027: use WhatsApp for order confirmation in Egypt, SMS only through a local gateway."
+
+[[fact]]
+id = "sms.twilio.sa"
+market = "SA"
+claim = "Twilio outbound SMS to Saudi Arabia, per segment"
+value = 0.1949
+unit = "USD/SMS"
+source_url = "https://www.twilio.com/en-us/sms/pricing/sa"
+source_type = "official"
+quote = "$0.1949"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Charged per segment; Carrier fees may be added. Compare whatsapp.marketing.sa.2027 first."
+
+[[fact]]
+id = "sms.twilio.ae"
+market = "AE"
+claim = "Twilio outbound SMS to UAE, per segment"
+value = 0.1176
+unit = "USD/SMS"
+source_url = "https://www.twilio.com/en-us/sms/pricing/ae"
+source_type = "official"
+quote = "$0.1176"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Charged per segment; Carrier fees may be added."
+
+[[fact]]
+id = "sms.twilio.tr"
+market = "TR"
+claim = "Twilio outbound SMS to Turkey, per segment"
+value = 0.0305
+unit = "USD/SMS"
+source_url = "https://www.twilio.com/sms/pricing/tr"
+source_type = "official"
+quote = "$0.0305"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Charged per segment; Carrier fees may be added."
+
+[[fact]]
+id = "tiktok.suspension.appeal.days"
+market = "global"
+claim = "TikTok ad account: time to fix or appeal a first suspension"
+value = 30
+unit = "days"
+source_url = "https://ads.tiktok.com/help/article/account-suspensions?lang=en"
+source_type = "official"
+quote = "If this is your first violation, you'll have 30 days to address the issues with your ads or ad account or submit an appeal."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Alert on suspension the same day; the clock is short."
+
+[[fact]]
+id = "tiktok.suspension.permanent"
+market = "global"
+claim = "TikTok ad account: suspension becomes permanent after 30 days if unresolved"
+value = "permanent"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/account-suspensions?lang=en"
+source_type = "official"
+quote = "If these issues remain or your appeal is rejected after 30 days, the suspension will be permanent."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktok.suspension.landing.change"
+market = "global"
+claim = "TikTok ad account: changing the landing page after launch is a suspension reason"
+value = "suspension trigger"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/account-suspensions?lang=en"
+source_type = "official"
+quote = "You made changes to your ad's landing page after creating a campaign."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Automation must not swap the product or page behind a live ad; create a new ad instead."
+
+[[fact]]
+id = "tiktok.suspension.complaints"
+market = "global"
+claim = "TikTok ad account: user complaints are a suspension reason"
+value = "suspension trigger"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/account-suspensions?lang=en"
+source_type = "official"
+quote = "We received reports or complaints about your account from people on TikTok or other channels."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Late delivery and ignored refunds can end the ad account."
+
+[[fact]]
+id = "tiktok.suspension.refund"
+market = "global"
+claim = "TikTok ad account: balance refund follows a separate process after suspension"
+value = "separate process"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/account-suspensions?lang=en"
+source_type = "official"
+quote = "Suspended ad accounts undergo a different process for refunds than unsuspended ad accounts."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Keep prepaid balance small."
+
+[[fact]]
+id = "meta.policy.account.integrity.repeat"
+market = "global"
+claim = "Meta: accounts that persistently break policy are restricted or removed"
+value = "restricted or removed"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/business-assets/account-integrity"
+source_type = "official"
+quote = "accounts that are used to egregiously or persistently violate our policies across any of our products"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Violations on any Meta product count, not only ads."
+
+[[fact]]
+id = "tiktok.cpm.allobjectives.2026"
+market = "global"
+claim = "Average TikTok CPM over all campaign objectives"
+value = 0.38
+unit = "USD"
+source_url = "https://metricool.com/tiktok-ads-cost/"
+source_type = "benchmark"
+quote = "On TikTok, 1,000 impressions (CPM) cost $0.38, compared with $0.48 on Meta."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Social Ads Study 2026: nearly 630,000 campaigns, 44,000+ advertisers, all objectives and countries mixed. About 10x lower than ecommerce purchase campaigns (tiktok.cpm.ecom.global.2026). Never plan sales campaigns with it."
+
+[[fact]]
+id = "tiktok.cpc.allobjectives.2026"
+market = "global"
+claim = "Average TikTok CPC over all campaign objectives"
+value = 0.03
+unit = "USD"
+source_url = "https://metricool.com/tiktok-ads-cost/"
+source_type = "benchmark"
+quote = "TikTok's average CPC (cost per click) is $0.03, less than half of Meta's ($0.07)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-17"
+notes = "Metricool Social Ads Study 2026: nearly 630,000 campaigns, 44,000+ advertisers, all objectives and countries mixed. About 10x lower than ecommerce purchase campaigns (tiktok.cpm.ecom.global.2026). Never plan sales campaigns with it."
+
+[[fact]]
+id = "snapchat.cpm.gupta.2025-06"
+market = "global"
+claim = "Average Snapchat CPM, June 2025"
+value = 8.39
+unit = "USD"
+source_url = "https://www.guptamedia.com/insights/snapchat-ads-cost"
+source_type = "benchmark"
+quote = "the current cost of Snapchat ads in June 2025 is $8.39 CPM."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-06"
+notes = "Gupta Media tracker, tens of millions of impressions, agency clients, no country split. 18 months old."
+
+[[fact]]
+id = "snapchat.cplc.gupta.2025-01"
+market = "global"
+claim = "Average Snapchat cost per link click, January 2025"
+value = 1.04
+unit = "USD"
+source_url = "https://www.guptamedia.com/insights/snapchat-ads-cost"
+source_type = "benchmark"
+quote = "the cost of Snapchat ads is $6.72 CPM. The cost per link click (CPLC) is $1.04."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-01"
+notes = "Gupta Media tracker, tens of millions of impressions, agency clients, no country split. 18 months old. The page table gives a different January value (1.24)."
+
+[[fact]]
+id = "creator.price.ugc.us.influee.2026"
+market = "US"
+claim = "Average UGC video price in the US on the Influee platform"
+value = 90
+unit = "USD"
+source_url = "https://influee.co/blog/ugc-price"
+source_type = "vendor"
+quote = "the average UGC video in the US costs $90"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-11"
+notes = "Vendor platform data, sample not stated. Collabstr paid average is creator.price.ugc.paid.2026."
+
+[[fact]]
+id = "pinterest.cpc.us.webfx.2025"
+market = "US"
+claim = "Pinterest CPC range in US campaigns"
+value = "0.50-1.50"
+unit = "USD"
+source_url = "https://www.webfx.com/blog/social-media/pinterest-marketing-benchmarks/"
+source_type = "vendor"
+quote = "$0.50–$1.50"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-11-27"
+notes = "WebFX agency, hundreds of US campaigns mixed with unnamed third-party reports. Page has no CPM."
+
+[[gap]]
+question = "Pinterest CPM (absolute figure), and Snapchat CPM for 2026 or by country"
+tried = "WebFX gives Pinterest CPC only; ppc.land gives a Pinterest eCPM change, not a level; Gupta Media Snapchat tracker ends June 2025 with no country split. hubfluence, archyde and webtonic pages appeared in search and were not used: no visible sample. Read the estimate in the ad account instead."
+
+[[gap]]
+question = "TikTok CPM or CPC by country (EG, SA, AE, TR, EU), and Meta CPC by country"
+tried = "Triple Whale, Improvado and Metricool publish no country split. stackmatix.com prints country ranges (Saudi, UAE, US, UK, Germany) but names no data source or sample, so they were not recorded; it has no Egypt or Turkey. tlinky was not read. Use the Ads Manager forecast per country."
+
+[[gap]]
+question = "Meta minimum daily budget as a number per currency"
+tried = "Official docs describe the fields only and show no values (see meta.budget.min.api.lowfreq). The number needs a call with an ad account token."
+
+[[gap]]
+question = "Meta landing page and product-not-delivered rules inside the ad standards"
+tried = "The Unacceptable Business Practices page read today lists claims, health, celebrity and financial bait only; delivery and quality complaints are not on it."
+
+[[gap]]
+question = "Affiliate commission as a measured average with sample"
+tried = "UpPromote and Short Form Nation publish ranges without a sample size. Shopify and hamstergarage pages were found and not read."
+
+[[gap]]
+question = "CAN-SPAM and SMS consent rules"
+tried = "Not covered in this file; check law_west.toml and law_mena_tr.toml. Only the WhatsApp opt-in rule is closed here."
+
+[[gap]]
+question = "Omnisend automated email conversion figures"
+tried = "Omnisend 2026 report returned client_error in round 1; not retried."
+
+[[gap]]
+question = "Median views for small accounts on Instagram Reels and YouTube Shorts"
+tried = "Metricool publishes means only for accounts under 2,000 followers; the full report is behind a form. TikTok median comes from Buffer, all account sizes."
+
+[[gap]]
+question = "Google CTR for product and category queries with AI Overviews"
+tried = "SE Ranking and Ahrefs do not split commercial queries."
+
+[[fact]]
+id = "market.cart.abandonment.eg.2025"
+market = "EG"
+claim = "Cart abandonment rate, Egypt, whole online market"
+value = "80.5-81.0"
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/eg/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Egyptian E-Commerce Market was 9.5-10.0%, while the cart abandonment rate was 80.5-81.0%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "ECDB modelled market estimate, method and sample not shown on the page."
+
+[[fact]]
+id = "market.cvr.eg.2025.est"
+market = "EG"
+claim = "Conversion rate estimate, Egypt, whole online market (our arithmetic, not published)"
+value = 1.9
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/eg/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Egyptian E-Commerce Market was 9.5-10.0%, while the cart abandonment rate was 80.5-81.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.75% add-to-cart midpoint x (100 - 80.75)% not abandoned; assumes both rates share the same session base, which the page does not state"
+notes = "Use only to rank countries, never as a forecast for a new store. New-store planning value: store.cvr.shopify.median.2026 or lower."
+
+[[fact]]
+id = "market.cart.abandonment.sa.2025"
+market = "SA"
+claim = "Cart abandonment rate, Saudi Arabia, whole online market"
+value = "76.0-76.5"
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/sa/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Saudi Arabian E-Commerce Market was 9.0-9.5%, while the cart abandonment rate was 76.0-76.5%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "ECDB modelled market estimate, method and sample not shown on the page."
+
+[[fact]]
+id = "market.cvr.sa.2025.est"
+market = "SA"
+claim = "Conversion rate estimate, Saudi Arabia, whole online market (our arithmetic, not published)"
+value = 2.2
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/sa/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Saudi Arabian E-Commerce Market was 9.0-9.5%, while the cart abandonment rate was 76.0-76.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.25% add-to-cart midpoint x (100 - 76.25)% not abandoned; assumes both rates share the same session base, which the page does not state"
+notes = "Use only to rank countries, never as a forecast for a new store. New-store planning value: store.cvr.shopify.median.2026 or lower."
+
+[[fact]]
+id = "market.cart.abandonment.ae.2025"
+market = "AE"
+claim = "Cart abandonment rate, UAE, whole online market"
+value = "78.0-78.5"
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/ae/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the UAE E-Commerce Market was 11.5-12.0%, while the cart abandonment rate was 78.0-78.5%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "ECDB modelled market estimate, method and sample not shown on the page."
+
+[[fact]]
+id = "market.cvr.ae.2025.est"
+market = "AE"
+claim = "Conversion rate estimate, UAE, whole online market (our arithmetic, not published)"
+value = 2.6
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/ae/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the UAE E-Commerce Market was 11.5-12.0%, while the cart abandonment rate was 78.0-78.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "11.75% add-to-cart midpoint x (100 - 78.25)% not abandoned; assumes both rates share the same session base, which the page does not state"
+notes = "Use only to rank countries, never as a forecast for a new store. New-store planning value: store.cvr.shopify.median.2026 or lower."
+
+[[fact]]
+id = "market.cart.abandonment.tr.2025"
+market = "TR"
+claim = "Cart abandonment rate, Turkey, whole online market"
+value = "74.0-74.5"
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/tr/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Turkish E-Commerce Market was 11.5-12.0%, while the cart abandonment rate was 74.0-74.5%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "ECDB modelled market estimate, method and sample not shown on the page."
+
+[[fact]]
+id = "market.cvr.tr.2025.est"
+market = "TR"
+claim = "Conversion rate estimate, Turkey, whole online market (our arithmetic, not published)"
+value = 3.0
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/tr/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Turkish E-Commerce Market was 11.5-12.0%, while the cart abandonment rate was 74.0-74.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "11.75% add-to-cart midpoint x (100 - 74.25)% not abandoned; assumes both rates share the same session base, which the page does not state"
+notes = "Use only to rank countries, never as a forecast for a new store. New-store planning value: store.cvr.shopify.median.2026 or lower."
+
+[[gap]]
+question = "Measured conversion rate of independent stores in EG, SA, AE, TR"
+tried = "ECDB locks the conversion figure; only add-to-cart and cart abandonment are open (see market.cvr.eg.2025.est and siblings). indoles.com.tr looked for a Turkish series and says none with a published method exists. Salla and Zid searches gave no report."

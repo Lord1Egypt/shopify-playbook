@@ -980,83 +980,961 @@ accessed = 2026-12-30
 confidence = "medium"
 page_date = "2026-02-21"
 
-[[gap]]
-question = "نسبة ضريبة القيمة المضافة العامة 14% في مصر من مصدر رسمي"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتقرتش صفحة رسمية بالنسبة دي"
+[[fact]]
+id = "ae.import.deminimis"
+market = "AE"
+claim = "Dubai Customs: low-value goods exempt from customs duty up to this value (since 2026-08-03)"
+value = 1000
+unit = "AED"
+source_url = "https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Notices/CN16_2026.pdf"
+source_type = "government"
+quote = "Goods and products with a value not exceeding AED 1,000 shall be exempt from customs duties."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Replaces the AED 300 limit of 2023; most web guides still say 300. Duty relief only, import VAT is separate. Excludes tobacco, vapes, nicotine liquids, alcohol. Notice is Dubai Customs; confirm for entry via other emirates."
+
+[[fact]]
+id = "ae.import.deminimis.effective"
+market = "AE"
+claim = "Date the AED 1,000 duty relief started in Dubai"
+value = "2026-08-03"
+unit = "date"
+source_url = "https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Notices/CN16_2026.pdf"
+source_type = "government"
+quote = "This Customs Notice shall take effect on 03/08/2026."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.import.returns.window"
+market = "AE"
+claim = "B2C goods returned to UAE within this window re-enter without duty if duty was already paid"
+value = 60
+unit = "days"
+source_url = "https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Notices/CN16_2026.pdf"
+source_type = "government"
+quote = "exempted from Customs duties if returned within 60 days from the date of their exit"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Matters when shipping GCC orders from UAE stock: process returns inside the window."
+
+[[fact]]
+id = "sa.import.deminimis"
+market = "SA"
+claim = "KSA: online-store parcel to an individual is customs-duty exempt below this total value"
+value = 1000
+unit = "SAR"
+source_url = "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-individual/e-stores-customers.aspx"
+source_type = "government"
+quote = "The total value of purchases is less than (1000) riyals"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Total includes goods + shipping + insurance. It is one of several conditions on the page. VAT 15% is still due (sa.import.vat_any_value)."
+
+[[fact]]
+id = "sa.import.vat_any_value"
+market = "SA"
+claim = "KSA: import VAT is collected on parcels of any value, no VAT de minimis"
+value = "VAT on every parcel"
+unit = "text"
+source_url = "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-individual/e-stores-customers.aspx"
+source_type = "government"
+quote = "VAT is also collected in all cases except what is excluded by the system, regardless of the value of the shipment."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rate: sa.vat.rate. Ship DDP or show it at checkout, else COD refusals."
+
+[[fact]]
+id = "bh.import.deminimis"
+market = "BH"
+claim = "Bahrain: parcels at or above this value pay customs duty plus VAT"
+value = 100
+unit = "BHD"
+source_url = "https://www.newsofbahrain.com/en/article/a-100-dinar-threshold-has-been-introduced-for-duties-and-vat-charges-wk_post-133281.md"
+source_type = "secondary"
+quote = "shipments valued at 100 Bahraini dinars or more will be subject to customs duties"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-18"
+notes = "KPMG reports the same rule (2026-05-19), incl. 10% VAT. No effective date in either."
+
+[[fact]]
+id = "bh.vat.rate"
+market = "BH"
+claim = "Bahrain VAT on dutiable parcels / standard rate"
+value = 10
+unit = "percent"
+source_url = "https://kpmg.com/us/en/taxnewsflash/news/2026/05/bahrain-customs-duties-vat-shipments-over-bhd-100.html"
+source_type = "secondary"
+quote = "imported goods with a value of BHD 100 or more will be subject to customs duties as well as 10% VAT"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-19"
+notes = "PwC GCC Q3 2026 roundup also shows Bahrain standard rate 10%."
+
+[[fact]]
+id = "om.import.deminimis"
+market = "OM"
+claim = "Oman: personal non-commercial postal parcels up to this value can enter duty free"
+value = 100
+unit = "OMR"
+source_url = "https://taxnews.ey.com/news/2026-1914-oman-amends-executive-regulations-of-the-gcc-common-customs-law"
+source_type = "secondary"
+quote = "Eligible postal consignments valued up to OMR100 may qualify for customs relief."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+notes = "In force 2026-08-03 per EY. LexisNexis: personal, non-commercial shipments only; tobacco and restricted goods excluded."
+
+[[fact]]
+id = "qa.import.duty_rate"
+market = "QA"
+claim = "Qatar: customs duty on most goods, on CIF value"
+value = 5
+unit = "percent"
+source_url = "https://www.aramex.com/us/en/support/customs-clearance/country-search-results?country=QA"
+source_type = "official"
+quote = "Generally, Customs duties is 5% levied on CIF value for most of the HS codes imported"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Aramex table on the same page shows 0% for individual imports under QAR 1,000, plus Bayan and administrative fees. Undated page."
+
+[[fact]]
+id = "kw.import.duty_rate"
+market = "KW"
+claim = "Kuwait: customs duty on CIF value"
+value = 5
+unit = "percent"
+source_url = "https://www.aramex.com/us/en/support/customs-clearance/country-search-results?country=KW"
+source_type = "official"
+quote = "Customs duties at 5% is levied on CIF value."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated Aramex page; no low-value threshold shown for individuals. Assume duty is due on every parcel until confirmed."
+
+[[fact]]
+id = "qa.vat.status"
+market = "QA"
+claim = "Qatar has no VAT yet"
+value = 0
+unit = "percent"
+source_url = "https://www.pwc.com/m1/en/tax/documents/2026/gcc-indirect-tax-news-roundup-q3-2026.pdf"
+source_type = "secondary"
+quote = "VAT is not yet introduced in Qatar."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-Q3"
+derived = "no VAT = 0"
+
+[[fact]]
+id = "kw.vat.status"
+market = "KW"
+claim = "Kuwait has no VAT yet"
+value = 0
+unit = "percent"
+source_url = "https://www.pwc.com/m1/en/tax/documents/2026/gcc-indirect-tax-news-roundup-q3-2026.pdf"
+source_type = "secondary"
+quote = "VAT and Excise Tax are not yet introduced in Kuwait."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-Q3"
+derived = "no VAT = 0"
+
+[[fact]]
+id = "jo.import.parcel_tax"
+market = "JO"
+claim = "Jordan: sales tax on postal parcels up to JOD 200 since 2026-02-01"
+value = 16
+unit = "percent"
+source_url = "https://www.jordannews.jo/Section-33/Trade-Industry/Customs-16-Tax-to-Be-Applied-to-Postal-Parcels-Starting-Sunday-48411"
+source_type = "secondary"
+quote = "stipulates the imposition of a new 16% tax on postal parcels valued at less than 200 dinars"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Customs director general quoted."
+
+[[fact]]
+id = "jo.import.parcel_tax.minimum"
+market = "JO"
+claim = "Jordan: minimum tax per parcel, makes cheap direct-from-China parcels uneconomic"
+value = 5
+unit = "JOD"
+source_url = "https://www.jordannews.jo/Section-33/Trade-Industry/Customs-16-Tax-to-Be-Applied-to-Postal-Parcels-Starting-Sunday-48411"
+source_type = "secondary"
+quote = "while maintaining a minimum tax of 5 dinars"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Below JOD 31.25 of value the minimum exceeds 16%."
+
+[[fact]]
+id = "ma.vat.import_rate"
+market = "MA"
+claim = "Morocco: VAT on imports"
+value = 20
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/morocco/corporate/other-taxes"
+source_type = "secondary"
+quote = "Under Moroccan tax law, the importation operations are subject to VAT at the rate of 20%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-30"
+
+[[fact]]
+id = "ma.import.deminimis.status"
+market = "MA"
+claim = "Morocco: duty-free allowance of MAD 1,250 removed for international platform purchases from 2022-07-01"
+value = "removed for platform purchases"
+unit = "text"
+source_url = "https://medias24.com/2022/06/17/les-explications-et-precisions-de-la-douane-sur-limposition-des-achats-electroniques-depuis-letranger/"
+source_type = "secondary"
+quote = "La franchise de 1.250 DH sera supprimée."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-06-17"
+notes = "Still valid person-to-person at that date. 2022 article: recheck against the current Finance Law."
+
+[[fact]]
+id = "ma.import.duty.apparel"
+market = "MA"
+claim = "Morocco: import duty on clothing"
+value = 40
+unit = "percent"
+source_url = "https://medias24.com/2022/06/17/les-explications-et-precisions-de-la-douane-sur-limposition-des-achats-electroniques-depuis-letranger/"
+source_type = "secondary"
+quote = "le droit d'importation (DI) est en général de 40%, la taxe parafiscale à l'importation est de 0,25%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2022-06-17"
+notes = "Electronics were 2.5% on the same page. 2022 rates; check ADIL tariff before pricing. Kills imported-apparel dropshipping to MA."
+
+[[fact]]
+id = "ae.corptax.threshold"
+market = "AE"
+claim = "UAE corporate tax: 0% on taxable income up to this amount"
+value = 375000
+unit = "AED/year"
+source_url = "https://u.ae/information-and-services/finance-and-investment/taxation/corporate-tax"
+source_type = "government"
+quote = "0% للدخل الخاضع للضريبة حتى 375,000 درهم"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Taxable income (profit), not turnover. Registration and filing still needed at 0%."
+
+[[fact]]
+id = "ae.corptax.rate"
+market = "AE"
+claim = "UAE corporate tax rate above AED 375,000 of taxable income"
+value = 9
+unit = "percent"
+source_url = "https://u.ae/information-and-services/finance-and-investment/taxation/corporate-tax"
+source_type = "government"
+quote = "9% للدخل الخاضع للضريبة الذي يزيد عن 375 ألف درهم"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.ecom.licence.required"
+market = "AE"
+claim = "UAE mainland online selling needs a commercial licence that includes the eCommerce activity"
+value = "required"
+unit = "text"
+source_url = "https://u.ae/en/information-and-services/business/ecommerce"
+source_type = "government"
+quote = "To sell products or services online on the UAE's mainland, you need a commercial licence that includes eCommerce activity"
+accessed = 2026-12-30
+confidence = "high"
+notes = "TDRA approval is also needed. Cheapest Dubai route: uae.etrader.price / uae.etrader.eligibility."
+
+[[fact]]
+id = "ae.return.window"
+market = "AE"
+claim = "UAE e-commerce law sets no fixed cooling-off days; return right covers defective, late, or non-matching goods"
+value = "no fixed number of days"
+unit = "text"
+source_url = "https://uaelegislation.gov.ae/en/legislations/2150/download"
+source_type = "government"
+quote = "the period specified or approved in the relevant legislation"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Federal Decree-Law 14/2023 art. 7. Change-of-mind return is a store-policy choice unless a Cabinet rule says otherwise; publish your own window."
+
+[[fact]]
+id = "ae.ads.permit.fee"
+market = "AE"
+claim = "UAE advertiser permit fee for citizens and residents, first three years"
+value = 0
+unit = "AED"
+source_url = "https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-mandatory-for-influencers-and-creators-for-social-media-1.500427938"
+source_type = "secondary"
+quote = "1 year, renewable; free for the first three years"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "free = 0"
+notes = "Visitors: 3-month permit, only through a licensed UAE agency."
+
+[[fact]]
+id = "ae.ads.permit.own_products"
+market = "AE"
+claim = "UAE advertiser permit is not needed for a personal account promoting your own products"
+value = "exempt"
+unit = "text"
+source_url = "https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-mandatory-for-influencers-and-creators-for-social-media-1.500427938"
+source_type = "secondary"
+quote = "Personal accounts promoting your own products or services"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Creators you hire still need one: check it before paying a UAE influencer."
+
+[[fact]]
+id = "ae.ads.permit.fine"
+market = "AE"
+claim = "UAE fine for advertising without the permit, first offence"
+value = 10000
+unit = "AED"
+source_url = "https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-mandatory-for-influencers-and-creators-for-social-media-1.500427938"
+source_type = "secondary"
+quote = "Operating without a licence: Dh10,000 (first offence), Dh40,000 (repeat)"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.pdpl.fine.max"
+market = "SA"
+claim = "KSA PDPL: general maximum fine, can double for repeat offence"
+value = 5000000
+unit = "SAR"
+source_url = "https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/saudi-arabia"
+source_type = "secondary"
+quote = "The PDPL provides for a general maximum fine of up to five million Saudi Riyals (SAR 5,000,000)"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.pdpl.marketing_consent"
+market = "SA"
+claim = "KSA: consent is needed before sending promotional email/SMS/WhatsApp; no existing-customer exception"
+value = "opt-in required"
+unit = "text"
+source_url = "https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/saudi-arabia"
+source_type = "secondary"
+quote = "Controllers require consent to send or e-mail promotional or awareness materials."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Automation rule: store timestamped opt-in per contact; abandoned-cart promos only to opted-in contacts."
+
+[[fact]]
+id = "sa.ads.mawthooq.business_duty"
+market = "SA"
+claim = "KSA: a business may only contract advertisers/creators who hold a Mawthooq licence"
+value = "required"
+unit = "text"
+source_url = "https://www.okaz.com.sa/news/local/2212992"
+source_type = "secondary"
+quote = "يجب على المنشآت التعاقد مع معلنين حاصلين على ترخيص «موثوق»"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-12"
+notes = "Ask a creator for the licence number before paying."
+
+[[fact]]
+id = "sa.ads.mawthooq.foreigners"
+market = "SA"
+claim = "KSA: non-GCC foreigners need an individual licence before advertising"
+value = "required"
+unit = "text"
+source_url = "https://www.okaz.com.sa/news/local/2212992"
+source_type = "secondary"
+quote = "يتوجّب على الأجانب غير الخليجيين استخراج ترخيص أفراد"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-12"
+
+[[fact]]
+id = "sa.saber.pcoc"
+market = "SA"
+claim = "KSA SABER: product certificate of conformity is per product model, paid, and lasts this long"
+value = 1
+unit = "years"
+source_url = "https://www.trade.gov/market-intelligence/saudi-arabia-requirements-certify-imports"
+source_type = "government"
+quote = "the products certificate of conformity (PCoC), which is valid for one year and carries a fee per product model."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "one year = 1"
+notes = "Bulk import of many SKUs multiplies the cost: test with few models. Only an importer in KSA can open SABER."
+
+[[fact]]
+id = "sa.saber.shipment_cert"
+market = "SA"
+claim = "KSA SABER: a shipment certificate is needed for every commercial shipment"
+value = "required per shipment"
+unit = "text"
+source_url = "https://www.trade.gov/market-intelligence/saudi-arabia-requirements-certify-imports"
+source_type = "government"
+quote = "The SC is required for each individual shipment."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.saber.access"
+market = "SA"
+claim = "KSA SABER portal is open only to importers, certification bodies and customs"
+value = "importer account needed"
+unit = "text"
+source_url = "https://www.trade.gov/market-intelligence/saudi-arabia-requirements-certify-imports"
+source_type = "government"
+quote = "can only be accessed by importers, SASO-approved certification bodies (CB), and Saudi customs officials."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A foreign seller stocking KSA needs a local importer of record."
+
+[[fact]]
+id = "eg.vat.rate"
+market = "EG"
+claim = "Egypt general VAT rate"
+value = 14
+unit = "percent"
+source_url = "https://www.eta.gov.eg/sites/default/files/2022-10/FAQs-valu-ad.pdf"
+source_type = "government"
+quote = "خدمة تخضع للسعر العام .%14"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-10"
+notes = "ETA FAQ. The odd punctuation is from right-to-left PDF text."
+
+[[fact]]
+id = "eg.phones.duty_total"
+market = "EG"
+claim = "Egypt: total duties and taxes on a phone brought from abroad, share of device value"
+value = 38.5
+unit = "percent"
+source_url = "https://www.egypttelegraph.com/article/213998/38-5-%D8%B1%D8%B3%D9%88%D9%85-%D8%A8%D8%AF%D8%A1-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B1%D9%83-%D8%B9%D9%84%D9%89"
+source_type = "secondary"
+quote = "حيث تبلغ نسبة الرسوم نحو 38.5% من قيمة الجهاز"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Payable within 90 days of first use via the Telephony app. Do not dropship phones into EG."
+
+[[fact]]
+id = "eg.cosmetics.import_docs"
+market = "EG"
+claim = "Egypt: importing finished cosmetics needs an EDA import approval, a product notification and an EDA importer-register entry"
+value = "EDA import approval required"
+unit = "text"
+source_url = "https://edaegypt.gov.eg/media/spygorh4/متطلبات-الموافقة-الاستيرادية-لمستحضرات-التجميل-وخاماتها.pdf"
+source_type = "government"
+quote = "طلب اصدار موافقة استیرادیة موقع ومختوم على ورق الشركة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "File also asks for copy of the approved notification, cosmetics importer register entry, invoice and fee receipt (amount not stated). Company letterhead is needed, so an individual can't do it. For EG skincare buy from a local factory that already holds the notification."
+
+[[fact]]
+id = "eg.pdpl.deadline"
+market = "EG"
+claim = "Egypt data law 151/2020: executive regulations issued; plan for enforcement from this date"
+value = "2026-11-01"
+unit = "date"
+source_url = "https://cms.law/en/are/legal-updates/egypt-s-pdpl-executive-regulations-issued-one-year-compliance-countdown-begins"
+source_type = "secondary"
+quote = "should plan for enforcement to begin on 1 November 2026"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Already past on 2026-12-30. CMS notes the grace period might be read as running to end of 2026."
+
+[[fact]]
+id = "eg.pdpl.marketing_licence"
+market = "EG"
+claim = "Egypt: electronic direct marketing (SMS, email, WhatsApp) needs a specific licence on top of consent"
+value = "licence required"
+unit = "text"
+source_url = "https://cms.law/en/are/legal-updates/egypt-s-pdpl-executive-regulations-issued-one-year-compliance-countdown-begins"
+source_type = "secondary"
+quote = "A specific licence is required"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Fee depends on own-benefit vs on-behalf marketing and data volume."
+
+[[fact]]
+id = "eg.pdpl.marketing_consent"
+market = "EG"
+claim = "Egypt: marketing messages need prior consent and a free opt-out"
+value = "opt-in required"
+unit = "text"
+source_url = "https://cms.law/en/are/legal-updates/egypt-s-pdpl-executive-regulations-issued-one-year-compliance-countdown-begins"
+source_type = "secondary"
+quote = "Marketing requires prior consent."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.esnaf.online_limit.any_product"
+market = "TR"
+claim = "Turkey 2026: revenue cap for income-tax exemption on home-made goods sold online (GVK 9/1-10)"
+value = 1900000
+unit = "TRY/year"
+source_url = "https://www.alomaliye.com/2026/10/13/evlerde-uretilen-urunlerin-internetten-satisinda-esnaf-muafligi/"
+source_type = "secondary"
+quote = "yıllık hasılat sınırı ise 1.900.000 TL’dir"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+notes = "Only goods you make at home. Selling bought-in ready goods breaks the exemption, so dropshipping and resale do not qualify."
+
+[[fact]]
+id = "tr.esnaf.online_limit.listed"
+market = "TR"
+claim = "Turkey 2026: online sales cap for the listed home-craft exemption (GVK 9/1-6)"
+value = 396360
+unit = "TRY/year"
+source_url = "https://www.alomaliye.com/2026/10/13/evlerde-uretilen-urunlerin-internetten-satisinda-esnaf-muafligi/"
+source_type = "secondary"
+quote = "2026 yılı internet satış sınırı 396.360 TL"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+
+[[fact]]
+id = "tr.esnaf.withholding"
+market = "TR"
+claim = "Turkey: bank withholds this share of receipts under the GVK 9/1-10 exemption"
+value = 4
+unit = "percent"
+source_url = "https://www.alomaliye.com/2026/10/13/evlerde-uretilen-urunlerin-internetten-satisinda-esnaf-muafligi/"
+source_type = "secondary"
+quote = "Banka, muafiyet kapsamında açılan ticari hesaba aktarılan tutarlardan %4 gelir vergisi tevkifatı yapar."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+notes = "2% if at least one worker is employed. A Turkish commercial bank account is required."
+
+[[fact]]
+id = "sa.foreign.trading_capital"
+market = "SA"
+claim = "KSA: minimum capital for a 100% foreign-owned trading (buy and resell) company under MISA"
+value = 30000000
+unit = "SAR"
+source_url = "https://misa.gov.sa/app/uploads/2026/09/Investor-Guide_13-03-en.pdf"
+source_type = "government"
+quote = "100% Foreign Commercia 30,000,000 - ▪ Presence in at least ( 3) regional or global markets"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "Blocks a non-GCC foreigner (e.g. an Egyptian) from owning a KSA goods-reselling store. 'Commercia' is the PDF's own cut text. With a Saudi partner the guide lists a capital of about SAR 26.7m and 25% Saudi share. Options: sell cross-border from EG/UAE, or a Saudi/GCC-owned entity in fact as well as on paper (a nominee owner is tasattur, criminal)."
+
+[[fact]]
+id = "sa.foreign.reselling_is_trading"
+market = "SA"
+claim = "KSA: an online store that buys and resells goods is treated as trading, so the SAR 30m rule applies"
+value = "trading licence rules apply"
+unit = "text"
+source_url = "https://noblecoreksa.com/cost-ecommerce-saudi-arabia/"
+source_type = "vendor"
+quote = "Buying and reselling goods is trading, where MISA asks for SAR 30 million in capital for 100% foreign ownership."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Setup-agent page, agrees with the MISA guide. Software and digital services have no such minimum per the same page. Agents who quote a cheap 'e-commerce MISA licence' for reselling should be challenged in writing."
+
+[[fact]]
+id = "sa.foreign.gcc_route"
+market = "SA"
+claim = "KSA: Saudi and GCC nationals can register an e-commerce commercial register directly, no MISA licence"
+value = "direct CR for Saudi/GCC nationals"
+unit = "text"
+source_url = "https://noblecoreksa.com/cost-ecommerce-saudi-arabia/"
+source_type = "vendor"
+quote = "Saudi and GCC nationals can register an ecommerce Commercial Register directly through the Saudi Business Center."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.foreign.misa_fee.status"
+market = "SA"
+claim = "KSA: MISA publishes no fixed registration fee; it is set at approval"
+value = "set at approval"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2026/09/Investor-Guide_13-03-en.pdf"
+source_type = "government"
+quote = "as determined by the Ministry when approving its registration"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09"
+notes = "Older SAR 2,000 / 62,000 figures seen in search results were not confirmed: do not budget with them."
+
+[[fact]]
+id = "sa.ads.mawthooq.fee"
+market = "SA"
+claim = "KSA Mawthooq individual advertising licence fee"
+value = 15000
+unit = "SAR"
+source_url = "https://gamr.gov.sa/en/services/licensing-for-providing-advertising-content-through-social-media-platforms-trusted"
+source_type = "government"
+quote = "15,000 SAR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Not refundable. The creator pays it, so it is priced into KSA influencer rates."
+
+[[fact]]
+id = "sa.ads.mawthooq.duration"
+market = "SA"
+claim = "KSA Mawthooq licence duration"
+value = 3
+unit = "years"
+source_url = "https://gamr.gov.sa/en/services/licensing-for-providing-advertising-content-through-social-media-platforms-trusted"
+source_type = "government"
+quote = "License duration: 3 years"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulator page undated; Sabq reported planned changes in 2024-08, none seen on the page."
+
+[[fact]]
+id = "eg.pdpl.fine.marketing.max"
+market = "EG"
+claim = "Egypt law 151/2020: maximum fine for breaking e-marketing consent rules"
+value = 2000000
+unit = "EGP"
+source_url = "https://eg.andersen.com/wp-content/uploads/2026/02/Law-No.-151-of-2020.pdf"
+source_type = "secondary"
+quote = "A fine not less than EGP 200,000 and not exceeding EGP 2,000,000"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "Article 43. Minimum EGP 200,000 can wipe out a small store: no bought WhatsApp/SMS lists."
+
+[[fact]]
+id = "eg.pdpl.fine.licence.max"
+market = "EG"
+claim = "Egypt law 151/2020: maximum fine for breaking licence/permit provisions"
+value = 5000000
+unit = "EGP"
+source_url = "https://eg.andersen.com/wp-content/uploads/2026/02/Law-No.-151-of-2020.pdf"
+source_type = "secondary"
+quote = "A fine not less than EGP 500,000 and not exceeding EGP 5,000,000."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "Article 45."
+
+[[fact]]
+id = "eg.pdpl.consent_log"
+market = "EG"
+claim = "Egypt: sender must keep electronic proof of consent for marketing"
+value = "required"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2026/02/Law-No.-151-of-2020.pdf"
+source_type = "secondary"
+quote = "The sender must retain electronic records documenting the data subject's consent or non-objection"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "Article 18."
+
+[[fact]]
+id = "eg.customs.personal.register"
+market = "EG"
+claim = "Egypt: goods for personal use need no importer/trader register entry"
+value = "excepted"
+unit = "text"
+source_url = "https://www.dhl.com/discover/en-eg/logistics-advice/essential-guides/egypt-customs-explained--duties--clearance-and-the-documents"
+source_type = "official"
+quote = "Personal-use goods are excepted from the trader-register requirement"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Resale stock is not personal use: repeated parcels to one name risk seizure."
+
+[[fact]]
+id = "eg.customs.gifts"
+market = "EG"
+claim = "Egypt: duties and taxes apply to gift parcels too"
+value = "taxable"
+unit = "text"
+source_url = "https://www.dhl.com/discover/en-eg/logistics-advice/essential-guides/egypt-customs-explained--duties--clearance-and-the-documents"
+source_type = "official"
+quote = "Duties and taxes are applied on the gifts a well."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "DHL page; typo is theirs. No de minimis value is given: price every EG inbound parcel with duty + VAT."
+
+[[fact]]
+id = "tr.kdv.standard"
+market = "TR"
+claim = "Turkey standard KDV (VAT) rate"
+value = 20
+unit = "percent"
+source_url = "https://www.karekod.org/blog/guncel-kdv-oranlari/"
+source_type = "secondary"
+quote = "Standart oran genellikle %20’dir ve çoğu mal ve hizmet için geçerlidir."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Same page puts electronics and cosmetics at 20%."
+
+[[fact]]
+id = "tr.kdv.textile"
+market = "TR"
+claim = "Turkey KDV rate on textile products"
+value = 10
+unit = "percent"
+source_url = "https://www.karekod.org/blog/guncel-kdv-oranlari/"
+source_type = "secondary"
+quote = "Mobilya, tekstil ürünleri, yemek hizmetleri: %10"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Page does not name ready-made clothing or shoes separately."
+
+[[fact]]
+id = "tr.etbis.fine.min.2026"
+market = "TR"
+claim = "Turkey ETBIS registration/notification breach: minimum fine in 2026"
+value = 143102
+unit = "TRY"
+source_url = "https://ikas.com/tr/blog/2027-e-ticaret-cezalari.md.txt"
+source_type = "secondary"
+quote = "| 2026 | 143.102 TL | 715.516 TL |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "tr.etbis.fine.min.2027"
+market = "TR"
+claim = "Turkey ETBIS registration/notification breach: minimum fine from 2027-01-01"
+value = 182927
+unit = "TRY"
+source_url = "https://ikas.com/tr/blog/2027-e-ticaret-cezalari.md.txt"
+source_type = "secondary"
+quote = "| 2027 | 182.927 TL | 914.644 TL |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Second figure is the 2027 maximum. Applies to own-site sellers: register before the first sale."
+
+[[fact]]
+id = "tr.etbis.notify_days"
+market = "TR"
+claim = "Turkey ETBIS: days to complete notifications after registration, and to report changes"
+value = 30
+unit = "days"
+source_url = "https://ikas.com/tr/blog/2027-e-ticaret-cezalari.md.txt"
+source_type = "secondary"
+quote = "kayıt tarihinden itibaren 30 gün içerisinde"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "tr.import.flat_tax.non_eu"
+market = "TR"
+claim = "Turkey: press-reported flat tax on individual parcels from outside the EU, after the EUR 30 relief ended"
+value = 60
+unit = "percent"
+source_url = "https://www.gazetebirlik.com/ekonomi/2026-yurt-disi-online-alisveris-gumruk-siniri-hesaplama-ve-vergi-oranlari/1130362"
+source_type = "secondary"
+quote = "gönderilerde %60 tek ve maktu vergi oranı devreye giriyor"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Conflicts with the Trade Ministry statement (tr.import.simplified.end_date, tr.import.any_value) that such purchases left the simplified, flat-rate procedure on 2026-02-01. Plan as if direct China-to-TR parcels are not viable; use local stock."
+
+[[fact]]
+id = "tr.import.flat_tax.eu"
+market = "TR"
+claim = "Turkey: press-reported flat tax on individual parcels shipped directly from the EU"
+value = 30
+unit = "percent"
+source_url = "https://www.gazetebirlik.com/ekonomi/2026-yurt-disi-online-alisveris-gumruk-siniri-hesaplama-ve-vergi-oranlari/1130362"
+source_type = "secondary"
+quote = "Doğrudan AB üyesi ülkelerden gelen uygun kapsamdaki eşyalarda %30 tek ve maktu vergi oranı uygulanıyor."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Same conflict as tr.import.flat_tax.non_eu. Listed goods carry an extra 20% per the same page."
+
+[[fact]]
+id = "gcc.customs.common_tariff"
+market = "GCC"
+claim = "GCC common external tariff on goods from outside the union (KSA, UAE, Kuwait, Qatar, Bahrain, Oman)"
+value = 5
+unit = "percent"
+source_url = "https://icp.gov.ae/en/customs-union-for-gcc/"
+source_type = "government"
+quote = "5% on all foreign goods imported from outside the Union."
+accessed = 2026-12-30
+confidence = "high"
+notes = "General rate only: some lines are higher (KSA raised selected lines in 2026; trade.gov puts Oman up to 10%). Check the HS code in the ZATCA tariff before bulk import."
+
+[[fact]]
+id = "sa.import.duty_floor"
+market = "SA"
+claim = "KSA applies the GCC tariff as a floor, not a flat rate"
+value = 5
+unit = "percent"
+source_url = "https://trade.gov/knowledge-product/saudi-arabia-import-tariffs"
+source_type = "government"
+quote = "GCC common external tariff of at least five percent"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "five percent = 5"
+
+[[fact]]
+id = "om.vat.rate"
+market = "OM"
+claim = "Oman VAT rate"
+value = 5
+unit = "percent"
+source_url = "https://www.trade.gov/country-commercial-guides/oman-import-tariffs"
+source_type = "government"
+quote = "Oman implements a five percent value-added tax (VAT) on most goods and services, consistent with the GCC Unified Agreement."
+accessed = 2026-12-30
+confidence = "high"
+derived = "five percent = 5"
+
+[[fact]]
+id = "sa.tasattur.penalty"
+market = "SA"
+claim = "KSA: maximum fine for running a business behind a Saudi nominee (tasattur); prison up to 5 years too"
+value = 5000000
+unit = "SAR"
+source_url = "https://www.okaz.com.sa/news/local/2212992"
+source_type = "secondary"
+quote = "يعاقب مرتكبها بعقوبات تصل إلى السجن خمسة أعوام والغرامة خمسة ملايين ريال"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-12"
+derived = "خمسة ملايين = 5,000,000"
+notes = "So never open the KSA store on a friend's freelance document or CR."
+
+[[fact]]
+id = "sa.cosmetics.listing"
+market = "SA"
+claim = "KSA: a cosmetic can't be imported or sold until it is listed with SFDA"
+value = "SFDA listing required"
+unit = "text"
+source_url = "https://www.sfda.gov.sa/sites/default/files/2021-03/Implementing%20Regulation%20of%20Cosmetic%20Products%20Law%201_0.pdf"
+source_type = "government"
+quote = "The cosmetic product will not be imported or traded in Saudi Arabia until it is listed by the Authority"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-03"
+notes = "File is marked as a draft, but SFDA's 2024-12 clearance guide also treats 'not listed in GHAD' as a shipment fault. An old SFDA FAQ page still says registration is not mandatory: ignore it."
+
+[[fact]]
+id = "sa.cosmetics.listing_applicant"
+market = "SA"
+claim = "KSA: only the manufacturer or its authorised representative may apply for the cosmetic listing"
+value = "manufacturer or authorised agent"
+unit = "text"
+source_url = "https://www.sfda.gov.sa/sites/default/files/2021-03/Implementing%20Regulation%20of%20Cosmetic%20Products%20Law%201_0.pdf"
+source_type = "government"
+quote = "The manufacturer or the manufacturing company of the cosmetic product or their authorizers shall apply for listing"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-03"
+notes = "An AliExpress seller won't give that letter. Beauty in KSA = local stock that is already listed."
+
+[[fact]]
+id = "sa.cosmetics.clearance_fault"
+market = "SA"
+claim = "KSA: missing GHAD listing is a named reason for cosmetic shipment rejection or delay"
+value = "rejection or delay"
+unit = "text"
+source_url = "https://www.sfda.gov.sa/sites/default/files/2025-04/FrequentIssuesRegardingShipmentsToSaudiArabiaClearanceE.pdf"
+source_type = "government"
+quote = "Not listing the products in GHAD system."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-12"
+
+[[fact]]
+id = "eg.commercial_register.required"
+market = "EG"
+claim = "Egypt: no trading in a commercial establishment without a commercial register entry"
+value = "required"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/12/Law-No.-34-of-1976.pdf"
+source_type = "secondary"
+quote = "No person may engage in commercial activity in a commercial establishment unless his name is registered"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12"
+notes = "Law 34/1976 art. 17. Fine is only EGP 10-100, but art. 19 adds a closure order. The law speaks of a physical establishment; no text naming online-only stores was found, so a home-run store is a grey area. PSPs may ask for the register anyway."
+
+[[fact]]
+id = "tr.import.temu_model"
+market = "TR"
+claim = "Turkey: Temu stopped direct parcels and came back by importing in bulk through its own local importer"
+value = "bulk import by a local importer"
+unit = "text"
+source_url = "https://tr.euronews.com/2026/02/12/temu-turkiyeye-dondu-gumruk-engelini-nasil-asti"
+source_type = "secondary"
+quote = "Yüzde 60 vergi yerine, ürün grubuna göre yüzde 5 ila yüzde 20 oranlar uygulanacak."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-12"
+notes = "Model to copy for TR: bulk import under a Turkish importer of record at normal tariff, then local fulfilment; not parcel dropshipping."
+
+[[fact]]
+id = "tr.return.shipping.no_carrier"
+market = "TR"
+claim = "Turkey: if the pre-contract notice names no return carrier, the buyer can't be charged any return cost"
+value = "seller pays"
+unit = "text"
+source_url = "https://www.alomaliye.com/2025/05/24/mesafeli-sozlesmeler-yonetmeliginde-degisiklik-24-05-2025/"
+source_type = "secondary"
+quote = "tüketiciden iade masrafına ilişkin herhangi bir bedel talep edilemez."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-24"
+notes = "Named carrier with no branch in the buyer's town: seller must collect at no extra charge."
+
+[[fact]]
+id = "tr.return.rules.effective"
+market = "TR"
+claim = "Turkey: date the 2025 distance-contract amendment (return shipping, exception (i) of art. 15 repealed) took effect"
+value = "2026-01-01"
+unit = "date"
+source_url = "https://www.alomaliye.com/2025/05/24/mesafeli-sozlesmeler-yonetmeliginde-degisiklik-24-05-2025/"
+source_type = "secondary"
+quote = "Bu Yönetmelik 1/1/2026 tarihinde yürürlüğe girer."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-24"
+notes = "Page does not say what exception (i) covered; budget for returns on every category including electronics."
 
 [[gap]]
-question = "نسبة رسوم الموبايلات المستوردة في مصر (عناوين الأخبار بتقول 38.5%)"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. اتقرت مقالتين الأهرام ومصراوي ومفيهمش نسبة. لسه: https://www.egypttelegraph.com/article/213838/ و https://al-ain.com/article/details-of-egypt-s-imposition-fees-imported-phones"
+question = "KSA: MISA registration fee in SAR and whether any current 'e-commerce' MISA category escapes the SAR 30m trading capital"
+tried = "MISA Investor Guide 13 (2026-09) sets fees at approval and lists only trading capital. The 2024 service manual was not read (shared fetch budget). Ask MISA in writing before paying an agent."
 
 [[gap]]
-question = "حد إعفاء الطرود الشخصية في مصر بالبريد أو الكوريير، وتعديل لائحة الجمارك بالقرار 548 لسنة 2025"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ملف PwC مابيذكرش الطرود الشخصية. لسه: https://www.dhl.com/discover/en-eg/logistics-advice/essential-guides/egypt-customs-explained--duties--clearance-and-the-documents"
+question = "Kuwait: duty-free value limit for personal parcels"
+tried = "Aramex KW and trade.gov read: 5% CIF, no threshold. Al-Rai articles 1725318 and 1730315 not read."
 
 [[gap]]
-question = "متطلبات السجل التجاري لمتجر أونلاين في مصر"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+question = "Qatar: official page for the QAR 1,000 individual parcel limit"
+tried = "Only the Aramex table shows 0% under QAR 1,000; no verbatim sentence, no customs-authority page read."
 
 [[gap]]
-question = "موافقات هيئة الدواء المصرية للكوزمتكس والمكملات"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+question = "UAE: does the AED 1,000 duty relief apply in all emirates"
+tried = "Dubai Customs notice 16/2026 read; PwC Q3 2026 reports it as UAE news. PwC file on Abu Dhabi customs decisions not read."
 
 [[gap]]
-question = "قانون حماية البيانات الشخصية المصري 151 لسنة 2020 ولائحته"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+question = "KSA SABER/SFDA: fees per certificate or listing in SAR, and whether single personal parcels need SABER"
+tried = "trade.gov says there is a fee but gives no amount; ZATCA e-store page and SFDA GHAD guide are silent."
 
 [[gap]]
-question = "ترخيص موثوق للإعلانات في السعودية: الرسوم والغرامات"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://www.okaz.com.sa/news/local/2212992 و https://almaal.org/mawthooq-license-saudi"
+question = "Egypt: de minimis value for personal postal or courier parcels"
+tried = "Customs law 207/2020 (Andersen translation) arts. 20 and 44 and the DHL Egypt guide read: no value-based exemption found. Executive regulations not read."
 
 [[gap]]
-question = "نظام حماية البيانات الشخصية السعودي PDPL: الغرامة والموافقة على التسويق"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://www.uqn.gov.sa/details?p=18347 و https://uqn.gov.sa/details?p=23595"
+question = "Egypt: explicit text on commercial register for online-only stores, and EDA cosmetics notification fee"
+tried = "Law 34/1976 speaks of a commercial establishment. EDA file asks for a fee receipt but gives no amount. No e-commerce-specific licence law was confirmed."
 
 [[gap]]
-question = "SABER/SASO و SFDA للمنتجات الداخلة السعودية"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+question = "Turkey: official duty treatment of a single foreign parcel after 2026-02-01 (flat 30/60% or normal tariff)"
+tried = "Trade Ministry says simplified declaration ended regardless of value; press still quotes 30/60%. The Official Gazette text was not read. HK30/HK60 codes of circular 2026/4 also remain unclear."
 
 [[gap]]
-question = "جمارك الخليج الموحدة 5% وحد الإعفاء de minimis لكل دولة"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+question = "Turkey: official (GIB) KDV list, and ready-made clothing and shoes by name"
+tried = "karekod.org gives 20% and textile 10%. ideasoft page failed; muhasebenews list is from 2018 and shows old rates."
 
 [[gap]]
-question = "معدل ضريبة الشركات 9% وحد 375,000 درهم في الإمارات"
-tried = "صفحة mof.gov.ae لضريبة الشركات اتقرت ومفيهاش النسبة ولا الحد"
-
-[[gap]]
-question = "رخصة التجارة الإلكترونية وحق الإرجاع في الإمارات"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
-
-[[gap]]
-question = "رسوم وغرامات تصريح المعلن في الإمارات"
-tried = "مقال Pinsent Masons اتقرى والأرقام رجعت معاد صياغتها مش حرفية، فما اتسجلتش"
-
-[[gap]]
-question = "نسب KDV في تركيا"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://taxsummaries.pwc.com/turkiye/corporate/other-taxes"
-
-[[gap]]
-question = "التسجيل في ETBİS وغراماته"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/elektronik-ticaret و https://ikas.com/tr/blog/2027-e-ticaret-cezalari"
-
-[[gap]]
-question = "حد إعفاء esnaf muaflığı للبيع أونلاين في تركيا 2026"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://www.alomaliye.com/2026/10/13/evlerde-uretilen-urunlerin-internetten-satisinda-esnaf-muafligi/"
-
-[[gap]]
-question = "هل استثناء الإلكترونيات من حق الرجوع في تركيا اتلغى، ومين بيدفع شحن المرتجع دلوقتي"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. نص Lexpera فيه علامة Mülga بعد البند ومادتين مختلفتين. لسه: https://www.alomaliye.com/2025/05/24/mesafeli-sozlesmeler-yonetmeliginde-degisiklik-24-05-2025/"
-
-[[gap]]
-question = "نسبة الجمارك على الطرود الفردية الداخلة تركيا بعد 1 فبراير 2026"
-tried = "بيان وزارة التجارة اتقرى ومفيهوش نسب"
-
-[[gap]]
-question = "كود HK30 و HK60 في التعميم التركي 2026/4 (22 يورو و30 كيلو): بيغطي إيه بالظبط"
-tried = "التعميم اتقرى بس معنى الكود مش واضح، فما اتسجلش كإعفاء"
-
-[[gap]]
-question = "VAT وقواعد الإرجاع في الكويت وقطر والبحرين وعُمان والمغرب والأردن"
-tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
-
+question = "Jordan and Morocco: general domestic VAT/GST registration rules and return rights; return rights in Kuwait, Qatar, Bahrain, Oman"
+tried = "Only import-side rates were read. Not searched further."

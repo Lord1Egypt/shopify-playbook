@@ -890,38 +890,6 @@ tried = "المتاح رقم شركة EasySell من غير عينة، وتقدي
 question = "نسبة المرتجعات ونصيب COD في المغرب وتركيا"
 tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات الجاهزة: consonews.ma/news/hightech-section5/e-commerce-marocain-jusqua-40-de-retours-dans-un-marche-encore-domine-par-le-paiement-a-la-livraison و iyzico.com/assets/uploads/pdf/iyzico_ecommerce_report_2025.pdf و ticaret.gov.tr"
 
-[[gap]]
-question = "نسبة المرتجعات أونلاين في أمريكا وأوروبا حسب الفئة"
-tried = "nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025 اترفض مرتين بسبب انتهاء رصيد WebFetch. ومعاه clickpost.ai/en-us/blog/most-returned-products-online وتقرير DHL eCommerce Trends 2026"
-
-[[gap]]
-question = "أسعار USPS Ground Advantage التجارية 2026"
-tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الجدول الرسمي: federalregister.gov/documents/full_text/html/2026/05/15/2026-09785.html، وإشعار أحدث: public-inspection.federalregister.gov/2026-23595.pdf"
-
-[[gap]]
-question = "أسعار Royal Mail Tracked 48 وDHL Paket"
-tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: royalmail.com/sending/uk/tracked-48 و royalmailtechnical.com Business_Price_Guide_May_2026_v1.pdf و dhl.de preise-national. فيه تعديل أسعار DHL من 1 يناير 2027 فاقرا بعد التاريخ ده"
-
-[[gap]]
-question = "رسوم Amazon FBA وMulti-Channel Fulfilment 2026 وزيادة يناير 2027"
-tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026 و amzprep.com/amazon-mcf-fees (اترفضت مرتين) و ppc.land عن زيادة 15 يناير 2027"
-
-[[gap]]
-question = "أسعار ShipBob أو أي 3PL في أمريكا وأوروبا (pick and pack وتخزين)"
-tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: shopify.com/blog/3pl-pricing و fulfill.com/3pl-pricing و eightx.co/blog/average-ecommerce-3pl-pick-pack-cost-by-order-size-2026"
-
-[[gap]]
-question = "سعر ومدة special line أو ePacket من الصين لأمريكا وأوروبا والخليج"
-tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: sendfromchina.com/NewsCenter/shipping-cost-china-to-usa-2026.html و nichedropshipping.com/shipping-solution و sino-shipping.com/air-freight-from-china/destinations/air-freight-from-china-to-middle-east"
-
-[[gap]]
-question = "سعر الحاوية الحالي (Freightos FBX) وسعر CBM من الصين"
-tried = "freightwaves.com/news/ocean-freight-rates-now-pointing-downward-after-november-rise اترفض بسبب انتهاء رصيد WebFetch. البديل: container-news.com/freightos-weekly-update-ocean-rates-tick-up-to-close-the-year-as-air-peak-fades"
-
-[[gap]]
-question = "سعر DHL وFedEx وأرامكس والبريد المصري للتصدير من مصر"
-tried = "ملف FedEx (fedex-rates-export-en-eg.pdf) رجع صفحة خطأ. DHL وأرامكس ماتفتحوش. البريد المصري: almaal.org بيقول المكتب هو اللي بيحدد السعر الدولي. المتاح UPS بس"
-
 [[fact]]
 id = "returns.online.rate.us"
 market = "US"
@@ -936,3 +904,1091 @@ confidence = "medium"
 page_date = "2026-11-20"
 notes = "منقول عن NRF في مقال عربي. صفحة NRF نفسها ماتقرتش بسبب انتهاء رصيد WebFetch. من غير تقسيم فئات"
 
+
+# --- Round 2: freight, lines, FBA
+[[fact]]
+id = "line.cn-us.epacket.first50g"
+market = "US"
+claim = "China Post ePacket to US, first 50 g"
+value = 2.21
+unit = "USD/parcel"
+source_url = "https://www.nextsmartship.com/?p=22977"
+source_type = "vendor"
+quote = "First 50g: $2.21 ... Additional weight: $5.88 per kg ... 7–15 business days"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-26"
+derived = "300 g parcel = 2.21 + 0.25 x 5.88 = 3.68 USD"
+notes = "Duty not included: US de minimis is suspended (us.deminimis.status)"
+
+[[fact]]
+id = "line.cn-us.ddp.economic.500g"
+market = "US"
+claim = "China to US dedicated line, duty prepaid, 0.5 kg parcel"
+value = 11.08
+unit = "USD/parcel"
+source_url = "https://www.nextsmartship.com/?p=22977"
+source_type = "vendor"
+quote = "Economic-US PRO | DDP | 13 Business Days (90% Delivered) | 8000 | 0.500 kg | $0.00 | $11.08 | $11.08"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-26"
+notes = "DDP parcel, volume divisor 8000. Best like-for-like number for post-de-minimis US dropshipping"
+
+[[fact]]
+id = "line.cn-us.ddp.expedited.500g"
+market = "US"
+claim = "China to US expedited dedicated line, duty prepaid, 0.5 kg parcel"
+value = 17.65
+unit = "USD/parcel"
+source_url = "https://www.nextsmartship.com/?p=22977"
+source_type = "vendor"
+quote = "Expedited-US-PRO | DDP | 7 Business Days (90% Delivered) | 8000 | 0.500 kg | $0.00 | $17.65 | $17.65"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-26"
+
+[[fact]]
+id = "fba.us.increase.2027.avg"
+market = "US"
+claim = "Average FBA fee rise from 15 January 2027"
+value = 0.19
+unit = "USD/unit"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "will rise by an average of $0.19 per unit sold from January 15, 2027."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "The average hides the small-standard rise, see fba.us.small-standard.10-50.increase.2027"
+
+[[fact]]
+id = "fba.us.small-standard.10-50.increase.2027"
+market = "US"
+claim = "FBA rise in 2027 for small standard items priced 10-50 USD"
+value = 0.4
+unit = "USD/unit"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "Small standard-size fees for products priced from $10 to $50 rise by $0.40 per unit on average."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "This is the size and price band of most dropship-style items"
+
+[[fact]]
+id = "fba.us.phone-case.under10.2027"
+market = "US"
+claim = "FBA fee for a phone case priced under 10 USD from 15 January 2027"
+value = 2.72
+unit = "USD/unit"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "from $2.49 to $2.72 per unit in Amazon's own example."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Fulfilment fee only; referral, storage, inbound and the 3.5% fuel surcharge are extra"
+
+[[fact]]
+id = "fba.us.iron.large-standard.2027"
+market = "US"
+claim = "FBA fee for a large standard clothes iron from 15 January 2027"
+value = 7.32
+unit = "USD/unit"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "Its fee rises from $7.13 to $7.32."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Before the 3.5% surcharge"
+
+[[fact]]
+id = "fba.us.storage.offpeak"
+market = "US"
+claim = "FBA monthly storage, January to September"
+value = 0.78
+unit = "USD/cubic foot/month"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "$0.78 per cubic foot a month from January to September in 2026 and $2.40 from October to December."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Peak months cost 2.40"
+
+[[fact]]
+id = "fba.us.surcharge.fuel"
+market = "US"
+claim = "FBA fuel and logistics surcharge on fulfilment fees"
+value = 3.5
+unit = "percent"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "The rate stays at 3.5%, but its scope grows."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "mcf.us.increase.2027"
+market = "US"
+claim = "Multi-Channel Fulfilment fee rise in 2027"
+value = 3.5
+unit = "percent"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "Fulfillment fees for standard-speed MCF and for Buy with Prime rise by an average of 3.5%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "fba.us.inbound-placement.standard.avg"
+market = "US"
+claim = "FBA inbound placement fee average, standard size"
+value = 0.27
+unit = "USD/unit"
+source_url = "https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/"
+source_type = "secondary"
+quote = "at an average of $0.27 per unit for standard-size products and $1.58 for large bulky items."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Average at launch in 2024; the article reports no change to the inbound card for 2027"
+
+
+# --- Round 2: Gulf freight, UK 3PL, DHL, returns, HTS base duty
+[[fact]]
+id = "freight.air.china-sa.kg.low"
+market = "SA"
+claim = "Air freight Guangzhou to Riyadh, low end"
+value = 4.5
+unit = "USD/kg"
+source_url = "https://www.dtfulogistics.com/ship/shipping-from-china-to-saudi-arabia/"
+source_type = "vendor"
+quote = "$4.50–$8.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06"
+notes = "High end 8.50. Freight only, no Saudi duty or VAT. Transit 2-8 days"
+
+[[fact]]
+id = "freight.air.china-sa.express.kg"
+market = "SA"
+claim = "Express air China to Saudi, low end"
+value = 9
+unit = "USD/kg"
+source_url = "https://www.dtfulogistics.com/ship/shipping-from-china-to-saudi-arabia/"
+source_type = "vendor"
+quote = "$9.00–$15.00 per kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06"
+notes = "High end 15"
+
+[[fact]]
+id = "freight.air.china-ae.kg.low"
+market = "AE"
+claim = "Standard air freight China to UAE, low end"
+value = 3.5
+unit = "USD/kg"
+source_url = "https://www.tonlexing.com/shipping-cost-from-china-to-uae/"
+source_type = "vendor"
+quote = "USD 3.5–7.5 per kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+notes = "High end 7.5; 2-7 days"
+
+[[fact]]
+id = "freight.express.china-ae.kg"
+market = "AE"
+claim = "Express China to UAE"
+value = 6.78
+unit = "USD/kg"
+source_url = "https://www.tonlexing.com/shipping-cost-from-china-to-uae/"
+source_type = "vendor"
+quote = "around USD 6.78 per kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+notes = "Same page gives a 6-10 range; 2-5 days"
+
+[[fact]]
+id = "freight.sea.china-ae.lcl.cbm"
+market = "AE"
+claim = "Sea LCL China to UAE per CBM"
+value = 57
+unit = "USD/CBM"
+source_url = "https://www.tonlexing.com/shipping-cost-from-china-to-uae/"
+source_type = "vendor"
+quote = "LCL sea freight can be around USD 57 per CBM."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+notes = "Range 30-60; 20-30 days; destination charges extra"
+
+[[fact]]
+id = "freight.sea.china-ae.40hq"
+market = "AE"
+claim = "40HQ container China to UAE, low end"
+value = 3750
+unit = "USD/container"
+source_url = "https://www.tonlexing.com/shipping-cost-from-china-to-uae/"
+source_type = "vendor"
+quote = "$3,750 - $5,250"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-30"
+
+[[fact]]
+id = "3pl.uk.farfill.order"
+market = "GB"
+claim = "UK 3PL Farfill, pick and pack per order"
+value = 1
+unit = "GBP/order"
+source_url = "https://farfill.helpscoutdocs.com/article/9-pricing-uk"
+source_type = "vendor"
+quote = "We charge £1 per order, whilst charging £0.2 per unit in the order."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Ex VAT, postage excluded, page undated"
+
+[[fact]]
+id = "3pl.uk.farfill.unit"
+market = "GB"
+claim = "UK 3PL Farfill, pick per unit"
+value = 0.2
+unit = "GBP/unit"
+source_url = "https://farfill.helpscoutdocs.com/article/9-pricing-uk"
+source_type = "vendor"
+quote = "We charge £1 per order, whilst charging £0.2 per unit in the order."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same 0.20 charged again on receiving"
+
+[[fact]]
+id = "3pl.uk.farfill.storage"
+market = "GB"
+claim = "UK 3PL Farfill, pallet storage"
+value = 3.5
+unit = "GBP/pallet/week"
+source_url = "https://farfill.helpscoutdocs.com/article/9-pricing-uk"
+source_type = "vendor"
+quote = "Our storage starts at £3.50 a pallet, per week."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "3pl.uk.farfill.return"
+market = "GB"
+claim = "UK 3PL Farfill, return handling per order"
+value = 1
+unit = "GBP/order"
+source_url = "https://farfill.helpscoutdocs.com/article/9-pricing-uk"
+source_type = "vendor"
+quote = "We charge £1 for the order to be processed, whilst charging £0.2 for each unit."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "dhl.kleinpaket.de"
+market = "DE"
+claim = "DHL Kleinpaket business price up to 1 kg inside Germany"
+value = 3.39
+unit = "EUR/parcel"
+source_url = "https://www.dhl.de/dam/jcr:4327b8ff-926a-4aa1-a1b1-2ef3280d58d1/dhl-kleinpaket-ratecard-1000-de-012025.pdf"
+source_type = "official"
+quote = "3,39 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "Max 1 kg and 35.3 x 25 x 8 cm. Ex VAT, no pickup, energy surcharge on top"
+
+[[fact]]
+id = "dhl.kleinpaket.peak.de"
+market = "DE"
+claim = "DHL Kleinpaket peak surcharge November-December"
+value = 0.19
+unit = "EUR/parcel"
+source_url = "https://www.dhl.de/dam/jcr:4327b8ff-926a-4aa1-a1b1-2ef3280d58d1/dhl-kleinpaket-ratecard-1000-de-012025.pdf"
+source_type = "official"
+quote = "0,19 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "A further 0.50 EUR on DHL's peak-in-peak dates"
+
+[[fact]]
+id = "dhl.kleinpaket.toll.2027.de"
+market = "DE"
+claim = "DHL Kleinpaket toll and CO2 surcharge from 1 January 2027"
+value = 0.1
+unit = "EUR/parcel"
+source_url = "https://www.dhl.de/dam/jcr:4327b8ff-926a-4aa1-a1b1-2ef3280d58d1/dhl-kleinpaket-ratecard-1000-de-012025.pdf"
+source_type = "official"
+quote = "0,10 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "dhl.kleinpaket.return.de"
+market = "DE"
+claim = "DHL Kleinpaket return fee"
+value = 2.5
+unit = "EUR/parcel"
+source_url = "https://www.dhl.de/dam/jcr:4327b8ff-926a-4aa1-a1b1-2ef3280d58d1/dhl-kleinpaket-ratecard-1000-de-012025.pdf"
+source_type = "official"
+quote = "2,50 €"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "returns.apparel.us"
+market = "US"
+claim = "Online return rate, apparel, US"
+value = 31.18
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "US: 31.18%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "returns.apparel.de"
+market = "DE"
+claim = "Online return rate, apparel, Germany"
+value = 23.75
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "Germany: 23.75%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+notes = "ECDB figure; German studies counting parcels report higher shares for fashion"
+
+[[fact]]
+id = "returns.apparel.uk"
+market = "GB"
+claim = "Online return rate, apparel, UK"
+value = 23.77
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "UK: 23.77%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "returns.electronics.global"
+market = "global"
+claim = "Online return rate, electronics"
+value = 9.04
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "Electronics: 9.04%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "returns.home.global"
+market = "global"
+claim = "Online return rate, furniture and homeware"
+value = 5.18
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "Furniture & Homeware: 5.18%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "returns.care.global"
+market = "global"
+claim = "Online return rate, care products"
+value = 5.57
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "Care Products: 5.57%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "returns.hobby.global"
+market = "global"
+claim = "Online return rate, hobby and leisure (toys, sport)"
+value = 4.51
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "Hobby & Leisure: 4.51%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "returns.footwear.global"
+market = "global"
+claim = "Online return rate, footwear"
+value = 16.0
+unit = "percent"
+source_url = "https://ecdb.com/blog/e-commerce-return-rate-by-category/5252"
+source_type = "benchmark"
+quote = "Footwear: 16.0%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-04"
+
+[[fact]]
+id = "dhl.express.eg-sa.1kg"
+market = "EG"
+claim = "DHL Express export Egypt to Saudi, 1 kg, list price"
+value = 77.18
+unit = "USD/shipment"
+source_url = "https://almaal.org/dhl-shipping-cost-egypt-saudi"
+source_type = "secondary"
+quote = "77.18"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-26"
+notes = "Zone 1 non-document list rate, before surcharges and VAT. 0.5 kg is 59.88. Kills single-parcel export of anything under about 150 USD without an account discount"
+
+[[fact]]
+id = "dhl.express.eg-sa.10kg"
+market = "EG"
+claim = "DHL Express export Egypt to Saudi, 10 kg, list price"
+value = 332.73
+unit = "USD/shipment"
+source_url = "https://almaal.org/dhl-shipping-cost-egypt-saudi"
+source_type = "secondary"
+quote = "332.73"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-26"
+notes = "33 USD/kg against 77 at 1 kg: consolidate"
+
+[[fact]]
+id = "us.hts.plastic-household.3924"
+market = "US"
+claim = "US base duty, plastic kitchen and household articles (3924.10.40, 3924.90.56)"
+value = 3.4
+unit = "percent"
+source_url = "https://www.htshub.com/us-hs/head/3924"
+source_type = "secondary"
+quote = "3924.10.40.00 ... Other ... 3.4%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-10"
+notes = "Mirror of the HTS, not usitc.gov. For China goods add the stack in us.tariff.china.s301_* (law_west)"
+
+[[fact]]
+id = "us.hts.cotton-tshirt.6109-10"
+market = "US"
+claim = "US base duty, cotton T-shirts"
+value = 16.5
+unit = "percent"
+source_url = "https://www.htshub.com/us-hs/head/6109"
+source_type = "secondary"
+quote = "6109.10.00 ... Of cotton ... 16.5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "Before Section 301 for China or Egypt"
+
+[[fact]]
+id = "us.hts.synthetic-tshirt.6109-90-10"
+market = "US"
+claim = "US base duty, man-made fibre T-shirts"
+value = 32
+unit = "percent"
+source_url = "https://www.htshub.com/us-hs/head/6109"
+source_type = "secondary"
+quote = "6109.90.10 ... Of man-made fibers ... 32%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "Twice cotton: check fibre content before ordering sportswear"
+
+
+# --- Round 2: USPS, Royal Mail, US 3PL, Amazon MCF
+[[fact]]
+id = "usps.ga.commercial.under1lb.zone1"
+market = "US"
+claim = "USPS Ground Advantage commercial, any weight under 1 lb, zone 1"
+value = 6.93
+unit = "USD/parcel"
+source_url = "https://pe.usps.com/resources/PriceChange/July%202026%20Price%20Change%20-%20Notice123%20PDF%20-%207.10.26.pdf"
+source_type = "official"
+quote = "4 oz $6.93 $6.94 $7.30 $7.46 $7.69 $7.86 $8.07 $8.40 $8.40"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-10"
+notes = "July 2026 Notice 123, commercial. From 17 January 2027 add usps.ga.commercial.increase.2027-01 and usps.fuel-surcharge.2027. 4 oz, 8 oz and 15.999 oz now cost the same: a 100 g item pays the 450 g price"
+
+[[fact]]
+id = "usps.ga.commercial.under1lb.zone5"
+market = "US"
+claim = "USPS Ground Advantage commercial, any weight under 1 lb, zone 5"
+value = 7.69
+unit = "USD/parcel"
+source_url = "https://pe.usps.com/resources/PriceChange/July%202026%20Price%20Change%20-%20Notice123%20PDF%20-%207.10.26.pdf"
+source_type = "official"
+quote = "4 oz $6.93 $6.94 $7.30 $7.46 $7.69 $7.86 $8.07 $8.40 $8.40"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-10"
+notes = "July 2026 Notice 123, commercial. From 17 January 2027 add usps.ga.commercial.increase.2027-01 and usps.fuel-surcharge.2027"
+
+[[fact]]
+id = "usps.ga.commercial.under1lb.zone8"
+market = "US"
+claim = "USPS Ground Advantage commercial, any weight under 1 lb, zone 8"
+value = 8.4
+unit = "USD/parcel"
+source_url = "https://pe.usps.com/resources/PriceChange/July%202026%20Price%20Change%20-%20Notice123%20PDF%20-%207.10.26.pdf"
+source_type = "official"
+quote = "4 oz $6.93 $6.94 $7.30 $7.46 $7.69 $7.86 $8.07 $8.40 $8.40"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-10"
+notes = "July 2026 Notice 123, commercial. From 17 January 2027 add usps.ga.commercial.increase.2027-01 and usps.fuel-surcharge.2027"
+
+[[fact]]
+id = "usps.ga.commercial.1lb.zone5"
+market = "US"
+claim = "USPS Ground Advantage commercial, 1 lb, zone 5"
+value = 8.74
+unit = "USD/parcel"
+source_url = "https://pe.usps.com/resources/PriceChange/July%202026%20Price%20Change%20-%20Notice123%20PDF%20-%207.10.26.pdf"
+source_type = "official"
+quote = "1 7.61 7.68 8.00 8.15 8.74 9.63 9.98 10.67 10.67"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-10"
+notes = "July 2026 Notice 123, commercial. From 17 January 2027 add usps.ga.commercial.increase.2027-01 and usps.fuel-surcharge.2027"
+
+[[fact]]
+id = "usps.ga.commercial.2lb.zone5"
+market = "US"
+claim = "USPS Ground Advantage commercial, 2 lb, zone 5"
+value = 9.95
+unit = "USD/parcel"
+source_url = "https://pe.usps.com/resources/PriceChange/July%202026%20Price%20Change%20-%20Notice123%20PDF%20-%207.10.26.pdf"
+source_type = "official"
+quote = "2 7.99 8.08 8.26 8.51 9.95 11.58 12.00 12.87 12.87"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-10"
+notes = "July 2026 Notice 123, commercial. From 17 January 2027 add usps.ga.commercial.increase.2027-01 and usps.fuel-surcharge.2027"
+
+[[fact]]
+id = "usps.ga.commercial.3lb.zone5"
+market = "US"
+claim = "USPS Ground Advantage commercial, 3 lb, zone 5"
+value = 11.57
+unit = "USD/parcel"
+source_url = "https://pe.usps.com/resources/PriceChange/July%202026%20Price%20Change%20-%20Notice123%20PDF%20-%207.10.26.pdf"
+source_type = "official"
+quote = "3 8.64 8.66 9.14 9.67 11.57 13.59 14.36 15.75 15.75"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-10"
+notes = "July 2026 Notice 123, commercial. From 17 January 2027 add usps.ga.commercial.increase.2027-01 and usps.fuel-surcharge.2027"
+
+[[fact]]
+id = "royalmail.rm48.parcel.1kg"
+market = "GB"
+claim = "Royal Mail 48 account price, parcel up to 1 kg"
+value = 3.75
+unit = "GBP/parcel"
+source_url = "https://www.royalmailtechnical.com/rmt_docs/Rate_Cards_May_2026/Business_Price_Guide_May_2026_v1.pdf"
+source_type = "official"
+quote = "1kg 3.75 8.75"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-13"
+notes = "Ex VAT, needs over 1,000 parcels a year. This is Royal Mail 48, not Tracked 48: no Tracked 48 price is in the guide"
+
+[[fact]]
+id = "royalmail.rm48.parcel.2kg"
+market = "GB"
+claim = "Royal Mail 48 account price, parcel up to 2 kg"
+value = 4.15
+unit = "GBP/parcel"
+source_url = "https://www.royalmailtechnical.com/rmt_docs/Rate_Cards_May_2026/Business_Price_Guide_May_2026_v1.pdf"
+source_type = "official"
+quote = "2kg 4.15 9.15"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-13"
+notes = "Ex VAT"
+
+[[fact]]
+id = "royalmail.rm48.largeletter.250g"
+market = "GB"
+claim = "Royal Mail 48 account price, large letter 101-750 g"
+value = 1.75
+unit = "GBP/item"
+source_url = "https://www.royalmailtechnical.com/rmt_docs/Rate_Cards_May_2026/Business_Price_Guide_May_2026_v1.pdf"
+source_type = "official"
+quote = "250g 1.75 3.25"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-13"
+notes = "Ex VAT. Flat items that fit the large letter format save 2 GBP against a parcel"
+
+[[fact]]
+id = "3pl.us.pickpack.first-item"
+market = "US"
+claim = "Average 3PL pick and pack for a one-item DTC order"
+value = 3.21
+unit = "USD/order"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "pick and pack averaged $3.21 for a one-item direct-to-consumer order"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "Survey of 500 US and Canadian 3PLs. Postage extra"
+
+[[fact]]
+id = "3pl.us.pickpack.extra-item"
+market = "US"
+claim = "Average 3PL fee per additional item"
+value = 0.48
+unit = "USD/unit"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "$0.48 for each additional item."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+
+[[fact]]
+id = "3pl.us.storage.pallet"
+market = "US"
+claim = "Average 3PL pallet storage"
+value = 19.37
+unit = "USD/pallet/month"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "monthly storage averaged $19.37 per pallet, $3.03 per bin."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+
+[[fact]]
+id = "3pl.us.storage.bin"
+market = "US"
+claim = "Average 3PL bin storage"
+value = 3.03
+unit = "USD/bin/month"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "monthly storage averaged $19.37 per pallet, $3.03 per bin."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+
+[[fact]]
+id = "3pl.us.receiving.pallet"
+market = "US"
+claim = "Average 3PL receiving fee"
+value = 8.75
+unit = "USD/pallet"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "Receiving averaged $8.75 per pallet."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+
+[[fact]]
+id = "3pl.us.return.single"
+market = "US"
+claim = "Average 3PL fee to process a single-item return"
+value = 3.56
+unit = "USD/return"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "processing a single-item return averaged $3.56."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+
+[[fact]]
+id = "3pl.us.minimum.monthly"
+market = "US"
+claim = "Average 3PL monthly minimum, where one applies"
+value = 752.08
+unit = "USD/month"
+source_url = "https://fulfill.com/3pl-pricing"
+source_type = "benchmark"
+quote = "Among providers that specified a monthly minimum, the average was $752.08."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "At 3.21 an order that is about 230 orders a month before the minimum stops biting"
+
+[[fact]]
+id = "mcf.de.light-envelope.standard"
+market = "DE"
+claim = "Amazon Multi-Channel Fulfilment Germany, light envelope, 2-3 days"
+value = 4.35
+unit = "EUR/unit"
+source_url = "https://supplychain.amazon.de/en/pricing"
+source_type = "official"
+quote = "€4.35"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One unit, 20 g example. Pick, pack and delivery included"
+
+[[fact]]
+id = "mcf.de.large-envelope.standard"
+market = "DE"
+claim = "Amazon Multi-Channel Fulfilment Germany, large envelope, 2-3 days"
+value = 5.3
+unit = "EUR/unit"
+source_url = "https://supplychain.amazon.de/en/pricing"
+source_type = "official"
+quote = "€5.30"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One unit, 120 g example"
+
+[[fact]]
+id = "mcf.de.small-parcel.standard"
+market = "DE"
+claim = "Amazon Multi-Channel Fulfilment Germany, small parcel, 2-3 days"
+value = 6.5
+unit = "EUR/unit"
+source_url = "https://supplychain.amazon.de/en/pricing"
+source_type = "official"
+quote = "€6.50"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One unit, 367 g headphones example. Expedited 7.85"
+
+[[fact]]
+id = "mcf.uk.light-envelope.standard"
+market = "GB"
+claim = "Amazon Multi-Channel Fulfilment UK, light envelope, 2-3 days"
+value = 3.27
+unit = "GBP/unit"
+source_url = "https://supplychain.amazon.co.uk/pricing"
+source_type = "official"
+quote = "£ 3.27"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Page table reads scrambled; price matched to size by ascending order"
+
+[[fact]]
+id = "mcf.uk.large-envelope.standard"
+market = "GB"
+claim = "Amazon Multi-Channel Fulfilment UK, large envelope, 2-3 days"
+value = 3.6
+unit = "GBP/unit"
+source_url = "https://supplychain.amazon.co.uk/pricing"
+source_type = "official"
+quote = "£ 3.60"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Matched by ascending order; 3.60 may be the light-envelope expedited price"
+
+[[fact]]
+id = "mcf.uk.small-parcel.standard"
+market = "GB"
+claim = "Amazon Multi-Channel Fulfilment UK, small parcel, 2-3 days"
+value = 4.39
+unit = "GBP/unit"
+source_url = "https://supplychain.amazon.co.uk/pricing"
+source_type = "official"
+quote = "£ 4.39"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Matched by ascending order"
+
+
+# --- Round 2: parcel lines, USPS 2027, base duty, returns, Egypt export
+[[fact]]
+id = "line.cn-us.hybrid.kg"
+market = "US"
+claim = "China to US and Canada hybrid parcel line, low end per kg"
+value = 5
+unit = "USD/kg"
+source_url = "https://www.sino-shipping.com/ecommerce-amazon-fba-china/small-parcel/ecommerce-parcel-rates-comparison/"
+source_type = "vendor"
+quote = "US & Canada | $8-$12 | $30 | $5-$7 | $3-$5 | 3-20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "Columns: express per kg, express minimum, hybrid per kg, postal per kg, days. Hybrid high end 7. Not stated whether duty is included; written before the July 2026 US postal rule"
+
+[[fact]]
+id = "line.cn-eu.hybrid.kg"
+market = "EU"
+claim = "China to UK, Germany, France hybrid parcel line, low end per kg"
+value = 5
+unit = "USD/kg"
+source_url = "https://www.sino-shipping.com/ecommerce-amazon-fba-china/small-parcel/ecommerce-parcel-rates-comparison/"
+source_type = "vendor"
+quote = "UK, Germany, France | $9-$12 | $35 | $5-$8 | $3-$5 | 3-20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "High end 8. EU per-item customs charges (eu.customs.per_item_total) and VAT come on top"
+
+[[fact]]
+id = "line.cn-uk.yunexpress.kg"
+market = "GB"
+claim = "YunExpress China to London, per kg in a worked example"
+value = 6
+unit = "USD/kg"
+source_url = "https://www.sino-shipping.com/ecommerce-amazon-fba-china/small-parcel/ecommerce-parcel-rates-comparison/"
+source_type = "vendor"
+quote = "$6 × 2"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+derived = "12 USD / 2 kg"
+notes = "2 kg parcel = 12 USD against a 35 USD minimum on DHL"
+
+[[fact]]
+id = "usps.ga.commercial.increase.2027-01"
+market = "US"
+claim = "USPS Ground Advantage commercial price rise from 17 January 2027"
+value = 5.9
+unit = "percent"
+source_url = "https://public-inspection.federalregister.gov/2026-23595.pdf"
+source_type = "government"
+quote = "USPS Ground Advantage - Commercial prices will increase 5.9 percent."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Apply to usps.ga.commercial.* (July 2026 table)"
+
+[[fact]]
+id = "usps.fuel-surcharge.2027"
+market = "US"
+claim = "USPS fuel surcharge on Ground Advantage and Priority, retail and commercial, initial rate"
+value = 11
+unit = "percent"
+source_url = "https://public-inspection.federalregister.gov/2026-23595.pdf"
+source_type = "government"
+quote = "In its initial phase, the Fuel Surcharge will be set at 11 percent across applicable products"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On base postage, returns included, rate can move. With the 5.9% rise, under 1 lb zone 5 goes from 7.69 to about 9.04 USD (+17.5%). Rule effective 17 January 2027"
+
+[[fact]]
+id = "us.hts.toys.9503"
+market = "US"
+claim = "US base duty, toys, dolls, plush"
+value = 0
+unit = "percent"
+source_url = "https://www.htshub.com/us-hs/head/9503"
+source_type = "secondary"
+quote = "Tricycles, scooters, pedal cars and similar wheeled toys; dollsʼ carriages; dolls, other toys ... Free"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+derived = "Free = 0"
+notes = "Base rate only; the China additional-duty column is blank on this mirror, which does not mean none applies. Add us.tariff.china.*"
+
+[[fact]]
+id = "us.hts.earphones.8518-30"
+market = "US"
+claim = "US base duty, headphones and earphones"
+value = 0
+unit = "percent"
+source_url = "https://www.htshub.com/us-hs/head/8518"
+source_type = "secondary"
+quote = "8518.30.20.00 ... Other ... Free"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+derived = "Free = 0"
+notes = "Base rate only; add us.tariff.china.*"
+
+[[fact]]
+id = "us.hts.loudspeakers.8518-22"
+market = "US"
+claim = "US base duty, multiple loudspeakers in one enclosure"
+value = 0
+unit = "percent"
+source_url = "https://www.htshub.com/us-hs/head/8518"
+source_type = "secondary"
+quote = "Multiple loudspeakers, mounted in the same enclosure ... Free"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+derived = "Free = 0"
+notes = "Base rate only; add us.tariff.china.*"
+
+[[fact]]
+id = "returns.fashion.merchants-over-20.de"
+market = "DE"
+claim = "Share of German fashion merchants with a return rate above 20%"
+value = 67.8
+unit = "percent of merchants"
+source_url = "https://retail-news.de/ehi-retourenmanagement-2026-fashion-kosten/"
+source_type = "secondary"
+quote = "67,8 Prozent der Fashion-Händler melden Retourenquoten von mehr als 20 Prozent, nach 65,3 Prozent im Vorjahr."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-30"
+notes = "EHI study. A share of merchants, not a return rate"
+
+[[fact]]
+id = "returns.electronics.merchants-under-10.de"
+market = "DE"
+claim = "Share of German consumer-electronics merchants with a return rate of at most 10%"
+value = 94.5
+unit = "percent of merchants"
+source_url = "https://retail-news.de/ehi-retourenmanagement-2026-fashion-kosten/"
+source_type = "secondary"
+quote = "Dort stieg der Anteil der Händler mit höchstens zehn Prozent Retourenquote von 85,7 auf 94,5 Prozent."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-30"
+notes = "EHI study"
+
+[[fact]]
+id = "transit.eg-gulf.land.days"
+market = "EG"
+claim = "Egypt to Saudi and Gulf by land"
+value = "5-12"
+unit = "days"
+source_url = "https://holool2030.com/shipping-egypt-saudi-gulf-sudan-2026/"
+source_type = "vendor"
+quote = "5 – 12 يوم"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10-18"
+notes = "General estimate, no price published. Sea 10-25, air 2-7"
+
+[[gap]]
+question = "Royal Mail Tracked 48 price"
+tried = "royalmail.com/prices2026 names the service but links to PDFs without figures; the May 2026 business guide prices Royal Mail 48 only (royalmail.rm48.*). Next: the October 2026 online price guide PDF"
+
+[[gap]]
+question = "DHL Paket (2 kg and up) business price"
+tried = "dhl.de Kleinpaket card read (up to 1 kg). The Paket price list was not opened"
+
+[[gap]]
+question = "Amazon US Multi-Channel Fulfilment price per unit and the full 2027 FBA card"
+tried = "supplychain.amazon.com/pricing gives structure only and points to a rate card behind login; ppc.land gives examples and averages. UK and Germany MCF prices were read"
+
+[[gap]]
+question = "Parcel line price per kg from China to UAE and Saudi with duty prepaid"
+tried = "sino-shipping parcel table has no Gulf row; dtfulogistics and tonlexing give air cargo only; ddpchain.com/uae was refused once by the fetch budget and not retried"
+
+[[gap]]
+question = "Sea LCL price per CBM from China to US, EU, Egypt"
+tried = "only UAE read (57 USD/CBM). The Saudi page shows 9-16 USD/CBM, implausibly low next to it, so not recorded. For US and EU derive from the FEU spot rates"
+
+[[gap]]
+question = "US duty from the official usitc.gov schedule, and which China Section 301 list each code is on"
+tried = "hts.usitc.gov search page returned metadata only; base rates come from the htshub.com mirror, whose China column is blank"
+
+[[gap]]
+question = "Egypt export prices: Egypt Post, Aramex, FedEx, consolidators per kg by land, sea, air"
+tried = "almaal.org says no 2026 international Egypt Post table is public and the counter sets the price; holool2030.com gives days but no price; DHL list price to Saudi came through almaal.org only. Get written quotes"
+
+
+# --- Round 2: Freightos index, December 2026
+[[fact]]
+id = "freight.sea.china-uswc.feu"
+market = "US"
+claim = "Spot 40ft container Asia to US West Coast"
+value = 7100
+unit = "USD/FEU"
+source_url = "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/"
+source_type = "official"
+quote = "Prices to the West Coast dipped 7% last week to about $7,500/FEU and are down to $7,100/FEU"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-01"
+notes = "Freightos Baltic Index, port to port. Swings fast: the same index a year earlier (update of 30 December 2025) read 2,145. At about 60 CBM usable = 118 USD/CBM before LCL margin, trucking, brokerage. Reread before any order"
+
+[[fact]]
+id = "freight.sea.china-usec.feu"
+market = "US"
+claim = "Spot 40ft container Asia to US East Coast"
+value = 9000
+unit = "USD/FEU"
+source_url = "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/"
+source_type = "official"
+quote = "East Coast rates fell 8% to about $9,000/FEU, also back to August levels."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-01"
+notes = "Freightos Baltic Index, port to port. Swings fast: the same index a year earlier (update of 30 December 2025) read 3,364"
+
+[[fact]]
+id = "freight.sea.asia-neurope.feu"
+market = "EU"
+claim = "Spot 40ft container Asia to North Europe"
+value = 3522
+unit = "USD/FEU"
+source_url = "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/"
+source_type = "official"
+quote = "Asia – N. Europe rates, which had been about level in November increased 8% last week to $3,522/FEU."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-01"
+notes = "Freightos Baltic Index, port to port. Swings fast: the same index a year earlier (update of 30 December 2025) read 2,742. Carriers announced rises of 1,000-1,500 for early or mid-December"
+
+[[fact]]
+id = "freight.sea.asia-med.feu"
+market = "EU"
+claim = "Spot 40ft container Asia to Mediterranean"
+value = 5800
+unit = "USD/FEU"
+source_url = "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/"
+source_type = "official"
+quote = "Asia – Mediterranean prices have climbed 28% since mid-November with daily rates now approaching $5,800/FEU"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-01"
+notes = "Freightos Baltic Index, port to port. Swings fast: the same index a year earlier (update of 30 December 2025) read 4,000. Closest published lane for Egypt and Turkey"
+
+[[fact]]
+id = "freight.air.china-us.kg"
+market = "US"
+claim = "Air cargo spot China to US"
+value = 10.75
+unit = "USD/kg"
+source_url = "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/"
+source_type = "official"
+quote = "China – US prices surged to $10.75/kg last week, a level about double early October's, and the highest since May 2022."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-01"
+notes = "Freightos Air Index, airport to airport, peak-season spike ahead of new tariffs. A year earlier (30 December 2025) 6.25. For planning use a 5.4-10.75 range"
+
+[[fact]]
+id = "freight.air.china-europe.kg"
+market = "EU"
+claim = "Air cargo spot China to Europe"
+value = 5.4
+unit = "USD/kg"
+source_url = "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/"
+source_type = "official"
+quote = "China -Europe rates of $5.40/kg have increased more than 40% in this span as well"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-01"
+notes = "Freightos Air Index. A year earlier (30 December 2025) 3.52. Half the US lane"
