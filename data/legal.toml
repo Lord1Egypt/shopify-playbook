@@ -169,6 +169,12 @@ who = "importers, own brands, makers outside the EU"
 when = "before the first import"
 facts = ["eu.product_liability.new_start", "eu.product_liability.who_pays", "de.insurance.product_liability.not_mandatory", "de.insurance.product_liability.price_import", "amazon.de.insurance.threshold"]
 
+[[legal.DE]]
+duty = "Goods made of wood (kitchen goods of heading 4419 included), rubber, leather, coffee or cocoa: the EU deforestation rule, which takes over from the timber rule, wants the importer to file a due diligence statement with the place of harvest [K]. Start as last known, moved twice: 30 December 2026 for large and medium firms, 30 June 2027 for micro and small ones [K]. No fact here holds it: read the date and the list of customs codes on the Commission's page before the first order, and ask the maker now for species, country and plot of the wood"
+who = "importer of the goods; a seller behind it keeps the reference number"
+when = "before_order"
+facts = []
+
 [[legal.FR]]
 duty = "Register the business and tell the tax office: micro-entreprise (sole trader, activity purchase and resale) at the online desk of INPI, free, from one month before to 15 days after the start. Do it before the first sale, payment providers ask for the SIRET number [L]. Up to 85,000 EUR of goods a year no VAT: write 'TVA non applicable, art. 293 B du CGI' on invoices [L]; you then cannot take back VAT on stock and ads, so with dear stock choose normal VAT. Send every online buyer an invoice with the order mail. Before 2027-09-01 move to invoicing software that reports sales to private persons"
 who = "sellers based in France"
@@ -976,6 +982,12 @@ duty = "Product liability insurance: no law forces a trader to have it, but from
 who = "importers, own brands, makers outside the EU"
 when = "before the first import"
 facts = ["eu.product_liability.new_start", "eu.product_liability.who_pays", "de.insurance.product_liability.not_mandatory", "de.insurance.product_liability.price_import", "amazon.de.insurance.threshold"]
+
+[[legal.PL]]
+duty = "Goods made of wood (kitchen goods of heading 4419 included), rubber, leather, coffee or cocoa: the EU deforestation rule, which takes over from the timber rule, wants the importer to file a due diligence statement with the place of harvest [K]. Start as last known, moved twice: 30 December 2026 for large and medium firms, 30 June 2027 for micro and small ones [K]. No fact here holds it: read the date and the list of customs codes on the Commission's page before the first order, and ask the maker now for species, country and plot of the wood"
+who = "importer of the goods; a seller behind it keeps the reference number"
+when = "before_order"
+facts = []
 
 [[legal.KW]]
 duty = "Register with the Ministry of Commerce and Industry before selling online (Decree-Law 10/2026). Start date is disputed: treat it as in force"
@@ -1975,8 +1987,8 @@ when = "before_site"
 facts = ["eu.odr.platform_closed"]
 
 [[legal.EU]]
-duty = "Goods made of wood, rubber, leather, coffee or cocoa: EU timber and deforestation rules can ask for proof of origin [L]. Ask the maker for the reference number and read the start date for small firms on the Commission's page"
-who = "sellers of such goods"
+duty = "Goods made of wood (kitchen goods of heading 4419 included), rubber, leather, coffee or cocoa: the EU deforestation rule, which takes over from the timber rule, wants the importer to file a due diligence statement with the place of harvest [K]. Start as last known, moved twice: 30 December 2026 for large and medium firms, 30 June 2027 for micro and small ones [K]. No fact here holds it: read the date and the list of customs codes on the Commission's page before the first order, and ask the maker now for species, country and plot of the wood"
+who = "importer of the goods; a seller behind it keeps the reference number"
 when = "before_order"
 facts = []
 

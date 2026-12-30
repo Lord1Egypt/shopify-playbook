@@ -230,6 +230,17 @@ class Cli(unittest.TestCase):
         self.assertTrue(all("goods_share" not in r for r in de[len(known):]))
         self.assertEqual({r["subkind"] for r in search.suppliers(kind="pod")}, {"pod"})
 
+    def test_a_country_closed_to_parcels_lists_its_own_suppliers(self):
+        """`suppliers --into EG` put parcel agents from China first and the two cards that work there between posters and US liquidation."""
+        for into, first in (("EG", {"sup.taager", "sup.cairo-wholesale"}), ("TR", {"sup.ews-xml", "sup.merter-laleli"})):
+            home, parcels, lots = search.closed_to_parcels(into, search.suppliers(into))
+            self.assertLessEqual(first, {r["id"] for r in home})
+            self.assertTrue(all(into in r["ships_from"] for r in home))
+            self.assertLessEqual({"sup.cj", "sup.brandsgateway", "sup.syncee"}, {r["id"] for r in parcels})
+            self.assertIn("sup.alibaba", {r["id"] for r in lots})
+        de = search.suppliers("DE")
+        self.assertEqual(search.closed_to_parcels("DE", de), (de, [], []))
+
     def test_fix_quotes(self):
         from unittest import mock
         from playbook import quotes

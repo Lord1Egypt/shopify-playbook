@@ -146,6 +146,19 @@ def dealer_recipe(market: str) -> str:
             f"Then `supplier.dealer_application.{lang if lang in letters else 'en'}` to ten of them. A yes needs a price list, single orders shipped from their own warehouse, and EANs")
 
 
+LOT_KINDS = {"china_marketplace", "wholesaler_market", "liquidation"}      # sell a lot to a shop; the others send single parcels to its buyers
+
+
+def closed_to_parcels(market: str, found: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Where parcels from abroad are closed (china_parcel = "blocked"): cards with stock in the country, cards that send parcels from outside and so fall away, cards for a lot that has to be imported."""
+    from . import scenario
+    if scenario.tables()["markets"].get(market, {}).get("china_parcel") != "blocked":
+        return found, [], []
+    home = [r for r in found if _reaches(r["ships_from"], market)]
+    away = [r for r in found if r not in home]
+    return home, [r for r in away if r["subkind"] not in LOT_KINDS], [r for r in away if r["subkind"] in LOT_KINDS]
+
+
 def suppliers(into: str | None = None, ships_from: str | None = None, kind: str | None = None, max_share: float | None = None) -> list[dict]:
     """Cards that fit, cheapest known goods share first, unknown prices last, those above max_share left out."""
     out = []

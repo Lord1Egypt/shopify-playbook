@@ -60,7 +60,10 @@ def c_check(a):
 
 def c_suppliers(a):
     from . import search
-    found = search.suppliers(a.into, a.ships_from, a.kind, a.max_share)
+    into = (a.into or "").upper()
+    found, parcels, lots = search.closed_to_parcels(into, search.suppliers(a.into, a.ships_from, a.kind, a.max_share))
+    if parcels or lots:
+        print(f"{into} is closed to parcels from abroad: no duty-free value to plan on, `show {into}` under import. Only cards with stock in {into} are listed.\n")
     priced, ask = [r for r in found if r.get("goods_share")], [r for r in found if not r.get("goods_share")]
     for r in priced:
         print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | goods share {'-'.join(f'{x:.2f}' for x in dict.fromkeys(r['goods_share']))} | use when: {r['use_when']}")
@@ -69,6 +72,10 @@ def c_suppliers(a):
     for r in ask:
         print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | use when: {r['use_when']}")
     print(f"\n{len(priced)} cards with a price, {len(ask)} without. Whole card: `show <id>`. A share under 0.65 only gets a supplier on the list. Whether ads can be paid is decided by `product_must` for your shop price and click price (`unit <country> <model>`).")
+    if parcels:
+        print(f"Left out, they send parcels from outside {into}: {', '.join(r['id'] for r in parcels)}")
+    if lots:
+        print(f"Only for a lot that you import yourself, with duty and papers first: {', '.join(r['id'] for r in lots)}")
     if a.into:
         print(search.dealer_recipe(a.into.upper()))
     return 0 if found else 1
@@ -247,6 +254,10 @@ def c_legal(a):
     if not cc:
         return print(f"Lists, one per country the store sells into: {', '.join(c for c in lists if c != 'EU')}. EU = what holds in every member state.\n"
                      "`legal DE` prints one; `legal DE --goods \"face cream\" --seller MA` the papers for these goods and for a seller from there.")
+    if a.seller and not (len(a.seller) == 2 and a.seller.isascii() and a.seller.isalpha()):
+        raise SystemExit(f"--seller {a.seller}: give the two-letter ISO code of the country the seller sits in, for example DE, MA or GB")
+    if (a.seller or "").upper() == "UK":
+        a.seller = "GB"
     if a.goods:
         kinds = goods.classes(a.goods)
         print(f"Papers for \"{a.goods}\" in {cc}" + (f", read as: {', '.join(kinds).replace('_', ' ')}" if kinds else "") + ". They come on top of the general list: `legal " + cc + "`.\n")

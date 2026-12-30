@@ -59,6 +59,30 @@ class Papers(unittest.TestCase):
                            ("a dresser and a bracelet, hand painted, handled", []), ("LED lamp with fan", ["electrics"]), ("food contact goods", ["food", "food_contact"])):
             self.assertEqual(goods.classes(text), want, text)
 
+    def test_wooden_kitchen_goods_in_any_word(self):
+        """Only "kitchenware" was read as food contact, and the timber rule never showed for goods."""
+        for text in ("olive wood kitchenware", "wooden cutting board", "olive wood board", "olive wood salad bowl", "wooden spoons", "Schneidebrett Olivenholz", "planche à découper en bois d'olivier", "لوح تقطيع خشب زيتون", "معالق خشب للمطبخ"):
+            self.assertEqual(goods.classes(text), ["food_contact", "wood"], text)
+            for m in ("DE", "FR"):
+                got = " ".join(goods.papers(text, m))
+                for w in ("deforestation", "[K]", "eu.foodcontact.china_declaration", "national rules"):
+                    self.assertIn(w, got, (text, m))
+        self.assertIn("deforestation", " ".join(goods.papers("wooden frame", "HU")))
+        for text in ("plated earrings", "ironing board", "skateboard", "keyboard"):
+            self.assertEqual(goods.classes(text), [], text)
+        for m in choose.EU:       # the general list of every EU country names it, DE and PL included, which carry the EU duties in their own words
+            self.assertIn("deforestation", said("legal", m), m)
+
+    def test_a_tunisian_firm_is_not_sent_to_a_fiscal_representative(self):
+        """The repo's own fact says that France treats Tunisia like an EU state there."""
+        tn, ma = (" ".join(goods.from_abroad("FR", h)) for h in ("TN", "MA"))
+        self.assertIn("no fiscal representative for a firm in TN", tn)
+        self.assertIn("with a fiscal representative", ma)
+        note = facts.load().facts["fr.vat.fiscal_rep.non_eu"]["notes"]
+        self.assertTrue(goods.NO_FISCAL_REP_FR == {"TN"} and "Tunisia among them" in note)
+        with self.assertRaises(SystemExit):
+            cli.main(["legal", "FR", "--goods", "power bank", "--seller", "germany"])
+
     def test_seller_lines(self):
         for home, company, n in (("MA", (), 3), ("US", (), 3), ("HU", (), 0), ("MA", ("FR",), 0), ("SK", (), 0)):
             self.assertEqual(len(goods.from_abroad("FR", home, set(company))), n, home)
