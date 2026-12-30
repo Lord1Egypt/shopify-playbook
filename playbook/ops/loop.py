@@ -191,6 +191,7 @@ def safely(rep: Report, do, what: str):
         return do()
     except Exception as exc:
         rep.trips.append(f"could not {what} ({exc!r:.160})")
+        rep.notes += [x for x in [f"could not {what}: {exc!s:.300}"] if x not in rep.notes]      # the owner's line leaves the cause out
         return None
 
 
@@ -526,7 +527,8 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         room = max(caps["ads_per_day"] - worst_day(numbers(s), guard.policy), 0.0) / guard.policy["platform"]["overspend_factor"] / max(len(raises), 1)
         for ad, be, why in raises:
             # 30% more; an ad far under the pace of a test (0.6 break-evens a day, rb.adtest) goes there in one step, as far as the cap has room for all of them
-            new = round(max(ad.daily_budget * 1.3, min(PACE * be, ad.daily_budget + room)), 2)
+            # rounded down: a cent over the cap is refused every day anew, and the winner waits for nothing
+            new = max(round(ad.daily_budget * 1.3, 2), min(round(PACE * be, 2), math.floor((ad.daily_budget + room) * 100 - 0.01) / 100))
             try:
                 last = guard.last_raise(f"ad:{ad.id}")
             except Refused as exc:
@@ -540,9 +542,9 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
     return end()
 
 
-def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = None, currency: tuple[str, float] | None = None, more: list[str] = ()) -> str:
+def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = None, currency: tuple[str, float] | None = None, more: list[str] = (), todo: bool = False) -> str:
     """The daily message: how the store stands, trouble, stop state, decisions, what was done. Ready to send in the languages of words.py. names: {"ad:123": "travel mat, UAE"}, on top of what the platforms call things. currency: ("SAR", 3.75), units per USD.
-    more: lines of other steps that need the owner, in their language already."""
+    more: lines of other steps that need the owner, in their language already. todo: something else is still open today, like a promise to a customer: then it does not say that nothing is."""
     w, names, x = WORDS.get(lang) or WORDS.get(lang.split("-")[0], WORDS["en"]), {**rep.names, **(names or {})}, rep.numbers
 
     def money(usd: float) -> str:
@@ -603,6 +605,6 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         out.append(w["off"] + "\n" + "\n".join(f"- {name(t)}" + (f": {tell(why)}" if why else "") for t, why in rep.off))
     if rep.quiet:
         out.append(w["quiet"].format(what="، ".join(name(q) for q in rep.quiet) if lang.startswith("ar") else ", ".join(name(q) for q in rep.quiet)))
-    if not (more or rep.trips or rep.ahead or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet or rep.off) and (rep.running or "loss_limit" not in x):
+    if not (todo or more or rep.trips or rep.ahead or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet or rep.off) and (rep.running or "loss_limit" not in x):
         out.append(w["fine"])
     return "\n\n".join(out)

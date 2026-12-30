@@ -51,6 +51,7 @@ SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}   
 OWED = {"upload_tracking", "refund", "change_price"}      # run during a stop too and are logged: people who paid wait, and a wrong price is part of the trouble. Refund and price then need their own signature
 BUDGET = {"activate_ad", "raise_budget", "lower_budget"}        # params must hold "from" and "to", in USD a day
 ONCE = {"place_supplier_order", "refund"}                       # params must hold "order"; one write per order, ever
+UNSEEN = ("Cf", "Cc", "Zl", "Zp", "Cs", "Co")       # kinds of characters nobody sees: tricks hide in them
 EXPOSED = {"start"}                 # logged before the write: from then on the money counts as spent, whatever happens next
 
 
@@ -108,7 +109,7 @@ def plain(d: dict) -> None:
 
     def ok(x, free: bool = False) -> bool:
         if isinstance(x, str):
-            return all(unicodedata.category(c) not in ("Cf", "Cc", "Zl", "Zp", "Cs", "Co") or (free and c in "\n\u200c\u200d") for c in x)
+            return all(unicodedata.category(c) not in UNSEEN or (free and c in "\n\u200c\u200d") for c in x)
         return x is None or isinstance(x, bool) or (isinstance(x, (int, float)) and math.isfinite(x) and abs(x) < 2 ** 53)
     texts, numbers = {"kind", "target", "store", "serial", "after"}, {"cost_usd", "per_day_usd", "total_usd", "days"}
     if (want is None or set(d) != want or not all(isinstance(d[k], str) and ok(d[k]) for k in texts & want)
@@ -152,25 +153,23 @@ class Guard:
             yield
 
     def entries(self) -> list[dict]:
+        head = self._head()         # before the log: another run may write a line between the two reads, and the log is never behind its head
         if not self.ledger.exists():
-            self._head_ok(0)
+            self._head_ok(0, head)
             return []
-        out, prev = [], "0" * 64
-        self._head_ok(self.ledger.read_bytes().count(b"\n"))
-        text = self.ledger.read_text(encoding="utf-8")
-        lines = text.split("\n")
+        out, prev, raw = [], "0" * 64, self.ledger.read_bytes()
+        self._head_ok(raw.count(b"\n"), head)
+        lines = raw.decode("utf-8", errors="replace").split("\n")
         lines.pop()         # empty, or a line cut off by a crash: it was never acknowledged, log() moves it aside
         for n, line in enumerate(lines, 1):
             try:
                 e = json.loads(line)
             except json.JSONDecodeError:
                 raise Refused(f"audit log unreadable at line {n}: stop and compare with the platform") from None
-            body = {k: v for k, v in e.items() if k != "hash"}
-            if e["prev"] != prev or e["hash"] != self._hash(body):
+            if not isinstance(e, dict) or e.get("prev") != prev or e.get("hash") != self._hash({k: v for k, v in e.items() if k != "hash"}):
                 raise Refused(f"audit log broken at line {n}: stop and compare with the platform")
             prev = e["hash"]
             out.append(e)
-        head = self._head()
         if head and head["count"] and out[head["count"] - 1]["hash"] != head["hash"]:
             raise Refused("audit log does not match its last known state: stop and compare with the platform")
         return out
@@ -183,8 +182,8 @@ class Guard:
         except (ValueError, OSError):
             raise Refused("ledger.head is unreadable: stop and compare the log with the platform") from None
 
-    def _head_ok(self, count: int) -> None:
-        head = self._head()
+    @staticmethod
+    def _head_ok(count: int, head: dict | None) -> None:
         if head and count < head["count"]:
             raise Refused(f"the audit log has {count} lines and had {head['count']}: lines were lost, stop and compare with the platform")
 
@@ -239,7 +238,8 @@ class Guard:
             raw = f.read_bytes()
         except OSError as exc:
             return f"STOP exists and cannot be read ({exc.strerror})"
-        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace").strip()
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+        text = "".join(c if unicodedata.category(c) not in UNSEEN or c in "\n\u200c\u200d" else " " for c in text).strip()        # what the owner's page cannot show would make the restart impossible to sign
         return text or "STOP file without a reason"
 
     @property
@@ -498,8 +498,14 @@ class Guard:
         return None if any(e["event"] == "start" and e.get("nonce") == d["nonce"] and "id" in must for e in es) else {**d, "_logged": es[at]["hash"]}       # one approval, one write
 
     def signed_budgets(self) -> dict[str, float]:
-        """target -> the daily budget it got from here last, by signature or by lowering it."""
-        return {e["target"]: float(e["to"]) for e in self.entries() if e["event"] == "done" and "to" in e}
+        """target -> the daily budget it got from here last, by signature or by lowering it. A pause ends it: whoever starts the ad again starts with a number of that day."""
+        out = {}
+        for e in self.entries():
+            if e["event"] == "done" and "to" in e:
+                out[e["target"]] = float(e["to"])
+            elif e["event"] == "done" and e["kind"] == "pause_ad":
+                out.pop(e["target"], None)
+        return out
 
     def off_for_stock(self) -> dict[str, dt.datetime]:
         """target -> when the loop paused it because the goods ran out, unless it was switched on from here since."""

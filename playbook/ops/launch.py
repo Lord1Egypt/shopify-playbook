@@ -435,7 +435,7 @@ class Launch:
         if pid in tomllib.loads(text).get("product", {}):
             return
         new = (f"\n[product.{pid}]        # launch {self.id}\nlanded_cost = {float(m['landed_cost'])}\nbreakeven_cpa = {float(m['breakeven_cpa'])}\nmedian_cpa = {float(m['median_cpa'])}\n"
-               + (f"approved_price = {min(self.prices().values())}\n" if len(set(self.prices().values())) == 1 else
+               + (f"approved_price = {min(self.prices().values())}\n" if len(self.prices()) == 1 else       # each variant by name even at one price: when one of them goes wrong, `ops price` knows where it belongs
                   f"approved_prices = {{ {', '.join(f'{json.dumps(k, ensure_ascii=False)} = {float(x)}' for k, x in self.prices().items())} }}\n"))
         tomllib.loads(text + new)
         with open(products, "a", encoding="utf-8") as fh:

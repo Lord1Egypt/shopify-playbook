@@ -37,6 +37,21 @@ def table(path: Path, need: tuple[str, ...]) -> list[dict]:
         raise Refused(f"{path.name} is not a table: {exc}") from None
 
 
+def ids(book: Path) -> set[str]:
+    """The orders in state/processed.txt."""
+    try:
+        return set(book.read_text(encoding="utf-8").split()) if book.exists() else set()
+    except (OSError, ValueError) as exc:
+        raise Refused(f"state/{book.name} cannot be used: {exc}") from None
+
+
+def line(book: Path, text: str) -> None:
+    """One more line. A crash in the middle of the last one must not glue two of them together."""
+    torn = book.exists() and book.stat().st_size and not book.read_bytes().endswith(b"\n")
+    with open(book, "a", encoding="utf-8") as fh:
+        fh.write("\n" * bool(torn) + text + "\n")
+
+
 def read(path: Path) -> list[dict]:
     try:
         return table(path, COLUMNS[:3])
@@ -98,14 +113,13 @@ def upload(shop, guard: Guard, rows: list[dict], processed: Path, dry_run: bool 
     """(orders done, what was left out and why). Orders that have this very number already are passed over in silence."""
     rows = [_long_id(shop, r) for r in rows]
     book = processed.with_name("tracking_sent.csv")         # number,order of every parcel this tool wrote
-    sent = dict(x.split(",")[:2] for x in book.read_text(encoding="utf-8").split()) if book.exists() else {}
+    sent = dict(re.findall(r"(?m)^([^,\s]+),(\d+)\s*$", book.read_text(encoding="utf-8", errors="replace"))) if book.exists() else {}      # a damaged line only takes one comparison away: parcels go on
     bad, done, left, seen = wrong(rows, sent), [], [], set()
-    known = set(processed.read_text(encoding="utf-8").split()) if processed.exists() else set()
+    known = ids(processed)
 
     def noted(key: str, gid: str) -> None:
         if not dry_run and not known & {key, gid}:
-            with open(processed, "a", encoding="utf-8") as fh:
-                fh.write(key + "\n")
+            line(processed, key)
             known.add(key)
     for n, r in enumerate(map(clean, rows), 2):
         if n in bad:
@@ -123,8 +137,7 @@ def upload(shop, guard: Guard, rows: list[dict], processed: Path, dry_run: bool 
         if why is None:
             done.append(key)
             if not dry_run:
-                with open(book, "a", encoding="utf-8") as fh:
-                    fh.write(f"{bare(r['number'])},{key}\n")
+                line(book, f"{bare(r['number'])},{key}")
         elif why:
             left.append(f"line {n}: {why}")
         if why in (None, ""):
