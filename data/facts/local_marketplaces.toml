@@ -1,0 +1,1185 @@
+# Local marketplaces: wholesale and retail price pairs (TR, EG), ads, payout, parcel fees, penalties, ranking. Round 5.
+# Pairs: <cc>.wholesale.<item>.unit with <cc>.retail.<item>.<site>; the share is in the retail note and in <cc>.wholesale.share.*
+
+[[fact]]
+id = "tr.wholesale.spoon_straws.unit"
+market = "TR"
+claim = "Set of 6 metal spoon straws: wholesale unit price"
+value = 55
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-326-metal-kasikli-pipet-seti"
+source_type = "vendor"
+quote = "₺55,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "200 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.spoon_straws.trendyol"
+market = "TR"
+claim = "Set of 6 metal spoon straws: price on Trendyol, middle of the offers read"
+value = 243.44
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/enfa/kasikli-pipet-seti-6-li-paslanmaz-celik-metalik-renk-p-674904420"
+source_type = "dataset"
+quote = "197 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 3: 197, 243.44, 249"
+notes = "Lowest 197. Wholesale share 0.23 of the middle price, 0.28 of the lowest. Same importer's brand (Enfa), three sellers on one listing."
+
+[[fact]]
+id = "tr.wholesale.knife_rack.unit"
+market = "TR"
+claim = "Magnetic knife rack 55 cm: wholesale unit price"
+value = 135
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-1336-miknatisli-bicak-askisi-55-cm"
+source_type = "vendor"
+quote = "₺135,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "50 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.knife_rack.trendyol"
+market = "TR"
+claim = "Magnetic knife rack 55 cm: price on Trendyol, middle of the offers read"
+value = 250.45
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/hediyefilesi/buyuk-boy-miknatisli-bicak-askisi-55-cm-bicak-tutucu-bicak-organizer-bicaklik-p-304974024"
+source_type = "dataset"
+quote = "180 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 8: 180, 194.99, 197.47, 241, 259.9, 320, 349.99, 499.9"
+notes = "Lowest 180. Wholesale share 0.54 of the middle price, 0.75 of the lowest. Eight sellers on one listing; the cheapest holds the buy button."
+
+[[fact]]
+id = "tr.wholesale.splash_guard.unit"
+market = "TR"
+claim = "Folding aluminium stove splash guard: wholesale unit price"
+value = 40
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-1192-yag-sicrama-koruyucu"
+source_type = "vendor"
+quote = "₺40,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "100 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.splash_guard.trendyol"
+market = "TR"
+claim = "Folding aluminium stove splash guard: price on Trendyol, middle of the offers read"
+value = 145.47
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/kiesa/ocak-arkasi-yag-sicrama-onleyici-aluminyum-koruyucu-katlanir-yag-sicratmaz-folyo-84-x-32-5-cm-p-1056421563"
+source_type = "dataset"
+quote = "169,90 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 4: 112, 121.05, 169.9, 169.99"
+notes = "Lowest 112. Wholesale share 0.27 of the middle price, 0.36 of the lowest. Same kind, 84 x 32.5 cm, four listings on the page; the size of the wholesale item is not checked."
+
+[[fact]]
+id = "tr.wholesale.lint_remover.unit"
+market = "TR"
+claim = "Double-sided lint remover: wholesale unit price"
+value = 15
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-414-cift-tarafli-tiftik-ve-tuy-toplayici"
+source_type = "vendor"
+quote = "₺15,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "500 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.lint_remover.trendyol"
+market = "TR"
+claim = "Double-sided lint remover: price on Trendyol"
+value = 129.9
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/single/cift-tarafli-tiftik-ve-tuy-toplayici-pratik-ve-etkili-temizlik-1-adet-p-1211770753"
+source_type = "dataset"
+quote = "129,90 TL"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Lowest 129.9. Wholesale share 0.12 of the middle price, 0.12 of the lowest. One listing only. At this price level the parcel tariff, not the goods, decides the margin."
+
+[[fact]]
+id = "tr.wholesale.cloth_roll.unit"
+market = "TR"
+claim = "Roll of 20 microfibre cloths: wholesale unit price"
+value = 165
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-1354-mikrofiber-temizlik-bezi"
+source_type = "vendor"
+quote = "₺165,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "50 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.cloth_roll.trendyol"
+market = "TR"
+claim = "Roll of 20 microfibre cloths: price on Trendyol, middle of the offers read"
+value = 276.73
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/obido/20-li-rulo-lavine-cok-amacli-100-mikrofiber-temizlik-bezi-pembe-25x32-buyuk-ebat-kopart-kullan-p-1044103223"
+source_type = "dataset"
+quote = "287 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 4: 172.1, 266.45, 287, 289.82"
+notes = "Lowest 172.1. Wholesale share 0.60 of the middle price, 0.96 of the lowest. Four 20-piece listings; cloth size 25x30 to 25x32 cm, wholesale size not checked."
+
+[[fact]]
+id = "tr.wholesale.julienne_peeler.unit"
+market = "TR"
+claim = "Steel julienne peeler: wholesale unit price"
+value = 35
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-345-julyen-soyacak"
+source_type = "vendor"
+quote = "₺35,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "240 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.julienne_peeler.trendyol"
+market = "TR"
+claim = "Steel julienne peeler: price on Trendyol, middle of the offers read"
+value = 130.12
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/newstore-home/paslanmaz-celik-julyen-soyacak-patates-sebze-soyacagi-p-213116592"
+source_type = "dataset"
+quote = "117,90 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 10: 49.5, 74.9, 74.99, 117.9, 129.9, 130.33, 146.99, 147.17, 148.5, 169.99"
+notes = "Lowest 49.5. Wholesale share 0.27 of the middle price, 0.71 of the lowest. Ten single-piece steel julienne peelers on the page."
+
+[[fact]]
+id = "tr.wholesale.door_hooks.unit"
+market = "TR"
+claim = "Over-door rack with 6 metal hooks: wholesale unit price"
+value = 110
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/bk-12-altili-siyah-metal-aski"
+source_type = "vendor"
+quote = "₺110,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "24 per carton. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.door_hooks.trendyol"
+market = "TR"
+claim = "Over-door rack with 6 metal hooks: price on Trendyol, middle of the offers read"
+value = 222.45
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/celik-ayna/6-li-metal-siyah-kristal-top-kapi-arkasi-askilik-p-652730446"
+source_type = "dataset"
+quote = "245 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 2: 199.9, 245"
+notes = "Lowest 199.9. Wholesale share 0.49 of the middle price, 0.55 of the lowest. Two 6-hook racks; the models differ in finish."
+
+[[fact]]
+id = "tr.wholesale.dish_mat.unit"
+market = "TR"
+claim = "Absorbent dish drying mat: wholesale unit price"
+value = 60
+unit = "TRY/unit"
+source_url = "https://enfaithalat.com/urun/enf-939-su-emici-bulasik-mati"
+source_type = "vendor"
+quote = "₺60,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "100 per carton, 35 x 50 cm. Importer's catalogue, unit price in a full carton; minimum wholesale order 15,000 TRY; page does not say whether VAT is in the price."
+
+[[fact]]
+id = "tr.retail.dish_mat.trendyol"
+market = "TR"
+claim = "Absorbent dish drying mat: price on Trendyol, middle of the offers read"
+value = 194.87
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/beyzana/bulasik-kurutma-mati-super-su-emici-tezgah-ustu-bulasiklik-mikrofiber-paspas-p-791301719"
+source_type = "dataset"
+quote = "199,90 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 10: 169.99, 169.99, 174.9, 189.75, 190.09, 199.65, 199.9, 199.9, 199.9, 199.9"
+notes = "Lowest 169.99. Wholesale share 0.31 of the middle price, 0.35 of the lowest. Ten single mats, 30x45 to 40x50 cm; material not compared."
+
+[[fact]]
+id = "tr.wholesale.salad_set.unit"
+market = "TR"
+claim = "Dunya plastic salad set 4.2 l, crystal: wholesale unit price"
+value = 191.4
+unit = "TRY/unit"
+source_url = "https://www.toptanara.com/ev-mutfak-ve-sofra-salata-setleri/4200-ml-kristal-chef-salata-set"
+source_type = "vendor"
+quote = "₺191,40"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "12 per carton, minimum one carton. The home page of the site says prices include VAT."
+
+[[fact]]
+id = "tr.retail.salad_set.pttavm"
+market = "TR"
+claim = "Dunya plastic salad set 4.2 l, crystal: price on PttAVM"
+value = 289.9
+unit = "TRY/unit"
+source_url = "https://www.pttavm.com/dunya-plastik-4200-ml-chef-kristal-salata-set-10726-p-1052762969"
+source_type = "dataset"
+quote = "289,90 TL"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Lowest 289.9. Wholesale share 0.66 of the middle price, 0.66 of the lowest. Same branded item; PttAVM marketplace, not Trendyol; one offer."
+
+[[fact]]
+id = "tr.wholesale.mens_socks_12.unit"
+market = "TR"
+claim = "Dozen plain men's socks, budget quality: wholesale unit price"
+value = 154
+unit = "TRY/unit"
+source_url = "https://www.corapfabrikasi.com/toptan-ucuz-erkek-corap"
+source_type = "vendor"
+quote = "140,00 ₺ + KDV / Düzine"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "140 x 1.10"
+notes = "10 dozen of one kind at least. 140 TRY before VAT; 10% VAT added here, the rate the same page's VAT-included price shows for a 150 TRY dozen (165 TRY)."
+
+[[fact]]
+id = "tr.retail.mens_socks_12.trendyol"
+market = "TR"
+claim = "Dozen plain men's socks, budget quality: price on Trendyol, middle of the offers read"
+value = 244.99
+unit = "TRY/unit"
+source_url = "https://www.trendyol.com/genel-markalar/12-adet-super-ekonomik-siyah-erkek-pamuklu-corap-uzun-desensiz-pamuklu-corap-unisex-p-763592045"
+source_type = "dataset"
+quote = "289,99 TL"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 4: 199.9, 199.98, 289.99, 313.52"
+notes = "Lowest 199.9. Wholesale share 0.63 of the middle price, 0.77 of the lowest. Four 12-pair packs among the similar products on the page, price in the basket where shown; quality not compared."
+
+[[fact]]
+id = "eg.wholesale.knife_sharpener.unit"
+market = "EG"
+claim = "Three-stage manual knife sharpener: wholesale unit price"
+value = 22
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/msn-skakin-3-mrahl-birga-alskina-hamia-zi-algdida"
+source_type = "vendor"
+quote = "22 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.knife_sharpener.jumia"
+market = "EG"
+claim = "Three-stage manual knife sharpener: price on Jumia Egypt, middle of the offers read"
+value = 162.5
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/slp/stage-diamond-ceramic-handheld-knife-sharpener"
+source_type = "dataset"
+quote = "EGP 130.00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 4: 110, 130, 195, 280"
+notes = "Lowest 110. Wholesale share 0.14 of the middle price, 0.20 of the lowest. Four three-stage sharpeners on the page."
+
+[[fact]]
+id = "eg.wholesale.washer_tablets.unit"
+market = "EG"
+claim = "Box of 12 washing machine cleaning tablets: wholesale unit price"
+value = 17.6
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/akras-tnzif-alghsala-12-krs"
+source_type = "vendor"
+quote = "17.60 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.washer_tablets.jumia"
+market = "EG"
+claim = "Box of 12 washing machine cleaning tablets: price on Jumia Egypt"
+value = 250
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/ar/generic-washing-machine-cleaning-tablets-12-pieces-34445783.html"
+source_type = "dataset"
+quote = "250.00 جنيه"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Lowest 250. Wholesale share 0.07 of the middle price, 0.07 of the lowest. One listing only; do not use alone."
+
+[[fact]]
+id = "eg.wholesale.star_lamp.unit"
+market = "EG"
+claim = "Rotating star and moon projector lamp: wholesale unit price"
+value = 99
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/abagora-brogktor-ngom-wkmr"
+source_type = "vendor"
+quote = "99 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.star_lamp.jumia"
+market = "EG"
+claim = "Rotating star and moon projector lamp: price on Jumia Egypt, middle of the offers read"
+value = 199.99
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/mlp-rotating-night-light-projector/"
+source_type = "dataset"
+quote = "199.99"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 21: 145, 155, 165, 185, 185, 189, 199, 199.99, 199.99, 199.99, 199.99, 199.99, 199.99, 224, 239, 249, 250, 265, 300, 330, 390"
+notes = "Lowest 145. Wholesale share 0.50 of the middle price, 0.68 of the lowest. 21 simple star or moon lamps on the page; astronaut, bluetooth, sunset and carousel models left out. Page copy of 13 October 2026."
+
+[[fact]]
+id = "eg.wholesale.derma_roller.unit"
+market = "EG"
+claim = "Derma roller, 540 needles: wholesale unit price"
+value = 30.8
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/dirma-rolr-540"
+source_type = "vendor"
+quote = "30.80 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.derma_roller.jumia"
+market = "EG"
+claim = "Derma roller, 540 needles: price on Jumia Egypt, middle of the offers read"
+value = 126.65
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/slp/540-needle-0-5-mm-derma-roller"
+source_type = "dataset"
+quote = "EGP 115.00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 15: 49.99, 49.99, 49.99, 99, 105, 115, 115, 126.65, 135, 141.1, 143.65, 160.65, 169.15, 185, 195"
+notes = "Lowest 49.99. Wholesale share 0.24 of the middle price, 0.62 of the lowest. 15 listings in stock, any needle length. Skin-piercing product: check health rules before listing."
+
+[[fact]]
+id = "eg.wholesale.car_organizer.unit"
+market = "EG"
+claim = "Car seat organizer for cups, phone and tissues: wholesale unit price"
+value = 132
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/mnzm-krsi-siara-haml-akoab-wmobail-wmnadil"
+source_type = "vendor"
+quote = "132 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.car_organizer.jumia"
+market = "EG"
+claim = "Car seat organizer for cups, phone and tissues: price on Jumia Egypt"
+value = 235
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/ar/generic-car-seat-organizer-for-water-cups-paper-towels-cell-phones-41173046.html"
+source_type = "dataset"
+quote = "235.00"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Lowest 235. Wholesale share 0.56 of the middle price, 0.56 of the lowest. One listing."
+
+[[fact]]
+id = "eg.wholesale.coffee_maker.unit"
+market = "EG"
+claim = "Marado electric Turkish coffee maker: wholesale unit price"
+value = 473
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/makina-khoa-trki-marado"
+source_type = "vendor"
+quote = "473 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.coffee_maker.jumia"
+market = "EG"
+claim = "Marado electric Turkish coffee maker: price on Jumia Egypt, middle of the offers read"
+value = 1200
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/ar/coffee-makers/marado/"
+source_type = "dataset"
+quote = "1,200.00 جنيه"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 3: 1045, 1200, 1300"
+notes = "Lowest 1045. Wholesale share 0.39 of the middle price, 0.45 of the lowest. Same brand, three offers in stock; a fourth at 599 EGP is out of stock. The wholesale page does not give the model."
+
+[[fact]]
+id = "eg.wholesale.cable_kit.unit"
+market = "EG"
+claim = "Multi-function cable kit in a box: wholesale unit price"
+value = 37.4
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/tkm-kablat-mtadd-alozaef"
+source_type = "vendor"
+quote = "37.40 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.cable_kit.jumia"
+market = "EG"
+claim = "Multi-function cable kit in a box: price on Jumia Egypt"
+value = 158
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/generic-multifunctional-cable-set-for-fast-charging-and-data-transfer-with-storage-box-mobile-phone-holder-and-charging-cable.-usb-data-cable-set-133903093.html"
+source_type = "dataset"
+quote = "EGP 158.00"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Lowest 158. Wholesale share 0.24 of the middle price, 0.24 of the lowest. One listing, sold out when read."
+
+[[fact]]
+id = "eg.wholesale.kitchen_wipes.unit"
+market = "EG"
+claim = "Pack of 80 kitchen degreasing wipes: wholesale unit price"
+value = 35.2
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/waibs-almtbkh-mnzf-dhon-80-ktaa"
+source_type = "vendor"
+quote = "35.20 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.kitchen_wipes.jumia"
+market = "EG"
+claim = "Pack of 80 kitchen degreasing wipes: price on Jumia Egypt, middle of the offers read"
+value = 96
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/slp/wet-wipes-80"
+source_type = "dataset"
+quote = "EGP 99.00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 10: 80, 88, 88, 89, 92.99, 99, 99, 99, 175, 200"
+notes = "Lowest 80. Wholesale share 0.37 of the middle price, 0.44 of the lowest. Ten kitchen wipes of 80 sheets on the page."
+
+[[fact]]
+id = "eg.wholesale.turbo_blower.unit"
+market = "EG"
+claim = "Cordless turbo air blower 35000 Pa: wholesale unit price"
+value = 335.5
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/mnfakh-hoa-laslki-blaor-torbo-35000pa"
+source_type = "vendor"
+quote = "335.50 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.turbo_blower.jumia"
+market = "EG"
+claim = "Cordless turbo air blower 35000 Pa: price on Jumia Egypt, middle of the offers read"
+value = 468
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/slp/turbo-dryer-blower"
+source_type = "dataset"
+quote = "468.00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 3: 424, 468, 589"
+notes = "Lowest 424. Wholesale share 0.72 of the middle price, 0.79 of the lowest. Listing with the same 35000PA figure, and the two 48 V compact models beside it."
+
+[[fact]]
+id = "eg.wholesale.paper_soap.unit"
+market = "EG"
+claim = "Tube of paper soap sheets: wholesale unit price"
+value = 20.9
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/sabon-wrk-fi-anboba-sabon-wrki-llshnta-walsfr"
+source_type = "vendor"
+quote = "20.90 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.paper_soap.jumia"
+market = "EG"
+claim = "Tube of paper soap sheets: price on Jumia Egypt"
+value = 49.99
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/ar/mlp-paper-soap/"
+source_type = "dataset"
+quote = "49.99 جنيه"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Lowest 49.99. Wholesale share 0.42 of the middle price, 0.42 of the lowest. The listing sold in a plastic tube; flat packs of 20 sheets start at 21.98 EGP."
+
+[[fact]]
+id = "eg.wholesale.cordless_drill.unit"
+market = "EG"
+claim = "Cordless drill in a case with 2 batteries: wholesale unit price"
+value = 1023
+unit = "EGP/unit"
+source_url = "https://egygomla.com/p/shnta-shnior-laslki-kamla-2-btaria"
+source_type = "vendor"
+quote = "1,023 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is the supplier's quote; delivery and VAT not stated."
+
+[[fact]]
+id = "eg.retail.cordless_drill.jumia"
+market = "EG"
+claim = "Cordless drill in a case with 2 batteries: price on Jumia Egypt, middle of the offers read"
+value = 1323
+unit = "EGP/unit"
+source_url = "https://www.jumia.com.eg/slp/cordless-drill-set-with-accessories"
+source_type = "dataset"
+quote = "EGP 1,323.00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 3: 1250, 1323, 1498"
+notes = "Lowest 1250. Wholesale share 0.77 of the middle price, 0.82 of the lowest. Generic and Fit 12 V sets with 2 batteries; branded and 18 to 21 V sets left out. The voltage of the wholesale item is not checked."
+
+[[fact]]
+id = "tr.wholesale.share.middle"
+market = "TR"
+claim = "Wholesale unit price as a share of the middle price of the offers read on Trendyol (one pair PttAVM), small home goods and accessories"
+value = 0.4
+unit = "share of retail price"
+source_url = "https://enfaithalat.com/katalog"
+source_type = "dataset"
+quote = "₺55,00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 10 pairs tr.wholesale.*.unit / tr.retail.*: lint_remover 0.12, spoon_straws 0.23, julienne_peeler 0.27, splash_guard 0.27, dish_mat 0.31, door_hooks 0.49, knife_rack 0.54, cloth_roll 0.60, mens_socks_12 0.63, salad_set 0.66"
+notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.40, n 8. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT unknown for eight of ten pairs. Median retail price 4 to 5 USD."
+
+[[fact]]
+id = "tr.wholesale.share.lowest"
+market = "TR"
+claim = "Wholesale unit price as a share of the lowest price of the offers read on Trendyol (one pair PttAVM), small home goods and accessories"
+value = 0.61
+unit = "share of retail price"
+source_url = "https://enfaithalat.com/katalog"
+source_type = "dataset"
+quote = "₺55,00"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 10 pairs tr.wholesale.*.unit / tr.retail.*: lint_remover 0.12, spoon_straws 0.28, dish_mat 0.35, splash_guard 0.36, door_hooks 0.55, salad_set 0.66, julienne_peeler 0.71, knife_rack 0.75, mens_socks_12 0.77, cloth_roll 0.96"
+notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.63, n 8. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT unknown for eight of ten pairs. Median retail price 4 to 5 USD."
+
+[[fact]]
+id = "eg.wholesale.share.middle"
+market = "EG"
+claim = "Wholesale unit price as a share of the middle price of the offers read on Jumia Egypt, small home goods and accessories"
+value = 0.39
+unit = "share of retail price"
+source_url = "https://egygomla.com/"
+source_type = "dataset"
+quote = "22 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 11 pairs eg.wholesale.*.unit / eg.retail.*: washer_tablets 0.07, knife_sharpener 0.14, cable_kit 0.24, derma_roller 0.24, kitchen_wipes 0.37, coffee_maker 0.39, paper_soap 0.42, star_lamp 0.50, car_organizer 0.56, turbo_blower 0.72, cordless_drill 0.77"
+notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.39, n 7. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT not stated. The two items above 15 USD: 0.39 and 0.77."
+
+[[fact]]
+id = "eg.wholesale.share.lowest"
+market = "EG"
+claim = "Wholesale unit price as a share of the lowest price of the offers read on Jumia Egypt, small home goods and accessories"
+value = 0.45
+unit = "share of retail price"
+source_url = "https://egygomla.com/"
+source_type = "dataset"
+quote = "22 ج.م / قطعة"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "median of 11 pairs eg.wholesale.*.unit / eg.retail.*: washer_tablets 0.07, knife_sharpener 0.20, cable_kit 0.24, paper_soap 0.42, kitchen_wipes 0.44, coffee_maker 0.45, car_organizer 0.56, derma_roller 0.62, star_lamp 0.68, turbo_blower 0.79, cordless_drill 0.82"
+notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.62, n 7. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT not stated. The two items above 15 USD: 0.39 and 0.77."
+
+[[fact]]
+id = "tr.wholesale.importer.order.min"
+market = "TR"
+claim = "Turkish home goods importer: smallest wholesale order"
+value = 15000
+unit = "TRY/order"
+source_url = "https://enfaithalat.com/urun/enf-939-su-emici-bulasik-mati"
+source_type = "vendor"
+quote = "Minimum Toptan Sipariş: ₺15.000,00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The carton (24 to 1,200 pieces, 100 typical for small tools) sets the lot per item; mix items to reach the minimum."
+
+[[fact]]
+id = "tr.wholesale.tshirt.160g.unit"
+market = "TR"
+claim = "Blank unisex T-shirt, 100% cotton 160 g: small-lot wholesale price, VAT included"
+value = 275
+unit = "TRY/unit"
+source_url = "https://www.toptangiyin.com/category/tisortler"
+source_type = "vendor"
+quote = "₺275,00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Minimum 10 pieces, no need to take a size run. Near retail level: a print-shop price, not a Merter lot price. No clean retail pair was read."
+
+[[fact]]
+id = "eg.wholesale.board.order.min"
+market = "EG"
+claim = "Egyptian B2B board: usual smallest lot for imported household gadgets"
+value = 12
+unit = "units"
+source_url = "https://egygomla.com/p/msn-skakin-3-mrahl-birga-alskina-hamia-zi-algdida"
+source_type = "vendor"
+quote = "12 قطعة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Buyer pays delivery by governorate and weight. The supplier account read was marked as still under review: take a sample and an invoice before a lot."
+
+[[fact]]
+id = "trendyol.payout.term.home.tr"
+market = "TR"
+claim = "Trendyol payment term, home and living category"
+value = 28
+unit = "days"
+source_url = "https://www.akillipanda.com.tr/blog/trendyol-komisyon-oranlari"
+source_type = "secondary"
+quote = "| Ev & Yaşam | %11.50 – %23.00 | %21.00 | 28 gün |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From Trendyol's commission annex of March 2025; clothing also 28, books and baby 21, electronics 14 to 21. The page tells sellers to check the panel. Transfers go out on F:trendyol.payout.days."
+page_date = "2026-09"
+
+[[fact]]
+id = "trendyol.payout.term.standard.alt.tr"
+market = "TR"
+claim = "Trendyol payment term, another agency's figure for standard categories"
+value = "7-14"
+unit = "days"
+source_url = "https://ecomiro.com/tr/bilgi/trendyol-erken-odeme-hakedis"
+source_type = "secondary"
+quote = "Standart kategori ürünlerde vade 7-14 gündür"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Counted from delivery. Contradicts F:trendyol.payout.term.home.tr; plan cash on 28 until the panel shows the term."
+page_date = "2026-11"
+
+[[fact]]
+id = "trendyol.early-payment.history.min.tr"
+market = "TR"
+claim = "Trendyol early payment needs a payout history"
+value = 8
+unit = "payouts"
+source_url = "https://www.ideasoft.com.tr/trendyol-erken-odeme-nedir/"
+source_type = "secondary"
+quote = "en az 8 hakediş ödemesi geçmişi bulunmalıdır"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A new shop cannot use early payment, so the first lots are financed for the full term."
+page_date = "2026-12"
+
+[[fact]]
+id = "shopee.ads.budget.min.new.id"
+market = "ID"
+claim = "Shopee Indonesia: smallest daily budget for new Product Ads and Shop+ Ads from 1 December 2026"
+value = 100000
+unit = "IDR/day"
+source_url = "https://teknologi.bisnis.com/read/20261116/84/2021623/modal-harian-minimum-iklan-shopee-jadi-rp100000-per-1-desember-ini-penjelasannya"
+source_type = "secondary"
+quote = "Shopee akan menerapkan modal harian minimum sebesar Rp100.000 untuk Iklan Produk dan Iklan Toko+ mulai 1 Desember 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "About 5.4 USD a day for each new ad; ads already running are not affected, and the article also calls the adjustment optional for them. Ten test listings with ads cost about 54 USD a day."
+page_date = "2026-11-16"
+
+[[fact]]
+id = "jumia.ads.budget.min.ng"
+market = "NG"
+claim = "Jumia Nigeria Sponsored Products: smallest daily budget"
+value = 1
+unit = "NGN/day"
+source_url = "https://vendorhub.jumia.com.ng/?p=28642"
+source_type = "official"
+quote = "The minimum daily budget for Sponsored Products is 1.00 Naira."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Page undated. No minimum in practice."
+
+[[fact]]
+id = "jumia.ads.cpc.plan.ng"
+market = "NG"
+claim = "Jumia Nigeria Sponsored Products: click price implied by the smallest plan"
+value = 20
+unit = "NGN/click"
+source_url = "https://vendorhub.jumia.com.ng/?p=28642"
+source_type = "official"
+quote = "8,500 Naira - 425 clicks"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated page; the larger plans work out at 16 to 18 NGN. The only published click price found for Jumia."
+derived = "8500 / 425"
+
+[[fact]]
+id = "jumia.ads.seller-score.min.ng"
+market = "NG"
+claim = "Jumia Nigeria: seller score needed for Sponsored Products"
+value = 3.5
+unit = "score of 5"
+source_url = "https://vendorhub.jumia.com.ng/?p=28642"
+source_type = "official"
+quote = "Seller Score of 3.5 and above."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The item must be in stock; Jumia recommends 5 pieces or more and the most competitive price on the site."
+
+[[fact]]
+id = "amazon.ae.ads.budget.recommended"
+market = "AE"
+claim = "Amazon.ae Sponsored Products: recommended daily budget"
+value = 40
+unit = "AED/day"
+source_url = "https://blooprint.in/blog/amazon-ae-ppc-guide/"
+source_type = "secondary"
+quote = "Amazon recommends a minimum daily budget of AED 40 for Sponsored Products in the UAE"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A recommendation; the blog says Amazon states no minimum budget or bid there."
+page_date = "2026-10-13"
+
+[[fact]]
+id = "amazon.ae.ads.cpc.published"
+market = "AE"
+claim = "Amazon publishes no average click price for the UAE"
+value = "not published"
+unit = "text"
+source_url = "https://blooprint.in/blog/amazon-ae-ppc-guide/"
+source_type = "secondary"
+quote = "Amazon does not publish average click prices for the UAE, so any cost-per-click figure you read elsewhere is an estimate."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Treat every UAE, Saudi or Egyptian click benchmark as unsourced; buy 100 clicks and measure."
+page_date = "2026-10-13"
+
+[[fact]]
+id = "noon.ads.auction"
+market = "GCC"
+claim = "noon ads: the winner pays the full bid"
+value = "first-price auction"
+unit = "text"
+source_url = "https://intercom.help/noon-adsupport/en/articles/10714264-campaign-bidding"
+source_type = "official"
+quote = "noon ads uses a first-price auction model"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Unlike a second-price auction, an overbid is paid in full: start low and raise in steps."
+
+[[fact]]
+id = "noon.ads.bid.multiplier"
+market = "GCC"
+claim = "noon product ads: dynamic option can raise the bid"
+value = 2
+unit = "x bid"
+source_url = "https://intercom.help/noon-adsupport/en/articles/10682293-create-a-product-ads-campaign"
+source_type = "official"
+quote = "Increases your bid by up to 2x during high competition periods"
+accessed = 2026-12-30
+confidence = "high"
+notes = "With a first-price auction the click can then cost twice the bid set; halve the bid or leave the option off."
+
+[[fact]]
+id = "allegro.ads.cpc.min"
+market = "PL"
+claim = "Allegro Ads: lowest click price"
+value = 0.1
+unit = "PLN/click"
+source_url = "https://www.shoper.pl/learn/artykul/promowanie-ofert-allegro-kosztuje-coraz-wiecej"
+source_type = "secondary"
+quote = "Minimalny koszt kliknięcia w reklamę może wynosić 10 groszy"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "25 groszy in some categories, per the same page. No average is given."
+page_date = "2026-07-29"
+derived = "10 groszy / 100"
+
+[[fact]]
+id = "bol.ads.budget.recommended"
+market = "NL"
+claim = "bol Sponsored Products: starting daily budget bol recommends"
+value = 15
+unit = "EUR/day"
+source_url = "https://partnerplatform.bol.com/en/idp/bids-and-budgets-sp"
+source_type = "official"
+quote = "We raden aan om te beginnen met een dagbudget van 15 euro"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No official minimum on the page; bol sets a minimum click price per auction and does not publish it."
+
+[[fact]]
+id = "mercadolibre.ads.acos-target.retired.mx"
+market = "MX"
+claim = "Mercado Libre Product Ads: target ACOS field removed, campaigns run on target ROAS"
+value = "2026-03-30"
+unit = "date"
+source_url = "https://algoritmodigital.com.ar/publicidad-en-mercado-libre-mexico-roas-objetivo-2025/"
+source_type = "secondary"
+quote = "ACOS objetivo se apagó como referencia el 30 de marzo de 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Turn an ACOS limit into ROAS = 1 / ACOS before setting a campaign."
+page_date = "2026-08-23"
+
+[[fact]]
+id = "noon.directship.1kg.eg"
+market = "EG"
+claim = "noon seller-shipped order: outbound fee for a standard parcel over 0.5 to 1 kg, pickup, before VAT"
+value = 52.5
+unit = "EGP/order"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = ">0.50 kg & <=1.0 kg | 52.5 | 50.5"
+accessed = 2026-12-30
+confidence = "high"
+notes = "50.5 when the seller drops off. Charged for each shipment on the higher of real and volume weight; not refunded, apart from cases such as a customer who cannot be reached."
+
+[[fact]]
+id = "noon.directship.rebate.eg"
+market = "EG"
+claim = "noon gives back part of the delivery fee the customer paid, small orders only"
+value = 25
+unit = "EGP/order"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "up to a maximum of 25 EGP per order, after the shipping is completed"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cap 25 for orders under 400 EGP, 12.5 from 400 to 800, nothing above. Nothing comes back when the customer paid no delivery fee."
+
+[[fact]]
+id = "noon.return.admin_fee.eg"
+market = "EG"
+claim = "noon return fee when the seller is at fault: the lesser of a fixed sum and 20% of the commission"
+value = 15
+unit = "EGP/item"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "The fee will be the lesser of 15 EGP or 20% of the referral fee for the returned item."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies to wrong, damaged, defective or fake items. The commission share is the smaller one on cheap goods."
+
+[[fact]]
+id = "noon.directship.1kg.sa"
+market = "SA"
+claim = "noon seller-shipped order: outbound fee for a standard parcel over 0.5 to 1 kg, pickup, before VAT"
+value = 20.5
+unit = "SAR/order"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-ksa"
+source_type = "official"
+quote = ">0.50 kg & <=1.0 kg | 20.5 | 18.5"
+accessed = 2026-12-30
+confidence = "high"
+notes = "18.5 when the seller drops off. Charged for each shipment on the higher of real and volume weight; not refunded, apart from cases such as a customer who cannot be reached."
+
+[[fact]]
+id = "noon.directship.rebate.sa"
+market = "SA"
+claim = "noon gives back part of the delivery fee the customer paid, small orders only"
+value = 12
+unit = "SAR/order"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-ksa"
+source_type = "official"
+quote = "up to a maximum of 12 SAR per order"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cap 12 for orders under 100 SAR, 6 from 100 to 500, nothing above. Nothing comes back when the customer paid no delivery fee."
+
+[[fact]]
+id = "noon.return.admin_fee.sa"
+market = "SA"
+claim = "noon return fee when the seller is at fault: the lesser of a fixed sum and 20% of the commission"
+value = 15
+unit = "SAR/item"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-ksa"
+source_type = "official"
+quote = "The fee will be the lesser of 15 SAR or 20% of the referral fee for the returned item."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies to wrong, damaged, defective or fake items. The commission share is the smaller one on cheap goods."
+
+[[fact]]
+id = "noon.directship.1kg.ae"
+market = "AE"
+claim = "noon seller-shipped order: outbound fee for a standard parcel over 0.5 to 1 kg, pickup, before VAT"
+value = 15.0
+unit = "AED/order"
+source_url = "https://supportagent.noon.partners/portal/en/kb/articles/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = ">0.50 kg & <=1.0 kg | 15.0 | 13.0"
+accessed = 2026-12-30
+confidence = "high"
+notes = "13.0 when the seller drops off. Charged for each shipment on the higher of real and volume weight; not refunded, apart from cases such as a customer who cannot be reached."
+
+[[fact]]
+id = "noon.directship.rebate.ae"
+market = "AE"
+claim = "noon gives back part of the delivery fee the customer paid, small orders only"
+value = 10
+unit = "AED/order"
+source_url = "https://supportagent.noon.partners/portal/en/kb/articles/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "up to a maximum of 10 AED per order, after the delivery is completed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cap 10 for orders under 100 AED, 5 from 100 to 500, nothing above. Nothing comes back when the customer paid no delivery fee."
+
+[[fact]]
+id = "noon.return.admin_fee.ae"
+market = "AE"
+claim = "noon return fee when the seller is at fault: the lesser of a fixed sum and 20% of the commission"
+value = 15
+unit = "AED/item"
+source_url = "https://supportagent.noon.partners/portal/en/kb/articles/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "The fee will be the lesser of 15 AED or 20% of the referral fee for the returned item."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies to wrong, damaged, defective or fake items. The commission share is the smaller one on cheap goods."
+
+[[fact]]
+id = "noon.cancel.fee"
+market = "GCC"
+claim = "noon: the seller who cancels pays the full commission of the category"
+value = "equal to the referral fee"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-ksa"
+source_type = "official"
+quote = "The cancellation fee for each category will match the FBP referral fee for that category."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same sentence on the UAE page; Egypt is F:noon.cancellation-fee.eg. Where commission is tiered, the highest tier counts. Wrong stock numbers cost 12 to 27% of the price."
+
+[[fact]]
+id = "noon.cancel.rate.max"
+market = "GCC"
+claim = "noon: highest seller cancellation rate in any 7 days"
+value = 2.5
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/directship-seller-performance-management"
+source_type = "official"
+quote = "Sellers are expected to keep their Cancellation Rate under 2.5% within any given 7-day period."
+accessed = 2026-12-30
+confidence = "high"
+notes = "One cancelled order among 40 or fewer in the week breaks it. Lost before handover counts too."
+
+[[fact]]
+id = "noon.late.rate.max"
+market = "GCC"
+claim = "noon: highest late shipment rate"
+value = 3
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/directship-seller-performance-management"
+source_type = "official"
+quote = "Maintaining a Late Shipment Rate below 3% is required."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Breach leads to stock pulldown, offers switched off, then suspension."
+
+[[fact]]
+id = "trendyol.penalty.points.closure.tr"
+market = "TR"
+claim = "Trendyol violation points at which the shop is closed for good"
+value = 48
+unit = "points"
+source_url = "https://birfatura.com/trendyol-cezasi-ne-kadar/"
+source_type = "secondary"
+quote = "48 puan: Süresiz mağaza kapatma"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "12 points: 2 days closed; 24: 5 days; 36: 7 days."
+page_date = "2026-10-16"
+
+[[fact]]
+id = "trendyol.fine.counterfeit.max.tr"
+market = "TR"
+claim = "Trendyol fine for sending a fake product"
+value = 10000
+unit = "TRY"
+source_url = "https://birfatura.com/trendyol-cezasi-ne-kadar/"
+source_type = "secondary"
+quote = "10.000 TL’ye kadar"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same ceiling for steering a customer to another channel (so no leaflet for your own shop in the box). For fakes the shop is closed for good and appeals are not accepted."
+page_date = "2026-10-16"
+
+[[fact]]
+id = "trendyol.cancel.daily.max.tr"
+market = "TR"
+claim = "Trendyol: seller cancellations allowed per day"
+value = 50
+unit = "orders/day"
+source_url = "https://birfatura.com/trendyol-cezasi-ne-kadar/"
+source_type = "secondary"
+quote = "Satıcılar sipariş iptali yapabilir, ancak bu durum günde 50 adetle sınırlıdır."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Above it, or when stock is missing, the item is locked, a cancellation penalty follows after 3 working days and the account can be suspended. Amounts are not on the page."
+page_date = "2026-10-16"
+
+[[fact]]
+id = "hepsiburada.cancel.rate.max.tr"
+market = "TR"
+claim = "Hepsiburada limits a shop's visibility above this monthly cancellation rate"
+value = 2
+unit = "percent"
+source_url = "https://birfatura.com/hepsiburada-cezalari-nelerdir/"
+source_type = "secondary"
+quote = "Aylık iptal oranı %2’nin üzerinde olan satıcıların mağaza görünürlüğü kısıtlanır."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Late and cancelled orders also cost a share of the order value that the page does not give; a wrong item costs the order value plus delivery."
+page_date = "2026-12-01"
+
+[[fact]]
+id = "mercadolivre.cancel.rate.green.br"
+market = "BR"
+claim = "Mercado Livre: seller cancellations that keep the green reputation"
+value = 2
+unit = "percent"
+source_url = "https://gosmarter.com.br/mercado-livre-cancelamento-venda-2026-reputacao/"
+source_type = "secondary"
+quote = "Em 2026 o limite para manter o verde gira em torno de 2% das vendas do período"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Agency figure: yellow to about 4%, orange to 7%, red above. Window 60 days for larger sellers, up to 365 for small ones. Losing the colour raises cost and lowers visibility."
+
+[[fact]]
+id = "bol.strike.closure"
+market = "NL"
+claim = "bol: strikes that close the account for at least a year"
+value = 7
+unit = "strikes"
+source_url = "https://partnerplatform.bol.com/en/need-help/performance/check-on-performance-during-the-groeikracht-period/"
+source_type = "official"
+quote = "7 strikes: your seller account will be closed for at least 1 year."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Counted over the last 22 settled weeks; at 5 strikes sales are paused."
+
+[[fact]]
+id = "bol.buybox.quality-score"
+market = "NL"
+claim = "bol: the quality score weighs in the buy box beside price and delivery promise"
+value = "counts"
+unit = "text"
+source_url = "https://partnerplatform.bol.com/en/idp/quality-score"
+source_type = "official"
+quote = "The higher your score, the greater your chance of the best position in the buy box."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Many sellers of the same EAN share one page, so without the buy box a wholesale item sells little."
+
+[[fact]]
+id = "allegro.ranking.sales"
+market = "PL"
+claim = "Allegro relevance order: how often buyers bought the product"
+value = "sales history"
+unit = "text"
+source_url = "https://help.allegro.com/sell/pl/a/jestem-sprzedajacym-na-czym-polega-sortowanie-po-trafnosci-AgbzAwo9LcR"
+source_type = "official"
+quote = "jak często klienci kupujący kupowali dany produkt"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Other factors on the page: match with the search phrase, rating and number of ratings, views, clicks, baskets over several periods, favourites, average price."
+
+[[fact]]
+id = "allegro.ranking.promoted"
+market = "PL"
+claim = "Allegro relevance order: a promoted top offer counts for the product"
+value = "promotion counts"
+unit = "text"
+source_url = "https://help.allegro.com/sell/pl/a/jestem-sprzedajacym-na-czym-polega-sortowanie-po-trafnosci-AgbzAwo9LcR"
+source_type = "official"
+quote = "to, czy Top oferta danego produktu jest promowana."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Listing under an existing product with sales inherits its place; a new product page starts at zero."
+
+[[fact]]
+id = "trendyol.ranking.seller-score.tr"
+market = "TR"
+claim = "Trendyol search order: a higher seller score lifts the products"
+value = "seller score counts"
+unit = "text"
+source_url = "https://www.ticimax.com/blog/trendyol-seo-teknikleri"
+source_type = "vendor"
+quote = "Trendyol satıcı puanınız ne kadar yüksekse Trendyol algoritması ürünlerinizi"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Software vendor's blog, no Trendyol source given. It names delivery speed, return rate and reviews as inputs to the score."
+
+[[gap]]
+question = "Average ACoS, ROAS, conversion or click price measured on Trendyol, Hepsiburada, Noon, Jumia, Amazon.eg, .sa and .ae, Daraz, Mercado Livre or bol"
+tried = "Searches in Turkish, English, Portuguese, Spanish and Indonesian; the agency pages read give worked examples only, and one says outright that Amazon publishes no UAE click price"
+
+[[gap]]
+question = "Share of orders that come without an ad, on any of these marketplaces"
+tried = "No page read gives one"
+
+[[gap]]
+question = "Minimum bid and budget of noon ads, Daraz Sponsored Discovery, Mercado Livre Product Ads and Hepsiburada ads"
+tried = "noon bidding and campaign articles carry no minimum; the noon FAQ page came back empty; Mercado Ads guide names none; no Daraz page found by search"
+
+[[gap]]
+question = "Late dispatch and cancellation amounts on Trendyol and Hepsiburada"
+tried = "Both birfatura pages only say the penalty is a share of the order value"
+
+[[gap]]
+question = "Who pays the return parcel on Trendyol and how much"
+tried = "faturaport page of April 2026 says it is a share of the outbound price without giving it"
+
+[[gap]]
+question = "Jumia Egypt penalties and return fees; Amazon.eg Easy Ship fee by weight"
+tried = "No Egyptian page found by search; the Amazon forum notice links to a help page behind the seller login"
+
+[[gap]]
+question = "What Mercado Livre itself says decides the order of search results"
+tried = "The seller-centre page refused the fetch"
+
+[[gap]]
+question = "Wholesale prices in Saudi Arabia, UAE, Pakistan, Indonesia, Brazil, Mexico and Poland"
+tried = "One search each for Brazil and Pakistan gave only classifieds and retail shops; the other five were not tried, the fetch budget went to Turkey and Egypt"
+
+[[gap]]
+question = "Wholesale clothing prices from Merter or Laleli next to a retail price"
+tried = "lonca.co hides prices behind a sign-up; toptanburadan.com refused; the visible T-shirt price is a print-shop price"
+
+[[gap]]
+question = "Pasabahce glassware wholesale pair"
+tried = "pakettoptan.com shows prices but its footer forbids collecting them without permission, so none were stored"
+
+[[gap]]
+question = "Whether the Enfa and egygomla prices include VAT"
+tried = "Neither the product pages nor the catalogue say; ask for a written quote"

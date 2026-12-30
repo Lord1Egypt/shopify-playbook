@@ -103,7 +103,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
             pay_pct = pay_fixed = 0.0           # marketplace commission covers payment
     listed = b.get("listed", False)             # own goods on a local marketplace that takes the money, prints the label and brings most visitors
     if listed:
-        platform_pct, pay_pct, pay_fixed = m["mkt_commission"], 0.0, 0.0
+        platform_pct, pay_pct, pay_fixed, delivery = m["mkt_commission"], 0.0, 0.0, m.get("mkt_delivery", delivery)
     cod = 0.0 if b["supply"] in ("none", "china", "pod") else m["cod_share"]
     if b.get("force_cod"):
         cod = 1.0

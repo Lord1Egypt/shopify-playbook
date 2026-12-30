@@ -1,0 +1,1265 @@
+# Legal round 5a: Jordan, Oman, Bahrain, Morocco. Read on 2026-12-30.
+
+[[fact]]
+id = "om.ecom.licence.individual_omani"
+market = "OM"
+claim = "Oman: an individual without a company gets the e-commerce licence only as an Omani national aged 18 or over; a company needs a commercial registration"
+value = "Omani nationals only"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "أن يكون طالب الترخيص عماني الجنسية."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 3. Art. 2 bans online selling without the licence (official text behind om.ecom.licence)."
+
+[[fact]]
+id = "om.ecom.foreigner"
+market = "OM"
+claim = "Oman: a non-Omani sells online through the foreign investment law (a company), not the individual licence"
+value = "through the Foreign Capital Investment Law"
+unit = "text"
+source_url = "https://www.omanobserver.om/article/1149248/business/oman-begins-implementation-of-e-commerce-regulations"
+source_type = "secondary"
+quote = "Non-Omanis can engage in e-commerce according to the provisions of the Foreign Capital Investment Law."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Capital and fee not read."
+
+[[fact]]
+id = "om.ecom.licence.validity"
+market = "OM"
+claim = "Oman: e-commerce licence runs 1, 2 or 3 years, renewal asked before it ends"
+value = "1-3 years"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "وتكون مدته عاما واحدا أو (٢) عامين أو (٣) ثلاثة أعوام بناء على طلب طالب الترخيص."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "om.ecom.licence.names_store"
+market = "OM"
+claim = "Oman: the licence names the exact store or electronic channel used"
+value = "store named on the licence"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "يقيد في الترخيص الوسيلة الإلكترونية أو المتجر الإلكتروني الذي سيمارس عن طريقه المرخص له نشاطه."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 5. A second store or channel probably needs an amendment [L]."
+
+[[fact]]
+id = "om.ecom.site.licence_number"
+market = "OM"
+claim = "Oman: the site shows the licence number and trademark, tax number if any, contact and customer service data"
+value = "licence number on site"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "رقم الترخيص، والعلامة التجارية."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 9 items 4, 5, 6."
+
+[[fact]]
+id = "om.ecom.site.return_policy"
+market = "OM"
+claim = "Oman: the site publishes the exchange and return policy; terms of use, complaint steps and data protection measures are on the same list"
+value = "required on site"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "سياسة الاستبدال والاسترجاع وفقا للقوانين المعمول بها."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 9 items 2, 3, 7, 8."
+
+[[fact]]
+id = "om.ecom.payment_provider"
+market = "OM"
+claim = "Oman: the store must be linked to a bank or payment provider licensed in Oman"
+value = "licensed in Oman"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "يجب على المرخص له الارتباط بمصرف أو مزود خدمة للمدفوعات مرخص له في سلطنة عمان"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 10. Read literally a cash-on-delivery-only store or a foreign gateway alone does not meet it."
+
+[[fact]]
+id = "om.ecom.notifications_optout"
+market = "OM"
+claim = "Oman: customers need a way to stop electronic notifications"
+value = "opt-out required"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "يجب على المرخص له أن يتيح للمستهلك وسيلة لطلب وقف إرسال الإشعارات الإلكترونية."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 12."
+
+[[fact]]
+id = "om.ecom.fine.max"
+market = "OM"
+claim = "Oman: maximum administrative fine under the e-commerce rules, doubled on repeat within 3 years"
+value = 500
+unit = "OMR"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "غرامة إدارية لا تزيد على (٥٠٠) خمسمائة ريال عماني"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 18."
+
+[[fact]]
+id = "om.ecom.block"
+market = "OM"
+claim = "Oman: the ministry may have the store blocked, and cancel the licence on repeat"
+value = "store blocked"
+unit = "text"
+source_url = "https://qanoon.om/p/2023/mociip20230499/"
+source_type = "government"
+quote = "حجب المتجر الإلكتروني للمرخص له بالتنسيق مع الجهة المختصة."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 18."
+
+[[fact]]
+id = "om.discount.licence"
+market = "OM"
+claim = "Oman: a licence is needed before discounts are advertised"
+value = "licence required"
+unit = "text"
+source_url = "https://timesofoman.com/article/178507-oman-retailers-must-disclose-original-and-discounted-prices"
+source_type = "secondary"
+quote = "businesses must obtain a licence before advertising discounts and display the licence prominently inside their stores."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+notes = "The article speaks of shops; online stores not named."
+
+[[fact]]
+id = "om.discount.min_pct"
+market = "OM"
+claim = "Oman: an advertised discount must generally be at least this deep"
+value = 20
+unit = "percent"
+source_url = "https://timesofoman.com/article/178507-oman-retailers-must-disclose-original-and-discounted-prices"
+source_type = "secondary"
+quote = "discounts must generally be at least 20%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+notes = "Exceptions: food, vehicles, gold, precious stones, jewellery and similar."
+
+[[fact]]
+id = "om.discount.fine"
+market = "OM"
+claim = "Oman: fine for breaking the discount rules, doubled on repeat"
+value = 500
+unit = "OMR"
+source_url = "https://timesofoman.com/article/178507-oman-retailers-must-disclose-original-and-discounted-prices"
+source_type = "secondary"
+quote = "administrative fine of OMR500, which doubles for repeat offences."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "om.discount.price_display"
+market = "OM"
+claim = "Oman: a discount shows the original price, the new price and the percentage"
+value = "three figures shown"
+unit = "text"
+source_url = "https://timesofoman.com/article/178507-oman-retailers-must-disclose-original-and-discounted-prices"
+source_type = "secondary"
+quote = "clearly show the original and discounted prices of products, together with the discount percentage."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "om.consumer.arabic_invoice"
+market = "OM"
+claim = "Oman: every sale needs an invoice in Arabic (another language may stand beside it)"
+value = "Arabic invoice"
+unit = "text"
+source_url = "https://alp.unescwa.org/sites/default/files/2023-03/Executive_Regulation_omanCP%20no%2077%202017_Law.pdf"
+source_type = "government"
+quote = "The invoice must be written in Arabic and may use any other language alongside the Arabic."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 12 of consumer regulation 77/2017, English text on the ESCWA portal; later amendments not checked."
+
+[[fact]]
+id = "om.consumer.no_refund_clause_void"
+market = "OM"
+claim = "Oman: a 'no refund, no exchange' clause is invalid"
+value = "invalid clause"
+unit = "text"
+source_url = "https://alp.unescwa.org/sites/default/files/2023-03/Executive_Regulation_omanCP%20no%2077%202017_Law.pdf"
+source_type = "government"
+quote = "Sold items are not refundable, returnable or exchangeable."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 20(1) lists this wording as an invalid condition."
+
+[[fact]]
+id = "om.consumer.invoice_fine"
+market = "OM"
+claim = "Oman: fine for invoice and price-display breaches"
+value = "50-200"
+unit = "OMR"
+source_url = "https://alp.unescwa.org/sites/default/files/2023-03/Executive_Regulation_omanCP%20no%2077%202017_Law.pdf"
+source_type = "government"
+quote = "not less than fifty Omani Rials (R.O. 50/-) and not more than two hundred Omani Rials (R.O. 200/-)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 50, covers arts. 12, 13, 14, 24, 25, 27, 39; doubles on repeat, daily amounts up to OMR 2,000 in total."
+
+[[fact]]
+id = "om.influencer.licence"
+market = "OM"
+claim = "Oman: a paid influencer needs a ministry licence and works through a commercial company; the brand must check the licence"
+value = "licence required"
+unit = "text"
+source_url = "https://blog.decree.om/2022/mjomba-regulated-new-mociip-decision-requires-social-media-influencers-to-be-licensed/"
+source_type = "secondary"
+quote = "obtain a licence from MOCIIP before commencing their operations."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-12-28"
+notes = "Decision 619/2022; the brand's duty to check is art. 8."
+
+[[fact]]
+id = "om.influencer.own_goods"
+market = "OM"
+claim = "Oman: a merchant promoting its own goods needs no influencer licence"
+value = "exempt"
+unit = "text"
+source_url = "https://blog.decree.om/2022/mjomba-regulated-new-mociip-decision-requires-social-media-influencers-to-be-licensed/"
+source_type = "secondary"
+quote = "Merchants selling their own products and services are also not required to apply for a licence."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-12-28"
+
+[[fact]]
+id = "om.influencer.fine"
+market = "OM"
+claim = "Oman: maximum fine for unlicensed paid promotion"
+value = 1000
+unit = "OMR"
+source_url = "https://blog.decree.om/2022/mjomba-regulated-new-mociip-decision-requires-social-media-influencers-to-be-licensed/"
+source_type = "secondary"
+quote = "fined up to 1,000 Rial Omani"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-12-28"
+
+[[fact]]
+id = "om.privacy.enforced"
+market = "OM"
+claim = "Oman: the personal data law is fully enforceable since this date"
+value = "2026-02-05"
+unit = "date"
+source_url = "https://cms.law/en/omn/legal-updates/oman-personal-data-protection-law-entering-the-enforcement-phase"
+source_type = "secondary"
+quote = "is now fully enforceable as of 5 February 2026"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Explicit consent, written privacy notice before collection (ideally Arabic first), breach notice in 72 hours, a named data protection officer."
+
+[[fact]]
+id = "om.privacy.fine"
+market = "OM"
+claim = "Oman: administrative fine per data protection breach"
+value = 2000
+unit = "OMR"
+source_url = "https://cms.law/en/omn/legal-updates/oman-personal-data-protection-law-entering-the-enforcement-phase"
+source_type = "secondary"
+quote = "fines of up to OMR 2,000 per violation."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The law's own criminal fines were not read."
+
+[[fact]]
+id = "om.einvoice.small.start"
+market = "OM"
+claim = "Oman: VAT-registered businesses under OMR 5 million supplies must issue e-invoices from this date"
+value = "2027-10-01"
+unit = "date"
+source_url = "https://gulfnews.com/business/economy/oman-mandates-e-invoicing-for-vat-registered-businesses-from-april-2027-1.500635473"
+source_type = "secondary"
+quote = "those below the OMR5 million threshold will come under the requirements from October 1, 2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decision 189/2026. Above OMR 5 million: 2027-04-01. How sales to consumers are treated is not stated."
+
+[[fact]]
+id = "bh.virtual_cr.bahraini_only"
+market = "BH"
+claim = "Bahrain: the virtual (Sijili) registration is for Bahraini nationals only, as a sole proprietorship (Decision 51/2024)"
+value = "Bahrainis only"
+unit = "text"
+source_url = "https://lloc.gov.bh/FullEn/RCIN5124.docx"
+source_type = "government"
+quote = "must be of Bahraini nationality."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Foreign owner: ordinary commercial registration."
+
+[[fact]]
+id = "bh.virtual_cr.online_sales"
+market = "BH"
+claim = "Bahrain: online sales is one of the activities open to the virtual registration (code 4791)"
+value = "activity 4791"
+unit = "text"
+source_url = "https://lloc.gov.bh/FullEn/RCIN5124.docx"
+source_type = "government"
+quote = "Online Sales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Table 1."
+
+[[fact]]
+id = "bh.virtual_cr.no_foreign_staff"
+market = "BH"
+claim = "Bahrain: a virtual registration cannot get work permits for foreign staff"
+value = "not allowed"
+unit = "text"
+source_url = "https://lloc.gov.bh/FullEn/RCIN5124.docx"
+source_type = "government"
+quote = "are prohibited from obtaining permits to recruit foreign labour for the licensed activity."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 5."
+
+[[fact]]
+id = "bh.virtual_cr.banned_goods"
+market = "BH"
+claim = "Bahrain: goods in table 2 (food and drink, medical products, weapons and others, 12 groups) cannot be sold online on a virtual registration"
+value = "banned"
+unit = "text"
+source_url = "https://lloc.gov.bh/FullEn/RCIN5124.docx"
+source_type = "government"
+quote = "the licence holder is prohibited from dealing in any of the products listed in Table No. (2)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 4."
+
+[[fact]]
+id = "bh.online_retail.local_goods"
+market = "BH"
+claim = "Bahrain: ministry FAQ for internet retail asks for goods bought from the local market only, which would rule out dropshipping from abroad on this registration"
+value = "local market only"
+unit = "text"
+source_url = "https://moic.gov.bh/en/node/1341"
+source_type = "government"
+quote = "and to commit to buying products for sale from the local market only."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated page. Decision 61/2021 repealed one clause of the older rule and Decision 51/2024 replaced it all; the condition was not seen in the 2024 text. Ask the ministry in writing before importing."
+
+[[fact]]
+id = "bh.online_retail.website_first"
+market = "BH"
+claim = "Bahrain: the online store must already exist when the registration is requested"
+value = "website required"
+unit = "text"
+source_url = "https://moic.gov.bh/en/node/1341"
+source_type = "government"
+quote = "with the requirement to provide an existing website for the virtual store"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated page. Build the site unpublished, then register."
+
+[[fact]]
+id = "bh.cr.fee"
+market = "BH"
+claim = "Bahrain: registration fee for a sole proprietorship, activity fee on top"
+value = 50
+unit = "BHD"
+source_url = "https://almaal.org/sijili-bahrain-virtual-commercial-registration-2027"
+source_type = "secondary"
+quote = "50 دينارًا"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Same page: BHD 100 for the first 3 activities, BHD 20 activity licence request, renewal BHD 50. Sijilat shows the final sum."
+
+[[fact]]
+id = "bh.estore.link_registered"
+market = "BH"
+claim = "Bahrain: the store link is entered in the ministry's registration system"
+value = "link registered"
+unit = "text"
+source_url = "https://www.newsofbahrain.com/bahrain/107662.html"
+source_type = "secondary"
+quote = "register their e-store link in the ministry's system"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-01-23"
+
+[[fact]]
+id = "bh.consumer.invoice"
+market = "BH"
+claim = "Bahrain: customer is owed a dated invoice with product type, price and warranty period"
+value = "dated invoice"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3512.docx"
+source_type = "government"
+quote = "a dated invoice showing the type of product, price and warranty period, if any."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 35/2012 art. 5; unofficial English translation."
+
+[[fact]]
+id = "bh.consumer.no_return_wording"
+market = "BH"
+claim = "Bahrain: an invoice may not say 'no return or exchange'"
+value = "banned wording"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3512.docx"
+source_type = "government"
+quote = "The invoice shall not include wording on the non-return or replacement of the product"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 7(3)."
+
+[[fact]]
+id = "bh.consumer.supplier_identity"
+market = "BH"
+claim = "Bahrain: business identification data goes on all documents, electronic ones included"
+value = "required"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3512.docx"
+source_type = "government"
+quote = "electronic documents and instruments."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 4."
+
+[[fact]]
+id = "bh.consumer.defect_remedy"
+market = "BH"
+claim = "Bahrain: defective or non-conforming goods are replaced or taken back with refund"
+value = "replace or refund"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3512.docx"
+source_type = "government"
+quote = "Replacement of the goods, subject to the contract, or recovery thereof with the return of its price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 8(1). No general change-of-mind right was found."
+
+[[fact]]
+id = "bh.consumer.fine.court"
+market = "BH"
+claim = "Bahrain: court fine for breaking the core duties of the consumer law (identity, price, advertising, returns)"
+value = 10000
+unit = "BHD"
+source_url = "https://www.lloc.gov.bh/FullEn/K3512.docx"
+source_type = "government"
+quote = "a fine not exceeding ten thousand Dinars"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "ten thousand in words"
+notes = "Art. 20 in the 2012 text; Law 28/2026 amended parts of the law."
+
+[[fact]]
+id = "bh.consumer.fine.admin"
+market = "BH"
+claim = "Bahrain: administrative fine since June 2026 under the consumer law"
+value = 20000
+unit = "BHD"
+source_url = "https://www.lloc.gov.bh/PDF/K2826.pdf"
+source_type = "government"
+quote = "توقيع غرامة إدارية إجمالية بما لا يجاوز عشرين ألف دينار بحريني"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-18"
+derived = "twenty thousand in words"
+notes = "Law 28/2026, gazette 3889 of 2026-06-18, in force the next day. Daily fines up to BHD 1,000 (2,000 on repeat) are also possible, total capped at 20,000; closure up to 3 months."
+
+[[fact]]
+id = "bh.discount.approval"
+market = "BH"
+claim = "Bahrain: approval of the Consumer Protection Directorate is needed before a price cut or campaign is advertised"
+value = "approval required"
+unit = "text"
+source_url = "https://www.newsofbahrain.com/en/article/ministry-issued-8000-licences-for-sales-and-draws-wk_post-135677.md"
+source_type = "secondary"
+quote = "requires shops and firms to seek approval before they run any campaign or advertise price cuts"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-19"
+notes = "Online stores are not named; filed online. 5,150 sale licences were given in 2025."
+
+[[fact]]
+id = "bh.discount.two_prices"
+market = "BH"
+claim = "Bahrain: discounted goods show the price before and after"
+value = "both prices"
+unit = "text"
+source_url = "https://moic.gov.bh/sites/default/files/2025-04/Consumer%20Protection%20Directorate%20-%20Commercial%20Discount-Sale%20Campaigns%20Controls.pdf"
+source_type = "government"
+quote = "Price tags must be prominently displayed on items, showing both the pre-discount and post-discount prices"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Written for price tags in shops; use the same on product pages."
+
+[[fact]]
+id = "bh.privacy.prior_notice"
+market = "BH"
+claim = "Bahrain: notify the data protection authority before automated processing of customer data"
+value = "prior notice"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3018.docx"
+source_type = "government"
+quote = "The Data Controller shall give prior notice to the Authority of any wholly or partially automated processing operation."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 30/2018 art. 14. Exempt when a data protection guardian is appointed; other exemptions do not fit a store."
+
+[[fact]]
+id = "bh.privacy.consent"
+market = "BH"
+claim = "Bahrain: consent must be written, explicit and specific"
+value = "written consent"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3018.docx"
+source_type = "government"
+quote = "To be written, explicit, clear, and specific to the processing of certain data."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 24; art. 4 lists cases without consent."
+
+[[fact]]
+id = "bh.privacy.transfer"
+market = "BH"
+claim = "Bahrain: customer data may leave the country only in listed cases, consent being one"
+value = "restricted"
+unit = "text"
+source_url = "https://www.lloc.gov.bh/FullEn/K3018.docx"
+source_type = "government"
+quote = "The Data Controller is prohibited from transferring personal data outside the Kingdom, except for the following cases."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Arts. 12-13. A store hosted abroad falls under this [L]."
+
+[[fact]]
+id = "bh.privacy.fine"
+market = "BH"
+claim = "Bahrain: criminal fine under the data protection law, prison up to 1 year possible"
+value = "1000-20000"
+unit = "BHD"
+source_url = "https://www.lloc.gov.bh/FullEn/K3018.docx"
+source_type = "government"
+quote = "a fine not less than BD 1000/- and not exceeding BD 20,000/-."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 58; doubled for companies."
+
+[[fact]]
+id = "jo.home_business.online_sales"
+market = "JO"
+claim = "Jordan (Amman): 'selling and marketing over the internet' is a listed home profession, so a home store can be licensed"
+value = "listed activity"
+unit = "text"
+source_url = "https://www.amman.jo/site_doc/HBBsBook.pdf"
+source_type = "government"
+quote = "البيع والتسويق عبر الانترنت دون تحديد"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Annex 2, group A, item 36 of the Greater Amman guide. Goods that need outside approval are excluded. Other cities have own rules. Edition date not shown."
+
+[[fact]]
+id = "jo.home_business.staff_max"
+market = "JO"
+claim = "Jordan (Amman): most people who may work in the licensed home, partners and staff together"
+value = 3
+unit = "people"
+source_url = "https://www.amman.jo/site_doc/HBBsBook.pdf"
+source_type = "government"
+quote = "لا يجوز أن يتجاوز عدد افراد العاملين داخل المنزل من الشركاء والموظفين عن 3 أفراد"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The licence holder may hire one employee."
+
+[[fact]]
+id = "jo.registration.fee"
+market = "JO"
+claim = "Jordan: fee to register an individual establishment, by capital"
+value = "10-40"
+unit = "JOD"
+source_url = "https://www.amman.jo/site_doc/HBBsBook.pdf"
+source_type = "government"
+quote = "( ١٠ الى 40) دينار حسب رأس المال المسجل"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Registration in the commercial register comes before the home licence. A first-time trader certificate of JOD 40 is listed too. Undated guide."
+
+[[fact]]
+id = "jo.home_business.page_not_enough"
+market = "JO"
+claim = "Jordan: a trade name or an online sales page does not make the business licensed"
+value = "not a licence"
+unit = "text"
+source_url = "https://almaal.org/jordan-home-business-license"
+source_type = "secondary"
+quote = "لا يكفي تسجيل اسم تجاري أو إنشاء صفحة للبيع عبر الإنترنت لاعتبار المشروع مرخصًا"
+accessed = 2026-12-30
+confidence = "low"
+
+[[fact]]
+id = "jo.home_business.fee"
+market = "JO"
+claim = "Jordan (Amman): base yearly home licence fee; professional fees waived for the first 3 years"
+value = "20-50"
+unit = "JOD"
+source_url = "https://almaal.org/jordan-home-business-license"
+source_type = "secondary"
+quote = "ليتراوح بين 20 و50 دينارًا أردنيًا"
+accessed = 2026-12-30
+confidence = "low"
+
+[[fact]]
+id = "jo.foreign.min_capital_removed"
+market = "JO"
+claim = "Jordan: the JOD 50,000 minimum capital for foreign investors was removed by Regulation 77/2016"
+value = "removed"
+unit = "text"
+source_url = "https://tamimi.com/law-update-articles/recent-updates-on-jordans-foreign-investment-regulation"
+source_type = "secondary"
+quote = "a minimum capital of JOD 50,000."
+accessed = 2026-12-30
+confidence = "low"
+notes = "The quote describes the old rule. Regulation 77/2016 also sets 50% and 49% ownership caps for listed activities; whether online retail is on a list was not confirmed, and amendments were drafted in April 2026."
+
+[[fact]]
+id = "jo.einvoice.who"
+market = "JO"
+claim = "Jordan: anyone selling goods or services worth JOD 1 or more issues an invoice, sales-tax registered or not"
+value = "all sellers"
+unit = "text"
+source_url = "https://www.qoyod.com/blog/e-invoicing/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%84%D8%B2%D9%85-%D8%A8%D8%A7%D9%84%D9%81%D9%88%D8%AA%D8%B1%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86/"
+source_type = "secondary"
+quote = "على بائع أي سلعة أو خدمة لا تقل قيمتها عن دينار واحد تنظيم وإصدار فاتورة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor page citing the invoicing bylaw."
+
+[[fact]]
+id = "jo.einvoice.electronic_since"
+market = "JO"
+claim = "Jordan: a paper invoice alone is no longer enough since this date; invoices go through the national system JoFotara"
+value = "2025-04-01"
+unit = "date"
+source_url = "https://www.qoyod.com/blog/e-invoicing/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%84%D8%B2%D9%85-%D8%A8%D8%A7%D9%84%D9%81%D9%88%D8%AA%D8%B1%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86/"
+source_type = "secondary"
+quote = "ومنذ الأول من أبريل 2025، لم يعد يكفي أن تُصدر فاتورة ورقية"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "jo.einvoice.exempt_limit"
+market = "JO"
+claim = "Jordan: yearly sales below which certain listed licensed shops (groceries, bakeries and the like) skip invoicing"
+value = 75000
+unit = "JOD/year"
+source_url = "https://www.qoyod.com/blog/e-invoicing/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%84%D8%B2%D9%85-%D8%A8%D8%A7%D9%84%D9%81%D9%88%D8%AA%D8%B1%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86/"
+source_type = "secondary"
+quote = "أولًا: أنشطة مرخصة تقل مبيعات أي منها السنوية عن 75,000 دينار"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Listed activities only; online stores are not named. Licensed crafts: JOD 30,000."
+
+[[fact]]
+id = "jo.einvoice.fine"
+market = "JO"
+claim = "Jordan: penalty for not invoicing, doubled on repeat"
+value = "200-500"
+unit = "JOD"
+source_url = "https://www.qoyod.com/blog/e-invoicing/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%84%D8%B2%D9%85-%D8%A8%D8%A7%D9%84%D9%81%D9%88%D8%AA%D8%B1%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86/"
+source_type = "secondary"
+quote = "لا تقل عن 200 دينار ولا تزيد على 500 دينار"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "jo.einvoice.enforcement"
+market = "JO"
+claim = "Jordan: tax department notified 379 businesses, stores and individuals for not using e-invoicing; 7 days to comply"
+value = 379
+unit = "businesses"
+source_url = "https://petra.gov.jo/index.php/en/news/istd-379-businesses-notified-for%C2%A0non-compliance%C2%A0with-e-invoicing-system%C2%A0"
+source_type = "government"
+quote = "granted them legal grace periods to rectify their status before taking any legal action."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-05"
+derived = "379 from the article title"
+notes = "The count is in the page title."
+
+[[fact]]
+id = "jo.consumer.supplier_identity"
+market = "JO"
+claim = "Jordan: buyers have the right to full and correct data on the seller and its address"
+value = "required"
+unit = "text"
+source_url = "https://mit.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%AD%D9%85%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83.pdf"
+source_type = "government"
+quote = "الحصول على المعلومات الكاملة والصحيحة عن المزود وعنوانه."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 7/2017 art. 3."
+
+[[fact]]
+id = "jo.consumer.proof_of_purchase"
+market = "JO"
+claim = "Jordan: buyers have the right to proof of purchase with its basic details"
+value = "required"
+unit = "text"
+source_url = "https://mit.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%AD%D9%85%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83.pdf"
+source_type = "government"
+quote = "الحصول على ما يثبت شراءه للسلعة أو الخدمة والتفاصيل الأساسية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 7/2017 art. 3."
+
+[[fact]]
+id = "jo.consumer.misleading_ads"
+market = "JO"
+claim = "Jordan: adverts that mislead on the product, its total price or payment are banned"
+value = "banned"
+unit = "text"
+source_url = "https://mit.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%AD%D9%85%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83.pdf"
+source_type = "government"
+quote = "يحظر نشر أي إعلان يضلل المستهلك أو يوقعه في الخطأ بخصوص السلعة أو الخدمة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 8."
+
+[[fact]]
+id = "jo.consumer.fine"
+market = "JO"
+claim = "Jordan: fine under the consumer law, prison up to 6 months possible, business ban on repeat"
+value = "250-10000"
+unit = "JOD"
+source_url = "https://mit.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%AD%D9%85%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83.pdf"
+source_type = "government"
+quote = "بغرامة لا تقل عن ( 250 ) مائتين وخمسين دينارا ولا تزيد على ( 10000 ) عشرة آلاف دينار"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 25."
+
+[[fact]]
+id = "jo.privacy.consent"
+market = "JO"
+claim = "Jordan: consent to use personal data must be explicit and documented, on paper or electronically"
+value = "explicit consent"
+unit = "text"
+source_url = "https://www.modee.gov.jo/EBV4.0/Root_Storage/EN/1/PDP_Law_-_English_Version-_officail_translation.pdf"
+source_type = "government"
+quote = "explicit and authenticated, whether in writing or electronically."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 24/2023 art. 5; also specific in purpose and duration."
+
+[[fact]]
+id = "jo.privacy.notice"
+market = "JO"
+claim = "Jordan: tell the person before processing what is collected, why, how long and who processes it"
+value = "notice first"
+unit = "text"
+source_url = "https://www.modee.gov.jo/EBV4.0/Root_Storage/EN/1/PDP_Law_-_English_Version-_officail_translation.pdf"
+source_type = "government"
+quote = "before commencing processing, inform the Data Subject in writing or electronically."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 9."
+
+[[fact]]
+id = "jo.privacy.marketing_transfer"
+market = "JO"
+claim = "Jordan: customer data may not be passed on for marketing without consent"
+value = "consent needed"
+unit = "text"
+source_url = "https://www.modee.gov.jo/EBV4.0/Root_Storage/EN/1/PDP_Law_-_English_Version-_officail_translation.pdf"
+source_type = "government"
+quote = "The purpose of the transfer shall not be the marketing of products or services unless the Data Subject so consents."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 14. Uploading a customer list to an ad platform fits this [L]."
+
+[[fact]]
+id = "jo.privacy.abroad"
+market = "JO"
+claim = "Jordan: the data law also names controllers outside the country"
+value = "applies abroad"
+unit = "text"
+source_url = "https://www.modee.gov.jo/EBV4.0/Root_Storage/EN/1/PDP_Law_-_English_Version-_officail_translation.pdf"
+source_type = "government"
+quote = "located inside or outside the Kingdom"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 2, definition of controller."
+
+[[fact]]
+id = "jo.privacy.fine"
+market = "JO"
+claim = "Jordan: court fine under the data law, doubled on repeat"
+value = "1000-10000"
+unit = "JOD"
+source_url = "https://www.modee.gov.jo/EBV4.0/Root_Storage/EN/1/PDP_Law_-_English_Version-_officail_translation.pdf"
+source_type = "government"
+quote = "no less than (1,000) One Thousand Dinars and no more than (10,000) Ten Thousand Dinars"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 22. Administrative fines up to JOD 500 a day, capped at 3% of last year's revenue (art. 21)."
+
+[[fact]]
+id = "jo.cosmetics.trading_licence"
+market = "JO"
+claim = "Jordan: importing cosmetics starts with a cosmetic trading licence, then per-category approval by the Food and Drug Administration and sample tests"
+value = "licence required"
+unit = "text"
+source_url = "https://tradeportal.customs.gov.jo/procedure/2134?l=en"
+source_type = "government"
+quote = "Obtaining a cosmetic trading license"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Customs trade portal, air import procedure 2134."
+
+[[fact]]
+id = "jo.cosmetics.import_time"
+market = "JO"
+claim = "Jordan: longest total time for a cosmetics import procedure"
+value = 76
+unit = "days"
+source_url = "https://tradeportal.customs.gov.jo/procedure/2134?l=en"
+source_type = "government"
+quote = "Waiting until next step: 1 day 12 hours to 73 days"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "page total: queue + counter + waiting time"
+notes = "The page totals 2 days 12 hours to 76 days."
+
+[[fact]]
+id = "jo.cosmetics.import_cost"
+market = "JO"
+claim = "Jordan: estimated cost of one cosmetics import procedure by air"
+value = 382.4
+unit = "JOD"
+source_url = "https://tradeportal.customs.gov.jo/procedure/2134?l=en"
+source_type = "government"
+quote = "JOD 382.4"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Page's own example assumptions; JOD 25 per cosmetic category, JOD 125 per pharmaceutical cosmetic category."
+
+[[fact]]
+id = "jo.import.lab_test"
+market = "JO"
+claim = "Jordan: imported goods under mandatory standards (electrical goods, textiles and clothing composition) are lab-tested in Jordan"
+value = "lab test"
+unit = "text"
+source_url = "https://trade.gov/country-commercial-guides/jordan-trade-standards"
+source_type = "government"
+quote = "Imported goods subject to mandatory standards require verification through laboratory testing in Jordan."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Toys are not named on this page."
+
+[[fact]]
+id = "ma.auto_entrepreneur.cap.trade"
+market = "MA"
+claim = "Morocco: yearly turnover limit of the auto-entrepreneur status for trade"
+value = 500000
+unit = "MAD/year"
+source_url = "https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537"
+source_type = "secondary"
+quote = "ne doit pas dépasser 500.000 DH pour les activités commerciales, industrielles et artisanales"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-19"
+notes = "Services: MAD 200,000."
+
+[[fact]]
+id = "ma.auto_entrepreneur.tax.trade"
+market = "MA"
+claim = "Morocco: auto-entrepreneur income tax on trade turnover"
+value = 0.5
+unit = "percent"
+source_url = "https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537"
+source_type = "secondary"
+quote = "Le taux est fixé à 0,5% pour les activités commerciales, industrielles et artisanales"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-19"
+notes = "On turnover, not profit. Services 1%."
+
+[[fact]]
+id = "ma.finance_law_2027.electronic_relief"
+market = "MA"
+claim = "Morocco: Finance Law 2027 gives small-business regimes a 50% tax-base deduction on revenue collected electronically, to this date"
+value = "2031-12-31"
+unit = "date"
+source_url = "https://industries.ma/fiscalite-la-loi-de-finances-2027-introduit-de-nouveaux-avantages-pour-les-salaries-et-les-petits-entrepreneurs/"
+source_type = "secondary"
+quote = "31 décembre 2031"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-24"
+notes = "For auto-entrepreneurs, the single professional contribution and the simplified net result. Cash on delivery does not get it."
+
+[[fact]]
+id = "ma.vat.retail_threshold"
+market = "MA"
+claim = "Morocco: a retailer reselling goods becomes liable to VAT at this yearly turnover"
+value = 2000000
+unit = "MAD/year"
+source_url = "https://lookuptax.com/docs/country/morocco-vat-guidelines-indirect-tax"
+source_type = "secondary"
+quote = "est égal ou supérieur à deux millions (2 000 000) de dirhams"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+derived = "written with spaces, 2 000 000"
+notes = "Importers, makers and wholesalers have other tests; ask an accountant."
+
+[[fact]]
+id = "ma.invoice.ice_fine"
+market = "MA"
+claim = "Morocco: invoices carry the business ID (ICE); fine per omission or error"
+value = 100
+unit = "MAD"
+source_url = "https://lookuptax.com/docs/country/morocco-vat-guidelines-indirect-tax"
+source_type = "secondary"
+quote = "identifiant commun de l'entreprise (ICE)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+derived = "MAD 100 per omission, stated on the same page"
+notes = "The amount is stated on the same page, outside the quote."
+
+[[fact]]
+id = "ma.einvoice.status"
+market = "MA"
+claim = "Morocco: electronic invoicing not mandatory yet"
+value = "not in force"
+unit = "text"
+source_url = "https://lookuptax.com/docs/country/morocco-vat-guidelines-indirect-tax"
+source_type = "secondary"
+quote = "no e-invoicing mandate is in force."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-13"
+notes = "Checked by the page on 2026-10-13."
+
+[[fact]]
+id = "ma.trade_register.email_bill"
+market = "MA"
+claim = "Morocco: bill 62.26 makes an e-mail address compulsory in the trade register; one year to update once in force"
+value = "bill, not in force"
+unit = "text"
+source_url = "https://lematin.ma/economie/registre-du-commerce-ladresse-electronique-bientot-obligatoire/380680"
+source_type = "secondary"
+quote = "le texte devant encore être examiné et adopté par le Parlement avant son entrée en vigueur"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "Adopted by the Government Council on 2026-12-10; fine amount not given."
+
+[[fact]]
+id = "ma.distance.offer_info"
+market = "MA"
+claim = "Morocco: a distance offer shows product features, seller name and phone, delivery time and cost, withdrawal right, payment, validity of the price"
+value = "required on site"
+unit = "text"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "Le nom et la dénomination sociale du fournisseur, les coordonnées téléphoniques"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 31-08 art. 29, copy of the law on a legal site; the ministry copy confirms the article."
+
+[[fact]]
+id = "ma.distance.offer_fine"
+market = "MA"
+claim = "Morocco: fine for breaking the distance-offer rules (arts. 29, 30, 32)"
+value = "1200-10000"
+unit = "MAD"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "punies d’une amende de 1200 à 10.000 dirhams."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 177."
+
+[[fact]]
+id = "ma.withdrawal.max_if_not_told"
+market = "MA"
+claim = "Morocco: withdrawal period when the seller did not confirm the information in writing"
+value = 30
+unit = "days"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "de trente jours pour exercer son droit de rétractation, si le fournisseur n’honore pas son engagement"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "thirty in words"
+notes = "Art. 36; 7 days otherwise. Law text confirms ma.return.days (art. 36) and ma.refund.days (art. 37)."
+
+[[fact]]
+id = "ma.refund.fine"
+market = "MA"
+claim = "Morocco: fine for refusing the refund"
+value = "1200-50000"
+unit = "MAD"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "Est punie d’une amende de 1200 à 50.000 DH."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 178."
+
+[[fact]]
+id = "ma.delivery.max_days"
+market = "MA"
+claim = "Morocco: an order must be carried out within this time unless agreed otherwise"
+value = 30
+unit = "days"
+source_url = "https://adala.justice.gov.ma/api/uploads/2024/03/01/protection%20de%20consommateur-1709283839988.pdf"
+source_type = "government"
+quote = "la commande doit être exécutée dans le délai maximum de trente jours"
+accessed = 2026-12-30
+confidence = "high"
+derived = "thirty in words"
+notes = "Art. 39; fine MAD 2,000-20,000 (art. 179)."
+
+[[fact]]
+id = "ma.unsolicited_goods"
+market = "MA"
+claim = "Morocco: silence is not consent; goods the buyer did not order may not be sent for payment"
+value = "banned"
+unit = "text"
+source_url = "https://adala.justice.gov.ma/api/uploads/2024/03/01/protection%20de%20consommateur-1709283839988.pdf"
+source_type = "government"
+quote = "Le silence du consommateur ne vaut pas consentement."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 33. Keep proof of each cash-on-delivery order."
+
+[[fact]]
+id = "ma.sales.display"
+market = "MA"
+claim = "Morocco: a sale (soldes) is only allowed with clear display; adverts state start date, length and goods covered"
+value = "display required"
+unit = "text"
+source_url = "https://adala.justice.gov.ma/api/uploads/2024/03/01/protection%20de%20consommateur-1709283839988.pdf"
+source_type = "government"
+quote = "La vente en solde ne peut être pratiquée que si elle est accompagnée d'un affichage clair et lisible"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Arts. 53-55: stock clearance sales. Fine MAD 2,000-10,000 (art. 181)."
+
+[[fact]]
+id = "ma.free_gift.restricted"
+market = "MA"
+claim = "Morocco: free gifts tied to a sale are banned unless identical to the product or of low value"
+value = "restricted"
+unit = "text"
+source_url = "https://adala.justice.gov.ma/api/uploads/2024/03/01/protection%20de%20consommateur-1709283839988.pdf"
+source_type = "government"
+quote = "Il est interdit de vendre ou d'offrir à la vente des produits ou des biens"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Art. 56, start of the sentence quoted; the exceptions come from a summary of the page, not a quote. Check before a 'buy X, get Y free' offer."
+
+[[fact]]
+id = "ma.misleading_ads.fine"
+market = "MA"
+claim = "Morocco: fine for misleading advertising"
+value = "50000-250000"
+unit = "MAD"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "punies d’une amende de 50.000 à 250 000 Dirhams."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 174 for arts. 21 and 22."
+
+[[fact]]
+id = "ma.price_invoice.fine"
+market = "MA"
+claim = "Morocco: fine for missing price information or receipt"
+value = "2000-5000"
+unit = "MAD"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "punies d’une amende de 2000 à 5.000 Dirhams."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 173 for title II, consumer information; that arts. 3 and 4 sit in it is [L]."
+
+[[fact]]
+id = "ma.invoice.duty"
+market = "MA"
+claim = "Morocco: every buyer gets an invoice, receipt or till slip"
+value = "required"
+unit = "text"
+source_url = "https://mahkamaty.com/blog/wp-content/uploads/2013/11/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-31.08-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83-%D9%81%D8%B1%D9%86%D8%B3%D9%8A1.pdf"
+source_type = "secondary"
+quote = "Le fournisseur est tenu également de délivrer une facture, quittance, ticket de caisse ou"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 4."
+
+[[fact]]
+id = "ma.privacy.marketing_consent"
+market = "MA"
+claim = "Morocco: marketing by SMS, e-mail and the like is banned without prior consent"
+value = "prior consent"
+unit = "text"
+source_url = "https://medias24.com/2023/07/01/donnees-personnelles-ce-que-prevoit-la-loi-en-cas-de-violations/"
+source_type = "secondary"
+quote = "sont interdits sauf en cas de consentement préalable de la personne concernée."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-07-01"
+notes = "The data authority's note allows similar products to a past buyer, with a free opt-out, after declaring the processing to it."
+
+[[fact]]
+id = "ma.privacy.marketing_fine"
+market = "MA"
+claim = "Morocco: fine for unlawful marketing messages, with prison of 3 months to 1 year possible"
+value = "20000-200000"
+unit = "MAD"
+source_url = "https://www.cndp.ma/wp-content/uploads/2025/07/fiche_CNDP_Prospection_RT_fr.pdf"
+source_type = "government"
+quote = "DH 200.000 à 20.000"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07"
+notes = "Data authority note, July 2025; its PDF text is scrambled, so the order of figures is reversed."
+
+[[fact]]
+id = "ma.privacy.undeclared_fine"
+market = "MA"
+claim = "Morocco: fine for a customer file kept without declaration or authorisation of the data authority (CNDP)"
+value = "10000-100000"
+unit = "MAD"
+source_url = "https://medias24.com/2023/07/01/donnees-personnelles-ce-que-prevoit-la-loi-en-cas-de-violations/"
+source_type = "secondary"
+quote = "créer un fichier de données personnelles sans autorisation"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-07-01"
+notes = "Amount on the same page, outside the quote; doubled for companies."
+
+[[fact]]
+id = "ma.privacy.transfer_fine"
+market = "MA"
+claim = "Morocco: fine for sending personal data abroad unlawfully"
+value = "20000-200000"
+unit = "MAD"
+source_url = "https://medias24.com/2023/07/01/donnees-personnelles-ce-que-prevoit-la-loi-en-cas-de-violations/"
+source_type = "secondary"
+quote = "transfert illégal de données à caractère personnel vers un pays étranger"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-07-01"
+notes = "Amount on the same page, outside the quote. A store hosted abroad is concerned [L]."
+
+[[fact]]
+id = "ma.cm_mark.products"
+market = "MA"
+claim = "Morocco: low-voltage electrical goods, equipment under electromagnetic compatibility rules and toys need the Moroccan conformity mark"
+value = "mark required"
+unit = "text"
+source_url = "https://www.mcinet.gov.ma/en/content/products-subject-technical-regulations-requiring-cm-mark"
+source_type = "government"
+quote = "Electrical equipment designed for use within certain voltage limits (so-called low voltage (LV))"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Toys and EMC are the other two families on the page. Since 2020 the maker must fix the mark before import; warehouse marking ended on 2019-12-31."
+
+[[fact]]
+id = "ma.cosmetics.declaration"
+market = "MA"
+claim = "Morocco: making, importing or marketing cosmetics needs a prior declaration to the medicines agency (AMMPS)"
+value = "declaration first"
+unit = "text"
+source_url = "https://lematin.ma/societe/lagence-marocaine-du-medicament-serre-la-vis-sur-le-marche-de-cosmetiques/359451"
+source_type = "secondary"
+quote = "une condition obligatoire avant le démarrage de toute activité liée à la fabrication"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-30"
+
+[[fact]]
+id = "ma.cosmetics.cooperative_no_import"
+market = "MA"
+claim = "Morocco: a cooperative may make and export cosmetics but not import"
+value = "no import"
+unit = "text"
+source_url = "https://lematin.ma/societe/lagence-marocaine-du-medicament-serre-la-vis-sur-le-marche-de-cosmetiques/359451"
+source_type = "secondary"
+quote = "ne peuvent pas importer de produits ou de matières premières."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-30"
+
+[[gap]]
+question = "Bahrain: is the local-market-only condition for internet retail still applied after Decision 51/2024"
+tried = "Ministry FAQ is undated; ministry's Sijili guide of January 2026 did not load; the 2024 text as read shows three conditions without it"
+
+[[gap]]
+question = "Bahrain: minimum discount, length of a sale, permit fee, and whether online-only stores file for discounts"
+tried = "Ministry violations guide (June 2025) did not load; discount controls PDF only gives the two-price rule"
+
+[[gap]]
+question = "Bahrain: penalty for selling online without a commercial registration"
+tried = "Ministry violations guide did not load; press gives 'legal action' only"
+
+[[gap]]
+question = "Oman: fee of the e-commerce licence, capital and steps for a foreign-owned online store"
+tried = "Oman Observer articles and Decision 499/2023 read: no amounts"
+
+[[gap]]
+question = "Oman: marketing consent rule and criminal fines in the data law; treatment of consumer sales in e-invoicing"
+tried = "CMS and Gulf News pages do not state them"
+
+[[gap]]
+question = "Oman: national rules for food supplements and toys beyond the Gulf mark"
+tried = "Not searched; use the gcc.gmark facts"
+
+[[gap]]
+question = "Jordan: whether the 2025 draft bylaw on online stores was adopted"
+tried = "Two searches: nothing newer than the draft; the trade ministry's June 2026 strategy article speaks of a future framework"
+
+[[gap]]
+question = "Jordan: foreign ownership cap for online retail in force today"
+tried = "Tamimi (Regulation 77/2016) gives 50% and 49% without the activity lists; the 2026 article gives no figures"
+
+[[gap]]
+question = "Jordan: discount approval, influencer licence, food supplements and toy rules"
+tried = "2021 press only says discount rules leave out online traders; trade.gov does not name toys"
+
+[[gap]]
+question = "Morocco: text of a law only for e-commerce or platform sellers, and its status at the end of 2026"
+tried = "Searches show announcements (ministry, November 2024) and party proposals, no adopted text"
+
+[[gap]]
+question = "Morocco: whether a foreign resident can take the auto-entrepreneur status; food supplement rules; influencer rules"
+tried = "Not covered by the pages read"
+
+[[gap]]
+question = "Jordan, Oman, Bahrain, Morocco: reporting of seller data by platforms to the tax office; courier rules on cash collection"
+tried = "Nothing found in the pages read"

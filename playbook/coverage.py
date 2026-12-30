@@ -7,7 +7,7 @@ import datetime as dt
 import re
 import tomllib
 
-from . import ROOT, facts, params, scenario, search
+from . import ROOT, choose, facts, params, scenario, search
 
 SHORT = {"start with limits": "START", "measure first": "measure", "bounded test only": "test", "do not start": "no", "too little capital": "small", "no margin": "loss"}
 RANK = ["START", "measure", "test", "no", "small", "loss"]
@@ -35,9 +35,17 @@ def build() -> str:
         row = [m]
         for c in caps:
             v = [(RANK.index(SHORT[r["verdict"]]), r["model"]) for r in feas if r["market"] == m and int(r["capital"]) == c]
+            if not v:
+                row.append("not run")
+                continue
             best = min(v)
             row.append(RANK[best[0]] + (f" ({best[1]})" if best[0] <= 1 else ""))
         grid.append(row)
+
+    listed = []
+    for m in scenario.tables()["models"]["marketplace_local"]["markets"]:
+        d = scenario.build(m, "marketplace_local")
+        listed.append([m, *(choose.price_floor(m, "marketplace_local", g) or "none to 150" for g in (0.3, 0.4, 0.5, 0.6)), f"{d.order.platform_pct:.0%} + {d.order.platform_fixed:.2f}", f"{d.order.delivery:.2f}", d.payout_days])
 
     fit = []
     for md in models:
@@ -58,11 +66,11 @@ def build() -> str:
                 row.append("-")
         share.append(row)
 
-    grid = []
+    dealer = []
     for m in (x for x in ("NL", "DE", "FR", "IT", "ES", "PL", "GB", "US", "CA", "AU", "TR") if x in scenario.tables()["models"]["dealer_dropship"]["markets"]):
         for price in (85, 130, 200):
             got = [scenario.build(m, "dealer_dropship", {"model.base_price": price, "model.goods_share": g}) for g in (0.5, 0.55, 0.6, 0.65, 0.7, 0.8)]
-            grid.append([m, f"{got[0].order.price:.0f}", *(f"{c.beat_share:.0%}" for c in got)])
+            dealer.append([m, f"{got[0].order.price:.0f}", *(f"{c.beat_share:.0%}" for c in got)])
 
     per_market = collections.Counter(f["market"] for f in reg.facts.values())
     data = []
@@ -85,6 +93,7 @@ def build() -> str:
         ["find and vet a supplier", "data/facts/suppliers.toml, `landed`, templates/supplier", "good"],
         ["open the store and accounts", "docs/runbooks.md, data/platforms.toml", "account opening is the owner's"],
         ["test an offer with ads", "`adtest`, results/policy_study.csv, docs/runbooks.md", "good; Meta costs are benchmarks"],
+        ["sell wholesale goods on a local marketplace", "`floor`, docs/runbooks.md rb.local-listing", "fees sourced, ad cost per order carried over from Amazon"],
         ["sell with no ad money", "`organic`, `etsy`, results/organic.csv", "views sourced, conversion guessed"],
         ["scale", "results/scaling.csv, docs/capital.md", "model only"],
         ["cash cycle", "`sim`, docs/results.md", "good"],
@@ -109,7 +118,11 @@ def build() -> str:
         _md(["market", *models], share),
         "## Selling a brand's goods from its own warehouse: what the dealer price must be\n\n"
         "Share of new stores that win, by order value (USD, tax included) and dealer price as a share of the shop price before tax. Open catalogues ask 0.80 to 0.95, approved dealers get about 0.50 to 0.65.",
-        _md(["market", "order", "0.50", "0.55", "0.60", "0.65", "0.70", "0.80"], grid),
+        _md(["market", "order", "0.50", "0.55", "0.60", "0.65", "0.70", "0.80"], dealer),
+        "## Wholesale goods on a local marketplace: the lowest shop price that carries the fees\n\n"
+        "USD, tax included, by wholesale price as a share of the shop price before tax. At this price the break-even cost per order is 1.25 times what a typical new listing pays for ads (that ad figure is the weak part: read it off the first 100 clicks). "
+        "Measured shares: 0.40 in Turkey and 0.39 in Egypt against the middle offer, 0.61 and 0.45 against the lowest [F:tr.wholesale.share.middle] [F:eg.wholesale.share.middle] [F:tr.wholesale.share.lowest] [F:eg.wholesale.share.lowest]. Not worth starting under the floor.",
+        _md(["market", "0.30", "0.40", "0.50", "0.60", "marketplace fee", "delivery", "payout days"], listed),
         "## Data behind each market", _md(["market", "country card", "facts", "ad price (CPM)", "simulated", "open checks on the card"], data),
         "## Who can sell on what\n\nFirst word of `seller_access` on the platform card; read the card before relying on it.",
         _md(["platform", "kind", *homes, "dropshipping", "API"], access),

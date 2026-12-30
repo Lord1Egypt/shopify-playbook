@@ -1,6 +1,6 @@
 import unittest
 
-from playbook import scenario, adtest, choose, landed
+from playbook import scenario, adtest, choose, landed, search
 
 
 class AdTest(unittest.TestCase):
@@ -90,9 +90,39 @@ class Choose(unittest.TestCase):
                 c = choose.scenario.build("EG", "cod_stock", {"model.goods_share": share, "model.base_price": row["price_usd"] / choose.scenario.tables()["markets"]["EG"]["price_level"]})
                 self.assertAlmostEqual(c.unit.contribution / c.median_cpa, 1.25, places=2)
 
+    def test_price_floor(self):
+        """Dearer goods need a dearer product, and one dollar under the floor the rule fails."""
+        floors = [choose.price_floor("TR", "marketplace_local", g) for g in (0.3, 0.4, 0.5)]
+        self.assertEqual(floors, sorted(floors))
+        level = scenario.tables()["markets"]["TR"]["price_level"]
+        at, under = (scenario.build("TR", "marketplace_local", {"model.goods_share": 0.4, "model.base_price": p / level}) for p in (floors[1], floors[1] - 1))
+        self.assertGreaterEqual(at.unit.contribution, 1.25 * at.median_cpa)
+        self.assertLess(under.unit.contribution, 1.25 * under.median_cpa)
+
+    def test_measure_first_says_what_to_measure(self):
+        r = choose.choose({**self.i, "residence": "TR", "has_company_in": ["TR"], "markets": ["TR"], "capital_usd": 3000, "monthly_loss_limit_usd": 1000}, simulate=False)
+        self.assertEqual(r["options"][0]["verdict"], "measure first")
+        self.assertIn("measure first", r["answer"])
+        self.assertTrue(all(choose.MEASURE[k] in r["answer"] for k in r["options"][0]["unsourced_inputs"]))
+
     def test_goods_and_zero_capital_are_said(self):
         r = choose.choose({**self.i, "residence": "SA", "capital_usd": 0, "ad_money": False, "goods_on_hand_usd": 80000}, simulate=False)
         self.assertIn("already holds goods", r["notes"][0])
+
+
+class Coverage(unittest.TestCase):
+    def test_every_table_holds_its_own_rows(self):
+        """Two tables once shared a variable, and the main one showed the rows of the other."""
+        from playbook import coverage
+        parts = coverage.build().split("\n## ")
+        table = lambda name: [r.split(" | ") for r in next(p for p in parts if p.startswith(name)).splitlines() if r.startswith("| ")]      # noqa: E731
+        best = table("Best verdict by market")
+        simulated = {r["market"] for r in search.results("feasibility")}
+        self.assertEqual({r[0].strip("| ") for r in best[1:]} & simulated, simulated)
+        self.assertTrue(all(c.split()[0] in [*coverage.RANK, "not"] for r in best[1:] for c in (x.strip(" |") for x in r[1:])))
+        for p in parts:
+            rows = [r for r in p.splitlines() if r.startswith("| ")]
+            self.assertLessEqual(len({r.count("|") for r in rows}), 1, p[:60])
 
 
 class Landed(unittest.TestCase):

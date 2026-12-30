@@ -22,12 +22,13 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Compare or connect a platform | `find <platform> --kind platform`, `show <id>` | `data/platforms.toml` (pros, cons, fees, who may sell, API, what an agent can automate) |
 | How much money for what | `buy`, `stock` | `docs/capital.md` |
 | Find and vet a product or supplier | `product <file>`, `landed <file>`, `suppliers --into DE --max-share 0.65` | `docs/product.md`, `data/suppliers.toml` (48 cards: price level, terms, first step), `data/sources.toml`, `templates/supplier/` |
+| Wholesale goods on Trendyol, noon, Jumia, Shopee and the like | `floor TR marketplace_local` | `rb.local-listing`, `docs/coverage.md` (price floors) |
 | Marketing with or without money | `adtest`, `abtest`, `organic`, `etsy` | `docs/marketing.md`, `data/channels.toml`, `data/tactics/` |
 | Sell goods the owner already has | `stock <units> <price> <weekly sales> <elasticity> <weeks> --offer <trader price>` | `docs/capital.md`, `templates/wholesale/` |
 | Owner with no money but a skill | `etsy`, `organic` | `docs/capital.md` plan 0, `templates/service/` |
 | Text for pages, support, policies, ads, approvals | `find <topic> --kind template` | `templates/index.toml` first, then one file |
 | Money runs short, payouts late, supplier wants cash | `cash state/cash.toml` | `data/cash.example.toml`, `rb.payout-hold`, `templates/cash/` |
-| Duties before the first order | `legal DE` (DE, FR, NL, ES, IT, PL, GB, US, SA, AE, KW, QA, EG, TR, IN, MX, CA, AU), `show <country>` | `data/legal.toml` |
+| Duties before the first order | `legal DE` (28 countries; without a code it lists them), `show <country>` | `data/legal.toml` |
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Run it day by day | `ops practice new` (made-up store, same commands), `ops live read` | `rb.go-live`, `rb.daily`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |

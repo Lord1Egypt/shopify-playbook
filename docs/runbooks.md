@@ -450,6 +450,22 @@ Check: first order's settlement line equals your computed fee within 2%.
 Stop if: the owner has no legal seller status there, or contribution is under zero after fees.
 Undo: set quantity zero, then close listings after open orders shipped.
 Owner does: registration, identity video, contract, brand papers.
+## rb.local-listing Wholesale goods on a local marketplace
+When: 300 to 5,000 USD, goods from a wholesaler in the same country, a marketplace where the owner may sell. Cheapest honest test of a product: buyers are already there and the marketplace takes the money.
+Steps
+1. Where the owner may sell: Turkey needs a tax-registered company on Trendyol, Hepsiburada and n11 [F:trendyol.kyc.company.tr], Amazon.com.tr takes a person without one [F:amazon.tr.individual.no-company]. Egypt: `show noon`, `show jumia`, `show amazon_eg`. Elsewhere `find marketplace --kind platform`.
+2. Price floor: `python3 -m playbook floor TR marketplace_local`. Drop every item under it. The everyday goods that wholesalers push sell for 4 to 5 USD and lose money on delivery and fees alone.
+3. For 20 items above the floor write one row each: wholesale price in writing, carton size, weight, lowest and middle price of the first ten listings, number of sellers on the same item, reviews of the first three. Keep an item only if goods cost is under 0.45 of the LOWEST offer before tax, or if yours differs in a way a photo shows (set, size, colour, packing). Same item, same photo, more sellers than reviews = a price war, drop it.
+4. Buy 12 to 20 units of 2 or 3 items, with an invoice: marketplaces ask for it on branded goods. No logo of others without a brand letter: a fake ends the shop, on Trendyol for good and with a fine [F:trendyol.fine.counterfeit.max.tr].
+5. List: own photos, title = what buyers type, true weight and dispatch time, stock = units in hand minus 1. No leaflet for an own shop in the parcel: the same Trendyol fine covers steering buyers away.
+6. Ads: one ad per item at the platform's lowest budget, bid low and raise in steps. noon charges the full bid and one option can double it [F:noon.ads.auction] [F:noon.ads.bid.multiplier]; Shopee Indonesia starts at 100,000 IDR a day [F:shopee.ads.budget.min.new.id]. After 100 clicks: orders / clicks and money / orders, then `adtest` with them, and `floor` with `--set model.cpa_adj=`.
+7. Dispatch the same or next day, seven days a week. Cancellations stay under 2% of orders [F:hepsiburada.cancel.rate.max.tr] [F:mercadolivre.cancel.rate.green.br], late parcels under 3% [F:noon.late.rate.max]. With under 40 orders a week one cancellation breaks noon's limit, and it costs the commission [F:noon.cancel.rate.max] [F:noon.cancel.fee]. Out of stock: set stock to 0 before the next order, not after.
+8. Cash: money comes about 28 days after delivery on Trendyol [F:trendyol.payout.term.home.tr], weekly on noon. Reorder from money received. Early payment costs about 0.14% a day [F:trendyol.early-payment.daily].
+9. An item with 10 reviews and orders without ads: reorder a carton, add the second size or colour, then the same item on the next marketplace. Own store only for repeat buyers.
+Check: settlement line of the first five orders equals `floor`'s fees and delivery within 3%.
+Stop if: 100 clicks without an order, cost per order over break-even after 5 break-evens spent, or the lowest offer falls under your floor. Sell the rest at cost in one bundle.
+Undo: stock 0, end the ads, return unsold cartons if the wholesaler agreed to it in writing at step 4.
+Owner does: seller contract, identity, bank account, tax registration, invoices.
 ## rb.close Close the business
 When: loss limit reached, `rb.weekly` stop rule, or the owner decides.
 Steps

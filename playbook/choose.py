@@ -17,7 +17,7 @@ ORDER = {"start with limits": 0, "measure first": 1, "bounded test only": 2, "do
          "too little capital": 4, "no margin": 5}
 LAST = {"digital", "high_ticket"}      # ranked after the rest: their inputs are the weakest in the repo
 LANGUAGE = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "NG": "en", "ZA": "en", "PH": "en", "IN": "en", "DE": "de", "FR": "fr", "IT": "it", "ES": "es", "MX": "es", "BR": "pt",
-            "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id"}         # the rest of the markets: ar
+            "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id", "VN": "vi", "TH": "th", "MY": "ms", "CO": "es", "CL": "es", "KE": "en"}         # the rest of the markets: ar
 MEASURE = {"cpm": "the price of 1,000 ad views (20 USD of ads to a page that sells nothing yet, or Meta's own estimate in the ad set)",
            "google_click": "the click price (Keyword Planner, or 20 USD of clicks)",
            "cod_refuse": "the share of cash parcels refused (ask the carrier for its rate in this category, in writing)",
@@ -101,6 +101,17 @@ def product_bar(market: str, model: str, ratio: float = 1.25, override: dict | N
     share = 0.5 * (1 + math.erf(math.log(ratio) / wins.sigma / math.sqrt(2)))
     return {"rule": f"goods cost at most this, so that the break-even cost per order is {ratio:g} times what a typical new store pays: about {share:.0%} of such products then pay for their ads. "
                     "None = no goods cost is low enough at this price", "by_price": out}
+
+
+def price_floor(market: str, model: str, goods_share: float | None = None, ratio: float = 1.25, override: dict | None = None, top: int = 150) -> int | None:
+    """Lowest shop price in whole USD at which break-even is `ratio` times what a typical new store pays per order. None = not up to `top`."""
+    level = (override or {}).get("market.price_level", scenario.tables()["markets"][market]["price_level"])
+    ov = {**(override or {}), **({"model.goods_share": goods_share} if goods_share is not None else {})}
+    for p in range(3, top + 1):
+        c = scenario.build(market, model, {**ov, "model.base_price": p / level})
+        if c.unit.contribution >= ratio * c.median_cpa:
+            return p
+    return None
 
 
 def _own_figures(job) -> dict | None:

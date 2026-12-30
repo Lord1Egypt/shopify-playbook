@@ -132,6 +132,19 @@ def c_unit(a):
           "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
 
 
+def c_floor(a):
+    """Below which price fees, delivery and ads eat the order."""
+    from . import choose, scenario
+    c, ov = _case(a), pairs(a.set)
+    if "model.goods_share" not in ov and "goods_share" in scenario.tables()["models"][a.model]:
+        by = {f"{g:.2f}": choose.price_floor(c.market, a.model, g, override=ov) for g in (0.3, 0.4, 0.5, 0.6, 0.7)}
+    else:
+        by = {"as given": choose.price_floor(c.market, a.model, override=ov)}
+    show({"market": c.market, "model": a.model, "lowest_price_usd_by_goods_share": by, "none_means": "no price up to 150 USD works",
+          "goods_share": "goods cost / shop price before tax", "fees": {"percent": round(c.order.platform_pct + c.order.pay_pct, 4), "fixed_usd": round(c.order.platform_fixed + c.order.pay_fixed, 2), "delivery_usd": round(c.order.delivery, 2)},
+          "weakest_input": "ad cost per order: replace it with your own through --set model.cpa_adj after 100 clicks"})
+
+
 def c_sim(a):
     from . import sim
     _case(a)
@@ -194,9 +207,9 @@ def c_legal(a):
     """Duties before the first order, each with the facts behind it."""
     from . import facts
     lists = tomllib.loads((ROOT / "data" / "legal.toml").read_text(encoding="utf-8"))["legal"]
-    cc = a.country.upper()
+    cc = (a.country or "").upper()
     if cc not in lists:
-        raise SystemExit(f"no list for {cc}. Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
+        raise SystemExit((f"no list for {cc}. " if cc else "") + f"Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
     reg = facts.load().facts
     for i, d in enumerate(lists[cc], 1):
         print(f"{i}. {d['duty']}\n   who: {d['who']}\n   when: {d['when']}" + (f"\n   fine: {d['fine']}" if d.get("fine") else ""))
@@ -610,6 +623,7 @@ def main(argv=None) -> int:
     q.add_argument("--limit", type=int, default=50)
     q.add_argument("--pause", type=float, default=1.0)
     case(add("unit", c_unit, "unit economics, break-even and keep/kill table"))
+    case(add("floor", c_floor, "lowest shop price that carries fees, delivery and ads, by goods share"))
     q = case(add("sim", c_sim, "first-year cash simulation (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
@@ -627,7 +641,7 @@ def main(argv=None) -> int:
     q.add_argument("--per-day", type=float)
     add("cash", c_cash, "bank balance day by day of a running store, format in data/cash.example.toml").add_argument("file")
     q = add("legal", c_legal, "duties before the first order in a country, with sources")
-    q.add_argument("country")
+    q.add_argument("country", nargs="?")
     q = add("choose", c_choose, "owner intake file -> ranked paths or 'do not start'")
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)

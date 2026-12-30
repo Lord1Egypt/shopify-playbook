@@ -1,0 +1,1757 @@
+[[fact]]
+id = "br.store.address"
+market = "BR"
+claim = "Brazil: an online store must show its physical and electronic address and contact data"
+value = "mandatory"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_type = "government"
+quote = "endereço físico e eletrônico, e demais informações necessárias para sua localização e contato;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 7.962/2013 art. 2 II. The text says no home-address exception."
+
+[[fact]]
+id = "br.store.order_steps"
+market = "BR"
+claim = "Brazil: an online store must confirm receipt of the order at once"
+value = "immediately"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_type = "government"
+quote = "confirmar imediatamente o recebimento da aceitação da oferta;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 7.962/2013 art. 4. Same article: contract summary before the order, tool to correct errors, contract in a form the buyer can keep, electronic support channel."
+
+[[fact]]
+id = "br.withdrawal.same_tool"
+market = "BR"
+claim = "Brazil: the buyer may withdraw through the same tool used to order"
+value = "same tool as the order"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_type = "government"
+quote = "O consumidor poderá exercer seu direito de arrependimento pela mesma ferramenta utilizada para a contratação,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 7.962/2013 art. 5 par. 1. The store must also confirm the withdrawal at once and tell the card company to reverse the charge."
+
+[[fact]]
+id = "br.withdrawal.refund"
+market = "BR"
+claim = "Brazil: money paid is returned at once, updated for inflation, when the buyer withdraws within 7 days"
+value = "at once"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+source_type = "government"
+quote = "os valores eventualmente pagos, a qualquer título, durante o prazo de reflexão, serão devolvidos, de imediato"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer code art. 49 sole paragraph; \"a qualquer título\" covers the delivery charge too."
+
+[[fact]]
+id = "br.consumer.fine_range"
+market = "BR"
+claim = "Brazil: consumer-code fine, from 200 to 3 million times the UFIR unit"
+value = "200 to 3,000,000 UFIR"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+source_type = "government"
+quote = "não inferior a duzentas e não superior a três milhões de vezes o valor da Unidade Fiscal de Referência (Ufir)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 57. The amount in reais depends on the index each Procon uses in place of the extinct UFIR: not sourced."
+
+[[fact]]
+id = "br.consumer.defect_days"
+market = "BR"
+claim = "Brazil: time to complain about an obvious defect in a durable product"
+value = 90
+unit = "days"
+source_url = "https://planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+source_type = "government"
+quote = "noventa dias, tratando-se de fornecimento de serviço e de produtos duráveis."
+accessed = 2026-12-30
+confidence = "high"
+derived = "\"noventa dias\" = 90 days"
+notes = "Art. 26. 30 days for non-durable goods."
+
+[[fact]]
+id = "br.price.next_to_image"
+market = "BR"
+claim = "Brazil: online shops show the cash price clearly next to the product image"
+value = "mandatory"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.962.htm"
+source_type = "government"
+quote = "mediante divulgação ostensiva do preço à vista, junto à imagem do produto ou descrição do serviço"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 10.962/2004 art. 2 III. So \"price by direct message\" is not allowed."
+
+[[fact]]
+id = "br.price.payment_discount"
+market = "BR"
+claim = "Brazil: a discount for a payment method or for paying early must be shown visibly"
+value = "mandatory"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.962.htm"
+source_type = "government"
+quote = "O fornecedor deve informar, em local e formato visíveis ao consumidor, eventuais descontos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 10.962/2004 art. 5-A. Applies to a Pix discount."
+
+[[fact]]
+id = "br.inmetro.online.listing"
+market = "BR"
+claim = "Brazil: the seller must show pictures of the Inmetro seal and labels in the online listing of a regulated product"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.mattosfilho.com.br/wp-content/uploads/2026/12/one-pager-portaria-inmetro.pdf"
+source_type = "secondary"
+quote = "o vendedor deve exibir no anúncio as imagens do selo e das etiquetas"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Portaria Inmetro 713/2026. Also maker CPF/CNPJ, brand, model and, where it applies, the Inmetro registration number."
+
+[[fact]]
+id = "br.inmetro.online.start"
+market = "BR"
+claim = "Brazil: Inmetro rule for online sale of regulated products is in force since 1 December 2026"
+value = "2026-12-01"
+unit = "date"
+source_url = "https://www.mattosfilho.com.br/wp-content/uploads/2026/12/one-pager-portaria-inmetro.pdf"
+source_type = "secondary"
+quote = "O texto final foi publicado no DOU em 01/12/2026 e já está em vigor"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Marketplaces adapt by 2026-12-31, sellers by br.inmetro.online.seller_deadline. The portaria itself was not read."
+
+[[fact]]
+id = "br.inmetro.online.sanctions"
+market = "BR"
+claim = "Brazil: sanctions for breaching the Inmetro online-sale rule"
+value = "warning, fine, ban, seizure, destruction"
+unit = "text"
+source_url = "https://www.mattosfilho.com.br/wp-content/uploads/2026/12/one-pager-portaria-inmetro.pdf"
+source_type = "secondary"
+quote = "quem for autuado estará sujeito a advertência, multa, interdição, apreensão ou inutilização dos produtos"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "No amounts on the page."
+
+[[fact]]
+id = "br.anatel.listing_code"
+market = "BR"
+claim = "Brazil: marketplaces must show the Anatel approval code in listings of telecom products"
+value = "mandatory"
+unit = "text"
+source_url = "https://teletime.com.br/01/08/2025/anatel-aprova-resolucao-que-impoe-responsabilidade-solidaria-aos-marketplaces/"
+source_type = "secondary"
+quote = "a obrigação de divulgar o código de homologação nos anúncios."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-08"
+notes = "Phones, earbuds, smartwatches, routers. Marketplaces are jointly liable, so they delete listings without a code."
+
+[[fact]]
+id = "br.mei.invoice.2027"
+market = "BR"
+claim = "Brazil: from 1 January 2027 a MEI must issue a fiscal document for every sale, consumers included"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://www.contabeis.com.br/noticias/81660/simples-nacional-e-mei-em-2027-o-que-muda-com-a-reforma-tributaria/"
+source_type = "secondary"
+quote = "exige que o MEI emita documento fiscal nas vendas e nas prestações de serviços"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law LC 214/2025. Until 2026-12-31 a MEI was free from it for sales to consumers."
+
+[[fact]]
+id = "br.mei.invoice.no_ibs_cbs"
+market = "BR"
+claim = "Brazil: a MEI does not break out IBS and CBS on its invoices in 2027"
+value = "not required"
+unit = "text"
+source_url = "https://www.contabeis.com.br/noticias/81660/simples-nacional-e-mei-em-2027-o-que-muda-com-a-reforma-tributaria/"
+source_type = "secondary"
+quote = "O MEI fica dispensado de destacar IBS e CBS nesses documentos."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "br.mei.invoice.dasn"
+market = "BR"
+claim = "Brazil: a MEI may use its yearly DASN-Simei declaration as the fiscal document for sales to final consumers"
+value = "allowed"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13140.htm"
+source_type = "government"
+quote = "poderá ser utilizada como documento fiscal eletrônico nas vendas e nas prestações de serviços"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 13.140/2026 art. 2. The decree does not mention shipped goods; see br.mei.invoice.shipped."
+
+[[fact]]
+id = "br.mei.invoice.shipped"
+market = "BR"
+claim = "Brazil: official guidance tells a MEI to issue an invoice whenever goods are shipped to the buyer"
+value = "always when shipped"
+unit = "text"
+source_url = "https://valorfinal.com.br/guia/nota-fiscal-mei"
+source_type = "secondary"
+quote = "sempre que a mercadoria for enviada a ele, como na venda pela internet"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page quotes the Portal do Empreendedor. The 2027 decree on DASN-Simei does not say it replaces the invoice for a parcel: ask the state tax office."
+
+[[fact]]
+id = "br.mei.limit.2027"
+market = "BR"
+claim = "Brazil: MEI yearly revenue limit for 2027 under LC 238/2026"
+value = 110000
+unit = "BRL/year"
+source_url = "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+source_type = "government"
+quote = "será de R$ 110.000,00 (cento e dez mil reais)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Conditional on the budget law (br.mei.limit.2027.condition). Business opened during 2027: R$ 9,166.67 per month of activity. Replaces br.mei.limit (R$ 81,000) from 2027-01-01."
+
+[[fact]]
+id = "br.mei.limit.2027.condition"
+market = "BR"
+claim = "Brazil: the higher MEI limit applies only if the yearly budget law allows for it"
+value = "budget law condition"
+unit = "text"
+source_url = "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+source_type = "government"
+quote = "condicionada à consideração da respectiva renúncia de receita na lei orçamentária anual."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whether the 2027 budget law contains it was not read."
+
+[[fact]]
+id = "br.mei.limit.2028"
+market = "BR"
+claim = "Brazil: MEI yearly revenue limit from 1 January 2028"
+value = 140000
+unit = "BRL/year"
+source_url = "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+source_type = "government"
+quote = "de até R$ 140.000,00 (cento e quarenta mil reais)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "br.foreign_owner.cpf"
+market = "BR"
+claim = "Brazil: a foreign partner needs a CPF number"
+value = "required"
+unit = "text"
+source_url = "https://www.contabilizei.com.br/contabilidade-online/abertura-de-empresa-por-estrangeiro-no-brasil"
+source_type = "secondary"
+quote = "é necessário efetuar o registro junto ao Cadastro de Pessoa Física (CPF)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same page: a non-resident partner also needs an attorney resident in Brazil and a central-bank registration, and cannot be the administrator. Rules changed over the years: an accountant confirms."
+
+[[fact]]
+id = "br.foreign_owner.mei"
+market = "BR"
+claim = "Brazil: MEI is open to a foreigner only with a Brazilian foreigner registration"
+value = "residents only"
+unit = "text"
+source_url = "https://www.contabilizei.com.br/contabilidade-online/abertura-de-empresa-por-estrangeiro-no-brasil"
+source_type = "secondary"
+quote = "apenas é permitido a abertura do MEI para aqueles que possuem o Registro Nacional de Estrangeiros"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So a non-resident cannot use the cheap MEI route."
+
+[[fact]]
+id = "br.lgpd.small.no_dpo"
+market = "BR"
+claim = "Brazil: small companies and startups need not appoint a data protection officer"
+value = "exempt"
+unit = "text"
+source_url = "https://teletime.com.br/28/01/2022/anpd-desobriga-pequenas-empresas-de-ter-encarregado-de-tratamento-de-dados/"
+source_type = "secondary"
+quote = "microempresas, empresas de pequeno porte, startups"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-01"
+notes = "ANPD Resolution 2/2022. Not for high-risk processing. The other LGPD duties stay."
+
+[[fact]]
+id = "za.site.info_list"
+market = "ZA"
+claim = "South Africa: details an online shop must show under ECT Act section 43"
+value = "18 items"
+unit = "text"
+source_url = "https://www.acts.co.za/electronic-communications-and-transactions-act-2002/43__information_to_be_provided"
+source_type = "secondary"
+quote = "to enable a consumer to make an informed decision"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Items (a)-(r): full name and legal status, physical address and phone, site and e-mail address, for a company registration number and office bearers, address for legal documents, full price with transport and taxes, payment, delivery time, return and refund policy, security and privacy policy, cooling-off right. Quote is from item (h)."
+
+[[fact]]
+id = "za.site.review_order"
+market = "ZA"
+claim = "South Africa: the buyer must be able to review, correct and withdraw before placing the order"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.acts.co.za/electronic-communications-and-transactions-act-2002/43__information_to_be_provided"
+source_type = "secondary"
+quote = "before finally placing any order"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ECT Act section 43(2). If (1) or (2) is not met, the buyer may cancel within 14 days of receipt (section 43(3)) and gets everything back minus the direct return cost."
+
+[[fact]]
+id = "za.cancel.return_cost"
+market = "ZA"
+claim = "South Africa: after a cancellation for missing information the shop refunds all payments minus the direct return cost"
+value = "return cost only"
+unit = "text"
+source_url = "https://www.acts.co.za/electronic-communications-and-transactions-act-2002/43__information_to_be_provided"
+source_type = "secondary"
+quote = "the direct cost of returning the goods"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ECT Act section 43(4)(b)."
+
+[[fact]]
+id = "za.optout.registry.deadline"
+market = "ZA"
+claim = "South Africa: direct marketers must register on the National Opt-Out Registry by this date"
+value = "2027-01-31"
+unit = "date"
+source_url = "https://businesstech.co.za/news/business/888979/new-deadline-with-r1-million-fines-coming-for-companies-spamming-people-with-unwanted-calls-in-south-africa/"
+source_type = "secondary"
+quote = "extended the closing date for direct marketers to register on the National Opt-Out Registry to 31 January 2027."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Moved from the end of December 2026."
+
+[[fact]]
+id = "za.optout.registry.who"
+market = "ZA"
+claim = "South Africa: every direct marketer under the Consumer Protection Act must register, no size exemption named"
+value = "every direct marketer"
+unit = "text"
+source_url = "https://businesstech.co.za/news/business/888979/new-deadline-with-r1-million-fines-coming-for-companies-spamming-people-with-unwanted-calls-in-south-africa/"
+source_type = "secondary"
+quote = "every direct marketer conducting direct marketing under the CPA to register on the National Opt-Out Registry."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Covers SMS, WhatsApp, e-mail and calls that promote goods [L: check the guideline on messages to own customers]."
+
+[[fact]]
+id = "za.optout.registry.fee"
+market = "ZA"
+claim = "South Africa: fee to clean a marketing list against the opt-out registry, free until 15 April 2027"
+value = 0.14
+unit = "ZAR/entry"
+source_url = "https://businesstech.co.za/news/business/888979/new-deadline-with-r1-million-fines-coming-for-companies-spamming-people-with-unwanted-calls-in-south-africa/"
+source_type = "secondary"
+quote = "a cleansing fee of R0.14 per entry cleansed."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "za.optout.registry.fine"
+market = "ZA"
+claim = "South Africa: top fine for direct marketing without registration"
+value = "R1 million or 10% of turnover, whichever is higher"
+unit = "text"
+source_url = "https://businesstech.co.za/news/business/888979/new-deadline-with-r1-million-fines-coming-for-companies-spamming-people-with-unwanted-calls-in-south-africa/"
+source_type = "secondary"
+quote = "administrative fines of up to R1 million or 10% of annual turnover, whichever is higher."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Bowmans gives \"the greater of ZAR 100 000 or 10%\" for the tribunal fine: the two pages disagree on the fixed amount."
+
+[[fact]]
+id = "za.optout.registry.before_contact"
+market = "ZA"
+claim = "South Africa: registration comes before the first marketing message"
+value = "before contacting consumers"
+unit = "text"
+source_url = "https://bowmanslaw.com/insights/south-africa-launch-of-the-national-opt-out-registry-direct-marketer-registration-draft-guidelines-and-more/"
+source_type = "secondary"
+quote = "any person engaging in direct marketing must be registered on the Opt-Out Registry system before contacting consumers."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A cleaned list is valid for 30 days (draft guideline)."
+
+[[fact]]
+id = "za.popia.marketing.opt_in"
+market = "ZA"
+claim = "South Africa: unsolicited electronic marketing needs explicit written consent"
+value = "opt-in"
+unit = "text"
+source_url = "https://www.eversheds-sutherland.com/en/south-africa/insights/new-amendments-to-popia-regulations-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "explicit written consent from data subjects for direct marketing through unsolicited electronic communication"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "POPIA section 69 and the amended regulations."
+
+[[fact]]
+id = "za.popia.marketing.optout_not_consent"
+market = "ZA"
+claim = "South Africa: an opt-out box does not count as marketing consent"
+value = "not consent"
+unit = "text"
+source_url = "https://www.eversheds-sutherland.com/en/south-africa/insights/new-amendments-to-popia-regulations-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "opt-out shall not constitute consent as referred to in section 69 (2) of the Act."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "In force since 17 April 2025. So a pre-ticked checkout box is no consent."
+
+[[fact]]
+id = "za.popia.information_officer"
+market = "ZA"
+claim = "South Africa: the information officer may act only after registration with the Information Regulator"
+value = "registration required"
+unit = "text"
+source_url = "https://inforegulator.org.za/wp-content/uploads/2025/07/Guidance_Note_on_Information_Officers_.pdf"
+source_type = "government"
+quote = "only after being registered with the Regulator"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Guidance note 2.3 and 6.6: compulsory for every information officer. No fine for non-registration in the note."
+
+[[fact]]
+id = "za.popia.information_officer.sole_trader"
+market = "ZA"
+claim = "South Africa: a sole trader is their own information officer"
+value = "sole trader included"
+unit = "text"
+source_url = "https://inforegulator.org.za/wp-content/uploads/2025/07/Guidance_Note_on_Information_Officers_.pdf"
+source_type = "government"
+quote = "A natural person who carries on any trade, business or profession"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So a one-person shop registers too. Registration is done on the regulator portal."
+
+[[fact]]
+id = "za.register.sole_trader"
+market = "ZA"
+claim = "South Africa: a sole trader needs no company registration"
+value = "no CIPC registration"
+unit = "text"
+source_url = "https://www.xero.com/za/guides/how-to-register-a-business-in-south-africa/"
+source_type = "secondary"
+quote = "Sole proprietorships don't require CIPC registration."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "za.register.sars_days"
+market = "ZA"
+claim = "South Africa: time to register with SARS after starting the business"
+value = 60
+unit = "days"
+source_url = "https://www.xero.com/za/guides/how-to-register-a-business-in-south-africa/"
+source_type = "secondary"
+quote = "You need to do this within 60 days of starting operations."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "za.register.company_fee"
+market = "ZA"
+claim = "South Africa: online company registration fee at CIPC BizPortal"
+value = 125
+unit = "ZAR"
+source_url = "https://www.xero.com/za/guides/how-to-register-a-business-in-south-africa/"
+source_type = "secondary"
+quote = "register a Pty Ltd company online through CIPC BizPortal for R125."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Plus R50 for a name reservation. Yearly return and beneficial-ownership declaration follow."
+
+[[fact]]
+id = "za.clothing.label_origin"
+market = "ZA"
+claim = "South Africa: clothes, textiles, shoes and leather goods must state the country where they were made"
+value = "mandatory label"
+unit = "text"
+source_url = "https://www.acts.co.za/consumer-protection/r293_6__product_labelling_and_trade_descriptions_"
+source_type = "secondary"
+quote = "the country in which they were manufactured, produced or adapted"
+accessed = 2026-12-30
+confidence = "high"
+notes = "CPA regulation 6: import and sale prohibited without it; fibre content and care label too. Exempt: private import up to 1,000 single items a month, not for marketing purposes."
+
+[[fact]]
+id = "za.cosmetics.safety"
+market = "ZA"
+claim = "South Africa: no cosmetic that could harm health may be sold; the guide names no product registration for ordinary cosmetics"
+value = "safety duty, no registration named"
+unit = "text"
+source_url = "https://cms.law/en/int/expert-guides/cms-expert-guide-on-beauty/south-africa"
+source_type = "secondary"
+quote = "No person may sell, manufacture, or import for sale any cosmetic product that could harm human health."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Safety assessment duty on the responsible person. Therapeutic claim = medicine = SAHPRA registration."
+
+[[fact]]
+id = "za.supplements.disclaimer"
+market = "ZA"
+claim = "South Africa: advert for an unregistered supplement must carry the SAHPRA disclaimer"
+value = "mandatory wording"
+unit = "text"
+source_url = "https://cms.law/en/int/expert-guides/cms-expert-guide-on-beauty/south-africa"
+source_type = "secondary"
+quote = "This unregistered medicine has not been evaluated by the SAHPRA for its quality, safety or intended use."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Supplements count as complementary medicines; breach can bring a fine or up to 10 years prison per the same page."
+
+[[fact]]
+id = "za.takealot.certificates"
+market = "ZA"
+claim = "South Africa: Takealot lists regulated products only with the certificate"
+value = "certificate first"
+unit = "text"
+source_url = "https://help.takealot.com/hc/en-us/articles/9618143180956-Regulatory-Product-Certification-Required"
+source_type = "official"
+quote = "only accept new product listings with the required certification"
+accessed = 2026-12-30
+confidence = "high"
+notes = "NRCS for 220 V products, baby car seats, motorcycle helmets; ICASA for anything wireless; SAHPRA for medical devices."
+
+[[fact]]
+id = "ph.trustmark.voluntary"
+market = "PH"
+claim = "Philippines: the DTI e-commerce trustmark stays voluntary until the end of 2027"
+value = "voluntary until end 2027"
+unit = "text"
+source_url = "https://mb.com.ph/2026/12/25/dti-pushes-trustmark-mandate-further-out-as-sellers-push-back"
+source_type = "secondary"
+quote = "The e-commerce trustmark will remain voluntary until the end of next year"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-25"
+notes = "New applications are suspended for now. Older pages call it mandatory: they are out of date."
+
+[[fact]]
+id = "ph.site.contact"
+market = "PH"
+claim = "Philippines: the shop homepage must show phone and e-mail"
+value = "mandatory"
+unit = "text"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "Contact details of the e-retailer, which must include a mobile or landline number and a valid e-mail address."
+accessed = 2026-12-30
+confidence = "high"
+notes = "RA 11967 section 23(f). A contact form alone is not enough."
+
+[[fact]]
+id = "ph.invoice.every_sale"
+market = "PH"
+claim = "Philippines: a paper or electronic invoice for every sale"
+value = "every sale"
+unit = "text"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "E-retailers or online merchants shall issue paper or electronic invoices or receipts for all sales."
+accessed = 2026-12-30
+confidence = "high"
+notes = "RA 11967 section 23(h)."
+
+[[fact]]
+id = "ph.price.display"
+market = "PH"
+claim = "Philippines: online price shown as the Consumer Act price-tag rule asks"
+value = "mandatory"
+unit = "text"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "Indicate the price of goods and services offered consistent with Article 81 of Republic Act No. 7394."
+accessed = 2026-12-30
+confidence = "high"
+notes = "RA 11967 section 23(a)."
+
+[[fact]]
+id = "ph.listing.details"
+market = "PH"
+claim = "Philippines: each product offer on a platform shows name and brand, price, description and condition"
+value = "mandatory"
+unit = "text"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "clearly indicate the following in their product offers online"
+accessed = 2026-12-30
+confidence = "high"
+notes = "RA 11967 section 21(g)."
+
+[[fact]]
+id = "ph.takedown.days"
+market = "PH"
+claim = "Philippines: longest first takedown order against an online shop"
+value = 30
+unit = "days"
+source_url = "https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html"
+source_type = "government"
+quote = "The order shall remain in effect for a maximum period of thirty (30) days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "RA 11967 section 15; a court can extend it."
+
+[[fact]]
+id = "ph.bir.seal"
+market = "PH"
+claim = "Philippines: online sellers must show the BIR registration seal badge on site, marketplace and social pages"
+value = "mandatory since 2026-10-31"
+unit = "text"
+source_url = "https://tribune.net.ph/story/2026/09/29/online-sellers-get-31-oct-deadline-for-bir-seal"
+source_type = "secondary"
+quote = "prominently displayed on websites, e-commerce or e-marketplace pages, social media accounts"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-29"
+notes = "RMC 99-2026: grace period ended 31 October 2026. No fine amount on the page."
+
+[[fact]]
+id = "ph.einvoice.start"
+market = "PH"
+claim = "Philippines: electronic invoices start for covered e-commerce sellers"
+value = "2027-05-01"
+unit = "date"
+source_url = "https://www.bigseller.com/blog/articleDetails/bir-e-invoicing-deadline-extension-april-2027.5237.htm"
+source_type = "secondary"
+quote = "the e-commerce category covers Small, Medium and Large taxpayers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Page: deadline moved from 2026-12-31 to 2027-04-30 by RMC 123-2026; covered sellers issue e-invoices from 2027-05-01. Older tax pages still give 31 December 2026."
+
+[[fact]]
+id = "ph.einvoice.micro"
+market = "PH"
+claim = "Philippines: micro taxpayers are exempt from the e-commerce e-invoice category"
+value = "exempt"
+unit = "text"
+source_url = "https://www.bigseller.com/blog/articleDetails/bir-e-invoicing-deadline-extension-april-2027.5237.htm"
+source_type = "secondary"
+quote = "Micro taxpayers are exempt under that category"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Micro = gross sales under PHP 3 million [L]."
+
+[[fact]]
+id = "id.pmse.own_site.licence"
+market = "ID"
+claim = "Indonesia: a domestic seller with its own online shop counts as a platform operator (PPMSE)"
+value = "own shop = PPMSE"
+unit = "text"
+source_url = "https://jdih.kemendag.go.id/uploads/peraturan/2026/1787187562_b5611e464fd5cb4359c1.pdf"
+source_type = "government"
+quote = "Pedagang dalam negeri yang memiliki sarana PMSE sendiri termasuk dalam kategori PPMSE"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06"
+notes = "Permendag 19/2026, in force 8 June 2026, replaces 31/2023. PPMSE must hold a PMSE business licence."
+
+[[fact]]
+id = "id.pmse.licence"
+market = "ID"
+claim = "Indonesia: platform operators must hold a PMSE business licence"
+value = "required"
+unit = "text"
+source_url = "https://jdih.kemendag.go.id/uploads/peraturan/2026/1787187562_b5611e464fd5cb4359c1.pdf"
+source_type = "government"
+quote = "wajib memiliki Perizinan Berusaha Bidang PMSE"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06"
+notes = "Issued through the OSS system."
+
+[[fact]]
+id = "id.pmse.transition"
+market = "ID"
+claim = "Indonesia: transition time for existing sellers to get their licence"
+value = 18
+unit = "months"
+source_url = "https://jdih.kemendag.go.id/uploads/peraturan/2026/1787187562_b5611e464fd5cb4359c1.pdf"
+source_type = "government"
+quote = "diberikan masa transisi paling lama 18 (delapan belas) bulan untuk memenuhi kewajiban Perizinan Berusaha"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06"
+notes = "From 8 June 2026, so to about 8 December 2027. New sellers: 6 months from registration (DFDL)."
+
+[[fact]]
+id = "id.pmse.min_price"
+market = "ID"
+claim = "Indonesia: minimum price for goods sold straight from abroad stays USD 100 a unit"
+value = 100
+unit = "USD FOB/unit"
+source_url = "https://jdih.kemendag.go.id/uploads/peraturan/2026/1787187562_b5611e464fd5cb4359c1.pdf"
+source_type = "government"
+quote = "Harga Barang minimum sebesar Freight on Board (FOB) USD 100"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06"
+notes = "Kept by Permendag 19/2026."
+
+[[fact]]
+id = "id.pmse.sanctions"
+market = "ID"
+claim = "Indonesia: sanctions under the 2026 e-commerce rule"
+value = "warning, watch list, blacklist, blocking, licence loss"
+unit = "text"
+source_url = "https://jdih.kemendag.go.id/uploads/peraturan/2026/1787187562_b5611e464fd5cb4359c1.pdf"
+source_type = "government"
+quote = "Sanksi administratif dapat berupa: peringatan tertulis; dimasukkan dalam daftar prioritas pengawasan"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06"
+notes = "No money fine in the list."
+
+[[fact]]
+id = "id.pmse.nib"
+market = "ID"
+claim = "Indonesia: marketplace sellers must hold a business number (NIB) in the trade sector"
+value = "required"
+unit = "text"
+source_url = "https://www.dfdl.com/insights/legal-and-tax-updates/indonesia-ecommerce-regulation-permendag-19-2026/"
+source_type = "secondary"
+quote = "Sellers must hold a valid NIB in the trade sector"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Platforms must reject a seller without it; during the transition the shop carries a \"Dalam Proses Legalisasi\" label."
+
+[[fact]]
+id = "id.site.identity"
+market = "ID"
+claim = "Indonesia: parties to e-commerce must show a clear legal identity"
+value = "mandatory"
+unit = "text"
+source_url = "https://setkab.go.id/inilah-peraturan-pemerintah-nomor-80-tahun-2019-tentang-perdagangan-melalui-sistem-elektronik/"
+source_type = "government"
+quote = "harus memiliki, mencantumkan, atau menyampaikan identitas subyek hukum yang jelas"
+accessed = 2026-12-30
+confidence = "high"
+notes = "PP 80/2019."
+
+[[fact]]
+id = "id.foreign.representative"
+market = "ID"
+claim = "Indonesia: a foreign seller that targets Indonesian buyers and meets set criteria must appoint a local representative"
+value = "required above criteria"
+unit = "text"
+source_url = "https://setkab.go.id/inilah-peraturan-pemerintah-nomor-80-tahun-2019-tentang-perdagangan-melalui-sistem-elektronik/"
+source_type = "government"
+quote = "wajib menunjuk perwakilan yang berkedudukan di wilayah hukum Negara Kesatuan Republik Indonesia"
+accessed = 2026-12-30
+confidence = "high"
+notes = "PP 80/2019. The criteria figures were not read here."
+
+[[fact]]
+id = "id.vat.threshold"
+market = "ID"
+claim = "Indonesia: yearly turnover at which VAT registration is due"
+value = 4800000000
+unit = "IDR/year"
+source_url = "https://news.ddtc.co.id/en/news/1824664/oecd-flags-major-loophole-in-indonesias-tax-system-over-vat-threshold"
+source_type = "secondary"
+quote = "the taxable person threshold in Indonesia is set at IDR4.8 billion per year."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "id.foreign_owner.paid_up"
+market = "ID"
+claim = "Indonesia: minimum paid-up capital of a foreign-owned company (PT PMA) is IDR 2.5 billion per activity"
+value = 2500000000
+unit = "IDR"
+source_url = "https://www.withersworldwide.com/en-gb/insight/read/indonesia-eases-foreign-capital-rules-key-takeaways-from-bkpm-regulation-no-5-of-2025"
+source_type = "secondary"
+quote = "minimum paid-up capital for foreign investment companies"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "page: IDR 10 billion lowered to IDR 2.5 billion per business activity"
+notes = "BKPM Regulation 5/2025; down from IDR 10 billion. Total investment plan stays IDR 10 billion per activity; the cash stays 12 months unless spent in the business."
+
+[[fact]]
+id = "id.label.language"
+market = "ID"
+claim = "Indonesia: selling goods without information or instructions in Indonesian is forbidden"
+value = "Indonesian required"
+unit = "text"
+source_url = "https://jdih.kemenkeu.go.id/fulltext/1999/8tahun~1999uu.htm"
+source_type = "government"
+quote = "tidak mencantumkan informasi dan/atau petunjuk penggunaan barang dalam bahasa Indonesia"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer law 8/1999 art. 8(1)(j)."
+
+[[fact]]
+id = "id.refund.no_refuse_clause"
+market = "ID"
+claim = "Indonesia: a standard clause that lets the seller refuse to give money back is forbidden"
+value = "no-refund clause banned"
+unit = "text"
+source_url = "https://jdih.kemenkeu.go.id/fulltext/1999/8tahun~1999uu.htm"
+source_type = "government"
+quote = "menyatakan bahwa pelaku usaha berhak menolak penyerahan kembali uang yang dibayarkan"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer law 8/1999 art. 18(1)(c)."
+
+[[fact]]
+id = "id.discount.false"
+market = "ID"
+claim = "Indonesia: false or misleading price-cut claims are forbidden"
+value = "forbidden"
+unit = "text"
+source_url = "https://jdih.kemenkeu.go.id/fulltext/1999/8tahun~1999uu.htm"
+source_type = "government"
+quote = "tawaran potongan harga atau hadiah menarik yang ditawarkan;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer law 8/1999 art. 10. No 30-day lowest-price rule found."
+
+[[fact]]
+id = "id.pdp.rules_start"
+market = "ID"
+claim = "Indonesia: detailed personal data rules (GR 33/2026) start"
+value = "2027-01-16"
+unit = "date"
+source_url = "https://www.dfdl.com/insights/content-hub/articles/indonesia-personal-data-protection-law-gr-33-2026/"
+source_type = "secondary"
+quote = "takes effect on 16 January 2027"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Reaches foreign shops that target people in Indonesia. No exemption for small firms on the page."
+
+[[fact]]
+id = "id.pdp.breach_hours"
+market = "ID"
+claim = "Indonesia: time to report a data breach to the buyers and the authority"
+value = 72
+unit = "hours"
+source_url = "https://www.dfdl.com/insights/content-hub/articles/indonesia-personal-data-protection-law-gr-33-2026/"
+source_type = "secondary"
+quote = "3 x 24 hours (72 hours)"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "id.pdp.fine"
+market = "ID"
+claim = "Indonesia: top administrative fine for a personal data breach"
+value = 2
+unit = "percent of annual revenue"
+source_url = "https://www.dfdl.com/insights/content-hub/articles/indonesia-personal-data-protection-law-gr-33-2026/"
+source_type = "secondary"
+quote = "administrative fine of up to 2% of annual revenue"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "id.cosmetics.bpom"
+market = "ID"
+claim = "Indonesia: a cosmetic needs a BPOM marketing permit before any sale"
+value = "required"
+unit = "text"
+source_url = "https://bplawyers.co.id/2026/09/18/awas-pidana-jebakan-hukum-kosmetik-tanpa-izin-edar/"
+source_type = "secondary"
+quote = "Izin Edar BPOM adalah prasyarat absolut dalam sistem Perizinan Berusaha Berbasis Risiko."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-18"
+notes = "Health law art. 435: up to 12 years prison or a category VI fine per the same page."
+
+[[fact]]
+id = "pk.tax.ecom.digital_withholding"
+market = "PK"
+claim = "Pakistan: income tax the payment company withholds from each prepaid online sale"
+value = 1
+unit = "percent of gross"
+source_url = "https://assets.kpmg.com/content/dam/kpmgsites/pk/pdf/2026/07/A%20Brief%20of%20Finance%20Act%202026.pdf.coredownload.inline.pdf"
+source_type = "secondary"
+quote = "Digital means or banking channel by payment intermediary"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+derived = "rate table on the page: 1% of the gross amount for this row"
+notes = "1% of the gross amount; cash on delivery is 2% (pk.tax.ecom.cod_withholding). Final tax; sellers up to Rs 200 million turnover may opt out in the return from tax year 2027."
+
+[[fact]]
+id = "pk.courier.refuse_unregistered"
+market = "PK"
+claim = "Pakistan: couriers and marketplaces must refuse sellers without tax registration"
+value = "refuse service"
+unit = "text"
+source_url = "https://propakistani.pk/2025/09/03/fbr-bars-online-marketplaces-couriers-from-serving-unregistered-sellers/"
+source_type = "secondary"
+quote = "legally obligated to deny services to unregistered sellers"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-03"
+notes = "Since 1 July 2025. In practice no NTN = no cash-on-delivery account."
+
+[[fact]]
+id = "pk.einvoice.online_sellers"
+market = "PK"
+claim = "Pakistan: online sellers are on the FBR list of businesses that must connect electronic invoicing"
+value = "listed"
+unit = "text"
+source_url = "https://propakistani.pk/2026/02/19/fbr-mandates-e-invoicing-integration-for-clubs-hospitals-retailers-online-sellers-and-schools/amp/"
+source_type = "secondary"
+quote = "No supply may be made by these enterprises except through integrated outlets."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-19"
+notes = "SRO 288(I)/2026. Threshold and deadline are not on the page."
+
+[[fact]]
+id = "pk.punjab.refund_policy"
+market = "PK"
+claim = "Pakistan (Punjab): the return and refund policy must be disclosed clearly before the sale"
+value = "mandatory"
+unit = "text"
+source_url = "https://khalidzafar.com/wp-content/files_mf/1527069567ThePunjabConsumerProtectionAct2005.pdf"
+source_type = "secondary"
+quote = "Return and refund policy of a seller shall be disclosed to the buyer clearly"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Punjab Consumer Protection Act 2005 section 20. The act sets no change-of-mind period in the part read."
+
+[[fact]]
+id = "pk.punjab.receipt"
+market = "PK"
+claim = "Pakistan (Punjab): a receipt with date, goods, quantity, price and seller name and address for every sale"
+value = "mandatory"
+unit = "text"
+source_url = "https://khalidzafar.com/wp-content/files_mf/1527069567ThePunjabConsumerProtectionAct2005.pdf"
+source_type = "secondary"
+quote = "Every manufacturer or trader who sells any goods shall issue to the purchaser a receipt showing"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 19."
+
+[[fact]]
+id = "pk.punjab.notice_days"
+market = "PK"
+claim = "Pakistan (Punjab): days the seller has to answer a consumer legal notice"
+value = 15
+unit = "days"
+source_url = "https://khalidzafar.com/wp-content/files_mf/1527069567ThePunjabConsumerProtectionAct2005.pdf"
+source_type = "secondary"
+quote = "shall, within fifteen days of the receipt of the notice, reply thereto"
+accessed = 2026-12-30
+confidence = "high"
+derived = "\"fifteen days\" = 15"
+notes = "Section 28. After that the buyer goes to the consumer court."
+
+[[fact]]
+id = "pk.punjab.penalty"
+market = "PK"
+claim = "Pakistan (Punjab): prison term for breaching the consumer act"
+value = "up to 2 years, or fine up to PKR 100,000"
+unit = "text"
+source_url = "https://khalidzafar.com/wp-content/files_mf/1527069567ThePunjabConsumerProtectionAct2005.pdf"
+source_type = "secondary"
+quote = "shall be punished with imprisonment which may extend to two years"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Section 32; damages on top. The reader ties this clause to manufacturers who breach the listed sections; reach over a plain trader, and over section 20, is unclear."
+
+[[fact]]
+id = "pk.cosmetics.bill_2026"
+market = "PK"
+claim = "Pakistan: a stricter cosmetics bill passed a Senate committee in 2026; not yet seen as law"
+value = "bill"
+unit = "text"
+source_url = "https://bolnews.com/health/pakistan-senate-panel-approves-general-cosmetics-bill-2026-to-clamp-down-on-unsafe-beauty-products-1"
+source_type = "secondary"
+quote = "establish a stronger regulatory framework for cosmetics"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09"
+notes = "Bill: up to 7 years prison and PKR 10 million for substandard cosmetics, importers included."
+
+[[fact]]
+id = "pk.privacy.no_law"
+market = "PK"
+claim = "Pakistan: no general personal data protection law in force (August 2026)"
+value = "none"
+unit = "text"
+source_url = "https://tribune.com.pk/story/2625470/pakistan-can-no-longer-wait-for-personal-data-protection-law"
+source_type = "secondary"
+quote = "can no longer afford to delay the enactment of a comprehensive Personal Data Protection Law (PDPL)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08"
+notes = "Opinion article; a 2023 draft exists."
+
+[[fact]]
+id = "ng.vat.small_exempt"
+market = "NG"
+claim = "Nigeria: a small business need not register for, charge or file VAT"
+value = "exempt"
+unit = "text"
+source_url = "https://www.forvismazars.com/ng/en/services/tax/nigeria-s-tax-reform-in-focus/2025-nta-vat-key-business-changes"
+source_type = "secondary"
+quote = "Such businesses are exempt from VAT registration, charging VAT, filing returns, and remitting VAT."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Turnover up to NGN 100 million and fixed assets up to NGN 250 million; it may opt in by notice. In force since 1 January 2026."
+
+[[fact]]
+id = "ng.vat.over_threshold"
+market = "NG"
+claim = "Nigeria: VAT becomes mandatory when turnover passes the small-business limit"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.forvismazars.com/ng/en/services/tax/nigeria-s-tax-reform-in-focus/2025-nta-vat-key-business-changes"
+source_type = "secondary"
+quote = "When a business exceeds the threshold, VAT compliance becomes mandatory."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ng.einvoice.fine"
+market = "NG"
+claim = "Nigeria: fine for sales not run through the electronic fiscal system"
+value = 200000
+unit = "NGN"
+source_url = "https://www.forvismazars.com/ng/en/services/tax/nigeria-s-tax-reform-in-focus/2025-nta-vat-key-business-changes"
+source_type = "secondary"
+quote = "₦200,000 for failure to process taxable supplies through the system"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Plus 100% of the tax due and interest. Roll-out starts with large taxpayers."
+
+[[fact]]
+id = "br.inmetro.online.seller_deadline"
+market = "BR"
+claim = "Brazil: sellers must bring their online offers of Inmetro-regulated products into line by this date"
+value = "2027-01-30"
+unit = "date"
+source_url = "https://www.mattosfilho.com.br/wp-content/uploads/2026/12/one-pager-portaria-inmetro.pdf"
+source_type = "secondary"
+quote = "adequar suas ofertas às exigências da Portaria"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+derived = "date given by the page as 30/01/2027"
+notes = "Art. 19 par. 1. Until then the page is unsure whether listing duties already bind: build them in now."
+
+[[fact]]
+id = "br.inmetro.online.own_shop"
+market = "BR"
+claim = "Brazil: the Inmetro online-sale rule covers the seller own site, not only marketplaces"
+value = "own shop included"
+unit = "text"
+source_url = "https://www.mattosfilho.com.br/wp-content/uploads/2026/12/one-pager-portaria-inmetro.pdf"
+source_type = "secondary"
+quote = "mantido por si ou por intermediário"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "br.lgpd.fine.pct"
+market = "BR"
+claim = "Brazil: top LGPD fine as a share of revenue in Brazil"
+value = 2
+unit = "percent of revenue"
+source_url = "https://www.migalhas.com.br/quentes/350537/lgpd-conheca-as-penalidades-que-entraram-em-vigor"
+source_type = "secondary"
+quote = "multa simples, de até 2% (dois por cento) do faturamento da pessoa jurídica de direito privado"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Art. 52 of Law 13.709/2018 as reproduced on the page."
+
+[[fact]]
+id = "br.lgpd.fine.cap"
+market = "BR"
+claim = "Brazil: cap of the LGPD fine for each breach"
+value = 50000000
+unit = "BRL"
+source_url = "https://www.migalhas.com.br/quentes/350537/lgpd-conheca-as-penalidades-que-entraram-em-vigor"
+source_type = "secondary"
+quote = "limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "br.supplements.label_notice"
+market = "BR"
+claim = "Brazil: a food supplement label carries the Anvisa notification statement with its number"
+value = "required"
+unit = "text"
+source_url = "https://lojaintegrada.com.br/hub/como-abrir-loja-suplementos-online/"
+source_type = "secondary"
+quote = "Alimento notificado na Anvisa:"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-09"
+notes = "Maker or importer notifies (RDC 843/2024) before sale; the shop checks the number in the Anvisa public search. No Anvisa company licence (AFE) for a supplement shop, but a local sanitary licence may be due. No claims on weight loss, immunity or disease."
+
+[[fact]]
+id = "br.cosmetics.regularisation"
+market = "BR"
+claim = "Brazil: companies that want to sell cosmetics exempt from registration regularise them with Anvisa"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.br/pt-br/servicos/solicitar-regularizacao-de-cosmeticos-isentos-de-registro"
+source_type = "government"
+quote = "Empresas que desejam comercializar produtos de higiene pessoal, perfumes e cosméticos Isentos de Registro de grau de risco 1 ou 2"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Needs a CNPJ registered with Anvisa. Done by the brand or importer; a reseller buys goods already regularised [L]."
+
+[[fact]]
+id = "br.influencer.conar"
+market = "BR"
+claim = "Brazil: CONAR influencer guide in effect; prefers the platform disclosure tool and tags such as #recebido for gifts"
+value = "2026-06-01"
+unit = "date"
+source_url = "https://www.klalaw.com.br/conar-atualiza-guia-de-publicidade-com-influenciadores/"
+source_type = "secondary"
+quote = "atenção especial à identificação publicitária"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05"
+derived = "page: effects begin on 1º de junho de 2026"
+notes = "Self-regulation, not a state fine. A brand that reshares user content on its own channel falls under the advertising rules."
+
+[[fact]]
+id = "za.popia.fine"
+market = "ZA"
+claim = "South Africa: top administrative fine under POPIA"
+value = 10000000
+unit = "ZAR"
+source_url = "https://www.acts.co.za/protection-of-personal-information-/109__administrative_fines"
+source_type = "secondary"
+quote = "not exceed R10 million"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 109(2)(c). 30 days to pay, arrange instalments or choose a court."
+
+[[fact]]
+id = "za.nrcs.loa"
+market = "ZA"
+claim = "South Africa: importers of goods under a compulsory specification need an NRCS letter of authority before import and sale"
+value = "required"
+unit = "text"
+source_url = "https://tuv.com/ae-en/market-access-services/market-access-knowledge/south-africa-nrcs-loa-letter-of-authority-9602"
+source_type = "secondary"
+quote = "all manufacturers and importers of commodities that fall under the scope of compulsory specifications"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Electrical and electronic goods, power tools, cables, plugs, some lamps. The page lists no toys."
+
+[[fact]]
+id = "za.price.display_draft"
+market = "ZA"
+claim = "South Africa: draft guideline on price display, online shops included"
+value = "rand, VAT and mandatory charges included"
+unit = "text"
+source_url = "https://businesstech.co.za/news/government/876163/new-guidelines-for-shelf-prices-product-labels-and-receipts-at-all-retailers-in-south-africa/"
+source_type = "secondary"
+quote = "Displayed prices must be in South African Rand, be clearly visible and legible and include VAT and mandatory charges."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-18"
+notes = "Draft gazetted September 2026 for comment; final text not seen."
+
+[[fact]]
+id = "za.receipt.every_sale"
+market = "ZA"
+claim = "South Africa: a sales record for every sale to a consumer"
+value = "every sale"
+unit = "text"
+source_url = "https://businesstech.co.za/news/government/876163/new-guidelines-for-shelf-prices-product-labels-and-receipts-at-all-retailers-in-south-africa/"
+source_type = "secondary"
+quote = "A supplier must issue a sales record for every transaction concluded with a consumer."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-18"
+notes = "Quoted from the draft guideline. Name of the supplier and VAT number when registered."
+
+[[fact]]
+id = "za.defect.months"
+market = "ZA"
+claim = "South Africa: time to return defective goods for repair, replacement or refund"
+value = 6
+unit = "months"
+source_url = "https://iol.co.za/business-report/companies/2026-12-28-what-south-african-businesses-need-to-know-before-selling-online/"
+source_type = "secondary"
+quote = "within six months after delivery"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+derived = "\"six months\" = 6"
+notes = "Consumer Protection Act section 56. Applies next to the 7-day cooling-off."
+
+[[fact]]
+id = "za.vat.voluntary"
+market = "ZA"
+claim = "South Africa: taxable supplies over which a seller may register for VAT by choice"
+value = 120000
+unit = "ZAR/12 months"
+source_url = "https://iol.co.za/business-report/companies/2026-12-28-what-south-african-businesses-need-to-know-before-selling-online/"
+source_type = "secondary"
+quote = "taxable supplies exceed R120,000"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+
+[[fact]]
+id = "ph.register.dti_name"
+market = "PH"
+claim = "Philippines: a sole trader registers the business name with DTI"
+value = "required"
+unit = "text"
+source_url = "https://ecommerce.dti.gov.ph/?p=18"
+source_type = "government"
+quote = "Register your Business Name through the DTI Business Name Registration System for sole proprietorships."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A company registers with the SEC. A local permit and BIR registration follow. The fee was not read."
+
+[[fact]]
+id = "ph.register.bir_invoice"
+market = "PH"
+claim = "Philippines: the DTI merchant page tells online sellers to register with BIR and issue an invoice for any sale"
+value = "required"
+unit = "text"
+source_url = "https://ecommerce.dti.gov.ph/?p=18"
+source_type = "government"
+quote = "You must issue invoices, receipts for any sale or receipt of payment."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No turnover floor on the page. Page also lists office address, contact data, secure payment and a return policy as what a shop should show."
+
+[[fact]]
+id = "ph.foreign_owner.capital"
+market = "PH"
+claim = "Philippines: minimum paid-up capital for a foreign-owned retailer"
+value = 25000000
+unit = "PHP"
+source_url = "https://www.dfdl.com/insights/legal-and-tax-updates/philippines-republic-act-no-11595-reduces-the-required-paid-up-capital-for-foreign-retail-enterprises-to-twenty-five-million-philippine-pesos"
+source_type = "secondary"
+quote = "a minimum paid-up capital of only PHP 25 Million"
+accessed = 2026-12-30
+confidence = "high"
+derived = "PHP 25 Million = 25,000,000"
+notes = "RA 11595; the owner country must also admit Filipino retailers. Breach: up to 6 years prison and PHP 5 million. The page does not discuss online-only shops."
+
+[[fact]]
+id = "ph.price.dm_fine"
+market = "PH"
+claim = "Philippines: hiding the price and answering by private message can bring a fine and prison"
+value = "PHP 200 to 5,000, 1 to 6 months"
+unit = "text"
+source_url = "https://abs-cbn.com/business/05/04/22/pm-sent-dti-tightens-price-tag-rule-on-e-commerce"
+source_type = "secondary"
+quote = "can be fined and imprisoned."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-05-04"
+notes = "Price-tag rule; amounts as given on the 2022 page."
+
+[[fact]]
+id = "ph.fda.cosmetics_toys"
+market = "PH"
+claim = "Philippines: importing or distributing cosmetics or toys needs an FDA License to Operate and a product notification"
+value = "required"
+unit = "text"
+source_url = "https://importlicensing.wto.org/node/99630"
+source_type = "secondary"
+quote = "A valid License to Operate and a Certificate of Product Registration/Notification are required"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Covers establishments that import, trade or distribute cosmetics, toys and childcare articles."
+
+[[fact]]
+id = "ph.promo.permit"
+market = "PH"
+claim = "Philippines: an advertised sales promotion needs a DTI permit before it starts"
+value = "permit first"
+unit = "text"
+source_url = "https://fairtrade.dti.gov.ph/?p=43"
+source_type = "government"
+quote = "prior to the launching thereof"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page lists discounts, premiums, raffles, games, contests, redemptions. In-store price cuts without adverts are free; a price cut lasts at most 3 months."
+
+[[fact]]
+id = "ph.promo.permit_fee"
+market = "PH"
+claim = "Philippines: permit fee for a nationwide discount or premium promotion"
+value = 1000
+unit = "PHP"
+source_url = "https://fairtrade.dti.gov.ph/?p=43"
+source_type = "government"
+quote = "Php 1,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "NCR, multi-region or nationwide, other schemes. Raffles pay by prize value, PHP 250 to 5,000. Online filing through iRegis."
+
+[[fact]]
+id = "ph.privacy.registration"
+market = "PH"
+claim = "Philippines: people whose sensitive data a seller handles before registration with the privacy commission is due"
+value = 1000
+unit = "people"
+source_url = "https://business.inquirer.net/?p=363359"
+source_type = "secondary"
+quote = "sensitive personal information of at least 1,000 individuals"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2022"
+notes = "Other triggers: 250 employees, or processing that is not occasional or is risky. The threshold phrase is as returned by the reader, the article is from 2022."
+
+[[fact]]
+id = "id.consumer.return_days"
+market = "ID"
+claim = "Indonesia: shortest time an online seller must allow for exchange or cancellation, from receipt"
+value = 2
+unit = "working days"
+source_url = "https://peraturan.go.id/files2/pp-no-80-tahun-2019_terjemah.pdf"
+source_type = "government"
+quote = "a minimum period of 2 (two) workdays for exchanging Goods and/or Services"
+accessed = 2026-12-30
+confidence = "high"
+notes = "PP 80/2019 art. 69(1). Breach brings administrative sanctions (art. 80)."
+
+[[fact]]
+id = "id.consumer.refund_mechanism"
+market = "ID"
+claim = "Indonesia: a shop that takes payments must have a way to secure the refund on cancellation"
+value = "mandatory"
+unit = "text"
+source_url = "https://peraturan.go.id/files2/pp-no-80-tahun-2019_terjemah.pdf"
+source_type = "government"
+quote = "a mechanism that can ensure the Consumer's refund in the event of purchase cancellation by the Consumer."
+accessed = 2026-12-30
+confidence = "high"
+notes = "PP 80/2019 art. 71; escrow is the example given."
+
+[[fact]]
+id = "id.discount.false.fine"
+market = "ID"
+claim = "Indonesia: penalty for a fake discount under the consumer law"
+value = "up to 5 years prison or IDR 2 billion"
+unit = "text"
+source_url = "https://www.hukumonline.com/klinik/a/jebakan-diskon-palsu-adakah-jerat-hukumnya-lt53c61d820fb19/"
+source_type = "secondary"
+quote = "dipidana penjara paling lama 5 tahun atau pidana denda paling banyak Rp2 miliar."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer law 8/1999 art. 62(1)."
+
+[[fact]]
+id = "id.halal.start"
+market = "ID"
+claim = "Indonesia: halal certificate duty widened to more product types, imported goods included"
+value = "2026-10-18"
+unit = "date"
+source_url = "https://en.antaranews.com/news/418713/indonesia-urges-firms-to-apply-for-halal-permits-before-deadline"
+source_type = "secondary"
+quote = "set to take effect on Oct. 18, 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-10"
+notes = "Read in a June 2026 article; no page dated after October was read."
+
+[[fact]]
+id = "id.halal.cosmetics"
+market = "ID"
+claim = "Indonesia: imported cosmetics may be sold only with a halal certificate"
+value = "since 2026-10-17"
+unit = "text"
+source_url = "https://www.fortuneidn.com/sharia/mulai-2026-kosmetik-impor-wajib-bersertifikat-halal-di-ri-00-4vfn9-g0wm52"
+source_type = "secondary"
+quote = "boleh dipasarkan di Indonesia apabila telah mengantongi sertifikat halal."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07"
+notes = "PP 42/2024 art. 161. Also local brands. Sanctions: written warning, withdrawal from sale. How goods with haram ingredients are treated (non-halal label) was not read."
+
+[[fact]]
+id = "id.tax.msme.half_pct"
+market = "ID"
+claim = "Indonesia: the 0.5% final income tax now stays only for individuals, one-person companies and cooperatives"
+value = "individuals, one-person companies, cooperatives"
+unit = "text"
+source_url = "https://en.tempo.co/read/2106438/indonesia-amends-msme-tax-rules-pt-cv-to-get-normal-rate"
+source_type = "secondary"
+quote = "Corporate taxpayers in the form of a sole proprietorship established by 1 (one) person and cooperatives"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06"
+notes = "PP 20/2026, turnover up to IDR 4.8 billion counted together. An ordinary PT or CV loses it after a grace period."
+
+[[fact]]
+id = "id.toys.sni"
+market = "ID"
+claim = "Indonesia: children toys must meet the national standard SNI"
+value = "mandatory"
+unit = "text"
+source_url = "https://rmol.id/bisnis/read/2024/09/05/635723/pelaku-usaha-mainan-anak-harus-patuhi-sni"
+source_type = "secondary"
+quote = "Produsen mainan anak harus mematuhi Standar Nasional Indonesia (SNI)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-09-05"
+notes = "Maker or importer holds the certificate; a reseller asks for a copy [L]."
+
+[[fact]]
+id = "pk.tax.ecom.nonfiler"
+market = "PK"
+claim = "Pakistan: online sellers not on the Active Taxpayer List pay double the income tax"
+value = "2% digital, 4% COD"
+unit = "text"
+source_url = "https://www.ict.edu.pk/blogs/tax-on-online-sellers-pakistan"
+source_type = "secondary"
+quote = "Non-ATL sellers pay double the income tax: 2% digital and 4% COD."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "File the yearly return to get on the list."
+
+[[fact]]
+id = "pk.tax.salestax.penalty"
+market = "PK"
+claim = "Pakistan: penalty for not registering for sales tax before taxable sales"
+value = 50000
+unit = "PKR"
+source_url = "https://www.ict.edu.pk/blogs/tax-on-online-sellers-pakistan"
+source_type = "secondary"
+quote = "Failing to register for sales tax before making taxable supplies can cost Rs 50,000"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Or 5% of the tax, whichever is higher. An NTN is not a sales tax registration."
+
+[[fact]]
+id = "pk.punjab.price_display"
+market = "PK"
+claim = "Pakistan (Punjab): prices must be displayed, or a price catalogue given"
+value = "mandatory"
+unit = "text"
+source_url = "https://khalidzafar.com/wp-content/files_mf/1527069567ThePunjabConsumerProtectionAct2005.pdf"
+source_type = "secondary"
+quote = "shall display prominently in his shop or display-centre a notice specifying the retail or wholesale price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 18, written for physical shops; courts now apply the act to online orders (pk.consumer.court)."
+
+[[fact]]
+id = "ng.register.cac"
+market = "NG"
+claim = "Nigeria: trading under a business name or company that is not registered with CAC is a crime"
+value = "criminal offence"
+unit = "text"
+source_url = "https://nairametrics.com/2025/04/29/cac-gives-6-week-notice-for-unregistered-businesses-to-register-or-face-prosecution/"
+source_type = "secondary"
+quote = "it is a criminal offence under Section 863 of the Companies and Allied Matters Act, 2020"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-04-29"
+notes = "Up to 2 years prison. CAC announced prosecutions in 2025. A person trading under only their own full name needs no business name [L]."
+
+[[fact]]
+id = "ng.register.display"
+market = "NG"
+claim = "Nigeria: a company shows its registered name and number at every business location"
+value = "mandatory"
+unit = "text"
+source_url = "https://nairametrics.com/2025/04/29/cac-gives-6-week-notice-for-unregistered-businesses-to-register-or-face-prosecution/"
+source_type = "secondary"
+quote = "display its registered name and registration number at every business location"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-04-29"
+notes = "CAMA section 729. Put it in the shop footer too [L]."
+
+[[fact]]
+id = "ng.foreign_owner.capital"
+market = "NG"
+claim = "Nigeria: minimum share capital for a foreign-owned company"
+value = 100000000
+unit = "NGN"
+source_url = "https://techpoint.africa/guide/share-capital-foreign-companies-nigeria/"
+source_type = "secondary"
+quote = "the minimum share capital for foreign companies in Nigeria is set at ₦100 million."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A business permit from the Interior Ministry asks the same in paid-up capital. The page reports that CAC published and then removed the figure: confirm."
+
+[[fact]]
+id = "ng.tax.id.penalty"
+market = "NG"
+claim = "Nigeria: fine for not registering for tax, first month"
+value = 50000
+unit = "NGN"
+source_url = "https://www.mondaq.com/nigeria/tax-authorities/1719248/nigerias-new-tax-regime-a-taxpayers-guide-to-compliance-offences-penalties-enforcement-and-dispute-resolution"
+source_type = "secondary"
+quote = "Administrative fine of Fifty-Thousand Naira (N50,000) in the first month of infringement"
+accessed = 2026-12-30
+confidence = "high"
+notes = "N25,000 for each later month. Not filing: N100,000, then N50,000 a month. A small VAT-exempt shop still registers and files."
+
+[[fact]]
+id = "ng.price.naira"
+market = "NG"
+claim = "Nigeria: a price is properly displayed only in naira"
+value = "naira"
+unit = "text"
+source_url = "https://www.mondaq.com/nigeria/consumer-trading-unfair-trading/1397404/navigating-consumer-rights-in-online-shopping-in-nigeria"
+source_type = "secondary"
+quote = "price is adequately displayed when the currency of the Federal Republic of Nigeria is displayed"
+accessed = 2026-12-30
+confidence = "high"
+notes = "FCCPA section 115(2)."
+
+[[fact]]
+id = "ng.order.cancel"
+market = "NG"
+claim = "Nigeria: a buyer may cancel an advance order and get a refund"
+value = "right to cancel"
+unit = "text"
+source_url = "https://www.thisdaylive.com/index.php/2026/07/30/fccpc-tasks-dealers"
+source_type = "secondary"
+quote = "A consumer may cancel an advance reservation, booking or order and receive a refund."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-30"
+notes = "Only a reasonable cancellation charge that was told beforehand may be kept. No fixed number of days."
+
+[[fact]]
+id = "ng.consumer.fine.company"
+market = "NG"
+claim = "Nigeria: fine for a company that breaches consumer rights (FCCPA section 155)"
+value = "NGN 100 million or 10% of turnover, the higher"
+unit = "text"
+source_url = "https://guardian.ng/news/fccpc-warns-show-promoters-over-consumer-rights-violations/"
+source_type = "secondary"
+quote = "not less than N100 million or 10 per cent of their turnover."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Directors can be prosecuted. The act text itself was not read."
+
+[[fact]]
+id = "ng.consumer.fine.person"
+market = "NG"
+claim = "Nigeria: penalty for a person who breaches consumer rights (FCCPA section 155)"
+value = "up to 5 years prison, NGN 10 million, or both"
+unit = "text"
+source_url = "https://guardian.ng/news/fccpc-warns-show-promoters-over-consumer-rights-violations/"
+source_type = "secondary"
+quote = "up to five years' imprisonment, a fine not exceeding N10 million, or both."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+
+[[fact]]
+id = "ng.privacy.fine"
+market = "NG"
+claim = "Nigeria: top data protection fine for a small controller"
+value = "NGN 2 million or 2% of yearly gross revenue"
+unit = "text"
+source_url = "https://www.mondaq.com/nigeria/privacy-protection/1433406/the-nigeria-data-protection-act-2023-notable-provisions-at-a-glance"
+source_type = "secondary"
+quote = "N2, 000, 000 or 2% of gross revenue in the preceding financial year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Controllers \"of major importance\": NGN 10 million or 2%; they also register with the commission within 6 months. Whether a small web shop counts as one is a gap."
+
+[[fact]]
+id = "ng.ads.arcon"
+market = "NG"
+claim = "Nigeria: every advert, paid social posts included, needs ARCON approval before it runs"
+value = "pre-approval"
+unit = "text"
+source_url = "https://www.legit.ng/business-economy/technology/1698287-how-arcons-vetting-rules-squeezing-nigerian-businesses-influencers"
+source_type = "secondary"
+quote = "secure prior approval from the council before any advert is exposed to the public, whether online or offline."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Google and Facebook ads included. The page says many unapproved adverts still run. Fee and fine amounts not sourced."
+
+[[fact]]
+id = "ng.ads.joint_liability"
+market = "NG"
+claim = "Nigeria: brand and influencer can both be held liable for an unapproved or undisclosed advert"
+value = "joint"
+unit = "text"
+source_url = "https://www.mondaq.com/nigeria/social-media/1783774/regulatory-and-compliance-regulations-in-influencer-marketing-and-advertising"
+source_type = "secondary"
+quote = "may be held jointly responsible for regulatory breaches."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Paid partnerships must be disclosed."
+
+[[fact]]
+id = "ng.cosmetics.nafdac"
+market = "NG"
+claim = "Nigeria: a cosmetic may not be imported, advertised or sold unless registered with NAFDAC"
+value = "registration first"
+unit = "text"
+source_url = "https://www.nafdac.gov.ng/wp-content/uploads/2024/02/Cosmetics-Products-Registration-Regulations-2023.pdf"
+source_type = "government"
+quote = "shall not be manufactured, imported, exported, advertised, sold, distributed or used in Nigeria"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Reg. 2(1). Advertising an unregistered product is an offence too."
+
+[[fact]]
+id = "ng.cosmetics.nafdac.fine.person"
+market = "NG"
+claim = "Nigeria: top fine for a person who sells an unregistered cosmetic"
+value = 800000
+unit = "NGN"
+source_url = "https://www.nafdac.gov.ng/wp-content/uploads/2024/02/Cosmetics-Products-Registration-Regulations-2023.pdf"
+source_type = "government"
+quote = "to imprisonment for a term not exceeding one year or to a fine not exceeding N800,000:00 or both"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ng.cosmetics.nafdac.fine.company"
+market = "NG"
+claim = "Nigeria: top fine for a company that sells an unregistered cosmetic"
+value = 5000000
+unit = "NGN"
+source_url = "https://www.nafdac.gov.ng/wp-content/uploads/2024/02/Cosmetics-Products-Registration-Regulations-2023.pdf"
+source_type = "government"
+quote = "a body corporate, to a fine not exceeding N5,000, 000:00."
+accessed = 2026-12-30
+confidence = "high"
+derived = "N5,000, 000:00 = 5,000,000"
+
+[[fact]]
+id = "ng.soncap.certificate"
+market = "NG"
+claim = "Nigeria: importers of SON-regulated goods need a product certificate and a SONCAP certificate before shipment"
+value = "required"
+unit = "text"
+source_url = "https://son.gov.ng/?p=1000"
+source_type = "government"
+quote = "importers of regulated products must obtain two certificates"
+accessed = 2026-12-30
+confidence = "high"
+notes = "It cannot be obtained after the goods left the country of origin. Food, medicines and most used goods are outside it."
+
+[[fact]]
+id = "ng.soncap.default"
+market = "NG"
+claim = "Nigeria: penalty for goods that arrive without SONCAP"
+value = "20% of CIF or NGN 2 million, the higher"
+unit = "text"
+source_url = "https://son.gov.ng/?p=1000"
+source_type = "government"
+quote = "charged at 20% CIF of the consignment or 2 million Naira, whichever is higher."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus detention, testing and possible destruction at the importer cost."
+
+[[gap]]
+question = "Brazil: whether the 2027 budget law contains the condition that raises the MEI limit to R$ 110,000"
+tried = "LC 238/2026 read; the budget law was not searched. br.mei.limit (R$ 81,000) is the safe limit until confirmed"
+
+[[gap]]
+question = "Brazil: whether DASN-Simei replaces the invoice for a parcel a MEI ships to a consumer in 2027"
+tried = "Decree 13.140/2026 is silent on shipping; Resolution CGSN 195/2026 not read"
+
+[[gap]]
+question = "Brazil: consumer-code fine in reais (value of the unit that replaced UFIR) and the text of Portaria Inmetro 713/2026"
+tried = "only a law firm one-pager was read; its phased-implementation criteria are still to come"
+
+[[gap]]
+question = "Brazil: cash-on-delivery rules and yearly platform reporting of seller data"
+tried = "not found in the pages read"
+
+[[gap]]
+question = "South Africa: fixed top fine for marketing without registry registration (R100,000 or R1 million) and whether messages to own customers are exempt"
+tried = "Bowmans and BusinessTech differ; the NCC guideline PDF was not read"
+
+[[gap]]
+question = "South Africa: safety rule for toys, and what the NRCS letter costs and how long it takes"
+tried = "TUV page gives no toys, fee or time; the freightnews page had no text"
+
+[[gap]]
+question = "South Africa: influencer disclosure rule with a fine"
+tried = "CMS beauty guide does not cover it"
+
+[[gap]]
+question = "Philippines: DTI name fee, local permit cost, BIR fines, fine for no invoice"
+tried = "DTI merchant page gives no fees; BIR pages not read"
+
+[[gap]]
+question = "Philippines: whether an online-only foreign retailer without a local company needs the PHP 25 million, and any FDA rule for a pure reseller"
+tried = "DFDL and WTO pages do not address it; the FDA advisory found covers only vapes"
+
+[[gap]]
+question = "Philippines: final rule on showing PS or ICC certification in online listings of electrical goods and toys"
+tried = "DTI page announces a 2024 draft only; final text not found"
+
+[[gap]]
+question = "Indonesia: cost, time and small-seller exemption for the PMSE business licence an own shop needs; what the shop page must list"
+tried = "ministry PDF of Permendag 19/2026 read only in extract (10,314 characters), exemptions are mentioned but not listed"
+
+[[gap]]
+question = "Indonesia: how the wider halal duty is enforced since October 2026, and the rule for goods declared non-halal"
+tried = "halal agency page returned a server error; only earlier press was read"
+
+[[gap]]
+question = "Indonesia: disclosure rule for influencers and marketplaces affiliates"
+tried = "not in the extract of Permendag 19/2026"
+
+[[gap]]
+question = "Pakistan: threshold and deadline for online sellers in SRO 288(I)/2026 (electronic invoicing), and penalty amounts"
+tried = "press article gives none; the SRO PDF on fbr.gov.pk was not read"
+
+[[gap]]
+question = "Pakistan: product rules for electronics, toys, supplements (PSQCA list, DRAP enlistment) and penalties"
+tried = "Dawn article names only poultry feed; PSQCA list page not read"
+
+[[gap]]
+question = "Pakistan: return period for a change of mind, consumer rules outside Punjab, foreign owner rules, influencer rule"
+tried = "Punjab act read in part; no other source read"
+
+[[gap]]
+question = "Nigeria: ARCON vetting fee and fine, and CAC business name fee in 2026"
+tried = "pages read name no amounts"
+
+[[gap]]
+question = "Nigeria: whether a small web shop must register with the data protection commission, and the fee"
+tried = "GAID articles list tiers but not a clear threshold for a small shop"
+
+[[gap]]
+question = "Nigeria: whether a foreign seller without a company must register for VAT"
+tried = "Forvis Mazars page does not address it"
+
+[[gap]]
+question = "Brazil, South Africa, Philippines, Indonesia, Pakistan, Nigeria: rules on cash on delivery beyond tax withholding, such as opening the parcel before paying"
+tried = "nothing found in the pages read"
+

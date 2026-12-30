@@ -10,7 +10,7 @@ channel = "meta"
 supply = "china"
 goods_mode = "abs"
 stock = false
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","BH","OM","BR","MX","NG","ZA","PH"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","BH","OM","BR","MX","NG","ZA","PH","VN","TH","MY","CO","CL","KE"]
 base_price = { v = 39, src = "K", lo = 29, hi = 59, why = "usual impulse price band" }
 goods = { v = 8, src = "K", lo = 5, hi = 13, why = "supplier price; CJ blog ranges top out at 3 to 15, F:cj.cogs.posture-corrector.high" }
 return_rate = { v = 0.08, src = "K", lo = 0.04, hi = 0.15, why = "refunds for late, damaged or not-as-described, usually without return" }
@@ -29,7 +29,7 @@ channel = "meta"
 supply = "domestic"
 goods_mode = "share"
 stock = false
-markets = ["EG","SA","AE","KW","QA","MA","IN","BH","OM","JO","PK","MX","ID","PH","NG"]
+markets = ["EG","SA","AE","KW","QA","MA","IN","BH","OM","JO","PK","MX","ID","PH","NG","VN","TH","MY","CO","CL","KE"]
 base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
 goods_share = { v = 0.42, src = "K", lo = 0.3, hi = 0.55, why = "platform price to the seller as a share of the selling price" }
 force_cod = true
@@ -51,7 +51,7 @@ channel = "meta"
 supply = "domestic"
 goods_mode = "share"
 stock = true
-markets = ["EG","SA","AE","KW","QA","MA","IN","TR","BH","OM","JO","PK","ID","PH","NG"]
+markets = ["EG","SA","AE","KW","QA","MA","IN","TR","BH","OM","JO","PK","ID","PH","NG","VN","TH","MY","CO","CL","KE"]
 base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
 goods_share = { v = 0.27, src = "K", lo = 0.18, hi = 0.4, why = "wholesale or light import as a share of price" }
 moq = { v = 50, src = "K", lo = 20, hi = 200, why = "wholesale lot after the test" }
@@ -136,7 +136,7 @@ channel = "meta"
 supply = "stock"
 goods_mode = "abs"
 stock = true
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR","MX","BR","ZA"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR","MX","BR","ZA","TH","MY","CL"]
 base_price = { v = 49, src = "K", lo = 35, hi = 80, why = "branded version of an impulse product" }
 goods = { v = 6, src = "K", lo = 2.5, hi = 12, why = "factory price with packaging; plain items list at 1.2 to 6.2, F:price.yoga-mat-tpe.made-in-china.moq100, F:price.water-bottle-steel-logo.made-in-china.moq500" }
 freight = { v = 2.0, src = "K", lo = 1, hi = 4, why = "0.35 kg by sea or air; air quote 7.5 USD/kg, F:cj.stocking.us.air.per-kg" }
@@ -192,11 +192,11 @@ supply = "domestic"
 goods_mode = "share"
 stock = true
 listed = true
-markets = ["TR","EG","AE","SA","BR","MX","PK","ID","NG","PL","NL"]
-base_price = { v = 35, src = "K", lo = 22, hi = 60, why = "everyday home and kitchen goods" }
-goods_share = { v = 0.42, src = "H", lo = 0.3, hi = 0.6, why = "others list the same wholesale goods beside yours, so the price is lower than on an own page; ask three wholesalers and read the first ten listings" }
-moq = { v = 40, src = "K", lo = 12, hi = 200, why = "wholesale lot after the test" }
-test_moq = { v = 15, src = "K", lo = 5, hi = 40, why = "units bought to test one listing" }
+markets = ["TR","EG","AE","SA","BR","MX","PK","ID","NG","PL","NL","VN","TH","MY","CO","KE"]
+base_price = { v = 35, src = "K", lo = 22, hi = 60, why = "a chosen floor, not the market: everyday goods in the price pairs sold for 4 to 5 USD, where delivery and fees eat the margin" }
+goods_share = { v = 0.4, src = "F:tr.wholesale.share.middle", lo = 0.25, hi = 0.77, why = "wholesale against the middle offer: Turkey 0.40 (10 pairs), Egypt 0.39 (11 pairs), F:eg.wholesale.share.middle; against the LOWEST offer 0.61 and 0.45" }
+moq = { v = 60, src = "K", lo = 12, hi = 500, why = "cartons of 12 to 500, usually 100 for cheap items, in the Turkish pairs, F:tr.wholesale.importer.order.min" }
+test_moq = { v = 20, src = "K", lo = 12, hi = 100, why = "Egypt sells from 12, F:eg.wholesale.board.order.min; Turkish importers want about 290 USD an order" }
 test_markup = { v = 1.25, src = "K", lo = 1, hi = 1.6, why = "price paid per unit in a small lot against a normal lot" }
 lead_days = { v = 5, src = "K", lo = 2, hi = 20, why = "local wholesale" }
 return_rate = { v = 0.06, src = "K", lo = 0.03, hi = 0.15, why = "home goods; clothing is far higher, F:returns.online.rate.us" }

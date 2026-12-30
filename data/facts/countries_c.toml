@@ -1,0 +1,1730 @@
+# Facts for new countries, part C: Vietnam, Thailand, Malaysia, Colombia, Chile, Kenya (read 2026-12-30)
+
+[[fact]]
+id = "meta.cpm.ecom.my.2026"
+market = "MY"
+claim = "Facebook CPM for online stores in Malaysia"
+value = 5.39
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Malaysia | $5.39 | Medium"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "Lebesgue e-commerce stores, 2026; sample per country not stated."
+
+[[fact]]
+id = "meta.cpm.ecom.co.2026"
+market = "CO"
+claim = "Facebook CPM for online stores in Colombia"
+value = 2.0
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Colombia | $2.00 | Very Low"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "Lebesgue e-commerce stores, 2026; sample per country not stated."
+
+[[fact]]
+id = "meta.cpm.ecom.cl.2026"
+market = "CL"
+claim = "Facebook CPM for online stores in Chile"
+value = 2.44
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Chile | $2.44 | Very Low"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "Lebesgue e-commerce stores, 2026; sample per country not stated."
+
+[[fact]]
+id = "meta.cpm.range.vn.2026"
+market = "VN"
+claim = "Facebook CPM range in Vietnam, agency blog"
+value = "1.00-2.60"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Vietnam | $1.00 - $2.60 | +10%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range. No series with a stated basis covers this country: read the forecast in the ad account first."
+
+[[fact]]
+id = "meta.cpm.range.th.2026"
+market = "TH"
+claim = "Facebook CPM range in Thailand, agency blog"
+value = "1.20-3.20"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Thailand | $1.20 - $3.20 | +9%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range. No series with a stated basis covers this country: read the forecast in the ad account first."
+
+[[fact]]
+id = "meta.cpm.range.my.2026"
+market = "MY"
+claim = "Facebook CPM range in Malaysia, agency blog"
+value = "1.80-4.00"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Malaysia | $1.80 - $4.00 | +7%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range."
+
+[[fact]]
+id = "meta.cpm.range.co.2026"
+market = "CO"
+claim = "Facebook CPM range in Colombia, agency blog"
+value = "1.60-3.80"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Colombia | $1.60 - $3.80 | +8%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range."
+
+[[fact]]
+id = "meta.cpm.range.cl.2026"
+market = "CL"
+claim = "Facebook CPM range in Chile, agency blog"
+value = "2.40-5.20"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Chile | $2.40 - $5.20 | +6%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range."
+
+[[fact]]
+id = "meta.cpm.range.ke.2026"
+market = "KE"
+claim = "Facebook CPM range in Kenya, agency blog"
+value = "0.90-2.40"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Kenya | $0.90 - $2.40 | +13%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range. No series with a stated basis covers this country: read the forecast in the ad account first."
+
+[[fact]]
+id = "fx.usdvnd.ref"
+market = "VN"
+claim = "Vietnam dong per US dollar, December 2026"
+value = 25882
+unit = "VND per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Vietnam | Vietnam Dong | VND | 35,200.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "35,200.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.vn.supported"
+market = "VN"
+claim = "Shopify Payments available to a business in Vietnam"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "fx.usdthb.ref"
+market = "TH"
+claim = "Thailand baht per US dollar, December 2026"
+value = 33.82
+unit = "THB per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Thailand | Thailand Baht | THB | 46.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "46.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.th.supported"
+market = "TH"
+claim = "Shopify Payments available to a business in Thailand"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "fx.usdmyr.ref"
+market = "MY"
+claim = "Malaysia ringgit per US dollar, December 2026"
+value = 4.118
+unit = "MYR per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Malaysia | Malaysian Ringgit | MYR | 5.60"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "5.60 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.my.supported"
+market = "MY"
+claim = "Shopify Payments available to a business in Malaysia"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "fx.usdcop.ref"
+market = "CO"
+claim = "Colombia peso per US dollar, December 2026"
+value = 3493
+unit = "COP per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Colombia | Colombian Peso | COP | 4,750.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "4,750.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.co.supported"
+market = "CO"
+claim = "Shopify Payments available to a business in Colombia"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "fx.usdclp.ref"
+market = "CL"
+claim = "Chile peso per US dollar, December 2026"
+value = 1037
+unit = "CLP per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Chile | Chilean Peso | CLP | 1,410.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "1,410.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.cl.supported"
+market = "CL"
+claim = "Shopify Payments available to a business in Chile"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "fx.usdkes.ref"
+market = "KE"
+claim = "Kenya shilling per US dollar, December 2026"
+value = 130.9
+unit = "KES per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Kenya | Kenyan Shilling | KES | 178.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "178.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.ke.supported"
+market = "KE"
+claim = "Shopify Payments available to a business in Kenya"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list of 41 places read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee."
+
+[[fact]]
+id = "vn.gdp_ppp.2025"
+market = "VN"
+claim = "GDP per head at purchasing power parity, Vietnam, 2025"
+value = 18088.491587163
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "18088.491587163"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "th.gdp_ppp.2025"
+market = "TH"
+claim = "GDP per head at purchasing power parity, Thailand, 2025"
+value = 26249.767176627
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "26249.767176627"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "my.gdp_ppp.2025"
+market = "MY"
+claim = "GDP per head at purchasing power parity, Malaysia, 2025"
+value = 41528.9022906693
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "41528.9022906693"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "co.gdp_ppp.2025"
+market = "CO"
+claim = "GDP per head at purchasing power parity, Colombia, 2025"
+value = 22624.8521289331
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "22624.8521289331"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "cl.gdp_ppp.2025"
+market = "CL"
+claim = "GDP per head at purchasing power parity, Chile, 2025"
+value = 37774.0879069904
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "37774.0879069904"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "ke.gdp_ppp.2025"
+market = "KE"
+claim = "GDP per head at purchasing power parity, Kenya, 2025"
+value = 7015.93578839722
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "7015.93578839722"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "vn.import.vat.low_value"
+market = "VN"
+claim = "Express parcels under VND 1 million lost their VAT exemption"
+value = "taxed"
+unit = "text"
+source_url = "https://english.vov.vn/en/economy/vietnam-imposes-vat-on-low-value-imported-goods-post1155556.vov"
+source_type = "secondary"
+quote = "Goods valued under VND1 million (US$39.18) will no longer qualify for VAT exemption"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decision 01/2025/QD-TTg, in force 18 February 2025."
+
+[[fact]]
+id = "vn.import.duty.free_limit"
+market = "VN"
+claim = "Import duty free limit for a postal or express parcel into Vietnam"
+value = 1000000
+unit = "VND"
+source_url = "https://news.tuoitre.vn/vietnam-considers-tighter-tax-rules-for-low-value-imports-103260909094347586.htm"
+source_type = "secondary"
+quote = "exempt from import tax if their customs value does not exceed VND1 million ($38)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+notes = "Import duty only; VAT is due from the first dong, vn.import.vat.low_value."
+
+[[fact]]
+id = "vn.import.duty.free_limit.proposed"
+market = "VN"
+claim = "Draft decree would cut the duty-free limit to VND 100,000 on every channel"
+value = 100000
+unit = "VND"
+source_url = "https://news.tuoitre.vn/vietnam-considers-tighter-tax-rules-for-low-value-imports-103260909094347586.htm"
+source_type = "secondary"
+quote = "goods would be exempt from tax if their customs value does not exceed VND100,000 ($3.8),"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+notes = "Draft, no date in force. If passed, China parcels carry duty too: check before any parcel test."
+
+[[fact]]
+id = "vn.vat.rate.2027"
+market = "VN"
+claim = "Vietnam VAT goes back to 10% from 1 January 2027"
+value = 10
+unit = "percent"
+source_url = "https://www.crowe.com/vn/news/vat-rate-returns-to-10-percent-from-1-january-2027"
+source_type = "secondary"
+quote = "Goods and services currently subject to the 8% rate will return to the 10% rate"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Prices and tax settings made in 2026 at 8% are wrong from 2027-01-01."
+
+[[fact]]
+id = "vn.tax.household_threshold"
+market = "VN"
+claim = "Household business under this yearly revenue pays no VAT and no income tax"
+value = 1000000000
+unit = "VND/year"
+source_url = "https://luatvietnam.vn/legal-updates/tax-free-threshold-for-household-businesses-doubled-to-vnd-1-billion-892-108752-article.html"
+source_type = "secondary"
+quote = "the household businesses with annual revenue of VND 1 billion or less will not have to pay personal income tax"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05"
+notes = "Decree 141/2026/ND-CP, from 1 January 2026; the article says VAT is covered too. For Vietnamese household businesses, not for a foreign seller."
+
+[[fact]]
+id = "vn.ship.ghtk.same_province"
+market = "VN"
+claim = "GHTK Express, same province, urban ward, up to 3 kg, from Hanoi or Ho Chi Minh City"
+value = 22000
+unit = "VND"
+source_url = "https://ghtk.vn/dich-vu-giao-hang/bang-gia-dich-vu-ghtk/"
+source_type = "official"
+quote = "Phường 22,000 3kg 30,000 0.5kg 30,000 0.5kg 32,000 0.5kg 30,000 0.5kg 40,000 0.5kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-01"
+notes = "First number of the row; VAT included. Add 10% fuel, vn.ship.ghtk.fuel. Column order read from the page layout."
+
+[[fact]]
+id = "vn.ship.ghtk.far_region"
+market = "VN"
+claim = "GHTK Express between far regions, urban ward, first 0.5 kg"
+value = 32000
+unit = "VND"
+source_url = "https://ghtk.vn/dich-vu-giao-hang/bang-gia-dich-vu-ghtk/"
+source_type = "official"
+quote = "Phường 22,000 3kg 30,000 0.5kg 30,000 0.5kg 32,000 0.5kg 30,000 0.5kg 40,000 0.5kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-01"
+notes = "Fourth number of the row; each extra 0.5 kg adds VND 5,000 and fuel adds 10%. Communes pay more (30,000 to 40,000)."
+
+[[fact]]
+id = "vn.ship.ghtk.fuel"
+market = "VN"
+claim = "GHTK fuel surcharge on Express"
+value = 10
+unit = "percent of shipping fee"
+source_url = "https://ghtk.vn/dich-vu-giao-hang/bang-gia-dich-vu-ghtk/"
+source_type = "official"
+quote = "Với dịch vụ Express/Xfast: 10% trên phí dịch vụ vận chuyển của đơn hàng."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-01"
+
+[[fact]]
+id = "vn.cod.fee.ghtk"
+market = "VN"
+claim = "GHTK collects cash on delivery free; each payout transfer costs this"
+value = 5500
+unit = "VND per payout"
+source_url = "https://ghtk.vn/dich-vu-giao-hang/dich-vu-gia-tang/bang-gia-dich-vu-gia-tang-ap-dung-tu-01-12-2025/"
+source_type = "official"
+quote = "Phí chuyển khoản tiền thu hộ: 5.500đ/giao dịch."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-22"
+notes = "Payout once, twice or three times a week, so cash comes back in days. The same page: 'Miễn phí thu hộ tiền với toàn bộ đơn hàng.'"
+
+[[fact]]
+id = "vn.cod.return_fee.ghtk"
+market = "VN"
+claim = "GHTK charge for a refused parcel sent between provinces"
+value = 50
+unit = "percent of outbound fee"
+source_url = "https://ghtk.vn/dich-vu-giao-hang/dich-vu-gia-tang/bang-gia-dich-vu-gia-tang-ap-dung-tu-01-12-2025/"
+source_type = "official"
+quote = "Các đơn hàng liên tỉnh: Phí trả hàng = 50% phí chuyển đi."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-22"
+notes = "Same province: flat VND 5,000. Goods come back in 7 to 12 working days between provinces."
+
+[[fact]]
+id = "vn.cod.share.2026"
+market = "VN"
+claim = "Share of online transactions paid cash on delivery in Vietnam"
+value = "40-50"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/vietnam-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "Roughly 40-50% of online transactions still use COD"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-03"
+notes = "COD app vendor; no source named."
+
+[[fact]]
+id = "vn.cod.refusal.2026"
+market = "VN"
+claim = "COD refusal in Vietnam: country level, and big cities with order checks"
+value = "25-30"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/vietnam-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "25-30% nationally, but drops to 15-20% in Hanoi and HCMC with order verification."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-03"
+notes = "COD app vendor; no source named."
+
+[[fact]]
+id = "vn.gateway.vnpay.domestic"
+market = "VN"
+claim = "VNPAY online gateway through Nam A Bank, domestic cards, accounts and wallets"
+value = 0.8
+unit = "percent"
+source_url = "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/doanh-nghiep/2026/website_bi%E1%BB%81u-ph%C3%AD-d%E1%BB%8Bch-v%E1%BB%A5-%C3%A1p-d%E1%BB%A5ng-cho-%C4%91%C6%A1n-v%E1%BB%8B-ch%E1%BA%A5p-nh%E1%BA%ADn-thanh-to%C3%A1n---15.06.2026.pdf"
+source_type = "official"
+quote = "ĐVCNTT thông thường 0,8% GTGD 2,5% GTGD + 2.200 VND 2,6% GTGD + 2.200 VND 3.5% GTGD + 2.200 VND"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-15"
+notes = "Bank's tariff for normal merchants. Columns: domestic 0.8%; international card issued in Vietnam 2.5% + VND 2,200; Amex 2.6%; foreign-issued 3.5%. VNPAY itself quotes on request."
+
+[[fact]]
+id = "vn.gateway.vnpay.qr"
+market = "VN"
+claim = "VNPAY QR through Nam A Bank, domestic money"
+value = 0.5
+unit = "percent"
+source_url = "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/doanh-nghiep/2026/website_bi%E1%BB%81u-ph%C3%AD-d%E1%BB%8Bch-v%E1%BB%A5-%C3%A1p-d%E1%BB%A5ng-cho-%C4%91%C6%A1n-v%E1%BB%8B-ch%E1%BA%A5p-nh%E1%BA%ADn-thanh-to%C3%A1n---15.06.2026.pdf"
+source_type = "official"
+quote = "ngoại trừ các ĐVCNTT đề cập tại Mức 2 0.5% GTGD 0.7% GTGD 0.7% GTGD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-15"
+
+[[fact]]
+id = "vn.marketplace.shopee.fixed_fee.fashion"
+market = "VN"
+claim = "Shopee Vietnam fixed fee for normal shops, fashion and beauty, from 23 May 2026"
+value = "16.5-17"
+unit = "percent"
+source_url = "https://www.bigseller.com/blog/articleDetails/phi-shopee-2026-thay-doi-nhu-the-nao.4575.htm"
+source_type = "secondary"
+quote = "Sau điều chỉnh, tỷ lệ phí phổ biến tăng lên khoảng 16,5%–17%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-21"
+notes = "Before the transaction fee, voucher programme (5.5%) and about 1% taken for ads."
+
+[[fact]]
+id = "vn.marketplace.tiktok.commission"
+market = "VN"
+claim = "TikTok Shop Vietnam base commission from May 2026"
+value = "9-17.8"
+unit = "percent"
+source_url = "https://digitalinasia.com/shopee-lazada-tiktok-shop-fees-2026/"
+source_type = "secondary"
+quote = "9–17.8% (Vietnam, from May 2026)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-18"
+
+[[fact]]
+id = "vn.law.ecommerce.2026"
+market = "VN"
+claim = "New e-commerce law: platforms verify every seller, foreign platforms need a representative in Vietnam"
+value = "in force 2026-07-01"
+unit = "text"
+source_url = "https://www.vietnam-briefing.com/news/vietnams-e-commerce-law-2025-key-provisions-and-business-implications.html"
+source_type = "secondary"
+quote = "Effective July 1, 2026, Vietnam's E-Commerce Law will regulate all activities"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 122/2025/QH15. Sellers are identified through VNeID, so a marketplace shop needs a Vietnamese person or firm. Thresholds for foreign sites sit in the decrees, not read."
+
+[[fact]]
+id = "vn.consumer.remote_info"
+market = "VN"
+claim = "Remote sellers must tell buyers who they are and how to return goods"
+value = "required"
+unit = "text"
+source_url = "https://www.tilleke.com/insights/significant-aspects-of-vietnams-new-consumer-protection-law/2/"
+source_type = "secondary"
+quote = "procedures for exchanging or returning products/services or terminating contracts"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-11-03"
+notes = "Law 19/2023/QH15 article 37. The page gives no no-reason return period for online sales; the 3-day and 30-day rights there are for door-to-door and off-premises sales."
+
+[[fact]]
+id = "th.import.first_baht"
+market = "TH"
+claim = "Goods from abroad pay duty and VAT from the first baht since 1 January 2026"
+value = 7
+unit = "percent VAT"
+source_url = "https://www.dhl.com/discover/en-th/logistics-advice/import-export-advice/import-duty-faq"
+source_type = "vendor"
+quote = "goods imported into Thailand valued from 1 Baht will be subject to import duty and VAT (7%)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The old THB 1,500 exemption is gone. Duty depends on the tariff line."
+
+[[fact]]
+id = "th.import.clothing_effect"
+market = "TH"
+claim = "Press estimate of the price rise on imported clothing after the first-baht rule"
+value = "20-30"
+unit = "percent"
+source_url = "https://www.nationthailand.com/news/policy/40060625"
+source_type = "secondary"
+quote = "will depend on the tax rate applied to each category"
+accessed = 2026-12-30
+confidence = "low"
+derived = "the same article says clothing could rise by around 20-30%"
+notes = "Used as the upper range for china_duty_pct."
+
+[[fact]]
+id = "th.import.dhl_fee"
+market = "TH"
+claim = "DHL Express duty handling fee for a receiver without an account, minimum"
+value = 200
+unit = "THB"
+source_url = "https://www.dhl.com/discover/en-th/logistics-advice/import-export-advice/import-duty-faq"
+source_type = "vendor"
+quote = "Duty Tax Processing fee = 2% of fiscal charges, minimum THB 200, maximum THB 2,000."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Waived when duty and VAT are THB 200 or less, so it hits parcels above roughly USD 20 to 30."
+
+[[fact]]
+id = "th.vat.threshold"
+market = "TH"
+claim = "Yearly turnover that forces VAT registration in Thailand"
+value = 1800000
+unit = "THB/year"
+source_url = "https://trykintsugi.com/sales-tax-guides/apac/thailand"
+source_type = "secondary"
+quote = "A business registers once annual turnover reaches THB 1.8 million."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "th.vat.rate"
+market = "TH"
+claim = "VAT rate in Thailand, held until 30 September 2027"
+value = 7
+unit = "percent"
+source_url = "https://trykintsugi.com/sales-tax-guides/apac/thailand"
+source_type = "secondary"
+quote = "Thailand's VAT rate is 7%."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Statutory 10%, reduced to 7% through 2027-09-30."
+
+[[fact]]
+id = "th.ship.flash.bkk.1kg"
+market = "TH"
+claim = "Flash Express, 1 kg, Bangkok to Bangkok, retail"
+value = 30
+unit = "THB"
+source_url = "https://kamnuan.vercel.app/en/blog/thailand-shipping-costs-comparison/"
+source_type = "secondary"
+quote = "30 THB"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-06-20"
+derived = "cell of the 1 kg row in the Bangkok to Bangkok table"
+notes = "Page says standard retail prices as of 2025, approximate. J&T 35, Kerry 45, Thailand Post EMS 47."
+
+[[fact]]
+id = "th.ship.flash.provinces.1kg"
+market = "TH"
+claim = "Flash Express, 1 kg, Bangkok to provinces, retail"
+value = 40
+unit = "THB"
+source_url = "https://kamnuan.vercel.app/en/blog/thailand-shipping-costs-comparison/"
+source_type = "secondary"
+quote = "40 THB"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-06-20"
+derived = "cell of the 1 kg row in the Bangkok to provinces table"
+notes = "2025 retail prices, approximate. J&T 45, Kerry 55, EMS 52."
+
+[[fact]]
+id = "th.cod.fee.flash"
+market = "TH"
+claim = "Flash Express cash-on-delivery fee"
+value = 3
+unit = "percent, minimum THB 15"
+source_url = "https://kamnuan.vercel.app/en/blog/thailand-shipping-costs-comparison/"
+source_type = "secondary"
+quote = "3%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-06-20"
+notes = "J&T 2.5% (min THB 10), Thailand Post 2% (min THB 20)."
+
+[[fact]]
+id = "th.cod.hold"
+market = "TH"
+claim = "Couriers must hold cash-on-delivery money five days before paying the seller"
+value = 5
+unit = "days"
+source_url = "https://www.tilleke.com/insights/thailand-regulates-cash-on-delivery-logistics-services/7/"
+source_type = "secondary"
+quote = "the business operator must hold the money for five days from the day of payment."
+accessed = 2026-12-30
+confidence = "high"
+derived = "five = 5"
+notes = "Buyer can refuse or be refunded for wrong, faulty or never-ordered goods; refund within 15 days. Older '1 to 2 days' remittance claims are out of date."
+
+[[fact]]
+id = "th.cod.share.2026"
+market = "TH"
+claim = "Share of online transactions paid cash on delivery in Thailand"
+value = 10
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/thailand-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "Thailand's COD share has dropped to roughly 10% of online transactions."
+accessed = 2026-12-30
+confidence = "low"
+notes = "COD app vendor, no source named; likely higher on social selling and in provinces."
+
+[[fact]]
+id = "th.gateway.omise.card"
+market = "TH"
+claim = "Omise card fee in Thailand, before VAT"
+value = 3.65
+unit = "percent"
+source_url = "https://www.omise.co/pricing/thailand"
+source_type = "official"
+quote = "Up to 3.65% per transaction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus 7% VAT on the fee. THB 20 per payout transfer."
+
+[[fact]]
+id = "th.gateway.omise.promptpay"
+market = "TH"
+claim = "Omise PromptPay fee, before VAT"
+value = 1.65
+unit = "percent"
+source_url = "https://www.omise.co/pricing/thailand"
+source_type = "official"
+quote = "1.65% per transaction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus 7% VAT on the fee."
+
+[[fact]]
+id = "th.marketplace.shopee.commission"
+market = "TH"
+claim = "Shopee Thailand platform fees"
+value = "8-17"
+unit = "percent"
+source_url = "https://digitalinasia.com/shopee-lazada-tiktok-shop-fees-2026/"
+source_type = "secondary"
+quote = "8–17%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-18"
+notes = "Cross-border sellers pay a further 5% technical support fee since February 2026 in SG, MY, TH and VN."
+
+[[fact]]
+id = "th.marketplace.tiktok.transaction_fee"
+market = "TH"
+claim = "TikTok Shop Thailand transaction fee"
+value = 3.21
+unit = "percent"
+source_url = "https://digitalinasia.com/shopee-lazada-tiktok-shop-fees-2026/"
+source_type = "secondary"
+quote = "3.21% (TH)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-18"
+notes = "On top of 6 to 10% commission."
+
+[[fact]]
+id = "my.import.lvg_tax"
+market = "MY"
+claim = "Sales tax on imported goods priced RM 500 or less"
+value = 10
+unit = "percent"
+source_url = "https://www.pwc.com/my/en/publications/mtb/sales-tax.html"
+source_type = "secondary"
+quote = "The rate of sales tax on LVG is 10%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Charged by the registered seller or marketplace at sale."
+
+[[fact]]
+id = "my.import.lvg_threshold"
+market = "MY"
+claim = "Yearly low-value sales into Malaysia that force a seller, local or foreign, to register"
+value = 500000
+unit = "MYR/year"
+source_url = "https://www.pwc.com/my/en/publications/mtb/sales-tax.html"
+source_type = "secondary"
+quote = "if the total sale value of LVG for a 12-month period exceeds or is expected to exceed RM500,000"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "A small own-store seller sits under it, so no sales tax on parcels to RM 500."
+
+[[fact]]
+id = "my.import.duty.free_limit"
+market = "MY"
+claim = "Duty relief limit for a consignment into Malaysia, CIF"
+value = 500
+unit = "MYR"
+source_url = "https://blog.easyparcel.com/sg/malaysia-import-tax/"
+source_type = "vendor"
+quote = "goods with a total CIF value not exceeding RM500 per consignment."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page warns the limit is not a universal exemption."
+
+[[fact]]
+id = "my.gateway.curlec.fpx"
+market = "MY"
+claim = "Curlec FPX bank payment, basic plan"
+value = 1.5
+unit = "percent, minimum MYR 1"
+source_url = "https://razorpay.com/my/pricing/"
+source_type = "official"
+quote = "1.50 % (or RM1 per transaction, whichever is greater)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No setup or monthly fee on Basic. DuitNow QR 1.20%, minimum MYR 0.30."
+
+[[fact]]
+id = "my.gateway.curlec.card"
+market = "MY"
+claim = "Curlec card fee, local cards, basic plan"
+value = 2.4
+unit = "percent"
+source_url = "https://razorpay.com/my/pricing/"
+source_type = "official"
+quote = "2.40 %"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Foreign cards 3.30%."
+
+[[fact]]
+id = "my.ship.jt.peninsular"
+market = "MY"
+claim = "J&T through EasyParcel, Penang to Johor or Kedah, below 3 kg, from"
+value = 5.42
+unit = "MYR"
+source_url = "https://blog.easyparcel.com/my/jnt-express-rates/"
+source_type = "vendor"
+quote = "Johor (Johor Bahru) | 80000 | From RM5.42"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Reseller price for parcels below 3 kg."
+
+[[fact]]
+id = "my.ship.jt.east"
+market = "MY"
+claim = "J&T through EasyParcel, Penang to Sabah or Sarawak, below 3 kg, from"
+value = 36
+unit = "MYR"
+source_url = "https://blog.easyparcel.com/my/jnt-express-rates/"
+source_type = "vendor"
+quote = "Sabah (Kota Kinabalu) | 88000 | From RM36"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Six times the Peninsular price: leave East Malaysia out of a first test or charge shipping."
+
+[[fact]]
+id = "my.payment.card_use"
+market = "MY"
+claim = "Malaysian online shoppers who pay by credit or debit card"
+value = 86
+unit = "percent of shoppers"
+source_url = "https://www.dhl.com/content/dam/dhl/local/global/dhl-ecommerce/documents/pdf/g0-ecs-insights-country-report-malaysia-2025.pdf"
+source_type = "vendor"
+quote = "Credit or debit card 86%↑"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "DHL eCommerce shopper survey; several answers allowed, sample not on the page. Wallets 78%. Cash on delivery is not among the top methods."
+
+[[fact]]
+id = "my.marketplace.shopee.transaction_fee"
+market = "MY"
+claim = "Shopee Malaysia transaction fee"
+value = 3.78
+unit = "percent"
+source_url = "https://digitalinasia.com/shopee-lazada-tiktok-shop-fees-2026/"
+source_type = "secondary"
+quote = "3.27% (SG) / 3.78% (MY)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-18"
+notes = "Total platform fees 10 to 24% in the same table; cross-border sellers add 5%."
+
+[[fact]]
+id = "my.marketplace.shopee.total"
+market = "MY"
+claim = "Shopee Malaysia platform fees in total"
+value = "10-24"
+unit = "percent"
+source_url = "https://digitalinasia.com/shopee-lazada-tiktok-shop-fees-2026/"
+source_type = "secondary"
+quote = "10–24%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-18"
+
+[[fact]]
+id = "my.consumer.fine"
+market = "MY"
+claim = "Fine for a person who breaks the 2024 e-commerce consumer rules, upper limit"
+value = 50000
+unit = "MYR"
+source_url = "https://oneasia.legal/en/wp-content/themes/standard_black_cmspro/img/EN_07-2025-CPETTR2024.pdf"
+source_type = "secondary"
+quote = "Fines up to RM50,000 or up to 3 years of imprisonment."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07"
+notes = "Companies up to RM 100,000 first time. Rules: seller identity, full price with shipping, terms, delivery time. Enforcement date was under review in July 2025; the rules are in force on paper."
+
+[[fact]]
+id = "my.consumer.malay_language"
+market = "MY"
+claim = "Key information to buyers must be in Malay"
+value = "required"
+unit = "text"
+source_url = "https://oneasia.legal/en/wp-content/themes/standard_black_cmspro/img/EN_07-2025-CPETTR2024.pdf"
+source_type = "secondary"
+quote = "all important information shown to consumers on online marketplaces must be written in the national language of Malaysia."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07"
+notes = "Regulation 4; enforcement under review, see my.consumer.fine. No general cooling-off right for online sales was found on the page."
+
+[[fact]]
+id = "vn.cpm.social.2026"
+market = "VN"
+claim = "Facebook and TikTok CPM range in Vietnam, COD app vendor"
+value = "1.50-3.00"
+unit = "USD"
+source_url = "https://easysellapp.com/blogs/wiki/vietnam-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "Facebook and TikTok CPMs in Vietnam run $1.50-$3.00."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-03"
+notes = "No source named; overlaps meta.cpm.range.vn.2026."
+
+[[fact]]
+id = "my.ship.jt.east.1kg"
+market = "MY"
+claim = "J&T through EasyParcel, Peninsula to Sabah or Sarawak, 1 kg"
+value = 13.6
+unit = "MYR"
+source_url = "https://sellershipment.com/best-courier-ecommerce/cheapest-courier-service-malaysia/"
+source_type = "secondary"
+quote = "RM 13.60"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-09"
+notes = "Lower than the below-3-kg price in my.ship.jt.east. Pos Laju RM 21.70, Ninja Van RM 13.00."
+
+[[fact]]
+id = "my.cod.fee.ninjavan"
+market = "MY"
+claim = "Ninja Van Malaysia cash-on-delivery fee, minimum"
+value = 4
+unit = "MYR, or 3% if higher"
+source_url = "https://www.ninjavan.co/en-my/support/shipper-support/billing-and-invoicing/cash-on-delivery-cod"
+source_type = "official"
+quote = "The COD handling charges would be 3% of the invoice value or RM4, whichever is higher."
+accessed = 2026-12-30
+confidence = "high"
+notes = "J&T and Pos Laju through EasyParcel: RM 7 or 4%, same source as my.ship.jt.east.1kg."
+
+[[fact]]
+id = "my.cod.remit.ninjavan"
+market = "MY"
+claim = "Ninja Van Malaysia pays collected cash to app users weekly"
+value = "weekly"
+unit = "text"
+source_url = "https://www.ninjavan.co/en-my/support/shipper-support/billing-and-invoicing/cash-on-delivery-cod"
+source_type = "official"
+quote = "COD funds that have been successfully collected will be transferred to your registered bank account every Thursday."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Contract shippers: every two weeks or end of month."
+
+[[fact]]
+id = "my.cod.share.2024"
+market = "MY"
+claim = "Share of Malaysian e-commerce orders paid on delivery, by a courier platform"
+value = 40
+unit = "percent, more than"
+source_url = "https://www.myparcelasia.com/read_update/cash-on-delivery-for-e-commerce"
+source_type = "vendor"
+quote = "COD still accounts for more than 40% of ecommerce orders nationwide."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Attributed to ParcelDaily (2024), which earns from COD. DHL's shopper survey does not list cash among the top methods, my.payment.card_use."
+
+[[fact]]
+id = "my.cod.return.gap"
+market = "MY"
+claim = "Extra return rate of COD orders over prepaid ones in Malaysia"
+value = "15-20"
+unit = "percent higher"
+source_url = "https://www.myparcelasia.com/read_update/cash-on-delivery-for-e-commerce"
+source_type = "vendor"
+quote = "COD orders in Malaysia have 15–20% higher return rates compared to prepaid orders"
+accessed = 2026-12-30
+confidence = "low"
+notes = "'Industry insights', no source; unclear whether points or percent."
+
+[[fact]]
+id = "co.import.vat.low_value.2027"
+market = "CO"
+claim = "VAT on parcels up to USD 200 into Colombia, until now free, from 1 January 2027"
+value = 19
+unit = "percent"
+source_url = "https://www.portafolio.co/negocios/empresas/compra-en-plataformas-como-shein-o-temu-le-quedan-9-dias-sin-este-impuesto-asi-se-encarecerian-desde-enero-508799"
+source_type = "secondary"
+quote = "pasarán a estar gravadas con la tarifa general del IVA del 19 %."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+notes = "Law signed, see co.law.2646. The start date comes from the press before signature; read article text at DIAN before the first parcel."
+
+[[fact]]
+id = "co.import.vat.start"
+market = "CO"
+claim = "Planned start of VAT on low-value parcels into Colombia"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://www.portafolio.co/negocios/empresas/compra-en-plataformas-como-shein-o-temu-le-quedan-9-dias-sin-este-impuesto-asi-se-encarecerian-desde-enero-508799"
+source_type = "secondary"
+quote = "La entrada en vigor de esta modificación está prevista para el primero de enero de 2027."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+
+[[fact]]
+id = "co.import.tariff_power"
+market = "CO"
+claim = "Government may put duty on parcels up to USD 200 from countries without a trade deal, such as China, within three months"
+value = "possible"
+unit = "text"
+source_url = "https://www.portafolio.co/negocios/empresas/compra-en-plataformas-como-shein-o-temu-le-quedan-9-dias-sin-este-impuesto-asi-se-encarecerian-desde-enero-508799"
+source_type = "secondary"
+quote = "podrá adoptarse dentro de los tres meses siguientes"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+notes = "Not automatic. The duty on China parcels can change by about April 2027."
+
+[[fact]]
+id = "co.law.2646"
+market = "CO"
+claim = "Law 2646 of 2026, signed 24 December 2026, ends the VAT exemption for low-value parcels"
+value = "signed"
+unit = "text"
+source_url = "https://www.vanguardia.com/colombia/2026/12/25/ley-de-rescate-fiscal-presidente-sanciono-la-reforma-estos-son-los-cambios-que-empiezan-en-2027/"
+source_type = "secondary"
+quote = "La ley elimina la exención del IVA para los envíos de bajo valor, inferiores a US$200."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-25"
+
+[[fact]]
+id = "co.import.platform_withholding"
+market = "CO"
+claim = "Foreign platforms must collect the VAT, enforceable twelve months after DIAN's resolution"
+value = "12 months after"
+unit = "text"
+source_url = "https://www.gerencie.com/reforma-tributaria-2026.html"
+source_type = "secondary"
+quote = "La retención de las plataformas será exigible doce meses después de la resolución que expida la Dian."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Until then the courier or post collects at import."
+
+[[fact]]
+id = "co.vat.threshold.2026"
+market = "CO"
+claim = "Yearly gross income above which a natural person must charge VAT in Colombia, 2026"
+value = 183309000
+unit = "COP/year"
+source_url = "https://colombiamove.com/herramientas/uvt-a-pesos/3500-uvt"
+source_type = "secondary"
+quote = "3.500 UVT = $183.309.000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "3,500 UVT at COP 52,374. Draft for 2027: about COP 194.9m. One paywalled tax site says the 2027 conditions change: see the gap."
+
+[[fact]]
+id = "co.gateway.payu.pct"
+market = "CO"
+claim = "PayU Colombia fee, before VAT"
+value = 3.29
+unit = "percent"
+source_url = "https://corporate.payu.com/?p=36826"
+source_type = "official"
+quote = "3,29%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus COP 300 and 19% VAT on the fee; PSE, Nequi and Bre-B at least COP 450. National payout in 3 working days, three free a month."
+
+[[fact]]
+id = "co.ship.envia.national.1kg"
+market = "CO"
+claim = "Envía, 1 kg, Bogotá to another main city"
+value = 17000
+unit = "COP"
+source_url = "https://colombiamove.com/blog/cuanto-cuesta-enviar-paquete-colombia-tarifas-transportadoras/"
+source_type = "secondary"
+quote = "$17.000"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-19"
+derived = "cell of the 1 kg national row"
+notes = "Quoted on 2026-12-18. TCC 20,800, Coordinadora 22,170, Servientrega 26,857. Public prices; accounts and Dropi pay less (know-how)."
+
+[[fact]]
+id = "co.ship.envia.urban.1kg"
+market = "CO"
+claim = "Envía, 1 kg inside Bogotá"
+value = 9600
+unit = "COP"
+source_url = "https://colombiamove.com/blog/cuanto-cuesta-enviar-paquete-colombia-tarifas-transportadoras/"
+source_type = "secondary"
+quote = "$9.600"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-19"
+derived = "cell of the 1 kg urban row"
+notes = "Coordinadora 11,415, Servientrega 18,500."
+
+[[fact]]
+id = "co.cod.fee.interrapidisimo"
+market = "CO"
+claim = "Cash collection fee at Interrapidísimo"
+value = "3-5"
+unit = "percent of declared value"
+source_url = "https://www.andreybusiness.com/blog/interrapidisimo-tarifas-precio-envio-2026"
+source_type = "secondary"
+quote = "3% - 5% del valor declarado"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-06"
+notes = "Minimum about COP 3,000. Affiliate blog; reference prices."
+
+[[fact]]
+id = "co.cod.remit.interrapidisimo"
+market = "CO"
+claim = "Interrapidísimo pays collected cash after delivery in"
+value = "3-5"
+unit = "working days"
+source_url = "https://www.andreybusiness.com/blog/interrapidisimo-tarifas-precio-envio-2026"
+source_type = "secondary"
+quote = "suelen ser de 3 a 5 días hábiles después de la entrega exitosa"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-06"
+
+[[fact]]
+id = "co.cod.return.2026"
+market = "CO"
+claim = "Average return rate of COD dropshipping orders in Colombia"
+value = "30-40"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/blog/tasa-devoluciones-dropshipping-contra-entrega-normal-2026"
+source_type = "vendor"
+quote = "30% - 40%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-05"
+notes = "Coach and Dropi affiliate; 'general ranges', no sample."
+
+[[fact]]
+id = "co.payment.pse_share.2025"
+market = "CO"
+claim = "Share of Colombian e-commerce value paid by bank debit (PSE), 2025"
+value = 57.2
+unit = "percent"
+source_url = "https://encolombia.com/economia/empresas/logistica/arquitectura-pagos-e-commerce-en-colombia/"
+source_type = "secondary"
+quote = "el débito a cuenta bancaria o PSE representó el 57,2 % del valor de las transacciones de comercio electrónico"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Chamber of e-commerce (CCCE) as cited. Cash, COD included, is 'a much smaller share': the statistics leave out most social-selling COD."
+
+[[fact]]
+id = "co.consumer.withdrawal_days"
+market = "CO"
+claim = "Working days an online buyer has to withdraw in Colombia"
+value = 5
+unit = "working days"
+source_url = "https://www.asuntoslegales.com.co/consumidor/todo-lo-que-debe-saber-sobre-el-derecho-al-retracto-y-mire-en-que-situaciones-aplica-3785770"
+source_type = "secondary"
+quote = "El consumidor debe informarle al vendedor dentro de los cinco días hábiles siguientes a la entrega del producto"
+accessed = 2026-12-30
+confidence = "high"
+derived = "cinco = 5"
+notes = "Refund within 30 calendar days on that page; the buyer pays the return. Law 2439 of 2024 changed online rules: check the refund term."
+
+[[fact]]
+id = "co.marketplace.meli.commission"
+market = "CO"
+claim = "Mercado Libre Colombia commission, basic listing"
+value = "8-19"
+unit = "percent"
+source_url = "https://colombiamove.com/blog/cuanto-cobra-mercado-libre-colombia-vender-sin-comision/"
+source_type = "secondary"
+quote = "el cargo suele ubicarse entre 8% y 19% según la subcategoría"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+notes = "11 to 22% with interest-free instalments; a fixed charge on cheap items, amount not on the page. The site sells a competing service."
+
+[[fact]]
+id = "cl.import.vat.low_value"
+market = "CL"
+claim = "VAT on every foreign online purchase up to USD 500 into Chile, since 25 October 2025"
+value = 19
+unit = "percent"
+source_url = "https://www.sii.cl/destacados/iva_bienes/index.html"
+source_type = "government"
+quote = "sumará 19% de IVA a ventas hasta 500 dólares desde Chile."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The old free limit is gone. A registered platform or merchant adds it at checkout."
+
+[[fact]]
+id = "cl.import.unregistered"
+market = "CL"
+claim = "If the foreign shop is not registered with SII, the buyer pays VAT at customs"
+value = "buyer pays"
+unit = "text"
+source_url = "https://www.sii.cl/destacados/iva_bienes/index.html"
+source_type = "government"
+quote = "Al llegar al país, el consumidor pagará IVA a la importación y cumplirá el procedimiento de Aduanas."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Slower, and the buyer meets a bill at the door: register or ship tax-paid."
+
+[[fact]]
+id = "cl.import.register_who"
+market = "CL"
+claim = "Foreign platforms and merchants selling goods up to USD 500 to Chile must register for VAT"
+value = "required"
+unit = "text"
+source_url = "https://www.sii.cl/destacados/iva_bienes/index.html"
+source_type = "government"
+quote = "sin domicilio ni residencia en Chile, que vendan de manera remota un bien por hasta USD$500."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No minimum turnover on the page."
+
+[[fact]]
+id = "cl.import.duty.over500"
+market = "CL"
+claim = "Customs duty on a purchase above USD 500 into Chile, on top of VAT"
+value = 6
+unit = "percent"
+source_url = "https://www.aduana.cl/desde-cuando-y-a-quien-aplica/aduana/2025-10-20/120230.html"
+source_type = "government"
+quote = "Si la compra supera los 500 USD, además del IVA, deberá pagar arancel aduanero (6%)."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-20"
+notes = "So no duty up to USD 500."
+
+[[fact]]
+id = "cl.gateway.webpay.debit"
+market = "CL"
+claim = "Transbank Webpay debit fee, before VAT"
+value = 0.69
+unit = "percent"
+source_url = "https://tasas.cl/boton-de-pago"
+source_type = "secondary"
+quote = "El Impuesto al Valor Agregado (IVA) del 19% se aplica sobre la tasa y el cargo fijo."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10-08"
+derived = "0.69% is the rate in the fee table of the same page, read through a summary, not copied word for word"
+notes = "Plus about CLP 66 fixed, and 19% VAT on both. Money in 24 hours. Fixed part is set in UF and moves monthly."
+
+[[fact]]
+id = "cl.gateway.webpay.credit"
+market = "CL"
+claim = "Transbank Webpay credit card fee, before VAT"
+value = 1.31
+unit = "percent"
+source_url = "https://tasas.cl/boton-de-pago"
+source_type = "secondary"
+quote = "El Impuesto al Valor Agregado (IVA) del 19% se aplica sobre la tasa y el cargo fijo."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-10-08"
+derived = "1.31% is the rate in the fee table of the same page, read through a summary, not copied word for word"
+notes = "Plus about CLP 71 fixed, and 19% VAT on both. Money in 48 hours. The seller needs a bank account in Chile."
+
+[[fact]]
+id = "cl.gateway.payu.pct"
+market = "CL"
+claim = "PayU Chile fee"
+value = 3.49
+unit = "percent"
+source_url = "https://corporate.payu.com/?p=36826"
+source_type = "official"
+quote = "3,49%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Dearer than Webpay; minimum CLP 600 on Khipu."
+
+[[fact]]
+id = "cl.ship.bluexpress.2kg"
+market = "CL"
+claim = "Blue Express to the door, 2 kg, Santiago to Valparaíso"
+value = 5600
+unit = "CLP"
+source_url = "https://www.tiendanube.com/blog/empresa-de-encomiendas-mas-barata-en-chile/"
+source_type = "secondary"
+quote = "$5.600"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-21"
+derived = "cell of the price table"
+notes = "Pickup point 5,100; Starken door 5,730; Chilexpress 6,970; Correos 5,200. No 1 kg price published on the page."
+
+[[fact]]
+id = "cl.payment.debit_share.2025"
+market = "CL"
+claim = "Share of small-store online payments made by debit card in Chile, 2025"
+value = 32.5
+unit = "percent"
+source_url = "https://chocale.cl/2026/02/estudio-revela-una-caida-en-los-pagos-con-tarjeta-de-credito-en-las-compras-por-internet/"
+source_type = "benchmark"
+quote = "32,5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "NubeCommerce report, transactions of more than 2,000 active Tiendanube stores. Credit 20.7%, wallets 13.4%, transfers 7.8%."
+
+[[fact]]
+id = "cl.payment.cash_share.2025"
+market = "CL"
+claim = "Share of small-store online payments made in cash in Chile, 2025"
+value = 11.8
+unit = "percent"
+source_url = "https://chocale.cl/2026/02/estudio-revela-una-caida-en-los-pagos-con-tarjeta-de-credito-en-las-compras-por-internet/"
+source_type = "benchmark"
+quote = "11,8%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "Same sample as cl.payment.debit_share.2025; cash includes more than cash on delivery."
+
+[[fact]]
+id = "cl.cod.return.2026"
+market = "CL"
+claim = "Average return rate of COD dropshipping orders in Chile"
+value = "20-30"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/blog/tasa-devoluciones-dropshipping-contra-entrega-normal-2026"
+source_type = "vendor"
+quote = "20% - 30%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-05"
+notes = "Coach and Dropi affiliate; no sample."
+
+[[fact]]
+id = "cl.consumer.withdrawal_days"
+market = "CL"
+claim = "Days an online buyer has to withdraw in Chile"
+value = 10
+unit = "days"
+source_url = "https://www.sernac.cl/portal/604/w3-propertyvalue-20982.html"
+source_type = "government"
+quote = "dentro de los 10 días siguientes desde que recibió el producto o contrató el servicio."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Grows to 90 days if the shop does not send a written confirmation of the contract."
+
+[[fact]]
+id = "cl.consumer.no_confirmation"
+market = "CL"
+claim = "Withdrawal period in Chile when the shop sends no written confirmation"
+value = 90
+unit = "days"
+source_url = "https://www.sernac.cl/portal/604/w3-propertyvalue-20982.html"
+source_type = "government"
+quote = "De no ser así, el plazo de retracto se extiende a 90 días."
+accessed = 2026-12-30
+confidence = "high"
+notes = "An automatic order e-mail with the terms closes this."
+
+[[fact]]
+id = "cl.consumer.fine"
+market = "CL"
+claim = "Fine for breaking the online information and withdrawal rules in Chile, upper limit"
+value = 300
+unit = "UTM"
+source_url = "https://www.sernac.cl/portal/604/w3-propertyvalue-20982.html"
+source_type = "government"
+quote = "Ante un incumplimiento, las empresas arriesgan multas de hasta 300 UTM."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page: more than CLP 17 million. The full price with shipping must be shown."
+
+[[fact]]
+id = "ke.vat.rate"
+market = "KE"
+claim = "VAT rate in Kenya, local and imported goods"
+value = 16
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/kenya/corporate/other-taxes"
+source_type = "secondary"
+quote = "16% of the taxable value of locally supplied and imported goods and services in any other case"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ke.vat.threshold"
+market = "KE"
+claim = "Yearly taxable sales that force VAT registration in Kenya"
+value = 5000000
+unit = "KES/year"
+source_url = "https://taxsummaries.pwc.com/kenya/corporate/other-taxes"
+source_type = "secondary"
+quote = "making or expecting to make taxable supplies of KES 5 million or more in a 12-month period"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A supplier abroad selling goods with a duty to register names a tax representative (lookuptax.com)."
+
+[[fact]]
+id = "ke.import.idf"
+market = "KE"
+claim = "Import declaration fee in Kenya"
+value = 2.5
+unit = "percent of customs value"
+source_url = "https://taxsummaries.pwc.com/kenya/corporate/other-taxes"
+source_type = "secondary"
+quote = "calculated at the rate of 2.5% of the declared customs value"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A press guide of October 2026 still says 3.5% from an old KRA page."
+
+[[fact]]
+id = "ke.import.rdl"
+market = "KE"
+claim = "Railway development levy in Kenya"
+value = 2
+unit = "percent of customs value"
+source_url = "https://taxsummaries.pwc.com/kenya/corporate/other-taxes"
+source_type = "secondary"
+quote = "calculated at the rate of 2% of the declared customs value"
+accessed = 2026-12-30
+confidence = "high"
+notes = "DHL Kenya: raised from 1.5% on 27 December 2024."
+
+[[fact]]
+id = "ke.import.duty_bands"
+market = "KE"
+claim = "Import duty bands in Kenya"
+value = "0, 10, 25, 35"
+unit = "percent"
+source_url = "https://www.dhl.com/discover/en-ke/logistics-advice/import-export-advice/Kenya-Customs-Charges--Duty-VAT-IDF-and-RDL"
+source_type = "vendor"
+quote = "Most goods fall into one of four bands: 0%, 10%, 25% or 35%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finished consumer goods usually sit in 25 or 35% (know-how). VAT is charged on value plus duty."
+
+[[fact]]
+id = "ke.import.no_free_limit"
+market = "KE"
+claim = "Duty applies to online purchases from abroad at any order size"
+value = "no free limit found"
+unit = "text"
+source_url = "https://businessradar.co.ke/import-duty-on-online-shopping-in-kenya/"
+source_type = "secondary"
+quote = "whatever the order size"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+notes = "Post handling is usually KES 175."
+
+[[fact]]
+id = "ke.gateway.paystack.mpesa"
+market = "KE"
+claim = "Paystack Kenya fee on M-PESA payments"
+value = 1.5
+unit = "percent"
+source_url = "https://paystack.com/ke/pricing?localeUpdate=true"
+source_type = "official"
+quote = "1.5%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No setup or monthly fee."
+
+[[fact]]
+id = "ke.gateway.paystack.card"
+market = "KE"
+claim = "Paystack Kenya fee on local cards"
+value = 2.9
+unit = "percent"
+source_url = "https://paystack.com/ke/pricing?localeUpdate=true"
+source_type = "official"
+quote = "We charge 2.9% per local card transaction."
+accessed = 2026-12-30
+confidence = "high"
+notes = "International cards 3.8%."
+
+[[fact]]
+id = "ke.gateway.paystack.settlement"
+market = "KE"
+claim = "Paystack Kenya pays out in"
+value = 2
+unit = "working days"
+source_url = "https://paystack.com/ke/pricing?localeUpdate=true"
+source_type = "official"
+quote = "Your money is automatically settled into your bank account or M-PESA wallet in two working days (T+2)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ke.ship.g4s.nairobi"
+market = "KE"
+claim = "G4S small parcel inside Nairobi"
+value = "250-500"
+unit = "KES"
+source_url = "https://myduka.link/blog/courier-services-kenya-comparison"
+source_type = "secondary"
+quote = "Nairobi to Nairobi: KSh 250 to 500 depending on size."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-27"
+notes = "Estimates by a store-builder blog."
+
+[[fact]]
+id = "ke.ship.g4s.county"
+market = "KE"
+claim = "G4S small parcel, Nairobi to a county capital"
+value = "350-700"
+unit = "KES"
+source_url = "https://myduka.link/blog/courier-services-kenya-comparison"
+source_type = "secondary"
+quote = "Nairobi to county capital: KSh 350 to 700."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-27"
+
+[[fact]]
+id = "ke.ship.pickup_mtaani.nairobi"
+market = "KE"
+claim = "Pickup Mtaani, agent to agent inside Nairobi"
+value = "100-200"
+unit = "KES"
+source_url = "https://myduka.link/blog/courier-services-kenya-comparison"
+source_type = "secondary"
+quote = "Within Nairobi (agent to agent): KSh 100 to 200."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-27"
+notes = "Cheapest route: the buyer collects from an agent. 200 to 400 to other towns."
+
+[[fact]]
+id = "ke.cod.failure.2026"
+market = "KE"
+claim = "Delivery failure rate of pay-on-delivery orders in Nairobi, agency estimate"
+value = 22
+unit = "percent"
+source_url = "https://kolonell.com/en/blog/cash-on-delivery-vs-prepaid-reconciliation-nairobi-2026"
+source_type = "vendor"
+quote = "A 22 % failure rate means nearly one COD order in five comes back."
+accessed = 2026-12-30
+confidence = "low"
+notes = "No source or sample. Prepaid 8% in the same table; the MyDuka blog says 15 to 20%."
+
+[[fact]]
+id = "ke.cod.share.region"
+market = "KE"
+claim = "Share of pay-on-delivery orders in West and East African e-commerce, agency estimate"
+value = 60
+unit = "percent"
+source_url = "https://kolonell.com/en/blog/cash-on-delivery-vs-prepaid-reconciliation-nairobi-2026"
+source_type = "vendor"
+quote = "Cash-on-delivery is still 60 % of West and East African e-commerce orders."
+accessed = 2026-12-30
+confidence = "low"
+notes = "No source. A COD app vendor says the opposite for Kenya: M-PESA first, almost no cash on delivery."
+
+[[fact]]
+id = "ke.payment.on_delivery.preference"
+market = "KE"
+claim = "More than half of Kenyan online shoppers prefer to pay on delivery (old survey)"
+value = "more than half"
+unit = "text"
+source_url = "https://www.businessdailyafrica.com/bd/corporate/technology/survey-shows-most-kenyan-online-shoppers-pay-for-goods-on-delivery--2134638"
+source_type = "secondary"
+quote = "more than half of Kenyan online shoppers prefer paying for goods on delivery"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2016-12-21"
+notes = "GeoPoll, 2016: old. 'On delivery' today often means M-PESA at the door."
+
+[[fact]]
+id = "ke.marketplace.jumia.commission.fashion"
+market = "KE"
+claim = "Jumia Kenya commission on fashion and beauty"
+value = "14-18"
+unit = "percent"
+source_url = "https://vendorhub.jumia.co.ke/?p=1074"
+source_type = "official"
+quote = "Fashion & Beauty: 14-18%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-09"
+notes = "Jumia seller blog; electronics 8 to 10%. Check the fee page inside the seller account."
+
+[[fact]]
+id = "ke.marketplace.jumia.payout"
+market = "KE"
+claim = "Jumia Kenya pays sellers"
+value = "every 2 weeks or monthly"
+unit = "text"
+source_url = "https://vendorhub.jumia.co.ke/?p=1074"
+source_type = "official"
+quote = "Money transfers every 2 weeks or monthly."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-09"
+
+[[fact]]
+id = "ke.consumer.internet_cancel"
+market = "KE"
+claim = "Buyer may cancel an internet agreement up to seven days after getting the copy if the seller did not disclose the required information"
+value = 7
+unit = "days"
+source_url = "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/05/Kenya_2022_Consumer-Protection-Act_EN.pdf"
+source_type = "government"
+quote = "until seven days after the consumer receives a copy of the agreement"
+accessed = 2026-12-30
+confidence = "high"
+derived = "seven = 7"
+notes = "Section 33(1), Consumer Protection Act; only above a prescribed amount. Not a no-reason right: disclosure plus a written copy closes it."
+
+[[fact]]
+id = "ke.consumer.fine"
+market = "KE"
+claim = "General fine under Kenya's Consumer Protection Act, upper limit"
+value = 1000000
+unit = "KES"
+source_url = "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/05/Kenya_2022_Consumer-Protection-Act_EN.pdf"
+source_type = "government"
+quote = "not exceeding one million shillings, or to imprisonment for a term not exceeding three years, or to both."
+accessed = 2026-12-30
+confidence = "high"
+derived = "one million = 1,000,000"
+notes = "Section 92."
+
+[[gap]]
+question = "CPM with a stated sample for Vietnam, Thailand and Kenya"
+tried = "Lebesgue and the Superads table on AdAmigo do not list them; Superads country pages were not found by search; Adligator failed to load. Only an unsourced range by Stackmatix is left."
+
+[[gap]]
+question = "No-reason return right for online sales in Vietnam, and thresholds for foreign sites in the e-commerce decrees"
+tried = "Tilleke note of 2023 covers other sale types only; Vietnam Briefing leaves the thresholds to the decrees; Decree 248/2026 not read."
+
+[[gap]]
+question = "Refusal rate of COD parcels in Thailand"
+tried = "EasySell and DHL reports read: no number."
+
+[[gap]]
+question = "Thailand: exact text of the seven-day cancellation right for distance sales, the penalty for unregistered direct marketing, and whether a small web shop must register"
+tried = "An unofficial summary of the Direct Sales and Direct Marketing Act (asterofasia.com) gives seven days, a refund in fifteen days and a fine to THB 100,000 in sections 33 to 47, but no verbatim text was obtained; Tilleke pages do not state them."
+
+[[gap]]
+question = "Conditions to be a VAT payer in Colombia from 2027 after Law 2646"
+tried = "actualicese.com says they will differ but is behind a subscription; gerencie, vanguardia and portafolio do not state them. The start date for parcel VAT was read only in articles before the signature."
+
+[[gap]]
+question = "Mercado Libre and Falabella commission in Chile"
+tried = "Falabella page points to a table in its help centre; three comparison blogs give Argentina only."
+
+[[gap]]
+question = "Cash-on-delivery fee and share in Chile"
+tried = "No page with a number found; Tiendanube gives cash 11.8% of payments, all kinds."
+
+[[gap]]
+question = "Courier fee for pay on delivery and remittance days in Kenya"
+tried = "Two courier comparisons read: not stated."
+
+[[gap]]
+question = "Low-value rule for parcels into Kenya in the law itself"
+tried = "KRA Finance Act 2026 page and trade.gov read: nothing. Only a press guide says duty applies at any size."

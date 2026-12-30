@@ -1258,7 +1258,7 @@ source_type = "secondary"
 quote = "the minimum price is a Freight on Board/FOB which are USD100 for each unit"
 accessed = 2026-12-30
 confidence = "medium"
-notes = "Trade ministry regulation 31/2023, article 19. This closes cheap China-to-buyer dropshipping on Shopee, Tokopedia or TikTok Shop: hold stock in Indonesia."
+notes = "Trade ministry regulation 31/2023, article 19, replaced by 19/2026 in June 2026 with the minimum kept. This closes cheap China-to-buyer dropshipping on Shopee, Tokopedia or TikTok Shop: hold stock in Indonesia."
 
 [[fact]]
 id = "id.marketplace.foreign_seller"

@@ -125,6 +125,25 @@ class Sim(unittest.TestCase):
         raw = scenario.build("EG", "cod_dropship", {"market.ad_tax": 0.0})
         self.assertEqual(c.median_cpa == raw.median_cpa, c.order.vat > 0)
 
+    def test_the_cash_discount_counts_only_cash_orders(self):
+        """A lead that pays cash is cheaper than a card purchase. In a market of cards that discount is worth almost nothing."""
+        gain = lambda m: scenario.build(m, "cod_stock").median_cpa / scenario.build(m, "cod_stock", {"model.cod_lead_adj": 1.0}).median_cpa      # noqa: E731
+        self.assertAlmostEqual(gain("TR"), 0.99)
+        self.assertAlmostEqual(gain("EG"), 0.81)
+        self.assertAlmostEqual(scenario.build("AE", "cod_dropship").median_cpa / scenario.build("AE", "cod_dropship", {"model.cod_lead_adj": 1.0}).median_cpa, 0.8)
+
+    def test_platform_tax_fee_is_paid_by_everyone(self):
+        for m, md, key, fee in (("TR", "cod_stock", "meta_fee", 0.05), ("GB", "dealer_dropship", "google_fee", 0.02)):
+            self.assertAlmostEqual(scenario.build(m, md).median_cpa / scenario.build(m, md, {f"market.{key}": 0.0}).median_cpa, 1 + fee)
+        with self.assertRaises(KeyError):
+            scenario.build("EG", "cod_stock", {"market.meta_fee": 0.05})       # no such fee is on record there
+
+    def test_marketplace_order_by_hand(self):
+        o = scenario.build("TR", "marketplace_local").order
+        self.assertAlmostEqual(o.price, 24.85)
+        self.assertAlmostEqual(o.goods, 24.85 / 1.2 * 0.4)
+        self.assertEqual((o.platform_pct, o.pay_pct, o.cod_fee, o.delivery), (0.21, 0.0, 0.0, 1.59))
+
 
 if __name__ == "__main__":
     unittest.main()

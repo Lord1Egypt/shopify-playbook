@@ -85,7 +85,7 @@ Fewest orders to go on / to scale, by spend in break-evens:
 |---|---|---|---|---|---|
 | US dropship (13.3, 38.3) | 1 / 3 | 2 / 5 | 3 / 6 | 4 / 8 | 8 / 15 |
 | EG COD stock (4.8, 6.6) | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 15 |
-| TR marketplace, wholesale goods (3.4, 1.5) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 5 | 6 / 15 |
+| TR marketplace, wholesale goods (3.9, 1.5) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 5 | 6 / 15 |
 | TR COD stock (14.0, 7.3) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 5 | 6 / 15 |
 
 ## 3. Offer and conversion levers, by strength of evidence

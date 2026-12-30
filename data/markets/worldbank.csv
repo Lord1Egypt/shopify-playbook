@@ -296,3 +296,21 @@ ID,Indonesia,IT.NET.USER.ZS,2025,77.63236222,https://api.worldbank.org/v2/countr
 PH,Philippines,NY.GDP.PCAP.PP.CD,2025,12576.9866831146,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
 PH,Philippines,SP.POP.TOTL,2025,116786962,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
 PH,Philippines,IT.NET.USER.ZS,2024,67.26300914,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+CL,Chile,SP.POP.TOTL,2025,19859921,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+CL,Chile,IT.NET.USER.ZS,2024,95.590243,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+CL,Chile,NY.GDP.PCAP.PP.CD,2025,37774.0879069904,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+CO,Colombia,SP.POP.TOTL,2025,53425635,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+CO,Colombia,IT.NET.USER.ZS,2024,79.34543299,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+CO,Colombia,NY.GDP.PCAP.PP.CD,2025,22624.8521289331,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+KE,Kenya,SP.POP.TOTL,2025,57532493,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+KE,Kenya,IT.NET.USER.ZS,2024,34.97622513,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+KE,Kenya,NY.GDP.PCAP.PP.CD,2025,7015.93578839722,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+MY,Malaysia,SP.POP.TOTL,2025,35977838,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+MY,Malaysia,IT.NET.USER.ZS,2025,98.28006046,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+MY,Malaysia,NY.GDP.PCAP.PP.CD,2025,41528.9022906693,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+TH,Thailand,SP.POP.TOTL,2025,71619863,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+TH,Thailand,IT.NET.USER.ZS,2025,92.2589385,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+TH,Thailand,NY.GDP.PCAP.PP.CD,2025,26249.767176627,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+VN,Viet Nam,SP.POP.TOTL,2025,101598527,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+VN,Viet Nam,IT.NET.USER.ZS,2025,87.12,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+VN,Viet Nam,NY.GDP.PCAP.PP.CD,2025,18088.491587163,https://api.worldbank.org/v2/country/VN;TH;MY;CO;CL;KE/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30

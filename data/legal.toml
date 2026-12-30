@@ -1103,3 +1103,661 @@ who = "only shops that sell subscriptions"
 when = "before the first subscription; since 2025-12-13"
 fine = "same band as online-sale breaches"
 facts = ["mx.subscriptions.rule", "mx.profeco.ecom_in_128", "mx.profeco.fine.128.max.2027"]
+
+[[legal.JO]]
+duty = "Register an individual establishment or company in the commercial register, then get the trade licence; at home use the home-profession licence, which lists selling over the internet. A page or trade name alone is no licence"
+who = "sellers based in Jordan; Amman rules read, other cities differ; home licence: at most 3 people working there, tenant needs the owner's consent [L]"
+when = "before_site"
+fine = "not sourced"
+facts = ["jo.home_business.online_sales", "jo.registration.fee", "jo.home_business.staff_max", "jo.home_business.fee", "jo.home_business.page_not_enough"]
+
+[[legal.JO]]
+duty = "Watch the draft bylaw that would license online stores: no sign of adoption found. Foreign owner: get the ownership cap for retail confirmed in writing first"
+who = "all online stores; foreign owners"
+when = "before_site"
+fine = "not sourced"
+facts = ["jo.ecom.bylaw.draft", "jo.foreign.min_capital_removed"]
+
+[[legal.JO]]
+duty = "Issue each invoice through the national e-invoicing system (JoFotara), also when not registered for sales tax"
+who = "everyone who sells goods from JOD 1; only listed small shops under the sales limit are exempt, online stores are not named among them"
+when = "before_order"
+fine = "200 to 500 JOD, doubled on repeat"
+facts = ["jo.einvoice.who", "jo.einvoice.electronic_since", "jo.einvoice.exempt_limit", "jo.einvoice.fine", "jo.einvoice.enforcement"]
+
+[[legal.JO]]
+duty = "Register for general sales tax and charge 16%"
+who = "locally registered sellers over the limit; importers usually register from the start [L]"
+when = "at_threshold (30,000 JOD/year)"
+fine = "not sourced"
+facts = ["jo.gst.threshold", "jo.gst.rate"]
+
+[[legal.JO]]
+duty = "Show the seller's full identity and address, complete product data and the total price; give proof of purchase; no misleading advert"
+who = "all B2C"
+when = "before_site"
+fine = "250 to 10,000 JOD, up to 6 months prison, business ban on repeat"
+facts = ["jo.consumer.supplier_identity", "jo.consumer.proof_of_purchase", "jo.consumer.misleading_ads", "jo.consumer.fine"]
+
+[[legal.JO]]
+duty = "Take back and refund a defective product when the buyer asks. No legal change-of-mind period found: write your own policy and keep to it [L]"
+who = "all B2C, online included"
+when = "before_order"
+fine = "250 to 10,000 JOD"
+facts = ["jo.return.defect", "jo.consumer.fine"]
+
+[[legal.JO]]
+duty = "Privacy notice before collecting data, explicit recorded consent, separate consent before customer data goes to anyone for marketing"
+who = "all, also a seller outside Jordan"
+when = "before_site"
+fine = "1,000 to 10,000 JOD, doubled on repeat; administrative fine up to 500 JOD a day"
+facts = ["jo.privacy.notice", "jo.privacy.consent", "jo.privacy.marketing_transfer", "jo.privacy.abroad", "jo.privacy.fine"]
+
+[[legal.JO]]
+duty = "Cosmetics: cosmetic trading licence, approval per category by the Food and Drug Administration, sample tests; plan up to 76 days"
+who = "importers of cosmetics"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["jo.cosmetics.trading_licence", "jo.cosmetics.import_time", "jo.cosmetics.import_cost"]
+
+[[legal.JO]]
+duty = "Import: electrical goods and clothing are tested against mandatory standards; parcels to buyers pay 16% with a minimum per parcel, and the buyer gives a national number"
+who = "importers, and stores that ship parcels from abroad"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["jo.import.lab_test", "jo.import.parcel_tax", "jo.import.parcel_tax.minimum", "jo.import.parcel_id"]
+
+[[legal.OM]]
+duty = "Get the e-commerce licence (Decision 499/2023) on the Oman Business Platform; it names the store and runs 1 to 3 years. Selling through a business account on social media counts too [L]"
+who = "individual without a company: Omani nationals 18 or over only; everyone else needs a registered company, a foreign owner under the foreign investment law"
+when = "before_site"
+fine = "up to 500 OMR, doubled on repeat within 3 years; store blocked; licence cancelled on repeat"
+facts = ["om.ecom.licence.individual_omani", "om.ecom.foreigner", "om.ecom.licence.validity", "om.ecom.licence.names_store", "om.ecom.licence", "om.ecom.fine.max", "om.ecom.block"]
+
+[[legal.OM]]
+duty = "Show on the site: licence number and trademark, tax number if any, contact data, complaint steps, return and exchange policy, terms of use, data protection measures; a way to stop notifications"
+who = "every licence holder"
+when = "before_site"
+fine = "up to 500 OMR"
+facts = ["om.ecom.site.licence_number", "om.ecom.site.return_policy", "om.ecom.notifications_optout", "om.ecom.fine.max"]
+
+[[legal.OM]]
+duty = "Connect a bank or payment provider licensed in Oman; do not open with cash on delivery only or a foreign gateway only"
+who = "every licence holder"
+when = "before_order"
+fine = "up to 500 OMR"
+facts = ["om.ecom.payment_provider", "om.ecom.fine.max"]
+
+[[legal.OM]]
+duty = "Invoice in Arabic for every order; replacement or refund within 15 days for the cases in the consumer law; never write 'no refund, no exchange'"
+who = "all B2C"
+when = "before_order"
+fine = "50 to 200 OMR for invoice breaches, doubled on repeat"
+facts = ["om.consumer.arabic_invoice", "om.return.defect_days", "om.consumer.no_refund_clause_void", "om.consumer.invoice_fine"]
+
+[[legal.OM]]
+duty = "Discount: licence first, at least 20% off in general, original price, new price and percentage shown. No permanent small discount codes before asking the ministry [L]"
+who = "all who advertise discounts; the source speaks of shops, treat online stores as covered"
+when = "before the first discount"
+fine = "500 OMR, doubled on repeat"
+facts = ["om.discount.licence", "om.discount.min_pct", "om.discount.price_display", "om.discount.fine"]
+
+[[legal.OM]]
+duty = "Pay only creators who hold the ministry's marketing licence, and check it before the deal; promoting your own goods needs none"
+who = "stores that pay creators"
+when = "before the first paid post"
+fine = "up to 1,000 OMR; who pays it when the brand did not check is not sourced"
+facts = ["om.influencer.licence", "om.influencer.own_goods", "om.influencer.fine"]
+
+[[legal.OM]]
+duty = "Register for VAT and charge 5%. E-invoices become compulsory for smaller VAT-registered sellers in October 2027"
+who = "sellers over the limit; duty of a non-resident seller is a gap"
+when = "at_threshold (38,500 OMR/year); e-invoice from 2027-10-01"
+fine = "not sourced"
+facts = ["om.vat.threshold", "om.vat.rate", "om.einvoice.small.start"]
+
+[[legal.OM]]
+duty = "Privacy notice before collection (ideally Arabic first), explicit consent that can be proved, breach notice within 72 hours, a named data protection officer"
+who = "all who process personal data in Oman"
+when = "before_site; enforced since 2026-02-05"
+fine = "up to 2,000 OMR per breach"
+facts = ["om.privacy.enforced", "om.privacy.fine"]
+
+[[legal.OM]]
+duty = "Cosmetics: file in the Bayan customs system and a certificate of conformity per shipment. Toys and listed electrical goods: Gulf mark"
+who = "importers of these goods"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["om.cosmetics.documentation", "om.cosmetics.coc", "gcc.gmark.toys", "gcc.gmark.electrical.list2"]
+
+[[legal.OM]]
+duty = "Import: the 100 OMR duty-free parcel is for private buyers, not for stock; stock pays 5% duty plus VAT"
+who = "stores that import"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["om.import.deminimis", "om.import.trader_excluded", "gcc.customs.common_tariff", "om.vat.rate"]
+
+[[legal.BH]]
+duty = "Register: virtual registration (Sijili) with activity 4791 online sales, or an ordinary commercial registration. The site must exist first; enter its link in the ministry's system"
+who = "virtual: Bahraini nationals only, sole proprietorship, no foreign staff permits; foreign owner: ordinary registration, 100% ownership allowed"
+when = "before_site (build unpublished, register, then open)"
+fine = "not sourced"
+facts = ["bh.ecom.registration", "bh.virtual_cr.bahraini_only", "bh.virtual_cr.online_sales", "bh.virtual_cr.no_foreign_staff", "bh.online_retail.website_first", "bh.estore.link_registered", "bh.ecom.foreign_ownership", "bh.cr.fee"]
+
+[[legal.BH]]
+duty = "Before choosing products: 12 groups (food and drink, medical, weapons and others) are closed to a virtual store, and a ministry page asks for goods bought on the local market only. Get a written answer before dropshipping from abroad"
+who = "virtual registration holders"
+when = "before_site"
+fine = "not sourced"
+facts = ["bh.virtual_cr.banned_goods", "bh.online_retail.local_goods"]
+
+[[legal.BH]]
+duty = "Show return, exchange, use and privacy policies, and the business data on every document, e-mail invoices included; offer a secure electronic payment"
+who = "every online store"
+when = "before_site"
+fine = "administrative up to 20,000 BHD since June 2026, court up to 10,000 BHD"
+facts = ["bh.estore.policies", "bh.consumer.supplier_identity", "bh.consumer.fine.admin", "bh.consumer.fine.court"]
+
+[[legal.BH]]
+duty = "Dated invoice with product, price and warranty; replace or refund defective goods, 15 days for online purchases; never print 'no return or exchange'. No change-of-mind right found"
+who = "all B2C"
+when = "before_order"
+fine = "administrative up to 20,000 BHD, closure up to 3 months"
+facts = ["bh.consumer.invoice", "bh.consumer.no_return_wording", "bh.consumer.defect_remedy", "bh.return.defect_days", "bh.consumer.fine.admin"]
+
+[[legal.BH]]
+duty = "Approval of the Consumer Protection Directorate before a discount, promotion or prize draw is advertised; show the price before and after"
+who = "shops and firms; online stores not named, treat them as covered"
+when = "before the first discount"
+fine = "administrative up to 20,000 BHD is the law's ceiling; the amount for discounts is not confirmed"
+facts = ["bh.discount.approval", "bh.discount.two_prices", "bh.consumer.fine.admin"]
+
+[[legal.BH]]
+duty = "Notify the data protection authority before processing customer data (or appoint a data protection guardian); written specific consent; a legal ground for hosting data abroad"
+who = "all; a store on a foreign platform moves data abroad [L]"
+when = "before_site"
+fine = "1,000 to 20,000 BHD and up to 1 year prison; double for companies"
+facts = ["bh.privacy.prior_notice", "bh.privacy.consent", "bh.privacy.transfer", "bh.privacy.fine"]
+
+[[legal.BH]]
+duty = "Register for VAT and charge 10%"
+who = "resident sellers over the limit; a non-resident seller from the first taxable supply"
+when = "at_threshold (37,500 BHD/year); non-resident before any sale"
+fine = "not sourced"
+facts = ["bh.vat.threshold", "bh.vat.nonresident", "bh.vat.rate"]
+
+[[legal.BH]]
+duty = "Cosmetics: product registration and health ministry approval. Toys and listed electrical goods: Gulf mark"
+who = "importers of these goods"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["bh.cosmetics.registration", "gcc.gmark.toys", "gcc.gmark.electrical.list2"]
+
+[[legal.MA]]
+duty = "Register: auto-entrepreneur for a small one-person store (tax on turnover, not profit), otherwise trade register as a trader or company"
+who = "sellers based in Morocco; whether a foreign resident can use the auto-entrepreneur status is a gap"
+when = "before_site; leave the status at_threshold (500,000 MAD/year for trade)"
+fine = "not sourced"
+facts = ["ma.auto_entrepreneur.cap.trade", "ma.auto_entrepreneur.tax.trade", "ma.trade_register.email_bill"]
+
+[[legal.MA]]
+duty = "VAT: a pure reseller becomes liable at the turnover limit, an importer may be liable earlier [L]. Numbered invoices with the ICE business number. From 2027 card and transfer income gets a tax-base cut that cash on delivery does not"
+who = "all sellers"
+when = "at_threshold (2,000,000 MAD/year); invoice before_order"
+fine = "100 MAD per ICE omission or error"
+facts = ["ma.vat.retail_threshold", "ma.invoice.ice_fine", "ma.einvoice.status", "ma.finance_law_2027.electronic_relief"]
+
+[[legal.MA]]
+duty = "Offer page shows: product features, seller name and phone, delivery time and cost, withdrawal right, payment, how long the price holds; confirm it in writing after the order; price shown and receipt given"
+who = "all B2C at a distance"
+when = "before_site"
+fine = "1,200 to 10,000 MAD; missing price or receipt 2,000 to 5,000 MAD"
+facts = ["ma.distance.offer_info", "ma.distance.offer_fine", "ma.invoice.duty", "ma.price_invoice.fine"]
+
+[[legal.MA]]
+duty = "Withdrawal: 7 days from receipt, 30 days when the written confirmation is missing; refund within 15 days; deliver within 30 days"
+who = "all B2C; custom-made goods are out"
+when = "before_order"
+fine = "refused refund 1,200 to 50,000 MAD; late or missing delivery 2,000 to 20,000 MAD"
+facts = ["ma.return.days", "ma.withdrawal.max_if_not_told", "ma.refund.days", "ma.refund.fine", "ma.delivery.max_days"]
+
+[[legal.MA]]
+duty = "Cash on delivery: ship only orders the buyer confirmed and keep the proof; silence is not consent"
+who = "all stores with cash on delivery"
+when = "before_order"
+fine = "not sourced"
+facts = ["ma.unsolicited_goods"]
+
+[[legal.MA]]
+duty = "Promotions: clear old price, reduction and dates in a sale; adverts give start date, length and goods; free gifts only if identical to the product or of low value; no misleading advert"
+who = "all, adverts included"
+when = "before the first discount"
+fine = "misleading advert 50,000 to 250,000 MAD; sale rules 2,000 to 10,000 MAD"
+facts = ["ma.sales.display", "ma.free_gift.restricted", "ma.misleading_ads.fine"]
+
+[[legal.MA]]
+duty = "Declare the customer file to the data authority (CNDP); get prior consent for SMS, e-mail and WhatsApp marketing [L for WhatsApp]; clear the transfer when the store is hosted abroad"
+who = "all"
+when = "before_site"
+fine = "undeclared file 10,000 to 100,000 MAD; unlawful marketing or transfer 20,000 to 200,000 MAD; doubled for companies, prison possible"
+facts = ["ma.privacy.undeclared_fine", "ma.privacy.marketing_consent", "ma.privacy.marketing_fine", "ma.privacy.transfer_fine"]
+
+[[legal.MA]]
+duty = "Toys, low-voltage electrical goods and equipment under electromagnetic rules: Moroccan conformity mark put on by the maker before import"
+who = "importers of these goods"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["ma.cm_mark.products"]
+
+[[legal.MA]]
+duty = "Cosmetics: declaration to the medicines agency before importing or selling; a cooperative cannot import"
+who = "makers, importers and sellers under their own brand"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["ma.cosmetics.declaration", "ma.cosmetics.cooperative_no_import"]
+
+[[legal.MA]]
+duty = "Import: 20% VAT, and no duty-free allowance on parcels bought from foreign platforms"
+who = "importers, and stores that ship parcels from abroad"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["ma.vat.import_rate", "ma.import.deminimis.status", "ma.import.duty.apparel"]
+
+[[legal.BR]]
+duty = "Open a CNPJ. Cheapest route is MEI (one person): yearly limit R$ 110,000 in 2027 if the budget law allows it, else plan on R$ 81,000; R$ 140,000 from 2028"
+who = "sellers living in Brazil. A non-resident owner cannot use MEI: company with CPF, attorney resident in Brazil and central-bank registration, and someone resident as administrator"
+when = "before_site; leave MEI at_threshold (yearly limit)"
+fine = "not sourced"
+facts = ["br.mei.limit", "br.mei.limit.2027", "br.mei.limit.2027.condition", "br.mei.limit.2028", "br.foreign_owner.cpf", "br.foreign_owner.mei"]
+
+[[legal.BR]]
+duty = "Issue a fiscal document for every sale, consumers included. The yearly DASN-Simei can serve for sales to consumers; for a shipped parcel issue the invoice anyway. A MEI does not show IBS or CBS on it"
+who = "MEI; other companies already invoice every sale [L]"
+when = "before any sale from 2027-01-01 (a shipped order: already now)"
+fine = "not sourced"
+facts = ["br.mei.invoice.2027", "br.mei.invoice.dasn", "br.mei.invoice.shipped", "br.mei.invoice.no_ibs_cbs"]
+
+[[legal.BR]]
+duty = "Show on the site: legal name and CPF or CNPJ, physical and electronic address, product features and risks, extra costs such as delivery, delivery time and payment methods"
+who = "all online shops"
+when = "before_site"
+fine = "consumer-code sanctions; fine from 200 to 3 million UFIR, amount in reais not sourced"
+facts = ["br.store.seller_details", "br.store.address", "br.store.sanctions", "br.consumer.fine_range"]
+
+[[legal.BR]]
+duty = "Checkout: order summary, way to correct errors, instant order confirmation, contract the buyer can save, online support channel"
+who = "all online shops"
+when = "before_order"
+fine = "same as seller details"
+facts = ["br.store.order_steps", "br.store.sanctions", "br.consumer.fine_range"]
+
+[[legal.BR]]
+duty = "Cancellation without reason: 7 days from receipt, through the same tool used to order; refund at once including delivery, confirm receipt, tell the card company. Obvious defects: 90 days for durable goods, 30 for others"
+who = "all B2C online; the shop pays the return"
+when = "before_order"
+fine = "same as seller details"
+facts = ["br.return.days", "br.withdrawal.same_tool", "br.withdrawal.refund", "br.consumer.defect_days", "br.consumer.fine_range"]
+
+[[legal.BR]]
+duty = "Cash price clearly next to the product image; show a Pix or early-payment discount visibly. No 'price by direct message'"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["br.price.next_to_image", "br.price.payment_discount"]
+
+[[legal.BR]]
+duty = "Goods regulated by Inmetro (toys, many electrical and children's goods [L]): listing shows pictures of the seal and labels, maker's CPF/CNPJ, brand, model, registration number"
+who = "everyone who lists such goods, own shop included"
+when = "before_site; sellers' adaptation deadline 2027-01-30, marketplaces 2026-12-31"
+fine = "warning, fine, ban, seizure, destruction; amounts not sourced"
+facts = ["br.inmetro.online.listing", "br.inmetro.online.start", "br.inmetro.online.seller_deadline", "br.inmetro.online.own_shop", "br.inmetro.online.sanctions"]
+
+[[legal.BR]]
+duty = "Other product gates. Phones, earbuds, watches, routers: Anatel approval code in the listing. Cosmetics: regularised with Anvisa by brand or importer. Supplements: label with the Anvisa notification number, no health or weight-loss claims"
+who = "sellers of these goods; ask the supplier for the number before listing"
+when = "before_order"
+fine = "listing removal; amounts not sourced"
+facts = ["br.anatel.listing_code", "br.cosmetics.regularisation", "br.supplements.label_notice"]
+
+[[legal.BR]]
+duty = "Privacy notice and legal basis for marketing under LGPD; a small company needs no data protection officer unless the processing is high-risk"
+who = "all"
+when = "before_site"
+fine = "up to 2% of revenue in Brazil, at most R$ 50 million for each breach"
+facts = ["br.lgpd.small.no_dpo", "br.lgpd.fine.pct", "br.lgpd.fine.cap"]
+
+[[legal.BR]]
+duty = "Paid creator posts and gifts are marked as advertising, first with the platform's own label"
+who = "brands that pay or gift creators"
+when = "before the first creator post"
+fine = "self-regulation (CONAR), no state fine sourced"
+facts = ["br.influencer.conar"]
+
+[[legal.ZA]]
+duty = "Sole trader: no company registration, register with SARS within 60 days of starting. Company: CIPC BizPortal, R125, then yearly return and beneficial-ownership declaration"
+who = "sellers based in South Africa; rules for a foreign owner are a gap"
+when = "before_order"
+fine = "not sourced"
+facts = ["za.register.sole_trader", "za.register.sars_days", "za.register.company_fee"]
+
+[[legal.ZA]]
+duty = "VAT at 15%: must register over R2.3 million in 12 months, may register from R120,000. Give a sales record for every sale"
+who = "all; an importer pays VAT and duty at the border before that"
+when = "at_threshold (R2.3 million in 12 months)"
+fine = "not sourced"
+facts = ["za.vat.rate", "za.vat.threshold", "za.vat.voluntary", "za.receipt.every_sale", "za.import.relief_ended"]
+
+[[legal.ZA]]
+duty = "Show the 18 items of ECT Act section 43: full name, legal status, physical address, phone, e-mail, company number and office bearers, full price with delivery and tax, payment, delivery time, refund policy, privacy policy, cooling-off right. Let the buyer review and correct the order"
+who = "all online shops"
+when = "before_site"
+fine = "buyer may cancel within 14 days of receipt and gets all money back minus the direct return cost"
+facts = ["za.site.info_list", "za.site.review_order", "za.cancel.return_cost"]
+
+[[legal.ZA]]
+duty = "Cooling-off: 7 working days from delivery per the consumer commission, refund within 30 days. Deliver within 30 days unless the buyer agreed to longer. Defective goods: 6 months to return"
+who = "all B2C online"
+when = "before_order"
+fine = "not sourced"
+facts = ["za.consumer.cooling_off", "za.consumer.refund", "za.consumer.delivery", "za.defect.months"]
+
+[[legal.ZA]]
+duty = "Register as direct marketer on the National Opt-Out Registry before any marketing SMS, e-mail or call, and clean the list against it"
+who = "every shop that sends marketing; whether messages to own customers are exempt is a gap"
+when = "before the first marketing message; registration closes 2027-01-31"
+fine = "up to R1 million or 10% of turnover (another source: R100,000 or 10%)"
+facts = ["za.optout.registry.who", "za.optout.registry.deadline", "za.optout.registry.before_contact", "za.optout.registry.fee", "za.optout.registry.fine"]
+
+[[legal.ZA]]
+duty = "Register the information officer with the Information Regulator (for a sole trader: the owner) and publish a privacy policy"
+who = "all, one-person shops included"
+when = "before_site"
+fine = "POPIA up to R10 million; no separate fine for a missing registration sourced"
+facts = ["za.popia.information_officer", "za.popia.information_officer.sole_trader", "za.popia.fine"]
+
+[[legal.ZA]]
+duty = "Marketing consent is opt-in in writing: no pre-ticked box, an opt-out is not consent"
+who = "all who send unsolicited electronic marketing"
+when = "before the first marketing message"
+fine = "up to R10 million"
+facts = ["za.popia.marketing.opt_in", "za.popia.marketing.optout_not_consent", "za.popia.fine"]
+
+[[legal.ZA]]
+duty = "Prices in rand with VAT and mandatory charges, equal to the amount charged"
+who = "all; draft guideline of September 2026 names online shops"
+when = "before_site"
+fine = "not sourced"
+facts = ["za.price.display_draft"]
+
+[[legal.ZA]]
+duty = "Clothes, textiles, shoes, leather goods: label with country of origin, fibre content and care. Without it neither import nor sale is allowed"
+who = "everyone who sells them; a trap for unlabelled dropshipped clothes, which also pay 45% duty"
+when = "before any sale"
+fine = "not sourced"
+facts = ["za.clothing.label_origin", "za.import.clothing"]
+
+[[legal.ZA]]
+duty = "Product gates. Mains-powered electrical goods: NRCS letter of authority. Wireless goods: ICASA. Supplements: SAHPRA rules and the disclaimer in adverts. Cosmetics: safety assessment, no health claims"
+who = "importers and sellers of these goods; Takealot asks for the certificate before listing"
+when = "before_order"
+fine = "supplements: fine or up to 10 years prison; others not sourced"
+facts = ["za.nrcs.loa", "za.takealot.certificates", "za.supplements.disclaimer", "za.cosmetics.safety"]
+
+[[legal.PH]]
+duty = "Register the business name with DTI (sole trader) or the company with the SEC, then the local permit and the tax office (BIR)"
+who = "sellers based in the Philippines, home sellers included"
+when = "before_site"
+fine = "not sourced"
+facts = ["ph.register.dti_name", "ph.register.bir_invoice"]
+
+[[legal.PH]]
+duty = "Foreign-owned retailer: at least PHP 25 million paid-up capital, and the owner's country must admit Filipino retailers. A small foreign owner sells cross-border or through a Filipino-owned seller instead [L]"
+who = "foreign owners who open a local retail company; a shop abroad that targets buyers there is still under the e-commerce law"
+when = "before_site"
+fine = "up to 6 years prison and PHP 5 million"
+facts = ["ph.foreign_owner.capital", "ph.consumer.foreign"]
+
+[[legal.PH]]
+duty = "Issue a paper or electronic invoice for every sale. Electronic invoices from 2027-05-01 for small, medium and large e-commerce sellers; micro sellers are exempt"
+who = "all sellers registered with BIR"
+when = "before any sale; e-invoice from 2027-05-01"
+fine = "not sourced"
+facts = ["ph.invoice.every_sale", "ph.einvoice.start", "ph.einvoice.micro"]
+
+[[legal.PH]]
+duty = "Show the BIR registration seal badge on the site, marketplace shop and social pages"
+who = "all online sellers"
+when = "before_site (grace period ended 2026-10-31)"
+fine = "not sourced"
+facts = ["ph.bir.seal"]
+
+[[legal.PH]]
+duty = "VAT 12% above PHP 3 million of sales in 12 months; marketplaces withhold income tax from payouts"
+who = "all"
+when = "at_threshold (PHP 3,000,000 in 12 months)"
+fine = "not sourced"
+facts = ["ph.vat.rate", "ph.tax.marketplace_withholding"]
+
+[[legal.PH]]
+duty = "Homepage shows phone and valid e-mail; each listing shows name, brand, price, description and condition. Never answer the price by private message"
+who = "all online sellers"
+when = "before_site"
+fine = "price hiding: PHP 200 to 5,000 and 1 to 6 months prison; site takedown up to 30 days"
+facts = ["ph.site.contact", "ph.listing.details", "ph.price.display", "ph.price.dm_fine", "ph.takedown.days"]
+
+[[legal.PH]]
+duty = "Defective or wrong goods: repair, replace or refund. No general change-of-mind right found: write your own return policy and show it"
+who = "all B2C"
+when = "before_order"
+fine = "deceptive practice: PHP 20,000 to 100,000 for the first offence"
+facts = ["ph.consumer.remedies", "ph.consumer.fine"]
+
+[[legal.PH]]
+duty = "DTI permit before an advertised sale, raffle, gift-with-purchase or contest; a price cut runs 3 months at most"
+who = "everyone who advertises a promotion"
+when = "before the promotion starts"
+fine = "not sourced"
+facts = ["ph.promo.permit", "ph.promo.permit_fee"]
+
+[[legal.PH]]
+duty = "Cosmetics, toys and childcare articles: FDA License to Operate and a notification for each product"
+who = "importers, traders and distributors; whether a pure reseller needs one is a gap"
+when = "before_order"
+fine = "suspension or cancellation of the authorisation; amounts not sourced"
+facts = ["ph.fda.cosmetics_toys"]
+
+[[legal.PH]]
+duty = "Data privacy: notice and lawful processing for all; registration with the privacy commission above 1,000 people's sensitive data, 250 staff or risky processing. The DTI trustmark is optional until the end of 2027 and closed to new applications"
+who = "all; registration only above the triggers"
+when = "before_site; registration at_threshold"
+fine = "not sourced"
+facts = ["ph.privacy.registration", "ph.trustmark.voluntary"]
+
+[[legal.ID]]
+duty = "Get a business number (NIB) in the trade sector through OSS. Marketplaces must refuse sellers without it"
+who = "all sellers based in Indonesia, social sellers included [L]"
+when = "before_order; sellers active before 2026-06-08 have 18 months, new ones 6 months from registration"
+fine = "warning, watch list, blacklist, blocking, licence loss; no money fine sourced"
+facts = ["id.pmse.nib", "id.pmse.transition", "id.pmse.sanctions"]
+
+[[legal.ID]]
+duty = "Own shop outside a marketplace: it counts as a platform operator and also needs a PMSE business licence"
+who = "domestic sellers with their own web shop; exemptions exist but were not readable. Selling only on a marketplace avoids this step"
+when = "before_site; existing sellers until about 2027-12-08"
+fine = "warning, blacklist, blocking, licence loss"
+facts = ["id.pmse.own_site.licence", "id.pmse.licence", "id.pmse.transition", "id.pmse.sanctions"]
+
+[[legal.ID]]
+duty = "Foreign owner: a PT PMA with IDR 2.5 billion paid up per activity. Foreign shop selling into Indonesia: goods sent straight from abroad must cost USD 100 or more a unit, legalised licence, product-standard proof, Indonesian descriptions, and a local representative above set criteria"
+who = "foreign owners and foreign sellers"
+when = "before_site"
+fine = "blocking and blacklist"
+facts = ["id.foreign_owner.paid_up", "id.pmse.min_price", "id.marketplace.foreign_seller", "id.foreign.representative", "id.pmse.sanctions"]
+
+[[legal.ID]]
+duty = "Tax: VAT registration above IDR 4.8 billion a year. The 0.5% final income tax stays only for individuals, one-person companies and cooperatives; marketplaces withhold 0.5% (individuals up to IDR 500 million can file for exemption)"
+who = "all; a two-owner PT or a CV loses the 0.5% rate"
+when = "before any sale; VAT at_threshold (IDR 4.8 billion/year)"
+fine = "not sourced"
+facts = ["id.vat.threshold", "id.vat.rate", "id.tax.msme.half_pct", "id.tax.marketplace_withholding"]
+
+[[legal.ID]]
+duty = "Show the seller's clear legal identity; product information and instructions in Indonesian"
+who = "all"
+when = "before_site"
+fine = "up to 5 years prison or IDR 2 billion under the consumer law [L: same article for the label rule]"
+facts = ["id.site.identity", "id.label.language", "id.discount.false.fine"]
+
+[[legal.ID]]
+duty = "Exchange or cancellation for at least 2 working days from receipt, with a safe way to refund. A 'no refund' clause is forbidden"
+who = "all online sellers"
+when = "before_order"
+fine = "administrative sanctions"
+facts = ["id.consumer.return_days", "id.consumer.refund_mechanism", "id.refund.no_refuse_clause"]
+
+[[legal.ID]]
+duty = "No fake discount or invented old price. No 30-day lowest-price rule found"
+who = "all"
+when = "before any sale"
+fine = "up to 5 years prison or IDR 2 billion"
+facts = ["id.discount.false", "id.discount.false.fine"]
+
+[[legal.ID]]
+duty = "Halal certificate for cosmetics and further product types, imports included"
+who = "brands, importers and sellers of these goods; food rules came earlier"
+when = "before any sale, since October 2026"
+fine = "warning, fine, withdrawal of goods; amounts not sourced"
+facts = ["id.halal.start", "id.halal.cosmetics"]
+
+[[legal.ID]]
+duty = "Cosmetics: BPOM marketing permit number for each product. Children's toys: national standard SNI"
+who = "everyone who sells them; ask the supplier for number and certificate"
+when = "before_order"
+fine = "cosmetics without permit: up to 12 years prison or a category VI fine"
+facts = ["id.cosmetics.bpom", "id.toys.sni"]
+
+[[legal.ID]]
+duty = "Personal data: clear separate consent, notice before collection, breach report within 72 hours"
+who = "all, foreign shops that target Indonesia included"
+when = "before_site; detailed rules from 2027-01-16"
+fine = "up to 2% of yearly revenue"
+facts = ["id.pdp.rules_start", "id.pdp.breach_hours", "id.pdp.fine"]
+
+[[legal.PK]]
+duty = "Tax number (NTN) and sales tax registration (STRN) from the first rupee: couriers and marketplaces must refuse a seller without registration"
+who = "all online sellers of goods, home sellers included"
+when = "before_order"
+fine = "PKR 50,000 or 5% of the tax for missing sales tax registration; no courier service"
+facts = ["pk.tax.ecom.register", "pk.courier.refuse_unregistered", "pk.tax.salestax.penalty"]
+
+[[legal.PK]]
+duty = "Plan the withholding: courier keeps 2% income tax on cash on delivery, payment company 1% on prepaid, plus 2% sales tax. Be on the Active Taxpayer List or the income tax doubles"
+who = "all; sellers up to PKR 200 million may opt out of the final tax in the yearly return"
+when = "before any sale"
+fine = "double rate: 2% prepaid, 4% cash on delivery"
+facts = ["pk.tax.ecom.cod_withholding", "pk.tax.ecom.digital_withholding", "pk.tax.ecom.sales_tax_withholding", "pk.tax.ecom.nonfiler"]
+
+[[legal.PK]]
+duty = "Electronic invoicing connected to FBR: online sellers are on the list"
+who = "online sellers; threshold and deadline are a gap, ask a tax adviser"
+when = "check before_order"
+fine = "not sourced"
+facts = ["pk.einvoice.online_sellers"]
+
+[[legal.PK]]
+duty = "Receipt for every sale with date, goods, quantity, price, seller name and address"
+who = "all who sell to Punjab; use it nationwide [L]"
+when = "before any sale"
+fine = "up to 2 years prison or PKR 100,000 for manufacturers; reach over a plain trader unclear"
+facts = ["pk.punjab.receipt", "pk.punjab.penalty"]
+
+[[legal.PK]]
+duty = "Show price and a clear return and refund policy before payment. The act read sets no change-of-mind period: state yours"
+who = "all who sell to Punjab; use it nationwide [L]"
+when = "before_site"
+fine = "damages through the consumer court; whether the prison and fine clause reaches a trader for this is unclear"
+facts = ["pk.punjab.refund_policy", "pk.punjab.price_display", "pk.punjab.penalty"]
+
+[[legal.PK]]
+duty = "Answer a buyer's legal notice within 15 days: after that the case goes to a consumer court, which now takes online orders"
+who = "all who sell to Punjab"
+when = "after the first complaint"
+fine = "damages; one claim was PKR 2.1 million over a PKR 6,480 order"
+facts = ["pk.punjab.notice_days", "pk.consumer.court"]
+
+[[legal.PK]]
+duty = "Privacy: no general data protection law yet; publish a short privacy notice and ask before marketing anyway [L]"
+who = "all"
+when = "before_site"
+fine = "none in force"
+facts = ["pk.privacy.no_law"]
+
+[[legal.PK]]
+duty = "Cosmetics: rules are being tightened; sell only labelled goods with a named maker and avoid whitening creams [L]. Electronics, toys and supplements: licence lists are a gap, check PSQCA and DRAP first"
+who = "sellers of these goods"
+when = "before_order"
+fine = "bill: up to 7 years prison and PKR 10 million, not law when read"
+facts = ["pk.cosmetics.bill_2026"]
+
+[[legal.NG]]
+duty = "Register the business name or company with CAC and show name and number"
+who = "everyone who trades under a name that is not their own [L]"
+when = "before_site"
+fine = "criminal offence, up to 2 years prison"
+facts = ["ng.register.cac", "ng.register.display"]
+
+[[legal.NG]]
+duty = "Foreign-owned company: NGN 100 million share capital and a business permit"
+who = "foreign owners; confirm with CAC, the published figure was withdrawn once"
+when = "before_site"
+fine = "not sourced"
+facts = ["ng.foreign_owner.capital"]
+
+[[legal.NG]]
+duty = "Register for tax and file even when no tax is due"
+who = "all"
+when = "before any sale"
+fine = "NGN 50,000 for the first month, 25,000 for each later month; not filing NGN 100,000 then 50,000 a month"
+facts = ["ng.tax.id.penalty"]
+
+[[legal.NG]]
+duty = "VAT 7.5%: a small business (turnover up to NGN 100 million, assets up to 250 million) neither charges nor files it; above that it is mandatory, with electronic fiscal invoices as the roll-out reaches you"
+who = "sellers based in Nigeria; duty of foreign sellers is a gap"
+when = "at_threshold (NGN 100 million/year)"
+fine = "NGN 200,000 plus 100% of the tax for sales outside the fiscal system"
+facts = ["ng.vat.rate", "ng.tax.small_company", "ng.vat.small_exempt", "ng.vat.over_threshold", "ng.einvoice.fine"]
+
+[[legal.NG]]
+duty = "ARCON approval before any advert runs, Meta and Google ads and paid creator posts included; mark paid posts"
+who = "all who advertise; brand and creator are both liable. Many small shops skip it: the risk is real, the fee is a gap"
+when = "before the first advert"
+fine = "fine, amount not sourced"
+facts = ["ng.ads.arcon", "ng.ads.joint_liability"]
+
+[[legal.NG]]
+duty = "Prices in naira; accept cancellation of an advance order with a refund, minus only a charge told beforehand. Goods that do not fit description or purpose go back for a full refund; 'no refund' signs are void"
+who = "all B2C"
+when = "before_site"
+fine = "company: NGN 100 million or 10% of turnover; person: up to 5 years prison or NGN 10 million"
+facts = ["ng.price.naira", "ng.order.cancel", "ng.consumer.return", "ng.consumer.fine.company", "ng.consumer.fine.person"]
+
+[[legal.NG]]
+duty = "Privacy notice and lawful basis for customer data; check whether you must register with the data protection commission"
+who = "all; registration only for controllers 'of major importance'"
+when = "before_site"
+fine = "NGN 2 million or 2% of yearly revenue; larger controllers NGN 10 million or 2%"
+facts = ["ng.privacy.fine"]
+
+[[legal.NG]]
+duty = "Cosmetics: NAFDAC registration of each product before import, advert or sale"
+who = "everyone who sells or advertises them; food and supplements have their own NAFDAC rules [L]"
+when = "before_site"
+fine = "person: up to 1 year prison or NGN 800,000; company: NGN 5 million"
+facts = ["ng.cosmetics.nafdac", "ng.cosmetics.nafdac.fine.person", "ng.cosmetics.nafdac.fine.company"]
+
+[[legal.NG]]
+duty = "SONCAP: product certificate and SONCAP certificate before SON-regulated goods (electrical goods, toys [L]) leave the country of origin"
+who = "importers; for goods bought in Nigeria ask the importer for a copy"
+when = "before the goods ship"
+fine = "20% of CIF or NGN 2 million, whichever is higher; possible destruction"
+facts = ["ng.soncap.certificate", "ng.soncap.default"]

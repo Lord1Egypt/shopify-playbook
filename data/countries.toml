@@ -649,3 +649,143 @@ blockers = [
 ]
 facts = ["ph.gateway.paymongo.gcash", "ph.gateway.paymongo.qrph", "ph.gateway.paymongo.card", "ph.cod.share.2026", "ph.vat.rate", "ph.tax.marketplace_withholding", "ph.consumer.remedies", "ph.consumer.foreign", "ph.consumer.fine", "ph.import.free_limit", "ph.ship.jt.manila.1kg", "ph.ship.jt.mindanao.1kg", "ph.cod.rto.islands", "meta.cpm.ecom.ph.2026", "meta.cpm.all.ph.2026", "ph.marketplace.shopee.transaction_fee", "shopify.payments.ph.supported"]
 unverified = ["Return rate measured", "Commission by category", "COD fee", "Who may open a gateway"]
+
+[[country]]
+id = "VN"
+name = "Vietnam"
+role = "sell_into"
+payments = "Cash on delivery 40 to 50% of online payments by a vendor [F:vn.cod.share.2026]. VNPAY through one bank: 0.8% domestic, 0.5% QR [F:vn.gateway.vnpay.domestic] [F:vn.gateway.vnpay.qr]."
+tax = "VAT returns to 10% on 2027-01-01 [F:vn.vat.rate.2027]. A household business to VND 1bn a year pays no VAT or income tax [F:vn.tax.household_threshold]."
+consumer_law = "Remote sellers must state identity and return steps [F:vn.consumer.remote_info]; no no-reason return right was found. New e-commerce law since 2026-07-01: sellers are identified, foreign platforms need a representative [F:vn.law.ecommerce.2026]."
+import = "VAT from the first dong [F:vn.import.vat.low_value]; no duty up to VND 1m [F:vn.import.duty.free_limit], a draft cuts that to VND 100,000 [F:vn.import.duty.free_limit.proposed]."
+delivery = "GHTK VND 22,000 in the province, 32,000 to a far region, plus 10% fuel [F:vn.ship.ghtk.same_province] [F:vn.ship.ghtk.far_region] [F:vn.ship.ghtk.fuel]. Cash collection is free, VND 5,500 a payout [F:vn.cod.fee.ghtk]; a refused parcel costs half the outbound fee [F:vn.cod.return_fee.ghtk]. Refusal 25 to 30%, 15 to 20% in the two big cities, vendor claim [F:vn.cod.refusal.2026]."
+channels = [
+  "Meta and TikTok: only unsourced CPM ranges, 1.00 to 3.00 [F:meta.cpm.range.vn.2026] [F:vn.cpm.social.2026]",
+  "Shopee: about 17% on fashion before extras [F:vn.marketplace.shopee.fixed_fee.fashion]",
+  "TikTok Shop: 9 to 17.8% [F:vn.marketplace.tiktok.commission]",
+]
+season = "Tet falls on 2027-02-06: couriers and China suppliers stop for one to two weeks around it; 9.9 to 12.12 sale days (know-how)."
+first_test = { model = "cod_stock", why = "A local partner with a household business, stock in Ho Chi Minh City or Hanoi, prepaid by QR at a discount. Cheap delivery and free cash collection carry small baskets.", alternative = { model = "cod_dropship", why = "Local supplier who ships per order." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.vn.supported].",
+  "Marketplace shops need a Vietnamese identity [F:vn.law.ecommerce.2026].",
+  "Vietnamese-language ads, chat and order calls.",
+]
+facts = ["vn.cod.share.2026", "vn.gateway.vnpay.domestic", "vn.gateway.vnpay.qr", "vn.vat.rate.2027", "vn.tax.household_threshold", "vn.consumer.remote_info", "vn.law.ecommerce.2026", "vn.import.vat.low_value", "vn.import.duty.free_limit", "vn.import.duty.free_limit.proposed", "vn.ship.ghtk.same_province", "vn.ship.ghtk.far_region", "vn.ship.ghtk.fuel", "vn.cod.fee.ghtk", "vn.cod.return_fee.ghtk", "vn.cod.refusal.2026", "meta.cpm.range.vn.2026", "vn.cpm.social.2026", "vn.marketplace.shopee.fixed_fee.fashion", "vn.marketplace.tiktok.commission", "shopify.payments.vn.supported"]
+unverified = ["Meta CPM with a sample", "COD refusal measured", "No-reason return right", "Thresholds for foreign sites"]
+
+[[country]]
+id = "TH"
+name = "Thailand"
+role = "sell_into"
+payments = "PromptPay 1.65%, cards 3.65%, both before VAT [F:th.gateway.omise.promptpay] [F:th.gateway.omise.card]. Cash on delivery about 10% by a vendor [F:th.cod.share.2026], more in social selling (know-how)."
+tax = "VAT 7% until 2027-09-30 [F:th.vat.rate]; registration above THB 1.8m a year [F:th.vat.threshold]."
+consumer_law = "Not read in the law. Plan for seven days to cancel a distance purchase and a duty to register as direct marketing (know-how): ask a local adviser if a small web shop must register. On delivery the buyer may refuse or claim a refund for wrong or faulty goods, note of [F:th.cod.hold]."
+import = "Duty and VAT from the first baht since 2026-01-01 [F:th.import.first_baht]; DHL adds at least THB 200 when tax passes THB 200 [F:th.import.dhl_fee]."
+delivery = "Flash about THB 30 in Bangkok, 40 to provinces, 2025 prices [F:th.ship.flash.bkk.1kg] [F:th.ship.flash.provinces.1kg]; cash fee 3% [F:th.cod.fee.flash]. Couriers hold the cash five days by law [F:th.cod.hold]."
+channels = [
+  "Meta: one unsourced CPM range, 1.20 to 3.20 [F:meta.cpm.range.th.2026]",
+  "Shopee: 8 to 17% [F:th.marketplace.shopee.commission]",
+  "TikTok Shop: 3.21% transaction fee on top of commission [F:th.marketplace.tiktok.transaction_fee]",
+]
+season = "Songkran April 13 to 15; 9.9 to 12.12 sale days (know-how)."
+first_test = { model = "cod_stock", why = "Local stock, PromptPay first, cash as the second choice.", alternative = { model = "cod_dropship", why = "Local supplier who ships per order." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.th.supported].",
+  "China parcels lost the THB 1,500 free limit [F:th.import.first_baht].",
+  "Thai-language support.",
+]
+facts = ["th.gateway.omise.promptpay", "th.gateway.omise.card", "th.cod.share.2026", "th.vat.rate", "th.vat.threshold", "th.cod.hold", "th.import.first_baht", "th.import.dhl_fee", "th.ship.flash.bkk.1kg", "th.ship.flash.provinces.1kg", "th.cod.fee.flash", "meta.cpm.range.th.2026", "th.marketplace.shopee.commission", "th.marketplace.tiktok.transaction_fee", "shopify.payments.th.supported"]
+unverified = ["Meta CPM with a sample", "COD refusal", "Return right in the law's own words", "Registration duty for a small web shop", "2026 courier tariff"]
+
+[[country]]
+id = "MY"
+name = "Malaysia"
+role = "sell_into"
+payments = "Bank transfer (FPX) 1.5%, cards 2.4% at Curlec [F:my.gateway.curlec.fpx] [F:my.gateway.curlec.card]; 86% of shoppers use a card [F:my.payment.card_use]. Cash on delivery: above 40% by one courier platform [F:my.cod.share.2024]."
+tax = "No VAT. 10% sales tax on imported goods to MYR 500 [F:my.import.lvg_tax], charged only by sellers above MYR 500,000 a year of them [F:my.import.lvg_threshold]."
+consumer_law = "Seller identity, full price and terms on the page; fine up to MYR 50,000 for a person [F:my.consumer.fine]; key facts in Malay [F:my.consumer.malay_language]. Enforcement date was under review."
+import = "No duty to MYR 500 per consignment [F:my.import.duty.free_limit]: the easiest of the six for a China parcel."
+delivery = "J&T from MYR 5.42 in the Peninsula [F:my.ship.jt.peninsular]; 13.60 at 1 kg to Sabah and Sarawak [F:my.ship.jt.east.1kg]. Cash fee MYR 4 or 3% [F:my.cod.fee.ninjavan], paid weekly [F:my.cod.remit.ninjavan]."
+channels = [
+  "Meta: CPM 5.39 [F:meta.cpm.ecom.my.2026], an unsourced range says 1.80 to 4.00 [F:meta.cpm.range.my.2026]",
+  "Shopee: 10 to 24% in total [F:my.marketplace.shopee.total]; sellers from abroad pay 5% more, note of [F:my.marketplace.shopee.transaction_fee]",
+]
+season = "Hari Raya about 2027-03-10 [F:season.eid_fitr.2027]; buying runs through Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; 9.9 to 12.12 sale days (know-how)."
+first_test = { model = "cod_stock", why = "Peninsula only, bank transfer and cards first. The CPM is the dearest of the six, so only offers from about 30 USD.", alternative = { model = "china_dropship", why = "Prepaid parcels duty-free to MYR 500: a way to test a product before buying stock, thin margin." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.my.supported].",
+  "A local gateway wants a Malaysian business (know-how); a foreign seller needs an international card route.",
+  "East Malaysia costs 2.5 times as much to ship.",
+]
+facts = ["my.gateway.curlec.fpx", "my.gateway.curlec.card", "my.payment.card_use", "my.cod.share.2024", "my.import.lvg_tax", "my.import.lvg_threshold", "my.consumer.fine", "my.consumer.malay_language", "my.import.duty.free_limit", "my.ship.jt.peninsular", "my.ship.jt.east.1kg", "my.cod.fee.ninjavan", "my.cod.remit.ninjavan", "meta.cpm.ecom.my.2026", "meta.cpm.range.my.2026", "my.marketplace.shopee.total", "my.marketplace.shopee.transaction_fee", "season.eid_fitr.2027", "season.ramadan.2027.start", "shopify.payments.my.supported"]
+unverified = ["COD share and refusal", "Who may open a gateway", "Enforcement date of the 2024 rules"]
+
+[[country]]
+id = "CO"
+name = "Colombia"
+role = "sell_into"
+payments = "Bank debit (PSE) carries 57.2% of e-commerce value [F:co.payment.pse_share.2025]; PayU 3.29% + COP 300 plus VAT [F:co.gateway.payu.pct]. Small shops and Dropi sellers run on cash on delivery (know-how)."
+tax = "VAT 19%. A natural person charges it above COP 183.3m a year in 2026 [F:co.vat.threshold.2026]; the 2027 conditions are reported to change and were not read."
+consumer_law = "Five working days to withdraw [F:co.consumer.withdrawal_days]; the buyer pays the return."
+import = "The VAT exemption up to USD 200 ends: 19% planned from 2027-01-01 [F:co.import.vat.low_value.2027] [F:co.import.vat.start], law signed [F:co.law.2646]. The government may add duty on China parcels within three months [F:co.import.tariff_power]."
+delivery = "Envía COP 9,600 in Bogotá, 17,000 between main cities [F:co.ship.envia.urban.1kg] [F:co.ship.envia.national.1kg]. Cash fee 3 to 5%, paid in 3 to 5 working days [F:co.cod.fee.interrapidisimo] [F:co.cod.remit.interrapidisimo]. Returns of COD orders 30 to 40%, a coach's range [F:co.cod.return.2026]."
+channels = [
+  "Meta: CPM 2.00 [F:meta.cpm.ecom.co.2026], among the cheapest with a store sample behind it",
+  "Mercado Libre: 8 to 19% [F:co.marketplace.meli.commission]",
+]
+season = "Mother's Day 2027-05-09, Love and Friendship day in September, Black Friday, December (know-how)."
+first_test = { model = "cod_stock", why = "Bogotá and Medellín first, every order confirmed. Thin at assumed returns: go on only when the measured return rate is below 25%.", alternative = { model = "cod_dropship", why = "A local supplier network ships per order and collects cash; about zero margin in the model at public freight prices, so ask for its freight tariff first." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.co.supported].",
+  "Three to four in ten COD orders may come back [F:co.cod.return.2026].",
+  "China parcels: wait until the 2027 rules are published [F:co.import.tariff_power].",
+]
+facts = ["co.payment.pse_share.2025", "co.gateway.payu.pct", "co.vat.threshold.2026", "co.consumer.withdrawal_days", "co.import.vat.low_value.2027", "co.import.vat.start", "co.law.2646", "co.import.tariff_power", "co.ship.envia.urban.1kg", "co.ship.envia.national.1kg", "co.cod.fee.interrapidisimo", "co.cod.remit.interrapidisimo", "co.cod.return.2026", "meta.cpm.ecom.co.2026", "co.marketplace.meli.commission", "shopify.payments.co.supported"]
+unverified = ["COD share", "Return rate measured", "VAT conditions 2027", "Duty on China parcels after March 2027"]
+
+[[country]]
+id = "CL"
+name = "Chile"
+role = "sell_into"
+payments = "Debit 32.5% of small-store payments [F:cl.payment.debit_share.2025], cash 11.8% [F:cl.payment.cash_share.2025]. Webpay 0.69% debit, 1.31% credit, plus a fixed part and VAT [F:cl.gateway.webpay.debit] [F:cl.gateway.webpay.credit]."
+tax = "VAT 19% on every sale; foreign merchants selling goods to USD 500 must register [F:cl.import.register_who]."
+consumer_law = "Ten days to withdraw [F:cl.consumer.withdrawal_days], 90 without a written confirmation [F:cl.consumer.no_confirmation]; fines to 300 UTM [F:cl.consumer.fine]."
+import = "VAT on every parcel to USD 500 since 2025-10-25 [F:cl.import.vat.low_value], no duty below that [F:cl.import.duty.over500]. Unregistered shop: the buyer pays at customs [F:cl.import.unregistered]."
+delivery = "Blue Express CLP 5,600 for 2 kg, Santiago to Valparaíso [F:cl.ship.bluexpress.2kg]. COD returns 20 to 30%, a coach's range [F:cl.cod.return.2026]."
+channels = [
+  "Meta: CPM 2.44 [F:meta.cpm.ecom.cl.2026] with the second-highest income of the six; an unsourced range says 2.40 to 5.20 [F:meta.cpm.range.cl.2026]",
+  "Mercado Libre and Falabella: commission not read",
+]
+season = "Mother's Day 2027-05-09, CyberDay about early June, Fiestas Patrias September 18, CyberMonday October, Christmas (know-how). Winter runs June to August."
+first_test = { model = "cod_stock", why = "Local stock in Santiago sold mostly by card: cheap CPM against Chile's income and low card fees. Leave out the far south.", alternative = { model = "cod_dropship", why = "Local supplier who ships per order. China parcels lose money at the assumed freight and 19% VAT unless the basket is well above 25 USD." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.cl.supported].",
+  "Webpay needs a Chilean bank account, note of [F:cl.gateway.webpay.credit].",
+  "Two to four weeks of shipping from China (know-how).",
+]
+facts = ["cl.payment.debit_share.2025", "cl.payment.cash_share.2025", "cl.gateway.webpay.debit", "cl.gateway.webpay.credit", "cl.import.register_who", "cl.consumer.withdrawal_days", "cl.consumer.no_confirmation", "cl.consumer.fine", "cl.import.vat.low_value", "cl.import.duty.over500", "cl.import.unregistered", "cl.ship.bluexpress.2kg", "cl.cod.return.2026", "meta.cpm.ecom.cl.2026", "meta.cpm.range.cl.2026", "shopify.payments.cl.supported"]
+unverified = ["Real CPM: two sources differ up to twofold", "Marketplace commission", "COD fee and share"]
+
+[[country]]
+id = "KE"
+name = "Kenya"
+role = "sell_into"
+payments = "M-PESA first: Paystack 1.5%, cards 2.9%, paid in two working days [F:ke.gateway.paystack.mpesa] [F:ke.gateway.paystack.card] [F:ke.gateway.paystack.settlement]. Pay on delivery: sources disagree, 60% by an agency [F:ke.cod.share.region]."
+tax = "VAT 16% [F:ke.vat.rate], registration above KES 5m a year [F:ke.vat.threshold]."
+consumer_law = "No no-reason return right; without full disclosure and a written copy the buyer may cancel to seven days after the copy [F:ke.consumer.internet_cancel]. General fine to KES 1m [F:ke.consumer.fine]."
+import = "No free limit found [F:ke.import.no_free_limit]. Duty 0 to 35% [F:ke.import.duty_bands], VAT on top, 2.5% and 2% levies [F:ke.import.idf] [F:ke.import.rdl]: about half the value on a 25% item."
+delivery = "Nairobi KES 250 to 500 to the door, 100 to 200 agent to agent [F:ke.ship.g4s.nairobi] [F:ke.ship.pickup_mtaani.nairobi]; counties 350 to 700 [F:ke.ship.g4s.county]. Pay-on-delivery failure about 22%, estimate [F:ke.cod.failure.2026]."
+channels = [
+  "Meta: one unsourced CPM range, 0.90 to 2.40 [F:meta.cpm.range.ke.2026]",
+  "Jumia: 14 to 18% on fashion [F:ke.marketplace.jumia.commission.fashion], paid every two weeks or monthly [F:ke.marketplace.jumia.payout]",
+]
+season = "Black Friday month on Jumia, December, back to school in January (know-how)."
+first_test = { model = "cod_stock", why = "Nairobi only, M-PESA before dispatch at a discount, agent pickup for low prices.", alternative = { model = "cod_dropship", why = "Nairobi wholesaler who ships per order." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.ke.supported].",
+  "Low prices: income per head is a thirteenth of the US [F:ke.gdp_ppp.2025].",
+  "China parcels carry about 50% tax.",
+]
+facts = ["ke.gateway.paystack.mpesa", "ke.gateway.paystack.card", "ke.gateway.paystack.settlement", "ke.cod.share.region", "ke.vat.rate", "ke.vat.threshold", "ke.consumer.internet_cancel", "ke.consumer.fine", "ke.import.no_free_limit", "ke.import.duty_bands", "ke.import.idf", "ke.import.rdl", "ke.ship.g4s.nairobi", "ke.ship.pickup_mtaani.nairobi", "ke.ship.g4s.county", "ke.cod.failure.2026", "meta.cpm.range.ke.2026", "ke.marketplace.jumia.commission.fashion", "ke.marketplace.jumia.payout", "shopify.payments.ke.supported", "ke.gdp_ppp.2025"]
+unverified = ["Meta CPM with a sample", "Pay-on-delivery share and failure", "Courier tariff from the couriers", "Low-value import rule in the law"]
