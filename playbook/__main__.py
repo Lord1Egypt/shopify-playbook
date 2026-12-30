@@ -131,7 +131,9 @@ def _case(a):
 def c_unit(a):
     from . import adtest, choose, economics
     c = _case(a)
-    show({"market": c.market, "model": c.model, "per_placed_order": economics.as_dict(c.unit), "inputs": vars(c.order),
+    o = c.order
+    show({"market": c.market, "model": c.model, "per_placed_order": economics.as_dict(c.unit), "inputs": vars(o),
+          "landed_cost": round(o.goods * (1 + o.duty_pct) + o.duty_fixed + o.inbound + o.delivery, 2),      # one piece in the buyer's hands, without ads: the landed_cost of launch files and state/products.toml
           "breakeven_cpa": round(c.unit.contribution, 2),
           "breakeven_per": {"placed": round(c.unit.contribution, 2), "confirmed": round(c.unit.contribution / max(c.unit.shipped, 1e-9), 2),
                             "delivered": round(c.unit.contribution / max(c.unit.delivered, 1e-9), 2),
@@ -480,6 +482,7 @@ def _live(mode: str):
     except (OSError, ValueError):
         before = None
     rep = loop.run(world, guard, prices, dry_run=mode != "write", before=before, lang=e.get("OWNER_LANG", "ar-EG"))
+    rep.trips += _by_hand_over(guard, lambda since: world._elsewhere(since, guard.clock().date()))
     if rep.numbers and mode != "write":     # a dry run looks, and leaves what the next live run compares with alone
         rep.numbers["budgets"] = before
     if rep.numbers:
@@ -538,7 +541,7 @@ def _launch(file: str | None, step: str, dry: bool):
                 raise SystemExit("no [ads] in the file, or no META_AD_ACCOUNT_ID: this step works on Meta only. Google Shopping: rb.google")
             world = _open(p)
             if step == "ads":
-                out = x.ads(world.meta, g, world.fx, dry)
+                out = x.ads(world.shop, world.meta, g, world.fx, dry)
             else:
                 snap = world.read()
                 mine = next((a for a in snap.ads if a.id == x.made.get("adset")), None)
@@ -615,7 +618,7 @@ def _answer(a):
     o = _shop().find_order(who, lambda o: desk.same_person(o, sender))
     if not o or not desk.same_person(o, sender):        # the same words for both: a stranger must not learn which orders exist
         text, open_, _ = desk.fill("other_address", desk.NOBODY, desk.facts(desk.NOBODY, conf, today), conf, desk.language({"customerLocale": None}, a.lang), {})
-        print("STOP: no order with this number was placed from this address. Tell the writer nothing about an order, not even that it exists. Answer in their language (--lang en, de, fr, nl, tr, ar-EG or ar-SA):\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
+        print("STOP: no order with this number was placed from this address. Tell the writer nothing about an order, not even that it exists. Answer in their language (--lang en, de, fr, nl, ro, tr, ar-EG or ar-SA):\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
         return 1
     given = dict(x.partition("=")[::2] for x in a.set or [])
     facts, lang = desk.facts(o, conf, today, set(book.read_text(encoding="utf-8").split()) if book.exists() else set()), desk.language(o, a.lang)
@@ -692,30 +695,132 @@ def _waits(g, ident: str) -> int:
     return 1
 
 
-def _by_hand(what: str | None, why: str | None, dry: bool):
-    """The owner's signature for an ad that a person switches on, on a platform this code cannot start: same caps, same log, same code on the phone."""
+def _no_store() -> bool:
+    """OTHER_ADS=csv and no key of a shop or of Meta: the owner sells on another platform, and the files in state/ are all there is to read."""
+    import os
+    return os.environ.get("OTHER_ADS") == "csv" and not any(os.environ.get(k) for k in ("SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "META_AD_ACCOUNT_ID"))
+
+
+def _by_hand_signed(g) -> dict[str, dict]:
+    """Ads a person switched on, the newest signature of each: {"google: NL shopping": {"day", "to", "most_total", "until"}}."""
+    return {e["target"]: {"day": dt.date.fromisoformat(e["at"][:10]), "to": float(e["to"]), **json.loads(e["result"])}
+            for e in g.entries() if e["event"] == "done" and e["kind"] == "activate_ad" and str(e.get("result")).startswith("{")}
+
+
+def _by_hand_spent(name: str, ad: dict, rows: list[tuple], today: dt.date) -> tuple[float, bool]:
+    """(USD its platform spent since the signature, does it still spend). Platforms report no name of a single ad here, so two tests on one platform at a time share the sum."""
+    mine = [r for r in rows if r[3].removesuffix(" (file)") == name.partition(":")[0].strip().lower() and r[0] >= ad["day"]]
+    return sum(r[2] for r in mine), any(r[2] > 0 and (today - r[0]).days <= 1 for r in mine)
+
+
+def _by_hand_over(g, read) -> list[str]:
+    """For the daily message: ads a person switched on that reached the end the owner signed and still spend. read(since) gives the rows of the other platforms."""
+    import os
+
+    from .ops.words import for_owner
+    today, out = g.clock().date(), []
+    try:
+        ads = {n: x for n, x in _by_hand_signed(g).items() if x.get("most_total") or x.get("until")}
+        rows = read(min(x["day"] for x in ads.values())) if ads else []
+    except Exception as exc:        # what the daily run decided is said in any case
+        return [f"ads switched on by hand could not be compared with their signed end: {exc!r:.160}"]
+    for name, x in ads.items():
+        spent, runs = _by_hand_spent(name, x, rows, today)
+        full, late = x.get("most_total") and spent >= x["most_total"], x.get("until") and today.isoformat() > x["until"]
+        if runs and (full or late):
+            out.append(for_owner(os.environ.get("OWNER_LANG", "ar-EG"), f"{name}: وصل للنهاية اللي وقّعت عليها (" + (f"صرف {spent:.2f} دولار من {x['most_total']:.2f}" if full else f"آخر يوم كان {x['until']}") + ") ولسه بيصرف. وقفه دلوقتي من التطبيق بتاعه.",
+                                 f"{name}: it reached the end you signed (" + (f"{spent:.2f} of {x['most_total']:.2f} USD spent" if full else f"last day {x['until']}") + ") and still spends. Switch it off in its app now."))
+    return out
+
+
+def _numbers_without_store(g) -> dict:
+    """What the guard wants to see before spending, from state/other_ads.csv and state/costs.csv alone. Orders count with the break-even of their product in state/products.toml, others as nothing: the result errs on the low side."""
+    import os
+    if os.environ.get("PLATFORM_LIMITS_SET", "") != "yes":
+        raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes")
+    f, today, rows, last, budgets = STATE / "products.toml", g.clock().date(), _money_rows("other_ads.csv"), {}, {}
+    eco = (tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}).get("product", {})
+    for r in sorted(rows, key=lambda r: r[0]):
+        last[r[3]] = r
+        if (today - r[0]).days <= 1:
+            budgets.setdefault(r[3], {}).setdefault(r[0], []).append(r[2])
+    if late := sorted(n for n, r in last.items() if (today - r[0]).days > 1 and r[2] > 0):
+        raise SystemExit(f"state/other_ads.csv has no row for yesterday from {', '.join(late)}: write it first, 0 when it is off")
+    day = {n: max(map(sum, x.values())) for n, x in budgets.items()}
+    signed = {}
+    for name, x in _by_hand_signed(g).items():      # an ad that was signed and has spent little yet counts with its budget
+        n = name.partition(":")[0].strip().lower()
+        if day.get(n) or (today - x["day"]).days <= 1:
+            signed[n] = signed.get(n, 0.0) + x["to"]
+    day |= {n: max(day.get(n, 0.0), x) for n, x in signed.items()}
+    costs = _money_rows("costs.csv")
+
+    def result(since) -> float:
+        return sum((r[4] or 0) * float(eco.get(r[1], {}).get("breakeven_cpa", 0)) - r[2] for r in rows if r[0] >= since) - sum(r[2] for r in costs if r[0] >= since)
+    month = today.replace(day=1)
+    return {"read_at": g.clock(), "ads_daily_budget_total": sum(day.values()), "ads_google_budget": day.get("google", 0.0), "ads_spent_today": sum(r[2] for r in rows if r[0] == today),
+            "ads_spent_month": sum(r[2] for r in rows if r[0] >= month), "net_result_total": result(dt.date.min), "net_result_month": result(month)}
+
+
+def _by_hand(what: str | None, why: str | None, dry: bool, most: float | None = None, until: str | None = None):
+    """The owner's signature for an ad that a person switches on, on a platform this code cannot start: same caps, same log, same code on the phone. Without a name: what runs that way."""
+    import math
+    import os
+
     from .ops import loop
     from .ops.guard import Action, Refused
-    name, _, usd = (what or "").rpartition(",")
+    from .ops.words import for_owner
+    g, lang, names = _guard(), os.environ.get("OWNER_LANG", "ar-EG"), {x.strip() for x in os.environ.get("OTHER_ADS", "").split(",")}
+    today = g.clock().date()
+    if not os.environ.get("SHOPIFY_CLIENT_ID") and not _no_store():
+        raise SystemExit("no store is loaded here. A Shopify store: load its variables (rb.secrets). A shop on another platform: OTHER_ADS=csv and no key of a shop or of Meta, its ad spend in state/other_ads.csv (rb.google)")
+    if what is None:
+        ads = _by_hand_signed(g)
+        rows = (_money_rows("other_ads.csv") if _no_store() else _open(_parts("read"))._elsewhere(min(x["day"] for x in ads.values()), today)) if ads else []
+        for name, x in ads.items():
+            spent, runs = _by_hand_spent(name, x, rows, today)
+            print(f"{name}: signed {x['day']} for {x['to']:.2f} USD a day; its platform spent {spent:.2f} since, {'and spends' if runs else 'nothing yesterday or today'}"
+                  + (f"; signed end {x['most_total']:.2f} USD" if x.get("most_total") else "") + (f"; last day {x['until']}" if x.get("until") else ""))
+        for x in _by_hand_over(g, lambda _: rows) if ads else ["no ad was switched on by hand"]:
+            print(x)
+        return
+    name, _, usd = what.rpartition(",")
     try:
         usd = round(float(usd), 2)
     except ValueError:
         usd = 0.0
-    if not name.strip() or not 0 < usd < float("inf") or not why:
-        raise SystemExit('ops by-hand "google: NL shopping,6" "why, in the owner\'s language"')
-    g, name = _guard(), " ".join(name.split())
-    a = Action("activate_ad", name, {"from": 0.0, "to": usd, "worst_day": round(usd * (2.0 if name.lower().startswith("google") else g.policy["platform"]["overspend_factor"]), 2), "who": "a person, in the platform's app"},
-               usd, why, "pause: allowed at any time")
+    if not name.strip() or not 0 < usd < math.inf or not why:
+        raise SystemExit('ops by-hand "google: NL shopping,6" "why, in the owner\'s language" [--stop-after <USD in all>] [--until 2027-02-28]')
+    name = " ".join(name.split())
+    platform = name.partition(":")[0].strip().lower()
+    end = {}
+    if most is not None:
+        if not usd <= most < math.inf:
+            raise SystemExit("--stop-after: USD for the whole test, at least one day's budget")
+        if ":" not in name or not {platform, "csv"} & names:
+            raise SystemExit(f"--stop-after: nothing here reads what `{platform}` spends. Name the ad \"google: ...\" or as the platform stands in state/other_ads.csv, and list it in OTHER_ADS. On Meta the daily run judges each tagged ad set by itself")
+        end["most_total"] = round(most, 2)
+    if until is not None:
+        try:
+            if dt.date.fromisoformat(until) < today or len(until) != 10:
+                raise ValueError
+        except ValueError:
+            raise SystemExit("--until: the last day it may run, today or later, as 2027-02-28") from None
+        end["until"] = until
+    a = Action("activate_ad", name, {"from": 0.0, "to": usd, "worst_day": round(usd * (g.policy["platform"].get("overspend_factor_google", 2.0) if platform.startswith("google") else g.policy["platform"]["overspend_factor"]), 2), **end,
+                                     "who": for_owner(lang, "شخص، من تطبيق المنصة", "a person, in the platform's app")},
+               usd, why, for_owner(lang, "يتوقف في أي وقت من غير موافقة", "pause: allowed at any time"))
     if dry:
-        return print(f"would ask the owner to sign: {name}, {usd:.2f} USD a day, up to {a.params['worst_day']:.2f} on one day")
-    live = loop.numbers(_open(_parts("write")).read())
+        return print(f"would ask the owner to sign: {name}, {usd:.2f} USD a day, up to {a.params['worst_day']:.2f} on one day" + (f", {most:.2f} in all" if most else "") + (f", last day {until}" if until else ""))
+    live = _numbers_without_store(g) if _no_store() else loop.numbers(_open(_parts("write")).read())
     try:
-        g.execute(a, lambda _: "switched on by a person", None, live, dry_run=False, current=lambda: 0.0)
+        g.execute(a, lambda _: json.dumps(end), None, live, dry_run=False, current=lambda: 0.0)
     except Refused as exc:
         if "needs the owner" not in str(exc):
             raise
         return _waits(g, str(exc).rsplit(" ", 1)[-1])
-    return print(f"signed and logged. Now switch it on in the platform's app at exactly {usd:.2f} USD a day, and see to it that its spend is read every day (OTHER_ADS)")
+    return print(f"signed and logged. Now switch it on in the platform's app at exactly {usd:.2f} USD a day, and see to it that its spend is read every day (OTHER_ADS)"
+                 + (". `ops by-hand` says how much is spent and " + ("" if _no_store() else "`ops live write` ") + "tells the owner when the signed end is reached: it does not switch the ad off" if end else ""))
 
 
 def _track(path: Path, dry: bool):
@@ -773,11 +878,13 @@ def _practice_store(what: str, more: str | None):
         return print("tokens, payouts and disputes are back to normal. Budgets, prices, stock and products stay as they are")
     if what == "hand":
         return print(p.hand(more or ""))
+    if what == "buy":
+        return print(p.buy(more or ""))
     if what == "sign":
         return print(p.owner_signs(more or ""))
     if what == "truth":
         return show(p.truth())
-    raise SystemExit("ops practice new [seed] | next [days] | ship | hit <what> | mend | hand <ad>[=<budget>|=on] or <product>=<price> or <product>+<stock> | sign <pbq1 code> | truth")
+    raise SystemExit("ops practice new [seed] | next [days] | ship | hit <what> | mend | hand <ad>[=<budget>|=on] or <product>=<price> or <product>+<stock> | buy <product> | sign <pbq1 code> | truth")
 
 
 def c_ops(a):
@@ -824,7 +931,7 @@ def _ops(a):
     if a.what == "refund":
         return _refund(a.arg, a.more, a.dry)
     if a.what == "by-hand":
-        return _by_hand(a.arg, a.more, a.dry)
+        return _by_hand(a.arg, a.more, a.dry, a.stop_after, a.until)
     if a.what == "track":
         return _track(Path(a.arg) if a.arg else STATE / "tracking.csv", a.dry)
     if a.what == "total":
@@ -1037,14 +1144,16 @@ def main(argv=None) -> int:
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
     q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
-    q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/sign/truth for practice")
+    q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/buy/sign/truth for practice")
     q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")
-    q.add_argument("--dry", action="store_true", help="ops launch and track: say what would happen, write nothing")
+    q.add_argument("--dry", action="store_true", help="ops launch, by-hand and track: say what would happen, write nothing")
+    q.add_argument("--stop-after", type=float, help="ops by-hand: USD for the whole test, signed with it; the daily message says when it is spent")
+    q.add_argument("--until", metavar="DAY", help="ops by-hand: last day the ad may run, signed with it")
     q.add_argument("--days", type=int, default=21)
     q.add_argument("--seed", type=int, default=1)
     q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")
     q.add_argument("--sign-all", action="store_true", help="play an owner who approves everything")
-    q.add_argument("--lang", help="rehearse: language of the owner message (ar-EG, ar, en, de, tr). answer: en, ar-EG, ar-SA, tr, de, fr or nl instead of the buyer's own")
+    q.add_argument("--lang", help="rehearse: language of the owner message (ar-EG, ar, en, de, tr). answer: en, ar-EG, ar-SA, tr, de, fr, nl or ro instead of the buyer's own")
     q.add_argument("--set", action="append", metavar="SLOT=TEXT", help="ops answer: what the store cannot know, for example new_date=2027-01-14")
     q.add_argument("--sent", nargs="?", const="today", metavar="DAY", help="ops answer: the text went out (that day), keep its promises")
     a = p.parse_args(argv)

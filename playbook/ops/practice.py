@@ -8,6 +8,7 @@
   python3 -m playbook ops practice hit <what> # one of TROUBLE below, without telling what the loop should notice
   python3 -m playbook ops practice mend       # tokens and money flows work again
   python3 -m playbook ops practice hand <ad>  # what a person does in the platform's own app: pause; =1.4 budget, =on start; <product>=49.00 price, <product>+50 stock
+  python3 -m playbook ops practice buy <product>   # one test order through its page, as rb.launch step 4 asks: then `ops handoff`, `ops refund`
   python3 -m playbook ops practice truth      # the hidden cost per order and what the right decisions would have been
 The buyers are invented: this trains the operation, it says nothing about how a real product sells.
 """
@@ -18,6 +19,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import secrets
@@ -90,7 +92,7 @@ class Practice:
         (self.dir / "practice.env").write_text("\n".join((
             f"SHOPIFY_SHOP={SHOP}", "SHOPIFY_CLIENT_ID=practice", "SHOPIFY_CLIENT_SECRET=practice", f"STORE_STARTED_AT={start}",
             "META_AD_ACCOUNT_ID=act_100", "META_SYSTEM_USER_TOKEN=practice", "OTHER_ADS=tiktok,google", "TIKTOK_ADVERTISER_ID=7000", "TIKTOK_ACCESS_TOKEN=practice",
-            "GOOGLE_ADS_CUSTOMER_ID=1234567890", f"GOOGLE_ADS_KEY_FILE={self.dir / 'google_key.json'}", f"GOOGLE_TO_USD={EUR}", "OWNER_LANG=ar-EG",
+            "GOOGLE_ADS_CUSTOMER_ID=1234567890", f"GOOGLE_ADS_KEY_FILE={self.dir / 'google_key.json'}", f"GOOGLE_TO_USD={EUR}", f"OWNER_LANG={os.environ.get('OWNER_LANG') or 'ar-EG'}",      # the language the caller has set, so that the owner can read the rehearsal
             f"OWNER_PUBLIC_KEY={b64(public(seed_bytes))}", "PLATFORM_LIMITS_SET=yes")) + "\n", encoding="utf-8")
         (self.dir / "products.toml").write_text("# Break-even and median as `unit` would print them for these made-up goods\n" + "\n".join(
             f"[product.{p}]\nlanded_cost = {LANDED}\nbreakeven_cpa = {BREAKEVEN}\nmedian_cpa = {MEDIAN}\napproved_price = {PRICE}\n" for p in pids), encoding="utf-8")
@@ -211,6 +213,23 @@ class Practice:
             a["active"] = False
         self.save()
         return f"{i} on {a['on']}: {a['budget']:.2f} USD a day, {'on' if a['active'] else 'off'}"
+
+    def buy(self, pid: str) -> str:
+        """The test order a person places through the live page before any ad runs."""
+        p = self.w["products"].get(pid)
+        if p is None:
+            raise SystemExit(f"no product {pid}: " + ", ".join(self.w["products"]))
+        if p["status"] != "ACTIVE" or not p.get("published", "tags" not in p):
+            raise SystemExit(f"{pid} is not on sale: its page shows nothing to buy. `ops launch <file> publish` first")
+        if p["stock"] < 1:
+            raise SystemExit(f"{pid} is sold out: the page takes no order")
+        self.w["n"] += 1
+        p["stock"] -= 1
+        i, day = str(5000000000 + self.w["n"]), self.clock().date().isoformat()
+        self.w["orders"].append({"id": i, "day": day, "product": pid, "total": p["price"], "refunded": 0.0, "changed": day})
+        self.save()
+        return (f"test order #{i[-4:]} paid: {p['title']}, {p['price']:.2f} {self.w.get('currency', 'USD')}. It counts as an order. Look at it with `ops answer {i[-4:]},buyer{i[-4:]}@example.com`, "
+                f"send it with `ops handoff`, then give the money back: `ops refund {i},all \"test order\"`")
 
     def mend(self) -> None:
         self.w["broken"], self.w["payouts"], self.w["disputes"] = [], [], []

@@ -232,32 +232,41 @@ class Phone(unittest.TestCase):
         with self.assertRaises(Refused):
             self.g.code_for_mandate("change_price", 1, 1, 1)
 
-    def test_the_buttons_of_the_page(self):
-        """The page's second script on a stand-in for the browser: key once, request read, big number shown, answer accepted by the guard."""
-        with self.assertRaises(Refused):
-            self.go()
+    def page(self, lang: str, *steps: str) -> dict:
+        """The page's second script on a stand-in for the browser, for a phone that speaks `lang`. steps: JavaScript that fills `out`."""
         ui = re.findall(r"<script>(.*?)</script>", PAGE, re.S)[0]
-        ids = re.findall(r'id="(\w+)"', PAGE)
-        out = self.node("""
+        tags = [dict(re.findall(r'([\w-]+)="([^"]*)"', t)) for t in re.findall(r"<(?:h1|p|button|label|div|dl|section|textarea|select)\b([^>]*)>", PAGE)]
+        return self.node("""
           const node = () => ({hidden: false, value: "", textContent: "", kids: [], append(...k) { this.kids.push(...k); }, replaceChildren() { this.kids = []; }, dataset: {}, select() {}});
-          const els = Object.fromEntries(JSON.parse(argv[0]).map(i => [i, node()])), saved = {};
-          globalThis.document = {getElementById: i => els[i], createElement: node, querySelectorAll: () => []};
+          const els = {}, marked = [], saved = {}, out = {};
+          for (const t of JSON.parse(argv[0])) { const n = node(); if (t.id) els[t.id] = n; if (t["data-t"]) { n.dataset.t = t["data-t"]; marked.push(n); } if (t["data-copy"]) n.dataset.copy = t["data-copy"]; }
+          globalThis.document = {documentElement: {}, title: "", getElementById: i => els[i], createElement: node, querySelectorAll: q => marked.filter(n => q === "[data-t]" || n.dataset.copy)};
+          Object.defineProperty(globalThis, "navigator", {value: {language: argv[3], languages: [argv[3], "xx"], clipboard: {writeText: async () => {}}}, configurable: true});
           globalThis.localStorage = {m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = v; }}; globalThis.location = {hash: "", pathname: "/"}; globalThis.history = {replaceState() {}};
           const later = r => { setTimeout(() => r.onsuccess && r.onsuccess(), 0); return r; };
           globalThis.indexedDB = {open: () => later({result: {createObjectStore() {}, transaction: () => ({objectStore: () => ({
             put: (v, k) => { saved[k] = v; return later({}); }, get: k => later({result: saved[k]})})})}})};
           const wait = ms => new Promise(r => setTimeout(r, ms));
-          (0, eval)(argv[1].replace('"use strict";', "") + "\\n;globalThis.KIND = KIND;".replace("\\\\n", ""));
-          await wait(50);
-          const before = {first: els.first.hidden, ask: els.ask.hidden};
+          const said = () => [document.title, els.title.textContent, els.note.textContent, ...marked.map(n => n.textContent), ...els.rows.kids.map(k => k.textContent)];
+          (0, eval)(argv[1].replace('"use strict";', "") + "\\n;globalThis.WORDS = WORDS; globalThis.pick = pick;");
+          await wait(20);
+          """ + "\n".join(steps) + "\nconsole.log(JSON.stringify(out));", json.dumps(tags), self.core + ui, self.code, lang)
+
+    def test_the_buttons_of_the_page(self):
+        """Key once, request read, big number shown, answer accepted by the guard."""
+        with self.assertRaises(Refused):
+            self.go()
+        self.code = self.g.code_for(self.a.id)
+        out = self.page("ar-EG", """
+          out.before = {first: els.first.hidden, ask: els.ask.hidden};
           await els.make.onclick(); await wait(50);
           els.in.value = argv[2]; els.open.onclick();
-          const shown = {title: els.title.textContent, rows: els.rows.kids.map(k => k.textContent), bad: els.bad.hidden, show: els.show.hidden};
-          await els.yes.onclick(); const answer = els.out.value;
+          out.shown = {title: els.title.textContent, rows: els.rows.kids.map(k => k.textContent), bad: els.bad.hidden, show: els.show.hidden};
+          await els.yes.onclick(); out.answer = els.out.value;
           els.in.value = argv[2].slice(0, -7); els.open.onclick();
-          let readable = true; try { await crypto.subtle.exportKey("pkcs8", saved.pair.privateKey); } catch (e) { readable = false; }
-          console.log(JSON.stringify({before, shown, answer, pub: els.pub.value, broken: els.bad.hidden, readable}));
-        """.replace(' + "\\n;globalThis.KIND = KIND;".replace("\\\\n", "")', ""), json.dumps(ids), self.core + ui, self.g.code_for(self.a.id))
+          out.readable = true; try { await crypto.subtle.exportKey("pkcs8", saved.pair.privateKey); } catch (e) { out.readable = false; }
+          out.pub = els.pub.value; out.broken = els.bad.hidden; out.dir = document.documentElement.dir;
+        """)
         self.assertEqual(out["before"], {"first": False, "ask": True})
         self.assertEqual(out["shown"]["title"], "زيادة ميزانية إعلان")
         self.assertIn("2.00 دولار زيادة في اليوم في المتوسط، لحد ما حد يوقفه أو ينزله", out["shown"]["rows"])
@@ -265,9 +274,54 @@ class Phone(unittest.TestCase):
         self.assertTrue(out["shown"]["bad"])
         self.assertFalse(out["broken"])
         self.assertFalse(out["readable"])
+        self.assertEqual(out["dir"], "rtl")
         self.t = dt.datetime.now(dt.timezone.utc)
         g = Guard(self.dir, policy=POLICY, clock=lambda: self.t, public_key=out["pub"])
         self.assertIn("approved once", g.accept(out["answer"]))
+
+    def test_every_language_says_everything(self):
+        """Same keys everywhere, no word of another language left over, and the owner's choice beats the phone's language."""
+        a = Action("activate_ad", "google: NL shopping", {"from": 0.0, "to": 3.0, "worst_day": 6.0, "stop_after": 70.0, "most_total": 80.0, "until": "2027-02-28", "who": "x"}, 3.0, "why", "")
+        with self.assertRaises(Refused):
+            self.go(a)
+        self.code = self.g.code_for(a.id)
+        mandate, odd = self.g.code_for_mandate("raise_budget", 5, 50, 7), self.g._code({"type": "action", "kind": "toString", "target": "x", "params": {"constructor": 1}, "cost_usd": 0, "reason": "", "undo": "", "serial": "s", "after": ""})
+        self.g.stop("owner")
+        others = json.dumps([mandate, odd, self.g.code_for_restart()])
+        out = self.page("de-AT", f"const more = {others};", """
+          const flat = (o, p = "") => Object.entries(o).flatMap(([k, v]) => typeof v === "string" ? [p + k] : flat(v, p + k + "."));
+          out.keys = Object.fromEntries(Object.entries(WORDS).map(([l, w]) => [l, flat(w).sort().join(" ")]));
+          out.empty = Object.entries(WORDS).flatMap(([l, w]) => Object.values(w).flatMap(v => typeof v === "string" ? [v] : Object.values(v)).filter(v => !v.trim()).map(() => l));
+          out.slots = Object.entries(WORDS).flatMap(([l, w]) => ["raise", "daily", "once", "month", "year", "days"].filter(k => w[k].split("{x}").length !== 2).map(k => l + k));
+          out.marks = marked.map(n => n.dataset.t).filter(k => typeof WORDS.en[k] !== "string");
+          out.first = [document.documentElement.lang, document.documentElement.dir];
+          els.in.value = argv[2]; els.open.onclick();
+          out.said = {};
+          for (const l of Object.keys(WORDS)) { els.lang.value = l; els.lang.onchange(); out.said[l] = [document.documentElement.dir, ...said()]; }
+          for (const c of more) for (const l of Object.keys(WORDS)) { els.lang.value = l; els.lang.onchange(); els.in.value = c; els.open.onclick(); out.said[l].push(...said()); out.said[l].push(els.show.hidden ? "HIDDEN" : "ok"); }
+          els.lang.value = "ro"; els.lang.onchange();
+          out.kept = pick();
+        """)
+        self.assertEqual(set(out["keys"]), {"en", "de", "fr", "nl", "tr", "ro", "es", "ar"})
+        self.assertEqual(set(re.findall(r'<option value="(\w+)">', PAGE)), set(out["keys"]))
+        self.assertEqual(len(set(out["keys"].values())), 1)
+        self.assertEqual((out["empty"], out["slots"], out["marks"], out["first"], out["kept"]), ([], [], [], ["de", "ltr"], "ro"))
+        for lang, said in out["said"].items():
+            text = " ".join(said)
+            self.assertEqual(said[0], "rtl" if lang == "ar" else "ltr")
+            self.assertNotIn("undefined", text, lang)
+            self.assertNotIn("HIDDEN", text, lang)
+            self.assertNotIn("native code", text, lang)
+            self.assertEqual(bool(re.search("[\u0600-\u06ff]", text)), lang == "ar", lang)
+            for raw in ("most_total", "stop_after", "worst_day", "{x}"):
+                self.assertNotIn(raw, text, lang)
+            self.assertTrue(any("3.00" in x for x in said) and "80" in said and "2027-02-28" in said, lang)
+        self.assertIn("Anzeige einschalten", out["said"]["de"])
+
+    def test_the_language_of_the_phone(self):
+        self.code = ""
+        for phone, lang in (("nl-BE", "nl"), ("ro", "ro"), ("ar-SA", "ar"), ("ja-JP", "en"), ("", "en"), ("constructor", "en")):
+            self.assertEqual(self.page(phone, "out.lang = document.documentElement.lang; out.make = els.make.textContent;")["lang"], lang, phone)
 
     def test_the_page_calls_nobody(self):
         self.assertIn("default-src 'none'", PAGE)

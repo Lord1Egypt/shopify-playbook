@@ -1,12 +1,14 @@
 """Templates must stay in step with the index, the fact registry and each other."""
 
 import csv
+import datetime as dt
 import json
 import re
 import tomllib
 import unittest
 
 from playbook import ROOT, facts, records
+from playbook.ops import desk
 
 DIR = ROOT / "templates"
 INDEX = tomllib.loads((DIR / "index.toml").read_text(encoding="utf-8"))
@@ -14,12 +16,14 @@ TEMPLATES = {t["file"]: t for t in INDEX["template"]}
 TEXT = {f: (DIR / f).read_text(encoding="utf-8") for f in TEMPLATES if (DIR / f).is_file()}
 REGISTRY = facts.load().facts
 REQUIRED = {"id", "file", "language", "market", "use", "placeholders", "facts", "check_before_use"}
-LANGUAGES = ["en", "ar-EG", "ar-SA", "tr", "de", "fr", "nl"]
+LANGUAGES = ["en", "ar-EG", "ar-SA", "tr", "de", "fr", "nl", "ro"]
 APPROVAL_LABELS = ["إيه", "التكلفة", "ليه", "المخاطرة", "الرجوع", "الصلاحية"]
+SIGNED = {"start_ads", "raise_budget", "publish_product", "change_price", "refund"}        # keys whose step a command does, after the signature from the owner's page
 # Pressure and absolute claims that must never sit in ready-to-send text.
 FORBIDDEN = [
     r"\bhurry\b", r"\blast chance\b", r"\bonly \d+ left\b", r"\bselling fast\b", r"\b100 ?%", r"\bguaranteed\b", r"\brisk[- ]free\b",
     r"آخر قطع", r"آخر فرصة", r"كمية محدودة", r"الحق ", r"مضمون", r"ينتهي العرض", r"\bson fırsat", r"\bson \d+ ürün", r"\bacele\b", r"\bgarantili\b",
+    r"\bultim(a șansă|ele bucăți)\b", r"\bgrăbiți", r"\bfără risc", r"\bnumai \d+ bucăți",
     r"\bnur noch \d", r"\bletzte chance\b", r"\bgarantiert\b", r"\bplus que \d", r"\bdernière chance\b", r"\bdépêchez", r"\bgaranti à\b",
 ]
 
@@ -130,6 +134,23 @@ class Sources(unittest.TestCase):
             text = re.sub(r"\{\{.*?\}\}", "", body(TEXT[f]))
             self.assertFalse(facts.numbers_in(text) - facts.numbers_in(values), f)
 
+    def test_the_courier_table_holds_what_the_facts_say(self):
+        """rb.cod: every number of a cell stands in a fact the cell cites, and the fact is about that country."""
+        text = (ROOT / "docs/runbooks.md").read_text(encoding="utf-8").split("| Country | Parcel |")[1]
+        rows = [[c.strip() for c in x.strip("| ").split(" | ")] for x in text.splitlines() if re.match(r"\| [A-Z]{2} \|", x)]
+        self.assertGreater(len(rows), 25)
+        worked_out = {("LY", 40.0), ("MX", 15.0), ("MX", 30.0), ("BD", 2.0), ("BD", 3.0)}      # 100 minus the delivered share, 48 to 72 hours in days
+        for country, *cells in rows:
+            self.assertEqual(len(cells), 5, country)
+            for cell in cells:
+                ids = re.findall(r"\[F:([^\]]+)\]", cell)
+                self.assertTrue(ids or cell == "ask", (country, cell))
+                said = " ; ".join(f"{REGISTRY[i]['value']} {REGISTRY[i].get('unit')} {REGISTRY[i].get('quote')} {REGISTRY[i].get('notes')}" for i in ids)
+                own = facts.numbers_in(re.sub(r"\[F:[^\]]+\]|\b\d kg|(?<=\d),(?=\d{3})", "", cell))
+                self.assertFalse(own - facts.numbers_in(said) - {n for c, n in worked_out if c == country}, (country, cell))
+                for i in ids:
+                    self.assertTrue(country.lower() in i.split(".") or i in ("cod.remittance.cycle.eg", "rto.cost.per.order.in", "markaz.cod.fee"), (country, i))
+
     def test_tactic_and_experience_ids_exist(self):
         known = records.record_ids()
         for f, text in TEXT.items():
@@ -173,7 +194,30 @@ class Content(unittest.TestCase):
                     self.assertIn(f"**{label}:**", text)
                 self.assertIn("{{approval_id}}", text)
                 self.assertIn("{{expires_at}}", text)
-                self.assertIn("رفض {{approval_id}}", text)
+                self.assertIn("{{approval_code}}" if key in SIGNED else "رفض {{approval_id}}", text)
+
+    def test_what_a_command_does_is_signed_and_not_said(self):
+        """A written "yes" starts nothing where the guard wants a signature, so no such message may ask for one."""
+        for lang in ("ar-EG", "ar-SA", "en", "de"):
+            for key, text in sections(TEXT[f"approvals/{lang}.md"]).items():
+                with self.subTest(lang=lang, key=key):
+                    self.assertEqual(text.endswith("\n{{approval_code}}"), key in SIGNED)
+                    if key in SIGNED:
+                        self.assertNotRegex(text, r'"(approve|reject|Freigabe|Nein|موافقة|رفض) \{\{approval_id')
+
+    def test_romanian_replies(self):
+        """The macros of ro.md filled by the desk: months, amounts and the way of the money in Romanian."""
+        m = lambda x: {"presentmentMoney": {"amount": x, "currencyCode": "RON"}}       # noqa: E731
+        o = {"id": "gid://shopify/Order/5", "name": "#5", "createdAt": "2027-01-04T10:00:00Z", "displayFinancialStatus": "PAID", "cancelledAt": None, "customerLocale": "ro-RO", "currentTotalPriceSet": m("149.90"), "totalRefundedSet": m("20.00"),
+             "customer": {"firstName": "Ioana"}, "shippingAddress": {"name": "Ioana Pop", "countryCodeV2": "RO"}, "lineItems": {"nodes": [{"title": "Covor", "quantity": 1}]}, "fulfillments": [],
+             "refunds": [{"id": "gid://shopify/Refund/9", "createdAt": "2027-01-06T10:00:00Z", "totalRefundedSet": m("20.00")}]}
+        conf = {"dispatch_days": 2, "delivery_days": 3, "refund_days": 14, "agent_name": "Ana", "store_name": "Magazin"}
+        lang, f = desk.language(o), desk.facts(o, conf, dt.date(2027, 1, 7))
+        self.assertEqual(lang, "ro")
+        text, open_, _ = desk.fill("refund_done", o, f, conf, lang, {})
+        self.assertEqual(open_, [])
+        self.assertIn("Pe 6 ianuarie 2027 v-am returnat 20,00 RON prin metoda de plată folosită la comandă.", text)
+        self.assertIn("până pe 16 ianuarie 2027", text)
 
     def test_no_pressure_or_absolute_claims(self):
         ready = [f for f in TEMPLATES if f.split("/")[0] in ("product_page", "whatsapp", "support", "flows", "policies")]

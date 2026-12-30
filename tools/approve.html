@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- No network at all: nothing on this page can leave the phone except what the owner copies. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>موافقات المتجر</title>
+<title>Shop approvals</title>
 <style>
 :root{color-scheme:light dark;--bg:#f6f6f4;--card:#fff;--ink:#1c1c1a;--soft:#66655f;--line:#dcdbd5;--go:#17663f;--warn:#9a3412}
 @media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222220;--ink:#eeede8;--soft:#a3a29a;--line:#3a3a36;--go:#3f9f6c;--warn:#f59e6b}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
 main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 4rem;display:grid;gap:1rem}
-h1{font-size:1.3rem;margin:0}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.75rem}
+h1{font-size:1.3rem;margin:0}header{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+select{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;min-height:44px}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.75rem}
 label{color:var(--soft);font-size:.9rem}textarea{width:100%;min-height:5.5rem;font:14px/1.4 ui-monospace,monospace;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;direction:ltr;text-align:left}
 button{font:inherit;padding:.7rem 1rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;min-height:44px}
 button.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:600}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem}
@@ -20,22 +21,22 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}.big{font-size:1.5rem;fo
 </head>
 <body>
 <main>
-<h1>موافقات المتجر</h1>
+<header><h1 data-t="heading"></h1><select id="lang" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="es">Español</option><option value="ar">العربية</option></select></header>
 <section id="first" hidden>
-<p>أول مرة على الموبايل ده. اضغط الزرار، وابعت الكود اللي هيظهر للي بيشغّل المتجر. مفتاح التوقيع بيفضل هنا ومايطلعش.</p>
-<button class="go" id="make">اعمل مفتاح</button>
+<p data-t="first"></p>
+<button class="go" id="make" data-t="make"></button><p id="cannot" class="warn" data-t="cannot" hidden></p>
 </section>
-<section id="known" hidden><label for="pub">الكود العام بتاعك (تبعته مرة واحدة، مش سر)</label><textarea id="pub" readonly></textarea><button data-copy="pub">انسخ</button></section>
+<section id="known" hidden><label for="pub" data-t="pub"></label><textarea id="pub" readonly></textarea><button data-copy="pub" data-t="copy"></button></section>
 <section id="ask" hidden>
-<label for="in">الصق الطلب اللي وصلك</label><textarea id="in" spellcheck="false" autocomplete="off"></textarea>
-<button id="open">اقرا الطلب</button><p id="bad" class="warn" hidden></p>
+<label for="in" data-t="paste"></label><textarea id="in" spellcheck="false" autocomplete="off"></textarea>
+<button id="open" data-t="open"></button><p id="bad" class="warn" data-t="bad" hidden></p>
 </section>
 <section id="show" hidden>
 <div class="big" id="title"></div><dl id="rows"></dl>
 <p class="warn" id="note"></p>
-<button class="go" id="yes">موافق على ده بالظبط</button><button id="no">لأ</button>
+<button class="go" id="yes" data-t="yes"></button><button id="no" data-t="no"></button>
 </section>
-<section id="done" hidden><label for="out">ابعت ده زي ما هو</label><textarea id="out" readonly></textarea><button data-copy="out">انسخ</button></section>
+<section id="done" hidden><label for="out" data-t="send"></label><textarea id="out" readonly></textarea><button data-copy="out" data-t="copy"></button></section>
 </main>
 <script id="core">
 "use strict";
@@ -73,17 +74,143 @@ async function signRequest(code, privateKey, hours = 24, nowMs = Date.now()) {
 <script>
 "use strict";
 const $ = id => document.getElementById(id), show = (id, on) => { $(id).hidden = !on; };
-const KIND = {raise_budget: "زيادة ميزانية إعلان", activate_ad: "تشغيل إعلان", place_supplier_order: "شراء من المورد", refund: "رد فلوس لعميل", publish_product: "نشر منتج",
-  change_price: "تغيير سعر", send_marketing_message: "إرسال رسالة تسويق", change_theme: "تغيير شكل المتجر", start_subscription: "اشتراك مدفوع"};
-const NAME = {from: "من (دولار في اليوم)", to: "إلى (دولار في اليوم)", product: "المنتج", countries: "بيظهر في", who: "مين هيشغله", in_store_currency: "بعملة المتجر", worst_day: "ممكن يصرف في أسوأ يوم (دولار)", stop_after: "لو الطلبات قليلة بيقف عند أول فحص بعد (دولار)", title: "اسم المنتج", price: "السعر على الصفحة", planned_price: "السعر المتفق عليه",
-  order: "رقم الطلب", amount: "المبلغ", period: "بيتكرر", recipients: "عدد المستلمين", price_each: "سعر الواحدة", old: "القديم", new: "الجديد"};
-let keys = null, code = "";
+// Every word of the page, one block a language, the same keys in each. {x} is the amount out of the request.
+const WORDS = {
+en: {heading: "Shop approvals", first: "First time on this phone. Press the button and send the code that appears to whoever runs the shop. The signing key stays here and never leaves.", make: "Make a key",
+  cannot: "This browser cannot sign. Update it or try another one.", pub: "Your public code (send it once, it is no secret)", copy: "Copy", copied: "Copied", paste: "Paste the request you received", open: "Read the request",
+  bad: "This code is incomplete or was changed while it was copied. Ask for it again.", yes: "I approve exactly this", no: "No", send: "Send this exactly as it is",
+  store: "Shop", noname: "no name", cost: "Cost", most: "Most it can cost", raise: "{x} USD more a day on average, until somebody stops or lowers it", daily: "{x} USD a day on average, until somebody stops or lowers it",
+  once: "{x} USD", month: "{x} USD every month", year: "{x} USD every year", free: "This step spends nothing", nocost: "The request states no cost", target: "On what", undo: "To undo it", reason: "Reason", empty: "not stated",
+  unknown: "This page does not know this kind of request. ", note: "The reason was written by the model. The numbers above are what will be done. This approval works once and for 24 hours.",
+  mandate: "Standing permission: ", perday: "A day", total: "In all", length: "For", days: "{x} days", mandatenote: "A standing permission means it acts without asking you each time, inside these numbers.",
+  mandateads: " After the last day the budget it has reached keeps running until somebody lowers it.", restart: "Run again after the stop", stopped: "It was stopped because", restartnote: "After your approval ads and spending can start again.",
+  signed: "You approved this request before. A second approval will not be accepted. ",
+  kind: {raise_budget: "Raise an ad's budget", activate_ad: "Switch an ad on", place_supplier_order: "Buy from the supplier", refund: "Give a customer the money back", publish_product: "Put a product on sale", change_price: "Change a price",
+    send_marketing_message: "Send a marketing message", change_theme: "Change the look of the shop", start_subscription: "Paid subscription"},
+  name: {from: "From (USD a day)", to: "To (USD a day)", product: "Product", countries: "Shown in", who: "Who switches it on", in_store_currency: "In the shop's currency", worst_day: "Can spend on its worst day (USD)",
+    stop_after: "With few orders it stops at the first check after (USD)", most_total: "To be switched off by hand once it has spent (USD)", until: "Last day it may run", title: "Name", price: "Price on the page", planned_price: "Agreed price",
+    order: "Order number", amount: "Amount (USD)", period: "Repeats", recipients: "Number of recipients", price_each: "Price each", old: "Old", new: "New", why: "Why"}},
+de: {heading: "Freigaben für den Shop", first: "Zum ersten Mal auf diesem Handy. Tippen Sie auf den Knopf und schicken Sie den angezeigten Code an die Person, die den Shop betreibt. Der Schlüssel zum Unterschreiben bleibt hier und verlässt das Gerät nie.", make: "Schlüssel erstellen",
+  cannot: "Dieser Browser kann nicht unterschreiben. Bitte aktualisieren oder einen anderen verwenden.", pub: "Ihr öffentlicher Code (einmal schicken, er ist nicht geheim)", copy: "Kopieren", copied: "Kopiert", paste: "Erhaltene Anfrage hier einfügen", open: "Anfrage lesen",
+  bad: "Dieser Code ist unvollständig oder wurde beim Kopieren verändert. Bitte neu anfordern.", yes: "Genau das gebe ich frei", no: "Nein", send: "Schicken Sie das genau so zurück",
+  store: "Shop", noname: "ohne Namen", cost: "Kosten", most: "Kostet höchstens", raise: "{x} USD mehr am Tag im Durchschnitt, bis jemand stoppt oder senkt", daily: "{x} USD am Tag im Durchschnitt, bis jemand stoppt oder senkt",
+  once: "{x} USD", month: "{x} USD jeden Monat", year: "{x} USD jedes Jahr", free: "Dieser Schritt kostet nichts", nocost: "Die Anfrage nennt keine Kosten", target: "Betrifft", undo: "Rückgängig", reason: "Grund", empty: "nicht angegeben",
+  unknown: "Diese Seite kennt diese Art von Anfrage nicht. ", note: "Den Grund hat das Modell geschrieben. Ausgeführt werden die Zahlen oben. Die Freigabe gilt einmal und 24 Stunden lang.",
+  mandate: "Vollmacht: ", perday: "Am Tag", total: "Insgesamt", length: "Dauer", days: "{x} Tage", mandatenote: "Eine Vollmacht heißt: Innerhalb dieser Zahlen wird gehandelt, ohne Sie jedes Mal zu fragen.",
+  mandateads: " Nach dem letzten Tag läuft das erreichte Budget weiter, bis es jemand senkt.", restart: "Nach dem Stopp weiterlaufen lassen", stopped: "Grund des Stopps", restartnote: "Nach Ihrer Freigabe können Anzeigen und Ausgaben wieder anlaufen.",
+  signed: "Diese Anfrage haben Sie schon freigegeben. Eine zweite Freigabe wird nicht angenommen. ",
+  kind: {raise_budget: "Budget einer Anzeige erhöhen", activate_ad: "Anzeige einschalten", place_supplier_order: "Beim Lieferanten einkaufen", refund: "Geld an einen Kunden zurückzahlen", publish_product: "Produkt in den Verkauf stellen", change_price: "Preis ändern",
+    send_marketing_message: "Werbenachricht senden", change_theme: "Aussehen des Shops ändern", start_subscription: "Kostenpflichtiges Abo"},
+  name: {from: "Von (USD am Tag)", to: "Auf (USD am Tag)", product: "Produkt", countries: "Zu sehen in", who: "Wer sie einschaltet", in_store_currency: "In der Währung des Shops", worst_day: "Kann am teuersten Tag ausgeben (USD)",
+    stop_after: "Bei wenigen Bestellungen Stopp bei der ersten Prüfung nach (USD)", most_total: "Von Hand auszuschalten, sobald ausgegeben sind (USD)", until: "Läuft längstens bis", title: "Name", price: "Preis auf der Seite", planned_price: "Vereinbarter Preis",
+    order: "Bestellnummer", amount: "Betrag (USD)", period: "Wiederholt sich", recipients: "Zahl der Empfänger", price_each: "Preis je Stück", old: "Alt", new: "Neu", why: "Warum"}},
+fr: {heading: "Autorisations de la boutique", first: "Première fois sur ce téléphone. Appuyez sur le bouton et envoyez le code affiché à la personne qui gère la boutique. La clé de signature reste ici et ne sort jamais.", make: "Créer une clé",
+  cannot: "Ce navigateur ne peut pas signer. Mettez-le à jour ou essayez-en un autre.", pub: "Votre code public (à envoyer une seule fois, il n'est pas secret)", copy: "Copier", copied: "Copié", paste: "Collez la demande reçue", open: "Lire la demande",
+  bad: "Ce code est incomplet ou a été modifié lors de la copie. Redemandez-le.", yes: "J'autorise exactement ceci", no: "Non", send: "Envoyez ceci tel quel",
+  store: "Boutique", noname: "sans nom", cost: "Coût", most: "Coût maximal", raise: "{x} USD de plus par jour en moyenne, jusqu'à ce que quelqu'un arrête ou réduise", daily: "{x} USD par jour en moyenne, jusqu'à ce que quelqu'un arrête ou réduise",
+  once: "{x} USD", month: "{x} USD chaque mois", year: "{x} USD chaque année", free: "Cette étape ne dépense rien", nocost: "La demande n'indique aucun coût", target: "Concerne", undo: "Pour annuler", reason: "Motif", empty: "non indiqué",
+  unknown: "Cette page ne connaît pas ce type de demande. ", note: "Le motif a été écrit par le modèle. Ce sont les chiffres ci-dessus qui seront exécutés. L'autorisation sert une seule fois et vaut 24 heures.",
+  mandate: "Autorisation permanente : ", perday: "Par jour", total: "Au total", length: "Durée", days: "{x} jours", mandatenote: "Une autorisation permanente signifie agir sans vous demander à chaque fois, dans ces limites.",
+  mandateads: " Après le dernier jour, le budget atteint continue jusqu'à ce que quelqu'un le réduise.", restart: "Reprendre après l'arrêt", stopped: "Motif de l'arrêt", restartnote: "Après votre accord, les publicités et les dépenses peuvent reprendre.",
+  signed: "Vous avez déjà autorisé cette demande. Une deuxième autorisation ne sera pas acceptée. ",
+  kind: {raise_budget: "Augmenter le budget d'une publicité", activate_ad: "Lancer une publicité", place_supplier_order: "Acheter au fournisseur", refund: "Rembourser un client", publish_product: "Mettre un produit en vente", change_price: "Changer un prix",
+    send_marketing_message: "Envoyer un message publicitaire", change_theme: "Changer l'apparence de la boutique", start_subscription: "Abonnement payant"},
+  name: {from: "De (USD par jour)", to: "À (USD par jour)", product: "Produit", countries: "Diffusée en", who: "Qui la lance", in_store_currency: "Dans la devise de la boutique", worst_day: "Peut dépenser le pire jour (USD)",
+    stop_after: "S'il y a peu de commandes, arrêt au premier contrôle après (USD)", most_total: "À arrêter à la main une fois dépensés (USD)", until: "Dernier jour autorisé", title: "Nom", price: "Prix affiché", planned_price: "Prix convenu",
+    order: "Numéro de commande", amount: "Montant (USD)", period: "Se répète", recipients: "Nombre de destinataires", price_each: "Prix unitaire", old: "Ancien", new: "Nouveau", why: "Pourquoi"}},
+nl: {heading: "Goedkeuringen voor de winkel", first: "Eerste keer op deze telefoon. Druk op de knop en stuur de code die verschijnt naar degene die de winkel beheert. De sleutel om te tekenen blijft hier en gaat nooit weg.", make: "Sleutel maken",
+  cannot: "Deze browser kan niet tekenen. Werk hem bij of probeer een andere.", pub: "Je openbare code (één keer sturen, hij is niet geheim)", copy: "Kopiëren", copied: "Gekopieerd", paste: "Plak het verzoek dat je kreeg", open: "Verzoek lezen",
+  bad: "Deze code is niet compleet of is bij het kopiëren veranderd. Vraag hem opnieuw aan.", yes: "Precies dit keur ik goed", no: "Nee", send: "Stuur dit precies zo terug",
+  store: "Winkel", noname: "zonder naam", cost: "Kosten", most: "Kost hooguit", raise: "{x} USD extra per dag gemiddeld, tot iemand stopt of verlaagt", daily: "{x} USD per dag gemiddeld, tot iemand stopt of verlaagt",
+  once: "{x} USD", month: "{x} USD elke maand", year: "{x} USD elk jaar", free: "Deze stap kost niets", nocost: "Het verzoek noemt geen kosten", target: "Gaat over", undo: "Terugdraaien", reason: "Reden", empty: "niet vermeld",
+  unknown: "Deze pagina kent dit soort verzoek niet. ", note: "De reden is door het model geschreven. De cijfers hierboven worden uitgevoerd. De goedkeuring geldt één keer en 24 uur lang.",
+  mandate: "Doorlopende toestemming: ", perday: "Per dag", total: "In totaal", length: "Duur", days: "{x} dagen", mandatenote: "Doorlopende toestemming betekent: binnen deze cijfers handelen zonder je elke keer te vragen.",
+  mandateads: " Na de laatste dag loopt het bereikte budget door tot iemand het verlaagt.", restart: "Verder na de stop", stopped: "Reden van de stop", restartnote: "Na je goedkeuring kunnen advertenties en uitgaven weer beginnen.",
+  signed: "Je hebt dit verzoek al goedgekeurd. Een tweede goedkeuring wordt niet aangenomen. ",
+  kind: {raise_budget: "Budget van een advertentie verhogen", activate_ad: "Advertentie aanzetten", place_supplier_order: "Inkopen bij de leverancier", refund: "Geld terug aan een klant", publish_product: "Product te koop zetten", change_price: "Prijs wijzigen",
+    send_marketing_message: "Reclamebericht versturen", change_theme: "Uiterlijk van de winkel wijzigen", start_subscription: "Betaald abonnement"},
+  name: {from: "Van (USD per dag)", to: "Naar (USD per dag)", product: "Product", countries: "Te zien in", who: "Wie zet hem aan", in_store_currency: "In de munt van de winkel", worst_day: "Kan op de duurste dag uitgeven (USD)",
+    stop_after: "Bij weinig bestellingen stop bij de eerste controle na (USD)", most_total: "Met de hand uit te zetten zodra uitgegeven is (USD)", until: "Mag uiterlijk lopen tot en met", title: "Naam", price: "Prijs op de pagina", planned_price: "Afgesproken prijs",
+    order: "Bestelnummer", amount: "Bedrag (USD)", period: "Herhaalt zich", recipients: "Aantal ontvangers", price_each: "Prijs per stuk", old: "Oud", new: "Nieuw", why: "Waarom"}},
+tr: {heading: "Mağaza onayları", first: "Bu telefonda ilk kez. Düğmeye basın ve çıkan kodu mağazayı yöneten kişiye gönderin. İmza anahtarı burada kalır, hiçbir zaman dışarı çıkmaz.", make: "Anahtar oluştur",
+  cannot: "Bu tarayıcı imza atamıyor. Güncelleyin veya başka bir tarayıcı deneyin.", pub: "Açık kodunuz (bir kez gönderin, gizli değildir)", copy: "Kopyala", copied: "Kopyalandı", paste: "Size gelen talebi yapıştırın", open: "Talebi oku",
+  bad: "Bu kod eksik ya da kopyalanırken değişmiş. Yeniden isteyin.", yes: "Tam olarak bunu onaylıyorum", no: "Hayır", send: "Bunu olduğu gibi gönderin",
+  store: "Mağaza", noname: "adsız", cost: "Maliyet", most: "En fazla maliyet", raise: "Günde ortalama {x} USD fazla, biri durdurana veya düşürene kadar", daily: "Günde ortalama {x} USD, biri durdurana veya düşürene kadar",
+  once: "{x} USD", month: "Her ay {x} USD", year: "Her yıl {x} USD", free: "Bu adımda harcama yok", nocost: "Talepte maliyet yazmıyor", target: "Ne için", undo: "Geri alma", reason: "Neden", empty: "yazılmamış",
+  unknown: "Bu sayfa bu tür bir talebi tanımıyor. ", note: "Nedeni model yazdı. Uygulanacak olan yukarıdaki sayılardır. Onay tek kullanımlıktır ve 24 saat geçerlidir.",
+  mandate: "Süreli yetki: ", perday: "Günde", total: "Toplam", length: "Süre", days: "{x} gün", mandatenote: "Yetki, bu sayıların içinde her seferinde size sormadan işlem yapılması demektir.",
+  mandateads: " Son günden sonra ulaşılan bütçe, biri düşürene kadar çalışmaya devam eder.", restart: "Durdurmadan sonra yeniden çalıştır", stopped: "Durma nedeni", restartnote: "Onayınızdan sonra reklamlar ve harcamalar yeniden başlayabilir.",
+  signed: "Bu talebi daha önce onayladınız. İkinci bir onay kabul edilmez. ",
+  kind: {raise_budget: "Reklam bütçesini artırma", activate_ad: "Reklam açma", place_supplier_order: "Tedarikçiden alım", refund: "Müşteriye para iadesi", publish_product: "Ürünü satışa açma", change_price: "Fiyat değiştirme",
+    send_marketing_message: "Pazarlama mesajı gönderme", change_theme: "Mağaza görünümünü değiştirme", start_subscription: "Ücretli abonelik"},
+  name: {from: "Eski (günde USD)", to: "Yeni (günde USD)", product: "Ürün", countries: "Gösterileceği ülkeler", who: "Kim açacak", in_store_currency: "Mağazanın para biriminde", worst_day: "En kötü günde harcayabileceği (USD)",
+    stop_after: "Sipariş azsa şu tutardan sonraki ilk kontrolde durur (USD)", most_total: "Şu kadar harcanınca elle kapatılacak (USD)", until: "Çalışabileceği son gün", title: "Ad", price: "Sayfadaki fiyat", planned_price: "Kararlaştırılan fiyat",
+    order: "Sipariş numarası", amount: "Tutar (USD)", period: "Tekrarlanma", recipients: "Alıcı sayısı", price_each: "Birim fiyat", old: "Eski", new: "Yeni", why: "Neden"}},
+ro: {heading: "Aprobări pentru magazin", first: "Prima dată pe acest telefon. Apăsați butonul și trimiteți codul afișat persoanei care administrează magazinul. Cheia de semnare rămâne aici și nu iese niciodată.", make: "Creează o cheie",
+  cannot: "Acest browser nu poate semna. Actualizați-l sau încercați altul.", pub: "Codul dumneavoastră public (îl trimiteți o singură dată, nu este secret)", copy: "Copiază", copied: "Copiat", paste: "Lipiți cererea primită", open: "Citește cererea",
+  bad: "Codul este incomplet sau s-a schimbat la copiere. Cereți-l din nou.", yes: "Aprob exact acest lucru", no: "Nu", send: "Trimiteți textul exact așa cum este",
+  store: "Magazin", noname: "fără nume", cost: "Cost", most: "Cost maxim", raise: "cu {x} USD mai mult pe zi, în medie, până când cineva oprește sau reduce", daily: "{x} USD pe zi, în medie, până când cineva oprește sau reduce",
+  once: "{x} USD", month: "{x} USD în fiecare lună", year: "{x} USD în fiecare an", free: "Acest pas nu costă nimic", nocost: "Cererea nu menționează niciun cost", target: "Pentru ce", undo: "Cum se anulează", reason: "Motiv", empty: "nemenționat",
+  unknown: "Pagina nu cunoaște acest tip de cerere. ", note: "Motivul a fost scris de model. Se vor executa cifrele de mai sus. Aprobarea este valabilă o singură dată, timp de 24 de ore.",
+  mandate: "Împuternicire: ", perday: "Pe zi", total: "În total", length: "Durata", days: "{x} zile", mandatenote: "Împuternicirea înseamnă că se acționează în limita acestor cifre fără să vi se ceară acordul de fiecare dată.",
+  mandateads: " După ultima zi, bugetul la care s-a ajuns rămâne activ până când îl reduce cineva.", restart: "Repornire după oprire", stopped: "Motivul opririi", restartnote: "După aprobare, reclamele și cheltuielile pot reîncepe.",
+  signed: "Ați aprobat deja această cerere. O a doua aprobare nu va fi acceptată. ",
+  kind: {raise_budget: "Mărirea bugetului unei reclame", activate_ad: "Pornirea unei reclame", place_supplier_order: "Cumpărare de la furnizor", refund: "Rambursare către un client", publish_product: "Punerea unui produs în vânzare", change_price: "Schimbarea unui preț",
+    send_marketing_message: "Trimiterea unui mesaj publicitar", change_theme: "Schimbarea aspectului magazinului", start_subscription: "Abonament plătit"},
+  name: {from: "De la (USD pe zi)", to: "La (USD pe zi)", product: "Produs", countries: "Se afișează în", who: "Cine o pornește", in_store_currency: "În moneda magazinului", worst_day: "Poate cheltui în cea mai scumpă zi (USD)",
+    stop_after: "Dacă sunt puține comenzi, se oprește la prima verificare după (USD)", most_total: "De oprit manual după ce s-au cheltuit (USD)", until: "Ultima zi în care poate rula", title: "Denumire", price: "Prețul de pe pagină", planned_price: "Prețul convenit",
+    order: "Numărul comenzii", amount: "Suma (USD)", period: "Se repetă", recipients: "Numărul de destinatari", price_each: "Preț pe bucată", old: "Vechi", new: "Nou", why: "De ce"}},
+es: {heading: "Aprobaciones de la tienda", first: "Primera vez en este teléfono. Pulse el botón y envíe el código que aparece a quien gestiona la tienda. La clave para firmar se queda aquí y nunca sale.", make: "Crear una clave",
+  cannot: "Este navegador no puede firmar. Actualícelo o pruebe con otro.", pub: "Su código público (se envía una sola vez, no es secreto)", copy: "Copiar", copied: "Copiado", paste: "Pegue la solicitud recibida", open: "Leer la solicitud",
+  bad: "Este código está incompleto o cambió al copiarlo. Pídalo de nuevo.", yes: "Apruebo exactamente esto", no: "No", send: "Envíe esto tal cual",
+  store: "Tienda", noname: "sin nombre", cost: "Coste", most: "Coste máximo", raise: "{x} USD más al día de media, hasta que alguien lo pare o lo baje", daily: "{x} USD al día de media, hasta que alguien lo pare o lo baje",
+  once: "{x} USD", month: "{x} USD cada mes", year: "{x} USD cada año", free: "Este paso no gasta nada", nocost: "La solicitud no indica ningún coste", target: "Sobre qué", undo: "Para deshacerlo", reason: "Motivo", empty: "no indicado",
+  unknown: "Esta página no conoce este tipo de solicitud. ", note: "El motivo lo escribió el modelo. Lo que se ejecutará son los números de arriba. La aprobación sirve una sola vez y vale 24 horas.",
+  mandate: "Permiso continuado: ", perday: "Al día", total: "En total", length: "Duración", days: "{x} días", mandatenote: "Un permiso continuado significa actuar sin preguntarle cada vez, dentro de estos números.",
+  mandateads: " Después del último día, el presupuesto alcanzado sigue activo hasta que alguien lo baje.", restart: "Reanudar después de la parada", stopped: "Motivo de la parada", restartnote: "Tras su aprobación, los anuncios y el gasto pueden volver a empezar.",
+  signed: "Ya aprobó esta solicitud. No se aceptará una segunda aprobación. ",
+  kind: {raise_budget: "Subir el presupuesto de un anuncio", activate_ad: "Activar un anuncio", place_supplier_order: "Comprar al proveedor", refund: "Devolver dinero a un cliente", publish_product: "Poner un producto a la venta", change_price: "Cambiar un precio",
+    send_marketing_message: "Enviar un mensaje publicitario", change_theme: "Cambiar el aspecto de la tienda", start_subscription: "Suscripción de pago"},
+  name: {from: "De (USD al día)", to: "A (USD al día)", product: "Producto", countries: "Se muestra en", who: "Quién lo activa", in_store_currency: "En la moneda de la tienda", worst_day: "Puede gastar en el peor día (USD)",
+    stop_after: "Con pocos pedidos se para en la primera revisión después de (USD)", most_total: "Hay que apagarlo a mano cuando haya gastado (USD)", until: "Último día permitido", title: "Nombre", price: "Precio en la página", planned_price: "Precio acordado",
+    order: "Número de pedido", amount: "Importe (USD)", period: "Se repite", recipients: "Número de destinatarios", price_each: "Precio por unidad", old: "Antiguo", new: "Nuevo", why: "Por qué"}},
+ar: {heading: "موافقات المتجر", first: "أول مرة على الموبايل ده. اضغط الزرار، وابعت الكود اللي هيظهر للي بيشغّل المتجر. مفتاح التوقيع بيفضل هنا ومايطلعش.", make: "اعمل مفتاح",
+  cannot: "المتصفح ده مايقدرش يوقّع. حدّثه أو جرّب متصفح تاني.", pub: "الكود العام بتاعك (تبعته مرة واحدة، مش سر)", copy: "انسخ", copied: "اتنسخ", paste: "الصق الطلب اللي وصلك", open: "اقرا الطلب",
+  bad: "الكود ده مش مكتمل أو اتغير وهو بيتنسخ. اطلبه تاني.", yes: "موافق على ده بالظبط", no: "لأ", send: "ابعت ده زي ما هو",
+  store: "المتجر", noname: "من غير اسم", cost: "التكلفة", most: "أقصى تكلفة", raise: "{x} دولار زيادة في اليوم في المتوسط، لحد ما حد يوقفه أو ينزله", daily: "{x} دولار في اليوم في المتوسط، لحد ما حد يوقفه أو ينزله",
+  once: "{x} دولار", month: "{x} دولار كل شهر", year: "{x} دولار كل سنة", free: "مفيش صرف في الخطوة دي", nocost: "الطلب مش كاتب تكلفة", target: "على إيه", undo: "للتراجع", reason: "السبب", empty: "مش مكتوب",
+  unknown: "نوع طلب مش معروف للصفحة دي. ", note: "السبب كاتبه الموديل. الأرقام اللي فوق هي اللي هتتنفذ. الموافقة لمرة واحدة، وصالحة 24 ساعة.",
+  mandate: "تفويض: ", perday: "في اليوم", total: "في المجموع", length: "المدة", days: "{x} يوم", mandatenote: "التفويض معناه إنه ينفذ من غير ما يسألك كل مرة، جوا الأرقام دي.",
+  mandateads: " بعد آخر يوم الميزانية اللي وصلها بتفضل شغالة لحد ما حد ينزلها.", restart: "تشغيل بعد الإيقاف", stopped: "كان واقف عشان", restartnote: "بعد الموافقة الإعلانات والصرف ممكن يرجعوا.",
+  signed: "انت وافقت على الطلب ده قبل كده. موافقة تانية مش هتتقبل. ",
+  kind: {raise_budget: "زيادة ميزانية إعلان", activate_ad: "تشغيل إعلان", place_supplier_order: "شراء من المورد", refund: "رد فلوس لعميل", publish_product: "نشر منتج",
+    change_price: "تغيير سعر", send_marketing_message: "إرسال رسالة تسويق", change_theme: "تغيير شكل المتجر", start_subscription: "اشتراك مدفوع"},
+  name: {from: "من (دولار في اليوم)", to: "إلى (دولار في اليوم)", product: "المنتج", countries: "بيظهر في", who: "مين هيشغله", in_store_currency: "بعملة المتجر", worst_day: "ممكن يصرف في أسوأ يوم (دولار)",
+    stop_after: "لو الطلبات قليلة بيقف عند أول فحص بعد (دولار)", most_total: "يتوقف بالإيد لما يكون صرف (دولار)", until: "آخر يوم مسموح يشتغل فيه", title: "اسم المنتج", price: "السعر على الصفحة", planned_price: "السعر المتفق عليه",
+    order: "رقم الطلب", amount: "المبلغ", period: "بيتكرر", recipients: "عدد المستلمين", price_each: "سعر الواحدة", old: "القديم", new: "الجديد", why: "السبب"}},
+};
+const own = (o, k) => Object.hasOwn(o, k) ? o[k] : null;
+// The owner's own choice first, then what the phone speaks, then English.
+function pick() {
+  let mine = null;
+  try { mine = localStorage.getItem("lang"); } catch (e) { /* no memory */ }
+  return [mine, ...(navigator.languages || []), navigator.language].map(x => String(x || "").slice(0, 2).toLowerCase()).find(x => Object.hasOwn(WORDS, x)) || "en";
+}
+let keys = null, code = "", lang = pick(), W = WORDS[lang];
+const usd = (k, x) => W[k].replace("{x}", () => x);
 const store = (mode, fn) => new Promise((ok, no) => {
   const o = indexedDB.open("approvals", 1);
   o.onupgradeneeded = () => o.result.createObjectStore("k");
   o.onerror = () => no(o.error);
   o.onsuccess = () => { const r = fn(o.result.transaction("k", mode).objectStore("k")); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); };
 });
+function speak(to) {
+  lang = to; W = WORDS[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = W.heading; $("lang").value = lang;
+  for (const e of document.querySelectorAll("[data-t]")) e.textContent = W[e.dataset.t];
+  if (!$("show").hidden) read();
+}
+$("lang").onchange = () => { try { localStorage.setItem("lang", $("lang").value); } catch (e) { /* for this visit only */ } speak($("lang").value); };
 async function ready() {
   show("first", !keys); show("known", !!keys); show("ask", !!keys);
   if (keys) $("pub").value = b64(new Uint8Array(await crypto.subtle.exportKey("raw", keys.publicKey)));
@@ -94,42 +221,44 @@ $("make").onclick = async () => {
     await store("readwrite", s => s.put(keys, "pair"));
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
     ready();
-  } catch (e) { $("first").append("المتصفح ده مايقدرش يوقّع. حدّثه أو جرّب متصفح تاني."); }
+  } catch (e) { show("cannot", true); }
 };
 function row(k, v, cls) { const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k; b.textContent = v; b.dir = "auto"; if (cls) b.className = cls; $("rows").append(a, b); }
-$("open").onclick = () => {
-  show("done", false); show("show", false); $("rows").replaceChildren();
+function read() {
+  show("show", false); $("rows").replaceChildren();
   try {
-    code = $("in").value; const {d} = readRequest(code); show("bad", false);
-    $("note").textContent = "";
-    row("المتجر", d.store || "من غير اسم");
+    const {d} = readRequest(code), kind = own(W.kind, d.kind); show("bad", false);
+    let note = "";
+    row(W.store, d.store || W.noname);
     if (d.type === "action") {
-      $("title").textContent = KIND[d.kind] || d.kind;
-      const daily = d.kind === "raise_budget" || d.kind === "activate_ad", again = {month: " كل شهر", year: " كل سنة"}[d.params.period] || "";
-      if (d.cost_usd > 0) row(daily ? "التكلفة" : "أقصى تكلفة", d.cost_usd.toFixed(2) + " دولار" + (daily ? (d.kind === "raise_budget" ? " زيادة في اليوم في المتوسط" : " في اليوم في المتوسط") + "، لحد ما حد يوقفه أو ينزله" : again), "big");
-      else if (d.kind === "publish_product" || d.kind === "change_price") row("التكلفة", "مفيش صرف في الخطوة دي", "big");
-      else row("التكلفة", "الطلب مش كاتب تكلفة", "big warn");
-      row("على إيه", d.target);
-      for (const [k, v] of Object.entries(d.params || {})) row(Object.hasOwn(NAME, k) ? NAME[k] : k, typeof v === "string" ? v : JSON.stringify(v));
-      row("للتراجع", d.undo || "مش مكتوب"); row("السبب", d.reason || "مش مكتوب");
-      $("note").textContent = (KIND[d.kind] ? "" : "نوع طلب مش معروف للصفحة دي. ") + "السبب كاتبه الموديل. الأرقام اللي فوق هي اللي هتتنفذ. الموافقة لمرة واحدة، وصالحة 24 ساعة.";
+      $("title").textContent = kind || d.kind;
+      const daily = d.kind === "raise_budget" || d.kind === "activate_ad", x = d.cost_usd.toFixed(2);
+      if (d.cost_usd > 0) row(daily ? W.cost : W.most, usd(d.kind === "raise_budget" ? "raise" : daily ? "daily" : d.params.period === "month" || d.params.period === "year" ? d.params.period : "once", x), "big");
+      else if (d.kind === "publish_product" || d.kind === "change_price") row(W.cost, W.free, "big");
+      else row(W.cost, W.nocost, "big warn");
+      row(W.target, d.target);
+      for (const [k, v] of Object.entries(d.params || {})) row(own(W.name, k) || k, typeof v === "string" ? v : JSON.stringify(v));
+      row(W.undo, d.undo || W.empty); row(W.reason, d.reason || W.empty);
+      note = (kind ? "" : W.unknown) + W.note;
     } else if (d.type === "mandate") {
-      $("title").textContent = "تفويض: " + (KIND[d.kind] || d.kind);
-      row("في اليوم", d.per_day_usd + " دولار"); row("في المجموع", d.total_usd + " دولار", "big"); row("المدة", d.days + " يوم");
-      $("note").textContent = "التفويض معناه إنه ينفذ من غير ما يسألك كل مرة، جوا الأرقام دي." + (d.kind === "raise_budget" || d.kind === "activate_ad" ? " بعد آخر يوم الميزانية اللي وصلها بتفضل شغالة لحد ما حد ينزلها." : "");
+      $("title").textContent = W.mandate + (kind || d.kind);
+      row(W.perday, usd("once", d.per_day_usd)); row(W.total, usd("once", d.total_usd), "big"); row(W.length, usd("days", d.days));
+      note = W.mandatenote + (d.kind === "raise_budget" || d.kind === "activate_ad" ? W.mandateads : "");
     } else {
-      $("title").textContent = "تشغيل بعد الإيقاف"; row("كان واقف عشان", d.stop); $("note").textContent = "بعد الموافقة الإعلانات والصرف ممكن يرجعوا.";
+      $("title").textContent = W.restart; row(W.stopped, d.stop); note = W.restartnote;
     }
-    if (signed().includes(d.serial)) $("note").textContent = "انت وافقت على الطلب ده قبل كده. موافقة تانية مش هتتقبل. " + $("note").textContent;
+    $("note").textContent = (signed().includes(d.serial) ? W.signed : "") + note;
     show("show", true);
-  } catch (e) { $("bad").textContent = "الكود ده مش مكتمل أو اتغير وهو بيتنسخ. اطلبه تاني."; show("bad", true); }
-};
+  } catch (e) { show("bad", true); }
+}
+$("open").onclick = () => { show("done", false); code = $("in").value; read(); };
 const signed = () => { try { return JSON.parse(localStorage.getItem("signed") || "[]"); } catch (e) { return []; } };
 $("yes").onclick = async () => {
   try { localStorage.setItem("signed", JSON.stringify([...signed(), readRequest(code).d.serial].slice(-200))); } catch (e) { /* memory only */ }
   $("out").value = await signRequest(code, keys.privateKey); show("show", false); show("done", true); };
 $("no").onclick = () => { show("show", false); $("in").value = ""; };
-for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => { const t = $(b.dataset.copy); t.select(); try { await navigator.clipboard.writeText(t.value); b.textContent = "اتنسخ"; } catch (e) { document.execCommand("copy"); } };
+for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => { const t = $(b.dataset.copy); t.select(); try { await navigator.clipboard.writeText(t.value); b.textContent = W.copied; } catch (e) { document.execCommand("copy"); } };
+speak(lang);
 if (location.hash.length > 1) { $("in").value = location.hash.slice(1); history.replaceState(null, "", location.pathname); }
 store("readonly", s => s.get("pair")).then(k => { keys = k || null; ready(); }, () => ready());
 </script>

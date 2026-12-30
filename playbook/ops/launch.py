@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import html
 import json
 import math
 import re
@@ -35,6 +36,11 @@ BUTTONS = {"SHOP_NOW", "LEARN_MORE", "ORDER_NOW", "BUY_NOW", "GET_OFFER"}
 UNFINISHED = re.compile(r"\{\{|\bTODO\b|\bXXX\b|lorem ipsum", re.I)
 TESTS = (0.6, 3, 5)         # pace a day, planned spend and last stop of one product test, in break-even costs per order: docs/runbooks.md rb.adtest
 MOST_VARIANTS = 100         # what one read-back shows
+SIDE, GOOD_SIDE = 600, 1080     # shorter side of an ad's picture in pixels: under the first Meta is likely to refuse it or show it blurred, the second is the usual size (know-how)
+GPSR = EU | {"XI"}          # XI = Northern Ireland, which follows the EU's product safety rules: F:uk.ni.gpsr.reo
+MAKER = ("manufacturer_name", "manufacturer_address", "manufacturer_email")
+IN_EU = ("responsible_person_name", "responsible_person_address", "responsible_person_email")
+SPOKEN = {"DE": {"de"}, "AT": {"de"}, "FR": {"fr"}, "NL": {"nl"}, "BE": {"nl", "fr", "de"}, "LU": {"fr", "de"}, "RO": {"ro"}, "IE": {"en"}, "MT": {"en"}, "XI": {"en"}}
 WANT = {"draft": {"write_products", "read_products"}, "publish": {"write_publications", "read_publications", "write_products"}}
 WHY = {"media_rights": "product.media_rights: say who made the pictures or who gave the right in writing. A supplier's or a rival's picture is not yours",
        "sample_passed": "product.sample_passed: the day the sample was in hand and passed (rb.supplier). No sample, no launch",
@@ -52,6 +58,22 @@ def above(x) -> bool:
 def hidden(text: str) -> bool:
     """Characters nobody sees: they break the owner's page and tricks hide in them. Joiners inside Arabic and Persian words are normal."""
     return any(unicodedata.category(c) in ("Cf", "Cc", "Cs", "Co") and c not in "\n\t\u200c\u200d" for c in text)
+
+
+def pixels(raw: bytes) -> tuple[int, int] | None:
+    """Width and height out of the header of a PNG or JPEG file, None for anything else."""
+    if raw[:8] == b"\x89PNG\r\n\x1a\n" and raw[12:16] == b"IHDR" and len(raw) >= 24:
+        return int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")
+    at = 2 if raw[:2] == b"\xff\xd8" else len(raw)
+    while at + 9 <= len(raw) and raw[at] == 0xFF:
+        kind = raw[at + 1]
+        if kind == 0xFF or kind == 0x01 or 0xD0 <= kind <= 0xD7:        # fill byte, or a mark without a length
+            at += 1 if kind == 0xFF else 2
+        elif 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):       # start of frame: length, bits, height, width
+            return int.from_bytes(raw[at + 7:at + 9], "big"), int.from_bytes(raw[at + 5:at + 7], "big")
+        else:
+            at += 2 + int.from_bytes(raw[at + 2:at + 4], "big")
+    return None
 
 
 def usd_per(code: str) -> float | None:
@@ -113,6 +135,49 @@ class Launch:
         url = str(self.a.get("store_url") or "")
         return urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1] if url else str(self.p.get("handle") or self.id)
 
+    # --- product safety: what EU law wants on the offer itself, F:eu.gpsr.listing_info
+
+    @property
+    def safe(self) -> dict:
+        x = self.p.get("safety")
+        return x if isinstance(x, dict) else {}
+
+    def _safety_keys(self) -> list[str]:
+        return [*MAKER, *(() if self.safe.get("manufacturer_in_eu") is True else IN_EU), "model_number", *(() if self.safe.get("safety_warnings") == "none" else ("safety_warnings",))]
+
+    def safety(self) -> str:
+        """The end of the description: the section product_safety of templates/product_page/<language>.md with the file's values, or the file's own text."""
+        if not self.safe:
+            return ""
+        text = self.safe.get("text")
+        if not text:
+            page = (ROOT / "templates" / "product_page" / f"{self.p['language']}.md").read_text(encoding="utf-8")
+            keys = self._safety_keys()
+            lines = [x for x in re.split(r"^## product_safety[ ]*$", page, flags=re.M)[1].split("\n## ")[0].strip().splitlines() if all(k in keys for k in re.findall(r"\{\{(\w+)\}\}", x))]
+            text = re.sub(r"\{\{(\w+)\}\}", lambda m: " ".join(str(self.safe[m[1]]).split()), "\n".join(lines))
+        return "\n<p>" + "<br>".join(html.escape(x.strip(), quote=False) for x in str(text).splitlines() if x.strip()) + "</p>"
+
+    def _safety_problems(self, where: list[str]) -> tuple[list[str], list[str]]:
+        s, lang, say = self.safe, str(self.p.get("language") or ""), []
+        ready = sorted(f.stem for f in (ROOT / "templates" / "product_page").glob("*.md") if "\n## product_safety" in f.read_text(encoding="utf-8"))
+        if not s:
+            return [f"product.safety: sales to {', '.join(where)} need the maker, the EU responsible person, model and warnings on the page (F:eu.gpsr.listing_info). Copy the block from data/launch.example.toml"], []
+        bad = [f"product.safety.{k} is missing" for k in self._safety_keys() if not str(s.get(k) or "").strip()]
+        bad += [f"product.safety.{k}: an e-mail address, or the https address of a contact form" for k in (MAKER[2], IN_EU[2]) if k in self._safety_keys() and s.get(k) and not re.search(r"\S@\S+\.\w|^https://", str(s[k]))]
+        if not lang:
+            bad.append('product.language: the language the page is written in, like "de"')
+        elif not s.get("text") and lang not in ready:
+            bad.append(f"product.safety.text: no ready words in {lang} ({', '.join(ready)}). Write the whole block in that language, with every value of product.safety in it")
+        elif s.get("text") and (miss := [k for k in self._safety_keys() if str(s.get(k) or "") not in str(s["text"])]):
+            bad.append(f"product.safety.text lacks what stands in {', '.join(miss)}")
+        if s.get("safety_warnings") == "none":
+            say.append("safety_warnings is \"none\": right only when the maker's own papers give no warning")
+        if s.get("manufacturer_in_eu") is True:
+            say.append("manufacturer_in_eu: no other responsible person is named, so the maker's address must be in the EU")
+        if odd := [c for c in where if lang and lang not in SPOKEN.get(c, {lang})]:
+            say.append(f"the page is in {lang} and sells to {', '.join(odd)}: warnings and product texts belong in a language buyers there read (know-how), so give that country a page of its own")
+        return bad, say
+
     def _numbers(self) -> list[str]:
         p, bad = self.p, []
         if not above(p.get("price")):
@@ -149,6 +214,7 @@ class Launch:
         out = [f"ads.{k} is still the example's" for k in ("page_id", "pixel_id", "advertiser") if self.a.get(k) and str(self.a[k]) == str(ex["ads"][k])]
         if host.endswith(("example.com", "example.org", ".invalid", ".test")):
             out.append("ads.store_url is still the example's")
+        out += [f"product.safety.{k} is still the example's" for k in (MAKER[0], MAKER[2]) if self.safe.get(k) and self.safe[k] == ex["product"]["safety"][k]]
         return out + [f"picture {x} is still the example's" for x in self.images() if "/0000/0000/" in x]
 
     def problems(self, caps: dict | None = None, overspend: float = 1.75) -> tuple[list[str], list[str]]:
@@ -164,7 +230,7 @@ class Launch:
             elif k in ("sample_passed", "legal_read") and not (isinstance(p[k], dt.date) and p[k] <= self.today):
                 bad.append(f"product.{k} must be a past day like 2027-01-10")
         creatives = a.get("creative") if isinstance(a.get("creative"), list) else []
-        texts = {"title": p.get("title"), "description_html": p.get("description_html"), "ads.advertiser": a.get("advertiser"),
+        texts = {"title": p.get("title"), "description_html": p.get("description_html"), "ads.advertiser": a.get("advertiser"), **{f"product.safety.{k}": v for k, v in self.safe.items()},
                  **{f"creative {i}": " ".join(str(c.get(k, "")) for k in ("message", "headline")) for i, c in enumerate(creatives, 1)}}
         bad += [f"{k}: a placeholder is still in it" for k, t in texts.items() if t and UNFINISHED.search(str(t))]
         bad += [f"{k}: it holds an invisible character, type it again" for k, t in texts.items() if t and hidden(str(t))]
@@ -174,6 +240,11 @@ class Launch:
         sold_in = [sold_in] if isinstance(sold_in, str) else sold_in
         if not sold_in or not all(isinstance(x, str) and re.fullmatch("[A-Z]{2}", x) for x in sold_in):
             bad.append("product.country_of_sale: two capital letters, or a list of them")
+        elif (where := [x for x in sold_in if x in GPSR]) or self.safe:
+            more, notes = self._safety_problems(where)
+            bad, say = bad + more, say + notes
+        elif "GB" in sold_in:
+            say.append("GB: Northern Ireland follows the EU's product safety rules (F:uk.ni.gpsr.reo). Leave it out at checkout, or add \"XI\" to product.country_of_sale and fill product.safety")
         if missing := [k for k in ("landed_cost", "breakeven_cpa", "median_cpa", "price_usd") if not above(m.get(k))]:
             bad.append(f"money: {', '.join(missing)} must be positive numbers in USD, from `unit` with this product's own costs")
         else:
@@ -182,7 +253,9 @@ class Launch:
                 bad.append("money: the goods cost more than the price")
             if be >= m["price_usd"] - m["landed_cost"]:
                 bad.append("money: break-even is not below price minus goods, so fees, tax or delivery were forgotten")
-            say.append(f"plan about {TESTS[1] * be:.0f} USD for this test, about {TESTS[0] * be:.0f} a day. Without enough orders the daily check switches it off after {TESTS[2] * be:.0f}; a product that pays runs on. "
+            a_day = a.get("daily_usd") if above(a.get("daily_usd")) else None
+            pace = f", {math.ceil(TESTS[1] * be / a_day)} days at ads.daily_usd {a_day:.2f} (usual pace: about {TESTS[0] * be:.0f} a day)" if a_day else f", about {TESTS[0] * be:.0f} a day"
+            say.append(f"plan about {TESTS[1] * be:.0f} USD for this test{pace}. Without enough orders the daily check switches it off after {TESTS[2] * be:.0f}; a product that pays runs on. "
                        f"An order may cost {be:.2f}, a typical new store pays {med:.2f}" + (", so expect this test to fail" if med > be else ""))
             if above(p.get("price")):
                 say.append(f"the file takes one unit of the store's currency as {m['price_usd'] / p['price']:.4f} USD")
@@ -203,6 +276,16 @@ class Launch:
         if len(self.images()) != len(set(self.images())):
             bad.append("product.images holds the same picture twice")
         bad += [f"picture {x} is not there" for x in [*self.images(), *(str(c.get("image")) for c in creatives if c.get("image"))] if not x.startswith("https://") and not self._file(x).is_file()]
+        for c in creatives:
+            x = str(c.get("image") or "")
+            if x and not x.startswith("https://") and self._file(x).is_file():
+                size = pixels(self._file(x).read_bytes())
+                if not size:
+                    bad.append(f"picture {x} is not a PNG or JPEG file")
+                elif min(size) < SIDE:
+                    bad.append(f"picture {x} is {size[0]} x {size[1]}: too small for an ad, make it {GOOD_SIDE} x {GOOD_SIDE} or larger")
+                elif min(size) < GOOD_SIDE:
+                    say.append(f"picture {x} is {size[0]} x {size[1]}: {GOOD_SIDE} x {GOOD_SIDE} or larger looks sharper")
         if a:
             bad += self._ads_problems(a, creatives, sold_in, caps, overspend)
         else:
@@ -280,7 +363,7 @@ class Launch:
             if stock != "untracked":
                 out["inventoryQuantities"] = [{"locationId": location, "name": "available", "quantity": stock[key] if isinstance(stock, dict) else stock}]
             return out
-        return {"title": p["title"], "handle": self.handle, "descriptionHtml": p["description_html"], "vendor": p.get("vendor", ""), "productType": p.get("type", ""), "tags": [*p.get("tags", []), self.tag],
+        return {"title": p["title"], "handle": self.handle, "descriptionHtml": p["description_html"] + self.safety(), "vendor": p.get("vendor", ""), "productType": p.get("type", ""), "tags": [*p.get("tags", []), self.tag],
                 "productOptions": [{"name": k, "position": i, "values": [{"name": v} for v in vs]} for i, (k, vs) in enumerate(self.options().items(), 1)],
                 "variants": [variant(k, c) for k, c in self.variants().items()],
                 "files": [{"originalSource": x, "alt": p.get("alt") or p["title"], "contentType": "IMAGE"} for x in self.images()]}
@@ -434,8 +517,17 @@ class Launch:
             out.append("the pixel differs")
         return out
 
-    def ads(self, meta, guard: Guard, to_usd: float = 1.0, dry_run: bool = False) -> str:
-        self._need("product", "draft")
+    def _on_sale(self, shop) -> tuple[dict, dict]:
+        """(product, its page) in the store. Refuses while nobody can buy there."""
+        now, page = shop.product(self.gid), None
+        if now:
+            page = shop.page(self.gid, self._shop_window(shop))
+        if not page or page["status"] not in ON_SALE or not page["publishedOnPublication"]:
+            raise Refused("the product is not on sale: `publish` first, an ad to a missing page is money thrown away")
+        return now, page
+
+    def ads(self, shop, meta, guard: Guard, to_usd: float = 1.0, dry_run: bool = False) -> str:
+        self._on_sale(shop)
         a, name, info = self.a, self.name, meta.account_info()
         budget, want, texts = self.minor(meta, info, to_usd), [f"{self.id} ad {i}" for i in range(1, len(self.a["creative"]) + 1)], self.texts()
 
@@ -478,11 +570,7 @@ class Launch:
     def start(self, shop, meta, guard: Guard, live: dict, economics: dict, spent: float = 0.0, orders: int = 0, to_usd: float = 1.0, dry_run: bool = False) -> str:
         """The switch. Everything the owner cannot see on the phone is checked here first. economics: the products of state/products.toml."""
         s, c, pid, usd = self._need("adset", "ads"), self._need("campaign", "ads"), self._need("product", "draft"), float(self.a["daily_usd"])
-        now, page = shop.product(self.gid), None
-        if now:
-            page = shop.page(self.gid, self._shop_window(shop))
-        if not page or page["status"] not in ON_SALE or not page["publishedOnPublication"]:
-            raise Refused("the product is not on sale: `publish` first, an ad to a missing page is money thrown away")
+        now, page = self._on_sale(shop)
         if page["handle"] != self.handle:
             raise Refused(f"the ads lead to /products/{self.handle}, the store has the product at /products/{page['handle']}: correct the address in the admin (search engine listing)")
         if odd := self._same_product(now):
@@ -513,8 +601,10 @@ class Launch:
             return "it runs already"
         caps, factor = guard.policy["caps_usd"], guard.policy["platform"]["overspend_factor"]
         if worst_day(live, guard.policy) + usd * factor > caps["ads_per_day"]:
+            room = math.floor((caps["ads_per_day"] - worst_day(live, guard.policy)) / factor * 100) / 100
             raise Refused(f"ads for {live['ads_daily_budget_total']:.2f} USD a day run already. With {usd:.2f} more, and what platforms may spend over a daily budget, a day could cost {worst_day(live, guard.policy) + usd * factor:.2f}, "
-                          f"the cap is {caps['ads_per_day']}: {(worst_day(live, guard.policy) + usd * factor - caps['ads_per_day']) / factor:.2f} USD a day have to go first")
+                          f"the cap is {caps['ads_per_day']}: {(worst_day(live, guard.policy) + usd * factor - caps['ads_per_day']) / factor:.2f} USD a day have to go first"
+                          + (f". Or start smaller: {room:.2f} a day fits. Set it as ads.daily_usd in the file and as the ad set's budget in Ads Manager, both the same" if room >= 1 else ""))
         if dry_run:
             return f"would ask the owner to sign: on at {usd:.2f} USD a day in {', '.join(self.a['countries'])}" + (f", after {spent:.2f} USD spent and {orders} orders so far" if spent else "")
         until = TESTS[2] * be
