@@ -3,14 +3,16 @@
 State on 2026-12-30, evening. Usable: a model that saw only this repo can take an owner from the intake to a launched product in the practice store.
 
 ## Verified
-- 438 automated tests in 20 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
-- 5,382 facts with source, date and quote; the linter checks that the number is in the quote. Two Egyptian shop prices carry a reader's note instead of page text and say so. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
+- 463 automated tests in 22 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
+- 5,392 facts with source, date and quote; the linter checks that the number is in the quote. Two Egyptian shop prices carry a reader's note instead of page text and say so. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
 - Numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
-- The clients for Shopify, Meta, TikTok and Google Ads answer 79 request and answer samples from the platforms' documentation (`tests/contracts`); a made-up store runs behind them for weeks (`ops practice`).
+- The clients for Shopify, Meta, TikTok and Google Ads answer 81 request and answer samples from the platforms' documentation (`tests/contracts`); a made-up store runs behind them for weeks (`ops practice`).
 - Eight rounds with fresh models that saw only this repo: 29 owner or operator runs, 5 attacks on code, money, approvals and customer data. High findings are closed with a test each. The largest: an order could reach the supplier twice, a changed budget ran under an old signature, the test order counted as a sale and kept a losing ad alive, `--dry` was ignored by commands that write, EU owners were sent to a US company.
 - `choose` and `win` agree on one owner: same stop, same VAT, and the number of tests is counted again for the dearer product that `win` asks for.
 - A shelf of 93 products looked at on one day (`data/candidates.toml`): 16 pass the price check, 9 of them also pay the ads of a typical new listing. None sampled.
 - Errors of the simulator found on the way, all fixed: runs that share a draw counted as independent, stock lots past the loss limit, ad tax paid twice, suppliers assumed at 0.62 of the shop price where open catalogues ask 0.80 to 0.95, goods for repeat orders eaten out of the test lot.
+
+- The way from no account to the first `ops live read` was walked on a fresh clone against the made-up platforms (`tests/test_connect.py`): secrets file, `ops connect check`, first read, every documented refusal with its next click. Repaired on the way: replies asked for a Shopify right nobody was told to grant, granted dispute rights closed the whole read, nothing started on native Windows, a store without ads could not be read, the week's spend comparison was off by the ad tax.
 
 ## Known limits
 - Two samplings of the same case differ by 1 to 2 points of loss: do not choose between options that lie closer.
@@ -25,6 +27,7 @@ State on 2026-12-30, evening. Usable: a model that saw only this repo can take a
 
 ## Not verified
 - Nothing here has run on a real store, ad account, courier or bank.
+- Only a real account shows: whether Shopify gives a custom app the fulfilment scopes without a request, whether `me/permissions` answers a system user's token, whether Meta refuses writes while the business is unverified, the exact text of each refusal. Native Windows (file lock, console) was written for and never run. Pages of TikTok's portal could not be read on 2026-12-30 by this round: its steps rest on the samples of the round before.
 - Simulated results depend on guesses for conversion spread, scaling and fatigue: `data/model/channels.toml`, labels H and K. They rank options; they do not forecast.
 - Etsy and organic video use the general store conversion or a guess, because no public figure was found.
 - Law and tax rows are quotes of rules, not advice on a case. Quotes came through a page reader: before one costs money, open the page.
