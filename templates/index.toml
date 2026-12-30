@@ -1700,6 +1700,16 @@ facts = ["shopify.payments.terms.info_hold"]
 check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
 
 [[template]]
+id = "cash.de"
+file = "cash/de.md"
+language = "de"
+market = ["DE", "AT"]
+use = "Same messages in German"
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delay_reason", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "open_orders_line", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+facts = ["shopify.payments.terms.info_hold"]
+check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
+
+[[template]]
 id = "cash.ar-sa"
 file = "cash/ar-SA.md"
 language = "ar-SA"

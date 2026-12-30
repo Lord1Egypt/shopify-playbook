@@ -266,6 +266,7 @@ class Phone(unittest.TestCase):
           els.in.value = argv[2].slice(0, -7); els.open.onclick();
           out.readable = true; try { await crypto.subtle.exportKey("pkcs8", saved.pair.privateKey); } catch (e) { out.readable = false; }
           out.pub = els.pub.value; out.broken = els.bad.hidden; out.dir = document.documentElement.dir;
+          els.in.value = argv[2]; els.open.onclick(); const quiet = els.refused.hidden; els.no.onclick(); out.no = [quiet, els.refused.hidden, els.refused.textContent, els.show.hidden];
         """)
         self.assertEqual(out["before"], {"first": False, "ask": True})
         self.assertEqual(out["shown"]["title"], "زيادة ميزانية إعلان")
@@ -273,6 +274,7 @@ class Phone(unittest.TestCase):
         self.assertIn("ad:1", out["shown"]["rows"])
         self.assertTrue(out["shown"]["bad"])
         self.assertFalse(out["broken"])
+        self.assertEqual(out["no"], [True, False, "مفيش حاجة اتوافق عليها. ابعت لأ وخلاص.", True])        # "no" says what happened
         self.assertFalse(out["readable"])
         self.assertEqual(out["dir"], "rtl")
         self.t = dt.datetime.now(dt.timezone.utc)
@@ -315,7 +317,7 @@ class Phone(unittest.TestCase):
             self.assertEqual(bool(re.search("[\u0600-\u06ff]", text)), lang == "ar", lang)
             for raw in ("most_total", "stop_after", "worst_day", "{x}"):
                 self.assertNotIn(raw, text, lang)
-            self.assertTrue(any("3.00" in x for x in said) and "80" in said and "2027-02-28" in said, lang)
+            self.assertTrue(any(("3.00" if lang in ("en", "ar") else "3,00") in x for x in said) and "80" in said and "2027-02-28" in said, lang)
         self.assertIn("Anzeige einschalten", out["said"]["de"])
 
     def test_the_language_of_the_phone(self):

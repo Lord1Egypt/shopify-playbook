@@ -466,6 +466,21 @@ loss_limit = "0 shipped orders from the pattern"
 basis = "know-how"
 
 [[failure]]
+id = "payments.fraud_order"
+area = "payments"
+trigger = "One paid order carries the store's fraud flag"
+signal = "`ops handoff` names it: Shopify's fraud check says investigate or cancel"
+threshold = "1 flagged order: it does not leave before a person looked (know-how)"
+causes_next = ["payments.dispute_spike"]
+first_response = ["Do not ship and promise no day: `ops answer` refuses it", "Read the risk part of the order in the admin: card country against delivery country, failed cards before the paid one, billing against delivery address, value", "Write to the buyer in your own words without naming the check: confirm name, address and phone", "All of it plain: tag it `checked`, the next hand-off takes it", "Two odd signs, or no answer in 2 working days: `ops refund <order>,all`, signed, then cancel it in the admin"]
+recovery = "Refund before the real cardholder disputes: a refund costs no dispute fee."
+prevention = "Billing address check on, manual capture for the flag `cancel`, no address change after payment."
+cost_if_ignored = "Goods, money and the dispute fee, all three."
+stop_when = "Several within a day: that is `payments.card_testing`."
+loss_limit = "0 flagged orders shipped without a look"
+basis = "know-how"
+
+[[failure]]
 id = "payments.false_identity"
 area = "payments"
 trigger = "Account opened with a borrowed address, nominee or false country to get a processor"

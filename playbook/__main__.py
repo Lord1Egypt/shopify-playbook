@@ -437,6 +437,8 @@ _HELD: set[str] = set()     # what the hand-off of this very command sorted, so 
 def _caps_differ(g) -> list[str]:
     """The owner's numbers in state/intake.toml against the ones the guard holds: a cap that was never copied protects nobody."""
     f = STATE / "intake.toml"
+    if _PRACTICE and not f.exists():        # the rehearsal runs on the real policy file
+        f = STATE.parent / "intake.toml"
     try:
         d = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     except (OSError, ValueError):

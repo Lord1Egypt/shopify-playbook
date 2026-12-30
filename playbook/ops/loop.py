@@ -480,7 +480,7 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         """Ids the owner never sees become the name of the ad or product, wherever they stand in a sentence."""
         for k in sorted(names, key=len, reverse=True):
             text = re.sub(rf"(?<![\w:]){re.escape(k)}(?!\w)", names[k], text)
-        return text
+        return re.sub(r" ?\[pb:\d+\]", "", text)
 
     def tell(text: str) -> str:
         return name(say(text, lang))

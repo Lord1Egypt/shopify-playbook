@@ -233,6 +233,15 @@ REASONS = [(re.compile(a), {"ar": b, "de": c, "tr": d}) for a, b, c, d in (
     (r"state/other_ads\.csv has no row for yesterday from (.*?): that cost is unknown, so nothing is raised\..*", r"مفيش رقم صرف امبارح من \1: مفيش زيادة ميزانية لحد ما نعرفه",
      r"was \1 gestern ausgegeben hat, fehlt noch: bis dahin keine Erhöhungen",
      r"\1 için dünkü harcama eksik: öğrenilene kadar bütçe artırılmıyor"),
+    (r"all stores together lost ([\d.]+) USD, the limit is ([\d.]+)", r"المتاجر كلها خسرت \1 دولار، والحد \2",
+     r"alle Shops zusammen haben \1 USD verloren, das Limit ist \2",
+     r"bütün mağazaların toplam zararı \1 USD, sınır \2"),
+    (r"ad (\S+) could not be paused(?! \()", r"الإعلان \1 ماتوقفش",
+     r"die Anzeige \1 ließ sich nicht pausieren",
+     r"\1 reklamı durdurulamadı"),
+    (r"(\w+) on (\S+) did not read back as written", r"\2: التعديل ماظهرش على المنصة زي ما اتكتب",
+     r"\2: Die Änderung steht auf der Plattform nicht so, wie sie geschrieben wurde",
+     r"\2: değişiklik platformda yazıldığı gibi görünmüyor"),
 )]
 STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:\+\d\d:\d\d|Z)? ?")
 

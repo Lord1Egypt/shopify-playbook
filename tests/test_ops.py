@@ -573,6 +573,16 @@ class LiveTest(unittest.TestCase):
         m.adsets = lambda: [{"id": "s1", "name": "bottle [pb:77]", "effective_status": "WITH_ISSUES", "daily_budget": "400"}]
         self.assertTrue(LiveWorld(FakeShop(), m, self.eco, set(), "2026-01-01", all_orders_scope=True).read().ads[0].active)
 
+    def test_full_refunds_count_for_an_ad_only_inside_the_plan(self):
+        """Break-even already allows for the planned share of returns. What goes beyond it, a refunded test order first of all, is no order an ad has brought."""
+        for planned, kept, back, want in ((0.05, 1, 1, 1), (0.05, 3, 2, 3), (0.05, 19, 3, 20), (0.4, 3, 2, 5), (0.4, 1, 1, 1), (0.05, 0, 2, 0)):
+            shop = FakeShop()
+            one = next(iter(shop.orders_since("")))
+            sold = [{**one, "id": f"o{i}", "currentTotalPriceSet": {"shopMoney": {"amount": "50" if i < kept else "0"}}, "totalRefundedSet": {"shopMoney": {"amount": "0" if i < kept else "50"}}} for i in range(kept + back)]
+            shop.orders_since = lambda iso, sold=sold: iter(sold)
+            s = LiveWorld(shop, FakeMeta("bottle [pb:77]"), {"77": self.eco["77"] | {"planned_refunds": planned}}, set(), "2026-01-01", all_orders_scope=True).read()
+            self.assertEqual((s.ads[0].orders_total, s.products[0].orders_30d), (want, kept + back), (planned, kept, back))
+
     def test_costs_count(self):
         now = dt.datetime.now(dt.timezone.utc).date()
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", costs=[(now, 100.0)], all_orders_scope=True).read()
