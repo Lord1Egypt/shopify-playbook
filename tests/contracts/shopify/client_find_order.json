@@ -1,0 +1,84 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/orders",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Filters `name:` and `id:` are documented. email, phone and shippingAddress are protected customer data. deliveredAt and estimatedDeliveryAt can be null: many couriers report neither.",
+ "scopes": [
+  "read_orders"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus customer { firstName } currentTotalPriceSet { presentmentMoney { amount currencyCode } } totalRefundedSet { presentmentMoney { amount } } shippingAddress { name countryCodeV2 phone } lineItems(first: 50) { nodes { title quantity } } refunds(first: 20) { id createdAt totalRefundedSet { presentmentMoney { amount currencyCode } } } fulfillments(first: 10) { status createdAt deliveredAt estimatedDeliveryAt trackingInfo(first: 10) { company number url } } } } }",
+   "variables": {
+    "q": "name:1007"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "orders": {
+    "nodes": [
+     {
+      "id": "gid://shopify/Order/4057210552342",
+      "name": "#1007",
+      "createdAt": "2026-12-20T10:00:00Z",
+      "cancelledAt": null,
+      "email": "buyer@example.com",
+      "phone": null,
+      "customerLocale": "de",
+      "displayFinancialStatus": "PAID",
+      "customer": {
+       "firstName": "Ada"
+      },
+      "currentTotalPriceSet": {
+       "presentmentMoney": {
+        "amount": "40.0",
+        "currencyCode": "EUR"
+       }
+      },
+      "totalRefundedSet": {
+       "presentmentMoney": {
+        "amount": "0.0"
+       }
+      },
+      "shippingAddress": {
+       "name": "Ada Example",
+       "countryCodeV2": "DE",
+       "phone": "+49 30 0000000"
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "title": "Mat",
+         "quantity": 1
+        }
+       ]
+      },
+      "refunds": [],
+      "fulfillments": [
+       {
+        "status": "SUCCESS",
+        "createdAt": "2026-12-22T09:00:00Z",
+        "deliveredAt": null,
+        "estimatedDeliveryAt": null,
+        "trackingInfo": [
+         {
+          "company": "DHL",
+          "number": "CP1111111111",
+          "url": "https://example.com/CP1111111111"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -93,6 +93,10 @@ class ShopifyContract(unittest.TestCase):
                 "client_publications": (lambda s, v: s.online_store(), lambda r: r == "gid://shopify/Publication/244171671"),
                 "client_publish": (lambda s, v: s.publish(v["id"], v["publicationId"]), lambda r: r["publishedOnPublication"]),
                 "client_to_ship": (lambda s, v: s.to_ship(v["id"]), lambda r: r["name"] == "#1007"),
+                "client_open_orders": (lambda s, v: s.open_orders(), lambda r: r[0]["shippingAddress"]["city"] == "Berlin"),
+                "client_find_order": (lambda s, v: s.find_order("#1007"), lambda r: r["fulfillments"][0]["trackingInfo"][0]["company"] == "DHL"),
+                "client_refund_quote": (lambda s, v: s.refund_quote(v["id"]), lambda r: r["suggestedRefund"]["maximumRefundableSet"]["shopMoney"]["amount"] == "40.0"),
+                "client_refund": (lambda s, v: s.refund(v["input"], v["key"]), lambda r: r["id"].endswith("/2")),
                 "client_fulfil": (lambda s, v: s.fulfil(v["fulfillment"]["lineItemsByFulfillmentOrder"][0]["fulfillmentOrderId"], *(v["fulfillment"]["trackingInfo"][k] for k in ("company", "number", "url")), True),
                                   lambda r: r["status"] == "SUCCESS")}
         for name, (run, ok) in runs.items():

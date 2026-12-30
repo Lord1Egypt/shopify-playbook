@@ -5,6 +5,19 @@
 طلب التقييم لكل المشترين بنفس الصيغة بعد الاستلام بـ 5 لـ 7 أيام (tactic.page.first-five-reviews)، والهدية مش مربوطة بعدد النجوم. التقييم المزيف إعلان مضلل [F:eg.penalty.misleading_ads.max].
 طلب التقييم رسالة تسويقية: لازم موافقة [F:eg.pdpl.marketing_consent].
 -->
+## being_prepared
+أهلا {{customer_name}}، أوردر {{order_number}} بيتجهز وهيخرج في معاد أقصاه {{promised_date}}. أول ما يتحرك هيوصلك رقم التتبع. لو عايز تعديل، رد علينا النهارده قبل ما يخرج.
+معاك {{agent_name}} من {{store_name}}.
+
+## on_the_way
+أهلا {{customer_name}}، أوردر {{order_number}} خرج يوم {{ship_date}} مع {{courier_name}}، والمفروض يوصلك لحد {{expected_by}}. تقدر تتابعه من هنا: {{tracking_url}}
+لو ما وصلش لحد اليوم ده، ابعتلي وأنا أتابع معاهم.
+معاك {{agent_name}} من {{store_name}}.
+
+## other_address
+أهلا بيك، حابب أساعدك. عشان نحافظ على بيانات عملائنا، بنتكلم عن الأوردر بس مع نفس الإيميل أو الرقم اللي اتعمل بيه. ابعتلنا تاني منه ومعاه رقم الأوردر.
+معاك {{agent_name}} من {{store_name}}.
+
 ## late_before_shipping
 أهلا {{customer_name}}، آسفين جدا: أوردر {{order_number}} مش هيلحق معاد {{promised_date}}. {{delay_reason}} المعاد الجديد {{new_date}}.
 لو مناسب، نكمل عليه. لو لأ، نلغيه ونرجع {{order_total}} كاملة. لو ما وصلناش رد لحد {{reply_deadline}} هنلغيه ونرجع الفلوس من نفسنا.

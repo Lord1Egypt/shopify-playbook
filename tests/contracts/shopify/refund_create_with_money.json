@@ -2,7 +2,7 @@
  "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/input-objects/RefundInput",
  "read": "2026-12-30",
  "origin": "built from the documented schema",
- "notes": "Input fields from the RefundInput and OrderTransactionInput pages. allowOverRefunding defaults to false: leave it out. `currency` is required when the customer paid in another currency than the order's. kind REFUND and a variable as the directive's key are NOT confirmed on a page we read (the sample uses a literal key; enum values are collapsed). Try both on the dev store first.",
+ "notes": "Input fields from the RefundInput and OrderTransactionInput pages. allowOverRefunding defaults to false: leave it out. `currency` is required when the customer paid in another currency than the order's. kind REFUND is confirmed on the OrderTransactionKind page. A variable as the directive's key is not shown there (the samples use a literal): try it on the dev store first.",
  "scopes": [
   "write_orders (page says: orders access scope)"
  ],

@@ -1,0 +1,169 @@
+"""New orders to the supplier or courier, and money back to a customer.
+
+`ready` reads the open orders and sorts them: what may go out, and what a person has to look at first, with the reason. `write` puts the good ones into one file.
+The file holds names and addresses: it stays in state/ (never in git), goes only to who ships, and is deleted after two weeks.
+Nothing is paid here. NOT YET RUN AGAINST A REAL STORE: documented fields and the practice store only.
+"""
+
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import re
+import uuid
+from pathlib import Path
+
+from ..facts import usd_per
+from .guard import Action, Guard, Refused, order_key, when
+
+COLUMNS = ("order", "name", "address1", "address2", "zip", "city", "province", "country", "phone", "product", "variant", "sku", "quantity", "note")
+CASH = re.compile(r"cash on delivery|\bcod\b|الدفع عند|kapıda", re.I)
+NO_ZIP = {"AE", "QA", "HK", "IE", "EG", "SA", "KW", "BH", "OM", "JO", "LY", "IQ", "NG", "KE", "GH"}       # an address there is complete without one
+KEEP_DAYS = 14
+
+
+def safe(x) -> str:
+    """A customer can type anything into a name field. A cell that starts like a formula runs in the supplier's spreadsheet."""
+    x = " ".join(str(x or "").split())
+    formula = x.startswith(("=", "@")) or (x.startswith(("+", "-")) and not re.fullmatch(r"[+-][\d ()/-]+", x))
+    return "'" + x if formula else x
+
+
+def why_not(o: dict, eco: dict, store: dict, seen: dict) -> str | None:
+    """The first reason a person has to look at this order before it goes out."""
+    a, status, tags = o.get("shippingAddress") or {}, o["displayFinancialStatus"], {t.lower() for t in o.get("tags") or []}
+    cash = any(CASH.search(g) for g in o.get("paymentGatewayNames") or [])
+    lines = o["lineItems"]["nodes"]
+    if "ok" in tags or "checked" in tags:       # a person looked and said so in the admin
+        return None if a.get("address1") else "no address"
+    if o["risk"]["recommendation"] in ("CANCEL", "INVESTIGATE"):
+        return f"Shopify's fraud check says {o['risk']['recommendation'].lower()}"
+    if status not in ("PAID", "PARTIALLY_REFUNDED") and not cash:
+        return f"not paid ({status.lower()})"
+    if cash and not tags & {"confirmed", "مؤكد"}:
+        return "cash on delivery and not confirmed: call, then tag it `confirmed`"
+    if float(o["totalRefundedSet"]["shopMoney"]["amount"]) > 0:
+        return "part of the money went back already"
+    if o["lineItems"].get("pageInfo", {}).get("hasNextPage"):
+        return "more than 50 lines"
+    if miss := [k for k in ("name", "address1", "city", "countryCodeV2") if not (a.get(k) or "").strip()]:
+        return f"the address lacks {', '.join(miss)}"
+    if not (a.get("zip") or "").strip() and a["countryCodeV2"] not in NO_ZIP:
+        return "no postcode"
+    if len(re.sub(r"\D", "", a.get("phone") or o.get("phone") or "")) < 7 and (cash or a["countryCodeV2"] in NO_ZIP):
+        return "no phone number, and the courier there needs one"
+    if store.get("ships_to") and a["countryCodeV2"] not in store["ships_to"]:
+        return f"{a['countryCodeV2']} is not in ships_to"
+    if sum(x["quantity"] for x in lines) > store.get("max_quantity", 5):
+        return f"{sum(x['quantity'] for x in lines)} pieces in one order: resale or a stolen card? Ask first"
+    unknown = [x["title"] for x in lines if ((x.get("product") or {}).get("id") or "").rsplit("/", 1)[-1] not in eco]
+    if unknown:
+        return f"not in state/products.toml: {', '.join(unknown)[:80]}"
+    full = sum(float(eco[x["product"]["id"].rsplit("/", 1)[1]].get("approved_price", 0)) * x["quantity"] for x in lines)
+    if full and float(o["currentTotalPriceSet"]["shopMoney"]["amount"]) < 0.5 * full:
+        return "paid far under the approved price"
+    key = (re.sub(r"\W", "", (a.get("phone") or a["address1"] + (a.get("zip") or "")).lower()), tuple(sorted(str((x.get("variant") or {}).get("id")) for x in lines)))
+    if key in seen:
+        return f"same buyer, same goods as {seen[key]}: ordered twice by mistake?"
+    seen[key] = o["name"]
+    return None
+
+
+def ready(shop, eco: dict, store: dict, processed: set[str], cap: float, spent: float = 0.0) -> tuple[list[dict], list[str], float]:
+    """(rows for who ships, held orders with the reason, what the goods cost in USD). spent: goods handed over already today."""
+    rows, held, seen, cost = [], [], {}, 0.0
+    for o in shop.open_orders():
+        key = order_key(o["id"])
+        if key in processed or o["id"] in processed or o["cancelledAt"] or (o.get("test") and not store.get("count_test_orders")):
+            continue
+        if why := why_not(o, eco, store, seen):
+            held.append(f"{o['name']}: {why}")
+            continue
+        goods = sum(float(eco[x["product"]["id"].rsplit("/", 1)[1]]["landed_cost"]) * x["quantity"] for x in o["lineItems"]["nodes"] if (x.get("product") or {}).get("id", "").rsplit("/", 1)[-1] in eco)
+        if spent + cost + goods > cap:
+            held.append(f"{o['name']}: the goods of today would pass supplier_per_day ({cap:.0f} USD). The owner raises it or this one waits")
+            continue
+        cost += goods
+        a = o["shippingAddress"]
+        for x in o["lineItems"]["nodes"]:
+            rows.append({"order": key, "name": a.get("name"), "address1": a["address1"], "address2": a.get("address2"), "zip": a.get("zip"), "city": a.get("city"), "province": a.get("provinceCode") or a.get("province"),
+                         "country": a.get("countryCodeV2"), "phone": a.get("phone") or o.get("phone"), "product": x["title"], "variant": x.get("variantTitle"), "sku": x.get("sku"), "quantity": x["quantity"], "note": o.get("note")})
+    return rows, held, round(cost, 2)
+
+
+def write(rows: list[dict], folder: Path, now: dt.datetime, cost: float = 0.0) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("2*"):        # addresses are kept no longer than a parcel needs them
+        if now.timestamp() - old.stat().st_mtime > KEEP_DAYS * 86400:
+            old.unlink()
+    n = 1
+    while (f := folder / f"{now:%Y-%m-%d}-{n}.csv").exists():
+        n += 1
+    with open(f, "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, COLUMNS)
+        w.writeheader()
+        w.writerows({k: safe(r.get(k)) for k in COLUMNS} for r in rows)
+    f.chmod(0o600)
+    f.with_suffix(".cost").write_text(f"{cost:.2f}")
+    return f
+
+
+def handed(file: Path, processed: Path, guard: Guard) -> int:
+    """After the supplier has the file: its orders are never handed over twice."""
+    with open(file, encoding="utf-8-sig", newline="") as fh:
+        orders = list(dict.fromkeys(r["order"] for r in csv.DictReader(fh)))
+    have = set(processed.read_text(encoding="utf-8").split()) if processed.exists() else set()
+    new = [x for x in orders if x not in have]
+    with open(processed, "a", encoding="utf-8") as fh:
+        fh.writelines(x + "\n" for x in new)
+    c = file.with_suffix(".cost")
+    guard.log("handed", file=file.name, orders=len(new), goods_usd=float(c.read_text()) if new and c.exists() else 0.0)
+    return len(new)
+
+
+def today(guard: Guard) -> float:
+    """Goods handed over since midnight, against supplier_per_day."""
+    return sum(e.get("goods_usd", 0.0) for e in guard.entries() if e["event"] == "handed" and when(e).date() == guard.clock().date())
+
+
+def refund(shop, guard: Guard, live: dict, order: str, amount: str, reason: str, lang: str = "en", dry_run: bool = False) -> str:
+    """Money back through the way it came. amount: `all`, or a sum in the store's currency. One refund per order by code; a second one is a person's."""
+    key = order_key(order)
+    if not key.isdigit() or len(key) < 9:
+        raise Refused("order must be the long digits of the Shopify order id")
+    gid = f"gid://shopify/Order/{key}"
+    q = shop.refund_quote(gid)
+    if not q:
+        raise Refused(f"the store has no order {key}")
+    s, code = q["suggestedRefund"], q["currentTotalPriceSet"]["shopMoney"]["currencyCode"]
+    most = float(s["maximumRefundableSet"]["shopMoney"]["amount"]) if s else 0.0
+    if most <= 0:
+        raise Refused(f"{q['name']}: nothing left to refund by this way (cash on delivery, or refunded already)")
+    try:
+        sum_ = most if amount == "all" else round(float(amount), 2)
+    except ValueError:
+        raise Refused("amount: `all`, or a number in the store's currency") from None
+    if not 0 < sum_ <= most:
+        raise Refused(f"{q['name']}: at most {most:.2f} {code} can go back")
+    ways = [t for t in s["suggestedTransactions"] if t["parentTransaction"]]
+    if len(ways) != 1:
+        raise Refused(f"{q['name']} was paid in {len(ways)} parts: refund it in the admin")
+    if q["currentTotalPriceSet"]["presentmentMoney"]["currencyCode"] != code:
+        raise Refused(f"{q['name']} was paid in another currency than the store's: refund it in the admin")
+    if (rate := usd_per(code)) is None:
+        raise Refused(f"no rate for {code} in data/fx.csv")
+    usd = round(sum_ * rate, 2)
+    a = Action("refund", f"order:{key}", {"order": key, "amount": usd, "title": q["name"], "in_store_currency": f"{sum_:.2f} {code}"}, usd, reason, "none: money that went back stays back")
+    if dry_run:
+        return f"would send {sum_:.2f} {code} ({usd:.2f} USD) back for {q['name']}"
+    before = float(q["totalRefundedSet"]["shopMoney"]["amount"])
+    lines = [{"lineItemId": x["lineItem"]["id"], "quantity": x["quantity"], "restockType": "NO_RESTOCK"} for x in s["refundLineItems"]] if sum_ == most else []
+    body = {"orderId": gid, "note": reason[:250], "notify": True, "refundLineItems": lines,
+            "transactions": [{"orderId": gid, "parentId": ways[0]["parentTransaction"]["id"], "gateway": ways[0]["gateway"], "kind": "REFUND", "amount": f"{sum_:.2f}"}]}
+    if lines and float(s["shipping"]["amountSet"]["shopMoney"]["amount"]) > 0:
+        body["shipping"] = {"amount": s["shipping"]["amountSet"]["shopMoney"]["amount"]}
+
+    def gone() -> bool:
+        return abs(float(shop.refund_quote(gid)["totalRefundedSet"]["shopMoney"]["amount"]) - before - sum_) < 0.02
+    guard.execute(a, lambda _: shop.refund(body, str(uuid.uuid5(uuid.NAMESPACE_URL, f"{guard.store}/{a.id}"))), gone, live, dry_run=False)
+    return f"{sum_:.2f} {code} went back for {q['name']}. The customer gets a mail; the bank takes 5 to 10 days (know-how)"

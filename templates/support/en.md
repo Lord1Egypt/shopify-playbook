@@ -6,6 +6,25 @@ Keep-it partial refund: always beside the full remedy, never instead of it (tact
 Reviews: same request to every buyer, reward never tied to the rating and always disclosed [F:us.ftc.fake_reviews.penalty] [F:uk.dmcc.fake_reviews]. Send 5 to 7 days after delivery (tactic.page.first-five-reviews).
 Unhappy buyers can end an ad account [F:tiktok.suspension.complaints]; answer inside the reply time you publish.
 -->
+## being_prepared
+Subject: Your order {{order_number}}
+Hi {{customer_name}},
+Your order {{order_number}} is being prepared and leaves by {{promised_date}}. You'll get a mail with the tracking number the moment it's on its way. Need to change something? Reply today, before it ships.
+{{agent_name}}, {{store_name}}
+
+## on_the_way
+Subject: Your order {{order_number}} is on its way
+Hi {{customer_name}},
+Your order {{order_number}} left on {{ship_date}} with {{courier_name}} and should reach you by {{expected_by}}. Follow it here: {{tracking_url}}
+If it isn't there by then, write to me and I'll chase it.
+{{agent_name}}, {{store_name}}
+
+## other_address
+Subject: Your message
+Hi,
+I'd like to help. To protect our customers' details, I can only talk about an order with the address it was placed with. Please write to us again from that address, with your order number.
+{{agent_name}}, {{store_name}}
+
 ## late_before_shipping
 Subject: Your order {{order_number}} is delayed: please choose
 Hi {{customer_name}},

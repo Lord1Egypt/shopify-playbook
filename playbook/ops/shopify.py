@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -178,6 +179,47 @@ class Shopify:
         return self.gql("""mutation($id: ID!, $input: [PublicationInput!]!, $publicationId: ID!) {
           publishablePublish(id: $id, input: $input) { publishable { publishedOnPublication(publicationId: $publicationId) } userErrors { field message } } }""",
                         {"id": product_gid, "input": [{"publicationId": publication}], "publicationId": publication})["publishablePublish"]["publishable"]
+
+    # --- orders to who ships them, and money back
+
+    def open_orders(self) -> list[dict]:
+        """Every open order that is not shipped, with its address: needs protected customer data level 2 (rb.connect)."""
+        q = """query($after: String, $q: String!) { orders(first: 50, after: $after, query: $q, sortKey: CREATED_AT) {
+          pageInfo { hasNextPage endCursor }
+          nodes { id name createdAt cancelledAt test note tags phone displayFinancialStatus paymentGatewayNames risk { recommendation }
+            currentTotalPriceSet { shopMoney { amount currencyCode } } totalRefundedSet { shopMoney { amount } }
+            shippingAddress { name address1 address2 zip city province provinceCode countryCodeV2 phone }
+            lineItems(first: 50) { pageInfo { hasNextPage } nodes { title variantTitle sku quantity product { id } variant { id } } } } } }"""
+        after, out = None, []
+        while True:
+            page = self.gql(q, {"after": after, "q": "status:open fulfillment_status:unfulfilled"})["orders"]
+            out += page["nodes"]
+            if not page["pageInfo"]["hasNextPage"]:
+                return out
+            after = page["pageInfo"]["endCursor"]
+
+    def find_order(self, number: str) -> dict | None:
+        """One order by the number the buyer sees (#1007) or by its long id, with what a reply needs. None when it is not exactly one."""
+        n = number.strip().lstrip("#")
+        q = f"id:{n}" if n.isdigit() and len(n) >= 9 else "name:" + re.sub(r"[^\w-]", "", n)
+        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus customer { firstName }
+          currentTotalPriceSet { presentmentMoney { amount currencyCode } } totalRefundedSet { presentmentMoney { amount } } shippingAddress { name countryCodeV2 phone }
+          lineItems(first: 50) { nodes { title quantity } } refunds(first: 20) { id createdAt totalRefundedSet { presentmentMoney { amount currencyCode } } }
+          fulfillments(first: 10) { status createdAt deliveredAt estimatedDeliveryAt trackingInfo(first: 10) { company number url } } } } }""", {"q": q})["orders"]["nodes"]
+        same = [o for o in found if q.startswith("id:") or re.sub(r"[^\w-]", "", o["name"]).lower() == q[5:].lower()]
+        return same[0] if len(same) == 1 else None
+
+    def refund_quote(self, order_gid: str) -> dict | None:
+        """What Shopify itself would send back for the whole order, and by which way."""
+        return self.gql("""query($id: ID!) { order(id: $id) { id name currentTotalPriceSet { shopMoney { amount currencyCode } presentmentMoney { currencyCode } } totalRefundedSet { shopMoney { amount } }
+          suggestedRefund(suggestFullRefund: true) { maximumRefundableSet { shopMoney { amount } } shipping { amountSet { shopMoney { amount } } }
+            refundLineItems { quantity lineItem { id } }
+            suggestedTransactions { gateway kind amountSet { shopMoney { amount } } parentTransaction { id } } } } }""", {"id": order_gid})["order"]
+
+    def refund(self, body: dict, key: str) -> dict:
+        """key: the same on every try, so that a repeated call cannot pay twice."""
+        return self.gql("""mutation($input: RefundInput!, $key: String!) { refundCreate(input: $input) @idempotent(key: $key) {
+          refund { id totalRefundedSet { shopMoney { amount currencyCode } } } userErrors { field message } } }""", {"input": body, "key": key})["refundCreate"]["refund"]
 
     # --- parcels
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 import tomllib
@@ -432,7 +433,7 @@ def _live(mode: str):
 
     import datetime as dt
 
-    from .ops import loop
+    from .ops import desk, loop
     from .ops.live import LiveWorld, pause_reachable
     if mode not in ("read", "dry", "write"):
         raise SystemExit("ops live read | dry | write")
@@ -470,7 +471,7 @@ def _live(mode: str):
         tmp.write_text(json.dumps({**rep.numbers, "ads_running": rep.running}), encoding="utf-8")
         os.replace(tmp, STATE / "ops" / "last.json")
     cur, _, rate = e.get("OWNER_CURRENCY", "").partition(":")
-    print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}, (cur, float(rate)) if rate else None), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
+    print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}, (cur, float(rate)) if rate else None), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), *(f"(customer) promised, due {x}" for x in desk.due(STATE / "desk", guard.clock().date())), sep="\n")
     return 0
 
 
@@ -529,12 +530,94 @@ def _launch(file: str | None, step: str, dry: bool):
     except Refused as exc:
         if "needs the owner" not in str(exc):
             raise
-        ident = str(exc).rsplit(" ", 1)[-1]
-        how = f"code for the owner's approval page: {g.code_for(ident)}\nWith the answer: `ops accept <answer>`" if g.public else f"The owner types `ops approve {ident}` in a terminal"
-        print(f"waits for the owner, nothing was done yet (request {ident}).\n{how}, then the same command again within {g.policy['platform']['approval_hours']} hours")
-        return 1
+        return _waits(g, str(exc).rsplit(" ", 1)[-1])
     print(out)
     return 0
+
+
+def _handoff(dry: bool):
+    """New paid orders into one file for who ships them. Suspicious ones stay out and are named."""
+    from .ops import handoff
+    g, f = _guard(), STATE / "products.toml"
+    conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    done = STATE / "processed.txt"
+    rows, held, cost = handoff.ready(_shop(), conf.get("product", {}), conf.get("store", {}), set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), g.policy["caps_usd"]["supplier_per_day"], handoff.today(g))
+    n = len({r["order"] for r in rows})
+    if g.stopped:
+        print(f"note: everything is stopped ({g.stopped[:120]}). People who paid still get their goods, unless the reason is the goods, the price or fraud")
+    print(f"{n} orders ready, goods about {cost:.2f} USD", *(f"look first: {x}" for x in held), sep="\n")
+    if held:
+        print("Once a person has looked and the order is fine: tag it `checked` in the admin (cash on delivery: `confirmed`) and run this again")
+    if n and not dry:
+        out = handoff.write(rows, STATE / "handoff", g.clock(), cost)
+        print(f"written: {out}. Give it to who ships, pay there yourself, then `ops handed {out}`. It holds addresses: no chat, no mail to anybody else")
+    return 0
+
+
+def _refund(what: str | None, why: str | None, dry: bool):
+    from .ops import handoff, loop
+    from .ops.guard import Refused
+    import os
+    order, _, amount = (what or "").partition(",")
+    if not order or not amount or not why:
+        raise SystemExit('ops refund <Shopify order id>,<all or amount in the store\'s currency> "<why, in the owner\'s language>"')
+    g = _guard()
+    world = _open(_parts("read"))
+    try:
+        print(handoff.refund(world.shop, g, loop.numbers(world.read()), order, amount, why, os.environ.get("OWNER_LANG", "ar-EG"), dry))
+    except Refused as exc:
+        if "needs the owner" not in str(exc):
+            raise
+        return _waits(g, str(exc).rsplit(" ", 1)[-1])
+    return 0
+
+
+def _answer(a):
+    """One customer question. Prints the facts and the macros that are true today, or one macro filled in. Sends nothing."""
+    from .ops import desk
+    folder, today = STATE / "desk", _guard().clock().date()
+    if a.arg == "due":
+        late = desk.due(folder, today)
+        return print(*(late or ["no promise to a customer is due"]), sep="\n")
+    who, _, sender = (a.arg or "").partition(",")
+    if who == "done" and sender:
+        return print(f"{desk.done(folder, sender, today)} promises closed for {sender}")
+    if not who or not sender:
+        raise SystemExit("ops answer <order number>,<the address or phone the message came from> [macro] [--set slot=text] [--sent] | ops answer due | ops answer done,<order number>")
+    f = STATE / "desk.toml"
+    conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    o = _shop().find_order(who)
+    if not o or not desk.same_person(o, sender):        # the same words for both: a stranger must not learn which orders exist
+        text, open_, _ = desk.fill("other_address", o or desk.NOBODY, desk.facts(o or desk.NOBODY, conf, today), conf, desk.language({"customerLocale": None}, a.lang), {})
+        print("STOP: no order with this number was placed from this address. Tell the writer nothing about an order, not even that it exists. Answer in their language:\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
+        return 1
+    facts, lang = desk.facts(o, conf, today), desk.language(o, a.lang)
+    if not a.more:
+        fits = {k: desk.why_not(k, facts) for k in desk.keys(lang)}
+        print(json.dumps({k: str(v) if isinstance(v, dt.date) else {x: str(y) for x, y in v.items()} if isinstance(v, dict) else v for k, v in facts.items()}, ensure_ascii=False, indent=1))
+        return print("true today: " + ", ".join(k for k, v in fits.items() if not v and k != "other_address"), *(f"not {k}: {v}" for k, v in fits.items() if v), f"language: {lang}", sep="\n")
+    given = dict(x.partition("=")[::2] for x in a.set or [])
+    if a.more not in desk.keys(lang):
+        raise SystemExit(f"no macro `{a.more}`: {', '.join(desk.keys(lang))}")
+    why = desk.why_not(a.more, facts)
+    if why and not (a.more == "late_before_shipping" and given.pop("known", None) == "yes" and not facts["shipped"]):
+        raise SystemExit(f"`{a.more}` is not true for {facts['order']}: {why}")
+    text, open_, promise = desk.fill(a.more, o, facts, conf, lang, given)
+    if open_:
+        print(text)
+        raise SystemExit("NOT READY: " + ", ".join(open_) + ". What you know: --set slot=text. What belongs to the store: state/desk.toml. Never guess one")
+    if a.sent and promise:
+        desk.keep(folder, promise[0], facts["order"], promise[1])
+    print(text)
+    if promise:
+        print(f"\n({'kept' if a.sent else 'after it went out run this again with --sent, so that this is kept'}: {promise[0]} {promise[1]})")
+    return 0
+
+
+def _waits(g, ident: str) -> int:
+    how = f"code for the owner's approval page: {g.code_for(ident)}\nWith the answer: `ops accept <answer>`" if g.public else f"The owner types `ops approve {ident}` in a terminal"
+    print(f"waits for the owner, nothing was done yet (request {ident}).\n{how}, then the same command again within {g.policy['platform']['approval_hours']} hours")
+    return 1
 
 
 def _by_hand(what: str | None, why: str | None, dry: bool):
@@ -559,9 +642,7 @@ def _by_hand(what: str | None, why: str | None, dry: bool):
     except Refused as exc:
         if "needs the owner" not in str(exc):
             raise
-        ident = str(exc).rsplit(" ", 1)[-1]
-        print(f"waits for the owner (request {ident})." + (f"\ncode for the owner's approval page: {g.code_for(ident)}\nWith the answer: `ops accept <answer>`, then this line again" if g.public else f" The owner types `ops approve {ident}`"))
-        return 1
+        return _waits(g, str(exc).rsplit(" ", 1)[-1])
     return print(f"signed and logged. Now switch it on in the platform's app at exactly {usd:.2f} USD a day, and see to it that its spend is read every day (OTHER_ADS)")
 
 
@@ -629,7 +710,7 @@ def c_ops(a):
     import os
     if a.what == "practice":
         return _practice_store(a.arg or "", a.more)
-    if a.more and a.what not in ("launch", "by-hand"):
+    if a.more and a.what not in ("launch", "by-hand", "refund", "answer"):
         raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
     if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
         _practice(a.what)
@@ -646,7 +727,7 @@ def _ops(a):
     from .ops.guard import Refused
     if a.what == "rehearse":
         from .ops import fake
-        r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all, lang=a.lang)
+        r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all, lang=a.lang or "ar-EG")
         for d in r.pop("days"):
             if d["trips"] or d["asks"] or d["done"] or d["refused"]:
                 print(f"--- day {d['day']}, daily budget {d['budget']:.2f} USD\n{d['text']}" + "".join(f"\n(refused) {x}" for x in d["refused"]))
@@ -655,6 +736,17 @@ def _ops(a):
         return _live(a.arg or "read")
     if a.what == "launch":
         return _launch(a.arg, a.more or "check", a.dry)
+    if a.what == "handoff":
+        return _handoff(a.dry)
+    if a.what == "handed":
+        from .ops import handoff
+        if not a.arg or not Path(a.arg).is_file():
+            raise SystemExit("ops handed <the file that `ops handoff` wrote>, after the supplier has it")
+        return print(f"{handoff.handed(Path(a.arg), STATE / 'processed.txt', _guard())} orders noted as handed over")
+    if a.what == "answer":
+        return _answer(a)
+    if a.what == "refund":
+        return _refund(a.arg, a.more, a.dry)
     if a.what == "by-hand":
         return _by_hand(a.arg, a.more, a.dry)
     if a.what == "track":
@@ -867,7 +959,7 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand"])
+    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/sign/truth for practice")
     q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")
@@ -876,7 +968,9 @@ def main(argv=None) -> int:
     q.add_argument("--seed", type=int, default=1)
     q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")
     q.add_argument("--sign-all", action="store_true", help="play an owner who approves everything")
-    q.add_argument("--lang", default="ar-EG", help="language of the owner message: ar-EG, ar, en, de, tr")
+    q.add_argument("--lang", help="rehearse: language of the owner message (ar-EG, ar, en, de, tr). answer: en, ar-EG, ar-SA, tr, de, fr or nl instead of the buyer's own")
+    q.add_argument("--set", action="append", metavar="SLOT=TEXT", help="ops answer: what the store cannot know, for example new_date=2027-01-14")
+    q.add_argument("--sent", action="store_true", help="ops answer: the text went out, keep its promise")
     a = p.parse_args(argv)
     return a.fn(a) or 0
 

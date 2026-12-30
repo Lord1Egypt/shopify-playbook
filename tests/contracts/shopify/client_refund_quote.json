@@ -1,0 +1,81 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/SuggestedRefund",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Field names from the pages of Order, SuggestedRefund, ShippingRefund and SuggestedOrderTransaction. maximumRefundableSet is in shop and presentment money.",
+ "scopes": [
+  "read_orders"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($id: ID!) { order(id: $id) { id name currentTotalPriceSet { shopMoney { amount currencyCode } presentmentMoney { currencyCode } } totalRefundedSet { shopMoney { amount } } suggestedRefund(suggestFullRefund: true) { maximumRefundableSet { shopMoney { amount } } shipping { amountSet { shopMoney { amount } } } refundLineItems { quantity lineItem { id } } suggestedTransactions { gateway kind amountSet { shopMoney { amount } } parentTransaction { id } } } } }",
+   "variables": {
+    "id": "gid://shopify/Order/4057210552342"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "order": {
+    "id": "gid://shopify/Order/4057210552342",
+    "name": "#1007",
+    "currentTotalPriceSet": {
+     "shopMoney": {
+      "amount": "40.0",
+      "currencyCode": "EUR"
+     },
+     "presentmentMoney": {
+      "currencyCode": "EUR"
+     }
+    },
+    "totalRefundedSet": {
+     "shopMoney": {
+      "amount": "0.0"
+     }
+    },
+    "suggestedRefund": {
+     "maximumRefundableSet": {
+      "shopMoney": {
+       "amount": "40.0"
+      }
+     },
+     "shipping": {
+      "amountSet": {
+       "shopMoney": {
+        "amount": "5.0"
+       }
+      }
+     },
+     "refundLineItems": [
+      {
+       "quantity": 1,
+       "lineItem": {
+        "id": "gid://shopify/LineItem/1"
+       }
+      }
+     ],
+     "suggestedTransactions": [
+      {
+       "gateway": "shopify_payments",
+       "kind": "SUGGESTED_REFUND",
+       "amountSet": {
+        "shopMoney": {
+         "amount": "40.0"
+        }
+       },
+       "parentTransaction": {
+        "id": "gid://shopify/OrderTransaction/1"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

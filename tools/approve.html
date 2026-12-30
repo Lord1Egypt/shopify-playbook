@@ -75,7 +75,7 @@ async function signRequest(code, privateKey, hours = 24, nowMs = Date.now()) {
 const $ = id => document.getElementById(id), show = (id, on) => { $(id).hidden = !on; };
 const KIND = {raise_budget: "زيادة ميزانية إعلان", activate_ad: "تشغيل إعلان", place_supplier_order: "شراء من المورد", refund: "رد فلوس لعميل", publish_product: "نشر منتج",
   change_price: "تغيير سعر", send_marketing_message: "إرسال رسالة تسويق", change_theme: "تغيير شكل المتجر", start_subscription: "اشتراك مدفوع"};
-const NAME = {from: "من (دولار في اليوم)", to: "إلى (دولار في اليوم)", product: "المنتج", countries: "بيظهر في", who: "مين هيشغله", worst_day: "ممكن يصرف في أسوأ يوم (دولار)", stop_after: "لو الطلبات قليلة بيقف عند أول فحص بعد (دولار)", title: "اسم المنتج", price: "السعر على الصفحة", planned_price: "السعر المتفق عليه",
+const NAME = {from: "من (دولار في اليوم)", to: "إلى (دولار في اليوم)", product: "المنتج", countries: "بيظهر في", who: "مين هيشغله", in_store_currency: "بعملة المتجر", worst_day: "ممكن يصرف في أسوأ يوم (دولار)", stop_after: "لو الطلبات قليلة بيقف عند أول فحص بعد (دولار)", title: "اسم المنتج", price: "السعر على الصفحة", planned_price: "السعر المتفق عليه",
   order: "رقم الطلب", amount: "المبلغ", period: "بيتكرر", recipients: "عدد المستلمين", price_each: "سعر الواحدة", old: "القديم", new: "الجديد"};
 let keys = null, code = "";
 const store = (mode, fn) => new Promise((ok, no) => {

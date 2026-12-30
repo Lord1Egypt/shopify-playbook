@@ -5,6 +5,25 @@ Remboursement partiel en gardant l'article : toujours à côté de la solution c
 Demande d'avis : même texte pour tous, 5 à 7 jours après la livraison (tactic.page.first-five-reviews), récompense jamais liée à la note.
 NOT IN FACTS: French rules on publishing online reviews and on consent for review emails (know-how, reviewer confirms).
 -->
+## being_prepared
+Objet : votre commande {{order_number}}
+Bonjour {{customer_name}},
+Votre commande {{order_number}} est en préparation et partira au plus tard le {{promised_date}}. Vous recevrez le numéro de suivi par e-mail dès son départ. Une modification ? Répondez-moi aujourd'hui, avant l'expédition.
+{{agent_name}}, {{store_name}}
+
+## on_the_way
+Objet : votre commande {{order_number}} est en route
+Bonjour {{customer_name}},
+Votre commande {{order_number}} est partie le {{ship_date}} avec {{courier_name}} et devrait arriver d'ici le {{expected_by}}. Pour la suivre : {{tracking_url}}
+Si elle n'est pas là à cette date, écrivez-moi et je relance le transporteur.
+{{agent_name}}, {{store_name}}
+
+## other_address
+Objet : votre message
+Bonjour,
+Je veux bien vous aider. Pour protéger les données de nos clients, je ne peux parler d'une commande qu'avec l'adresse qui a servi à la passer. Merci de nous réécrire depuis cette adresse, avec le numéro de commande.
+{{agent_name}}, {{store_name}}
+
 ## late_before_shipping
 Objet : votre commande {{order_number}} a du retard, à vous de choisir
 Bonjour {{customer_name}},

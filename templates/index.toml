@@ -467,12 +467,13 @@ id = "support.en"
 file = "support/en.md"
 language = "en"
 market = ["US", "GB", "AE"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "tracking_url", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = [
   "eu.consumer.legal_guarantee", "tiktok.suspension.complaints", "uk.consumer.refund_days", "uk.dmcc.fake_reviews",
@@ -488,12 +489,13 @@ id = "support.ar-eg"
 file = "support/ar-EG.md"
 language = "ar-EG"
 market = ["EG"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = ["eg.delivery.late.days", "eg.pdpl.marketing_consent", "eg.penalty.misleading_ads.max", "eg.refund.deadline.days", "eg.return.defect.days"]
 check_before_use = [
@@ -506,12 +508,13 @@ id = "support.ar-sa"
 file = "support/ar-SA.md"
 language = "ar-SA"
 market = ["SA", "AE"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = ["ae.return.window", "sa.ads.false_claims", "sa.delivery.late.days", "sa.pdpl.marketing_consent", "sa.return.days"]
 check_before_use = [
@@ -524,12 +527,13 @@ id = "support.tr"
 file = "support/tr.md"
 language = "tr"
 market = ["TR"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_code", "return_courier",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_code", "return_courier", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = ["tr.delivery.max_days", "tr.return.days", "tr.return.shipping.no_carrier"]
 check_before_use = [
@@ -542,12 +546,13 @@ id = "support.de"
 file = "support/de.md"
 language = "de"
 market = ["DE"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
 check_before_use = [
@@ -560,12 +565,13 @@ id = "support.fr"
 file = "support/fr.md"
 language = "fr"
 market = ["FR"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
 check_before_use = [
@@ -578,12 +584,13 @@ id = "support.nl"
 file = "support/nl.md"
 language = "nl"
 market = ["NL"]
-use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+use = "Support macros, filled by `ops answer`: being prepared, on its way, wrong sender, late, damaged, wrong item, refund, return, review request, public reply"
 placeholders = [
-  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
-  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
-  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
-  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "expected_by", "items", "last_scan",
+  "lost_date", "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date",
+  "refund_amount", "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline",
+  "return_address", "return_deadline", "review_incentive_line", "review_url", "ship_date", "store_name", "tracking_url",
+  "what_went_wrong",
 ]
 facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
 check_before_use = [
@@ -1335,6 +1342,8 @@ deposit_method = "Business payment method with the shop's name on it, never a pe
 deposit_reason = "True reason, e.g. custom item or an earlier order came back"
 last_scan = "Place, date, status"
 promised_date = "Date the buyer was given"
+ship_date = "Day the parcel left"
+expected_by = "Day the parcel should be there: the courier's estimate, else working days from the desk settings"
 new_date = "Date you can keep; ask the supplier for proof first"
 delay_reason = "One true sentence, no blame"
 reply_deadline = "Date to answer by"

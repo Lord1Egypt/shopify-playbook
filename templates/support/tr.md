@@ -5,6 +5,19 @@ Cayma [F:tr.return.days], iade kargosu [F:tr.return.shipping.no_carrier], en uzu
 Yorum isteği tüm alıcılara aynı metinle, teslimden 5-7 gün sonra (tactic.page.first-five-reviews). Hediye puana bağlanamaz.
 NOT IN FACTS: Türkiye yorum yönetmeliği ve ticari ileti onayı (İYS); kullanmadan önce kontrol edin (know-how).
 -->
+## being_prepared
+Merhaba {{customer_name}}, {{order_number}} numaralı siparişiniz hazırlanıyor ve en geç {{promised_date}} tarihinde kargoya veriliyor. Yola çıkınca takip numarasını hemen göndereceğiz. Değiştirmek istediğiniz bir şey varsa kargoya vermeden önce, bugün yazmanız yeterli.
+{{agent_name}}, {{store_name}}
+
+## on_the_way
+Merhaba {{customer_name}}, {{order_number}} numaralı siparişiniz {{ship_date}} tarihinde {{courier_name}} ile yola çıktı. En geç {{expected_by}} tarihinde elinizde olmasını bekliyoruz. Takip: {{tracking_url}}
+O güne kadar ulaşmazsa yazın, firmayla ben ilgileneyim.
+{{agent_name}}, {{store_name}}
+
+## other_address
+Merhaba, yardımcı olmak isterim. Müşterilerimizin bilgilerini korumak için bir sipariş hakkında yalnızca siparişin verildiği adresle yazışabiliyoruz. Bize o adresten, sipariş numaranızla birlikte tekrar yazar mısınız?
+{{agent_name}}, {{store_name}}
+
 ## late_before_shipping
 Merhaba {{customer_name}}, özür dileriz: {{order_number}} numaralı siparişi {{promised_date}} tarihine yetiştiremiyoruz. {{delay_reason}} Yeni tarih {{new_date}}.
 Uygunsa bu tarihle devam edelim. Uygun değilse siparişi iptal edip {{order_total}} tutarını eksiksiz iade edelim. {{reply_deadline}} tarihine kadar yanıt alamazsak iptal ve iadeyi biz başlatırız.

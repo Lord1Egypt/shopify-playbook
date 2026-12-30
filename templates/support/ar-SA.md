@@ -4,6 +4,19 @@
 رد جزء من المبلغ مع الاحتفاظ بالمنتج: يُعرض مع الحل الكامل وليس بدلا منه (tactic.returns.partial-refund-keep).
 طلب التقييم موحد لكل المشترين بعد 5 إلى 7 أيام (tactic.page.first-five-reviews)، والادعاء الكاذب ممنوع [F:sa.ads.false_claims]. يحتاج موافقة مسبقة [F:sa.pdpl.marketing_consent].
 -->
+## being_prepared
+مرحبا {{customer_name}}، طلبك رقم {{order_number}} قيد التجهيز ويطلع بحد أقصى {{promised_date}}. أول ما يتحرك يوصلك رقم التتبع. إذا تبغى تعدل شي، رد علينا اليوم قبل الشحن.
+معك {{agent_name}} من {{store_name}}.
+
+## on_the_way
+مرحبا {{customer_name}}، طلبك رقم {{order_number}} طلع يوم {{ship_date}} مع {{courier_name}}، والمتوقع يوصلك قبل {{expected_by}}. تقدر تتابعه هنا: {{tracking_url}}
+إذا ما وصل إلى هذا اليوم، راسلني وأتابع معهم.
+معك {{agent_name}} من {{store_name}}.
+
+## other_address
+مرحبا، يسعدني أساعدك. حفاظا على بيانات عملائنا، نتكلم عن الطلب فقط مع نفس الإيميل أو الرقم اللي تم الطلب منه. راسلنا منه مرة ثانية مع رقم الطلب.
+معك {{agent_name}} من {{store_name}}.
+
 ## late_before_shipping
 مرحبا {{customer_name}}، نعتذر منك: الطلب رقم {{order_number}} ما راح يلحق موعد {{promised_date}}. {{delay_reason}} الموعد الجديد {{new_date}}.
 إذا يناسبك نكمل، وإذا لا نلغيه ونرجع {{order_total}} كاملة. وإذا ما وصلنا ردك قبل {{reply_deadline}} نلغي الطلب ونرجع المبلغ تلقائيا.

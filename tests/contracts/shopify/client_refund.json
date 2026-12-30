@@ -1,0 +1,63 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "The idempotency key is required from API version 2026-07. The page's samples show a literal key; a variable in its place is standard GraphQL but not shown: try it on the dev store first. `kind: REFUND` is a documented value of OrderTransactionKind.",
+ "scopes": [
+  "write_orders (page says: orders access scope)"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($input: RefundInput!, $key: String!) { refundCreate(input: $input) @idempotent(key: $key) { refund { id totalRefundedSet { shopMoney { amount currencyCode } } } userErrors { field message } } }",
+   "variables": {
+    "input": {
+     "orderId": "gid://shopify/Order/4057210552342",
+     "note": "came broken",
+     "notify": true,
+     "refundLineItems": [
+      {
+       "lineItemId": "gid://shopify/LineItem/1",
+       "quantity": 1,
+       "restockType": "NO_RESTOCK"
+      }
+     ],
+     "transactions": [
+      {
+       "orderId": "gid://shopify/Order/4057210552342",
+       "parentId": "gid://shopify/OrderTransaction/1",
+       "gateway": "shopify_payments",
+       "kind": "REFUND",
+       "amount": "40.00"
+      }
+     ],
+     "shipping": {
+      "amount": "5.0"
+     }
+    },
+    "key": "1afa36e8-c27c-4ac7-8ca4-d8d49dac97ee"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "refundCreate": {
+    "refund": {
+     "id": "gid://shopify/Refund/2",
+     "totalRefundedSet": {
+      "shopMoney": {
+       "amount": "40.0",
+       "currencyCode": "EUR"
+      }
+     }
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

@@ -5,6 +5,25 @@ Teilerstattung mit Behalten der Ware immer nur neben der vollen Lösung anbieten
 Bewertungsanfrage: gleicher Text an alle, 5 bis 7 Tage nach Zustellung (tactic.page.first-five-reviews), Belohnung nie an Sterne knüpfen.
 NOT IN FACTS: in Germany a review request by email counts as advertising and normally needs consent (know-how, reviewer confirms).
 -->
+## being_prepared
+Betreff: Ihre Bestellung {{order_number}}
+Guten Tag {{customer_name}},
+Ihre Bestellung {{order_number}} wird gerade vorbereitet und geht spätestens am {{promised_date}} auf den Weg. Die Sendungsnummer bekommen Sie dann sofort per E-Mail. Möchten Sie noch etwas ändern? Dann antworten Sie bitte heute, vor dem Versand.
+{{agent_name}}, {{store_name}}
+
+## on_the_way
+Betreff: Ihre Bestellung {{order_number}} ist unterwegs
+Guten Tag {{customer_name}},
+Ihre Bestellung {{order_number}} ist seit dem {{ship_date}} mit {{courier_name}} unterwegs und sollte bis {{expected_by}} bei Ihnen sein. Hier sehen Sie den Stand: {{tracking_url}}
+Ist sie dann noch nicht da, schreiben Sie mir bitte, und ich kümmere mich darum.
+{{agent_name}}, {{store_name}}
+
+## other_address
+Betreff: Ihre Nachricht
+Guten Tag,
+ich helfe Ihnen gern weiter. Zum Schutz der Daten unserer Kunden kann ich über eine Bestellung nur mit der Adresse sprechen, mit der sie aufgegeben wurde. Bitte schreiben Sie uns noch einmal von dieser Adresse aus und nennen Sie die Bestellnummer.
+{{agent_name}}, {{store_name}}
+
 ## late_before_shipping
 Betreff: Ihre Bestellung {{order_number}} verzögert sich, bitte wählen Sie
 Guten Tag {{customer_name}},

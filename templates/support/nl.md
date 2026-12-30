@@ -5,6 +5,25 @@ Een deel terugbetalen en het artikel laten houden: altijd naast de volledige opl
 Reviewverzoek: dezelfde tekst aan iedereen, 5 tot 7 dagen na bezorging (tactic.page.first-five-reviews); een beloning hangt nooit af van het aantal sterren.
 NOT IN FACTS: whether a review request by email counts as advertising in the Netherlands and needs consent (know-how, reviewer confirms).
 -->
+## being_prepared
+Onderwerp: Je bestelling {{order_number}}
+Hallo {{customer_name}},
+We maken je bestelling {{order_number}} klaar en versturen die uiterlijk op {{promised_date}}. Zodra het pakket onderweg is, krijg je het volgnummer per mail. Wil je nog iets wijzigen? Antwoord dan vandaag, voordat we versturen.
+{{agent_name}}, {{store_name}}
+
+## on_the_way
+Onderwerp: Je bestelling {{order_number}} is onderweg
+Hallo {{customer_name}},
+Je bestelling {{order_number}} is sinds {{ship_date}} onderweg met {{courier_name}} en hoort er uiterlijk op {{expected_by}} te zijn. Hier kun je het pakket volgen: {{tracking_url}}
+Is het er dan nog niet, laat het me weten. Dan ga ik erachteraan.
+{{agent_name}}, {{store_name}}
+
+## other_address
+Onderwerp: Je bericht
+Hallo,
+Ik help je graag verder. Om de gegevens van onze klanten te beschermen, kan ik alleen over een bestelling praten met het adres waarmee die is geplaatst. Stuur je ons vanaf dat adres nog een bericht, met je bestelnummer?
+{{agent_name}}, {{store_name}}
+
 ## late_before_shipping
 Onderwerp: Je bestelling {{order_number}} is vertraagd, wat heeft je voorkeur?
 Hallo {{customer_name}},
