@@ -409,7 +409,7 @@ class LoopTest(unittest.TestCase):
         w.pause_ad = lambda i: None
         with tempfile.TemporaryDirectory() as tmp:
             text = loop.owner_text(loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock), {}, dry_run=False))
-        self.assertIn("by hand now", text)
+        self.assertIn("اعملها بإيدك دلوقتي", text)
         self.assertIn("أنا واقف", text)
         self.assertIn("4 إعلان لسه شغالين", text)        # stopped is not the same as nothing is spending
 

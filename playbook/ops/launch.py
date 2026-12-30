@@ -24,12 +24,12 @@ import unicodedata
 import urllib.parse
 from pathlib import Path
 
-from .. import ROOT
+from .. import ROOT, adtest
 from ..search import EU
 from .guard import Action, Guard, Refused
 from .live import ON_SALE
-from .loop import worst_day
-from .words import for_owner
+from .loop import MAX_TEST, worst_day
+from .words import PAUSE, best, for_owner
 
 STEPS = ("check", "draft", "publish", "ads", "start")
 BUTTONS = {"SHOP_NOW", "LEARN_MORE", "ORDER_NOW", "BUY_NOW", "GET_OFFER"}
@@ -163,6 +163,8 @@ class Launch:
         if not s:
             return [f"product.safety: sales to {', '.join(where)} need the maker, the EU responsible person, model and warnings on the page (F:eu.gpsr.listing_info). Copy the block from data/launch.example.toml"], []
         bad = [f"product.safety.{k} is missing" for k in self._safety_keys() if not str(s.get(k) or "").strip()]
+        if any(f"product.safety.{k} is missing" in bad for k in IN_EU):
+            bad.append("product.safety: the responsible person is who answers for the goods in the EU. The maker itself sits there: manufacturer_in_eu = true, and these three fields go")
         bad += [f"product.safety.{k}: an e-mail address, or the https address of a contact form" for k in (MAKER[2], IN_EU[2]) if k in self._safety_keys() and s.get(k) and not re.search(r"\S@\S+\.\w|^https://", str(s[k]))]
         if not lang:
             bad.append('product.language: the language the page is written in, like "de"')
@@ -474,8 +476,8 @@ class Launch:
             page = shop.page(gid, where)
             return page["status"] == "ACTIVE" and page["publishedOnPublication"] is True
         guard.execute(Action("publish_product", f"product:{self.made['product']}", {"title": now["title"], "price": prices}, 0,
-                             for_owner(self.lang, f"يتعرض للبيع في المتجر، إطلاق {self.id}", f"goes on sale in the web shop, launch {self.id}"),
-                             for_owner(self.lang, "يرجع مسودة في أي وقت", "back to draft: allowed at any time")), do, shown, dry_run=False)
+                             for_owner(self.lang, ar=f"يتعرض للبيع في المتجر، إطلاق {self.id}", en=f"goes on sale in the web shop, launch {self.id}", de=f"kommt im Shop in den Verkauf, Start {self.id}", tr=f"mağazada satışa açılıyor, lansman {self.id}"),
+                             for_owner(self.lang, ar="يرجع مسودة في أي وقت", en="back to draft: allowed at any time", de="Jederzeit wieder aus dem Verkauf nehmen, dafür ist keine Freigabe nötig", tr="İstendiğinde onaysız taslağa döner")), do, shown, dry_run=False)
         return "on sale. Open the page logged out on a phone and place one test order before any ad (rb.open-store)"
 
     # --- ads
@@ -599,6 +601,11 @@ class Launch:
         as_signed()
         if on(meta.read(s)):
             return "it runs already"
+        until = MAX_TEST * be
+        judged = adtest.decide(spent, orders, be, float(mine["median_cpa"]))["decision"] if spent >= be else "keep testing"
+        if orders < 10 and (judged == "kill" or (judged != "scale" and spent >= until)):       # the daily loop's own rule: signed or not, it would pause this ad again tomorrow
+            raise Refused(f"this test is over by the rule: {orders} orders for {spent:.2f} USD, break-even {be:.2f} an order" + (f", the end was {until:.2f} USD" if spent >= until else "")
+                          + ". The next daily run would switch it off again after another day of spend. Drop the product (rb.kill), or launch a changed offer: a new file with an id, a title and a store_url of its own")
         caps, factor = guard.policy["caps_usd"], guard.policy["platform"]["overspend_factor"]
         if worst_day(live, guard.policy) + usd * factor > caps["ads_per_day"]:
             room = math.floor((caps["ads_per_day"] - worst_day(live, guard.policy)) / factor * 100) / 100
@@ -607,9 +614,13 @@ class Launch:
                           + (f". Or start smaller: {room:.2f} a day fits. Set it as ads.daily_usd in the file and as the ad set's budget in Ads Manager, both the same" if room >= 1 else ""))
         if dry_run:
             return f"would ask the owner to sign: on at {usd:.2f} USD a day in {', '.join(self.a['countries'])}" + (f", after {spent:.2f} USD spent and {orders} orders so far" if spent else "")
-        until = TESTS[2] * be
-        why = (for_owner(self.lang, f"أول اختبار لـ {self.id}: متخطط له حوالي {TESTS[1] * be:.0f} دولار، ولو الطلبات قليلة الفحص اليومي بيوقفه بعد ما يعدي {until:.0f}. لو كسب بيكمّل", f"first test of {self.id}: about {TESTS[1] * be:.0f} USD planned, off at the first daily check after {until:.0f} when orders stay away, runs on when it pays") if not spent else
-               for_owner(self.lang, f"تشغيل تاني لـ {self.id}: اتصرف عليه {spent:.2f} دولار وجاب {orders} طلب", f"{self.id} again: {spent:.2f} USD spent so far, {orders} orders"))
+        plan = TESTS[1] * be
+        why = (for_owner(self.lang, ar=f"أول اختبار لـ {self.id}: متخطط له حوالي {plan:.0f} دولار، ولو الطلبات قليلة الفحص اليومي بيوقفه بعد ما يعدي {until:.0f}. لو كسب بيكمّل",
+                         en=f"first test of {self.id}: about {plan:.0f} USD planned, off at the first daily check after {until:.0f} when orders stay away, runs on when it pays",
+                         de=f"erster Test von {self.id}: geplant sind etwa {plan:.0f} USD. Bleiben Bestellungen aus, endet er bei der ersten täglichen Prüfung nach {until:.0f} USD. Lohnt er sich, läuft er weiter",
+                         tr=f"{self.id} için ilk test: yaklaşık {plan:.0f} USD planlandı. Sipariş gelmezse {until:.0f} USD sonrasındaki ilk günlük kontrolde kapanır, kazandırırsa devam eder") if not spent else
+               for_owner(self.lang, ar=f"تشغيل تاني لـ {self.id}: اتصرف عليه {spent:.2f} دولار وجاب {orders} طلب", en=f"{self.id} again: {spent:.2f} USD spent so far, {orders} orders",
+                         de=f"{self.id} läuft wieder an: bisher {spent:.2f} USD ausgegeben, {best(orders)}", tr=f"{self.id} yeniden açılıyor: şimdiye kadar {spent:.2f} USD harcandı, {orders} sipariş geldi"))
 
         def do(_):
             for i in self.made["ads"]:
@@ -622,6 +633,6 @@ class Launch:
                     return
             meta.set_status(s, "PAUSED")
             raise RuntimeError("Meta did not show the ad set as running, so it was paused again")
-        guard.execute(Action("activate_ad", f"ad:{s}", {"from": 0.0, "to": usd, "worst_day": round(usd * factor, 2), "stop_after": round(until, 2), "product": now["title"], "countries": ", ".join(self.a["countries"])}, usd, why,
-                             for_owner(self.lang, "يتوقف في أي وقت من غير موافقة", "pause: allowed at any time")), do, lambda: on(meta.read(s)), live, dry_run=False, current=as_signed)
+        guard.execute(Action("activate_ad", f"ad:{s}", {"from": 0.0, "to": usd, "worst_day": round(usd * factor, 2), **({"stop_after": round(until, 2)} if spent < until else {}), "product": now["title"], "countries": ", ".join(self.a["countries"])}, usd, why,
+                             for_owner(self.lang, **PAUSE)), do, lambda: on(meta.read(s)), live, dry_run=False, current=as_signed)
         return f"on at {usd:.2f} USD a day. Meta reviews the ads first. From tomorrow `ops live write` judges it every day: do not touch it before {be:.0f} USD are spent"

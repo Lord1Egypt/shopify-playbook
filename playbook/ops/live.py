@@ -23,6 +23,8 @@ Limits, all on purpose loud rather than silent:
 - without the read_all_orders scope Shopify returns 60 days (F:shopify.api.orders.window_days): then results cover the last 58 days only, and the report says so.
 - the result counts one break-even CPA per order. Orders with several items earn more than that: the total errs on the low side.
   Refunds and returns above the planned share cost the contribution and the goods. An order cancelled after it went to the supplier costs the goods.
+  An order whose money went back in full before it left is no sale at all: no income, no lost goods, nothing to hand over.
+- a full refund counts for no ad, except inside the planned share of the orders that were kept: the test order before an ad starts is always refunded.
 - `costs` (state/costs.csv) holds what break-even does not know: samples, apps, wages, content, stock written off. Goods sold, delivery and the
   planned share of refused parcels are inside breakeven_cpa already: writing them there too counts them twice.
 - ads on other platforms come by API (TikTok, Google) or from state/other_ads.csv. They count in caps, result and cost per order, and each platform and
@@ -36,6 +38,7 @@ Limits, all on purpose loud rather than silent:
 from __future__ import annotations
 
 import datetime as dt
+import math
 import re
 
 from .loop import Ad, Product, Snapshot
@@ -86,6 +89,9 @@ def pause_reachable(meta, *others) -> tuple[list[str], list[str]]:
     return done, failed
 
 
+HELD_FOR = 2        # days: a hand-off older than this no longer explains why an order waits
+
+
 def work_days_between(a: dt.date, b: dt.date) -> int:
     return sum((a + dt.timedelta(days=n)).weekday() < 5 for n in range(1, (b - a).days + 1))
 
@@ -93,9 +99,12 @@ def work_days_between(a: dt.date, b: dt.date) -> int:
 class LiveWorld:
     def __init__(self, shop: Shopify, meta: Meta, economics: dict, processed: set[str], started: str, fx_to_usd: float | None = None,
                  costs: list[tuple[dt.date, float]] = (), all_orders_scope: bool = False, manual: dict | None = None,
-                 other_ads: list[tuple] | None = None, platforms: list[tuple] = (), store: dict | None = None, clock=lambda: dt.datetime.now(dt.timezone.utc)):
-        """platforms: (client, USD for one unit of its currency) of every other ad platform read by API."""
+                 other_ads: list[tuple] | None = None, platforms: list[tuple] = (), store: dict | None = None, clock=lambda: dt.datetime.now(dt.timezone.utc), waits: set[str] = frozenset()):
+        """platforms: (client, USD for one unit of its currency) of every other ad platform read by API.
+        waits: orders that `ops handoff` has in a fresh file or holds for a named reason, by long id or by name: nobody forgot them."""
         self.shop, self.meta, self.eco, self.started = shop, meta, economics, started
+        self.waits, self.tagged, self.there, self.seen_there = set(waits), {}, {}, set()
+        self.titles: dict[str, str] = {}
         self.processed = {x if x.startswith("gid://") or not x.isdigit() else f"gid://shopify/Order/{x}" for x in processed}      # digits or whole id
         self.info = meta.account_info()
         if fx_to_usd is None and self.info["currency"] != "USD":
@@ -173,7 +182,7 @@ class LiveWorld:
         remarks: list[str] = []
         unpaid = nobody = cancelled = 0
         lost_goods: dict[str, float] = {}
-        cheap, missing = [], {}
+        cheap, missing, stop_there = [], {}, []
         for i, o in seen.items():
             pids = {p["id"].rsplit("/", 1)[1] for li in o["lineItems"]["nodes"] if (p := (li.get("variant") or {}).get("product") or li.get("product"))}
             if (o["lineItems"].get("pageInfo") or {}).get("hasNextPage"):
@@ -193,6 +202,11 @@ class LiveWorld:
             total = float((o.get("originalTotalPriceSet") or o["currentTotalPriceSet"])["shopMoney"]["amount"])
             gone = max(float(o["totalRefundedSet"]["shopMoney"]["amount"]), total - float(o["currentTotalPriceSet"]["shopMoney"]["amount"]))      # goods returned with no money back yet count too
             back[i] = min(max(gone / total, 0.0), 1.0) if total > 0 else 1.0
+            if 0 < total <= float(o["totalRefundedSet"]["shopMoney"]["amount"]) and o.get("displayFulfillmentStatus") == "UNFULFILLED":
+                if i not in self.processed:     # never left and never paid for: as if it had not been there
+                    continue
+                if (today - when[i]).days <= 30:
+                    stop_there.append(str(o.get("name") or i))
             nobody += not known
             # Paid far under the approved price: every unit sold like that loses the missing part. Price and shipping are in the store's currency, so the
             # share that is missing is put on what the full price had to cover: goods, delivery and break-even. That errs on the low side.
@@ -209,6 +223,8 @@ class LiveWorld:
         slow = sorted((when[i], str(seen[i].get("name") or i)) for i in alive if i in self.processed and seen[i].get("displayFulfillmentStatus") == "UNFULFILLED" and back.get(i, 0) < 1 and work_days_between(when[i], today) > wait)
         if slow:
             problems.append(f"{len(slow)} orders went to the supplier and have no parcel number after more than {wait} working days (oldest {slow[0][0]}: {', '.join(n for _, n in slow[:8])}): ask the supplier today, then write to the buyers")
+        if stop_there:
+            remarks.append(f"money went back for {', '.join(stop_there[:8])} and the supplier still has the order: cancel it there in writing. They confirm: take its id out of state/processed.txt. It has left already: ask the buyer to refuse the parcel or to send it back")
         if unpaid:
             problems.append(f"{unpaid} orders are not paid and not counted as sales. If the store sells cash on delivery, say so in state/products.toml: [store] cash_on_delivery = true")
         if open_cheap := [n for n in cheap if n]:
@@ -250,15 +266,21 @@ class LiveWorld:
             rows = [(p, x) for d, p, x, _, n in others if (days is None or 0 <= (today - d).days < days) and not (own_count and n is not None)]
             if pid is None:
                 return sum(x for _, x in rows)
-            loose, n = sum(x for p, x in rows if not p), sum(count(p, days) for p in self.eco)
-            return sum(x for p, x in rows if p == pid) + (loose * count(pid, days) / n if n else 0.0)
+            loose, n = sum(x for p, x in rows if not p), sum(sold(p, days) for p in self.eco)
+            return sum(x for p, x in rows if p == pid) + (loose * sold(pid, days) / n if n else 0.0)
 
         def count(pid: str, days: float | None = None) -> int:
             return len([i for i in by_product.get(pid, ()) if days is None or (today - when[i]).days < days])
 
+        def sold(pid: str, days: float | None = None) -> int:
+            """Orders an ad may be judged by. Break-even allows for the planned share of returns, so that many full refunds still count, and no more."""
+            kept = sum(back.get(i, 0) < 1 for i in by_product.get(pid, ()) if days is None or (today - when[i]).days < days)
+            plan = min(max(float(self.eco[pid].get("planned_refunds", 0.05)), 0.0), 0.9) if pid in self.eco else 0.0
+            return min(count(pid, days), kept + math.floor(kept * plan / (1 - plan) + 1e-9))
+
         def unclaimed(pid: str, days: int | None = None) -> float:
             """Orders that no platform row has claimed with its own count: these are shared by spend."""
-            return max(count(pid, days) - sum(n for d, p, _, _, n in others if p == pid and n is not None and (days is None or (today - d).days < days)), 0)
+            return max(sold(pid, days) - sum(n for d, p, _, _, n in others if p == pid and n is not None and (days is None or (today - d).days < days)), 0)
 
         ads, sets = [], self.meta.adsets()
         for s in sets:
@@ -277,7 +299,8 @@ class LiveWorld:
             ads.append(Ad(i, pid, active, self._usd(s.get("daily_budget") or 0), spend["today"].get(i, 0), spend["yesterday"].get(i, 0),
                           spend["last_7d"].get(i, 0), round(unclaimed(pid, 7) * share("last_7d")), spend["maximum"].get(i, 0), round(unclaimed(pid) * share("maximum")),
                           budget_known=bool(s.get("daily_budget"))))
-        self.tagged, seen_there, there = {}, set(), {}     # there: (platform, product) -> what its running rows may spend a day in USD, None = not visible
+        self.tagged, self.seen_there, self.there = {}, set(), {}
+        seen_there, there = self.seen_there, self.there     # there: (platform, product) -> what its running rows may spend a day in USD, None = not visible
         for client, fx in self.platforms:        # what can be paused there one by one: the name carries the product, and nothing else spends on it
             try:
                 rows = client.running()
@@ -329,7 +352,7 @@ class LiveWorld:
                     problems.append(f"product {pid} is not in the store any more and still has ads")
                 products.append(Product(pid, float(e.get("approved_price", 0)), e["landed_cost"], e["breakeven_cpa"], e["median_cpa"], 0, 0, False, len(recent)))
                 continue
-            names[f"product:{pid}"] = names[pid] = p.get("title") or pid
+            names[f"product:{pid}"] = names[pid] = self.titles[pid] = p.get("title") or pid
             names |= {f"ad:{a.id}": f"{a.id.split(':')[1]}: {names[pid]}" for a in ads if a.product == pid and a.id.startswith("other:")}
             v = p["variants"]["nodes"]
             if (p["variants"].get("pageInfo") or {}).get("hasNextPage"):
@@ -352,10 +375,12 @@ class LiveWorld:
                         - counted_month - sum(c for d, c in self.costs if d >= max(month, began)))
         till = self._processor(today, seen, when)
         money_at_risk = till.pop("disputed_usd", 0.0)
-        return Snapshot(now, ads, products, len(alive), len(self.processed & set(alive)), month_spend, result, **{**till, **self.manual},
+        # an order of today or of the last working day is new, one that hand-off holds or has in its file is known: only the rest was forgotten
+        fine = self.processed | {i for i in alive if work_days_between(when[i], today) <= 1 or self.waits & {i.rsplit("/", 1)[-1], str(seen[i].get("name"))}}
+        return Snapshot(now, ads, products, len(alive), len(fine & set(alive)), month_spend, result, **{**till, **self.manual},
                         net_result_month=result_month, spend_today=sum(spend["today"].values()) + day_of(today),
                         spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems, names=names, disputed_usd=money_at_risk,
-                        remarks=remarks + [f"costs of {early:.2f} USD from before {began} are in state/costs.csv and not in the result"] if early else [])
+                        remarks=remarks + ([f"costs of {early:.2f} USD from before {began} are in state/costs.csv and not in the result"] if early else []))
 
     def _processor(self, today: dt.date, seen: dict, when: dict) -> dict:
         """Disputes and payouts from Shopify Payments, when the store uses it and the scopes are there. Nothing = unknown, and the trips stay off."""
@@ -375,6 +400,8 @@ class LiveWorld:
             client, rows = self.tagged[ad_id]
             client.pause(rows)      # reads back by itself and raises when something is left
             del self.tagged[ad_id]
+            _, platform, pid = ad_id.split(":", 2)
+            self.there.pop((platform, pid), None)
             return
         self.meta.set_status(ad_id, "PAUSED")
 
@@ -386,7 +413,11 @@ class LiveWorld:
 
     def pause_elsewhere(self) -> tuple[list[str], list[str]]:
         """Stop everything means every platform this code can reach."""
-        return pause_reachable(None, *(c for c, _ in self.platforms))
+        done, failed = pause_reachable(None, *(c for c, _ in self.platforms))
+        off = {c.name.lower() for c, _ in self.platforms if not any(x.startswith(c.name) for x in failed)}
+        self.there = {k: v for k, v in self.there.items() if k[0] not in off}
+        self.tagged = {k: v for k, v in self.tagged.items() if k.split(":")[1] not in off}
+        return done, failed
 
     def emergency(self) -> tuple[list[str], list[str]]:
         return pause_reachable(self.meta, *(c for c, _ in self.platforms))

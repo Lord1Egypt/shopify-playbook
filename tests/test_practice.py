@@ -99,53 +99,165 @@ class Weeks(unittest.TestCase):
         self.assertFalse(self.world().w["ads"]["170001"]["active"], out)        # TikTok's budget cannot be read back the same day: off
         self.assertNotIn("everything", out.lower().split("ads running")[0])
 
+    END = ("--stop-after", "20", "--until", "2027-01-30")
+
+    def sign(self, out):
+        return self.ops("accept", self.world().owner_signs(out.split("page: ")[1].split()[0]))
+
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_an_ad_a_person_switches_on_is_signed_too(self):
         self.new()
         self.world().hand("190001")
-        out = self.ops("by-hand", "google: NL shopping,3", "first test of the bench")
-        code = out.split("page: ")[1].split()[0]
-        self.assertIn("approved once", self.ops("accept", self.world().owner_signs(code)))
-        self.assertIn("switch it on in the platform's app at exactly 3.00", self.ops("by-hand", "google: NL shopping,3", "first test of the bench"))
+        line = ("by-hand", "google: NL shopping,3", "first test of the bench")
+        for some in ((), self.END[:2], self.END[2:]):
+            with self.assertRaisesRegex(SystemExit, "needs an end that the owner signs"):
+                self.ops(*line, *some)
+        old = self.ops(*line, "--stop-after", "50", "--until", "2027-01-30")
+        new = self.ops(*line, *self.END)
+        waits = self.ops("live", "dry")
+        self.assertEqual(waits.count("google: NL shopping"), 1)          # one open request an ad, and its line names the end
+        self.assertIn("20.00 USD in all, last day 2027-01-30", waits)
+        with self.assertRaisesRegex(SystemExit, "a newer request replaced"):
+            self.sign(old)
+        self.assertIn("approved once", self.sign(new))
+        self.assertIn("switch it on in the platform's app at exactly 3.00 USD a day = 2.56 EUR", self.ops(*line, *self.END))
         with self.assertRaisesRegex(SystemExit, "cap is 20"):
-            self.ops("by-hand", "google: NL shopping,8", "too much")
+            self.ops("by-hand", "google: NL shopping,8", "too much", *self.END)
+
+    def started_by_hand(self, name, *end, lang="en"):
+        self.new(lang=lang)
+        self.world().hand("190001")
+        line = ("by-hand", f"google: {name},3", "first test", *end)
+        self.sign(self.ops(*line))
+        self.ops(*line)
+        self.world().hand("190001=3")
+        self.world().hand("190001=on")
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_the_signed_end_of_an_ad_a_person_switched_on(self):
-        """--stop-after and --until are signed with the ad, and the daily message says when one is reached while money still goes out."""
-        self.new(lang="ar-EG")
-        self.world().hand("190001")
-        line = ("by-hand", "google: NL shopping,3", "first test", "--stop-after", "5", "--until", "2027-01-20")
-        out = self.ops(*line)
-        code = out.split("page: ")[1].split()[0]
-        signed = json.loads(unb64(code[5:]))
-        self.assertEqual((signed["params"]["most_total"], signed["params"]["until"], signed["params"]["worst_day"]), (5.0, "2027-01-20", 6.0))
-        self.ops("accept", self.world().owner_signs(code))
-        self.assertIn("tells the owner when the signed end is reached", self.ops(*line))
+        """--stop-after and --until are signed with the ad. It is said before, and at the end the code pauses the campaign that carries the product's tag."""
+        self.started_by_hand("Practice product 5", "--stop-after", "7", "--until", "2027-01-20", lang="ar-EG")
         self.assertNotIn("وقّعت عليها", self.ops("live", "write"))
-        self.world().hand("190001=3")
-        self.world().hand("190001=on")
-        self.world().next(2)
-        for mode in ("dry", "write"):
-            said = self.ops("live", mode)
-            self.assertIn("NL shopping: وصل للنهاية اللي وقّعت عليها", said)
-            self.assertNotIn("مفيش حاجة محتاجة منك", said)
-        self.assertIn("signed end 5.00 USD; last day 2027-01-20", self.ops("by-hand"))
-        self.world().hand("190001")
-        self.world().next(2)
-        self.assertNotIn("وقّعت عليها", self.ops("live", "write"))      # off: nothing to say any more
-        for more, why in ((("--stop-after", "2"), "at least one day"), (("--until", "2026-12-31"), "last day it may run"), (("--until", "20 Feb"), "last day it may run")):
+        self.world().next(2)                                             # about 6 of 7
+        said = self.ops("live", "write")
+        self.assertIn("Practice product 5: قرب يخلص", said)
+        self.assertTrue(self.world().w["ads"]["190001"]["active"])
+        self.world().next()
+        self.assertIn("وصل للنهاية اللي وقّعت عليها", self.ops("live", "dry"))
+        self.assertTrue(self.world().w["ads"]["190001"]["active"])       # a dry run looks
+        said = self.ops("live", "write")
+        self.assertIn("وصل للنهاية اللي وقّعت عليها", said)
+        self.assertFalse(self.world().w["ads"]["190001"]["active"])
+        self.assertIn("signed end 7.00 USD; last day 2027-01-20", self.ops("by-hand"))
+        self.world().next()
+        self.assertNotIn("وقّعت عليها", self.ops("live", "write"))      # off: yesterday's money is no reason to say it again
+        for more, why in ((("--stop-after", "2", "--until", "2027-02-01"), "at least one day"), (("--stop-after", "9", "--until", "2026-12-31"), "last day it may run"), (("--stop-after", "9", "--until", "20 Feb"), "last day it may run")):
             with self.assertRaisesRegex(SystemExit, why):
                 self.ops("by-hand", "google: x,3", "w", *more)
-        with self.assertRaisesRegex(SystemExit, "nothing here reads what `meta` spends"):
-            self.ops("by-hand", "meta: x,3", "w", "--stop-after", "50")
+        with self.assertRaisesRegex(SystemExit, "nothing here reads what `bing` spends"):
+            self.ops("by-hand", "bing: x,3", "w", *self.END)
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_the_last_day_and_a_campaign_without_a_tag(self):
+        self.started_by_hand("Practice product 5", "--stop-after", "90", "--until", "2027-01-13")
+        self.world().next()
+        self.assertIn("it ends soon (", self.ops("live", "write"))       # the day before
+        self.world().next()
+        self.assertIn("last day 2027-01-13", self.ops("live", "write"))  # the evening of the last day: the next run is a day away
+        self.assertFalse(self.world().w["ads"]["190001"]["active"])
+        self.started_by_hand("NL shopping", "--stop-after", "5", "--until", "2027-01-20")
+        p = self.world()
+        p.w["ads"]["190001"]["name"] = "NL shopping"                     # no tag: nobody may guess
+        p.next(2)
+        self.assertIn("Switch it off in its app now", self.ops("live", "write"))
+        self.assertTrue(self.world().w["ads"]["190001"]["active"])
+        self.world().hand("190001")
+        self.assertNotIn("Switch it off in its app now", self.ops("live", "write"))      # the platform says it is off
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_dry_writes_nothing_or_is_refused(self):
+        self.new()
+        self.shop("buy", "8000000001")
+        self.ops("handoff")
+        before = {f: f.read_bytes() for f in self.p.dir.rglob("*") if f.is_file()}
+        f = next((self.p.dir / "handoff").glob("2*.csv"))
+        self.assertIn("1 orders would be noted", self.ops("handed", str(f), "--dry"))
+        self.assertIn("costs 49.00 already", self.ops("price", "8000000001", "--dry"))
+        self.assertIn("on sale already", self.ops("publish", "8000000001", "--dry"))
+        self.assertIn("would take Practice product 1 off sale", self.ops("unpublish", "8000000001", "--dry"))
+        for words in (("stop", "x"), ("pause-all",), ("live", "write"), ("day", "write"), ("mandate", "raise_budget,5,20,7"), ("restart",), ("accept", "x"), ("resolve", "x,happened"), ("answer", "0001,a@b.co", "being_prepared", "--sent")):
+            with self.assertRaisesRegex(SystemExit, "nothing was done"):
+                self.ops(*words, "--dry")
+        after = {f: f.read_bytes() for f in self.p.dir.rglob("*") if f.is_file()}
+        self.assertEqual({k for k in after if after[k] != before.get(k)}, set())
+        # a signature that is open stays open
+        self.assertIn("is off sale", self.ops("unpublish", "8000000001"))
+        self.sign(self.ops("publish", "8000000001"))
+        self.assertIn("would ask the owner", self.ops("publish", "8000000001", "--dry"))
+        self.assertEqual(self.world().w["products"]["8000000001"]["status"], "DRAFT")
+        self.assertIn("is on sale again", self.ops("publish", "8000000001"))
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_a_refunded_test_order_is_no_sale(self):
+        """rb.launch step 4 orders it, so it must not carry an ad, cost goods that never left or stay on the list."""
+        self.new()
+        self.world().next()
+        look = lambda: json.loads(self.ops("live", "read").partition("\n")[2])       # noqa: E731
+        base = look()
+        self.shop("buy", "8000000001")
+        i = self.world().w["orders"][-1]["id"]
+        with_it = look()
+        self.assertEqual(with_it["store_orders"], base["store_orders"] + 1)
+        self.sign(self.ops("refund", f"{i},all", "test order"))
+        self.ops("refund", f"{i},all", "test order")
+        now = look()
+        self.assertEqual((now["store_orders"], now["net_result"]), (base["store_orders"], base["net_result"]))
+        self.assertEqual([a["orders_total"] for a in now["ads"]], [a["orders_total"] for a in base["ads"]])
+        self.assertIn("nothing to do, it never leaves", self.ops("handoff", "--dry"))
+        # the same order handed over first: it costs the goods, and still counts for no ad
+        self.new()
+        self.shop("buy", "8000000001")
+        self.shop("ship", None)
+        i = self.world().w["orders"][-1]["id"]
+        out = self.ops("refund", f"{i},all", "test order")
+        self.assertIn("FIRST: the supplier has this order", out)
+        self.assertIn("(the supplier has the order: it has to be cancelled there first)", json.loads(unb64(out.split("page: ")[1].split()[0][5:]))["reason"])
+        self.sign(out)
+        self.assertIn("cancel it there in writing", self.ops("refund", f"{i},all", "test order"))
+        self.world().next()
+        got = look()
+        self.assertEqual([a["orders_total"] for a in got["ads"] if a["product"] == "8000000001"], [sum(o["product"] == "8000000001" and not o["refunded"] for o in self.world().w["orders"])])
+        self.assertIn("(note) money went back for #0001 and the supplier still has the order", self.ops("live", "write"))
+        (self.p.dir / "processed.txt").write_text("", encoding="utf-8")           # they confirmed the cancellation
+        self.assertNotIn("supplier still has", self.ops("live", "write"))
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_new_and_held_orders_hold_back_no_raise(self):
+        self.new(11)
+        for _ in range(12):
+            p = self.world()
+            p.w["cpa"] = {k: 4.0 for k in p.w["cpa"]}
+            p.next()
+            out = self.ops("day", "write")
+            for f in (self.p.dir / "handoff").glob("2*.csv"):
+                self.ops("handed", str(f))
+            self.world().ship(all_=False)       # only for the parcel numbers of the older ones
+            self.assertNotIn("never processed", out)
+            self.assertFalse("Nothing needs you today" in out and "pay the supplier" in out)
+        self.assertIn("raise_budget", self.ops("requests"))
+        self.assertIn("look first", self.ops("handoff", "--dry"))        # some are held, with a reason
+        self.world().next(1)
+        for _ in range(3):       # nobody hands over for days: that is said
+            self.world().next(1)
+            out = self.ops("live", "write")
+        self.assertIn("never processed", out)
 
     def test_by_hand_without_a_shopify_store(self):
         """A shop on another platform: the spend file is all there is, and the caps hold on it."""
         os.environ.pop("PRACTICE")
         for k in [k for k in os.environ if k.startswith(("SHOPIFY_", "META_", "OTHER_", "OWNER_", "PLATFORM_"))]:
             del os.environ[k]
-        line = ("by-hand", "google: NL shopping,3", "first test", "--stop-after", "80")
+        line = ("by-hand", "google: NL shopping,3", "first test", "--stop-after", "80", "--until", (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=20)).isoformat())
         with self.assertRaisesRegex(SystemExit, "no store is loaded here"):
             self.ops(*line)
         day = lambda n: (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=n)).isoformat()        # noqa: E731
@@ -166,10 +278,10 @@ class Weeks(unittest.TestCase):
                               ((f"{day(40)},310.0,,google,", f"{day(1)},0,,google,"), "total loss limit"), ((f"{day(1)},0,,google,", f"{day(1)},9.0,,bing,"), "cap is 20")):
                 spent(*rows)
                 with self.assertRaisesRegex(SystemExit, why):
-                    self.ops("by-hand", "google: second,3", "w")
+                    self.ops("by-hand", "google: second,3", "w", *line[3:])
             (self.state / "products.toml").write_text("[product.7]\nbreakeven_cpa = 40.0\n", encoding="utf-8")
             spent(f"{day(40)},310.0,7,google,10", f"{day(1)},0,,google,")       # ten orders at 40 carry the 310
-            self.assertIn("waits for the owner", self.ops("by-hand", "bing: second,3", "w"))
+            self.assertIn("waits for the owner", self.ops("by-hand", "bing: second,3", "w", *line[3:]))
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_a_test_order_and_the_language_of_the_rehearsal(self):

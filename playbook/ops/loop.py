@@ -13,7 +13,7 @@ from typing import Protocol
 
 from .. import adtest
 from .guard import Action, Guard, Refused
-from .words import WORDS, say
+from .words import WORDS, comma, count, say
 
 
 @dataclass
@@ -55,7 +55,7 @@ class Snapshot:
     ads: list[Ad]
     products: list[Product]
     store_orders: int           # orders the store shows since the start
-    processed_orders: int       # orders the agent has handled
+    processed_orders: int       # orders the agent has handled, or that are too new or held for a named reason
     spend_month: float
     net_result: float           # contribution so far minus ad spend and recorded costs
     prepaid_orders_30d: int = 0
@@ -93,7 +93,9 @@ class Report:
     paid_back: list[tuple] = field(default_factory=list)       # (order, sum) refunded since the last run
     dry_run: bool = False
     running: int = 0        # ads that may still spend after this pass
-    running_usd: float = 0.0
+    running_usd: float = 0.0        # what they may cost on their worst day, not the budgets
+    lift: bool = False      # the owner lifts a stop by a code on the phone
+    ahead: list[str] = field(default_factory=list)      # in the owner's language already: what ends soon
     numbers: dict = field(default_factory=dict)     # what `ops total` adds up over several stores
     names: dict = field(default_factory=dict)
     restock: list[dict] = field(default_factory=list)    # ads paused because the goods ran out: nothing starts them again by itself
@@ -266,7 +268,8 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
             guard._log_safe("run", spend_today=rep.numbers.get("spend_today"), net_result_total=rep.numbers.get("net_result_total"), trips=len(rep.trips), asks=len(rep.asks) + len(rep.waiting), done=len(rep.done) + len(rep.approved))
         on = [ad for ad in s.ads if ad.active or ad.id in unpaused]
         rep.numbers["budgets"] = {ad.id: ad.daily_budget for ad in s.ads}
-        rep.running, rep.running_usd = len(on), sum(ad.daily_budget for ad in on)
+        rep.running, rep.lift = len(on), bool(guard.public)
+        rep.running_usd = worst_day({"ads_daily_budget_total": sum(ad.daily_budget for ad in on), "ads_google_budget": sum(ad.daily_budget for ad in on if ad.id.startswith("other:google:"))}, guard.policy)
         return rep
 
     def by_hand(ad: Ad, verb: str, why: str):
@@ -348,6 +351,7 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         s.problems.append(f"{s.store_orders - s.processed_orders} orders in the store were never processed: backfill before anything else")
     if s.payout_days_late >= trips["payout_late_days"]:
         s.problems.append(f"payout {s.payout_days_late} business days late: no budget increases until it lands")
+        rep.notes.append("payout late: `rb.payout-hold`")
     rep.numbers["stop_causes"] = [x for x in stop_all if "PAUSE ALL" not in x] + [f"price of {p.id} is {p.price:.2f} but the approved price is {prices[p.id]:.2f} (off sale since)" for p in s.products
                                   if not p.active and prices.get(p.id) and abs(p.price / prices[p.id] - 1) * 100 > trips["price_change_pct"]]
     if stop_all:
@@ -466,12 +470,11 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
 
 
 def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = None, currency: tuple[str, float] | None = None) -> str:
-    """The daily message: how the store stands, trouble, stop state, decisions, what was done. Arabic comes ready to send; in the other languages the
-    reasons stay English: translate them. names: {"ad:123": "travel mat, UAE"}, on top of what the platforms call things. currency: ("SAR", 3.75), units per USD."""
+    """The daily message: how the store stands, trouble, stop state, decisions, what was done. Ready to send in the languages of words.py. names: {"ad:123": "travel mat, UAE"}, on top of what the platforms call things. currency: ("SAR", 3.75), units per USD."""
     w, names, x = WORDS.get(lang) or WORDS.get(lang.split("-")[0], WORDS["en"]), {**rep.names, **(names or {})}, rep.numbers
 
     def money(usd: float) -> str:
-        return f"{usd:.2f} USD" + (f" ({usd * currency[1]:.0f} {currency[0]})" if currency else "")
+        return comma(f"{usd:.2f} USD", lang) + (f" ({usd * currency[1]:.0f} {currency[0]})" if currency else "")
 
     def name(text: str) -> str:
         """Ids the owner never sees become the name of the ad or product, wherever they stand in a sentence."""
@@ -495,15 +498,19 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
     if rep.by_hand:
         out.append(w["by_hand"] + "\n" + "\n".join(nice(x, False) for x in rep.by_hand))
     if rep.stopped:
-        out.append(w["stopped"].format(why=tell(rep.stopped)) + (" " + w["running"].format(n=rep.running, usd=money(rep.running_usd)) if rep.running else ""))
+        out.append(w["stopped"].format(why=tell(rep.stopped).strip().rstrip(".")) + (" " + w["lift"] if rep.lift else "") + (" " + count(w["running"], rep.running).format(n=rep.running, usd=money(rep.running_usd)) if rep.running else ""))
     if rep.asks or rep.waiting:
         def cost(a: dict) -> str:
             c = a["params"].get("in_store_currency") or (money(a["cost_usd"]) + w["a_day"] if a["kind"] in ("activate_ad", "raise_budget") else a["params"]["price"] if isinstance(a["params"].get("price"), str) else money(a["cost_usd"]) if a["cost_usd"] else "")
-            return f" ({c})" if c else ""
-        out.append(w["asks"].format(n=len(rep.asks) + len(rep.waiting)) + "\n" + "\n".join(
+            end = [w["in_all"].format(x=money(a["params"]["most_total"]))] if a["params"].get("most_total") else []
+            end += [w["last_day"].format(d=a["params"]["until"])] if a["params"].get("until") else []
+            return f" ({', '.join([*[c] * bool(c), *end])})" if c or end else ""
+        out.append(count(w["asks"], len(rep.asks) + len(rep.waiting)).format(n=len(rep.asks) + len(rep.waiting)) + "\n" + "\n".join(
             w["ask"].format(i=i, verb=w.get(a["kind"], a["kind"]), target=name(a["target"]), cost=money(a["cost_usd"]), why=tell(a["reason"]), undo=tell(a["undo"]), id=a["id"])
             for i, a in enumerate(rep.asks, 1)) + ("\n" if rep.asks and rep.waiting else "") + "\n".join(
             f"{i}. {w.get(a['kind'], a['kind'])} {name(a['params'].get('product') or a['params'].get('title') or a['target'])}{cost(a)}: {tell(a['reason'])}" for i, a in enumerate(rep.waiting, len(rep.asks) + 1)))
+    if rep.ahead:
+        out.append(w["ahead"] + "\n" + "\n".join(f"- {name(x)}" for x in rep.ahead))
     if rep.paid_back:
         out.append(w["paid_back"].format(what=", ".join(f"{t} {c}" for t, c in rep.paid_back)))
     if rep.restock:
@@ -520,6 +527,6 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         out.append(w["off"] + "\n" + "\n".join(f"- {name(t)}" + (f": {tell(why)}" if why else "") for t, why in rep.off))
     if rep.quiet:
         out.append(w["quiet"].format(what="، ".join(name(q) for q in rep.quiet) if lang.startswith("ar") else ", ".join(name(q) for q in rep.quiet)))
-    if not (rep.trips or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet or rep.off) and (rep.running or "loss_limit" not in x):
+    if not (rep.trips or rep.ahead or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet or rep.off) and (rep.running or "loss_limit" not in x):
         out.append(w["fine"])
     return "\n\n".join(out)

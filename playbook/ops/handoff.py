@@ -10,18 +10,21 @@ from __future__ import annotations
 import contextlib
 import csv
 import datetime as dt
+import json
 import re
 import uuid
 from pathlib import Path
 
 from ..facts import usd_per
 from .guard import Action, Guard, Refused, order_key, when
+from .live import HELD_FOR, work_days_between
 from .words import for_owner
 
 COLUMNS = ("order", "name", "address1", "address2", "zip", "city", "province", "country", "phone", "product", "variant", "sku", "quantity", "note")
 CASH = re.compile(r"cash on delivery|\bcod\b|الدفع عند|kapıda", re.I)
 NO_ZIP = {"AE", "QA", "HK", "IE", "EG", "SA", "KW", "BH", "OM", "JO", "LY", "IQ", "NG", "KE", "GH"}       # an address there is complete without one
 KEEP_DAYS = 14
+AT_SUPPLIER = "the supplier has this order and it has no parcel number: cancel it there in writing first, or the goods leave although the money went back"
 NO_TAG = re.compile(r"^(no money|more than 50|nothing|the address lacks|no address|cannot be read|partially|fulfilled|the goods of today)")       # reasons that `checked` does not lift
 
 
@@ -38,16 +41,59 @@ def advice(why: str) -> str:
         return "ask the buyer (`ops answer <order>,<their address> address_missing`), correct it in the admin"
     if "not confirmed" in why:
         return ""
+    if why.startswith("no money"):
+        return "nothing to do, it never leaves; archive it in the admin and this line ends"
+    if "fraud check" in why:
+        return "rb.support step 8"
     return "a person decides" if NO_TAG.match(why) else "a person looks; when it is fine: tag it `checked` in the admin"
+
+
+def lacks(a: dict, phone: str | None, cash: bool) -> str | None:
+    """What a courier would miss in this address."""
+    if miss := [k for k in ("name", "address1", "city", "countryCodeV2") if not (a.get(k) or "").strip()]:
+        return f"the address lacks {', '.join(miss)}"
+    if not (a.get("zip") or "").strip() and a["countryCodeV2"] not in NO_ZIP:
+        return "no postcode"
+    if len(re.sub(r"\D", "", a.get("phone") or phone or "")) < 7 and (cash or a["countryCodeV2"] in NO_ZIP):
+        return "no phone number, and the courier there needs one"
+    return None
+
+
+def keep_held(folder: Path, held: list[str], day: dt.date) -> None:
+    """Which orders wait for a person and why, for the daily run and for `ops answer`."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "held.json").write_text(json.dumps({"day": day.isoformat(), "orders": dict(x.partition(": ")[::2] for x in held)}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def held_now(folder: Path, day: dt.date) -> dict[str, str]:
+    """{"#1007": why it waits} of the last hand-off. Empty when that one is older than HELD_FOR days: then nobody looks after them."""
+    try:
+        d = json.loads((folder / "held.json").read_text(encoding="utf-8"))
+        return d["orders"] if (day - dt.date.fromisoformat(d["day"])).days <= HELD_FOR else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def orders_in(file: Path | str) -> set[str]:
+    with open(file, encoding="utf-8-sig", newline="") as fh:
+        return {r["order"] for r in csv.DictReader(fh)}
+
+
+def in_fresh_file(folder: Path, processed: set[str], day: dt.date) -> set[str]:
+    """Orders in a file that was written at most one working day ago and is not confirmed yet."""
+    out = set()
+    for f in map(Path, waiting(folder, processed)):
+        if work_days_between(dt.date.fromisoformat(f.name[:10]), day) <= 1:
+            out |= orders_in(f)
+    return out
 
 
 def waiting(folder: Path, processed: set[str]) -> list[str]:
     """Files that were written and never confirmed by `ops handed`: nobody knows whether the supplier has them."""
     out = []
     for f in sorted(folder.glob("2*.csv")):
-        with open(f, encoding="utf-8-sig", newline="") as fh:
-            if {r["order"] for r in csv.DictReader(fh)} - processed:
-                out.append(str(f))
+        if orders_in(f) - processed:
+            out.append(str(f))
     return out
 
 
@@ -74,12 +120,8 @@ def why_not(o: dict, eco: dict, store: dict, seen: dict) -> str | None:
         return "cash on delivery and not confirmed: call, then tag it `confirmed`"
     if float(o["totalRefundedSet"]["shopMoney"]["amount"]) > 0:
         return "part of the money went back already"
-    if miss := [k for k in ("name", "address1", "city", "countryCodeV2") if not (a.get(k) or "").strip()]:
-        return f"the address lacks {', '.join(miss)}"
-    if not (a.get("zip") or "").strip() and a["countryCodeV2"] not in NO_ZIP:
-        return "no postcode"
-    if len(re.sub(r"\D", "", a.get("phone") or o.get("phone") or "")) < 7 and (cash or a["countryCodeV2"] in NO_ZIP):
-        return "no phone number, and the courier there needs one"
+    if miss := lacks(a, o.get("phone"), cash):
+        return miss
     if store.get("ships_to") and a["countryCodeV2"] not in store["ships_to"]:
         return f"{a['countryCodeV2']} is not in ships_to"
     if sum(x["quantity"] for x in lines) > store.get("max_quantity", 5):
@@ -159,7 +201,7 @@ def write(rows: list[dict], folder: Path, now: dt.datetime, cost: float = 0.0) -
     return f
 
 
-def handed(file: Path, processed: Path, guard: Guard) -> int:
+def handed(file: Path, processed: Path, guard: Guard, dry_run: bool = False) -> int:
     """After the supplier has the file: its orders are never handed over twice."""
     with open(file, encoding="utf-8-sig", newline="") as fh:
         orders = list(dict.fromkeys(r["order"] for r in csv.DictReader(fh)))
@@ -169,6 +211,8 @@ def handed(file: Path, processed: Path, guard: Guard) -> int:
         raise Refused(f"{file.name}: its .cost file is missing, so the cap of today cannot be counted. Give the file as it lies in state/handoff")
     have = set(processed.read_text(encoding="utf-8").split()) if processed.exists() else set()
     new = [x for x in orders if x not in have]
+    if dry_run:
+        return len(new)
     torn = processed.exists() and not processed.read_bytes().endswith(b"\n") and processed.stat().st_size
     with open(processed, "a", encoding="utf-8") as fh:
         fh.write("\n" if torn else "")
@@ -182,8 +226,17 @@ def today(guard: Guard) -> float:
     return sum(e.get("goods_usd", 0.0) for e in guard.entries() if e["event"] == "handed" and when(e).date() == guard.clock().date())
 
 
-def refund(shop, guard: Guard, live: dict, order: str, amount: str, reason: str, lang: str = "en", dry_run: bool = False) -> str:
-    """Money back through the way it came. amount: `all`, or a sum in the store's currency. One refund per order by code; a second one is a person's."""
+def _has_parcel(shop, gid: str) -> bool:
+    """Unknown (no right to read parcels) counts as no: a warning too many costs a question, one too few costs the goods."""
+    try:
+        return any(t.get("number") for f in (shop.to_ship(gid) or {}).get("fulfillments") or [] for t in f["trackingInfo"])
+    except Exception:
+        return False
+
+
+def refund(shop, guard: Guard, live: dict, order: str, amount: str, reason: str, lang: str = "en", dry_run: bool = False, processed: set[str] = frozenset()) -> str:
+    """Money back through the way it came. amount: `all`, or a sum in the store's currency. One refund per order by code; a second one is a person's.
+    processed: the ids of state/processed.txt, to say it when the goods can still leave."""
     key = order_key(order)
     if not re.fullmatch(r"[1-9][0-9]{8,}", key):       # the number the buyer sees
         found = shop.find_order(order)
@@ -199,9 +252,9 @@ def refund(shop, guard: Guard, live: dict, order: str, amount: str, reason: str,
     if most <= 0:
         raise Refused(f"{q['name']}: nothing left to refund by this way (cash on delivery, or refunded already)")
     try:
-        sum_ = most if amount == "all" else round(float(amount), 2)
+        sum_ = most if amount == "all" else round(float(re.sub(r"^(\d+),(\d\d)$", r"\1.\2", amount.strip())), 2)
     except ValueError:
-        raise Refused("amount: `all`, or a number in the store's currency") from None
+        raise Refused("amount: `all`, or a number in the store's currency as 15.00 or 15,00, without a currency and without a mark for thousands") from None
     if not 0 < sum_ <= most:
         raise Refused(f"{q['name']}: at most {most:.2f} {code} can go back")
     ways = [t for t in s["suggestedTransactions"] if t["parentTransaction"]]
@@ -212,9 +265,12 @@ def refund(shop, guard: Guard, live: dict, order: str, amount: str, reason: str,
     if (rate := usd_per(code)) is None:
         raise Refused(f"no rate for {code} in data/fx.csv")
     usd = round(sum_ * rate, 2)
-    a = Action("refund", f"order:{key}", {"order": key, "amount": usd, "title": q["name"], "in_store_currency": f"{sum_:.2f} {code}", "why": reason}, usd, reason, for_owner(lang, "مفيش: الفلوس اللي رجعت ماترجعش تاني", "none: money that went back stays back"))
+    there = sum_ == most and bool({key, gid} & set(processed)) and not _has_parcel(shop, gid)
+    said = reason + (for_owner(lang, ar=" (الأوردر عند المورد: لازم يتلغي عنده الأول)", en=" (the supplier has the order: it has to be cancelled there first)", de=" (Die Bestellung liegt beim Lieferanten: Sie muss zuerst dort storniert werden)", tr=" (Sipariş tedarikçide: önce orada iptal edilmeli)") if there else "")
+    a = Action("refund", f"order:{key}", {"order": key, "amount": usd, "title": q["name"], "in_store_currency": f"{sum_:.2f} {code}", "why": reason}, usd, said,
+               for_owner(lang, ar="مفيش: الفلوس اللي رجعت ماترجعش تاني", en="none: money that went back stays back", de="Nicht möglich: Eine Erstattung ist endgültig", tr="Yok: iade edilen para geri alınamaz"))
     if dry_run:
-        return f"would send {sum_:.2f} {code} ({usd:.2f} USD) back for {q['name']}"
+        return f"would send {sum_:.2f} {code} ({usd:.2f} USD) back for {q['name']}" + (f"\nFIRST: {AT_SUPPLIER}" if there else "")
     before = float(q["totalRefundedSet"]["shopMoney"]["amount"])
     lines = [{"lineItemId": x["lineItem"]["id"], "quantity": x["quantity"], "restockType": "NO_RESTOCK"} for x in s["refundLineItems"]] if sum_ == most else []
     body = {"orderId": gid, "note": reason[:250], "notify": True, "refundLineItems": lines,
@@ -224,5 +280,10 @@ def refund(shop, guard: Guard, live: dict, order: str, amount: str, reason: str,
 
     def gone() -> bool:
         return abs(float(shop.refund_quote(gid)["totalRefundedSet"]["shopMoney"]["amount"]) - before - sum_) < 0.02
-    guard.execute(a, lambda _: shop.refund(body, str(uuid.uuid5(uuid.NAMESPACE_URL, f"{guard.store}/{a.id}"))), gone, live, dry_run=False)
-    return f"{sum_:.2f} {code} went back for {q['name']}. The customer gets a mail; the bank takes 5 to 10 days (know-how)"
+    try:
+        guard.execute(a, lambda _: shop.refund(body, str(uuid.uuid5(uuid.NAMESPACE_URL, f"{guard.store}/{a.id}"))), gone, live, dry_run=False)
+    except Refused as exc:
+        if there and "needs the owner" in str(exc):
+            exc.add_note(AT_SUPPLIER)
+        raise
+    return f"{sum_:.2f} {code} went back for {q['name']}. The customer gets a mail; the bank takes 5 to 10 days (know-how)" + (f"\nNOW, when it is not done: {AT_SUPPLIER}. The daily run names it until its id is out of state/processed.txt" if there else "")

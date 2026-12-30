@@ -280,6 +280,21 @@ class Guard:
             path.write_text(json.dumps({**asdict(a), "asked": self.clock().isoformat(), "serial": serial}, ensure_ascii=False, indent=1), encoding="utf-8")
         return a.id
 
+    def withdraw(self, kind: str, target: str, keep: str) -> int:
+        """A newer request for the same thing replaces the older ones, signed or not: the owner never sees two that differ in one number."""
+        n = 0
+        for f in self._box("requests").glob("*.json"):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if f.stem != keep and (d.get("kind"), d.get("target")) == (kind, target):
+                self.log("withdrawn", id=f.stem, kind=kind, target=target, serial=d.get("serial", ""))
+                f.unlink()
+                (self._box("approvals") / f.name).unlink(missing_ok=True)
+                n += 1
+        return n
+
     def waiting(self) -> tuple[list[dict], list[str]]:
         """(requests the owner can still answer, ids of those that are void by age or by a stop)."""
         box, fresh, old = self.state / "requests", [], []
@@ -377,6 +392,8 @@ class Guard:
         es = self.entries()
         if any(e["event"] in ("approve", "mandate", "restart") and (e.get("nonce") == stamp["nonce"] or e.get("serial") == d["serial"]) for e in es):
             raise Refused("this request was already signed and used: ask again if it is needed twice")
+        if any(e["event"] == "withdrawn" and e.get("serial") == d["serial"] for e in es):
+            raise Refused("a newer request replaced this one: `ops requests` prints the code that counts")
         used = {"nonce": stamp["nonce"], "serial": d["serial"], "by": "phone"}
         if d["type"] == "restart":
             if d["after"] != self._halt(es) or d["stop"] != say(self.stopped, self.lang):
