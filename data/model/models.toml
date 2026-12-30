@@ -1,0 +1,193 @@
+# Business models. Prices and goods are US-level USD; price = base_price * market price_level.
+# goods_mode: "abs" goods cost is the same USD everywhere (imported); "share" goods = goods_share * price net of VAT (bought locally).
+# supply: china parcel | domestic parcel | none (digital). stock = true means units are bought in lots before they sell.
+# markets: where the model makes sense at all. Everything else is "not applicable", not "unprofitable".
+
+[china_dropship]
+title = "Dropship from China, store + paid social"
+channel = "meta"
+supply = "china"
+goods_mode = "abs"
+stock = false
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA"]
+base_price = { v = 39, src = "K", lo = 29, hi = 59, why = "usual impulse price band" }
+goods = { v = 8, src = "K", lo = 5, hi = 13, why = "supplier price; CJ blog ranges top out at 3 to 15, F:cj.cogs.posture-corrector.high" }
+return_rate = { v = 0.08, src = "K", lo = 0.04, hi = 0.15, why = "refunds for late, damaged or not-as-described, usually without return" }
+return_cost = { v = 0, src = "K", lo = 0, hi = 3, why = "refund without return" }
+resale = { v = 0, src = "K", lo = 0, hi = 0, why = "nothing comes back" }
+dispute_rate = { v = 0.007, src = "K", lo = 0.003, hi = 0.015, why = "slow delivery raises chargebacks" }
+handling = { v = 1.0, src = "K", lo = 0.5, hi = 2, why = "support and order app per order" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.8, hi = 1.4, why = "same as the benchmark" }
+fixed_month = { v = 95, src = "K", lo = 60, hi = 200, why = "Shopify Basic 27 to 39 plus apps, domain, tools" }
+test_cost = { v = 60, src = "K", lo = 20, hi = 250, why = "sample order and creative per product test" }
+
+[cod_dropship]
+title = "Cash-on-delivery dropship or affiliate through a local stock platform"
+channel = "meta"
+supply = "domestic"
+goods_mode = "share"
+stock = false
+markets = ["EG","SA","AE","KW","QA","MA","IN"]
+base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
+goods_share = { v = 0.42, src = "K", lo = 0.3, hi = 0.55, why = "platform price to the seller as a share of the selling price" }
+force_cod = true
+return_rate = { v = 0.04, src = "K", lo = 0.02, hi = 0.1, why = "after acceptance; most rejection happens at the door" }
+return_cost = { v = 2, src = "K", lo = 0, hi = 4, why = "return leg" }
+resale = { v = 0.6, src = "K", lo = 0.3, hi = 0.9, why = "goods go back to the platform" }
+rto_resale = { v = 1.0, src = "K", lo = 0.8, hi = 1.0, why = "platform keeps the stock risk" }
+dispute_rate = { v = 0, src = "K", lo = 0, hi = 0.002, why = "no card" }
+handling = { v = 0.5, src = "K", lo = 0.2, hi = 1.5, why = "confirmation call or message" }
+cpa_adj = { v = 0.8, src = "H", lo = 0.5, hi = 1.2, why = "a COD lead costs less than a card purchase" }
+fixed_month = { v = 40, src = "K", lo = 0, hi = 120, why = "landing page builder" }
+test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
+
+[cod_stock]
+title = "Cash-on-delivery with own small stock"
+channel = "meta"
+supply = "domestic"
+goods_mode = "share"
+stock = true
+markets = ["EG","SA","AE","KW","QA","MA","IN","TR"]
+base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
+goods_share = { v = 0.27, src = "K", lo = 0.18, hi = 0.4, why = "wholesale or light import as a share of price" }
+moq = { v = 50, src = "K", lo = 20, hi = 200, why = "wholesale lot after the test" }
+test_moq = { v = 20, src = "K", lo = 6, hi = 50, why = "units bought to test demand" }
+test_markup = { v = 1.25, src = "K", lo = 1, hi = 1.6, why = "price paid per unit in a small lot against a normal lot" }
+lead_days = { v = 5, src = "K", lo = 2, hi = 20, why = "local wholesale" }
+return_rate = { v = 0.04, src = "K", lo = 0.02, hi = 0.1, why = "after acceptance" }
+return_cost = { v = 2, src = "K", lo = 0, hi = 4, why = "return leg" }
+resale = { v = 0.7, src = "K", lo = 0.4, hi = 0.9, why = "back to stock" }
+rto_resale = { v = 0.9, src = "K", lo = 0.7, hi = 1.0, why = "refused parcels go back to stock, some damaged" }
+dispute_rate = { v = 0.001, src = "K", lo = 0, hi = 0.003, why = "few card orders" }
+handling = { v = 0.6, src = "K", lo = 0.3, hi = 1.5, why = "packaging and confirmation" }
+cpa_adj = { v = 0.8, src = "H", lo = 0.5, hi = 1.2, why = "a COD lead costs less than a card purchase" }
+fixed_month = { v = 60, src = "K", lo = 20, hi = 200, why = "store plus packing space" }
+test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
+
+[local_dropship]
+title = "Dropship from a domestic supplier"
+channel = "google_shopping"
+supply = "domestic"
+goods_mode = "share"
+stock = false
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR"]
+base_price = { v = 85, src = "K", lo = 50, hi = 150, why = "domestic catalogues skew to home, pet, hobby" }
+goods_share = { v = 0.58, src = "K", lo = 0.48, hi = 0.7, why = "wholesale price as a share of net price" }
+return_rate = { v = 0.09, src = "K", lo = 0.05, hi = 0.18, why = "between furniture and apparel; US online average is 19.3% with apparel, F:returns.online.rate.us" }
+return_cost = { v = 9, src = "K", lo = 5, hi = 20, why = "return label and restocking" }
+resale = { v = 0.8, src = "K", lo = 0.5, hi = 1, why = "supplier credit" }
+dispute_rate = { v = 0.003, src = "K", lo = 0.001, hi = 0.006, why = "fast delivery" }
+handling = { v = 1.5, src = "K", lo = 0.5, hi = 3, why = "support" }
+life_mult = { v = 3, src = "H", lo = 1, hi = 6, why = "search demand is stable" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.7, hi = 1.6, why = "same as the benchmark; same products sold by others push it up" }
+fixed_month = { v = 135, src = "K", lo = 80, hi = 250, why = "store plus supplier app, F:spocket.pro.monthly" }
+test_cost = { v = 30, src = "K", lo = 0, hi = 150, why = "feed work and sample" }
+
+[print_on_demand]
+title = "Print on demand T-shirt"
+channel = "meta"
+supply = "pod"
+goods_mode = "abs"
+stock = false
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU"]
+base_price = { v = 34, src = "K", lo = 27, hi = 45, why = "shirt plus shipping charged to the buyer" }
+goods = { v = 11.29, src = "F:printify.tshirt.bc3001.base" }
+pod_ship = { v = 4.95, src = "F:printify.shipping.tshirt.us" }
+return_rate = { v = 0.03, src = "K", lo = 0.01, hi = 0.08, why = "size returns are the seller's loss, F:printify.returns.size" }
+return_cost = { v = 0, src = "K", lo = 0, hi = 5, why = "refund without return" }
+resale = { v = 0, src = "K", lo = 0, hi = 0, why = "custom goods" }
+dispute_rate = { v = 0.003, src = "K", lo = 0.001, hi = 0.006, why = "delivery in days" }
+handling = { v = 0.7, src = "K", lo = 0.3, hi = 1.5, why = "support" }
+cpa_adj = { v = 0.9, src = "H", lo = 0.6, hi = 1.5, why = "a real niche design converts better; a generic one does not" }
+fixed_month = { v = 80, src = "K", lo = 45, hi = 150, why = "store plus apps" }
+test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "design and mockups" }
+
+[private_label]
+title = "Own-brand product in stock, own store"
+channel = "meta"
+supply = "stock"
+goods_mode = "abs"
+stock = true
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR"]
+base_price = { v = 49, src = "K", lo = 35, hi = 80, why = "branded version of an impulse product" }
+goods = { v = 7, src = "K", lo = 4, hi = 12, why = "factory price at a few hundred units" }
+freight = { v = 2.0, src = "K", lo = 1, hi = 4, why = "0.35 kg by sea or air; air quote 7.5 USD/kg, F:cj.stocking.us.air.per-kg" }
+test_moq = { v = 30, src = "K", lo = 10, hi = 80, why = "generic version bought in small quantity to test demand before branding" }
+test_markup = { v = 2.0, src = "K", lo = 1.4, hi = 3, why = "small lot by air against a factory lot" }
+moq = { v = 300, src = "K", lo = 50, hi = 1000, why = "20 to 50 for small factories, 500 to 2000 for large, F:alibaba.private-label.moq.small" }
+lead_days = { v = 45, src = "K", lo = 25, hi = 90, why = "production plus freight" }
+return_rate = { v = 0.08, src = "K", lo = 0.04, hi = 0.18, why = "non-apparel" }
+return_cost = { v = 7, src = "K", lo = 4, hi = 12, why = "return label and check" }
+resale = { v = 0.6, src = "K", lo = 0.3, hi = 0.9, why = "resellable share" }
+rto_resale = { v = 0.9, src = "K", lo = 0.7, hi = 1.0, why = "back to stock" }
+dispute_rate = { v = 0.002, src = "K", lo = 0.001, hi = 0.005, why = "fast delivery" }
+handling = { v = 1.2, src = "K", lo = 0.6, hi = 2.5, why = "support and packaging" }
+cpa_adj = { v = 0.9, src = "H", lo = 0.65, hi = 1.3, why = "reviews and brand help; unproven per case" }
+life_mult = { v = 2.5, src = "H", lo = 1, hi = 5, why = "an own brand tires slower than a trend item" }
+fixed_month = { v = 180, src = "K", lo = 100, hi = 400, why = "store, apps, storage" }
+test_cost = { v = 250, src = "K", lo = 80, hi = 800, why = "samples and creative" }
+
+[marketplace_stock]
+title = "Own-brand product through marketplace fulfilment"
+channel = "marketplace_ads"
+supply = "stock"
+goods_mode = "abs"
+stock = true
+markets = ["US","GB","DE","FR","IT","ES","SA","AE","EG","TR"]
+base_price = { v = 32, src = "K", lo = 22, hi = 50, why = "usual private label band" }
+goods = { v = 6, src = "K", lo = 3.5, hi = 10, why = "factory price" }
+freight = { v = 1.5, src = "K", lo = 0.8, hi = 3, why = "sea freight share" }
+commission = { v = 0.15, src = "F:amazon.referral.home.us", mul = 0.01 }
+fulfil_fee = { v = 5.0, src = "K", lo = 3.2, hi = 8, why = "US-level pick, pack, deliver and storage; scaled by local delivery cost / 7" }
+organic_share = { v = 0.4, src = "H", lo = 0.1, hi = 0.7, why = "share of orders that arrive without an ad once ranked" }
+test_moq = { v = 80, src = "K", lo = 30, hi = 200, why = "test lot sent to the marketplace warehouse" }
+test_markup = { v = 1.7, src = "K", lo = 1.2, hi = 2.5, why = "small lot by air against a factory lot" }
+moq = { v = 300, src = "K", lo = 100, hi = 1000, why = "factory lot" }
+lead_days = { v = 55, src = "K", lo = 30, hi = 90, why = "production, freight, inbound" }
+return_rate = { v = 0.07, src = "K", lo = 0.03, hi = 0.15, why = "non-apparel" }
+return_cost = { v = 3, src = "K", lo = 1, hi = 6, why = "return processing" }
+resale = { v = 0.4, src = "K", lo = 0.1, hi = 0.8, why = "resellable share" }
+rto_resale = { v = 0.9, src = "K", lo = 0.7, hi = 1.0, why = "back to stock" }
+dispute_rate = { v = 0, src = "K", lo = 0, hi = 0.001, why = "marketplace handles payment" }
+handling = { v = 0.4, src = "K", lo = 0.1, hi = 1, why = "support" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.6, hi = 2.0, why = "launch bids run higher" }
+life_mult = { v = 3, src = "H", lo = 1, hi = 6, why = "search demand does not tire of a creative; competitors erode it slowly" }
+fixed_month = { v = 90, src = "K", lo = 40, hi = 250, why = "seller plan 39.99, F:amazon.plan.professional.us, plus research tool" }
+test_cost = { v = 400, src = "K", lo = 150, hi = 1500, why = "samples, photos, launch" }
+
+[high_ticket]
+title = "High-ticket dropship from domestic brands"
+channel = "google_search_furniture"
+supply = "domestic"
+goods_mode = "share"
+stock = false
+markets = ["US","GB","CA","AU","DE"]
+base_price = { v = 900, src = "K", lo = 500, hi = 2000, why = "furniture, outdoor, equipment" }
+goods_share = { v = 0.72, src = "K", lo = 0.62, hi = 0.8, why = "dealer price as a share of net price" }
+return_rate = { v = 0.05, src = "K", lo = 0.02, hi = 0.12, why = "bulky goods" }
+return_cost = { v = 120, src = "K", lo = 60, hi = 250, why = "freight return" }
+resale = { v = 0.85, src = "K", lo = 0.6, hi = 1, why = "supplier credit less restocking" }
+dispute_rate = { v = 0.004, src = "K", lo = 0.001, hi = 0.01, why = "one loss costs months of profit" }
+handling = { v = 8, src = "K", lo = 4, hi = 20, why = "calls and freight booking" }
+cpa_adj = { v = 2.0, src = "H", lo = 1.2, hi = 4.0, why = "the benchmark counts leads as well as purchases, and the brand is unknown" }
+life_mult = { v = 4, src = "H", lo = 1.5, hi = 8, why = "search demand is stable" }
+fixed_month = { v = 160, src = "K", lo = 90, hi = 400, why = "store, phone line, tools" }
+test_cost = { v = 50, src = "K", lo = 0, hi = 200, why = "dealer approval and feed" }
+
+[digital]
+title = "Digital product, own store"
+channel = "meta"
+supply = "none"
+goods_mode = "abs"
+stock = false
+markets = ["US","GB","DE","FR","CA","AU","SA","AE","EG"]
+base_price = { v = 29, src = "K", lo = 9, hi = 79, why = "template, course, tool" }
+goods = { v = 0, src = "K", lo = 0, hi = 0.5, why = "nothing to ship" }
+return_rate = { v = 0.06, src = "K", lo = 0.02, hi = 0.15, why = "refund requests" }
+return_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "none" }
+resale = { v = 0, src = "K", lo = 0, hi = 0, why = "none" }
+dispute_rate = { v = 0.004, src = "K", lo = 0.001, hi = 0.01, why = "digital goods draw friendly fraud" }
+handling = { v = 0.3, src = "K", lo = 0.1, hi = 1, why = "support" }
+cpa_adj = { v = 1.0, src = "H", lo = 0.6, hi = 2.0, why = "depends on the product being real" }
+fixed_month = { v = 60, src = "K", lo = 20, hi = 150, why = "store and tools" }
+test_cost = { v = 150, src = "K", lo = 30, hi = 1000, why = "building the product" }

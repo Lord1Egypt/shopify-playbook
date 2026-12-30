@@ -1,0 +1,400 @@
+# Market parameters, all money in USD. Labels are explained in playbook/params.py.
+# china_parcel: "ok" (parcel dropshipping from China works), "costly" (works, duties bite), "blocked" (do not plan on it).
+# cpa_market_adj, prepaid_adj: multiply the CPA.
+# price_level: what the same offer can be priced at compared with the US. Set to sqrt(GDP per head PPP / US), a heuristic.
+
+[US]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 16.08, src = "F:meta.cpm.ecom.us.2026" }
+price_level = { v = 1.0, src = "H", lo = 0.75, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0, src = "K", lo = 0, hi = 0, why = "sales tax is added at checkout, not inside the price" }
+china_ship = { v = 6, src = "F:carrier.yunexpress.us.500g", lo = 4, hi = 8, why = "middle of the quoted 4 to 8 USD for 500 g" }
+china_duty_pct = { v = 0.25, src = "K", lo = 0.2, hi = 0.5, why = "20% stack on List 4A or 37.5% on Lists 1-3 before MFN, see F:us.tariff.china.stack_example_list4a and _list3; MFN assumed 0 to 12%" }
+china_duty_fixed = { v = 2.77, src = "F:us.customs.mpf.informal" }
+china_days = { v = 10, src = "K", lo = 7, hi = 17, why = "CJPacket range 7 to 17 days" }
+local_delivery = { v = 7, src = "K", lo = 5, hi = 11, why = "ground parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.029, src = "F:shopify.basic.card.online.pct.us", mul = 0.01 }
+pay_fixed = { v = 0.3, src = "F:shopify.card.online.fixed.us" }
+payout_days = { v = 4, src = "K", lo = 3, hi = 14, why = "3 business days, see F:shopify.payout.days.us" }
+dispute_fee = { v = 15, src = "F:shopify.chargeback.fee.us" }
+
+[GB]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "ok"
+cpm = { v = 11.81, src = "F:meta.cpm.ecom.gb.2026" }
+price_level = { v = 0.85, src = "H", lo = 0.64, hi = 1.06, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.2, src = "K", lo = 0.2, hi = 0.2, why = "UK standard rate" }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 0, src = "K", lo = 0, hi = 3, why = "no duty up to 135 GBP until Oct 2028, see F:uk.customs.135_relief.removal_date" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 13.3, src = "K", lo = 12, hi = 14, why = "10 GBP, see F:shopify.chargeback.fee.uk" }
+
+[DE]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 9.05, src = "F:meta.cpm.ecom.de.2026" }
+price_level = { v = 0.92, src = "H", lo = 0.69, hi = 1.15, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.19, src = "F:de.vat.standard", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.85, src = "F:eu.customs.per_item_total", mul = 1.17, why = "5 EUR per distinct product at 1.17 USD/EUR; the rate is a K value, re-check" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 17, src = "K", lo = 15, hi = 23, why = "about 15 EUR" }
+
+[FR]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 6.95, src = "F:meta.cpm.ecom.fr.2026" }
+price_level = { v = 0.84, src = "H", lo = 0.63, hi = 1.05, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.2, src = "F:fr.vat.standard", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.85, src = "F:eu.customs.per_item_total", mul = 1.17, why = "5 EUR per distinct product at 1.17 USD/EUR; the rate is a K value, re-check" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 17, src = "K", lo = 15, hi = 23, why = "about 15 EUR" }
+
+[IT]
+cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 6.06, src = "F:meta.cpm.ecom.it.2026" }
+price_level = { v = 0.84, src = "H", lo = 0.63, hi = 1.05, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.22, src = "F:it.vat.standard", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.85, src = "F:eu.customs.per_item_total", mul = 1.17, why = "5 EUR per distinct product at 1.17 USD/EUR; the rate is a K value, re-check" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 17, src = "K", lo = 15, hi = 23, why = "about 15 EUR" }
+
+[ES]
+cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 6.65, src = "F:meta.cpm.ecom.es.2026" }
+price_level = { v = 0.82, src = "H", lo = 0.61, hi = 1.02, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.21, src = "F:es.vat.standard", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.85, src = "F:eu.customs.per_item_total", mul = 1.17, why = "5 EUR per distinct product at 1.17 USD/EUR; the rate is a K value, re-check" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 17, src = "K", lo = 15, hi = 23, why = "about 15 EUR" }
+
+[NL]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 8.5, src = "K", lo = 6, hi = 11, why = "no source found; between FR and DE" }
+price_level = { v = 0.98, src = "H", lo = 0.73, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.21, src = "F:nl.vat.standard", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.85, src = "F:eu.customs.per_item_total", mul = 1.17, why = "5 EUR per distinct product at 1.17 USD/EUR; the rate is a K value, re-check" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 17, src = "K", lo = 15, hi = 23, why = "about 15 EUR" }
+
+[PL]
+cpa_market_adj = { v = 1.2, src = "H", lo = 0.9, hi = 1.92, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 4, src = "K", lo = 2.5, hi = 6, why = "no source found; below IT" }
+price_level = { v = 0.78, src = "H", lo = 0.58, hi = 0.98, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.23, src = "F:pl.vat.standard", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg special line, sender price" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
+china_duty_fixed = { v = 5.85, src = "F:eu.customs.per_item_total", mul = 1.17, why = "5 EUR per distinct product at 1.17 USD/EUR; the rate is a K value, re-check" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "domestic parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.015, hi = 0.035, why = "blend of EEA, UK and other cards" }
+pay_fixed = { v = 0.3, src = "K", lo = 0.25, hi = 0.4, why = "gateway fixed fee" }
+payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus weekend" }
+dispute_fee = { v = 17, src = "K", lo = 15, hi = 23, why = "about 15 EUR" }
+
+[CA]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "costly"
+cpm = { v = 11.47, src = "F:meta.cpm.ecom.ca.2026" }
+price_level = { v = 0.86, src = "H", lo = 0.65, hi = 1.07, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0, src = "K", lo = 0, hi = 0, why = "GST/HST added at checkout" }
+china_ship = { v = 7, src = "K", lo = 5, hi = 10, why = "0.3 to 0.5 kg" }
+china_duty_pct = { v = 0.15, src = "K", lo = 0.05, hi = 0.3, why = "above CAD 20 duty and tax apply, see F:ca.deminimis.standard" }
+china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 10, why = "carrier clearance fee" }
+china_days = { v = 10, src = "K", lo = 7, hi = 17, why = "CJPacket range 7 to 17 days" }
+local_delivery = { v = 7, src = "K", lo = 5, hi = 11, why = "ground parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.029, src = "K", lo = 0.024, hi = 0.035, why = "card fee" }
+pay_fixed = { v = 0.3, src = "F:shopify.card.online.fixed.us" }
+payout_days = { v = 4, src = "K", lo = 3, hi = 14, why = "3 business days, see F:shopify.payout.days.us" }
+dispute_fee = { v = 15, src = "F:shopify.chargeback.fee.us" }
+
+[AU]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "ok"
+cpm = { v = 11.63, src = "F:meta.cpm.ecom.au.2026" }
+price_level = { v = 0.9, src = "H", lo = 0.68, hi = 1.12, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.1, src = "F:au.gst.rate", mul = 0.01 }
+china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg" }
+china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0, why = "no duty up to AUD 1000" }
+china_duty_fixed = { v = 0, src = "K", lo = 0, hi = 1, why = "none on low-value goods" }
+china_days = { v = 10, src = "K", lo = 7, hi = 17, why = "CJPacket range 7 to 17 days" }
+local_delivery = { v = 7, src = "K", lo = 5, hi = 11, why = "ground parcel plus pick and pack" }
+cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
+cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
+cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+cod_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+rto_cost = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
+pay_pct = { v = 0.02, src = "K", lo = 0.017, hi = 0.03, why = "card fee" }
+pay_fixed = { v = 0.3, src = "F:shopify.card.online.fixed.us" }
+payout_days = { v = 4, src = "K", lo = 3, hi = 14, why = "3 business days, see F:shopify.payout.days.us" }
+dispute_fee = { v = 15, src = "F:shopify.chargeback.fee.us" }
+
+[SA]
+cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.2, src = "K", lo = 1, hi = 2.4, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "ok"
+cpm = { v = 12.01, src = "F:meta.cpm.ecom.sa.2026" }
+price_level = { v = 0.91, src = "H", lo = 0.68, hi = 1.14, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.15, src = "F:sa.vat.rate", mul = 0.01 }
+china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.05, why = "GCC common tariff; low-value relief differs by state and is unverified" }
+china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
+china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+local_delivery = { v = 6.93, src = "F:zambeel.delivery-fee.sa", mul = 0.266667 }
+cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "claims run from 10% to 50%, all weak: F:sa.payment.cod_share.claim, F:gcc.payment.cash_preference_floor.2024" }
+cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.95, why = "phone or WhatsApp confirmation" }
+cod_refuse = { v = 0.2, src = "F:cod.rto.rate.sa", lo = 0.12, hi = 0.3, why = "middle of a vendor claim of 15 to 25%, no sample stated" }
+cod_fee = { v = 1.07, src = "F:oto.imile.cod.fee.sa", mul = 0.266667 }
+rto_cost = { v = 2.0, src = "F:zambeel.return-fee.sa", mul = 0.266667 }
+pay_pct = { v = 0.029, src = "F:paytabs.card.fee.gcc", mul = 0.01 }
+pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
+dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe.dispute.fee.ae" }
+
+[AE]
+cpa_market_adj = { v = 1, src = "H", lo = 0.75, hi = 1.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "ok"
+cpm = { v = 10.0, src = "F:meta.cpm.ecom.ae.2026" }
+price_level = { v = 0.97, src = "H", lo = 0.73, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.05, src = "F:ae.vat.rate", mul = 0.01 }
+china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.05, why = "GCC common tariff; low-value relief differs by state and is unverified" }
+china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
+china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+local_delivery = { v = 5.45, src = "F:zambeel.delivery-fee.ae", mul = 0.272294 }
+cod_share = { v = 0.25, src = "H", lo = 0.1, hi = 0.4, why = "vendor claim 30%, F:ae.payment.cod_share.claim" }
+cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "phone or WhatsApp confirmation" }
+cod_refuse = { v = 0.14, src = "F:cod.rto.rate.ae", lo = 0.08, hi = 0.22, why = "middle of a vendor claim of 10 to 18%, no sample stated" }
+cod_fee = { v = 1.1, src = "K", lo = 0.5, hi = 2, why = "4 AED class fee" }
+rto_cost = { v = 1.36, src = "F:zambeel.return-fee.ae", mul = 0.272294 }
+pay_pct = { v = 0.029, src = "F:paytabs.card.fee.gcc", mul = 0.01 }
+pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
+dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe.dispute.fee.ae" }
+
+[KW]
+cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.2, src = "K", lo = 1, hi = 2.4, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "ok"
+cpm = { v = 8.07, src = "F:meta.cpm.ecom.kw.2026" }
+price_level = { v = 0.79, src = "H", lo = 0.59, hi = 0.99, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0, src = "K", lo = 0, hi = 0, why = "no VAT known; unverified" }
+china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.05, why = "GCC common tariff; low-value relief differs by state and is unverified" }
+china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
+china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+local_delivery = { v = 6.5, src = "K", lo = 5, hi = 9, why = "see F:zambeel.delivery-fee.kw" }
+cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "no source" }
+cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
+cod_refuse = { v = 0.15, src = "H", lo = 0.08, hi = 0.25, why = "no source; set near AE" }
+cod_fee = { v = 1.1, src = "K", lo = 0.5, hi = 2, why = "carrier fee" }
+rto_cost = { v = 2, src = "K", lo = 1, hi = 4, why = "see F:zambeel.return-fee.kw" }
+pay_pct = { v = 0.029, src = "F:paytabs.card.fee.gcc", mul = 0.01 }
+pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
+dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe.dispute.fee.ae" }
+
+[QA]
+cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.2, src = "K", lo = 1, hi = 2.4, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "ok"
+cpm = { v = 12.67, src = "F:meta.cpm.ecom.qa.2026" }
+price_level = { v = 1.0, src = "H", lo = 0.75, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0, src = "K", lo = 0, hi = 0, why = "no VAT known; unverified" }
+china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.05, why = "GCC common tariff; low-value relief differs by state and is unverified" }
+china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
+china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+local_delivery = { v = 6.5, src = "K", lo = 5, hi = 9, why = "no source" }
+cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "no source" }
+cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
+cod_refuse = { v = 0.15, src = "H", lo = 0.08, hi = 0.25, why = "no source; set near AE" }
+cod_fee = { v = 1.1, src = "K", lo = 0.5, hi = 2, why = "carrier fee" }
+rto_cost = { v = 2, src = "K", lo = 1, hi = 4, why = "no source" }
+pay_pct = { v = 0.029, src = "F:paytabs.card.fee.gcc", mul = 0.01 }
+pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
+dispute_fee = { v = 16, src = "K", lo = 12, hi = 20, why = "60 AED, see F:stripe.dispute.fee.ae" }
+
+[EG]
+cpa_market_adj = { v = 1.5, src = "H", lo = 1.12, hi = 2.4, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 4, src = "K", lo = 2.4, hi = 8, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "blocked"
+cpm = { v = 1.81, src = "F:meta.cpm.ecom.eg.2026" }
+price_level = { v = 0.47, src = "H", lo = 0.35, hi = 0.59, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0, src = "K", lo = 0, hi = 0.14, why = "below EGP 500,000 a year no VAT registration, F:eg.vat.threshold; above it 14%" }
+china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
+china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
+china_days = { v = 25, src = "K", lo = 15, hi = 45, why = "not planned on" }
+local_delivery = { v = 1.58, src = "D", lo = 1.2, hi = 2.6, why = "85 EGP, middle of F:ideliver.cairo.delivery.fee.eg 75 and F:ideliver.delta.delivery.fee.eg 95, at 53.96 EGP/USD" }
+cod_share = { v = 0.95, src = "F:cod.household.usage.eg", mul = 0.01, lo = 0.7, hi = 0.98 }
+cod_confirm = { v = 0.75, src = "K", lo = 0.55, hi = 0.9, why = "share of COD leads that confirm" }
+cod_refuse = { v = 0.3, src = "F:cod.rto.rate.eg", lo = 0.15, hi = 0.4, why = "middle of a vendor claim of 25 to 35%, no sample stated" }
+cod_fee = { v = 0.2, src = "K", lo = 0, hi = 0.4, why = "about 10 EGP" }
+rto_cost = { v = 0.7, src = "K", lo = 0, hi = 1.6, why = "seller pays shipping on refusal, F:bosta.refused.shipping.liability.eg; return leg price unpublished" }
+pay_pct = { v = 0.0275, src = "F:paymob.card.fee.eg", mul = 0.01 }
+pay_fixed = { v = 0.056, src = "K", lo = 0.03, hi = 0.08, why = "3 EGP" }
+payout_days = { v = 6, src = "K", lo = 1, hi = 10, why = "COD remittance 3 to 7 days, F:cod.remittance.cycle.eg" }
+dispute_fee = { v = 5, src = "K", lo = 2, hi = 16, why = "gateway dispute fee" }
+
+[TR]
+cpa_market_adj = { v = 1.4, src = "H", lo = 1.05, hi = 2.24, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "blocked"
+cpm = { v = 2.5, src = "K", lo = 1.5, hi = 4, why = "no source found; between EG and ES" }
+price_level = { v = 0.71, src = "H", lo = 0.53, hi = 0.89, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.2, src = "K", lo = 0.1, hi = 0.2, why = "standard KDV, 10% on textiles; unverified" }
+china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
+china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
+china_days = { v = 25, src = "K", lo = 15, hi = 45, why = "not planned on" }
+local_delivery = { v = 1.69, src = "F:ikas.contract.start.tr", mul = 0.019399, lo = 1.5, hi = 4 }
+cod_share = { v = 0.05, src = "F:tr.payment.cash.2025", mul = 0.01 }
+cod_confirm = { v = 0.9, src = "K", lo = 0.7, hi = 0.95, why = "confirmation" }
+cod_refuse = { v = 0.12, src = "H", lo = 0.05, hi = 0.25, why = "no source" }
+cod_fee = { v = 0.5, src = "K", lo = 0.2, hi = 1, why = "carrier fee" }
+rto_cost = { v = 1.7, src = "K", lo = 1, hi = 3, why = "return leg" }
+pay_pct = { v = 0.0429, src = "F:iyzico.card.fee.tr", mul = 0.01 }
+pay_fixed = { v = 0.01, src = "K", lo = 0, hi = 0.05, why = "small fixed fee" }
+payout_days = { v = 21, src = "F:iyzico.payout.tr" }
+dispute_fee = { v = 5, src = "K", lo = 2, hi = 15, why = "gateway dispute fee" }
+
+[MA]
+cpa_market_adj = { v = 1.5, src = "H", lo = 1.12, hi = 2.4, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 4, src = "K", lo = 2.4, hi = 8, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "blocked"
+cpm = { v = 1.5, src = "K", lo = 0.8, hi = 3, why = "no source found; near EG" }
+price_level = { v = 0.35, src = "H", lo = 0.26, hi = 0.44, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0, src = "K", lo = 0, hi = 0.2, why = "small sellers often under the threshold; unverified" }
+china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
+china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
+china_days = { v = 25, src = "K", lo = 15, hi = 45, why = "not planned on" }
+local_delivery = { v = 3.5, src = "K", lo = 2.5, hi = 5, why = "courier per parcel" }
+cod_share = { v = 0.85, src = "K", lo = 0.6, hi = 0.95, why = "cash is the norm" }
+cod_confirm = { v = 0.65, src = "K", lo = 0.45, hi = 0.85, why = "confirmation" }
+cod_refuse = { v = 0.3, src = "H", lo = 0.2, hi = 0.45, why = "no source" }
+cod_fee = { v = 0.3, src = "K", lo = 0, hi = 0.8, why = "carrier fee" }
+rto_cost = { v = 0.8, src = "K", lo = 0, hi = 2, why = "return leg" }
+pay_pct = { v = 0.03, src = "K", lo = 0.02, hi = 0.04, why = "card fee" }
+pay_fixed = { v = 0.1, src = "K", lo = 0, hi = 0.3, why = "fixed fee" }
+payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "COD remittance" }
+dispute_fee = { v = 5, src = "K", lo = 2, hi = 15, why = "dispute fee" }
+
+[IN]
+cpa_market_adj = { v = 1.6, src = "H", lo = 1.2, hi = 2.56, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
+prepaid_adj = { v = 2, src = "K", lo = 1.2, hi = 4, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
+china_parcel = "blocked"
+cpm = { v = 1.36, src = "F:meta.cpm.ecom.in.2026" }
+price_level = { v = 0.36, src = "H", lo = 0.27, hi = 0.45, why = "sqrt of PPP income ratio to the US, World Bank" }
+vat = { v = 0.18, src = "K", lo = 0.05, hi = 0.18, why = "GST depends on category; unverified" }
+china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
+china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
+china_days = { v = 25, src = "K", lo = 15, hi = 45, why = "not planned on" }
+local_delivery = { v = 0.9, src = "K", lo = 0.6, hi = 1.5, why = "domestic courier" }
+cod_share = { v = 0.65, src = "K", lo = 0.4, hi = 0.8, why = "Meesho reports 77%, F:cod.share.meesho.in; branded stores run lower" }
+cod_confirm = { v = 0.85, src = "K", lo = 0.6, hi = 0.95, why = "confirmation" }
+cod_refuse = { v = 0.3751, src = "F:cod.rto.rate.in", mul = 0.01 }
+cod_fee = { v = 0.4, src = "K", lo = 0.2, hi = 0.6, why = "courier fee" }
+rto_cost = { v = 0.9, src = "K", lo = 0.5, hi = 1.8, why = "return leg" }
+pay_pct = { v = 0.02, src = "K", lo = 0.018, hi = 0.025, why = "gateway fee" }
+pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.03, why = "none" }
+payout_days = { v = 7, src = "K", lo = 2, hi = 14, why = "COD remittance" }
+dispute_fee = { v = 3, src = "K", lo = 1, hi = 10, why = "dispute fee" }

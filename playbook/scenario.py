@@ -1,0 +1,134 @@
+"""Turns market + channel + model tables into an Order and a CPA. Standard library only."""
+
+from __future__ import annotations
+
+import csv
+import functools
+import math
+from dataclasses import dataclass
+
+from . import ROOT, params
+from .economics import Order, Unit, share_of_stores_profitable, unit
+
+
+@functools.cache
+def tables() -> dict[str, dict]:
+    return {n: params.values(params.load_raw(n)) for n in ("markets", "channels", "models")}
+
+
+@functools.cache
+def online_population() -> dict[str, float]:
+    vals: dict[tuple[str, str], float] = {}
+    with open(ROOT / "data" / "markets" / "worldbank.csv", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            vals[r["iso2"], r["indicator"]] = float(r["value"])
+    return {c: v * vals[c, "IT.NET.USER.ZS"] / 100 for (c, i), v in vals.items() if i == "SP.POP.TOTL"}
+
+
+@dataclass(frozen=True)
+class Case:
+    market: str
+    model: str
+    order: Order
+    unit: Unit
+    median_cpa: float       # what a median new store pays for one placed order
+    sigma: float
+    operator_share: float
+    fixed_month: float
+    test_cost: float
+    payout_days: int
+    stock: bool
+    moq: int
+    lead_days: int
+    test_moq: int
+    test_markup: float
+    unit_landed: float      # cash per stocked unit
+    scale_beta: float
+    scale_ref: float        # USD/day per product before CPA rises
+    fatigue_days: float
+    overhead_share: float
+    gmv_cap: float          # most one product can sell a day in this market, USD
+
+    @property
+    def beat_share(self) -> float:
+        """Share of stores whose CPA is below break-even."""
+        return share_of_stores_profitable(self.unit.contribution, self.median_cpa, self.sigma)
+
+
+class NotApplicable(ValueError):
+    pass
+
+
+def build(market: str, model: str, override: dict | None = None, t: dict | None = None) -> Case:
+    """override: {"market.cpm": 9, "model.goods": 5, "common.entrant": 1.0, "channel.cpa_ref": 30}"""
+    t = t or tables()
+    if market not in t["markets"]:
+        raise NotApplicable(f"no parameters for market {market}")
+    if market not in t["models"][model]["markets"]:
+        raise NotApplicable(f"{model} is not offered in {market}")
+    m, b = dict(t["markets"][market]), dict(t["models"][model])
+    ov = dict(override or {})
+    ch_name = ov.pop("channel", b["channel"])
+    ch, common = dict(t["channels"][ch_name]), dict(t["channels"]["common"])
+    target = {"market": m, "model": b, "channel": ch, "common": common}
+    for key, val in ov.items():
+        scope, name = key.split(".")
+        if name not in target[scope]:
+            raise KeyError(f"override {key}: no such parameter")
+        target[scope][name] = val
+
+    price = b["base_price"] * m["price_level"]
+    net = price / (1 + m["vat"])
+    goods = b["goods"] if b["goods_mode"] == "abs" else b["goods_share"] * net
+    inbound = duty_pct = duty_fixed = delivery = 0.0
+    pay_pct, pay_fixed = m["pay_pct"], m["pay_fixed"]
+    platform_pct = b.get("commission", 0.0)
+    if b["supply"] == "china":
+        inbound, duty_pct, duty_fixed = m["china_ship"], m["china_duty_pct"], m["china_duty_fixed"]
+    elif b["supply"] == "domestic":
+        delivery = m["local_delivery"] if ch_name != "google_search_furniture" else 0.0   # freight sits in goods_share
+    elif b["supply"] == "pod":
+        inbound = b["pod_ship"]
+    elif b["supply"] == "stock":
+        inbound, duty_pct = b["freight"], m["china_duty_pct"]
+        delivery = b["fulfil_fee"] * m["local_delivery"] / 7 if "fulfil_fee" in b else m["local_delivery"]
+        if "fulfil_fee" in b:
+            pay_pct = pay_fixed = 0.0           # marketplace commission covers payment
+    cod = 0.0 if b["supply"] in ("none", "china", "pod") else m["cod_share"]
+    if b.get("force_cod"):
+        cod = 1.0
+    if m["cod_share"] < 0.03 and not b.get("force_cod"):
+        cod = 0.0
+    o = Order(
+        price=price, vat=m["vat"], goods=goods, inbound=inbound, duty_pct=duty_pct, duty_fixed=duty_fixed,
+        delivery=delivery, pay_pct=pay_pct, pay_fixed=pay_fixed, platform_pct=platform_pct,
+        return_rate=b["return_rate"], return_cost=b["return_cost"], resale=b["resale"],
+        cod_share=cod, cod_confirm=m["cod_confirm"] if cod else 1.0, cod_refuse=m["cod_refuse"] if cod else 0.0,
+        cod_fee=m["cod_fee"], rto_cost=m["rto_cost"], rto_resale=b.get("rto_resale", 0.0),
+        dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"],
+    )
+    cpa = (ch["cpa_ref"] * m["cpm"] / ch["cpm_ref"]
+           * (price / m["price_level"] / ch["aov_ref"]) ** common["elasticity"]
+           * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
+    if cod == 0:
+        cpa *= m["prepaid_adj"]
+    pop = online_population()
+    size = math.sqrt(pop[market] / pop["US"]) if market in pop else 0.3
+    # Ad money buys less reach in a small market, and CPM level scales how much a given budget buys.
+    scale_ref = common["scale_ref_us"] * size * m["cpm"] / 16.08
+    transit = m["china_days"] if b["supply"] == "china" else 3
+    payout = m["payout_days"] + (transit if cod > 0.5 else 0)
+    landed = goods + inbound + goods * duty_pct + duty_fixed
+    return Case(market, model, o, unit(o), cpa, common["sigma"], common["operator_share"], b["fixed_month"],
+                b["test_cost"], round(payout), b["stock"], int(b.get("moq", 0)), int(b.get("lead_days", 0)),
+                int(b.get("test_moq", 0)), b.get("test_markup", 1.0), landed,
+                common["scale_beta"], scale_ref, common["fatigue_days"] * b.get("life_mult", 1.0), common["overhead_share"],
+                common["gmv_cap_us"] * size ** 2 * m["price_level"])
+
+
+def all_cases(override: dict | None = None):
+    t = tables()
+    for model, b in t["models"].items():
+        for market in t["markets"]:
+            if market in b["markets"]:
+                yield build(market, model, override)

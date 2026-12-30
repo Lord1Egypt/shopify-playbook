@@ -1,0 +1,39 @@
+# Acquisition channels. cpa_ref is the median cost per purchase at order value aov_ref in a market with CPM cpm_ref.
+# CPA(price, market) = cpa_ref * (market cpm / cpm_ref) * (price / price_level / aov_ref) ^ elasticity * entrant * model.cpa_adj
+# A store then gets its own luck: lognormal with spread sigma, split between operator skill and product.
+
+[common]
+sigma = { v = 0.875, src = "D", lo = 0.6, hi = 1.1, why = "sqrt(2 ln(mean/median)) of Shopify store conversion, 2.2% and 1.5%: F:store.cvr.shopify.mean.2026, F:store.cvr.shopify.median.2026" }
+operator_share = { v = 0.5, src = "H", lo = 0.25, hi = 0.75, why = "share of variance that follows the operator into every product; nobody publishes it" }
+elasticity = { v = 0.42, src = "D", lo = 0.2, hi = 0.7, why = "slope of ln CPA on ln AOV over six Meta industries (apparel, beauty, home, electronics, pets, toys), r = 0.72" }
+entrant = { v = 1.25, src = "H", lo = 1.0, hi = 2.0, why = "benchmarks describe brands that already pay for analytics; a new store starts worse" }
+scale_beta = { v = 0.18, src = "H", lo = 0.08, hi = 0.35, why = "CPA grows with (daily spend / reference) ^ beta" }
+scale_ref_us = { v = 200, src = "H", lo = 60, hi = 600, why = "USD a day per product the US absorbs before CPA rises; scaled by sqrt(online population)" }
+fatigue_days = { v = 150, src = "H", lo = 60, hi = 400, why = "selling days for a product's CPA to double with ordinary creative refresh" }
+gmv_cap_us = { v = 40000, src = "H", lo = 10000, hi = 150000, why = "ceiling on one product's daily sales in the US; scaled by online population and price level. Without it lognormal luck produces absurd fortunes" }
+overhead_share = { v = 0.06, src = "K", lo = 0.03, hi = 0.12, why = "people and tools once spend passes 300 USD a day, as a share of ad spend" }
+
+[meta]
+cpa_ref = { v = 40.10, src = "F:meta.cpa.ecom.global.2026" }
+aov_ref = { v = 75.8, src = "D", why = "40.10 CPA x 1.89 ROAS" }
+cpm_ref = { v = 15.93, src = "F:meta.cpm.ecom.global.2026" }
+
+[tiktok]
+cpa_ref = { v = 15.78, src = "F:tiktok.cpa.ecom.global.2026" }
+aov_ref = { v = 23.0, src = "D", why = "15.78 CPA x 1.46 ROAS" }
+cpm_ref = { v = 15.93, src = "D", why = "country ratios are only known for Meta, so Meta CPM carries them" }
+
+[google_shopping]
+cpa_ref = { v = 29.74, src = "F:google.cpa.ecom.global.2026" }
+aov_ref = { v = 93.7, src = "D", why = "29.74 CPA x 3.15 ROAS" }
+cpm_ref = { v = 15.93, src = "D", why = "country ratios are only known for Meta, so Meta CPM carries them" }
+
+[google_search_furniture]
+cpa_ref = { v = 106.7, src = "F:google.search.cpl.furniture.us.2026" }
+aov_ref = { v = 600, src = "K", lo = 300, hi = 1200, why = "typical furniture basket; not in the source" }
+cpm_ref = { v = 16.08, src = "D", why = "US figure, so the US CPM is the base" }
+
+[marketplace_ads]
+cpa_ref = { v = 12, src = "K", lo = 6, hi = 25, why = "about 1.2 USD a click at 10% conversion on a marketplace listing; unsourced" }
+aov_ref = { v = 30, src = "K", lo = 20, hi = 45, why = "typical marketplace basket" }
+cpm_ref = { v = 16.08, src = "D", why = "US figure" }
