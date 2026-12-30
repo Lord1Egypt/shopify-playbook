@@ -1,7 +1,7 @@
 <!--
 رسائل خدمية (utility) بدون عروض أو أكواد. التكلفة [F:whatsapp.utility.sa.2027] [F:whatsapp.utility.ae.2027].
 نص الموافقة يذكر اسم المتجر [F:whatsapp.optin.statement] [F:whatsapp.optin.name]. الرد الحر داخل نافذة [F:whatsapp.service.window] فقط.
-التوقيت: cod_confirm فورا، cod_reminder بعد 3 ساعات، cod_call_script بعد 20 ساعة (tactic.cod.confirm-before-ship)، failed_attempt خلال ساعتين إلى 4 (tactic.cod.rescue-first-failed-attempt).
+التوقيت: cod_confirm فورا، cod_reminder بعد 3 ساعات، cod_call_script بمواعيد rb.cod خطوة 3 (tactic.cod.confirm-before-ship)، وبدون رد حتى آخر مكالمة: cod_no_answer وليس cod_cancelled، failed_attempt خلال ساعتين إلى 4 (tactic.cod.rescue-first-failed-attempt).
 تأخير أكثر من [F:sa.delivery.late.days] يعطي العميل حق الإلغاء. تصلح للإمارات أيضا؛ أضف نسخة en لغير الناطقين بالعربية.
 تطبيق WhatsApp Business العادي بدون أزرار: مكان سطر Buttons يُكتب "يكفي الرد برقم: 1 تأكيد الطلب، 2 تعديل، 3 إلغاء" بنفس ترتيب الأزرار. رقم وحده = ذلك الاختيار، وأي رد آخر يقرأه شخص. الأزرار تحتاج WhatsApp Business Platform (API).
 price_reply لمن سأل عن السعر: السعر في أول سطر.
@@ -40,6 +40,9 @@ Buttons: تأكيد الطلب | تعديل | إلغاء
 
 ## cod_cancelled
 تم إلغاء الطلب رقم {{order_number}} حسب رغبتك، وما عليك أي مبلغ. إذا كان السبب شيء نقدر نعالجه، يسعدنا نسمع منك هنا.
+
+## cod_no_answer
+لم يصلنا تأكيد، فتم إلغاء الطلب رقم {{order_number}} وما عليك أي مبلغ. إذا ما زال مطلوبا، تكفي رسالة هنا ونجهزه.
 
 ## cod_deposit_request
 مرحبا {{customer_name}}. الطلب رقم {{order_number}} يحتاج دفع رسوم الشحن مقدما ({{deposit_amount}}) قبل الإرسال، وتُخصم من المبلغ الإجمالي. السبب: {{deposit_reason}}.

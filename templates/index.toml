@@ -219,7 +219,7 @@ use = "Shipping, returns, privacy summary and contact policy (draft for review)"
 placeholders = [
   "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
   "order_retention", "payment_providers", "privacy_email", "registration_number", "reply_hours", "return_address", "return_exclusions",
-  "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours", "support_phone",
+  "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours", "tax_line", "support_phone",
   "transfer_countries", "vat_id",
 ]
 facts = [
@@ -357,9 +357,10 @@ placeholders = [
   "ad_platforms", "cod_fee", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address",
   "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
   "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
-  "support_hours", "support_whatsapp", "transfer_countries", "vat_id",
+  "support_hours", "tax_line", "support_whatsapp", "transfer_countries", "vat_id",
 ]
 facts = [
+  "sa.vat.threshold",
   "sa.delivery.late.days", "sa.import.deminimis", "sa.import.vat_any_value", "sa.invoice.required", "sa.pdpl.fine.max",
   "sa.pdpl.marketing_consent", "sa.penalty.max", "sa.return.days", "sa.return.exception.custom", "sa.store.auth.issuer",
   "sa.store.commercial_register",
@@ -416,9 +417,10 @@ placeholders = [
   "ad_platforms", "cod_fee", "cod_refund_method", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated",
   "legal_address", "legal_name", "order_retention", "payment_providers", "privacy_email", "registration_number", "reply_hours",
   "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
-  "support_hours", "support_whatsapp", "transfer_countries", "vat_id",
+  "support_hours", "tax_line", "support_whatsapp", "transfer_countries", "vat_id",
 ]
 facts = [
+  "eg.vat.threshold",
   "eg.commercial_register.required", "eg.delivery.late.days", "eg.invoice.required", "eg.pdpl.consent_log", "eg.pdpl.marketing_consent",
   "eg.pdpl.marketing_licence", "eg.penalty.late_delivery.max", "eg.penalty.return.max", "eg.refund.deadline.days", "eg.return.defect.days",
   "eg.return.distance.days", "eg.return.shipping.who_pays",

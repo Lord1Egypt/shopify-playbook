@@ -1,7 +1,7 @@
 <!--
 Hizmet (utility) mesajları: kampanya veya kod eklemeyin. Ücret [F:whatsapp.utility.tr.2027].
 Onay metninde mağaza adı geçmeli [F:whatsapp.optin.statement] [F:whatsapp.optin.name]. Serbest yanıt yalnızca [F:whatsapp.service.window] penceresinde.
-cod_confirm hemen, cod_reminder 3 saat sonra, cod_call_script 20 saat sonra (tactic.cod.confirm-before-ship; Türkiye'de ölçülmedi), failed_attempt 2-4 saat içinde (tactic.cod.rescue-first-failed-attempt).
+cod_confirm hemen, cod_reminder 3 saat sonra, cod_call_script rb.cod 3. adımdaki saatlerde, son aramaya da yanıt yoksa cod_cancelled değil cod_no_answer (tactic.cod.confirm-before-ship; Türkiye'de ölçülmedi), failed_attempt 2-4 saat içinde (tactic.cod.rescue-first-failed-attempt).
 Toplam teslim süresi [F:tr.delivery.max_days] günü geçemez.
 Ücretsiz WhatsApp Business uygulamasında düğme yok: Buttons satırı yerine, düğmelerle aynı sırada "Tek rakamla yanıt yeterli: 1 onay, 2 değişiklik, 3 iptal" yazılır. Yalnız rakam = o seçim; başka her yanıtı bir kişi okur. Düğmeler WhatsApp Business Platform (API) ister.
 price_reply fiyat sorana yanıttır: fiyat ilk satırda.
@@ -40,6 +40,9 @@ Teşekkürler {{customer_name}}, {{order_number}} numaralı siparişiniz onaylan
 
 ## cod_cancelled
 İsteğiniz üzerine {{order_number}} numaralı siparişi iptal ettik, herhangi bir ödeme yapmanız gerekmiyor. Düzeltebileceğimiz bir sorun varsa buradan yazabilirsiniz.
+
+## cod_no_answer
+Onayınız bize ulaşmadığı için {{order_number}} numaralı sipariş iptal edildi, herhangi bir ödeme yapmanız gerekmiyor. Hâlâ istiyorsanız buraya yazmanız yeterli, hazırlarız.
 
 ## cod_deposit_request
 Merhaba {{customer_name}}. {{order_number}} numaralı siparişi göndermeden önce kargo ücretini ({{deposit_amount}}) peşin almamız gerekiyor. Bu tutar toplamdan düşülür. Nedeni: {{deposit_reason}}.
