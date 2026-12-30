@@ -32,6 +32,7 @@ MEASURE = {"cpm": "the price of 1,000 ad views (20 USD of ads to a page that sel
 OVERRUN = 1.4               # bills under way take a loss up to this far past a stop, so the stop sits that much inside the owner's own limits
 ONE_BET = 6_250             # USD. More money than this does not make one untested store better: the rest waits for a winner, until a quarter of the money is more (four bets, from 25,000)
 BLIND_DAYS = 7              # H: days of ads that are gone before payouts, refunds and a weekly review show that a scaled product stopped selling
+START_CAP = 20              # USD of ads a day that the runbooks start with (data/ops/policy.toml). A card allowance under it changes every verdict
 ONE_PERSON = 300            # USD of ads a day up to which the model counts no staff (common.overhead_share in data/model/channels.toml)
 CLICKS = 150                # on Google Shopping a page is judged on this many clicks without an order (rb.google)
 MAX_FIXED_SHARE = 0.25      # legal and platform set-up may not eat more than this share of the capital
@@ -174,12 +175,23 @@ def first_test(c: scenario.Case, stop: float) -> dict:
     months = lambda n: math.ceil(n * ads / (0.6 * be) / 30)       # noqa: E731  tests one after another, 0.6 break-evens a day
     n = max((n for n in range(1, 11) if n * per + months(n) * c.fixed_month <= stop), default=0)
     return {"breakeven_cpa": round(be, 2), "median_new_store_cpa": round(c.median_cpa, 2), "ads_per_product_usd": round(ads, 2),
+            **({"ads_per_product_as_the_ads_manager_shows_it_usd": round(ads / (1 + c.ad_tax), 2), "ad_tax_and_fees": round(c.ad_tax, 4),
+                "ad_tax_note": f"tax and platform fees put {c.ad_tax:.1%} on top of the spend on the screen, and break-even holds them: `adtest ... --ad-tax {c.ad_tax:.4g}`. A card's own currency markup is not in it: add it there"} if c.ad_tax > 0.001 else {}),
             "all_in_per_product_usd": round(per, 2), "products_affordable_now": n, "monthly_bills_usd": round(c.fixed_month, 2), "months_of_bills": months(n), "give_up_after_products": 10,
             "note": ("planned at 3 break-evens a product on average; look every day, a single test may run to 5" if ads == 3 * be else
                      f"planned at {ads / c.click:.0f} clicks a product: {CLICKS} without an order end a test, and 5 break-evens end it whatever happens")}
 
 
-def product_bar(market: str, model: str, ratio: float = 1.25, override: dict | None = None) -> dict | None:
+def goods_are(c: scenario.Case) -> str:
+    """Wholesalers quote either way, and the two differ by the whole VAT."""
+    if c.goods_hold_vat:
+        return "every goods cost here is what you pay WITH VAT inside: this owner is not registered and gets none back"
+    if c.order.vat:
+        return f"every goods cost here is BEFORE VAT ({c.order.vat:.0%}), which a registered seller gets back: divide a quote that holds VAT by {1 + c.order.vat:g}"
+    return "no VAT leaves the price in these figures: a goods cost here is what you pay"
+
+
+def product_bar(market: str, model: str, ratio: float = 1.25, override: dict | None = None, stop: float | None = None) -> dict | None:
     """The average product of a model usually fails. This is what a product needs so that break-even CPA >= ratio x expected CPA."""
     raw = scenario.tables()["models"][model]
     key = "goods" if raw["goods_mode"] == "abs" else "goods_share"
@@ -195,12 +207,14 @@ def product_bar(market: str, model: str, ratio: float = 1.25, override: dict | N
         for _ in range(30):
             mid = (lo + hi) / 2
             lo, hi = (mid, hi) if ok(mid) else (lo, mid)
-        goods = scenario.build(market, model, {**ov, "model.base_price": base * mult, f"model.{key}": lo}).order.goods
-        out.append({"price_usd": round(price, 2), "max_goods_usd": round(goods, 2)})
+        there = scenario.build(market, model, {**ov, "model.base_price": base * mult, f"model.{key}": lo})
+        test = first_test(there, stop) if stop else {}
+        out.append({"price_usd": round(price, 2), "max_goods_usd": round(there.order.goods, 2),
+                    **({"test_money_per_product_usd": test["all_in_per_product_usd"], "products_that_fit_your_stop": test["products_affordable_now"]} if test else {})})
     wins = scenario.build(market, model, ov | {"model.base_price": base})
     share = 0.5 * (1 + math.erf(math.log(ratio) / wins.sigma / math.sqrt(2)))
     return {"rule": f"goods cost at most this, so that the break-even cost per order is {ratio:g} times what a typical new store pays: about {share:.0%} of such products then pay for their ads. "
-                    "None = no goods cost is low enough at this price", "by_price": out,
+                    "None = no goods cost is low enough at this price", "goods_are": goods_are(wins), "by_price": out,
             **({"click_usd": round(wins.click, 2), "click_note": "the limits hold at this click price only. Read the real one in Keyword Planner and give it as market.google_click_usd before you write to a dealer"} if wins.click else {})}
 
 
@@ -249,30 +263,74 @@ def income_paths(intake: dict) -> list[dict] | None:
 
 def running_store(intake: dict) -> dict | None:
     """The owner already sells: that store is the first path, a new one is compared with it."""
-    sales, profit, shops = float(intake.get("store_sales_month_usd") or 0), float(intake.get("store_profit_month_usd") or 0), intake.get("store_and_ads_accounts", [])
+    sales, profit, shops = _number(intake, "store_sales_month_usd", 0.0), _number(intake, "store_profit_month_usd", None, below_zero=True), intake.get("store_and_ads_accounts", [])
     if not sales and not profit and not shops:
         return None
-    from . import buy
+    named = {str(x).lower() for x in shops}
+    elsewhere = sorted(named & {p["id"] for p in _toml("data/platforms.toml")["platform"]} - {"shopify"})
+    if elsewhere and "shopify" not in named:        # the loop and `calibrate`'s export reader know Shopify only
+        steps = [f"No code here reads {', '.join(elsewhere)}. Each week by hand from its settlement file, one row an order: day, item, price, commission, delivery, other fees, refund, ad spend, paid on. `rb.next`, table for a shop outside Shopify",
+                 "`calibrate <market> <model> --counts placed=..,delivered=..,average=..,ads=..,refunded=.. --fx .. --goods ..` with one closed month (`prepaid=all` where the marketplace takes the money): its own cost per order beats every number in this repo from about 100 orders on"]
+    else:
+        steps = ["`rb.go-live` step 1b: connect it read-only, all caps from its own last 30 days",
+                 "`calibrate` its order and ad exports: its own cost per order and refusals beat every number in this repo from about 100 orders on"]
     out = {"what": f"a store that sells {sales:,.0f} USD a month" if sales else f"accounts at {', '.join(shops)}. Ask whether that store sells, how much a month and what stays after all costs (`store_sales_month_usd`, `store_profit_month_usd`). If it does, this path comes before every option below; if it is empty, skip it",
-           "steps": ["`rb.go-live` step 1b: connect it read-only, all caps from its own last 30 days",
-                     "`calibrate` its order and ad exports: its own cost per order and refusals beat every number in this repo from about 100 orders on",
-                     "`cash state/cash.toml`: 90 days of bank balance before one more dollar goes into ads",
+           "steps": steps + ["`cash state/cash.toml`: 90 days of bank balance before one more dollar goes into ads",
                      "Raise what works there: ads by 30% steps while the last 7 days cost 70% of break-even or less (`adtest`), then a second product, then a second country of the same store",
-                     "Then `show rb.next`: new country, marketplace, second store or purchase, each with its test and the number that decides"]}
-    if profit:
-        worth = buy.deal(24 * profit, profit)["most_to_pay_for_24_month_payback"]
-        out["compare"] = f"it earns about {profit * 12:,.0f} USD a year. An option below has to beat what the same money and hours add there. Measure for a purchase: a store with this profit is worth at most {worth:,.0f} USD, paid back in 24 months (`buy`)"
+                     "Then `show rb.next`: new country, marketplace, own store, second store or purchase, each with its test and the number that decides"]}
+    if profit is not None and profit <= 0 and (sales or profit):
+        out["loses"] = f"it loses {-profit:,.0f} USD a month: repair or close it first (`find <problem> --kind failure`, `rb.month-close`, `rb.close`). No new store, country or budget before three months over zero" if profit else "it earns nothing: find the leak first (`rb.month-close`), before a new store, country or budget"
+    elif profit:
+        out["compare"] = f"it earns about {profit * 12:,.0f} USD a year. An option below has to beat what the same money and hours add there"
     return out
+
+
+def _number(intake: dict, key: str, default, below_zero: bool = False):
+    """An amount from the intake. 0 is an answer, not a blank; a negative or endless sum is a slip of the pen that would earn money on paper."""
+    v = intake.get(key)
+    if v is None or v == "":
+        return default
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        x = math.nan
+    if not math.isfinite(x) or (x < 0 and not below_zero):
+        raise ValueError(f"{key} = {v!r}: give an amount in USD, 0 or more" if not below_zero else f"{key} = {v!r}: give an amount in USD")
+    return x
+
+
+def by_hand(x: dict, c: scenario.Case) -> list[str]:
+    """What stays with people. Hours are not known here: write them down in the first two weeks."""
+    shopify = "shopify" in x["platforms"]
+    out = ["every day: read orders, ad spend and stops in the panel, pause ads yourself" if not shopify else "on Shopify the loop reads and pauses each day; on another platform of this option you do"]
+    if c.order.cod_share >= 0.1 and scenario.tables()["models"][c.model].get("listed") is not True:
+        out.append("every day: confirm each cash order by message or call before it ships")
+    if c.stock:
+        out.append("each week: count, reorder and pack stock, or pay somebody who does")
+    elif scenario.tables()["models"][c.model]["supply"] != "none":
+        out.append("every day: hand new orders to the supplier" + (" (`ops handoff` writes the file)" if shopify else ""))
+    return out + ["customer mail, supplier payments, every signature for money, monthly tax papers"]
+
+
+def short(r: dict) -> dict:
+    """The ten numbers an owner hears first. The whole answer stays in `choose` without --short."""
+    keep = ("route", "model", "market", "platforms", "verdict", "p_loss_1y", "profit_p50_1y", "money_for_this_bet_usd", "stop_this_bet_after_losing_usd", "release_first_usd", "unsourced_inputs", "stays_by_hand", "win")
+    out = {k: r[k] for k in ("answer", "gate", "running_store", "total_stop_usd", "monthly_loss_limit_usd") if k in r}
+    out["options"] = [{k: x[k] for k in keep if k in x} | {"products_to_test": x["first_test"]["products_affordable_now"], "product_must": x["product_must"]["by_price"] if x.get("product_must") else None} for x in r["options"]]
+    out["listing_tests"] = [{k: x[k] for k in ("route", "model", "market", "platforms") if k in x} for x in r["listing_tests"]]
+    return out | {"blocked": len(r["blocked"]), "notes": r["notes"], "rest": "seller access, blockers, papers and reasons: the same command without --short"}
 
 
 def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     home = intake["residence"].upper()
-    capital = float(intake["capital_usd"])
-    ads = intake.get("ad_money", True)
+    capital = _number(intake, "capital_usd", None)
+    if capital is None:
+        raise ValueError("capital_usd is missing: the money the owner puts in, in USD")
+    ads = intake.get("ad_money", True) and _number(intake, "ads_per_day_usd", 1.0) > 0       # 0 USD of ads a day is an owner without ad money
     if intake.get("total_loss_limit_usd") is None:
         raise ValueError("total_loss_limit_usd is missing. Ask the owner for two numbers: the money they put in (capital_usd) and the most of it they accept to lose for good")
-    total = min(float(intake["total_loss_limit_usd"]), capital)
-    monthly = min(float(intake.get("monthly_loss_limit_usd") or capital * 0.3), total)
+    total = min(_number(intake, "total_loss_limit_usd", 0.0), capital)
+    monthly = min(_number(intake, "monthly_loss_limit_usd", capital * 0.3), total)
     company = {x.upper() for x in intake.get("has_company_in", [])}
     given = scenario.one_name(intake.get("overrides"))        # the owner's own numbers, same keys as `--set`
     own, per_model = {k: v for k, v in given.items() if not isinstance(v, dict)}, {k: scenario.one_name(v) for k, v in given.items() if isinstance(v, dict)}     # [overrides.dealer_dropship]: that model only
@@ -297,7 +355,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     paths = _toml("data/model/paths.toml")
     markup = ad_markup(home)
     limit = allowance(home, home in company) if ads else None
-    per_day = float(intake.get("ads_per_day_usd") or 0)
+    per_day = _number(intake, "ads_per_day_usd", 0.0)
     # An EU trader under the VAT limit owes the home VAT on ads billed from another member state and never gets it back, F:eu.vat.exempt_buys_services
     vat_on_ads = known[home]["vat"] if intake.get("vat_registered") is False and home in goods.EU and home in known else 0.0
     refused = listings.load().facts.get(f"{home.lower()}.ads.card_refused")
@@ -353,6 +411,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                     ov = {"common.ad_markup": vat_on_ads, **ov}
                 if markup and market != home and base == home:       # the home market's own ad price holds it already
                     ov = {"common.ad_markup": markup, **ov}
+                ov = scenario.model_terms(market, model, ov)
                 try:
                     c = scenario.build(market, model, ov)
                 except scenario.NotApplicable:
@@ -409,7 +468,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         del x["_rank"]
     sims = [x for x in best.values() if x["verdict"] != "listing test"]
     capped = limit if limit and limit["kind"] == "law" and not per_day else None
-    near, without = [], []
+    near, without, modelled = [], [], False
     if simulate:
         near = sorted((x for x in sims if ORDER[x["verdict"]] <= 3 and x["first_test"]["products_affordable_now"] >= 1), key=lambda x: (ORDER[x["verdict"]] > 2, rank(x, home, wanted)))[:max(12, top)]
         free = [(per_day, "the owner's limit") if per_day else (ads_ceiling(x["stop_this_bet_after_losing_usd"]), "no limit given: this model's ceiling, `ads_ceiling` in playbook/choose.py") for x in near]
@@ -417,11 +476,16 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         if near and told != free:
             without = [dict(x) for x in near]
             _verdicts(without, 1200, free)
-        if near and _verdicts(near, 1200, told):
+        if near and (modelled := _verdicts(near, 1200, told)):
             sims = [x for x in sims if x in near or ORDER[x["verdict"]] > 2 or x["first_test"]["products_affordable_now"] < 1]       # everything shown was simulated with the owner's own figures
         if capped and without:
             brief = lambda x: {k: x[k] for k in ("model", "market", "verdict", "p_loss_1y", "profit_p50_1y", "profit_p95_1y")}       # noqa: E731
             capped["result_with_and_without_it"] = [{"with": brief(x), "without": brief(y)} for x, y, (cap, _), (more, _) in zip(near, without, told, free) if cap != more and min(ORDER[x["verdict"]], ORDER[y["verdict"]]) <= 2]
+    if capped and not modelled and capped["usd_a_day"] < START_CAP:        # the table knows no card allowance: a pass there says nothing about a store that may spend this little
+        without = [x for x in sims if x["_card"] and ORDER[x["verdict"]] <= 2]
+        sims = [x for x in sims if x not in without]
+        for x in without:
+            blocked.setdefault(f"{x['model']}: the table holds no figure for ads inside the yearly card allowance of {home}, {capped['usd_a_day']:.2f} USD a day. Rerun without --table, with numpy installed", []).append(x["market"])
     for x in sims:
         if ORDER[x["verdict"]] > 2:
             blocked.setdefault(f"{x['model']} {x['verdict']}", []).append(x["market"])
@@ -438,7 +502,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         y["market"].append(x["market"])
     for x in [*good, *shops.values()]:
         r = x.pop("_route")
-        x.pop("_card", None)
+        on_card = x.pop("_card", False)
         ov = x.pop("_override", None) or {}
         if x in good:
             f, case = x["first_test"], scenario.build(x["market"], x["model"], ov)
@@ -448,17 +512,24 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                 x["refusals_assumed"] = told
             f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"a winner so far from {k['min_orders_to_scale']}, raise by 30% while the last 7 days cost 70% of break-even or less"
                                     for k in adtest.table(f["breakeven_cpa"], f["median_new_store_cpa"], multiples=(1, 2, 3, 5))]
-            x["product_must"] = product_bar(x["market"], x["model"], override=ov)
+            x["product_must"] = product_bar(x["market"], x["model"], override=ov, stop=x["stop_this_bet_after_losing_usd"])
+            cap = per_day or (capped["usd_a_day"] if capped and on_card else 0)
+            x["win"] = f"win {x['market']} {x['model']} {x['money_for_this_bet_usd']:g} --stop {x['stop_this_bet_after_losing_usd']:g}" + (f" --ads-per-day {cap:g}" if cap else "") + (" --set " + " ".join(f"{k}={v}" for k, v in ov.items()) if ov else "")
+            if f["monthly_bills_usd"] > 0 and "model.fixed_month" not in ov and x["platforms"] and plats[x["platforms"][0]].get("monthly_cost_usd") == 0:
+                x["monthly_bills_are"] = (f"a guess of {f['monthly_bills_usd']:.0f} USD a month for {scenario.params.load_raw('models')[x['model']]['fixed_month']['why']}. The plan of {x['platforms'][0]} itself costs 0: if nothing else is paid, "
+                                          f"set \"model.fixed_month\" = 0 under [overrides.{x['model']}] and rerun, more tests fit then")
             n = f["products_affordable_now"]
             tests, bills = n * f["all_in_per_product_usd"], f["months_of_bills"] * f["monthly_bills_usd"]
             x["release_first_usd"] = min(round(tests + bills), x["stop_this_bet_after_losing_usd"])
             x["release_rule"] = (f"{n} product tests at {f['all_in_per_product_usd']:.0f} = {tests:.0f} USD, plus {f['months_of_bills']} month(s) of store plan and apps at {f['monthly_bills_usd']:.0f} = {bills:.0f}. "
-                                 f"The typical year of this option ends at {x['profit_p50_1y']:.0f}. The rest of the money stays where it is until a product passes; the stop is a ceiling, not a budget")
+                                 f"The typical year of this option ends at {x['profit_p50_1y']:.0f}. The rest of the money stays where it is until a product passes; the stop is a ceiling, not a budget. "
+                                 f"The count is for the average product at {case.order.price:.2f} USD, which usually fails. The product that `product_must` or `win` asks for costs more to test: `products_that_fit_your_stop` there, and rerun with its price_usd and goods_usd under [overrides.{x['model']}] before money is released")
             if other := google_instead(x["market"], x["model"], ov, case):
                 x["cheaper_channel"] = other
         x["seller_access"] = {p: seller_access(plats[p], home) for p in x["platforms"]}
         x["not_verified"] = r["unverified"][:3]
         channel = ov.get("channel", scenario.tables()["models"][x["model"]]["channel"])
+        x["stays_by_hand"] = by_hand(x, scenario.build(x["market"] if isinstance(x["market"], str) else x["market"][0], x["model"], ov))
         x["automation"] = ("no code here runs this platform: work by its panel, connector or export" if "shopify" not in x["platforms"]
                            else "the daily loop can read and guard it if the store is on Shopify and the ads on Meta" if channel == "meta"
                            else f"this option is priced on {channel}: the loop reads the store, takes those ads from state/other_ads.csv (`OTHER_ADS=csv`, one row a day), judges them and says what to pause by hand. "
@@ -525,7 +596,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         answer = "not yet: settle `gate` first. Then: " + answer
     notes = ["A stop is a trigger, not a floor: bills already under way usually take the loss 10 to 40% past it. The stops printed here already sit that far inside the limits the owner gave.",
              "Doing nothing keeps the capital. Every option has to beat that after tax and the owner's hours; neither is in the simulation.",
-             "What would make the first option pay in most years, in goods cost, price and ad cost: `win <market> <model> <money_for_this_bet_usd>`. Take that goods cost to three suppliers before money moves.",
+             "What would make the first option pay in most years, in goods cost, price and ad cost: the line under `win` of each option (`python3 -m playbook win ...`, it carries this owner's stop and VAT). Take that goods cost to three suppliers before money moves.",
              "Read the route card and the country card of the option (`show <id>`), then rerun `sim` with the owner's own numbers."]
     if income:
         notes.append("`income_paths` holds the first 3 of 12: `find developer --kind path` for all. Counts of app and plugin stores say most products there never sell, so paid jobs come first")
@@ -550,7 +621,11 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                      + (", and it rests on sourced inputs" if CORE & set(mine["unsourced_inputs"]) and not CORE & set(better["unsourced_inputs"]) else ""))
     if any("model.repeat_orders_90d" in v for v in (own, *per_model.values())):
         notes.append("model.repeat_orders_90d is in the numbers: break-even is per new buyer with the orders of the next 90 days, money of day 90 counted on day 1. Only a rate measured on at least 50 own buyers, 90 days after their first order, counts. A hope here turns a losing ad into a winner on paper")
-    if not intake.get("monthly_loss_limit_usd"):
+    if intake.get("wants_hands_off"):
+        mine = next((i for i, x in enumerate(good, 1) if "shopify" in x["platforms"]), None)
+        notes.insert(0, "The owner wants it to run mostly by itself. Nothing here does: the loop reads and guards a Shopify store and pauses its ads, everything under `stays_by_hand` stays with a person. "
+                     + (f"Option {mine} can live on Shopify" + ("" if mine == 1 else f"; option 1 ({good[0]['model']} on {good[0]['platforms'][0]}) cannot, so say that before the owner chooses it") if mine else "No option above lives on Shopify, so all of its daily work is by hand"))
+    if intake.get("monthly_loss_limit_usd") is None:
         notes.insert(0, f"Nobody gave a monthly loss limit: {monthly:.0f} USD was assumed. It decides which options are open, so ask the owner")
     used = {r.get("company_in") for r in routes.values()} | {x["through_company_in"][:2] for x in rows if "through_company_in" in x}
     if idle := sorted(company - {home} - used):

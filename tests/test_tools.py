@@ -230,6 +230,27 @@ class Cli(unittest.TestCase):
         self.assertTrue(all("goods_share" not in r for r in de[len(known):]))
         self.assertEqual({r["subkind"] for r in search.suppliers(kind="pod")}, {"pod"})
 
+    def test_refunds_nobody_counted_stay_the_repos_rate(self):
+        from playbook import calibrate
+        orders, ads = calibrate.from_counts("placed=360,delivered=340,average=1290,ads=20000,prepaid=all")
+        self.assertEqual((orders["cod_orders"], orders["orders"], orders["refund_share_of_sales"]), (0, 340, None))
+        got = calibrate.override("TR", "marketplace_local", orders, ads, 0.0194, 11)
+        self.assertNotIn("model.return_rate", got["override"])
+        self.assertIn("model.return_rate", calibrate.override("TR", "marketplace_local", *calibrate.from_counts("placed=360,delivered=340,average=1290,refunded=0,prepaid=all"), 0.0194, 11)["override"])
+
+    def test_price_and_goods_in_money_for_every_model(self):
+        """`--set model.goods=9` was refused for half of the models, without the right word."""
+        from playbook import economics, scenario
+        for market, model in (("EG", "cod_dropship"), ("US", "china_dropship"), ("TR", "marketplace_local")):
+            for tax in ({}, {"common.cost_vat": 0.14, "market.vat": 0.0}):
+                o = scenario.build(market, model, {"price_usd": 38.33, "goods_usd": 9, **tax}).order
+                self.assertAlmostEqual(o.price, 38.33)
+                self.assertAlmostEqual(o.goods, 9)
+        with self.assertRaisesRegex(KeyError, "goods_share"):
+            scenario.build("EG", "cod_dropship", {"model.goods": 9})
+        c = scenario.build("TR", "cod_stock", {"model.repeat_orders_90d": 0.5})
+        self.assertAlmostEqual(economics.breakeven_roas(c.order, c.unit), c.order.price / c.unit.contribution)
+
     def test_a_country_closed_to_parcels_lists_its_own_suppliers(self):
         """`suppliers --into EG` put parcel agents from China first and the two cards that work there between posters and US liquidation."""
         for into, first in (("EG", {"sup.taager", "sup.cairo-wholesale"}), ("TR", {"sup.ews-xml", "sup.merter-laleli"})):

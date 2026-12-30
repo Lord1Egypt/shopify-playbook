@@ -7,7 +7,7 @@ You are a model asked to plan, start or run an online selling business for one o
 2. Read `docs/00-essence.md` (one page).
 3. Look for `state/intake.toml` and `state/log.md`: they hold the owner's situation and what earlier sessions did. `state/` is not in git, so keep a copy where the owner says.
 4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money for the business and how much of it they accept to lose, hours a week, languages, ad money yes or no, companies, goods or a running store they already have, what they want to sell and what they can do for pay. One message, short.
-5. `python3 -m playbook choose state/intake.toml`. Report the loss side first. If it says "do not start", say so.
+5. `python3 -m playbook choose state/intake.toml` (`--short` for the numbers the owner hears first). Report the loss side first. If it says "do not start", say so.
    A store that already sells: skip `choose` (it puts that store first as well, when `store_sales_month_usd` is in the intake). `calibrate` its exports, `cash state/cash.toml`, `show fail:<problem>`, then `rb.go-live` step 1b.
 6. Open the matching runbook (`show rb.<name>` prints one, a wrong name lists all) and follow it.
 
@@ -19,7 +19,8 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Job | Command | File |
 |---|---|---|
 | Which country, model, platform | `choose`, `unit`, `sim` | `data/routes.toml`, `data/countries.toml`, `docs/coverage.md` |
-| What has to be true before it pays: goods cost, price, ad cost, second orders | `win <market> <model> <money> --target 0.4` | `docs/results.md`, table of an even chance |
+| What has to be true before it pays: goods cost, price, ad cost, second orders | the `win` line that `choose` prints, or `win <market> <model> <money>` | `docs/results.md`, table of an even chance |
+| A plan by weeks with money, hours and gates | | `docs/plans.md` |
 | Compare or connect a platform | `find <platform> --kind platform`, `show <id>` | `data/platforms.toml` (pros, cons, fees, who may sell, API, what an agent can automate) |
 | Amount in another currency | `fx 45 EUR EGP` | `data/fx.csv` |
 | How much money for what | `buy`, `stock` | `docs/capital.md` |

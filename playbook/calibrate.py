@@ -78,22 +78,28 @@ def read_ads(path: str | Path) -> dict:
 
 def from_counts(text: str) -> tuple[dict, dict | None]:
     """For a store that lives in WhatsApp or on paper: placed=40,delivered=22,average=850,ads=3200, all in the store's currency.
-    Count only orders old enough to be decided. prepaid=5 if some were paid in advance, refunded=300 in money."""
-    v = {}
+    Count only orders old enough to be decided. prepaid=5 if some were paid in advance, prepaid=all where a marketplace or card takes the money, refunded=300 in money (0 = counted and none).
+    Without refunded= the refund rate stays the repo's: nobody counted is not the same as none."""
+    v, everything = {}, False
     for part in text.split(","):
         k, _, x = part.partition("=")
         if k.strip() not in ("placed", "delivered", "average", "ads", "prepaid", "refunded"):
             raise ValueError(f"unknown count {k.strip()!r}: placed, delivered, average, ads, prepaid, refunded")
+        if k.strip() == "prepaid" and x.strip() == "all":
+            everything = True
+            continue
         v[k.strip()] = float(x)
     if not {"placed", "delivered", "average"} <= set(v):
         raise ValueError("needs at least placed=, delivered= and average=")
+    if everything:       # an order that was never delivered was cancelled before anybody paid at a door: its ad money is spread over the delivered ones
+        v["prepaid"] = v["delivered"]
     pre = int(v.get("prepaid", 0))
     if not 0 <= pre <= v["delivered"] <= v["placed"]:
         raise ValueError("prepaid <= delivered <= placed does not hold")
     sales = v["delivered"] * v["average"]
-    orders = {"orders": int(v["placed"]), "currency": None, "cod_orders": int(v["placed"]) - pre, "cod_delivered": int(v["delivered"]) - pre, "prepaid_orders": pre, "cod_not_settled_left_out": None,
-              "average_order": v["average"], "units_per_order": None, "refunded_orders": None, "refund_share_of_sales": round(v.get("refunded", 0) / sales, 4) if sales else 0.0,
-              "sales": round(sales, 2), "refunds": v.get("refunded", 0)}
+    orders = {"orders": int(v["delivered"] if everything else v["placed"]), "currency": None, "cod_orders": 0 if everything else int(v["placed"]) - pre, "cod_delivered": int(v["delivered"]) - pre, "prepaid_orders": pre, "cod_not_settled_left_out": None, **({"cancelled_before_delivery": int(v["placed"] - v["delivered"])} if everything else {}),
+              "average_order": v["average"], "units_per_order": None, "refunded_orders": None, "refund_share_of_sales": None if "refunded" not in v else round(v["refunded"] / sales, 4) if sales else 0.0,
+              "sales": round(sales, 2), "refunds": v.get("refunded")}
     return orders, {"currency": None, "spend": v["ads"], "impressions": 0, "cpm": None} if "ads" in v else None
 
 
@@ -118,7 +124,9 @@ def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd:
     raw_model, raw_market = params.load_raw("models")[model], params.load_raw("markets")[market]
     ok = orders["prepaid_orders"] + orders["cod_delivered"]
     ov, notes = {}, []
-    if ok:
+    if ok and orders["refund_share_of_sales"] is None:
+        notes.append(f"refunds were not counted: the repo's rate stays, {_range(raw_model, 'return_rate')[0]:.1%} of sales. Give refunded=<money>, 0 if none")
+    elif ok:
         mean, lo, hi = blend_rate(orders["refund_share_of_sales"] * ok, ok, *_range(raw_model, "return_rate"))
         ov["model.return_rate"] = round(mean, 4)
         notes.append(f"refunds {mean:.1%} of sales (90% band {lo:.1%} to {hi:.1%}) from {ok} delivered orders")

@@ -134,10 +134,13 @@ def _case(a):
     """One line instead of a traceback for a wrong market, model or name."""
     from . import scenario
     try:
+        a.set = [[f"{k}={v}" for k, v in scenario.model_terms(a.market.upper(), a.model, pairs(a.set)).items()]]       # price_usd and goods_usd in the table's own names from here on
         return scenario.build(a.market.upper(), a.model, pairs(a.set))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
     except (KeyError, scenario.NotApplicable) as exc:
         ids = ", ".join(scenario.tables()["models"])
-        raise SystemExit(f"{exc}. Names come from data/model/*.toml as market.X, model.X, common.X or channel.X; models: {ids}")
+        raise SystemExit(f"{exc.args[0] if exc.args else exc}. Money for any model: price_usd=38 goods_usd=9. Other names come from data/model/*.toml as market.X, model.X, common.X or channel.X; models: {ids}")
 
 
 def c_unit(a):
@@ -149,9 +152,9 @@ def c_unit(a):
           "breakeven_cpa": round(c.unit.contribution, 2),
           "breakeven_per": {"placed": round(c.unit.contribution, 2), "confirmed": round(c.unit.contribution / max(c.unit.shipped, 1e-9), 2),
                             "delivered": round(c.unit.contribution / max(c.unit.delivered, 1e-9), 2),
-                            "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order), 2) if c.unit.contribution > 0 else None,
+                            "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order, c.unit), 2) if c.unit.contribution > 0 else None,
           "median_new_store_cpa": round(c.median_cpa, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
-          "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
+          "goods_figures": choose.goods_are(c), "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
 
 
 def c_floor(a):
@@ -172,7 +175,10 @@ def c_win(a):
     """What has to be true before this case stops losing in most years."""
     from . import win
     c = _case(a)
-    show(win.conditions(c.market, a.model, a.capital, a.target, pairs(a.set)))
+    try:
+        show(win.conditions(c.market, a.model, a.capital, a.target, pairs(a.set), stop=a.stop, ads_per_day=a.ads_per_day))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
 
 
 def c_sim(a):
@@ -285,7 +291,8 @@ def c_legal(a):
 def c_choose(a):
     from . import choose
     try:
-        show(choose.choose(choose.load_intake(a.intake), a.top, not a.table))
+        r = choose.choose(choose.load_intake(a.intake), a.top, not a.table)
+        show(choose.short(r) if a.short else r)
     except (KeyError, ValueError) as exc:
         raise SystemExit(f"{a.intake}: {exc.args[0] if exc.args else exc}") from None
 
@@ -1295,7 +1302,7 @@ def main(argv=None) -> int:
     def case(q):
         q.add_argument("market")
         q.add_argument("model", help="id from data/model/models.toml")
-        q.add_argument("--set", action="append", nargs="+", default=[], metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
+        q.add_argument("--set", action="append", nargs="+", default=[], metavar="scope.name=value", help="e.g. price_usd=38 goods_usd=9 market.cpm=9 common.entrant=1")
         return q
 
     q = add("fx", c_fx, "amount in another currency, monthly rate: `fx 45 EUR` or `fx 45 EUR EGP`")
@@ -1327,6 +1334,8 @@ def main(argv=None) -> int:
     q = case(add("win", c_win, "what goods cost, price, ad cost or repeat rate stops a case from losing in most years (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--target", type=float, default=0.5, help="share of losing years to get down to, 0.5 by default")
+    q.add_argument("--stop", type=float, help="the owner's stop in USD, as in `choose`; default 35%% of capital")
+    q.add_argument("--ads-per-day", type=float, help="never more than this many USD of ads a day")
     q = case(add("sim", c_sim, "first-year cash simulation (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
@@ -1352,6 +1361,7 @@ def main(argv=None) -> int:
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)
     q.add_argument("--table", action="store_true", help="fast: use the table in results/ instead of simulating each option at the owner's own money and stop")
+    q.add_argument("--short", action="store_true", help="only what the owner hears first: loss, typical year, stop, release, tests, what stays by hand")
     add("product", c_product, "score product candidates from a TOML file, format in data/product.example.toml").add_argument("file")
     q = add("etsy", c_etsy, "Etsy order economics and listing test")
     q.add_argument("price", type=float)
@@ -1391,7 +1401,7 @@ def main(argv=None) -> int:
     q.add_argument("orders", nargs="?", help="Shopify order export")
     q.add_argument("--ads", help="Meta export")
     q.add_argument("--other-spend", type=float, default=0.0, help="spend on Google, TikTok and others in the same days and currency; without it their orders flatter Meta")
-    q.add_argument("--counts", help="no export: placed=40,delivered=22,average=850,ads=3200 in store currency")
+    q.add_argument("--counts", help="no export: placed=40,delivered=22,average=850,ads=3200,refunded=300 in store currency; prepaid=5, or prepaid=all where a marketplace takes the money")
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
     q.add_argument("--goods", type=float, help="everything per order until the goods are ready to go out, USD: price, freight, duty; for dropshipping from China also the parcel")
     q.add_argument("--vat-registered", action="store_true", help="Egypt: the ad tax comes back and VAT leaves the price")
