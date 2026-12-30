@@ -161,7 +161,7 @@ def c_sim(a):
     _case(a)
     if a.stop and a.stop <= 1:
         raise SystemExit(f"--stop is money in USD, not a share: for {a.stop:.0%} of the capital write --stop {a.stop * a.capital:.0f}")
-    pol = sim.with_policy(sim.Policy.for_capital(a.capital), max_loss=min(a.stop / a.capital, 1.0)) if a.stop else None
+    pol = sim.with_policy(sim.Policy.for_capital(a.capital), **({"max_loss": min(a.stop / a.capital, 1.0)} if a.stop else {}), **({"spend_cap": a.ads_per_day} if a.ads_per_day else {})) if a.stop or a.ads_per_day else None
     r = sim.run(a.market.upper(), a.model, a.capital, policy=pol, override=pairs(a.set) or None, runs=a.runs, days=a.days, seed=a.seed)
     show({k: round(v, 3) if isinstance(v, float) else v for k, v in r.summary().items()})
 
@@ -1074,6 +1074,18 @@ def _ops(a):
         return print(f"log intact, stop switch: {g.stopped or 'off'}")
 
 
+def owner_language(path: Path = ROOT / "state" / "intake.toml") -> str | None:
+    """Language of the messages to the owner from the intake, when nobody set OWNER_LANG: the first one there that the messages exist in, else English."""
+    try:
+        d = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    for lang in d.get("languages", []):
+        if lang in ("ar", "en", "de", "tr"):
+            return "ar-EG" if lang == "ar" and d.get("residence") == "EG" else lang
+    return "en"
+
+
 def main(argv=None) -> int:
     import signal
     if hasattr(signal, "SIGPIPE"):
@@ -1122,6 +1134,7 @@ def main(argv=None) -> int:
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
     q.add_argument("--stop", type=float, help="stop after losing this many USD; default 35%% of capital")
+    q.add_argument("--ads-per-day", type=float, help="never more than this many USD of ads a day, as in `figures_from` of `choose`")
     q.add_argument("--days", type=int, default=365)
     q.add_argument("--seed", type=int, default=7)
     add("landed", c_landed, "compare supply routes from a TOML file of [[route]] tables, fields in playbook/landed.py").add_argument("file")
@@ -1206,6 +1219,9 @@ def main(argv=None) -> int:
     q.add_argument("--set", action="append", metavar="SLOT=TEXT", help="ops answer: what the store cannot know, for example new_date=2027-01-14")
     q.add_argument("--sent", nargs="?", const="today", metavar="DAY", help="ops answer: the text went out (that day), keep its promises")
     a = p.parse_args(argv)
+    if a.cmd == "ops" and (lang := owner_language()):
+        import os
+        os.environ.setdefault("OWNER_LANG", lang)
     return a.fn(a) or 0
 
 

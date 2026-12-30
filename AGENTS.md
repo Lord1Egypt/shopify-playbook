@@ -6,9 +6,9 @@ You are a model asked to plan, start or run an online selling business for one o
 1. `python3 -m playbook check` must end with 0 errors. Python 3.11+. Only `sim`, `organic` and `study` need numpy (`python3 -m pip install numpy`).
 2. Read `docs/00-essence.md` (one page).
 3. Look for `state/intake.toml` and `state/log.md`: they hold the owner's situation and what earlier sessions did. `state/` is not in git, so keep a copy where the owner says.
-4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money for the business and how much of it they accept to lose, hours a week, languages, ad money yes or no, companies or goods they already have. One message, short.
+4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money for the business and how much of it they accept to lose, hours a week, languages, ad money yes or no, companies, goods or a running store they already have, what they want to sell and what they can do for pay. One message, short.
 5. `python3 -m playbook choose state/intake.toml`. Report the loss side first. If it says "do not start", say so.
-   A store that already sells: skip `choose`. `calibrate` its exports, `cash state/cash.toml`, `show fail:<problem>`, then `rb.go-live` step 1b.
+   A store that already sells: skip `choose` (it puts that store first as well, when `store_sales_month_usd` is in the intake). `calibrate` its exports, `cash state/cash.toml`, `show fail:<problem>`, then `rb.go-live` step 1b.
 6. Open the matching runbook (`grep '^## rb' docs/runbooks.md`) and follow it.
 
 Talk to the owner in the language and dialect they wrote in: short messages, English technical terms, no reports unless asked. `languages` in the intake says which customer texts they can check. Work in English in the files; some older notes are in Arabic.
@@ -29,7 +29,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Owner with no money but a skill | `etsy`, `organic` | `docs/capital.md` plan 0, `templates/service/` |
 | Text for pages, support, policies, ads, approvals | `find <topic> --kind template` | `templates/index.toml` first, then one file |
 | Money runs short, payouts late, supplier wants cash | `cash state/cash.toml` | `data/cash.example.toml`, `rb.payout-hold`, `templates/cash/` |
-| Duties before the first order | `legal DE` (57 countries; without a code it lists them), `show <country>` | `data/legal.toml` |
+| Duties before the first order | `legal DE` (57 countries; without a code it lists them), then `legal DE --goods "argan cream" --seller MA`: papers for this kind of goods and for a seller from there; `show <country>` | `data/legal.toml`, `[[document]]` in `data/product_score.toml` |
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Practise without a store or account | `ops practice new`, `next`, `ship`, `buy <product>`, `hit <trouble>`, `mend`, `hand`, `sign` | `rb.go-live` |
 | Put a price or a product back after trouble | `ops price <product>`, `ops publish <product>` | `rb.bad-price`, `rb.restart` |
