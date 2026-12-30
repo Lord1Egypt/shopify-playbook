@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
-import fcntl
+import errno
 import hashlib
 import hmac
 import json
@@ -29,6 +29,22 @@ from pathlib import Path
 from .. import ROOT
 from . import ed25519
 from .words import say
+
+try:
+    import fcntl
+
+    def hold(fh) -> None:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+except ImportError:         # Windows
+    import msvcrt
+
+    def hold(fh) -> None:
+        while True:
+            try:
+                return msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)       # waits ten seconds by itself, then raises
+            except OSError as exc:
+                if exc.errno != errno.EDEADLOCK:
+                    raise
 
 SPENDING = {"activate_ad", "raise_budget", "place_supplier_order", "refund", "start_subscription"}
 SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}      # these never wait for the log, a lock or a signature
@@ -132,7 +148,7 @@ class Guard:
     def lock(self, name: str = ".lock"):
         """.lock: one executor at a time, so two agents cannot both pass the cap check. .ledger.lock: one writer of the log."""
         with open(self.state / name, "w") as fh:
-            fcntl.flock(fh, fcntl.LOCK_EX)
+            hold(fh)        # the system lets go when the file is closed
             yield
 
     def entries(self) -> list[dict]:

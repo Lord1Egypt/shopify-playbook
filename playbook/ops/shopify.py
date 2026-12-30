@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -16,6 +17,10 @@ import urllib.request
 import zoneinfo
 
 API_VERSION = "2026-10"     # supported for 12 months from release; the client fails loudly if Shopify serves another one
+
+
+class NoTrust(Exception):
+    """This machine cannot check who answers: nothing was sent, and waiting does not help."""
 
 
 def http(method: str, url: str, headers: dict, body: bytes | None, timeout: float = 30):
@@ -26,6 +31,9 @@ def http(method: str, url: str, headers: dict, body: bytes | None, timeout: floa
     except urllib.error.HTTPError as e:
         return e.code, {k.lower(): v for k, v in e.headers.items()}, e.read()
     except (urllib.error.URLError, TimeoutError, ConnectionError) as e:     # nobody knows whether it arrived: 599, so reads repeat and writes say so
+        if isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+            raise NoTrust(f"no trusted certificate for {urllib.parse.urlsplit(url).hostname} on this machine. macOS with Python from python.org: open Applications > Python 3.x > Install Certificates.command. "
+                          "Behind a company proxy: set SSL_CERT_FILE to its certificate file") from None
         return 599, {}, json.dumps({"no_answer": str(e)[:200]}).encode()
 
 
@@ -35,6 +43,33 @@ class ShopifyError(Exception):
 
 TOKEN_ERRORS = {"shop_not_permitted": "the app and the store are not in the same organization", "application_cannot_be_found": "wrong client id",
                 "app_not_installed": "install the app in the store first, or again: rb.token"}
+
+
+def silent(raw: bytes | None) -> str:
+    """"" or why nobody answered, as `http` noted it."""
+    d = parse(raw)
+    return f"no answer from the other side ({d['no_answer']})" if isinstance(d, dict) and "no_answer" in d else ""
+
+
+def permanent(shop: str) -> str:
+    """The permanent name of a store out of what people paste: the bare name, the address, the admin's address. Anything else comes back as it was."""
+    x = shop.strip().strip("\"'").removeprefix("https://").removeprefix("http://").rstrip("/").lower()
+    if m := re.match(r"admin\.shopify\.com/store/([a-z0-9][a-z0-9-]*)", x):
+        return f"{m[1]}.myshopify.com"
+    if m := re.match(r"([a-z0-9][a-z0-9-]*)(?:\.myshopify\.com(?:/.*)?)?$", x):
+        return f"{m[1]}.myshopify.com"
+    return shop
+
+
+def unknown_zone(name: str | None) -> bool:
+    """Windows brings no time zones: then `zone` says UTC and every day is cut at the wrong hour."""
+    if not name:
+        return False
+    try:
+        zoneinfo.ZoneInfo(name)
+        return False
+    except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+        return True
 
 
 def zone(name: str | None) -> dt.tzinfo:
@@ -72,7 +107,7 @@ class Shopify:
                 self.sleep(min(2 ** attempt, 30))
             d = parse(raw)
             if status != 200 or not (d or {}).get("access_token"):
-                why = next((f"{k}: {v}" for k, v in TOKEN_ERRORS.items() if k in raw.decode("utf-8", "replace")), "no known reason in the answer")
+                why = next((f"{k}: {v}" for k, v in TOKEN_ERRORS.items() if k in raw.decode("utf-8", "replace")), silent(raw) or "no known reason in the answer")
                 raise ShopifyError(f"token request failed with {status} ({why})")
             self.scopes = set(filter(None, (d.get("scope") or "").split(",")))
             self._token, self._until = d["access_token"], self.clock() + float(d.get("expires_in", 86399))
@@ -112,7 +147,7 @@ class Shopify:
                 if isinstance(payload, dict) and payload.get("userErrors"):
                     raise ShopifyError(json.dumps(payload["userErrors"])[:500])
             return d["data"]
-        raise ShopifyError("gave up after 6 tries")
+        raise ShopifyError(f"gave up after 6 tries: {silent(raw) or f'HTTP {status}'}")
 
     def orders_since(self, iso: str):
         q = """query($after: String, $q: String!) { orders(first: 100, after: $after, query: $q, sortKey: UPDATED_AT) {
@@ -202,7 +237,7 @@ class Shopify:
         """One order by the number the buyer sees (#1007) or by its long id, with what a reply needs. None when it is not exactly one."""
         n = "".join(str(int(c)) if c.isdecimal() else c for c in number.strip().lstrip("#"))       # Arabic digits too
         q = f"id:{n}" if n.isdigit() and len(n) >= 9 else "name:" + re.sub(r"[^\w-]", "", n)
-        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus displayFulfillmentStatus paymentGatewayNames tags risk { recommendation } customer { firstName }
+        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus displayFulfillmentStatus paymentGatewayNames tags risk { recommendation }
           currentTotalPriceSet { presentmentMoney { amount currencyCode } } totalRefundedSet { presentmentMoney { amount } } shippingAddress { name address1 city zip countryCodeV2 phone }
           lineItems(first: 50) { nodes { title quantity } } refunds(first: 20) { id createdAt totalRefundedSet { presentmentMoney { amount currencyCode } } }
           fulfillments(first: 10) { status createdAt deliveredAt estimatedDeliveryAt trackingInfo(first: 10) { company number url } } } } }""", {"q": q})["orders"]["nodes"]

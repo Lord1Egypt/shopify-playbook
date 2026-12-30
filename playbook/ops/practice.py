@@ -23,12 +23,11 @@ import os
 import random
 import re
 import secrets
-import subprocess
 import time
 import urllib.parse
 from pathlib import Path
 
-from . import ed25519
+from . import ed25519, rsa
 from .guard import b64, unb64
 
 UTC = dt.timezone.utc
@@ -105,8 +104,7 @@ class Practice:
                   "spend": [], "orders": [], "disputes": [], "payouts": []}
         seed_bytes = secrets.token_bytes(32)        # a new one each time: this key must never be worth anything elsewhere
         (self.dir / "practice_owner.key").write_text(b64(seed_bytes), encoding="utf-8")
-        pem = subprocess.run(["openssl", "genrsa", "2048"], capture_output=True, text=True, check=True).stdout
-        key = {"client_email": "practice@example.invalid", "token_uri": "https://oauth2.googleapis.com/token", "private_key": pem}
+        key = {"client_email": "practice@example.invalid", "token_uri": "https://oauth2.googleapis.com/token", "private_key": rsa.throwaway()}
         (self.dir / "google_key.json").write_text(json.dumps(key), encoding="utf-8")
         (self.dir / "practice.env").write_text("\n".join((
             f"SHOPIFY_SHOP={SHOP}", "SHOPIFY_CLIENT_ID=practice", "SHOPIFY_CLIENT_SECRET=practice", f"STORE_STARTED_AT={start}",
@@ -334,7 +332,7 @@ class Practice:
         if "shopify" in self.w["broken"]:
             return 400, {"error": "app_not_installed"}
         if u.path.endswith("access_token"):
-            return 200, {"access_token": "practice", "expires_in": 86399, "scope": "read_products,write_products,read_publications,write_publications,read_locations,write_merchant_managed_fulfillment_orders,read_orders,read_all_orders,read_shopify_payments_disputes,read_shopify_payments_payouts"}
+            return 200, {"access_token": "practice", "expires_in": 86399, "scope": "read_products,write_products,read_publications,write_publications,read_locations,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders,read_orders,write_orders,read_inventory,read_all_orders,read_shopify_payments_accounts,read_shopify_payments_disputes,read_shopify_payments_payouts"}
         d = json.loads(body)
         q, v = d["query"], d["variables"]
         money = lambda x: {"shopMoney": {"amount": f"{x:.2f}", "currencyCode": "USD"}}        # noqa: E731
@@ -393,7 +391,7 @@ class Practice:
         if "customerLocale" in q:
             seen = lambda x: {"presentmentMoney": {"amount": f"{x:.2f}", "currencyCode": "USD"}}       # noqa: E731
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "email": f"buyer{o['id'][-4:]}@example.com", "phone": None, "customerLocale": "de" if int(o["id"]) % 2 else "en",
-                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "customer": {"firstName": buyer(o["id"]).split()[0]}, "currentTotalPriceSet": seen(o["total"] - o["refunded"]), "totalRefundedSet": seen(o["refunded"]),
+                      "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "currentTotalPriceSet": seen(o["total"] - o["refunded"]), "totalRefundedSet": seen(o["refunded"]),
                       "tags": o.get("tags", []), "risk": risk(o), "shippingAddress": address(o), "lineItems": {"nodes": [{"title": w["products"][o["product"]]["title"], "quantity": 1}]},
                       "refunds": [{"id": f"gid://shopify/Refund/6{o['id']}", "createdAt": o["changed"] + "T12:00:00Z", "totalRefundedSet": seen(o["refunded"])}] if o["refunded"] else [],
                       "fulfillments": [{"status": "SUCCESS", "createdAt": o["sent"] + "T12:00:00Z", "deliveredAt": self._delivered(o), "estimatedDeliveryAt": None, "trackingInfo": [{"url": None, **o["tracking"]}]}] if o.get("tracking") else []}

@@ -1568,6 +1568,9 @@ def main(argv=None) -> int:
     import signal
     if hasattr(signal, "SIGPIPE"):
         signal.signal(signal.SIGPIPE, signal.SIG_DFL)      # `| head` ends the program quietly
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8")            # Windows pipes speak cp1252, which has no Arabic
     p = argparse.ArgumentParser(prog="python3 -m playbook", description=__doc__)
     s = p.add_subparsers(dest="cmd", required=True)
 

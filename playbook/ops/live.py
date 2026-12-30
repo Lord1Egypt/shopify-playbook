@@ -45,7 +45,7 @@ import re
 
 from .loop import Ad, Product, Snapshot
 from .meta import QUIET, Meta
-from .shopify import Shopify, zone
+from .shopify import Shopify, ShopifyError, unknown_zone, zone
 
 TAG = re.compile(r"\[pb:(\d+)\]")
 NEVER_PAID = {"VOIDED", "EXPIRED"}
@@ -131,6 +131,9 @@ class LiveWorld:
         self.manual = manual or {}      # {"prepaid_orders_30d": 120, "disputes_30d": 1, "payout_days_late": 0}
         self.store, self.all_orders, self.clock = store or {}, all_orders_scope, clock
         zones = [self.info.get("timezone_name"), *(c.zone() for c, _ in self.platforms if hasattr(c, "zone"))]
+        name = self.info.get("timezone_name")
+        if isinstance(name, str) and unknown_zone(name):
+            self.trouble.append(f"this machine does not know the time zone {name} of the ad account, so days are cut in UTC: `python3 -m pip install tzdata`")
         self.zone = zone(zones[0]) if isinstance(zones[0], str) else next((z for z in zones[1:] if z), dt.timezone.utc)
 
     def _usd(self, minor) -> float:
@@ -418,7 +421,11 @@ class LiveWorld:
             for since in {began, month}:
                 spent_by[f"{client.name}|{getattr(client, 'customer', getattr(client, 'advertiser', ''))}|{since}"] = sum(r[2] for r in listed if r[3] == client.name.lower() and r[0] >= since)
         read = {"store": getattr(self.shop, "shop", ""), "orders": per_day, "orders_from": max(began, today - dt.timedelta(days=30)).isoformat(), "spend": {k: round(x, 2) for k, x in spent_by.items()}}
-        till = self._processor(today, seen, when)
+        try:
+            till = self._processor(today, seen, when)
+        except ShopifyError as exc:     # a missing right to look at the processor must not hide orders and ads
+            till = {}
+            problems.append(f"disputes and payouts cannot be read ({exc!s:.160}): `ops connect check`")
         money_at_risk = till.pop("disputed_usd", 0.0)
         # an order of today or of the last working day is new, one that hand-off holds or has in its file is known: only the rest was forgotten
         fine = self.processed | {i for i in alive if work_days_between(when[i], today) <= 1 or self.waits & {i.rsplit("/", 1)[-1], str(seen[i].get("name"))}}
@@ -431,6 +438,10 @@ class LiveWorld:
         """Disputes and payouts from Shopify Payments, when the store uses it and the scopes are there. Nothing = unknown, and the trips stay off."""
         scopes, out = getattr(self.shop, "scopes", set()), {}
         at = lambda x: dt.datetime.fromisoformat(x.replace("Z", "+00:00")).date()       # noqa: E731
+        if not scopes & {"read_shopify_payments", "read_shopify_payments_accounts"}:       # both lists hang on the account, which has a right of its own: F:shopify.gql.scope.payments_account
+            if scopes & {"read_shopify_payments_disputes", "read_shopify_payments_payouts"}:
+                raise ShopifyError("the app lacks read_shopify_payments_accounts")
+            return out
         if "read_shopify_payments_disputes" in scopes and (found := self.shop.disputes()) is not None:
             out["disputed_usd"] = sum(float((d.get("amount") or {}).get("amount") or 0) for d in found if d.get("status") in ("NEEDS_RESPONSE", "UNDER_REVIEW"))
             out["disputes_30d"] = sum(d["type"] == "CHARGEBACK" and (today - at(d["initiatedAt"])).days < 30 for d in found)

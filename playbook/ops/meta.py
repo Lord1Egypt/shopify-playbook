@@ -12,7 +12,7 @@ import json
 import time
 import urllib.parse
 
-from .shopify import http, parse, zone
+from .shopify import http, parse, silent, zone
 
 VERSION = "v27.0"       # F:meta.marketing_api.latest
 ZERO_DECIMAL = {"JPY", "KRW", "CLP", "VND", "TWD", "HUF", "ISK", "COP", "CRC", "IDR", "PYG"}   # F:metaapi.currency.offset
@@ -56,7 +56,7 @@ class Meta:
             if status != 200 or err or d is None:
                 raise MetaError(f"{status} {err.get('code')} {err.get('message', '')[:300]}")
             return d
-        raise MetaError("rate limited for too long")
+        raise MetaError(silent(raw) or "rate limited for too long")
 
     def money(self, amount: float, currency: str) -> int:
         return round(amount if currency in ZERO_DECIMAL else amount * 100)

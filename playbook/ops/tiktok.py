@@ -13,7 +13,7 @@ import json
 import time
 import urllib.parse
 
-from .shopify import http, parse, zone
+from .shopify import http, parse, silent, zone
 
 BASE = "https://business-api.tiktok.com/open_api/v1.3/"
 LIMITS = {40016, 40100, 40133}      # too many requests; the minute limit clears after about five minutes
@@ -49,7 +49,7 @@ class TikTok:
             if status != 200 or code not in (0, PARTLY):         # TikTok answers 200 with an error code inside
                 raise TikTokError(f"{status} {code} {str(d.get('message', ''))[:300]}")
             return d.get("data") or {}
-        raise TikTokError("rate limited or down for too long")
+        raise TikTokError(silent(raw) or "rate limited or down for too long")
 
     def pages(self, path: str, params: dict):
         page = 1

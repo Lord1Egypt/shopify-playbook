@@ -5,6 +5,7 @@ tests/contracts/<platform>/*.json: request and answer with source page. "origin"
 import datetime as dt
 import json
 import unittest
+from unittest import mock
 import urllib.parse
 from pathlib import Path
 
@@ -151,15 +152,40 @@ class ShopifyContract(unittest.TestCase):
     def test_disputes_and_payouts_feed_the_trips(self):
         d, p = contract("shopify/disputes")["response"], contract("shopify/payouts")["response"]
         nodes = [e["node"] for e in d["data"]["shopifyPaymentsAccount"]["disputes"]["edges"]]
-        s = self.shop(d, p, token={**contract("shopify/token")["response"], "scope": "read_shopify_payments_disputes,read_shopify_payments_payouts"})
+        s = self.shop(d, p, token={**contract("shopify/token")["response"], "scope": "read_shopify_payments_accounts,read_shopify_payments_disputes,read_shopify_payments_payouts"})
         s.token()
         w = LiveWorld(s, NoMeta(), {}, set(), "2026-09-01")
         got = w._processor(dt.date(2026, 9, 12), {}, {})
         self.assertEqual(got["disputes_30d"], sum(n["type"] == "CHARGEBACK" for n in nodes))
         self.assertEqual(got["payout_days_late"], 0)            # payouts of the sample are from August
-        late = self.shop(p, token={**contract("shopify/token")["response"], "scope": "read_shopify_payments_payouts"})
+        late = self.shop(p, token={**contract("shopify/token")["response"], "scope": "read_shopify_payments_accounts,read_shopify_payments_payouts"})
         late.token()
         self.assertGreater(LiveWorld(late, NoMeta(), {}, set(), "2026-08-01")._processor(dt.date(2026, 8, 13), {}, {})["payout_days_late"], 2)
+
+    def test_no_right_to_the_payments_account_does_not_blind_the_loop(self):
+        none = {"data": {"orders": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}
+        s = self.shop(none, token={**contract("shopify/token")["response"], "scope": "read_orders,read_shopify_payments_disputes"})
+        s.token()
+        seen = LiveWorld(s, NoMeta(), {}, set(), "2026-12-01", clock=lambda: dt.datetime(2026, 12, 9, tzinfo=UTC)).read()
+        self.assertTrue(any("read_shopify_payments_accounts" in p for p in seen.problems))
+
+    def test_no_query_asks_for_the_customer_object(self):
+        """It needs read_customers, a right nobody was told to grant: every reply would have failed."""
+        import inspect
+        self.assertNotRegex(inspect.getsource(Shopify), r"customer \{")
+
+    def test_store_name_as_people_paste_it(self):
+        from playbook.ops.shopify import permanent
+        for x in ("my-store", "https://my-store.myshopify.com/", "my-store.myshopify.com/admin", "https://admin.shopify.com/store/my-store/settings/apps", '"my-store.myshopify.com" '):
+            self.assertEqual(permanent(x), "my-store.myshopify.com")
+        self.assertEqual(permanent("shop.example.com"), "shop.example.com")     # refused by the client, in its own words
+
+    def test_a_machine_without_time_zones_says_so(self):
+        import zoneinfo
+        info = {"currency": "USD", "timezone_name": "Africa/Cairo"}
+        with mock.patch.object(zoneinfo, "ZoneInfo", side_effect=zoneinfo.ZoneInfoNotFoundError("x")):
+            w = LiveWorld(self.shop(), mock.Mock(account_info=lambda: info), {}, set(), "2026-12-01")
+        self.assertIn("tzdata", w.trouble[0])
 
 
 class MetaContract(unittest.TestCase):

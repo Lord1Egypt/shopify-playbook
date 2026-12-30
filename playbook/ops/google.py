@@ -13,12 +13,11 @@ import base64
 import datetime as dt
 import json
 import re
-import subprocess
-import tempfile
 import time
 import urllib.parse
 
-from .shopify import http, parse, zone
+from . import rsa
+from .shopify import http, parse, silent, zone
 
 VERSION = "v26"
 ITEM = re.compile(r"shopify_[a-z]{2}_(\d+)_", re.I)
@@ -30,17 +29,14 @@ class GoogleAdsError(Exception):
 
 
 def service_account_token(key: dict, transport=http, clock=time.time, sign=None) -> tuple[str, float]:
-    """A signed request with the key file of a service account. Signing uses the openssl program: Python has no RSA of its own."""
+    """A signed request with the key file of a service account."""
     b64 = lambda x: base64.urlsafe_b64encode(x).rstrip(b"=")       # noqa: E731
     now = int(clock())
     claim = {"iss": key["client_email"], "scope": "https://www.googleapis.com/auth/adwords", "aud": key["token_uri"], "iat": now, "exp": now + 3600}
     text = b64(json.dumps({"alg": "RS256", "typ": "JWT"}).encode()) + b"." + b64(json.dumps(claim).encode())
     if sign is None:
         def sign(data: bytes) -> bytes:
-            with tempfile.NamedTemporaryFile("w", suffix=".pem") as fh:       # readable by this user alone, gone right after
-                fh.write(key["private_key"])
-                fh.flush()
-                return subprocess.run(["openssl", "dgst", "-sha256", "-sign", fh.name], input=data, capture_output=True, check=True).stdout
+            return rsa.sign(key["private_key"], data)
     form = {"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": (text + b"." + b64(sign(text))).decode()}
     return _token(key["token_uri"], form, transport, now)
 
@@ -49,7 +45,7 @@ def _token(url: str, form: dict, transport, now: float) -> tuple[str, float]:
     status, _, raw = transport("POST", url, {"Content-Type": "application/x-www-form-urlencoded"}, urllib.parse.urlencode(form).encode())
     d = parse(raw) or {}
     if status != 200 or not d.get("access_token"):
-        raise GoogleAdsError(f"token request failed with {status}: {str(d.get('error', ''))[:80]} {str(d.get('error_description', ''))[:120]}")
+        raise GoogleAdsError(f"token request failed with {status}: {silent(raw)}{str(d.get('error', ''))[:80]} {str(d.get('error_description', ''))[:120]}")
     return d["access_token"], now + float(d.get("expires_in", 3600))
 
 
@@ -80,7 +76,7 @@ class GoogleAds:
             if status != 200 or err:
                 raise GoogleAdsError(f"{status} {sorted(codes)} {str(err.get('message', ''))[:200]}")
             return d
-        raise GoogleAdsError("rate limited or down for too long")
+        raise GoogleAdsError(silent(raw) or "rate limited or down for too long")
 
     def query(self, gaql: str) -> list[dict]:
         return [r for batch in self.call("googleAds:searchStream", {"query": gaql}) for r in batch.get("results", [])]
