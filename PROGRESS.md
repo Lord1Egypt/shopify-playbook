@@ -3,7 +3,7 @@
 State on 2026-12-30, evening. Usable: a model that saw only this repo can take an owner from the intake to a launched product in the practice store.
 
 ## Verified
-- 502 automated tests in 24 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
+- 513 automated tests in 25 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
 - 5,402 facts with source, date and quote; the linter checks that the number is in the quote. Two Egyptian shop prices carry a reader's note instead of page text and say so. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
 - Numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
 - The clients for Shopify, Meta, TikTok and Google Ads answer 82 request and answer samples from the platforms' documentation (`tests/contracts`); a made-up store runs behind them for weeks (`ops practice`).
