@@ -1,0 +1,39 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Order",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Fields as in client_open_orders. Asked for one order only to see whether protected customer data level 2 is granted; the answer is never printed.",
+ "scopes": [
+  "read_orders",
+  "protected customer data level 2"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query { orders(first: 1, reverse: true) { nodes { id email phone shippingAddress { name address1 } } } }",
+   "variables": {}
+  }
+ },
+ "response": {
+  "data": {
+   "orders": {
+    "nodes": [
+     {
+      "id": "gid://shopify/Order/1",
+      "email": "ada@example.com",
+      "phone": null,
+      "shippingAddress": {
+       "name": "Ada Example",
+       "address1": "Example Street 1"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

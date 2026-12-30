@@ -3,7 +3,7 @@
 You are a model asked to plan, start or run an online selling business for one owner, using this repo. Everything is data and tools; there is nothing to read "for background".
 
 ## First 10 minutes
-1. `python3 -m playbook check` must end with 0 errors. Python 3.11+. Only `sim`, `organic` and `study` need numpy (`python3 -m pip install numpy`).
+1. `python3 -m playbook check` must end with 0 errors. Python 3.11+ (macOS brings 3.9: `python3.13 -m playbook` after installing; Windows: WSL). Only `sim`, `organic` and `study` need numpy (`python3 -m pip install numpy`).
 2. Read `docs/00-essence.md` (one page).
 3. Look for `state/intake.toml` and `state/log.md`: they hold the owner's situation and what earlier sessions did. `state/` is not in git, so keep a copy where the owner says.
 4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money for the business and how much of it they accept to lose, hours a week, languages, ad money yes or no, companies, goods or a running store they already have, what they want to sell and what they can do for pay. One message, short.
@@ -38,7 +38,8 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Practise without a store or account | `ops practice new`, `next`, `ship`, `buy <product>`, `hit <trouble>`, `mend`, `hand`, `sign` | `rb.go-live` |
 | Put a price or a product back after trouble, take one off sale | `ops price <product>`, `ops publish <product>` (signed); `ops unpublish <product>` (alone) | `rb.bad-price`, `rb.restart`, `rb.kill` |
-| A platform refuses the token, or a file or number here cannot be used | the reason in `(note) unread:` | `rb.token`, `rb.secrets` step 5 |
+| The owner says "connect my store" | `ops connect new`, the owner's clicks, `ops connect check` until "ready to read", then `ops live read` | `rb.connect`, clicks in Arabic: `OWNER.ar.md` |
+| A platform refuses the token, or a file or number here cannot be used | `ops connect check` | `rb.token`, `rb.secrets` step 5 |
 | Send new orders to who ships, answer a customer, give money back | `ops day write` or `ops handoff`, then `ops handed <file>`; `ops answer <order>,<sender> [macro]`, `ops answer due`; `ops refund <id>,<all or amount> "<why>"` | `rb.daily`, `rb.support` |
 | Put a product on sale and start its ads | `ops launch <file> check`, `draft`, `publish`, `ads`, `start`; `ops track`; an ad a person starts, with its signed end: `ops by-hand`, closed by `ops by-hand done "<name>"` | `rb.launch`, `data/launch.example.toml` |
 | Run it day by day | `ops practice new` (made-up store, same commands), `ops live read`, then `ops day dry` and `ops day write` | `rb.go-live`, `rb.daily`, `data/ops/policy.toml` |

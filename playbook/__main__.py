@@ -391,7 +391,7 @@ def _practice(what: str):
     p = Practice(STATE / "practice")
     if p.w is None:
         raise SystemExit("PRACTICE=1 but there is no practice store yet: `python3 -m playbook ops practice new`")
-    if what in ("stop", "pause-all") and (_has_products() or os.environ.get("SHOPIFY_SHOP", SHOP) != SHOP):
+    if what in ("stop", "pause-all") and (_has_products() or (STATE / "secrets.path").exists() or os.environ.get("SHOPIFY_SHOP", SHOP) != SHOP):
         raise SystemExit("PRACTICE=1 is set, so this would stop the made-up store only, and a real one is set up here. `unset PRACTICE`, then run it again: NOTHING IS STOPPED YET")
     for k in [k for k in os.environ if k.startswith(("SHOPIFY_", "META_", "TIKTOK_", "GOOGLE_", "OWNER_", "OTHER_", "ACCOUNT_", "STORE_", "AD_TAX", "PLATFORM_"))]:
         del os.environ[k]
@@ -483,7 +483,7 @@ def _clients() -> tuple:
     from .ops.tiktok import TikTok
     e, names, wire, out = os.environ, _ad_names(), _wire(), []
     meta = Meta(e["META_AD_ACCOUNT_ID"], e.get("META_SYSTEM_USER_TOKEN", ""), clock=_clock(), **wire) if e.get("META_AD_ACCOUNT_ID") else NoMeta()
-    odd = names - {"none", "csv", "tiktok", "google"}      # a typing error in OTHER_ADS: take what has keys
+    odd = names - {"none", "no-ads", "csv", "tiktok", "google"}      # a typing error in OTHER_ADS: take what has keys
     if "tiktok" in names or (odd and e.get("TIKTOK_ADVERTISER_ID")):
         out.append(TikTok(e.get("TIKTOK_ADVERTISER_ID", ""), e.get("TIKTOK_ACCESS_TOKEN", ""), **wire))
     if "google" in names or (odd and e.get("GOOGLE_ADS_CUSTOMER_ID")):
@@ -526,8 +526,8 @@ def _parts(mode: str = "write", clients: tuple | None = None) -> dict:
             raise SystemExit(f"state/products.toml, product {pid}: {', '.join(odd)} must be a number in USD")
     costs = [(d, x) for d, _, x, *_ in _money_rows("costs.csv")]
     names = _ad_names()
-    if not names or names - {"none", "csv", "tiktok", "google"} or ("none" in names and len(names) > 1):
-        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform. Else a list of tiktok (TIKTOK_ADVERTISER_ID, TIKTOK_ACCESS_TOKEN), google (GOOGLE_ADS_CUSTOMER_ID, GOOGLE_ADS_KEY_FILE) "
+    if not names or names - {"none", "no-ads", "csv", "tiktok", "google"} or (names & {"none", "no-ads"} and len(names) > 1) or ("no-ads" in names and e.get("META_AD_ACCOUNT_ID")):
+        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform, no-ads if nothing is advertised anywhere. Else a list of tiktok (TIKTOK_ADVERTISER_ID, TIKTOK_ACCESS_TOKEN), google (GOOGLE_ADS_CUSTOMER_ID, GOOGLE_ADS_KEY_FILE) "
                          "and csv (every other platform, daily rows in state/other_ads.csv: date,usd,product,platform, and orders if you can count them by link or code), for example OTHER_ADS=tiktok,csv. "
                          "No Meta at all: leave META_AD_ACCOUNT_ID out. Without this their orders would be credited to Meta and budgets raised on false numbers")
     for name, keys in (("tiktok", ("TIKTOK_ADVERTISER_ID", "TIKTOK_ACCESS_TOKEN")), ("google", ("GOOGLE_ADS_CUSTOMER_ID", "GOOGLE_ADS_KEY_FILE"))):
@@ -535,7 +535,7 @@ def _parts(mode: str = "write", clients: tuple | None = None) -> dict:
             raise SystemExit(f"OTHER_ADS={name} needs {' and '.join(keys)}" + (", the path of the service account's JSON key" if name == "google" else ""))
     other = _money_rows("other_ads.csv") if "csv" in names else None
     meta, others = clients or _clients()
-    if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
+    if mode == "write" and "no-ads" not in names and e.get("PLATFORM_LIMITS_SET", "") != "yes":
         raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
     for x in ("ACCOUNT_TO_USD", *(f"{c.name.upper()}_TO_USD" for c in others)):
         _num(x, 1, 1e-9)
@@ -695,6 +695,34 @@ def _judge(mode: str):
     return rep, world
 
 
+def _connect(what: str, where: str | None):
+    """new: the secrets file. check: a read-only look at every platform, exit code 1 while something stops the first day. tiktok: the owner trades TikTok's code for a token."""
+    import os
+    import time
+
+    from .ops import connect
+    from .ops.shopify import Shopify, http
+    if what in ("new", "tiktok") and _PRACTICE:
+        raise SystemExit("PRACTICE=1 is set, and this is about real accounts: `unset PRACTICE`")
+    if what == "new":
+        return print(connect.create(STATE, ROOT, where))
+    if what == "tiktok":
+        if not sys.stdin.isatty():
+            raise SystemExit("the owner runs this in a terminal: the address holds a code that opens the ad account, so it goes into no chat")
+        return print(connect.tiktok_token(STATE, os.environ, http, input("Paste the whole address TikTok sent you to: ")))
+    if what != "check":
+        raise SystemExit("ops connect new [path] | check | tiktok")
+    e, (meta, others) = os.environ, _clients()
+    client = lambda: Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"], **(_wire() or {"sleep": quick}))      # noqa: E731
+    quick = lambda s: time.sleep(min(s, 1))        # a look must not wait minutes for a platform that is down  # noqa: E731
+    for c in (meta, *others):
+        if hasattr(c, "sleep") and not _PRACTICE:
+            c.sleep = quick
+    k = connect.check(e, STATE, ROOT, _products().get("product", {}), client, meta, others, _clock()())
+    print(k.text())
+    return 1 if k.stops else 0
+
+
 def _live(mode: str):
     """read: print what the platforms say. dry: decide, touch nothing. write: act inside data/ops/policy.toml."""
     import os
@@ -729,6 +757,11 @@ def _text(rep, world, more: list[str] = ()) -> tuple[str, list[str]]:
                 notes += get()
             except Exception as exc:
                 notes.append(f"(note) {what} cannot be read, repair it: {exc!s:.200}")
+    try:
+        left = (dt.date.fromisoformat((os.environ.get("META_TOKEN_ENDS") or "never").replace("never", "9999-12-31")) - _clock()().date()).days
+        notes += [f"(note) the Meta token ends in {left} days: a new one now (rb.token), or the ads go unwatched"] if left <= 10 else []
+    except ValueError:
+        notes.append("(note) META_TOKEN_ENDS: write the day as 2027-03-01")
     if rep.dry_run and rep.asks:
         notes.append("(note) dry run: nothing was written, so there is no request to sign yet. `ops live write` makes it")
     return loop.owner_text(rep, lang, None, money, more), notes
@@ -1412,17 +1445,26 @@ def c_ops(a):
         raise SystemExit(f"nothing was done: `ops {a.what}` has no --dry" + (f". `ops {a.what} dry` looks and writes nothing on a platform" if a.what in ("live", "day") else ""))
     if a.what == "practice":
         return _practice_store(a.arg or "", a.more)
-    if a.more and a.what not in ("launch", "by-hand", "refund", "answer"):
+    if a.more and a.what not in ("launch", "by-hand", "refund", "answer", "connect"):
         raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
     if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
         _practice(a.what)
+    elif a.what not in ("rehearse", "total"):
+        from .ops import connect
+        from .ops.shopify import permanent
+        if bad := connect.load(STATE, os.environ):      # said, and never in the way of a stop
+            print(f"(note) {bad}")
+        if os.environ.get("SHOPIFY_SHOP"):
+            os.environ["SHOPIFY_SHOP"] = permanent(os.environ["SHOPIFY_SHOP"])
     from .ops.google import GoogleAdsError
     from .ops.guard import Refused
     from .ops.meta import MetaError
-    from .ops.shopify import ShopifyError
+    from .ops.shopify import NoTrust, ShopifyError
     from .ops.tiktok import TikTokError
     try:
         return _ops(a)
+    except NoTrust as exc:
+        raise SystemExit(str(exc)) from None
     except Refused as exc:
         raise SystemExit(f"refused: {exc}") from None
     except (ShopifyError, MetaError, GoogleAdsError, TikTokError) as exc:
@@ -1448,6 +1490,8 @@ def _ops(a):
         return _day(a.arg or "dry")
     if a.what == "live":
         return _live(a.arg or "read")
+    if a.what == "connect":
+        return _connect(a.arg or "check", a.more)
     if a.what == "launch":
         return _launch(a.arg, a.more or "check", a.dry)
     if a.what == "handoff":
@@ -1691,9 +1735,9 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "practice", "day", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish", "unpublish"])
+    q.add_argument("what", choices=["rehearse", "practice", "connect", "day", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish", "unpublish"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
-    q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/buy/sign/truth for practice")
+    q.add_argument("arg", nargs="?", help="new/check/tiktok for connect, read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/buy/sign/truth for practice")
     q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")
     q.add_argument("--dry", action="store_true", help="ops launch, by-hand, track, handoff, handed, refund, price, publish, unpublish: say what would happen, write nothing. Refused where there is no dry run")
     q.add_argument("--stop-after", type=float, help="ops by-hand, required: USD for the whole test, signed with it")

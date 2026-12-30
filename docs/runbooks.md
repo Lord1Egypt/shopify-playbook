@@ -39,22 +39,23 @@ Undo: nothing was spent.
 Owner does: chooses, sets the limits, confirms residence and company.
 ## rb.secrets Environment and secrets
 When: after the choice, before any API call.
-Needs: a machine with two system users: the agent's, and the executor's (example name `pbexec`).
+Needs: Python 3.11+ on Linux, macOS or Windows with WSL (native Windows is written for, never run). `python3 -m playbook check` ends with 0 errors. macOS brings 3.9: `brew install python@3.13`, then `python3.13 -m playbook`. From step 5 of `rb.go-live` on: two system users, the agent's and the executor's (example name `pbexec`); the read-only week runs under one.
 Steps
 1. Connect the platforms: `rb.connect`, reading rights only at first.
 2. Second limit outside the code: ad account spending limit in Ads Manager = `ads_per_month`; a card with its own limit. How Meta behaves at the limit is an open gap: test it with a small one.
-3. File readable by the executor user alone (mode 600), names only shown here. Load it anew in every session, and never with `PRACTICE` set:
+3. `python3 -m playbook ops connect new [path]` makes the file, outside the repo and readable by its user alone (default `~/.playbook/secrets.env`), with every name below, and notes its path in `state/secrets.path`: every `ops` command of this copy reads it by itself, and what it holds wins over the shell. The owner fills it in an editor. Never open, print or `cat` it. `PRACTICE=1` ignores it. A line is `NAME=value`, no quotes:
 
 | Name | Holds |
 |---|---|
 | `OWNER_PUBLIC_KEY` | the code that `tools/approve.html` shows on the owner's phone. Not a secret. With it, only that phone can approve |
 | `OWNER_KEY` | only without the line above: a shared secret for approvals typed at the executor's terminal |
-| `SHOPIFY_SHOP`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` | *.myshopify.com, app settings page |
+| `SHOPIFY_SHOP`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` | *.myshopify.com, the short name or the admin's address; the other two from the app's Settings |
 | `STORE_STARTED_AT` | day the loop starts to count orders and ad spend: opening day of a new store, go-live day of a running one. Ads need about 7 days after it before they can be judged |
-| `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN` | leave out when the store has no Meta ads |
+| `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN`, `META_TOKEN_ENDS` | leave empty when the store has no Meta ads; the last is the day the token ends or `never`: the daily run warns ten days before |
 | `ACCOUNT_TO_USD` | USD for one unit of the Meta account's currency, when it is not USD |
-| `OTHER_ADS` | TikTok asks at least 20 USD a day per ad group [F:tiktok.budget.min.adgroup]: with a cap of 20 a day for everything there is no room for it. `none`, or a list of `tiktok`, `google`, `csv` |
+| `OTHER_ADS` | TikTok asks at least 20 USD a day per ad group [F:tiktok.budget.min.adgroup]: with a cap of 20 a day for everything there is no room for it. `none` = Meta alone, `no-ads` = nothing is advertised anywhere, or a list of `tiktok`, `google`, `csv` |
 | `TIKTOK_ADVERTISER_ID`, `TIKTOK_ACCESS_TOKEN`, `TIKTOK_TO_USD` | the last only when the account is not in USD |
+| `TIKTOK_APP_ID`, `TIKTOK_APP_SECRET` | only for `ops connect tiktok`, which writes the token; empty the secret afterwards |
 | `GOOGLE_ADS_CUSTOMER_ID`, `GOOGLE_ADS_KEY_FILE`, `GOOGLE_TO_USD`, `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | key file = path of the service account's JSON; the last only through a manager account |
 | `AD_TAX` | tax the platform adds and the owner cannot reclaim: `0.14` for an unregistered owner in Egypt |
 | `OWNER_LANG`, `OWNER_CURRENCY` | ar-EG, ar, en, de, tr; without it the first of these in `languages` of the intake, English when none fits; `SAR:3.75` = units for one USD |
@@ -63,7 +64,7 @@ Steps
 4. `[store] cash_on_delivery = true` in `state/products.toml` when buyers pay at the door: without it unpaid orders are not counted as sales.
 5. A refused token: `rb.token`. A file, number or key here that cannot be used (`state/costs.csv`, `state/products.toml`, `AD_TAX`, `GOOGLE_ADS_KEY_FILE`, the policy file) counts the same, and the message names it. One such run reports and watches the spend alone, two in a row pause every ad that can still be reached; `ops pause-all` works in every case.
 6. The executor runs its own copy of the repo. The agent user must not read the platform keys or `OWNER_KEY`, nor change `OWNER_PUBLIC_KEY`, that copy's code, `data/ops/policy.toml` or `state/ops/`: whoever can edit the code that holds the key has no gate. The owner looks at every change of `state/products.toml`. With `OWNER_KEY`, `ops approve` and `ops mandate` ask for a terminal, but a program can fake one, and the executor itself holds the key: use the phone (`rb.approvals`).
-7. `python3 -m playbook ops live read` prints what the platforms say; `live dry` decides and writes nothing, no request and no log line either; `live write` acts inside the policy. `state/processed.txt` holds one Shopify order id per line (digits or the whole `gid://`), added after the order went to the supplier or courier.
+7. `python3 -m playbook ops connect check` says per platform what is set, missing or refused and the next click; it writes nothing and prints no secret. `python3 -m playbook ops live read` prints what the platforms say; `live dry` decides and writes nothing, no request and no log line either; `live write` acts inside the policy. `state/processed.txt` holds one Shopify order id per line (digits or the whole `gid://`), added after the order went to the supplier or courier.
 8. `state/products.toml`, one table per product, retired ones included, numbers of the Shopify id as name. `landed_cost`, `breakeven_cpa`, `median_cpa` in USD; `approved_price` in the store's currency. Variants at different prices: `approved_prices = { "Grey" = 39.0, "Black" = 49.0 }` by variant title instead, and each one is watched (`ops launch` writes it):
 ```toml
 [product.1234567890]
@@ -73,7 +74,7 @@ median_cpa = 30.0
 approved_price = 39.0
 breakeven_from = [["2026-10-01", 15.0], ["2026-12-20", 14.2]]   # when costs or refusals change: each order keeps the break-even of its day
 ```
-Check: `python3 -m playbook ops live read` prints the store's real orders. As the agent user, the file cannot be opened. One budget read by the script equals the one on screen in Ads Manager (a factor of 100 = currency error).
+Check: `ops connect check` ends with "ready to read", `python3 -m playbook ops live read` prints the store's real orders. With two users: as the agent user the file cannot be opened. One budget read by the script equals the one on screen in Ads Manager (a factor of 100 = currency error).
 Stop if: a secret appears in a prompt, log or commit: go to `rb.breach`.
 Undo: uninstall the app, delete the system user token.
 Owner does: creates the accounts and app, makes the key on the phone and sends its public code (`rb.approvals` step 1), sets the spending limit and card.
@@ -81,7 +82,7 @@ Owner does: creates the accounts and app, makes the key on the phone and sends i
 When: a command prints "does not answer as it should" or the daily message says that a platform cannot be read.
 Meanwhile: with Shopify closed no order, parcel number, refund or answer goes through, while ads still spend. Not repaired within the day: `ops pause-all`, then `ops live write`.
 Steps
-1. Read the reason in the lines for you (`(note) unread:`). A rate limit or a 5xx is no token: run it again in an hour.
+1. `python3 -m playbook ops connect check` names the platform, the reason and the next click. The reason also stands in the lines for you (`(note) unread:`). A rate limit or a 5xx is no token: run it again in an hour.
 2. The owner clicks, by platform (paths are know-how, the screens move):
 
 | Platform and reason | Where |
@@ -89,12 +90,13 @@ Steps
 | Shopify `app_not_installed` | Dev Dashboard > Apps > the app > Install app > the store (`rb.connect` step 4) |
 | Shopify `application_cannot_be_found`, or the secret was changed | the app > Settings: client id and secret again into the secrets file |
 | Shopify `shop_not_permitted` | app and store sit in two organizations: `rb.connect` step 1 |
-| Shopify, a scope is missing | Versions > add the scope > Release, then the owner accepts in the store |
-| Meta code 190 | Business Settings > System Users > the user > Generate Token, same app and scopes (`rb.connect` step 6) |
-| TikTok 40105 | open the app's authorization address, approve again (`rb.connect` step 7) |
+| Shopify, a scope is missing | `ops connect check` names it: Versions > add the scope > Release, then the owner accepts in the store |
+| Meta code 190 | Business Settings > System Users > the user > Generate Token, same app and scopes (`rb.connect` step 6); the new day into `META_TOKEN_ENDS` |
+| Meta code 100 on the account | the number is wrong, or the ad account is no asset of the system user any more |
+| TikTok 40105 | open the app's authorization address, approve again, `ops connect tiktok` (`rb.connect` step 7) |
 | Google `invalid_grant` | a new JSON key of the service account; then its e-mail in Google Ads > Admin > Access and security |
 
-3. Load the secrets file anew. `ops live read` shows the store's numbers again.
+3. The new value into the secrets file; nothing has to be loaded. `ops connect check`, then `ops live read` shows the store's numbers again.
 4. What lay still, in this order: `ops day write`, `ops track`, `ops answer due`, then the mailbox.
 Check: the next daily message has no line about that platform.
 Stop if: nobody of the owner's side changed anything and the app or its user is gone: `rb.breach`.
@@ -230,22 +232,28 @@ Stop if: account suspended (freeze, no second account), dealer price or stock no
 Undo: pause the campaign; free listings stay.
 Owner does: opens and verifies both accounts, pays, signs with the supplier.
 ## rb.connect Connect a store and ad accounts
-When: the owner has said which store and which ad accounts. Start with a test store: it is free and cannot sell.
-Needs: the owner at a screen. Every step below is the owner's: accounts, approvals and keys. Keys go straight into the file of `rb.secrets`, never into a chat or the repo.
+When: the owner has said which store and which ad accounts.
+Needs: the owner at a screen. Accounts, approvals and keys are the owner's; every key goes from the platform's page straight into the file of `ops connect new`, never into a chat, a picture or the repo. After each platform run `python3 -m playbook ops connect check`: it names what is missing and the next click. Give the owner one platform at a time, Shopify first: the week can start with it alone.
 Steps
-1. Test store: Dev Dashboard > Stores > Create store > type Dev. Same organization as the app, else the token fails with `shop_not_permitted`. A dev store never becomes a real one.
-2. Shopify app: Dev Dashboard > Apps > Create app > Start from Dev Dashboard. Versions page: webhooks API version 2026-10, scopes, Release. Reading: `read_orders`, `read_products`, `read_inventory`, `read_all_orders`, and with Shopify Payments `read_shopify_payments_disputes`, `read_shopify_payments_payouts`. The loop's writes add `write_products`; `rb.launch` also needs `read_publications`, `write_publications` and `read_locations`; refunds by code need `write_orders`; parcel numbers need `read_merchant_managed_fulfillment_orders` and `write_merchant_managed_fulfillment_orders`. New scopes need a new release and the owner's approval in the store.
-3. App > Settings > Access requests > Protected customer data access > select it > Request access: without it orders are refused, granted at once. Names, addresses, phone and e-mail (level 2) only for `ops handoff` and `ops answer`: tick just those four.
-4. App > Install app > the store. App > Settings: client id and secret into the secrets file. The admin of a store no longer creates such apps [F:shopify.api.custom_apps.admin_creation].
-5. One order through the test gateway and one with a manual method, `[store] count_test_orders = true` (refused outside a dev store), then `python3 -m playbook ops live read`.
-6. Meta: app with the Marketing API use case; Business Settings > System Users > Add, role Employee; give it the app and this one ad account; Generate Token with `ads_read`. The owner's own account needs no review [F:metaapi.own_account.review]. Writes later: a token with `ads_management`. Write down the day the token ends [F:metaapi.token.system.expiry].
-7. TikTok: developer profile, then an app with "Read Ad Account Information", "Read Ad Groups", "Consolidated Report" [F:tiktokapi.scope.readonly]; pausing adds the ad group update scope. Review takes days [F:tiktokapi.app.review_days]. Open the authorization address, approve. There is no sandbox any more [F:tiktokapi.sandbox.status]: test on an account with no active ads.
-8. Google Ads: Google Cloud project, enable the Google Ads API, service account with a JSON key; Google Ads > Admin > Access and security > Users: add the service account's e-mail, Read only for reports, Standard for pausing; API access level Explorer [F:googleads.api.explorer_auto]. No developer token is sent any more [F:gadsapi.token.header].
+1. `python3 -m playbook init`, `python3 -m playbook ops connect new`. Once, for writes later, a test store: Dev Dashboard > Stores > Create store > type Dev. One made in the store admin gives `shop_not_permitted`. It never becomes a real one; the read-only week needs none.
+2. Shopify app: in the admin of this very store Settings > Apps > Develop apps, then "Build apps in Dev Dashboard" if it is shown. That way the app lies in the store's own organization, else the token fails with `shop_not_permitted`. Create app > Start from Dev Dashboard > a name > Create. Versions page: App URL stays `https://shopify.dev/apps/default-app-home` [F:shopify.gql.app.default_url], redirection URLs empty, webhooks API version 2026-10, scopes, Release. For the read-only week paste:
+   `read_orders,read_all_orders,read_products,read_inventory,read_shopify_payments_accounts,read_shopify_payments_disputes,read_shopify_payments_payouts`
+   Before the first live write add:
+   `write_products,read_publications,write_publications,read_locations,write_orders,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders`
+   The disputes and payouts hang on the `_accounts` scope [F:shopify.gql.scope.payments_account]; a store without Shopify Payments may keep all three. The two fulfilment scopes stand in a row that Shopify marks "approval required": refused at Release, leave them out and type parcel numbers in the admin. New scopes need a new release and the owner's approval in the store.
+3. App > Settings > Access requests > Protected customer data access > Manage > customer data > Request access: without it orders are refused, granted at once. Name, address, phone and email (level 2) only for `ops handoff` and `ops answer`: tick just those four.
+4. The app > Installs > Install app > the store > Install. A page appears that looks unfinished: that is right, the app has no page of its own [K]. App > Settings: client id and secret into the secrets file, with `SHOPIFY_SHOP` and `STORE_STARTED_AT` (today for a store that sells). No Meta yet and nothing advertised: `OTHER_ADS=no-ads`. Ads run and are not connected yet: `OTHER_ADS=csv`, their cost by hand in `state/other_ads.csv`.
+5. Test store only: one order through the test gateway and one with a manual method, `[store] count_test_orders = true` (refused outside a dev store), then `ops live read`.
+6. Meta, to read: developers.facebook.com > My Apps > Create app > use case "Create & manage ads with Marketing API" > the business that owns the ad account. Business Settings > Users > System Users > Add, role Employee. Then in this order: Accounts > Apps > the app > Assign users (the token button stays empty without it), System Users > the user > Assign assets > this one ad account, Generate Token > the app > `ads_read`. The owner's own account needs no review [F:metaapi.own_account.review]. The token is shown once [K]. With an end it dies after 60 days [F:metaapi.token.system.expiry]: the day goes into `META_TOKEN_ENDS`. Account number: the digits after `act=` in the address of Ads Manager. Account in EGP: `ACCOUNT_TO_USD` about 0.02 (`fx 1 EGP USD`), never 50.
+6b. Meta, before the first `live write`: a new token with `ads_management` as well, or not even the emergency stop can pause an ad. Before `ops launch ads`: rights `pages_show_list`, `pages_read_engagement`, `pages_manage_ads` too [F:metaapi.token.page_rights], the Page and the pixel among the user's assets, and the app published: an ad made by an app in development mode is refused with 1885183 [F:metaapi.app.development_mode]. Publishing asks for icon, category [F:metaapi.app.live_fields], privacy policy address and data deletion. The business has to be verified before ads [F:metaapi.business.verified]: start that in week one, it takes days [K].
+7. TikTok: developer profile, then an app with "Read Ad Account Information", "Read Ad Groups", "Consolidated Report" [F:tiktokapi.scope.readonly]; pausing adds the ad group update scope. Review takes days [F:tiktokapi.app.review_days]: apply on day one. App id and secret into the secrets file, open the app's advertiser authorization address, tick the ad account, approve. The browser lands on the redirect address, maybe on an error page [K]: the code stands in the address line, lives one hour and works once. In the owner's own terminal: `python3 -m playbook ops connect tiktok`, paste that address; it writes the token. There is no sandbox any more [F:tiktokapi.sandbox.status]: test on an account with no active ads.
+8. Google Ads: Google Cloud project, enable the Google Ads API, service account with a JSON key, saved outside the repo; Google Ads > Admin > Access and security > Users: add the service account's e-mail, Read only for reports, Standard for pausing; API access level Explorer [F:googleads.api.explorer_auto], and when the check says CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION, apply for it on the API's overview page [F:gadsapi.explorer.error]. No developer token and no manager account is needed any more [F:gadsapi.token.header]. Too much for one small campaign: `OTHER_ADS=csv` and its cost by hand.
 9. Then `rb.go-live`.
-Check: `ops live read` shows the store's orders and yesterday's spend as the screens do.
+Versions in the code, and when each ends: Shopify 2026-10, October 1, 2027 [F:shopify.gql.version.2026_10.until]. Meta v27.0, the newest, no end published; its predecessors lived about a year [F:meta.marketing_api.v25_end]. TikTok v1.3, no end published. Google Ads v26, November 2027 [F:gadsapi.version.v26.end].
+Check: `ops connect check` says "ready to read", and its COMPARE lines equal the screens.
 Stop if: a platform asks for a scope beyond this list, or a key was pasted anywhere else: revoke it and make a new one.
 Undo: uninstall the app, delete the system user, remove the service account. The store and the ads stay as they are.
-Owner does: all of it; about an hour, TikTok's review apart.
+Owner does: all of it; about an hour for Shopify and Meta [K], TikTok's review apart. Clicks in Arabic: `OWNER.ar.md`.
 ## rb.go-live From rehearsal to live writes
 When: before the first write by code, and again after an API version, currency or product id change.
 Needs: `rb.secrets` done.
@@ -268,8 +276,8 @@ Steps
     | `month_loss_limit`, `total_loss_limit` | what the owner accepts to lose from today, not what the store lost before |
 
     The owner reads the eight numbers and says yes before step 4. In step 4 a line that stops everything for a cap means a wrong cap: correct it with the owner, never by a factor.
-2. Seven days read-only: daily `python3 -m playbook ops live read`. Next to it, the owner's screen: orders since start, spend today, yesterday and this month, daily budgets, price, stock, refunds. Log both columns.
-3. Pass: orders, prices, budgets equal; spend within 2% after the day has closed in the ad account's time zone; 7 days without a crash. A crash or mismatch restarts the week.
+2. Seven days read-only: daily `python3 -m playbook ops connect check` (its COMPARE lines are in the account's own currency and without tax, as the screens show them) and `ops live read` (USD, and with `AD_TAX` on top: 14% more than the screen is right for an owner in Egypt). Next to them, the owner's screen: orders since start, spend today, yesterday and this month, daily budgets, price, stock, refunds. Log both columns.
+3. Pass: orders, prices, budgets equal; COMPARE spend within 2% after the day has closed in the ad account's time zone (orders are cut into days by that zone too, so a store in another one differs on single days, not over the week); 7 days without a crash. A crash or mismatch restarts the week.
 4. Three days dry run: `python3 -m playbook ops live dry`. It writes nothing at all; the requests stand in its text. The owner says for each line: would you have done this?
 5. Live, first two weeks: `python3 -m playbook ops live write`. Without a signature the guard lets it only pause ads, lower budgets and unpublish. Raises become requests.
 6. Then single approvals, `rb.approvals`: valid 24 hours, for one write, for exactly those numbers.

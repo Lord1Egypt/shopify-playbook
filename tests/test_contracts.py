@@ -96,6 +96,7 @@ class ShopifyContract(unittest.TestCase):
                 "client_to_ship": (lambda s, v: s.to_ship(v["id"]), lambda r: r["name"] == "#1007"),
                 "client_open_orders": (lambda s, v: s.open_orders(), lambda r: r[0]["shippingAddress"]["city"] == "Berlin"),
                 "client_find_order": (lambda s, v: s.find_order("#1007"), lambda r: r["fulfillments"][0]["trackingInfo"][0]["company"] == "DHL"),
+                "client_personal": (lambda s, v: s.personal(), lambda r: r is True),
                 "client_refund_quote": (lambda s, v: s.refund_quote(v["id"]), lambda r: r["suggestedRefund"]["maximumRefundableSet"]["shopMoney"]["amount"] == "40.0"),
                 "client_refund": (lambda s, v: s.refund(v["input"], v["key"]), lambda r: r["id"].endswith("/2")),
                 "client_fulfil": (lambda s, v: s.fulfil(v["fulfillment"]["lineItemsByFulfillmentOrder"][0]["fulfillmentOrderId"], *(v["fulfillment"]["trackingInfo"][k] for k in ("company", "number", "url")), True),
@@ -216,6 +217,11 @@ class MetaContract(unittest.TestCase):
         m.insights("maximum", since="2026-12-01")
         span = json.loads(urllib.parse.parse_qs(urllib.parse.urlsplit(self.net.calls[1]["url"]).query)["time_range"][0])
         self.assertEqual(span["until"], (dt.datetime.now(UTC) + dt.timedelta(hours=14)).date().isoformat())
+
+    def test_rights_of_the_token(self):
+        m = self.meta(contract("meta/me_permissions")["response"])
+        self.assertEqual(m.permissions(), {"ads_read"})
+        self.assertEqual(self.net.calls[0]["url"], contract("meta/me_permissions")["request"]["path"])
 
     def test_error_codes(self):
         errs = contract("meta/error_rate_limits")["response"]

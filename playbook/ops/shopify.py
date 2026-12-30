@@ -233,6 +233,11 @@ class Shopify:
                 return out
             after = page["pageInfo"]["endCursor"]
 
+    def personal(self) -> bool | None:
+        """May the app see names and addresses (protected customer data level 2)? Raises when not, None when there is no order to try it on."""
+        nodes = self.gql("query { orders(first: 1, reverse: true) { nodes { id email phone shippingAddress { name address1 } } } }")["orders"]["nodes"]
+        return True if nodes else None
+
     def find_order(self, number: str, whose=None) -> dict | None:
         """One order by the number the buyer sees (#1007) or by its long id, with what a reply needs. None when it is not exactly one."""
         n = "".join(str(int(c)) if c.isdecimal() else c for c in number.strip().lstrip("#"))       # Arabic digits too

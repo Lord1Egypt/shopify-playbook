@@ -317,3 +317,55 @@ tried = "ProductVariant page names only read_products; InventoryItem needs read_
 [[gap]]
 question = "How long does a dev store live and what does it cost?"
 tried = "development-stores page gives the limit of 250 per organization and no price or expiry."
+
+[[fact]]
+id = "shopify.gql.scope.payments_account"
+market = "global"
+claim = "The Shopify Payments account, which holds the lists of disputes and payouts, needs a scope of its own"
+value = "read_shopify_payments_accounts"
+unit = "scope"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount"
+source_type = "official"
+quote = "Requires the `read_shopify_payments` or the `read_shopify_payments_accounts` access scope."
+accessed = 2026-12-30
+confidence = "high"
+notes = "With the dispute and payout scopes alone the query is refused. read_shopify_payments needs approval, the _accounts one does not."
+
+[[fact]]
+id = "shopify.gql.scope.customer_object"
+market = "global"
+claim = "The customer of an order needs a scope beyond read_orders"
+value = "read_customers"
+unit = "scope"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer"
+source_type = "official"
+quote = "Requires `read_customers` access scope."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The client asks for no customer object: name, email and phone on the order need protected data level 2 only."
+
+[[fact]]
+id = "shopify.gql.app.default_url"
+market = "global"
+claim = "App URL to type for an app without pages of its own"
+value = "https://shopify.dev/apps/default-app-home"
+unit = "url"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard"
+source_type = "official"
+quote = "you can use the default `https://shopify.dev/apps/default-app-home`"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same page: leave the redirection URLs empty for the client credentials grant, and an app needs one released version before it can be installed."
+
+[[fact]]
+id = "shopify.gql.version.2027_01.until"
+market = "global"
+claim = "API 2027-01 is reachable until"
+value = "January 16, 2028"
+unit = "date"
+source_url = "https://shopify.dev/changelog/release-notes/2027-01.md"
+source_type = "official"
+quote = "January 16, 2028 15:00 UTC"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Stable from January 1, 2027. Its notes name no removal of anything the client asks for, so 2026-10 stays until a test store has seen the new one."

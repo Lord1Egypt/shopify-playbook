@@ -1,0 +1,26 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow.md",
+ "read": "2026-12-30",
+ "origin": "documented sample (answer); names of the rights changed to ours",
+ "notes": "The page shows it for a person's token. Whether a system user's token gets the same list is not written: `ops connect check` goes on without it.",
+ "request": {
+  "method": "GET",
+  "path": "https://graph.facebook.com/v27.0/me/permissions",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "params": {}
+ },
+ "response": {
+  "data": [
+   {
+    "permission": "ads_read",
+    "status": "granted"
+   },
+   {
+    "permission": "ads_management",
+    "status": "declined"
+   }
+  ]
+ }
+}

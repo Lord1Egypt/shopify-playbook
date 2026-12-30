@@ -884,3 +884,81 @@ tried = "The schedule post gives months only; the sunset-dates page came back wi
 [[gap]]
 question = "Does lowering a Meta DAILY budget below today's spend fail, or only a lifetime one?"
 tried = "The page's example is a lifetime budget. Test on a live ad set with a small amount."
+
+[[fact]]
+id = "metaapi.app.development_mode"
+market = "global"
+claim = "Meta refuses an ad whose creative was made by an app in development mode, with error subcode"
+value = 1885183
+unit = "code"
+source_url = "https://developers.facebook.com/docs/marketing-api/error-reference/"
+source_type = "official"
+quote = "1885183 | Ads creative post was created by an app that is in development mode. It must be in public to create this ad."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Reading, pausing and budgets are not named there. Publish the app before `ops launch ads`."
+
+[[fact]]
+id = "metaapi.app.live_fields"
+market = "global"
+claim = "Meta: an app needs an icon and a category before it can be switched to Live"
+value = "icon and category"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings"
+source_type = "official"
+quote = "This field is required to switch your app to Live mode."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The use case page adds a privacy policy URL and user data deletion."
+
+[[fact]]
+id = "metaapi.business.verified"
+market = "global"
+claim = "Meta: an unverified business portfolio can be added to the app, but ads need it verified"
+value = "verified before ads"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/development/create-an-app/marketing-api-use-cases.md"
+source_type = "official"
+quote = "it must be verified before you can run ads"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whether this also stops an account that already runs ads by hand is not written: the first paused campaign shows it."
+
+[[fact]]
+id = "metaapi.token.page_rights"
+market = "global"
+claim = "Meta: rights a system user token needs to make ads for a Page"
+value = "pages_manage_ads"
+unit = "permission"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-cli/setup/get-started"
+source_type = "official"
+quote = "pages_manage_ads"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Listed with business_management, ads_management, pages_show_list, pages_read_engagement and read_insights. The same page: add the system user to the app first, then assign the ad account, the Page and the pixel."
+
+[[fact]]
+id = "gadsapi.explorer.error"
+market = "global"
+claim = "Google Ads API error when the Cloud project may not touch production accounts yet"
+value = "CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION"
+unit = "code"
+source_url = "https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api"
+source_type = "official"
+quote = "CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Apply for Explorer access on the Google Ads API overview page of the Cloud Console. Versions before v25 say ACTION_NOT_PERMITTED."
+
+[[fact]]
+id = "gadsapi.version.v26.end"
+market = "global"
+claim = "Google Ads API v26 ends"
+value = "November 2027"
+unit = "month"
+source_url = "https://developers.google.com/ads/blog/posts/2026/10/google-ads-api-release-and-sunset"
+source_type = "official"
+quote = "v26 | November 2027"
+accessed = 2026-12-30
+confidence = "high"
+notes = "v27 is planned for January 2027 and ends February 2028."

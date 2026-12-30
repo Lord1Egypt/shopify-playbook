@@ -64,6 +64,10 @@ class Meta:
     def account_info(self) -> dict:
         return self.call("GET", self.account, {"fields": "currency,min_daily_budget,account_status,spend_cap,amount_spent,timezone_name"})
 
+    def permissions(self) -> set[str]:
+        """What this token was granted."""
+        return {x["permission"] for x in self.call("GET", "me/permissions").get("data", []) if x.get("status") == "granted"}
+
     def today(self) -> dt.date:
         """The ad account's day, not the server's: that is the day its spend is booked on."""
         if self.zone is None:

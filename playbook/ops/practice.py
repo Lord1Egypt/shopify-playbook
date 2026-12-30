@@ -108,7 +108,7 @@ class Practice:
         (self.dir / "google_key.json").write_text(json.dumps(key), encoding="utf-8")
         (self.dir / "practice.env").write_text("\n".join((
             f"SHOPIFY_SHOP={SHOP}", "SHOPIFY_CLIENT_ID=practice", "SHOPIFY_CLIENT_SECRET=practice", f"STORE_STARTED_AT={start}",
-            "META_AD_ACCOUNT_ID=act_100", "META_SYSTEM_USER_TOKEN=practice", "OTHER_ADS=tiktok,google", "TIKTOK_ADVERTISER_ID=7000", "TIKTOK_ACCESS_TOKEN=practice",
+            "META_AD_ACCOUNT_ID=act_100", "META_SYSTEM_USER_TOKEN=practice", "META_TOKEN_ENDS=never", "OTHER_ADS=tiktok,google", "TIKTOK_ADVERTISER_ID=7000", "TIKTOK_ACCESS_TOKEN=practice",
             "GOOGLE_ADS_CUSTOMER_ID=1234567890", f"GOOGLE_ADS_KEY_FILE={self.dir / 'google_key.json'}", f"GOOGLE_TO_USD={EUR}", f"OWNER_LANG={os.environ.get('OWNER_LANG') or 'ar-EG'}",      # the language the caller has set, so that the owner can read the rehearsal
             f"OWNER_PUBLIC_KEY={b64(public(seed_bytes))}", "PLATFORM_LIMITS_SET=yes")) + "\n", encoding="utf-8")
         (self.dir / "products.toml").write_text("# Break-even and median as `unit` would print them for these made-up goods\n" + "\n".join(
@@ -397,6 +397,8 @@ class Practice:
                       "fulfillments": [{"status": "SUCCESS", "createdAt": o["sent"] + "T12:00:00Z", "deliveredAt": self._delivered(o), "estimatedDeliveryAt": None, "trackingInfo": [{"url": None, **o["tracking"]}]}] if o.get("tracking") else []}
                      for o in w["orders"] if v["q"] in (f"id:{o['id']}", f"name:{o['id'][-4:]}")]
             return 200, {"data": {"orders": {"nodes": nodes}}}
+        if "reverse: true" in q and "shippingAddress" in q:       # may names and addresses be read?
+            return 200, {"data": {"orders": {"nodes": [{"id": f"gid://shopify/Order/{o['id']}", "email": "buyer@example.com", "phone": None, "shippingAddress": address(o)} for o in w["orders"][-1:]]}}}
         if "shippingAddress" in q:        # open orders with their made-up buyers: one in 17 suspicious, one in 13 without a street
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "test": False, "note": None, "tags": o.get("tags", []), "phone": None,
                       "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "paymentGatewayNames": ["shopify_payments"], "risk": risk(o),
@@ -456,6 +458,8 @@ class Practice:
             return 400, {"error": {"message": "Error validating access token: Session has expired", "type": "OAuthException", "code": 190, "error_subcode": 463}}
         node = u.path.split("/", 2)[2]
         q = {k: v[0] for k, v in urllib.parse.parse_qs((body.decode() if method == "POST" else u.query)).items()}
+        if node == "me/permissions":
+            return 200, {"data": [{"permission": x, "status": "granted"} for x in ("ads_read", "ads_management", "business_management", "pages_show_list", "pages_read_engagement", "pages_manage_ads")]}
         ads = {i: a for i, a in self.w["ads"].items() if a["on"] == "meta"}
         word = lambda on: "ACTIVE" if on else "PAUSED"      # noqa: E731
         camps, creatives = self.w.setdefault("campaigns", {}), self.w.setdefault("creatives", {})
