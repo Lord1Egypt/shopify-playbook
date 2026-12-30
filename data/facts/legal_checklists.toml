@@ -1,0 +1,1276 @@
+# Facts behind the "before the first order" legal checklist: DE, FR, NL, ES, IT, GB, US.
+# Quotes are copied in the language of the page. Not legal advice.
+
+[[fact]]
+id = "de.impressum.address"
+market = "DE"
+claim = "Impressum must show name and street address of the business; a legal entity also its legal form and representatives"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_type = "government"
+quote = "den Namen und die Anschrift, unter der sie niedergelassen sind"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 5 DDG (replaced section 5 TMG). A GmbH adds managing director(s)."
+
+[[fact]]
+id = "de.impressum.email"
+market = "DE"
+claim = "Impressum must include an e-mail address"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_type = "government"
+quote = "einschließlich der Adresse für die elektronische Post"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.impressum.register"
+market = "DE"
+claim = "Impressum must name the commercial register and the register number, if the business is registered"
+value = "required if registered"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_type = "government"
+quote = "die Angabe des Handelsregisters oder ähnlicher Register"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies to every GmbH; an unregistered sole trader has nothing to state here."
+
+[[fact]]
+id = "de.impressum.vat_id"
+market = "DE"
+claim = "Impressum must show the VAT ID, if the business has one"
+value = "required if held"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_type = "government"
+quote = "eine Umsatzsteueridentifikationsnummer nach § 27a Absatz 1 Satz 1, 2 oder 3 des Umsatzsteuergesetzes"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The same item covers the Wirtschafts-Identifikationsnummer. The private tax number (Steuernummer) is not asked for."
+
+[[fact]]
+id = "de.impressum.fine"
+market = "DE"
+claim = "Missing or incomplete Impressum is an administrative offence; maximum fine"
+value = 50000
+unit = "EUR"
+source_url = "https://www.gesetze-im-internet.de/ddg/__33.html"
+source_type = "government"
+quote = "entgegen § 5 Absatz 1 eine Information nicht, nicht richtig oder nicht vollständig verfügbar hält"
+accessed = 2026-12-30
+confidence = "high"
+derived = "section 33(2) no. 1 with the residual fine band in section 33(6) no. 3 (EUR 50,000)"
+notes = "Amount read on the same page, outside the quoted words."
+
+[[fact]]
+id = "de.ads.hidden_sender.fine"
+market = "DE"
+claim = "Commercial e-mail that hides the sender or its commercial nature: maximum fine"
+value = 300000
+unit = "EUR"
+source_url = "https://www.gesetze-im-internet.de/ddg/__33.html"
+source_type = "government"
+quote = "entgegen § 6 Absatz 2 Satz 1 den Absender oder den kommerziellen Charakter der Nachricht verschleiert"
+accessed = 2026-12-30
+confidence = "high"
+derived = "section 33(1) with section 33(6) no. 1 a (EUR 300,000)"
+
+[[fact]]
+id = "de.order_button.wording"
+market = "DE"
+claim = "The order button may carry only \"zahlungspflichtig bestellen\" or an equally clear wording"
+value = "zahlungspflichtig bestellen"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__312j.html"
+source_type = "government"
+quote = "mit nichts anderem als den Wörtern „zahlungspflichtig bestellen“"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.order_button.no_contract"
+market = "DE"
+claim = "With a wrong order button no contract is formed, so the customer owes nothing"
+value = "no contract"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__312j.html"
+source_type = "government"
+quote = "wenn der Unternehmer seine Pflicht aus Absatz 3 erfüllt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 312j(4) BGB: a contract only comes into being if the trader meets the button duty."
+
+[[fact]]
+id = "de.checkout.delivery_payment_info"
+market = "DE"
+claim = "Delivery limits and accepted payment methods must be shown at the latest when ordering starts"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__312j.html"
+source_type = "government"
+quote = "ob Lieferbeschränkungen bestehen und welche Zahlungsmittel akzeptiert werden"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.withdrawal_button.label"
+market = "DE"
+claim = "Withdrawal function on the shop must be labelled \"Vertrag widerrufen\" or equally clear"
+value = "Vertrag widerrufen"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356a.html"
+source_type = "government"
+quote = "Vertrag widerrufen"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 356a BGB. Then a second confirmation button."
+
+[[fact]]
+id = "de.withdrawal_button.availability"
+market = "DE"
+claim = "Withdrawal function must stay available on the shop for the whole withdrawal period"
+value = "whole period"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356a.html"
+source_type = "government"
+quote = "Sie muss während des Laufs der Widerrufsfrist auf der Online-Benutzeroberfläche ständig verfügbar,"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.withdrawal_button.confirm_label"
+market = "DE"
+claim = "Second step of the withdrawal function is a button labelled \"Widerruf bestätigen\""
+value = "Widerruf bestätigen"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356a.html"
+source_type = "government"
+quote = "Widerruf bestätigen"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.withdrawal_button.receipt"
+market = "DE"
+claim = "After an online withdrawal the shop must send an acknowledgement at once on a durable medium (e-mail)"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356a.html"
+source_type = "government"
+quote = "auf einem dauerhaften Datenträger unverzüglich eine Eingangsbestätigung zu übermitteln"
+accessed = 2026-12-30
+confidence = "high"
+notes = "It must hold the content of the withdrawal and the date and time it arrived."
+
+[[fact]]
+id = "de.withdrawal_button.start"
+market = "DE"
+claim = "Withdrawal button is mandatory for B2C shops since this date"
+value = "2026-06-19"
+unit = "date"
+source_url = "https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/widerrufsbutton-ab-juni-2026-6975440"
+source_type = "secondary"
+quote = "Seit dem 19. Juni 2026 gilt: Unternehmen müssen einen Widerrufsbutton auf ihrer Website anbieten."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Chamber of commerce guidance; matches F:eu.consumer.withdrawal_button."
+
+[[fact]]
+id = "de.withdrawal_button.who"
+market = "DE"
+claim = "Withdrawal button duty has no small-business exemption; only pure B2B sales are outside"
+value = "all B2C sizes"
+unit = "text"
+source_url = "https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/widerrufsbutton-ab-juni-2026-6975440"
+source_type = "secondary"
+quote = "unabhängig von Größe, Umsatz oder Rechtsform"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "de.withdrawal.not_told_start"
+market = "DE"
+claim = "The withdrawal period does not start until the customer has been correctly informed"
+value = "does not start"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356.html"
+source_type = "government"
+quote = "Die Widerrufsfrist beginnt nicht, bevor der Unternehmer den Verbraucher"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.withdrawal.max_if_not_told"
+market = "DE"
+claim = "If the customer was not told of the right, it lasts up to 12 months and 14 days"
+value = "12 months + 14 days"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356.html"
+source_type = "government"
+quote = "Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One missing notice turns every sale of a year into a possible return."
+
+[[fact]]
+id = "de.cookies.offence"
+market = "DE"
+claim = "Storing or reading non-essential cookies without valid consent is an offence"
+value = "offence"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/ttdsg/__28.html"
+source_type = "government"
+quote = "entgegen § 25 Absatz 1 Satz 1 eine Information speichert oder auf eine Information zugreift"
+accessed = 2026-12-30
+confidence = "high"
+notes = "TDDDG section 28(1) no. 13. The site still uses the old path ttdsg."
+
+[[fact]]
+id = "de.cookies.fine"
+market = "DE"
+claim = "Cookies without consent: maximum fine under the TDDDG"
+value = 300000
+unit = "EUR"
+source_url = "https://www.gesetze-im-internet.de/ttdsg/__28.html"
+source_type = "government"
+quote = "bis zu dreihunderttausend Euro"
+accessed = 2026-12-30
+confidence = "high"
+derived = "dreihunderttausend = 300,000"
+notes = "GDPR fines can come on top for the tracking itself."
+
+[[fact]]
+id = "eu.gdpr.fine_max.pct"
+market = "EU"
+claim = "GDPR: maximum fine for breach of consent or information duties, share of world turnover"
+value = 4
+unit = "percent"
+source_url = "https://gdpr-info.eu/art-83-gdpr/"
+source_type = "secondary"
+quote = "up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Whichever is higher. Unofficial copy of the law text."
+
+[[fact]]
+id = "eu.gdpr.fine_max.fixed"
+market = "EU"
+claim = "GDPR: maximum fixed fine for breach of consent or information duties"
+value = 20000000
+unit = "EUR"
+source_url = "https://gdpr-info.eu/art-83-gdpr/"
+source_type = "secondary"
+quote = "up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "20 000 000 = 20,000,000"
+
+[[fact]]
+id = "eu.gdpr.notice_in_top_band"
+market = "EU"
+claim = "A missing privacy notice falls in the top GDPR fine band (Articles 12 to 22)"
+value = "top band"
+unit = "text"
+source_url = "https://gdpr-info.eu/art-83-gdpr/"
+source_type = "secondary"
+quote = "the data subjects’ rights pursuant to Articles 12 to 22"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "de.battery.registration"
+market = "DE"
+claim = "Batteries, also inside products: the producer registers before the first sale in Germany"
+value = "before first sale"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html"
+source_type = "government"
+quote = "Bevor ein Hersteller Batterien im Geltungsbereich dieses Gesetzes erstmals auf dem Markt bereitstellt"
+accessed = 2026-12-30
+confidence = "high"
+notes = "BattDG section 5. Own knowledge, not on the page: an importer or a foreign seller to consumers can be the producer."
+
+[[fact]]
+id = "de.battery.resale_ban"
+market = "DE"
+claim = "Traders may not offer batteries of an unregistered producer"
+value = "sales ban"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html"
+source_type = "government"
+quote = "Händler die Batterien dieses Herstellers nicht bereitstellen"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.battery.authorised_rep"
+market = "DE"
+claim = "A battery producer with no branch in Germany must appoint an authorised representative"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html"
+source_type = "government"
+quote = "Hersteller, die keine Niederlassung im Geltungsbereich dieses Gesetzes haben, haben einen Bevollmächtigten"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.discount.lowest_30_days"
+market = "DE"
+claim = "A price cut must show the lowest total price of the last 30 days"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/pangv_2022/__11.html"
+source_type = "government"
+quote = "innerhalb der letzten 30 Tage vor der Anwendung der Preisermäßigung"
+accessed = 2026-12-30
+confidence = "high"
+notes = "German form of F:eu.pricing.discount_30_days. Individual price cuts and short-life goods are outside."
+
+[[fact]]
+id = "de.unit_price.required"
+market = "DE"
+claim = "Goods sold by weight, volume, length or area need a unit price (Grundpreis) next to the total price"
+value = "required"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/pangv_2022/__4.html"
+source_type = "government"
+quote = "hat neben dem Gesamtpreis auch den Grundpreis unmissverständlich, klar erkennbar und gut lesbar anzugeben."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.unit_price.small_pack_exempt"
+market = "DE"
+claim = "No unit price for packs below this weight or volume"
+value = 10
+unit = "g or ml"
+source_url = "https://www.gesetze-im-internet.de/pangv_2022/__4.html"
+source_type = "government"
+quote = "Waren, die über ein Nenngewicht oder Nennvolumen von weniger als 10 Gramm oder 10 Milliliter verfügen;"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.bfsg.micro_exempt"
+market = "DE"
+claim = "Accessibility law BFSG: micro-enterprises that offer services (an online shop) are exempt"
+value = "exempt"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bfsg/__3.html"
+source_type = "government"
+quote = "Absatz 1 gilt nicht für Kleinstunternehmen, die Dienstleistungen anbieten oder erbringen."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exemption is for services only, not for makers or importers of covered products."
+
+[[fact]]
+id = "de.bfsg.fine"
+market = "DE"
+claim = "BFSG: maximum fine for offering an inaccessible service when not exempt"
+value = 100000
+unit = "EUR"
+source_url = "https://www.gesetze-im-internet.de/bfsg/__37.html"
+source_type = "government"
+quote = "mit einer Geldbuße bis zu hunderttausend Euro"
+accessed = 2026-12-30
+confidence = "high"
+derived = "hunderttausend = 100,000; section 37(1) no. 8 covers services"
+
+[[fact]]
+id = "de.vat.small_business.prev_year"
+market = "DE"
+claim = "Kleinunternehmer: no VAT if last year total turnover was not above this"
+value = 25000
+unit = "EUR/year"
+source_url = "https://www.gesetze-im-internet.de/ustg_1980/__19.html"
+source_type = "government"
+quote = "wenn der Gesamtumsatz nach Absatz 2 im vorangegangenen Kalenderjahr 25 000 Euro nicht überschritten hat"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The same sentence also caps the current year at EUR 100,000. Own knowledge, not on the page: no input VAT recovery under this scheme."
+
+[[fact]]
+id = "de.trade_registration.when"
+market = "DE"
+claim = "Trade registration (Gewerbeanmeldung) must be filed at the same time the business starts"
+value = "at start"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/gewo/__14.html"
+source_type = "government"
+quote = "muss dies der zuständigen Behörde gleichzeitig anzeigen."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.abmahnung.share"
+market = "DE"
+claim = "Share of German online merchants that got at least one warning letter in the past year"
+value = 9
+unit = "percent"
+source_url = "https://www.haendlerbund.de/de/news/presse/pressemitteilungen/abmahnstudie2026"
+source_type = "benchmark"
+quote = "Neun Prozent der Befragten wurden laut eigenen Aussagen im vergangenen Jahr abgemahnt."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "Neun = 9"
+notes = "Survey of 335 merchants by a trade body that sells legal protection."
+
+[[fact]]
+id = "de.abmahnung.cost_band"
+market = "DE"
+claim = "Most common cost of warning letters for a merchant hit (41% of them)"
+value = "1001-2000"
+unit = "EUR"
+source_url = "https://www.haendlerbund.de/de/news/presse/pressemitteilungen/abmahnstudie2026"
+source_type = "benchmark"
+quote = "Bei 41 Prozent der Betroffenen lagen die Kosten zwischen 1.001 und 2.000 Euro"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "de.abmahnung.over_3000"
+market = "DE"
+claim = "Share of warned merchants that paid more than EUR 3,000"
+value = 19
+unit = "percent"
+source_url = "https://www.haendlerbund.de/de/news/presse/pressemitteilungen/abmahnstudie2026"
+source_type = "benchmark"
+quote = "fast jeder Fünfte (19 Prozent) musste gar mehr als 3.000 Euro zahlen."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "de.abmahnung.images"
+market = "DE"
+claim = "Share of copyright warning cases that are about images without a proper licence"
+value = 88
+unit = "percent"
+source_url = "https://www.haendlerbund.de/de/news/presse/pressemitteilungen/abmahnstudie2026"
+source_type = "benchmark"
+quote = "Fast neun von zehn Fälle (88 Prozent) drehen sich um Bildmaterial ohne ausreichende Lizenz."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Copyright is 26% of all warnings. Supplier photos without a licence are the dropshipper risk."
+
+[[fact]]
+id = "de.abmahnung.unit_price"
+market = "DE"
+claim = "Wrong or missing unit price as a share of competition-law warnings"
+value = 23
+unit = "percent"
+source_url = "https://www.haendlerbund.de/de/news/presse/pressemitteilungen/abmahnstudie2026"
+source_type = "benchmark"
+quote = "macht das allein 23 Prozent aller wettbewerbsrechtlichen Abmahngründe aus."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eu.odr.platform_closed"
+market = "EU"
+claim = "EU online dispute platform is closed; remove the old link from Impressum and terms"
+value = "2025-07-20"
+unit = "date"
+source_url = "https://consumer-redress.ec.europa.eu/site-relocation_en"
+source_type = "government"
+quote = "The European Online Dispute Resolution (ODR) Platform is discontinued as of 20 July 2025."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fr.epr.uin_display.fine"
+market = "FR"
+claim = "France: not holding or not showing the EPR unique identifier (IDU): maximum administrative fine"
+value = 30000
+unit = "EUR"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F37937?lang=en"
+source_type = "government"
+quote = "administrative fine of a maximum amount of €30,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The IDU goes in the terms of sale and on the website. One per product stream."
+
+[[fact]]
+id = "fr.triman.fine.company"
+market = "FR"
+claim = "France: packaging without the sorting mark: administrative fine for a company"
+value = 15000
+unit = "EUR"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F37937?lang=en"
+source_type = "government"
+quote = "fine administrative of an amount €3,000 for a natural person and €15,000 for a legal person."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fr.triman.fine.person"
+market = "FR"
+claim = "France: packaging without the sorting mark: administrative fine for a sole trader"
+value = 3000
+unit = "EUR"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F37937?lang=en"
+source_type = "government"
+quote = "fine administrative of an amount €3,000 for a natural person and €15,000 for a legal person."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fr.epr.uin_website"
+market = "FR"
+claim = "France: a producer with a website must show its EPR unique identifier there"
+value = "required"
+unit = "text"
+source_url = "https://filieres-rep.ademe.fr/en/identifiant-unique"
+source_type = "government"
+quote = "Any producer operating a website shall provide its UIN under the same conditions"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fr.epr.daily_penalty"
+market = "FR"
+claim = "France: daily penalty until an EPR breach is fixed, maximum"
+value = 20000
+unit = "EUR/day"
+source_url = "https://filieres-rep.ademe.fr/en/identifiant-unique"
+source_type = "government"
+quote = "up to €20,000 per day"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "fr.legal_notice.fine.person"
+market = "FR"
+claim = "France: missing legal notice on the site, maximum for a sole trader (plus up to 1 year prison)"
+value = 75000
+unit = "EUR"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F23455?lang=en"
+source_type = "government"
+quote = "punishable by 1 year imprisonment and €75,000 fines for individual businesses."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For companies the same page gives EUR 375,000."
+
+[[fact]]
+id = "fr.order_button.wording"
+market = "FR"
+claim = "France: order button must say \"Order with payment obligation\" (commande avec obligation de paiement) or equally clear"
+value = "required wording"
+unit = "text"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F23455?lang=en"
+source_type = "government"
+quote = "Order with payment obligation"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Quote is the page's own automatic English version."
+
+[[fact]]
+id = "fr.terms.fine.person"
+market = "FR"
+claim = "France: no consumer terms of sale: fine for a sole trader"
+value = 3000
+unit = "EUR"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F23455?lang=en"
+source_type = "government"
+quote = "punishable by €3,000 fine for individual business"
+accessed = 2026-12-30
+confidence = "high"
+notes = "EUR 15,000 for a company on the same page."
+
+[[fact]]
+id = "nl.site.company_details"
+market = "NL"
+claim = "Netherlands: shop must show name, address, e-mail, phone, KvK number and VAT number, for example on every page"
+value = "every page advised"
+unit = "text"
+source_url = "https://www.acm.nl/nl/verkoop-aan-consumenten/consumenten-informeren/bedrijfsgegevens-vermelden"
+source_type = "government"
+quote = "op elke pagina van uw website"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "nl.fake_discount.fines_total"
+market = "NL"
+claim = "Dutch regulator fined five web shops for fake discounts, total"
+value = 621000
+unit = "EUR"
+source_url = "https://www.acm.nl/nl/publicaties/acm-legt-boetes-op-aan-webwinkels-voor-nepkortingen"
+source_type = "government"
+quote = "in totaal 621.000 euro aan vijf webwinkels"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-06"
+
+[[fact]]
+id = "nl.fake_discount.fine_small_shop"
+market = "NL"
+claim = "Fine for one discount web shop (koopjedeal.nl) for fake discounts"
+value = 163000
+unit = "EUR"
+source_url = "https://www.acm.nl/nl/publicaties/acm-legt-boetes-op-aan-webwinkels-voor-nepkortingen"
+source_type = "government"
+quote = "een boete op van 163.000 euro"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-06"
+
+[[fact]]
+id = "nl.discount.lowest_30_days"
+market = "NL"
+claim = "Netherlands: discount must be based on the lowest price of the 30 days before it"
+value = "required"
+unit = "text"
+source_url = "https://www.acm.nl/nl/publicaties/acm-legt-boetes-op-aan-webwinkels-voor-nepkortingen"
+source_type = "government"
+quote = "de laagste prijs waarvoor het product werd aangeboden in de 30 dagen voorafgaand aan die korting"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "es.packaging.registration"
+market = "ES"
+claim = "Spain: packaging producers, or their authorised representative, must be in the packaging section of the producer register"
+value = "required"
+unit = "text"
+source_url = "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/registro-productores-producto/registro-productores-producto-seccion-envases.html"
+source_type = "government"
+quote = "se inscribirán en la sección de envases del Registro de Productores de Producto (RPP)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "es.packaging.invoice_number"
+market = "ES"
+claim = "Spain: the packaging registration number must be on invoices and other sales documents"
+value = "required"
+unit = "text"
+source_url = "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/registro-productores-producto/registro-productores-producto-seccion-envases.html"
+source_type = "government"
+quote = "deberá figurar en las facturas y cualquier otra documentación que acompañe a las transacciones comerciales"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "es.packaging.authorised_rep"
+market = "ES"
+claim = "Spain: a foreign seller shipping direct to end users counts as producer and must appoint an authorised representative"
+value = "required"
+unit = "text"
+source_url = "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/registro-productores-producto/registro-productores-producto-seccion-envases.html"
+source_type = "government"
+quote = "tendrán la consideración de “Productor” y deberán designar un representante autorizado"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Check F:eu.packaging.authorised_rep.suspension: the EU pause covers EU businesses."
+
+[[fact]]
+id = "es.packaging.platform_check"
+market = "ES"
+claim = "Spain: marketplaces must check the packaging registration before letting a seller in"
+value = "before selling"
+unit = "text"
+source_url = "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/registro-productores-producto/registro-productores-producto-seccion-envases.html"
+source_type = "government"
+quote = "antes de que se permita a los productores utilizar su plataforma"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "es.packaging.annual_report"
+market = "ES"
+claim = "Spain: yearly packaging declaration is due before this day of the next year"
+value = "31 March"
+unit = "date"
+source_url = "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/registro-productores-producto/registro-productores-producto-seccion-envases.html"
+source_type = "government"
+quote = "antes del 31 de marzo del año siguiente al que se refiera"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "it.packaging.no_consortium.fine"
+market = "IT"
+claim = "Italy: packaging producer outside a consortium and with no own system: fine range"
+value = "15500-46500"
+unit = "EUR"
+source_url = "https://www.brocardi.it/codice-dell-ambiente/parte-quarta/titolo-vi/capo-i/art261.html"
+source_type = "secondary"
+quote = "da quindicimilacinquecento euro a quarantaseimilacinquecento euro"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Article 261(2) of Legislative Decree 152/2006, private law portal."
+
+[[fact]]
+id = "it.packaging.label.offence"
+market = "IT"
+claim = "Italy: putting packaging without the environmental label on the market is fined"
+value = "fined"
+unit = "text"
+source_url = "https://www.brocardi.it/codice-dell-ambiente/parte-quarta/titolo-vi/capo-i/art261.html"
+source_type = "secondary"
+quote = "La stessa pena si applica a chiunque immette nel mercato interno imballaggi privi dei requisiti"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Article 261(3). The page gives EUR 5,200 to 40,000; not checked against the official text, see gap."
+
+[[fact]]
+id = "it.site.vat_number_home"
+market = "IT"
+claim = "Italy: the VAT number must be on the home page of the site, for every VAT taxpayer"
+value = "home page"
+unit = "text"
+source_url = "https://www.fiscoetasse.com/normativa-prassi/1004-partita-iva-sito-web.html"
+source_type = "secondary"
+quote = "nella home-page dell'eventuale sito web"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2006-05"
+notes = "Article 35(1) DPR 633/1972 and tax agency resolution 60/2006."
+
+[[fact]]
+id = "uk.dmcc.drip_pricing.total"
+market = "GB"
+claim = "UK: first price shown must include every unavoidable charge"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
+source_type = "government"
+quote = "The total price should normally include any unavoidable or ‘mandatory’ charges."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.dmcc.drip_pricing.delivery"
+market = "GB"
+claim = "UK: unavoidable delivery charge must appear with the price on the product page, not first at checkout"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
+source_type = "government"
+quote = "Mandatory delivery charges must be included in the invitation to purchase."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.order_button.not_bound"
+market = "GB"
+claim = "UK: without a clear \"order with obligation to pay\" button the customer is not bound"
+value = "not bound"
+unit = "text"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/data.htm"
+source_type = "government"
+quote = "the consumer is not bound by the contract or order."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.consumer.cancel_extended"
+market = "GB"
+claim = "UK: if the customer is not told of the right to cancel, the period is 12 months longer"
+value = "12 months extra"
+unit = "text"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/data.htm"
+source_type = "government"
+quote = "the cancellation period ends at the end of 12 months after the day on which it would have ended"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.pecr.fine_level"
+market = "GB"
+claim = "UK: cookie and e-mail marketing fines raised to UK GDPR level (GBP 17.5m or 4% of turnover) since 5 February 2026"
+value = "UK GDPR level"
+unit = "text"
+source_url = "https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2026/02/key-aspects-of-the-data--use-and-access--act-take-effect.html"
+source_type = "secondary"
+quote = "maximum fines under PECR to UK GDPR levels"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+
+[[fact]]
+id = "uk.pecr.statistics_exempt"
+market = "GB"
+claim = "UK: pure statistics cookies no longer need consent, but need a free opt-out"
+value = "exempt"
+unit = "text"
+source_url = "https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2026/02/key-aspects-of-the-data--use-and-access--act-take-effect.html"
+source_type = "secondary"
+quote = "Statistical cookies"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "Advertising pixels still need consent."
+
+[[fact]]
+id = "uk.privacy.complaints_duty"
+market = "GB"
+claim = "UK: since 19 June 2026 people may complain directly to the shop; it must acknowledge within 30 days"
+value = "required"
+unit = "text"
+source_url = "https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2026/02/key-aspects-of-the-data--use-and-access--act-take-effect.html"
+source_type = "secondary"
+quote = "complain directly to controllers"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+
+[[fact]]
+id = "uk.ico.fee_min"
+market = "GB"
+claim = "UK: lowest yearly data protection fee"
+value = 52
+unit = "GBP/year"
+source_url = "https://ico.org.uk/about-the-ico/our-information/fixed-penalties-for-failure-to-pay-the-data-protection-charge/"
+source_type = "government"
+quote = "There are three different tiers of data protection fees between £52 and £3763."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.ico.penalty_max"
+market = "GB"
+claim = "UK: maximum penalty for not paying the data protection fee"
+value = 4350
+unit = "GBP"
+source_url = "https://ico.org.uk/about-the-ico/our-information/fixed-penalties-for-failure-to-pay-the-data-protection-charge/"
+source_type = "government"
+quote = "up to a statutory maximum of £4,350."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The same page sets GBP 400 for micro-organisations."
+
+[[fact]]
+id = "uk.ce.accepted"
+market = "GB"
+claim = "UK: CE marking is still accepted in Great Britain, so no separate UKCA mark is needed for goods covered by that recognition"
+value = "accepted"
+unit = "text"
+source_url = "https://www.gov.uk/ukca"
+source_type = "government"
+quote = "continues to recognise the CE (European Conformity) marking"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08"
+
+[[fact]]
+id = "uk.dmcc.subscriptions.start"
+market = "GB"
+claim = "UK: new subscription contract rules are expected from this date"
+value = "spring 2027"
+unit = "date"
+source_url = "https://www.reedsmith.com/articles/dmcc-subscription-rules-delayed-to-spring-2027-key-takeaways-from-the-consultation-response/"
+source_type = "secondary"
+quote = "now expected to apply from Spring 2027"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "us.ftc.reviews.sentiment_incentive"
+market = "US"
+claim = "US: a discount or gift for a review is illegal if the review has to be positive"
+value = "banned"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers?"
+source_type = "government"
+quote = "express or implied requirement that the reviews have to express a particular sentiment"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Breaks 16 CFR 465.4 even when the incentive is disclosed. Fine: F:us.ftc.fake_reviews.penalty."
+
+[[fact]]
+id = "us.ftc.reviews.hide_negative"
+market = "US"
+claim = "US: page layout that makes negative reviews hard to find is a listed risk"
+value = "risk"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers?"
+source_type = "government"
+quote = "organizing reviews in a way that makes it difficult for consumers to know about or find negative reviews"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ftc.reviews.knowing_only"
+market = "US"
+claim = "US: review-rule penalties are for knowing violations"
+value = "knowing violations"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers?"
+source_type = "government"
+quote = "The rule authorizes courts to impose civil penalties for knowing violations"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ftc.reviews.start"
+market = "US"
+claim = "US: consumer reviews rule in force since"
+value = "2024-10-21"
+unit = "date"
+source_url = "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers?"
+source_type = "government"
+quote = "which went into effect on October 21, 2024"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.tcpa.damages"
+market = "US"
+claim = "US: damages per unlawful marketing text or automated call, claimed by the recipient"
+value = 500
+unit = "USD/message"
+source_url = "https://www.govinfo.gov/link/uscode/47/227"
+source_type = "government"
+quote = "to receive $500 in damages for each such violation, whichever is greater"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The statute text speaks of calls; that marketing texts count as calls is own knowledge. Get written opt-in before any SMS marketing."
+
+[[fact]]
+id = "us.tcpa.willful_multiplier"
+market = "US"
+claim = "US: court may raise TCPA damages up to this many times if wilful"
+value = 3
+unit = "x"
+source_url = "https://www.govinfo.gov/link/uscode/47/227"
+source_type = "government"
+quote = "increase the amount of the award to an amount equal to not more than 3 times the amount available"
+accessed = 2026-12-30
+confidence = "high"
+derived = "3 x USD 500 = USD 1,500 per message"
+
+[[fact]]
+id = "us.ca.ccpa.revenue_threshold.2027"
+market = "US"
+claim = "California privacy law: yearly revenue above which a shop is covered, from 1 January 2027"
+value = 28488750
+unit = "USD/year"
+source_url = "https://www.cppa.ca.gov/regulations/cpi_adjustment.html"
+source_type = "government"
+quote = "$28,488,750"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Was USD 26,625,000 in 2025 and 2026. Two other tests can also bring a shop in scope."
+
+[[fact]]
+id = "us.ca.ccpa.fine.2027"
+market = "US"
+claim = "California privacy law: maximum fine per violation from 1 January 2027"
+value = 2849
+unit = "USD/violation"
+source_url = "https://www.cppa.ca.gov/regulations/cpi_adjustment.html"
+source_type = "government"
+quote = "Not more than $2,849 for each violation"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ca.ccpa.fine_intentional.2027"
+market = "US"
+claim = "California privacy law: maximum fine per intentional violation from 1 January 2027"
+value = 8547
+unit = "USD/violation"
+source_url = "https://www.cppa.ca.gov/regulations/cpi_adjustment.html"
+source_type = "government"
+quote = "$8,547 for each intentional violation"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ca.ccpa.records_threshold"
+market = "US"
+claim = "California privacy law also covers a shop that buys, sells or shares data of this many residents or households"
+value = 100000
+unit = "people"
+source_url = "https://oag.ca.gov/ccpa"
+source_type = "government"
+quote = "Buy, sell, or share the personal information of 100,000 or more California residents or households"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Retargeting pixels count as sharing, so traffic alone can reach this."
+
+[[fact]]
+id = "us.ca.ccpa.sharing_is_ads"
+market = "US"
+claim = "California: \"sharing\" means passing data for cross-context behavioural advertising (retargeting pixels)"
+value = "ad pixels"
+unit = "text"
+source_url = "https://oag.ca.gov/ccpa"
+source_type = "government"
+quote = "sharing refers specifically to sharing for cross-context behavioral advertising."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ada.web_lawsuits.2025"
+market = "US"
+claim = "US: digital accessibility lawsuits filed in 2025"
+value = 5114
+unit = "lawsuits/year"
+source_url = "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"
+source_type = "vendor"
+quote = "In 2025, a total of 5,114 ADA digital accessibility lawsuits were filed."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Count by a company that sells accessibility services."
+
+[[fact]]
+id = "us.ada.web_lawsuits.ecommerce_share"
+market = "US"
+claim = "US: share of 2025 accessibility lawsuits aimed at e-commerce"
+value = 70
+unit = "percent"
+source_url = "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"
+source_type = "vendor"
+quote = "eCommerce: 70 percent"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "us.ada.web_lawsuits.small_share"
+market = "US"
+claim = "US: share of accessibility lawsuits against companies under USD 25 million revenue"
+value = 64
+unit = "percent"
+source_url = "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"
+source_type = "vendor"
+quote = "Companies with less than 25 million dollars in annual revenue accounted for 64 percent of cases."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "us.ada.widgets_no_help"
+market = "US"
+claim = "US: an accessibility overlay widget does not stop lawsuits"
+value = "no protection"
+unit = "text"
+source_url = "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"
+source_type = "vendor"
+quote = "Accessibility widgets did not slow litigation in 2025."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Do not pay for an overlay app as a legal shield; fix theme contrast, alt text, labels, keyboard use."
+
+[[fact]]
+id = "us.click_to_cancel.new_rulemaking"
+market = "US"
+claim = "US: FTC restarted the click-to-cancel rule; public comments closed on this date"
+value = "2026-04-13"
+unit = "date"
+source_url = "https://www.cov.com/en/news-and-insights/insights/2026/03/ftc-launches-new-rulemaking-on-the-negative-option-rule"
+source_type = "secondary"
+quote = "Comments from the public are due on April 13, 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "No new rule found in force. State auto-renewal laws and ROSCA still apply."
+
+[[fact]]
+id = "us.sales_tax.marketplace_collects"
+market = "US"
+claim = "US: marketplaces collect and pay sales tax on the sales they host"
+value = "marketplace pays"
+unit = "text"
+source_url = "https://stripe.com/resources/more/marketplace-facilitator-laws"
+source_type = "vendor"
+quote = "must collect and remit tax on the transactions they facilitate."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Sales on the seller's own store stay the seller's job."
+
+[[fact]]
+id = "us.sales_tax.nexus_typical"
+market = "US"
+claim = "US: typical state limit after which an out-of-state store must register for sales tax"
+value = 100000
+unit = "USD/year per state"
+source_url = "https://stripe.com/resources/more/marketplace-facilitator-laws"
+source_type = "vendor"
+quote = "typically $100,000 in sales or 200 transactions into that state in a year."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "California, Texas and New York use USD 500,000: see F:us.ca.nexus_threshold, F:us.tx.nexus_threshold, F:us.ny.nexus_revenue."
+
+[[fact]]
+id = "us.sales_tax.states_count"
+market = "US"
+claim = "US: number of states with a statewide sales tax"
+value = 45
+unit = "states"
+source_url = "https://stripe.com/resources/more/marketplace-facilitator-laws"
+source_type = "vendor"
+quote = "the 45 states with statewide sales tax"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "de.abmahnung.no_cost_info_duties"
+market = "DE"
+claim = "A competitor cannot reclaim warning-letter costs for breaches of online information and labelling duties"
+value = "no reimbursement"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/uwg_2004/__13.html"
+source_type = "government"
+quote = "Verstößen gegen gesetzliche Informations- und Kennzeichnungspflichten"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 13(4) no. 1 UWG. Only competitors are barred: associations can still claim costs, and the shop must still stop the breach."
+
+[[fact]]
+id = "de.abmahnung.no_cost_privacy_small"
+market = "DE"
+claim = "GDPR warning letters against a business below this staff number carry no cost claim"
+value = 250
+unit = "employees"
+source_url = "https://www.gesetze-im-internet.de/uwg_2004/__13.html"
+source_type = "government"
+quote = "sofern sie in der Regel weniger als 250 Mitarbeiter beschäftigen."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.battery.fine"
+market = "DE"
+claim = "Battery law: maximum fine for offering unregistered batteries"
+value = 100000
+unit = "EUR"
+source_url = "https://www.gesetze-im-internet.de/battdg/__60.html"
+source_type = "government"
+quote = "mit einer Geldbuße bis zu hunderttausend Euro"
+accessed = 2026-12-30
+confidence = "high"
+derived = "hunderttausend = 100,000; section 60(3) covers section 60(1) no. 1 (breach of section 4(1) or (3) no. 1)"
+
+[[fact]]
+id = "de.bfsg.shop_in_scope"
+market = "DE"
+claim = "BFSG accessibility law covers online shops that sell to consumers, since 28 June 2025"
+value = "in scope"
+unit = "text"
+source_url = "https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/it-recht/barrierefreie-webseiten"
+source_type = "secondary"
+quote = "Hierunter fallen Onlineshops, Apps und E-Commerce Anbieter"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "de.bfsg.micro_definition"
+market = "DE"
+claim = "BFSG micro-enterprise: fewer than 10 staff and at most EUR 2 million yearly turnover"
+value = "<10 staff and <=2m EUR"
+unit = "text"
+source_url = "https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/it-recht/barrierefreie-webseiten"
+source_type = "secondary"
+quote = "Kleinstunternehmen (weniger als zehn Beschäftigte und höchstens zwei Millionen Euro Jahresumsatz)"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "nl.site.vat_id"
+market = "NL"
+claim = "Netherlands: a shop that sells through a website must put its VAT ID (btw-id) on it"
+value = "required"
+unit = "text"
+source_url = "https://ondernemersplein.overheid.nl/btw-nummer-vermelden-en-controleren/"
+source_type = "government"
+quote = "Dan moet u het btw-id op uw website zetten."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sole trader: publish the btw-id, never the omzetbelastingnummer, which holds the citizen number (BSN)."
+
+[[fact]]
+id = "es.packaging.fine_band"
+market = "ES"
+claim = "Spain: fine band for serious packaging and waste breaches"
+value = "2001-100000"
+unit = "EUR"
+source_url = "https://www.ecovidrio.es/sites/default/files/2023-01/ECOVIDRIO_RESUMEN_LEY_REGLAMENTO_ENVASES.pdf"
+source_type = "secondary"
+quote = "GRAVES (2.001 a 100.000€)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-01"
+notes = "The source does not say which band a missing registration falls in."
+
+[[fact]]
+id = "fr.triman.still_required"
+market = "FR"
+claim = "France: Triman and sorting info are still mandatory on household packaging after the EU packaging law started"
+value = "required"
+unit = "text"
+source_url = "https://projetcelsius.com/en/blog/triman-logo-ppwr-harmonised-label.md"
+source_type = "vendor"
+quote = "Triman logo and the Info-tri remain mandatory on household packaging sold in France"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "The Commission has taken France to the EU Court over it (page names case C-249/26). Print it on stickers, not on a long packaging run."
+
+[[fact]]
+id = "fr.triman.eu_label_earliest"
+market = "FR"
+claim = "EU sorting label that would replace Triman is not expected before"
+value = "Q2 2029"
+unit = "date"
+source_url = "https://projetcelsius.com/en/blog/triman-logo-ppwr-harmonised-label.md"
+source_type = "vendor"
+quote = "in the second quarter of 2029 at the earliest."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-16"
+
+[[fact]]
+id = "uk.dmcc.first_fine"
+market = "GB"
+claim = "UK: first consumer-law fine set by the regulator itself, for hiding a GBP 3 mandatory fee until late"
+value = 4200000
+unit = "GBP"
+source_url = "https://mediawrites.twobirds.com/post/102mqxp/price-transparency-under-the-microscope-the-cmas-first-fine-under-new-regime-ma"
+source_type = "secondary"
+quote = "the CMA has fined the AA £4.2 million"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "4.2 million GBP"
+notes = "Plus refunds of over GBP 760,000 to more than 80,000 customers."
+
+[[gap]]
+question = "Spain: LSSI (Law 34/2002) site identity duty (article 10), cookie consent (article 22.2) and their fine bands (article 39)"
+tried = "boe.es HTML and PDF consolidated text: robots file unreachable, both refused; not fetched elsewhere"
+
+[[gap]]
+question = "Spain: which fine band of Law 7/2022 applies to a missing packaging registration"
+tried = "MITECO packaging page names no amount; Ecovidrio summary gives bands only; boe.es not reachable"
+
+[[gap]]
+question = "Italy: current amount of the fine for packaging without the environmental label (article 261(3) Legislative Decree 152/2006)"
+tried = "brocardi.it text gives EUR 5,200 to 40,000; no official text (normattiva) read to confirm it is the current version"
+
+[[gap]]
+question = "Italy: SCIA (start notice to the municipality) for online retail, and the fine for missing it"
+tried = "Emilia-Romagna sheet and MIMIT resolution 204137/2014 refused by the fetch tool (URL too long); Ravenna chamber page confirms SCIA for remote sales forms in general but does not name e-commerce"
+
+[[gap]]
+question = "Italy: fine for a missing VAT number on the home page"
+tried = "fiscoetasse.com confirms the duty, no amount"
+
+[[gap]]
+question = "Netherlands: fine for missing KvK or VAT number on the site"
+tried = "ACM and Ondernemersplein pages name no amount"
+
+[[gap]]
+question = "Germany: fines for a missing withdrawal button, missing unit price, wrong 30-day price and late trade registration"
+tried = "IHK Osnabrück says fines are possible, no amount; PAngV section 20 and GewO section 146 not read (fetch budget)"
+
+[[gap]]
+question = "France: fine for a missing withdrawal function or consumer mediator"
+tried = "service-public F23455 (English) gives no amount for either"
+
+[[gap]]
+question = "US: ROSCA civil penalty and the list of state auto-renewal laws"
+tried = "Covington article names ROSCA but no amount; not read elsewhere (fetch budget)"
