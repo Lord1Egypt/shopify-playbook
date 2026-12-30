@@ -367,9 +367,9 @@ fine = "not sourced"
 facts = ["sa.ads.mawthooq.business_duty", "sa.ads.mawthooq.foreigners", "sa.ads.mawthooq.fee", "sa.ads.mawthooq.duration", "sa.ads.binding", "sa.ads.false_claims"]
 
 [[legal.SA]]
-duty = "Certificates by category: SABER product and shipment certificates (regulated goods), SFDA listing (cosmetics), SFDA registration (food), SFDA marketing authorisation (medical devices), G mark (toys, listed electrical goods)"
-who = "importers; cosmetics only through the manufacturer or its authorised agent"
-when = "before_order, before the goods ship"
+duty = "Certificates by category: SABER product and shipment certificates (regulated goods), SFDA listing (cosmetics; it covers trade too, so stock already in the country needs it before a sale), SFDA registration (food), SFDA marketing authorisation (medical devices), G mark (toys, listed electrical goods)"
+who = "importers; for cosmetics everyone who trades them, listed by the manufacturer or its authorised agent"
+when = "before the goods ship, and before any sale of stock already in the country"
 fine = "shipment refused or delayed; amounts not sourced"
 facts = ["sa.saber.pcoc", "sa.saber.shipment_cert", "sa.saber.access", "sa.cosmetics.listing", "sa.cosmetics.listing_applicant", "sa.cosmetics.clearance_fault", "sa.food.product_registration", "sa.medical.mda", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
 
@@ -437,11 +437,18 @@ fine = "not sourced"
 facts = ["ae.ecas.regulated", "ae.montaji.registration", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
 
 [[legal.EG]]
-duty = "Commercial register entry and tax card; tax registration within 30 days of the first activity; e-invoice or e-receipt"
-who = "everyone who sells for trade, home sellers included; the simplified tax scheme is open up to 20 million EGP a year"
-when = "before_site"
+duty = "Tax card: register within 30 days of the first activity; e-invoice or e-receipt; the simplified scheme is open up to 20 million EGP a year"
+who = "everyone who sells for trade, home sellers and supplier-network sellers included. A platform that asks for no papers does not lift this"
+when = "within 30 days of the first sale"
 fine = "not registering can be treated as evasion"
-facts = ["eg.commercial_register.required", "eg.commercial_register.home_address", "eg.ecom.income_tax.register_days", "eg.sme_tax.turnover_cap", "eg.sme_tax.einvoice", "eg.einvoice.fee", "eg.tax_card.temporary", "eg.nonregistration.evasion"]
+facts = ["eg.ecom.income_tax.register_days", "eg.sme_tax.turnover_cap", "eg.sme_tax.einvoice", "eg.einvoice.fee", "eg.tax_card.temporary", "eg.nonregistration.evasion"]
+
+[[legal.EG]]
+duty = "Commercial register entry: needed for trade under a name, for gateways, couriers with contracts and import. For one person selling from home the practice is unclear: ask an accountant before spending on it"
+who = "shops, companies and anyone a partner asks for it"
+when = "before the first partner that asks for it; have the answer before_site"
+fine = "not sourced"
+facts = ["eg.commercial_register.required", "eg.commercial_register.home_address"]
 
 [[legal.EG]]
 duty = "VAT 14%: register at the limit; exporters from day one; foreign shops and platforms register too"
@@ -715,3 +722,318 @@ who = "all online sellers"
 when = "before_order"
 fine = "not sourced"
 facts = ["au.product_safety.online", "au.product_safety.report_days"]
+
+[[legal.PL]]
+duty = "Register the business (sole trader or company). Exception: a person may sell unregistered while revenue stays under 225% of the monthly minimum wage per quarter; past it, register within 7 days"
+who = "sellers based in Poland"
+when = "before_order; unregistered sellers at_threshold (225% of the minimum wage per quarter)"
+fine = "not sourced"
+facts = ["pl.unregistered.limit", "pl.unregistered.register_days"]
+
+[[legal.PL]]
+duty = "Charge the right VAT: Polish 23% through OSS once EU cross-border sales pass the EU-wide limit"
+who = "sellers in another EU country who ship to Poland; the exemption limit for sellers based in Poland is a gap"
+when = "at_threshold (10,000 EUR/year)"
+fine = "not sourced"
+facts = ["pl.vat.standard", "eu.vat.oss_threshold"]
+
+[[legal.PL]]
+duty = "Enter the BDO packaging register before the first parcel you pack yourself; under 1 tonne a year does not exempt you"
+who = "shops that pack orders and importers of packed goods; whether a seller abroad must register is a gap"
+when = "before_order"
+fine = "up to 1,000,000 PLN"
+facts = ["pl.packaging.bdo.who", "pl.packaging.bdo.before_start", "pl.packaging.bdo.no_small_exempt", "pl.packaging.bdo.offence", "pl.packaging.bdo.fine.max"]
+
+[[legal.PL]]
+duty = "GPSR: an EU responsible person for each product, with name and address on the listing"
+who = "all consumer goods"
+when = "before_site"
+fine = "not sourced"
+facts = ["eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+
+[[legal.PL]]
+duty = "Before the contract show the trader's identifying data and the total price with taxes"
+who = "all B2C"
+when = "before_site"
+fine = "practice against consumers' collective interests: up to 10% of yearly turnover"
+facts = ["pl.site.identity", "pl.price.total", "pl.collective_interests.fine"]
+
+[[legal.PL]]
+duty = "Order button 'zamówienie z obowiązkiem zapłaty' or equally clear"
+who = "all B2C"
+when = "before_order"
+fine = "no contract is formed: the customer owes nothing"
+facts = ["pl.order_button.wording", "pl.order_button.no_contract"]
+
+[[legal.PL]]
+duty = "Withdrawal notice: 14 days, refund within 14 days of the statement; without the notice the right lasts 12 months longer"
+who = "all B2C"
+when = "before_order"
+fine = "up to 10% of yearly turnover; long return exposure"
+facts = ["pl.withdrawal.days", "pl.refund.days", "pl.withdrawal.max_if_not_told", "pl.collective_interests.fine"]
+
+[[legal.PL]]
+duty = "Withdrawal button 'Odstąp od umowy tutaj' with a confirm step: EU rule since 2026-06-19, Polish act not passed in July 2026. Build it now"
+who = "all B2C online shops; whether it binds before the Polish act is a gap"
+when = "before_order"
+fine = "not sourced"
+facts = ["eu.consumer.withdrawal_button", "pl.withdrawal_button.national_law", "pl.withdrawal_button.label"]
+
+[[legal.PL]]
+duty = "Every discount shows the lowest price of the last 30 days, on the site and in adverts"
+who = "all; sellers abroad were fined too"
+when = "before any sale"
+fine = "up to 20,000 PLN, 40,000 PLN on repeat; big cases: Zalando 30,945,000 PLN, Temu 5,910,900 PLN"
+facts = ["pl.discount.lowest_30_days", "pl.discount.scope", "pl.discount.fine.first", "pl.discount.fine.repeat", "pl.discount.fine.zalando", "pl.discount.fine.temu"]
+
+[[legal.PL]]
+duty = "Privacy notice under GDPR"
+who = "all"
+when = "before_site"
+fine = "up to 20 million EUR or 4% of world turnover"
+facts = ["eu.gdpr.notice_in_top_band", "eu.gdpr.fine_max.fixed", "eu.gdpr.fine_max.pct"]
+
+[[legal.PL]]
+duty = "Plan a text review: new banned practices and new information duties"
+who = "all B2C"
+when = "from 2027-09-27"
+fine = "not sourced"
+facts = ["pl.consumer_law.next_change"]
+
+[[legal.KW]]
+duty = "Register with the Ministry of Commerce and Industry before selling online (Decree-Law 10/2026). Start date is disputed: treat it as in force"
+who = "everyone who sells online in Kuwait; new freelance licences are suspended, so a new owner needs another licence; reach over sellers abroad is a gap"
+when = "before_site"
+fine = "1,000 to 10,000 KWD and up to 1 year prison; store closed or blocked up to 30 days; trading behind a nominee up to 100,000 KWD and 3 years"
+facts = ["kw.digital_commerce.registration", "kw.digital_commerce.effective", "kw.digital_commerce.start_press", "kw.digital_commerce.fine.max", "kw.digital_commerce.closure", "kw.digital_commerce.block_days", "kw.freelance.suspended", "kw.nominee.fine.max"]
+
+[[legal.KW]]
+duty = "Show on the site: name or trade name, registration number, contact data; clear terms on goods, final price, payment, delivery, offers and returns"
+who = "all registered providers"
+when = "before_site"
+fine = "law maximum 10,000 KWD; which breaches carry it is not confirmed"
+facts = ["kw.digital_commerce.site_details", "kw.digital_commerce.terms", "kw.digital_commerce.fine.max"]
+
+[[legal.KW]]
+duty = "Invoice in Arabic for each order (electronic), and product details in Arabic"
+who = "all; the older consumer law 39/2014 already asks for both"
+when = "before_order"
+fine = "not sourced"
+facts = ["kw.digital_commerce.arabic_invoice", "kw.consumer.arabic_invoice", "kw.consumer.arabic_product_data"]
+
+[[legal.KW]]
+duty = "Returns: 14 days from receipt under the new law, 14 days for a defective product under the old one; refund by the same payment method at no cost"
+who = "all B2C; precious metals and listed goods have a shorter period"
+when = "before_order"
+fine = "not sourced"
+facts = ["kw.digital_commerce.withdrawal_days", "kw.consumer.defect_days", "kw.digital_commerce.refund_method"]
+
+[[legal.KW]]
+duty = "Every advert names the seller and the price; keep creator agreements for 5 years"
+who = "all who advertise or pay creators"
+when = "before the first advert"
+fine = "an advert not fixed within 24 hours of notice can get the store blocked"
+facts = ["kw.digital_commerce.ads", "kw.digital_commerce.influencer_records", "kw.digital_commerce.block_days"]
+
+[[legal.KW]]
+duty = "Take online payments only through a provider licensed by the Central Bank of Kuwait"
+who = "all with online payment"
+when = "before_order"
+fine = "not sourced"
+facts = ["kw.digital_commerce.payment_provider"]
+
+[[legal.KW]]
+duty = "Import: 5% customs duty, no VAT; G mark for toys and listed electrical goods"
+who = "importers"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["kw.import.duty_rate", "kw.vat.status", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
+
+[[legal.QA]]
+duty = "Commercial registration, then the e-commerce licence (500 QAR) for a listed activity; sell only through the licensed site"
+who = "all who sell online in Qatar without premises, home businesses included; foreign founders are named too; sellers abroad are a gap"
+when = "before_site; licence rule since 2026-03-16"
+fine = "penalty for no licence not sourced"
+facts = ["qa.commercial_register.required", "qa.ecom.licence.required", "qa.ecom.licence.start", "qa.ecom.licence.fee", "qa.ecom.licence.international", "qa.ecom.licensed_platform_only"]
+
+[[legal.QA]]
+duty = "Show on the site: commercial registration and licence numbers, address, contacts, goods description, exchange, return and complaint rules"
+who = "all"
+when = "before_site"
+fine = "up to 300,000 QAR and 2 years prison (e-commerce law, seller details)"
+facts = ["qa.ecom.site.numbers", "qa.ecom.site.contact", "qa.ecom.site.returns", "qa.ecom.law.identity", "qa.ecom.law.fine.max"]
+
+[[legal.QA]]
+duty = "Before the order show prices and say if tax and delivery are included; let the buyer correct errors; confirm the order at once"
+who = "all B2C"
+when = "before_order"
+fine = "price information: up to 300,000 QAR and 2 years prison; the confirmation duty is not in that list"
+facts = ["qa.ecom.law.price", "qa.ecom.law.confirm", "qa.price.display", "qa.ecom.law.fine.max"]
+
+[[legal.QA]]
+duty = "Product data on the pack in Arabic, and an Arabic invoice for each order"
+who = "all suppliers"
+when = "before_order"
+fine = "consumer law: 3,000 to 1,000,000 QAR, up to 2 years prison, closure 1 month then 2"
+facts = ["qa.label.arabic", "qa.invoice.arabic", "qa.consumer.fine.max", "qa.consumer.closure"]
+
+[[legal.QA]]
+duty = "Returns: cancel within 3 days of the contract if the goods are unused; delivery over 30 days late ends the contract with a refund; defects: refund, replace or repair free"
+who = "all B2C; the 3 and 30 days can be changed by agreement"
+when = "before_order"
+fine = "defects: consumer law up to 1,000,000 QAR and closure"
+facts = ["qa.online.cancel_days", "qa.online.late_delivery_days", "qa.defect.refund", "qa.consumer.fine.max", "qa.consumer.closure"]
+
+[[legal.QA]]
+duty = "Do not raise prices without checking whether the ministry must approve it"
+who = "all; which goods need approval is a gap"
+when = "before any price rise"
+fine = "one company: 1 million QAR and one month closed (March 2026)"
+facts = ["qa.price_increase.case", "qa.consumer.fine.max", "qa.consumer.closure"]
+
+[[legal.QA]]
+duty = "Say why you collect customer data; marketing messages only with consent and an opt-out"
+who = "all"
+when = "before_site; consent before the first campaign"
+fine = "up to 300,000 QAR and 2 years prison"
+facts = ["qa.privacy.purposes", "qa.marketing.optout", "qa.ecom.law.fine.max"]
+
+[[legal.QA]]
+duty = "Import: 5% customs duty, no VAT; G mark for toys and listed electrical goods"
+who = "importers"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["qa.import.duty_rate", "qa.vat.status", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
+
+[[legal.IN]]
+duty = "GST registration before the first sale to another state; inside one state only above 4,000,000 INR a year"
+who = "own-shop sellers of goods based in India; a small marketplace seller is exempt only with no sales to other states"
+when = "before_order (nationwide shipping); at_threshold (4,000,000 INR/year, one state)"
+fine = "not sourced"
+facts = ["in.gst.interstate", "in.gst.threshold.goods", "in.gst.marketplace_exempt"]
+
+[[legal.IN]]
+duty = "Foreign ownership: no own-stock shop for Indian buyers through a foreign-owned company; parcels from abroad pay about 31% duty"
+who = "foreign owners and sellers abroad"
+when = "before_site"
+fine = "not sourced"
+facts = ["in.fdi.inventory_ecommerce", "in.fdi.inventory_export", "in.import.personal.duty_total"]
+
+[[legal.IN]]
+duty = "Show legal name, address, customer care contacts and a named grievance officer; answer complaints in 48 hours, settle in 1 month, give a ticket number"
+who = "all e-commerce sellers, also abroad if they sell to India systematically; a company adds a nodal officer living in India"
+when = "before_site"
+fine = "Consumer Protection Act applies; amount not sourced"
+facts = ["in.ecom.scope.foreign", "in.ecom.site.identity", "in.ecom.grievance_officer", "in.ecom.complaint.ack", "in.ecom.complaint.resolve", "in.ecom.complaint.ticket", "in.ecom.nodal_officer"]
+
+[[legal.IN]]
+duty = "Total price in one figure with taxes and charges, breakup beside it; return, refund, warranty and delivery terms; no pre-ticked boxes; limits on cancellation charges"
+who = "all own-stock sellers"
+when = "before_site"
+fine = "200,000 INR for one shop that added GST at checkout; misleading advert up to 1,000,000 INR, then 5,000,000 INR"
+facts = ["in.ecom.total_price", "in.ecom.returns_info", "in.ecom.no_preticked", "in.ecom.cancel_charges", "in.price.firstcry_case", "in.ads.misleading.fine.max", "in.ads.misleading.fine.repeat"]
+
+[[legal.IN]]
+duty = "Product page repeats the package declarations: maker or importer, origin, net quantity, MRP, customer care. Imported goods also need a country-of-origin filter"
+who = "all sellers of packaged goods; the filter only with imported goods, since 2026-07-01"
+when = "before_site"
+fine = "notices were issued to e-commerce platforms; amount not sourced"
+facts = ["in.packaged.listing", "in.packaged.origin_filter", "in.packaged.origin_filter.start", "in.packaged.enforcement"]
+
+[[legal.IN]]
+duty = "Legal Metrology registration as packer or importer"
+who = "businesses that pack or import packaged goods; plain resellers are not named"
+when = "within 90 days of starting"
+fine = "not sourced"
+facts = ["in.packaged.registration.days"]
+
+[[legal.IN]]
+duty = "BIS certification for listed products before you buy stock"
+who = "all sellers of listed products; check the list for each product"
+when = "before_order, before the goods ship"
+fine = "prison, a fine or both; stock seized"
+facts = ["in.bis.products", "in.bis.penalty"]
+
+[[legal.IN]]
+duty = "Adverts true and provable; no reviews posted by the shop as if by buyers"
+who = "all, creators included"
+when = "before the first advert"
+fine = "up to 1,000,000 INR, then 5,000,000 INR"
+facts = ["in.ecom.fake_reviews", "in.ads.misleading.fine.max", "in.ads.misleading.fine.repeat"]
+
+[[legal.IN]]
+duty = "SMS: register the business, sender header and templates, and collect consent through a registered template"
+who = "all who send commercial SMS"
+when = "before the first SMS"
+fine = "not sourced"
+facts = ["in.sms.registration", "in.sms.consent"]
+
+[[legal.IN]]
+duty = "Separate consent notice for customer data (DPDP)"
+who = "all"
+when = "full duties about mid-May 2027 (18 months from 2025-11-14)"
+fine = "up to 500 million INR for most breaches, more for weak security"
+facts = ["in.dpdp.notice", "in.dpdp.phase_in", "in.dpdp.fine.other"]
+
+[[legal.MX]]
+duty = "Register in the RFC taxpayer register before selling"
+who = "sellers based in Mexico; on marketplaces a seller without RFC loses all the VAT to withholding"
+when = "before_order"
+fine = "up to 15,200 MXN (2026)"
+facts = ["mx.rfc.register", "mx.rfc.fine.max.2026", "mx.platform.iva.withholding", "mx.platform.isr.withholding"]
+
+[[legal.MX]]
+duty = "Show before the sale: physical address, phone and complaint contacts, all terms, costs, extra charges and payment methods; follow the Mexican e-commerce standard"
+who = "all online sellers; reach over sellers abroad is a gap"
+when = "before_site"
+fine = "up to 4,440,720.54 MXN in 2027 (4,274,960.73 in 2026); very serious cases up to 6,639,301.30 MXN and 90 days closed"
+facts = ["mx.site.contact", "mx.site.terms_costs", "mx.ecom.standard", "mx.profeco.ecom_in_128", "mx.profeco.fine.128.max.2026", "mx.profeco.fine.128.max.2027", "mx.profeco.fine.128bis.max.2026", "mx.profeco.fine.128bis.max.2027", "mx.profeco.closure.days"]
+
+[[legal.MX]]
+duty = "Show the total amount to pay clearly"
+who = "all"
+when = "before_site"
+fine = "up to 2,529,257.61 MXN in 2027 (2,434,847.42 in 2026)"
+facts = ["mx.price.total", "mx.profeco.fine.127.max.2026", "mx.profeco.fine.127.max.2027"]
+
+[[legal.MX]]
+duty = "Revocation: 5 working days from delivery; the buyer pays return freight"
+who = "all distance sales"
+when = "before_order"
+fine = "not sourced"
+facts = ["mx.return.days", "mx.return.freight"]
+
+[[legal.MX]]
+duty = "Privacy notice (aviso de privacidad) with every required part; keep order data confidential"
+who = "all who collect customer data"
+when = "before_site"
+fine = "100 to 160,000 UMA (daily unit, peso value not sourced here)"
+facts = ["mx.privacy.notice", "mx.privacy.notice.offence", "mx.privacy.fine.max", "mx.customer_data.confidential"]
+
+[[legal.MX]]
+duty = "Adverts true, provable and clear; honour a buyer who refuses commercial messages"
+who = "all"
+when = "before the first campaign"
+fine = "very serious misleading adverts: up to 6,639,301.30 MXN in 2027, 10% of yearly gross income on repeat"
+facts = ["mx.ads.truthful", "mx.marketing.optout", "mx.profeco.fine.128bis.max.2027", "mx.ads.misleading.fine.repeat"]
+
+[[legal.MX]]
+duty = "Spanish label and country of origin under NOM-050 or the product's own NOM"
+who = "importers of retail goods"
+when = "before the goods ship"
+fine = "checked at the border; amount not sourced"
+facts = ["mx.label.nom050", "mx.label.border_check"]
+
+[[legal.MX]]
+duty = "Parcels from abroad: 33.5% single rate up to 2,500 USD by courier; US and Canada parcels free up to 50 USD"
+who = "sellers shipping from abroad"
+when = "before_order, in the price"
+fine = "no fine; a wrong price eats the margin"
+facts = ["mx.import.global_rate.2026", "mx.import.global_rate.china", "mx.import.global_rate.cap", "mx.import.us_ca.free_limit"]
+
+[[legal.MX]]
+duty = "Subscriptions: express consent, notice 5 days before renewal"
+who = "only shops that sell subscriptions"
+when = "before the first subscription; since 2025-12-13"
+fine = "same band as online-sale breaches"
+facts = ["mx.subscriptions.rule", "mx.profeco.ecom_in_128", "mx.profeco.fine.128.max.2027"]

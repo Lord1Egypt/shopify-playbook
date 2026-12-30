@@ -101,7 +101,7 @@ Owner does: approves publishing; confirms permits.
 When: before a first ad, a bulk order, or a new batch, packaging or factory.
 Needs: 20 to 150 USD for samples, delivery address in the buyer's country.
 Steps
-1. Write to five suppliers with `supplier.first_message.en` (or `.zh`, `.ar-eg`, `.tr`), follow up once.
+1. Write to five suppliers with `supplier.first_message.en` (or `.zh`, `.ar-eg`, `.tr`), follow up once. A brand or maker with its own dealers gets `supplier.dealer_application.<en|de>` and a phone call.
 2. Fill `supplier.quote_comparison`, drop every supplier that hits a `reject_if`. Keep one chosen, one backup.
 3. Order the sample the way a buyer would, from the two best. Pay inside the platform's protection, free to the buyer on Alibaba [F:alibaba.trade-assurance.cost]. Note the claim window now: Alibaba 30 days [F:alibaba.trade-assurance.refund.days], AliExpress 15 [F:aliexpress.dispute.window.days].
 4. Run `supplier.sample_checklist`. Result PASS, FIX or REJECT.
@@ -131,15 +131,15 @@ Undo: pause. Spent money is gone.
 Owner does: pays the ad account, verifies the business, approves `start_ads`.
 ## rb.google First Google Shopping test
 When: `choose` prints `ad_channel: google_shopping`: goods people already search for by name or type.
-Needs: a written dealer price at 65% or less of the shop price before tax, EANs in the feed, a real return address in the buyer's region, budget for about 100 clicks a product.
+Needs: a written dealer price at or under `max_goods_usd` for the shop price (`unit DE dealer_dropship`, `product_must`), run twice: as it is, and with `--set market.google_click=` the click price of the category (home and garden 1.05 USD [F:gshop.bench.home.2026] against the 0.39 used as average). It must pass both. EANs in the feed, a real return address in the buyer's region, budget for about 100 clicks a product.
 Steps
 1. Footer first: real company name and address, contact, who ships and from which country, refund policy, terms [F:gshop.shopify.policies] [F:gshop.shopify.contact] [F:gshop.trust.about]. A virtual head office, or hiding where goods come from, counts as misrepresentation [F:gshop.misrep.virtual_address] [F:gshop.misrep.fulfilment_source]; so does a return window that starts at purchase [F:gshop.misrep.return_window]. That suspension is rarely lifted [F:gshop.misrep.reinstatement].
 2. Feed: price equal on feed, page and checkout [F:gshop.price.match]; shipping cost filled in [F:gshop.shopify.shipping_missing]; the maker's GTIN or none, never an invented one [F:gshop.gtin.wrong] [F:gshop.gtin.missing]; images of 500 x 500 or more, enforced from 2027-01-31 [F:gshop.image.min_px.date].
 3. Verify the advertiser the day the account opens: 5 working days [F:gads.verification.review_days]; the account pauses when the deadline passes [F:gads.verification.deadline].
 4. Get the free listings approved before paying for a click (know-how). Rejected: fix everything, then ask once; a review takes up to 14 days and a second failure locks the button for a week or more [F:gshop.review.days] [F:gshop.review.cooldown].
-5. One Standard Shopping campaign, 10 to 30 products, one ad group per product, manual or capped clicks. Highest click price = `breakeven_cpa` x expected conversion: 2% for a new shop (know-how; established European shops 4% [F:gshop.cvr.eu.2026q3]). If the market click costs more than that, the product fails before it starts.
+5. One Standard Shopping campaign, 10 to 30 products, one ad group per product, manual or capped clicks. Highest click price = `breakeven_cpa` x expected conversion: 2% for a new shop (know-how; established European shops 4% [F:gshop.cvr.eu.2026q3]; the simulation uses the country's average, 3% in Germany). If the market click costs more than that at 3%, leave the product out; between 2% and 3% it is a bet on the page.
 6. Budget: one day can spend twice the daily budget, a month at most 30.4 times [F:gads.budget.daily_max] [F:gads.budget.month_cap]. Under `ads_per_day` count it double. One row a day and product in `state/other_ads.csv`.
-7. Search terms twice a week: exclude other brands, "used", "repair", "free". Daily `python3 -m playbook adtest <spend> <orders> <break-even> <median>`; 100 to 150 clicks without an order = out (know-how).
+7. Search terms twice a week: exclude other brands, "used", "repair", "free". Daily `python3 -m playbook adtest <spend> <orders> <break-even> <median>` per product, and 100 clicks without an order = out. Whichever says out first wins; `adtest` says it earlier on cheap goods, the click count earlier on dear ones.
 8. Europe: an outside comparison service from about 125 USD of spend a month; vendors claim up to 20% on the bid [F:gshop.css.margin.vendor], one Shopify app costs 25 USD a month [F:gshop.css.app.monthly].
 9. Target ROAS only from 15 conversions in 30 days [F:gshop.troas.min_conv]; Performance Max from about 30 [F:gpmax.min_conv.smec]: in a European panel it converted no better, 3.5% against 4.0% [F:gpmax.cvr.eu.2026q3].
 Check: spend in the file = spend in Google Ads; orders tagged with the campaign in the store.

@@ -65,7 +65,7 @@ class Choose(unittest.TestCase):
 
     def test_total_loss_limit_and_currency_loss(self):
         r = choose.choose({**self.i, "residence": "DE", "capital_usd": 300000, "monthly_loss_limit_usd": 100000, "total_loss_limit_usd": 40000}, top=50, simulate=False)
-        self.assertEqual({o["stop_this_bet_after_losing_usd"] for o in r["options"]}, {10000.0})
+        self.assertEqual({o["stop_this_bet_after_losing_usd"] for o in r["options"]}, {7142.86})         # 100,000 / 4 bets / 1.4 overrun
         self.assertEqual(r["total_stop_usd"], 40000)
         a, b = (scenario.build("AE", "cod_dropship", {"common.fx_loss": x}).unit.contribution for x in (0.0, 0.04))
         self.assertGreater(a, b)

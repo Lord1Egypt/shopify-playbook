@@ -1,0 +1,1017 @@
+[[fact]]
+id = "uk.vat.register.notify_days"
+market = "GB"
+claim = "UK seller over the VAT threshold on a rolling 12-month basis must register within this many days of the end of the month it went over"
+value = 30
+unit = "days"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "You have to register within 30 days of the end of the month when you went over the threshold."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Check turnover at the end of every month over the last 12 months, not the calendar or tax year."
+
+[[fact]]
+id = "uk.vat.register.effective_date"
+market = "GB"
+claim = "Effective date of UK VAT registration after crossing the rolling 12-month threshold"
+value = "first day of the second month after crossing"
+unit = "text"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "Your effective date of registration is the first day of the second month after you go over the threshold."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Example on the page: over on 15 July, register by 30 August, VAT due from 1 September. Sales between crossing and the effective date carry no VAT (inference: VAT is owed from the registration date, F:uk.vat.register.owed_from)."
+
+[[fact]]
+id = "uk.vat.register.owed_from"
+market = "GB"
+claim = "UK VAT is owed on sales from the registration date, not from the day the threshold was crossed"
+value = "from registration date"
+unit = "text"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "You must pay HM Revenue and Customs (HMRC) any VAT you owe from the date they register you."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tooltip expansions inside the sentence were removed from the page text."
+
+[[fact]]
+id = "uk.vat.register.next30.deadline"
+market = "GB"
+claim = "If the next 30 days alone will exceed the UK threshold: register before that 30-day period ends"
+value = "by end of the 30-day period"
+unit = "text"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "You have to register by the end of that 30-day period. Your effective date of registration is the date you realised, not the date your turnover went over the threshold."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Much harsher than the 12-month test: VAT runs from the day you realised. A big ad push or a wholesale order can trigger it."
+
+[[fact]]
+id = "uk.vat.register.late_backdated"
+market = "GB"
+claim = "Late UK VAT registration: VAT is due on every sale since the date registration was due"
+value = "VAT on all sales since due date"
+unit = "text"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "If you register late, you must pay VAT on any sales you've made since the date you should have registered."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Paid out of margin when customers were charged no VAT: 1/6 of the gross price at the 20% rate."
+
+[[fact]]
+id = "uk.vat.register.late_penalty.lt9"
+market = "GB"
+claim = "UK late VAT registration penalty, under 9 months late, as a share of the VAT due"
+value = 5
+unit = "percent"
+source_url = "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+source_type = "government"
+quote = "less than 9 months late"
+accessed = 2026-12-30
+confidence = "high"
+derived = "table row in para 11.1: less than 9 months late = 5%"
+
+[[fact]]
+id = "uk.vat.register.late_penalty.9to18"
+market = "GB"
+claim = "UK late VAT registration penalty, 9 to 18 months late, as a share of the VAT due"
+value = 10
+unit = "percent"
+source_url = "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+source_type = "government"
+quote = "9 to 18 months late"
+accessed = 2026-12-30
+confidence = "high"
+derived = "table row in para 11.1: 9 to 18 months late = 10%"
+
+[[fact]]
+id = "uk.vat.register.late_penalty.gt18"
+market = "GB"
+claim = "UK late VAT registration penalty, over 18 months late, as a share of the VAT due"
+value = 15
+unit = "percent"
+source_url = "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+source_type = "government"
+quote = "more than 18 months late"
+accessed = 2026-12-30
+confidence = "high"
+derived = "table row in para 11.1: more than 18 months late = 15%"
+
+[[fact]]
+id = "uk.vat.register.price_rise_before_number"
+market = "GB"
+claim = "From the liability date and before the VAT number arrives, a UK seller may raise prices to cover VAT"
+value = "allowed"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+source_type = "government"
+quote = "You may wish to increase your prices to include VAT."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Nothing stops a price rise earlier either; it is then plain margin (inference, no text found). VAT must be paid from the effective date even with no number yet."
+
+[[fact]]
+id = "uk.vat.register.no_vat_line_before_number"
+market = "GB"
+claim = "UK: no separate VAT line on invoices until the VAT number arrives"
+value = "not allowed"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+source_type = "government"
+quote = "Do not show VAT as a separate item on any invoices you issue until you’ve received your registration number."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Shopify: keep prices tax-inclusive and hide the VAT line until the number arrives, then reissue invoices to VAT-registered customers."
+
+[[fact]]
+id = "uk.vat.register.reissue_invoices_days"
+market = "GB"
+claim = "UK: VAT invoices for the waiting period must be sent within this many days of getting the number"
+value = 30
+unit = "days"
+source_url = "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+source_type = "government"
+quote = "Once you’ve got your registration number, you should send them the necessary invoices showing VAT within 30 days."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.vat.register.exception"
+market = "GB"
+claim = "UK: a temporary spike over the threshold can be exempted by applying to HMRC"
+value = "exception on request"
+unit = "text"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "You can apply for a registration 'exception' if your taxable turnover goes over the threshold temporarily."
+accessed = 2026-12-30
+confidence = "high"
+notes = "HMRC decides in writing; without approval it registers you. Useful after a one-off Q4 spike."
+
+[[fact]]
+id = "uk.vat.late_payment.first15days"
+market = "GB"
+claim = "UK VAT paid up to 15 days late: no late payment penalty"
+value = 0
+unit = "percent"
+source_url = "https://www.gov.uk/guidance/how-late-payment-penalties-work-if-you-pay-vat-late"
+source_type = "government"
+quote = "There is no first late payment penalty charged"
+derived = "no penalty = 0"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Interest still runs from the first day."
+
+[[fact]]
+id = "uk.vat.late_payment.day16_30"
+market = "GB"
+claim = "UK VAT 16 to 30 days late: penalty on what was owed at day 15"
+value = 3
+unit = "percent"
+source_url = "https://www.gov.uk/guidance/how-late-payment-penalties-work-if-you-pay-vat-late"
+source_type = "government"
+quote = "The first late payment penalty is calculated at 3% on the VAT you owe at day 15."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.vat.late_payment.day31"
+market = "GB"
+claim = "UK VAT 31 or more days late: second penalty, yearly rate charged daily on the balance"
+value = 10
+unit = "percent/year"
+source_url = "https://www.gov.uk/guidance/how-late-payment-penalties-work-if-you-pay-vat-late"
+source_type = "government"
+quote = "The second late payment penalty is calculated at a daily rate of 10% per year on the outstanding balance."
+accessed = 2026-12-30
+confidence = "high"
+notes = "On top of 3% at day 15 plus a further 3% at day 30."
+
+[[fact]]
+id = "uk.vat.late_payment.ttp_effect"
+market = "GB"
+claim = "A Time to Pay deal can cut or remove UK VAT late payment penalties"
+value = "lower or no penalties"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/how-late-payment-penalties-work-if-you-pay-vat-late"
+source_type = "government"
+quote = "If HMRC agree a Time to Pay arrangement with you, it can mean lower, or no, late payment penalties."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Ask before day 15 for the full benefit (inference from the bands). Breaking the plan brings both penalties back."
+
+[[fact]]
+id = "uk.vat.late_payment.interest"
+market = "GB"
+claim = "UK VAT late payment interest: points above the Bank of England base rate"
+value = 4
+unit = "percent points"
+source_url = "https://www.gov.uk/guidance/late-payment-interest-if-you-do-not-pay-vat-or-penalties-on-time"
+source_type = "government"
+quote = "It’s calculated at the Bank of England base rate plus 4%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Runs from the first overdue day and continues during a payment plan."
+
+[[fact]]
+id = "eu.rpm.regulator.nl"
+market = "NL"
+claim = "Dutch regulator: a supplier may give a reseller only non-binding price recommendations"
+value = "non-binding only"
+unit = "text"
+source_url = "https://www.acm.nl/en/node/22295"
+source_type = "government"
+quote = "Suppliers are only allowed to give retailers non-binding recommendations regarding selling prices."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.dropship.not_producer"
+market = "DE"
+claim = "Germany: a shop whose supplier ships straight to the customer is not the packaging producer"
+value = "not a producer"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/drop-shipping"
+source_type = "government"
+quote = "Drop shippers are not considered producers under the Verpackungsgesetz (Packaging Act)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Only when the shop never touches the goods or packaging. The duty falls on the sender of the parcel. Repacking or own-brand packaging needs a separate check."
+
+[[fact]]
+id = "de.packaging.dropship.no_lucid"
+market = "DE"
+claim = "Germany: a drop shipper needs no LUCID registration of its own for dropshipped products"
+value = "not required"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/drop-shipping"
+source_type = "government"
+quote = "Drop shippers do not have to register with the LUCID Packaging Register for the products they are selling."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Does not cover any order you pack and ship yourself, e.g. exchanges or samples."
+
+[[fact]]
+id = "de.packaging.dropship.foreign_sender"
+market = "DE"
+claim = "Germany: with a foreign supplier shipping to German customers, the sender carries the packaging duty"
+value = "sender"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/drop-shipping"
+source_type = "government"
+quote = "the sender of the goods is always responsible."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A Chinese supplier without LUCID and a dual system contract makes the sale non-compliant; ask for its LUCID number before listing."
+
+[[fact]]
+id = "de.packaging.dropship.marketplace_proof"
+market = "DE"
+claim = "Germany: a drop shipper on a marketplace must show evidence of the sender's registration"
+value = "required"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/drop-shipping"
+source_type = "government"
+quote = "Drop shippers selling packaged goods via a marketplace have to provide evidence of the drop shipping sender"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Amazon and eBay ask for a LUCID number: the supplier's, not yours."
+
+[[fact]]
+id = "de.guarantee.burden_reversal"
+market = "DE"
+claim = "Germany: a defect that shows within this time after delivery is presumed to have been there at delivery"
+value = 1
+unit = "year"
+source_url = "https://www.gesetze-im-internet.de/bgb/__477.html"
+source_type = "government"
+quote = "Zeigt sich innerhalb eines Jahres seit Gefahrübergang ein von den Anforderungen nach § 434 oder § 475b abweichender Zustand"
+derived = "eines Jahres = 1 year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "BGB s.477. In the first year the shop has to prove misuse; after it the customer proves the defect. Budget the free replacement for 12 months."
+
+[[fact]]
+id = "eu.machinery.apply_date"
+market = "EU"
+claim = "EU Machinery Regulation 2023/1230 replaces the old directive from"
+value = "2027-01-20"
+unit = "date"
+source_url = "https://eur-lex.europa.eu/EN/legal-content/summary/machinery-safety-requirements.html"
+source_type = "official"
+quote = "Regulation (EU) 2023/1230 will apply from 20 January 2027."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Three weeks after this file was written. Motor-driven power tools are assumed to be in scope (inference; see the gap)."
+
+[[fact]]
+id = "mastercard.hecm.count"
+market = "global"
+claim = "Monthly chargebacks that put a merchant in Mastercard's high tier (with a 3% ratio)"
+value = 300
+unit = "chargebacks/month"
+source_url = "https://www.jpmorgan.com/directdoc/mastercard-excessive-chargeback-program-guide.pdf"
+source_type = "vendor"
+quote = "minimum of 300 chargebacks in a calendar month and a monthly CTR equal to or greater than 3.00% (300 basis points)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2019-12"
+notes = "Acquirer's guide; ratio = this month's chargebacks over last month's sales count."
+
+[[fact]]
+id = "paypal.dispute.high.min_transactions"
+market = "global"
+claim = "PayPal high-volume dispute fee applies only above this many sales in the previous 3 full months"
+value = 100
+unit = "transactions/3 months"
+source_url = "https://www.paypal.com/ph/cshelp/article/when-is-the-dispute-rate-applied-and-how-is-it-calculated-help350"
+source_type = "official"
+quote = "more than 100 sales transactions in the previous 3 full months"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.dispute.high.rate"
+market = "global"
+claim = "PayPal dispute rate at which the doubled dispute fee starts"
+value = 1.5
+unit = "percent"
+source_url = "https://www.paypal.com/ph/cshelp/article/when-is-the-dispute-rate-applied-and-how-is-it-calculated-help350"
+source_type = "official"
+quote = "their dispute rate over that time was 1.5% or more."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rate is by VALUE: disputed amount over net sales of the previous 3 months. Counts not-received and not-as-described claims, not unauthorised ones. One published PayPal limit; account limitation has no published number."
+
+[[fact]]
+id = "uk.vat.return.frequency"
+market = "GB"
+claim = "UK VAT return is normally filed every"
+value = 3
+unit = "months"
+source_url = "https://www.gov.uk/submit-vat-return"
+source_type = "government"
+quote = "every 3 months"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Due even with nothing to pay or reclaim. First return period length: see gap."
+
+[[fact]]
+id = "uk.vat.return.deadline"
+market = "GB"
+claim = "UK VAT return and payment are both due after the end of the period"
+value = "1 calendar month + 7 days"
+unit = "text"
+source_url = "https://www.gov.uk/submit-vat-return"
+source_type = "government"
+quote = "one calendar month and 7 days after the end of an accounting period."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same deadline for the money, which must have cleared by then. Park 1/6 of UK gross takings (20% VAT inside the price) in a separate account."
+
+[[fact]]
+id = "uk.vat.late_return.points"
+market = "GB"
+claim = "UK quarterly VAT returns: penalty points that trigger a fine for late filing"
+value = 4
+unit = "points"
+source_url = "https://www.gov.uk/government/publications/penalties-for-late-submission/penalties-for-late-submission"
+source_type = "government"
+quote = "4 points"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Table row for quarterly submissions; one point per late return."
+
+[[fact]]
+id = "uk.vat.late_return.penalty"
+market = "GB"
+claim = "UK: fine once the late-filing points threshold is reached"
+value = 200
+unit = "GBP"
+source_url = "https://www.gov.uk/government/publications/penalties-for-late-submission/penalties-for-late-submission"
+source_type = "government"
+quote = "At a certain threshold of points, a financial penalty of £200 will be charged and the taxpayer will be notified."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Policy paper, not the live guidance page. Points expire after 2 years below the threshold."
+
+[[fact]]
+id = "uk.vat.ttp.online_debt_limit"
+market = "GB"
+claim = "UK VAT payment plan set up online: highest debt"
+value = 50000
+unit = "GBP"
+source_url = "https://www.hmrc.gov.uk/difficulties-paying-hmrc/print"
+source_type = "government"
+quote = "owe £50,000 or less"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Print version of the GOV.UK guide, undated copy; the current page has moved the detail into the online tool. Above the limit, contact HMRC directly."
+
+[[fact]]
+id = "uk.vat.ttp.online_months"
+market = "GB"
+claim = "UK VAT payment plan set up online: longest plan"
+value = 12
+unit = "months"
+source_url = "https://www.hmrc.gov.uk/difficulties-paying-hmrc/print"
+source_type = "government"
+quote = "within the next 12 months."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "uk.vat.ttp.returns_filed"
+market = "GB"
+claim = "UK VAT payment plan online: all tax returns must be filed first"
+value = "required"
+unit = "text"
+source_url = "https://www.hmrc.gov.uk/difficulties-paying-hmrc/print"
+source_type = "government"
+quote = "filed all your tax returns"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Also: the payment deadline has passed, no other plan or debt with HMRC."
+
+[[fact]]
+id = "uk.vat.ttp.excluded_schemes"
+market = "GB"
+claim = "UK VAT payment plan online is closed to cash accounting, annual accounting and payments on account"
+value = "excluded"
+unit = "text"
+source_url = "https://icaew.com/insights/tax-news/2023/jun-2023/hmrc-launches-self-serve-time-to-pay-for-vat"
+source_type = "secondary"
+quote = "This includes businesses that use the VAT cash accounting or annual accounting schemes."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-06"
+notes = "The HMRC print page states the same exclusion. Its limits (GBP 20,000, 6 months) are older than F:uk.vat.ttp.online_debt_limit."
+
+[[fact]]
+id = "uk.vat.ttp.conditions"
+market = "GB"
+claim = "UK payment plan: a Direct Debit authority is needed"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.uk/difficulties-paying-hmrc/pay-in-instalments"
+source_type = "government"
+quote = "you must be authorised to set up a Direct Debit"
+accessed = 2026-12-30
+confidence = "high"
+notes = "HMRC also expects savings or assets to be used first. Interest runs during the plan."
+
+[[fact]]
+id = "eu.rpm.hardcore"
+market = "EU"
+claim = "A supplier that fixes a reseller's selling price (or a minimum price) commits a hardcore restriction; the agreement loses the block exemption"
+value = "prohibited"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/eli/reg/2022/720/2024-02-11/eng"
+source_type = "official"
+quote = "the restriction of the buyer's ability to determine its sale price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 2022/720 art. 4(a); loss of the exemption is the effect of art. 4 as a whole, not in this quote. Applies when you are the reseller (a brand's price list can't bind you) and when you supply dealers. Your own agent model is assessed differently."
+
+[[fact]]
+id = "eu.rpm.recommended_ok"
+market = "EU"
+claim = "A supplier may recommend a resale price or cap it"
+value = "allowed"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/eli/reg/2022/720/2024-02-11/eng"
+source_type = "official"
+quote = "without prejudice to the possibility of the supplier to impose a maximum sale price or recommend a sale price"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.rpm.recommended_limit"
+market = "EU"
+claim = "A recommended or maximum price becomes illegal when pressure or incentives turn it into a fixed or minimum price"
+value = "prohibited if enforced"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/eli/reg/2022/720/2024-02-11/eng"
+source_type = "official"
+quote = "provided that they do not amount to a fixed or minimum sale price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The text goes on: as a result of pressure from, or incentives offered by, any of the parties. Examples (inference): stopping deliveries, a bonus tied to keeping the price."
+
+[[fact]]
+id = "de.weee.dealer.no_sale"
+market = "DE"
+claim = "Germany: a shop may not offer an electrical product whose maker (or its authorised representative) is not registered"
+value = "prohibited"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/elektrog_2015/__6.html"
+source_type = "government"
+quote = "Vertreiber die Elektro- oder Elektronikgeräte dieses Herstellers nicht zum Verkauf anbieten,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ElektroG s.6(2) no.1. Check brand AND device type in the stiftung ear register before listing; keep a dated screenshot."
+
+[[fact]]
+id = "de.weee.dealer.treated_as_producer"
+market = "DE"
+claim = "Germany: a dealer who knowingly or carelessly offers unregistered makers' electrical goods counts as the producer itself"
+value = "treated as producer"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/elektrog_2015/__3.html"
+source_type = "government"
+quote = "als Hersteller gilt zugleich auch jeder Vertreiber nach Nummer 11"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ElektroG s.3 no.9: the clause continues with a breach of s.6(2), intentional or negligent. Result: registration, guarantee and take-back duties, plus the fine F:de.weee.fine."
+
+[[fact]]
+id = "de.weee.importer_is_producer"
+market = "DE"
+claim = "Germany: whoever first offers electrical goods from another EU state or a third country in Germany is the producer"
+value = "importer = producer"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/elektrog_2015/__3.html"
+source_type = "government"
+quote = "erstmals aus einem anderen Mitgliedstaat der Europäischen Union oder aus einem Drittland stammende"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Quote is part of s.3 no.9(c). Importing gadgets from China for German customers makes the shop the producer; unlike packaging (F:de.packaging.dropship.not_producer)."
+
+[[fact]]
+id = "de.weee.dealer.inform_customers"
+market = "DE"
+claim = "Germany: dealers of electrical goods must give customers take-back information from the first offer"
+value = "required"
+unit = "text"
+source_url = "https://www.stiftung-ear.de/en/topic-areas/your-obligations-as-a-distributor/"
+source_type = "government"
+quote = "From the time you offer electrical and electronic equipment you are obligated to inform customers"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.machinery.dealer.check_ce"
+market = "EU"
+claim = "Machinery dealer must check before selling that the machine carries the CE mark"
+value = "required"
+unit = "text"
+source_url = "https://www.haufe.de/id/norm/verordnung-eu-20231230-des-europaeischen-parlaments-un-art-15-pflichten-der-haendler-fuer-maschinen-und-dazugehoerige-produkte-HI15758358_p15.html"
+source_type = "secondary"
+quote = "die Maschine bzw. das dazugehörige Produkt mit der CE-Kennzeichnung versehen ist;"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Text of Reg. 2023/1230 art. 15(2)(a) on a law publisher's page. Also (b) EU declaration of conformity supplied, (d) maker and importer details on the product."
+
+[[fact]]
+id = "eu.machinery.dealer.check_manual"
+market = "EU"
+claim = "Machinery dealer must check that instructions and safety information come in a language users understand"
+value = "local language"
+unit = "text"
+source_url = "https://www.haufe.de/id/norm/verordnung-eu-20231230-des-europaeischen-parlaments-un-art-15-pflichten-der-haendler-fuer-maschinen-und-dazugehoerige-produkte-HI15758358_p15.html"
+source_type = "secondary"
+quote = "in einer für die Nutzer leicht verständlichen Sprache"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Art. 15(2)(c). A drill sold in Germany needs German instructions; ask the supplier for the file before listing."
+
+[[fact]]
+id = "eu.machinery.old_stock"
+market = "EU"
+claim = "Machines lawfully placed on the market under the old directive may still be sold after 20 January 2027"
+value = "allowed"
+unit = "text"
+source_url = "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/maschinenverordnung-maschinen-sicher-herstellen-und-verkaufen-neue-regeln-ab-januar-2027--194614"
+source_type = "secondary"
+quote = "dürfen weiterhin verkauft werden"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "German chambers' page. Keep proof of the date the stock was first placed on the EU market."
+
+[[fact]]
+id = "eu.guarantee_notice.start"
+market = "EU"
+claim = "Harmonised legal-guarantee notice is mandatory for B2C sellers, online too, since"
+value = "2026-09-27"
+unit = "date"
+source_url = "https://www.ihk.de/berlin/service-und-beratung/innovation/product-compliance/gewaehrleistung-garantie-label-7186298"
+source_type = "secondary"
+quote = "seit dem 27. September 2026"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "27. September 2026 = 2026-09-27"
+notes = "Directive 2024/825, design in Implementing Regulation 2025/1960. The seller must show it, not the maker."
+
+[[fact]]
+id = "eu.guarantee_notice.no_redesign"
+market = "EU"
+claim = "The official guarantee notice may not be redesigned"
+value = "fixed template"
+unit = "text"
+source_url = "https://www.ihk.de/berlin/service-und-beratung/innovation/product-compliance/gewaehrleistung-garantie-label-7186298"
+source_type = "secondary"
+quote = "Eigene grafische Abwandlungen sind unzulässig."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Download the official file from the European Commission in the buyer's language."
+
+[[fact]]
+id = "eu.guarantee_notice.placement"
+market = "DE"
+claim = "Legal-guarantee notice: one clearly visible display in the shop is seen as defensible"
+value = "once, clearly visible"
+unit = "text"
+source_url = "https://www.it-recht-kanzlei.de/neue-label-gewaehrleistung-garantie-2026.html"
+source_type = "secondary"
+quote = "einmal gut sichtbar im Onlineshop"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Law firm view written on the draft rules. No source confirms that a footer link alone is enough."
+
+[[fact]]
+id = "de.guarantee_notice.warning_letter"
+market = "DE"
+claim = "Germany: a missing or wrong guarantee label is likely open to a competitor's warning letter"
+value = "likely"
+unit = "text"
+source_url = "https://www.it-recht-kanzlei.de/neue-label-gewaehrleistung-garantie-2026.html"
+source_type = "secondary"
+quote = "ohne weiteres von einem Gericht als abmahnbarer Wettbewerbsverstoß beurteilt werden"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eu.garan_label.when"
+market = "EU"
+claim = "Second label (GARAN) is needed only when the maker gives a durability guarantee longer than the legal one"
+value = "maker guarantee over 2 years"
+unit = "text"
+source_url = "https://www.ihk.de/berlin/service-und-beratung/innovation/product-compliance/gewaehrleistung-garantie-label-7186298"
+source_type = "secondary"
+quote = "für einen Zeitraum von mehr als zwei Jahren gewährt werden"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Free of charge and for the whole product. The seller's own guarantee does not trigger it unless it sells under its own brand."
+
+[[fact]]
+id = "eu.green_claims.start"
+market = "EU"
+claim = "EU ban on vague green claims applies from"
+value = "2026-09-27"
+unit = "date"
+source_url = "https://www.umweltbundesamt.de/themen/neue-regeln-schutz-vor-greenwashing"
+source_type = "government"
+quote = "findet ab dem 27. September 2026 Anwendung"
+accessed = 2026-12-30
+confidence = "high"
+derived = "27. September 2026 = 2026-09-27"
+
+[[fact]]
+id = "eu.green_claims.generic"
+market = "EU"
+claim = "Vague green words with no concrete explanation are banned in product text, ads and packaging"
+value = "banned with few exceptions"
+unit = "text"
+source_url = "https://www.umweltbundesamt.de/themen/neue-regeln-schutz-vor-greenwashing"
+source_type = "government"
+quote = "bis auf wenige Ausnahmen verboten"
+accessed = 2026-12-30
+confidence = "high"
+notes = "About words like 'gruen' and 'oeko'. Search the catalogue and supplier copy for eco, green, sustainable, umweltfreundlich, biodegradable; delete or replace with a specific, provable fact next to the claim."
+
+[[fact]]
+id = "eu.green_claims.offset"
+market = "EU"
+claim = "Product claims such as climate neutral based on CO2 offsets are banned"
+value = "banned"
+unit = "text"
+source_url = "https://www.umweltbundesamt.de/themen/neue-regeln-schutz-vor-greenwashing"
+source_type = "government"
+quote = "Produktbezogene Klimaaussagen, die auf dem Ausgleich von Treibhausgasemissionen beruhen"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Company-level statements are outside this rule. Includes 'carbon neutral shipping' badges tied to a product (inference)."
+
+[[fact]]
+id = "de.green_claims.fine.max"
+market = "DE"
+claim = "Germany: fine cap for green-claim breaches (companies up to 1.25m EUR turnover)"
+value = 50000
+unit = "EUR"
+source_url = "https://www.osborneclarke.com/insights/germanys-unfair-competition-law-reform-bans-greenwashing-claims-advertising"
+source_type = "secondary"
+quote = "€50,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Above EUR 1.25m turnover: up to 4% of EU-wide yearly turnover. Warning letters from competitors come first in practice."
+
+[[fact]]
+id = "de.green_claims.old_stock"
+market = "DE"
+claim = "Germany: for goods marketed before 27 Sept 2026, injunctions need a case-by-case balancing until Sept 2028"
+value = "case-by-case"
+unit = "text"
+source_url = "https://www.osborneclarke.com/insights/germanys-unfair-competition-law-reform-bans-greenwashing-claims-advertising"
+source_type = "secondary"
+quote = "can only be enforced following a case‑by‑case balancing of interests."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Section 15b UWG. No relief for goods first marketed after that date, nor for your own web copy (inference)."
+
+[[fact]]
+id = "tiktok.ads.vat.eg.unregistered"
+market = "EG"
+claim = "TikTok adds this VAT to ad invoices of Egyptian advertisers without a valid tax number and UIN"
+value = 14
+unit = "percent"
+source_url = "https://ads.tiktok.com/help/article/egypt-vat"
+source_type = "official"
+quote = "14% VAT will be added to your Ad Services purchase invoice."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Add 14% to every Egypt ad budget unless VAT-registered. Best official proxy for Meta, whose own Egypt page was not reachable."
+
+[[fact]]
+id = "tiktok.ads.vat.eg.registered"
+market = "EG"
+claim = "TikTok charges no VAT when the tax number and UIN validate; the advertiser self-accounts for it"
+value = "reverse charge"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/egypt-vat"
+source_type = "official"
+quote = "no VAT will be charged to your Ad Services purchase invoice."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eg.sme_tax.unregistered_ok"
+market = "EG"
+claim = "Egypt law 6/2025: businesses not yet tax-registered can also enter the simplified regime"
+value = "open to unregistered"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "سواء أكانت مسجلة ضريبيا في تاريخ العمل به أم غير مسجلة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The law, as read, names no commercial register as a condition; it asks for timely returns and joining the e-invoice systems. It has no freelance licence: 'freelance' is covered as a professional activity."
+
+[[fact]]
+id = "eg.sme_tax.professionals"
+market = "EG"
+claim = "Egypt law 6/2025 covers professional activity, not only trade"
+value = "included"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "بما في ذلك الأنشطة المهنية"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eg.commercial_register.chamber_age_days"
+market = "EG"
+claim = "Egypt commercial register: the chamber certificate must not be older than this at filing"
+value = 30
+unit = "days"
+source_url = "https://invest.albanknote.com/egypt-commercial-registry"
+source_type = "secondary"
+quote = "لا يتعدى تاريخ إصداره 30 يوم"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Get the chamber certificate last, right before filing."
+
+[[fact]]
+id = "noon.shelf_life.fbn"
+market = "GCC"
+claim = "noon warehouse (FBN): minimum remaining shelf life"
+value = 1
+unit = "year"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/product-packing-guidelines-fbn"
+source_type = "official"
+quote = "Minimum 1 year."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Beauty stock with 6-11 months left can't go in; buy only fresh batches."
+
+[[fact]]
+id = "noon.shelf_life.fbp_cosmetics"
+market = "GCC"
+claim = "noon seller-shipped (FBP) cosmetics: remaining shelf life"
+value = "over 1 year"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/product-packing-guidelines-fbn"
+source_type = "official"
+quote = "Over 1 year."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.shelf_life.fbp_personal_care"
+market = "GCC"
+claim = "noon seller-shipped (FBP) personal care: minimum remaining shelf life"
+value = 8
+unit = "months"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/product-packing-guidelines-fbn"
+source_type = "official"
+quote = "At least 8 months."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.shelf_life.share_date"
+market = "GCC"
+claim = "noon: expiry date of each beauty and food batch must be reported"
+value = "required"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/product-packing-guidelines-fbn"
+source_type = "official"
+quote = "The expiry date of all health & beauty, and food & beverage products must be shared with each batch"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.fba.shelf_life.min_days"
+market = "global"
+claim = "Amazon FBA: remaining shelf life must be above"
+value = 90
+unit = "days"
+source_url = "https://www.ecomengine.com/blog/amazon-expiration-dates"
+source_type = "secondary"
+quote = "All products you sell via FBA must have a minimum remaining shelf life of over 90 days."
+accessed = 2026-12-30
+confidence = "low"
+notes = "2024 blog, marketplace not named; Amazon's page shows no rule without login. Not confirmed for amazon.ae or amazon.sa."
+
+[[fact]]
+id = "amazon.fba.shelf_life.dispose_days"
+market = "global"
+claim = "Amazon FBA disposes of stock this close to its expiry date"
+value = 50
+unit = "days"
+source_url = "https://www.ecomengine.com/blog/amazon-expiration-dates"
+source_type = "secondary"
+quote = "if it's within 50 days of it, Amazon will dispose of it."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Same limits as F:amazon.fba.shelf_life.min_days."
+
+[[fact]]
+id = "sa.cosmetics.listing_mismatch"
+market = "SA"
+claim = "KSA: a cosmetic whose details differ from its GHAD listing is flagged at clearance"
+value = "shipment fault"
+unit = "text"
+source_url = "https://www.sfda.gov.sa/sites/default/files/2025-01/Frequent%20Observations%20on%20Shipments%20%20V2.0.pdf"
+source_type = "government"
+quote = "The product dose not match its listed data in the GHAD system."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Spelling as in the source. A new formula, size or pack under an old listing is a fault; compare the pack with the listing before buying."
+
+[[fact]]
+id = "kw.cosmetics.registration"
+market = "KW"
+claim = "Kuwait: cosmetics must be registered with the Food and Drug Authority before sale"
+value = "required"
+unit = "text"
+source_url = "https://cosmetic.chemlinked.com/expert-article/decoding-cosmetic-regulations-in-the-gcc-a-strategic-overview"
+source_type = "secondary"
+quote = "Cosmetic products shall be registered with KFDA before being marketed on the Kuwait market"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "TUV names the Ministry of Health's drug and food control as the registrar (Resolution 97/200): confirm the current body before filing."
+
+[[fact]]
+id = "qa.cosmetics.registration"
+market = "QA"
+claim = "Qatar: every cosmetic, imported or local, must be registered with the Ministry of Public Health"
+value = "required"
+unit = "text"
+source_url = "https://cosmetic.chemlinked.com/expert-article/decoding-cosmetic-regulations-in-the-gcc-a-strategic-overview"
+source_type = "secondary"
+quote = "The MoPH of Qatar mandates that all imported and locally manufactured cosmetic products undergo registration and review"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bh.cosmetics.registration"
+market = "BH"
+claim = "Bahrain: importing cosmetics needs product registration and Ministry of Health approval"
+value = "required"
+unit = "text"
+source_url = "https://cosmetic.chemlinked.com/expert-article/decoding-cosmetic-regulations-in-the-gcc-a-strategic-overview"
+source_type = "secondary"
+quote = "Importing cosmetics into Bahrain requires product registration and obtain MOH approvals"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "om.cosmetics.documentation"
+market = "OM"
+claim = "Oman: cosmetics technical file goes in through the Bayan customs system (Ministry of Commerce)"
+value = "required"
+unit = "text"
+source_url = "https://cosmetic.chemlinked.com/expert-article/decoding-cosmetic-regulations-in-the-gcc-a-strategic-overview"
+source_type = "secondary"
+quote = "Technical documentation shall be submitted through the Bayan system"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "om.cosmetics.coc"
+market = "OM"
+claim = "Oman: every cosmetics shipment needs this certificate"
+value = "Certificate of Conformity"
+unit = "text"
+source_url = "https://sgs.com/en-qa/news/2024/05/accessing-the-cosmetics-market-in-oman"
+source_type = "vendor"
+quote = "Certificate of Conformity"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-05"
+notes = "SGS sells these certificates."
+
+[[fact]]
+id = "gcc.gmark.toys.age"
+market = "GCC"
+claim = "Gulf toy rule covers products for play by children under this age"
+value = 14
+unit = "years"
+source_url = "https://tuv.com/ae-ar/market-access-services/market-access-knowledge/gulf-technical-regulation-on-children-toys-g-mark-16342"
+source_type = "vendor"
+quote = "designed or intended, whether or not exclusively, for use in play by children under 14 years of age."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Certificate from a GSO notified body, G mark and tracking symbol, in all GCC states. The rule is a product certificate, not a national register."
+
+[[fact]]
+id = "gcc.gmark.electrical.list2"
+market = "GCC"
+claim = "Gulf low-voltage rule: electrical goods on List 2 need a certificate from a GSO notified body"
+value = "certificate required"
+unit = "text"
+source_url = "https://tuv.com/ae-en/market-access-services/market-access-knowledge/gulf-technical-regulation-on-low-voltage-equipment-g-mark-16333"
+source_type = "vendor"
+quote = "require certification by a GSO Notified Body."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same G mark across the GCC. Check whether the item is on List 2 before ordering."
+
+[[gap]]
+question = "UK: length of the first VAT return period and VAT reclaim on stock bought before registration"
+tried = "VAT Notice 700/12, register-for-vat and submit-vat-return pages do not cover it"
+
+[[gap]]
+question = "UK: current GOV.UK wording of the VAT online payment plan limits and the phone route above them"
+tried = "Only an undated print copy (GBP 50,000, 12 months) carried VAT detail; the live page points to the online tool"
+
+[[gap]]
+question = "EU: Commission guidelines text on indirect resale price maintenance and minimum advertised prices"
+tried = "The guidelines PDF is cut before section 6.1.1 (RPM) by the reader"
+
+[[gap]]
+question = "EU: whether a footer link is enough for the harmonised guarantee notice in an online shop"
+tried = "Implementing Regulation 2025/1960 on EUR-Lex was not reachable (robots file error); IHK Berlin and IT-Recht Kanzlei give no rule"
+
+[[gap]]
+question = "EU: official statement that hand-held power tools fall under Regulation 2023/1230, and paper versus digital instructions for consumers"
+tried = "EUR-Lex summary and DIHK page do not say it"
+
+[[gap]]
+question = "Germany: take-back duty thresholds for online electrical dealers"
+tried = "stiftung ear distributor page gives no figures"
+
+[[gap]]
+question = "Egypt: does a one-person online-only shop run from home need the commercial register, total cost and number of days"
+tried = "almaal.org and albanknote.com read: no home-shop rule, no days; almaal gives only tiny undated fees (about EGP 80 in all) with no source, not used"
+
+[[gap]]
+question = "Egypt: an official freelance or micro-enterprise registration route (MSMEDA classification certificate, temporary licence), its cost and time"
+tried = "Law 6/2025 has no such route; Masrawy 2021 article only says the certificate is requested at branches or on the agency's site; no fee, time or document list. Agency site did not come up in search"
+
+[[gap]]
+question = "Egypt: Meta's own statement of the VAT rate for advertisers without a tax number"
+tried = "No Meta page found in two searches; TikTok's 14% rule is the nearest official text, the 2019 Meta figure (18%) is disputed"
+
+[[gap]]
+question = "Kuwait, Qatar, Bahrain, Oman: official registration page, fee, time and who may apply for cosmetics; national pre-sale rules for toys and electrical goods beyond the Gulf mark"
+tried = "Bahrain health ministry PDF failed to load; only consultants' pages were readable"
+
+[[gap]]
+question = "amazon.ae and amazon.sa: minimum remaining shelf life for beauty"
+tried = "Seller Central help page shows no text without login; only a third-party blog without a marketplace"
+
+[[gap]]
+question = "KSA: SFDA rule on minimum remaining shelf life for cosmetics at import"
+tried = "SFDA shipment faults guide V2.0 lists none for cosmetics; the 2024-11 notice only links to the conditions document"
+
+[[gap]]
+question = "KSA: how a new trader checks or takes over an existing SFDA cosmetics listing"
+tried = "SFDA GHAD guide (2025-03) and eCosma guide (2015, first part) describe no transfer or second-importer step. Working assumption: the listing holder's authorisation is needed"
+

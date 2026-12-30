@@ -11,14 +11,14 @@ import math
 
 
 def best_price(units: float, base_price: float, base_sales: float, elasticity: float, weeks: float, *, cost_per_sale: float = 0.0,
-               fee_pct: float = 0.0, ad_pct: float = 0.0, holding_week: float = 0.0, salvage: float = 0.0) -> dict:
-    """cost_per_sale: delivery, packing, fixed fees. salvage: what a liquidator pays per unit at the end. What the goods cost
+               fee_pct: float = 0.0, ad_pct: float = 0.0, holding_week: float = 0.0, salvage: float = 0.0, vat: float = 0.0) -> dict:
+    """vat: share of tax inside the price a registered seller hands over, 0.15 for 15%. cost_per_sale: delivery, packing, fixed fees. salvage: what a liquidator pays per unit at the end. What the goods cost
     the owner is not an input: that money is spent either way."""
     if elasticity <= 1:
         raise ValueError("elasticity must be above 1: below that the model says to raise the price for ever")
-    keep = 1 - fee_pct - ad_pct
+    keep = 1 / (1 + vat) - fee_pct - ad_pct
     if keep <= 0:
-        raise ValueError("fees and ads take the whole price")
+        raise ValueError("tax, fees and ads take the whole price")
     floor = (cost_per_sale + max(salvage - holding_week * weeks / 2, 0)) / keep      # below this, sell the lot instead
     free = floor * elasticity / (elasticity - 1)
     clear = base_price * (base_sales * weeks / units) ** (1 / elasticity)
@@ -33,17 +33,19 @@ def best_price(units: float, base_price: float, base_sales: float, elasticity: f
             "advice": "sell one by one" if cash > units * salvage else "sell the lot now"}
 
 
-def compare_offer(units: float, base_price: float, base_sales: float, elasticity: float, weeks: float, *, offer: float = 0.0, later: float = 0.0, **kw) -> dict:
-    """offer: a trader's price per unit for the lot today. later: what a trader would pay per unit for the rest at the end; 0 if nobody promised."""
+def compare_offer(units: float, base_price: float, base_sales: float, elasticity: float, weeks: float, *, offer: float = 0.0, later: float = 0.0, one_product: bool = False, **kw) -> dict:
+    """offer: a trader's price per unit for the lot today. later: what a trader would pay per unit for the rest at the end; 0 if nobody promised.
+    one_product: the units are all the same thing, so a smaller lot sells as fast. Otherwise the lot is many lines and
+    keeping a part of it keeps that part of the demand too."""
     def retail(n: float, end: float) -> dict:
-        return best_price(n, base_price, base_sales, elasticity, weeks, salvage=end, **kw)
+        return best_price(n, base_price, base_sales * (1 if one_product else n / units), elasticity, weeks, salvage=end, **kw)
     alone, lot = retail(units, later), round(units * offer, 2)
     splits = []
-    for share in (0.1, 0.25, 0.5):
+    for share in (0.05, 0.1, 0.25, 0.5):
         n = units * share
         r = retail(n, later)
         splits.append({"keep_units": round(n), "sell_to_trader": round(units - n), "price": r["price"], "cash_total": round(r["cash_from_retail"] + (units - n) * offer, 2),
-                       "assumes": "the trader pays the same price for a smaller lot: ask"})
+                       "assumes": "the trader pays the same price for what is left; if you keep the lines that sell best, retail does better than this" if not one_product else "the trader pays the same price for a smaller lot: ask"})
     lo, hi = 0.0, max(units / weeks, base_sales) * 50        # weekly sales at base_price that make selling alone equal to the offer
     for _ in range(60):
         mid = (lo + hi) / 2
@@ -53,6 +55,7 @@ def compare_offer(units: float, base_price: float, base_sales: float, elasticity
     alone.pop("advice"), alone.pop("cash_from_one_lot_now")
     return {"one_by_one": alone, "offer_today": lot, "split": splits, "best_on_these_inputs": best,
             "weekly_sales_needed_to_beat_the_offer": round(hi, 1), "test_first": f"list {max(20, math.ceil(4 * hi))} units: they must sell in two weeks at twice the needed pace to be sure, or in four at the pace itself",
+            "price_plan": "one steady price to the deadline; lower it only when real sales lag: `reprice` every week. Goods with an expiry date: --weeks ends when shops and buyers stop taking them, months before the date",
             "warning": "The rest is worth 0 at the end unless a trader promised a price in writing (--later)."}
 
 

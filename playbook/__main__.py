@@ -62,7 +62,7 @@ def c_suppliers(a):
     for r in found:
         share = "-".join(f"{x:.2f}" for x in dict.fromkeys(r["goods_share"])) if r.get("goods_share") else "ask"
         print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | goods share {share} | use when: {r['use_when']}")
-    print(f"{len(found)} cards. Whole card: `show <id>`. Goods share above 0.65 of the shop price before tax cannot carry ads; 'ask' = no price published.")
+    print(f"{len(found)} cards. Whole card: `show <id>`. A share under 0.65 only gets a supplier on the list. Whether ads can be paid is decided by `product_must` for your shop price (`unit <country> <model>`), often about half; 'ask' = no price published.")
     return 0 if found else 1
 
 
@@ -165,7 +165,13 @@ def c_landed(a):
 
 def c_adtest(a):
     from . import adtest
-    show(adtest.decide(a.spend, a.orders, a.breakeven, a.median))
+    spend = a.spend * (1 + a.ad_tax)
+    out = adtest.decide(spend, a.orders, a.breakeven, a.median)
+    if a.ad_tax:
+        out["spend_with_tax"] = round(spend, 2)
+    if a.orders < 10 and out["decision"] == "scale":
+        out["note"] = "a winner so far: keep the budget. Raising waits for 10 orders and the last 7 days (`rb.scale`)"
+    show(out)
 
 
 def c_abtest(a):
@@ -220,21 +226,39 @@ def c_organic(a):
 
 def c_stock(a):
     from . import stock
-    show(stock.compare_offer(a.units, a.price, a.weekly, a.elasticity, a.weeks, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads,
-                             holding_week=a.holding, offer=a.offer, later=a.later))
+    show(stock.compare_offer(a.units, a.price, a.weekly, a.elasticity, a.weeks, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads, vat=a.vat,
+                             holding_week=a.holding, offer=a.offer, later=a.later, one_product=a.one_product))
+
+
+def c_reprice(a):
+    from . import stock
+    show(stock.reprice(a.units_left, a.price, [int(x) for x in a.sold.split(",")], a.elasticity, a.weeks_left, a.planned_weekly, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads, vat=a.vat, salvage=a.later))
 
 
 def c_buy(a):
     from . import buy
+    guessed = [f"--{k.replace('_', '-')} {getattr(a, k)}" for k in ("hours", "hour_value", "trend", "haircut", "one_off") if f"--{k.replace('_', '-')}" not in " ".join(sys.argv)]
+    if guessed:
+        print("Not given, so assumed: " + ", ".join(guessed) + ". A hired operator costs 160 hours a month at their full wage: over 250,000 USD always give --hours, --hour-value and --one-off.", file=sys.stderr)
     show(buy.deal(a.price, a.monthly_profit, yearly_change=a.trend, haircut=a.haircut, stock_to_buy=a.stock, one_off=a.one_off, owner_hours_month=a.hours, hour_value=a.hour_value,
                   months=a.months, resale_multiple_monthly=a.resale, stock_resale=a.stock_resale))
 
 
 def c_calibrate(a):
     from . import calibrate
-    ads = calibrate.read_ads(a.ads) if a.ads else None
-    orders = calibrate.read_orders(a.orders, tax_included=not a.tax_on_top)
-    show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx, a.goods)})
+    try:
+        if a.counts:
+            orders, ads = calibrate.from_counts(a.counts)
+        elif not a.orders:
+            raise ValueError("give the Shopify order export, or --counts placed=40,delivered=22,average=850,ads=3200 for a store without one")
+        else:
+            orders, ads = calibrate.read_orders(a.orders, tax_included=not a.tax_on_top), calibrate.read_ads(a.ads) if a.ads else None
+        if a.other_spend:
+            ads = {**(ads or {"currency": None, "impressions": 0, "cpm": None, "spend": 0.0})}
+            ads["spend"] = round(ads["spend"] + a.other_spend, 2)
+        show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx, a.goods)})
+    except (ValueError, KeyError) as exc:
+        raise SystemExit(f"calibrate: {exc}") from None
 
 
 def c_study(a):
@@ -453,6 +477,7 @@ def main(argv=None) -> int:
     q = add("adtest", c_adtest, "keep, kill or scale one product")
     for n, t in (("spend", float), ("orders", int), ("breakeven", float), ("median", float)):
         q.add_argument(n, type=t)
+    q.add_argument("--ad-tax", type=float, default=0.0, help="tax and card markup on top of the spend the ad manager shows, 0.14 = 14%%: the break-even and expected cost include it")
     q = add("abtest", c_abtest, "sample size for a split test")
     q.add_argument("base", type=float)
     q.add_argument("lift", type=float, help="relative: 0.2 = +20%%")
@@ -475,10 +500,20 @@ def main(argv=None) -> int:
     q = case(add("organic", c_organic, "zero ad budget: short video posts (numpy)"))
     q.add_argument("--posts", type=int, default=7)
     q.add_argument("--months", type=int, default=6)
-    q = add("stock", c_stock, "price that clears goods already owned, or sell the lot")
+    q = add("reprice", c_reprice, "weekly: new price from what really sold")
+    q.add_argument("units_left", type=float)
+    q.add_argument("price", type=float, help="today's price")
+    q.add_argument("sold", help="units sold in each of the last weeks: 12,9")
+    q.add_argument("elasticity", type=float, help="1.5 to 2.5 when unknown (know-how): run both ends")
+    q.add_argument("weeks_left", type=float)
+    q.add_argument("planned_weekly", type=float, help="weekly sales the plan expected at this price")
+    for n in ("cost-per-sale", "fees", "ads", "later", "vat"):
+        q.add_argument(f"--{n}", type=float, default=0.0)
+    q = add("stock", c_stock, "price that clears goods already owned, or sell the lot. elasticity unknown: run 1.5 and 2.5")
+    q.add_argument("--one-product", action="store_true", help="all units are the same thing; without it, keeping a tenth of the units keeps a tenth of the demand")
     for n in ("units", "price", "weekly", "elasticity", "weeks"):
         q.add_argument(n, type=float)
-    for n in ("cost-per-sale", "fees", "ads", "holding", "offer", "later"):
+    for n in ("cost-per-sale", "fees", "ads", "holding", "offer", "later", "vat"):
         q.add_argument(f"--{n}", type=float, default=0.0)
     q = add("buy", c_buy, "price check for buying an existing store")
     q.add_argument("price", type=float)
@@ -490,10 +525,12 @@ def main(argv=None) -> int:
     q.add_argument("capital", type=float)
     q.add_argument("bet", nargs="+", help="MARKET:model, one per store, equal money each")
     q = case(add("calibrate", c_calibrate, "replace assumptions with the owner's Shopify and Meta exports"))
-    q.add_argument("orders")
-    q.add_argument("--ads")
+    q.add_argument("orders", nargs="?", help="Shopify order export")
+    q.add_argument("--ads", help="Meta export")
+    q.add_argument("--other-spend", type=float, default=0.0, help="spend on Google, TikTok and others in the same days and currency; without it their orders flatter Meta")
+    q.add_argument("--counts", help="no export: placed=40,delivered=22,average=850,ads=3200 in store currency")
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
-    q.add_argument("--goods", type=float, help="real goods and inbound freight cost per order, USD")
+    q.add_argument("--goods", type=float, help="everything per order until the goods are ready to go out, USD: price, freight, duty; for dropshipping from China also the parcel")
     q.add_argument("--tax-on-top", action="store_true", help="tax is added at checkout (US, Canada), not inside the price")
     q = add("study", c_study, "re-run a study into results/")
     q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])

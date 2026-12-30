@@ -588,6 +588,7 @@ notes = "Handmade sellers only: avoids the social premium cost of a company if n
 
 [[route]]
 id = "sa-citizen-freelance-salla"
+person_only = true       # a company cannot use it
 residence = "SA"
 title = "Saudi citizen + freelance document + Salla or Zid"
 sells_to = ["SA", "AE", "KW", "QA", "BH", "OM"]
@@ -696,6 +697,7 @@ notes = "Tell the owner this early: most advice online skips the capital rule. |
 
 [[route]]
 id = "ae-resident-etrader"
+person_only = true       # a company cannot use it
 residence = "AE"
 title = "UAE resident + Dubai e-Trader licence"
 sells_to = ["AE"]

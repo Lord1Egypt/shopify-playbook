@@ -1,0 +1,886 @@
+# API contracts for the ad platforms: Meta Marketing API, TikTok API for Business, Google Ads API (REST).
+# Shapes of requests and answers: the contract files next to this research run. Older API facts stay in automation.toml and google_shopping.toml.
+
+[[fact]]
+id = "metaapi.insights.timezone"
+market = "global"
+claim = "Meta insights days are days of the ad account's time zone"
+value = "ad account time zone"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/insights/best-practices/"
+source_type = "official"
+quote = "We report ad insights data in the ad account's timezone."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The client builds `until` and `today` from the server clock (meta.py:71, live.py:128): near midnight the day is wrong. Read timezone_name first and take the date there."
+
+[[fact]]
+id = "metaapi.insights.refresh"
+market = "global"
+claim = "Meta insights refresh interval"
+value = 15
+unit = "minutes"
+source_url = "https://developers.facebook.com/docs/marketing-api/insights/best-practices/"
+source_type = "official"
+quote = "Insights refresh every 15 minutes and do not change after 28 days of being reported"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Reading more often than this brings nothing new."
+
+[[fact]]
+id = "metaapi.insights.final_days"
+market = "global"
+claim = "Meta insights can still change for this long"
+value = 28
+unit = "days"
+source_url = "https://developers.facebook.com/docs/marketing-api/insights/best-practices/"
+source_type = "official"
+quote = "Insights refresh every 15 minutes and do not change after 28 days of being reported"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Purchases of the last days grow later: never judge an ad set on yesterday alone."
+
+[[fact]]
+id = "metaapi.insights.too_much_data"
+market = "global"
+claim = "Meta error for an insights query that is too large"
+value = 1487534
+unit = "error subcode of code 100"
+source_url = "https://developers.facebook.com/docs/marketing-api/insights/best-practices/"
+source_type = "official"
+quote = "error_code = 100,  CodeException (error subcode: 1487534)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Not a rate limit: retrying the same query fails again. Split the date range."
+
+[[fact]]
+id = "metaapi.insights.default_window"
+market = "global"
+claim = "Meta insights: click attribution window used when none is asked for"
+value = "7d_click"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/insights/"
+source_type = "official"
+quote = "7d_click"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page says `value` uses it when action_attribution_windows is left out, and that since 10 June 2025 the API mimics Ads Manager settings and ignores use_unified_attribution_setting and action_report_time. Compare `value` with Ads Manager once."
+
+[[fact]]
+id = "metaapi.insights.default_filter"
+market = "global"
+claim = "Meta insights: adding any filter hides non-active objects unless status is filtered too"
+value = "only Active objects"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/insights/"
+source_type = "official"
+quote = "status filtering will be applied by default to return only Active objects."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A filtered spend total misses paused ad sets. For caps read the account level with no filter."
+
+[[fact]]
+id = "metaapi.purchase.action_type"
+market = "global"
+claim = "Meta action type that groups all purchases"
+value = "omni_purchase"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/reference/ads-action-stats/"
+source_type = "official"
+quote = "omni_purchase"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page calls it a grouped action type; offsite_conversion.fb_pixel_purchase is listed separately as the website pixel's purchases. Read one of them, never the sum."
+
+[[fact]]
+id = "metaapi.dev.score_max"
+market = "global"
+claim = "Meta Limited (development) tier: points before the ad account is blocked"
+value = 60
+unit = "points"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "Your maximum score is 60."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A read costs 1 point, a write 3, decay 300 seconds. About 19 pauses in a row reach it."
+
+[[fact]]
+id = "metaapi.dev.block_seconds"
+market = "global"
+claim = "Meta Limited tier: block time when the points run out"
+value = 300
+unit = "seconds"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "You will be blocked for 300 seconds if you reach the maximum score."
+accessed = 2026-12-30
+confidence = "high"
+notes = "An emergency stop of 40 ad sets on this tier takes over five minutes. Pause campaigns first: far fewer writes."
+
+[[fact]]
+id = "metaapi.full.score_max"
+market = "global"
+claim = "Meta Full tier: points before the ad account is blocked"
+value = 9000
+unit = "points"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "Your maximum score is 9000."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Block is 60 seconds there."
+
+[[fact]]
+id = "metaapi.edit.interval"
+market = "global"
+claim = "Meta: default pace of edits on one object"
+value = 30
+unit = "seconds"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "one edit per object every 30 seconds."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Error 613 subcode 4841018. Setting a budget and then a status on the same ad set needs this pause."
+
+[[fact]]
+id = "metaapi.mutation.qps"
+market = "global"
+claim = "Meta: create and edit requests per app and ad account"
+value = 100
+unit = "requests/second"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "Limit: 100 requests per second (QPS) per app and ad account combination."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "metaapi.budget.lock_code"
+market = "global"
+claim = "Meta error for a fifth budget change in an hour"
+value = 1487632
+unit = "error subcode of code 613"
+derived = "subcode in the same table row as the quote"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "You can only change your ad set budget 4 times per hour."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The ad set is blocked for an hour. Do not retry in the same run; the client retries every 613 five times today."
+
+[[fact]]
+id = "metaapi.buc.codes"
+market = "global"
+claim = "Meta business-use-case rate limit codes"
+value = "80000, 80003, 80004, 80014"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "There have been too many calls from this ad-account. Wait a bit and try again."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Which code belongs to which limit is not on the page. Wait for estimated_time_to_regain_access in the X-Business-Use-Case header (the Graph API pages call it X-Business-Use-Case-Usage: accept both)."
+
+[[fact]]
+id = "metaapi.token.system.expiry"
+market = "global"
+claim = "Meta system user token that expires is valid for"
+value = 60
+unit = "days"
+source_url = "https://developers.facebook.com/docs/business-management-apis/system-users/install-apps-and-generate-tokens"
+source_type = "official"
+quote = "set_token_expires_in_60_days=true"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Non-expiring tokens exist too, but some businesses must use expiring ones. Put the expiry date in the owner's calendar, or a dead token stops the loop and its emergency pause."
+
+[[fact]]
+id = "metaapi.systemusers.limited"
+market = "global"
+claim = "Meta Limited tier: system users an app's business can create"
+value = "1 system user and 1 admin system user"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+source_type = "official"
+quote = "Can create 1 system user and 1 admin system user."
+accessed = 2026-12-30
+confidence = "high"
+notes = "One is enough for one store."
+
+[[fact]]
+id = "metaapi.tier.names"
+market = "global"
+claim = "Meta renamed its API tiers in May 2026"
+value = "Limited / Full"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+source_type = "official"
+quote = "“Standard Access” is now Limited Access, and “Advanced Access” is now Full Access."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Older guides and error texts keep the old names."
+
+[[fact]]
+id = "metaapi.own_account.review"
+market = "global"
+claim = "Meta: App Review for an app that manages only its owner's ad account"
+value = "not needed"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+source_type = "official"
+quote = "standard access to the ads_read and ads_management permissions are sufficient"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ads_read alone is enough for the read-only week. Pausing and budgets need ads_management."
+
+[[fact]]
+id = "metaapi.sandbox.insights"
+market = "global"
+claim = "Meta sandbox ad account: spend and impressions"
+value = "none"
+unit = "text"
+source_url = "https://developers.facebook.com/ads/blog/post/v2/2016/10/19/sandbox-ad-accounts/"
+source_type = "official"
+quote = "will not accumulate impressions or spend"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Post of 2016, still linked from search. Good for testing writes (create, pause, budget), useless for testing the report. One sandbox account per app, no payment method needed."
+
+[[fact]]
+id = "metaapi.budget.min.impressions"
+market = "global"
+claim = "Meta minimum daily budget when billed by impressions, automatic bidding"
+value = 0.5
+unit = "USD/day"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+source_type = "official"
+quote = "Impressions $0.50"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Doubled for ad accounts in a listed set of countries (US and UK among them). Read min_daily_budget of the account before a write."
+
+[[fact]]
+id = "metaapi.budget.min.clicks"
+market = "global"
+claim = "Meta minimum daily budget when billed by clicks, likes or video views"
+value = 2.5
+unit = "USD/day"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+source_type = "official"
+quote = "Clicks/Likes/Video Views $2.50"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Doubled in the listed countries."
+
+[[fact]]
+id = "metaapi.budget.min.lowfreq"
+market = "global"
+claim = "Meta minimum daily budget for low-frequency actions such as app installs"
+value = 40
+unit = "USD/day"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+source_type = "official"
+quote = "Low-frequency Actions (Includes mobile app installs, offer claims, or canvas app installs) $40"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "metaapi.budget.min.doubled"
+market = "global"
+claim = "Meta minimum budgets are doubled in listed countries"
+value = 2
+unit = "times"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+source_type = "official"
+quote = "For ads belonging to ad accounts from countries in the list below, the minimum values are 2x the ones in the tables."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "metaapi.budget.lower_floor"
+market = "global"
+claim = "Meta: a lowered budget must stay above the amount already spent by"
+value = 10
+unit = "percent"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+source_type = "official"
+quote = "the new value must be at least 10% greater than the current amount spent already."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page's example is a lifetime budget. A cut late in the day can be refused: then pause instead of retrying."
+
+[[fact]]
+id = "metaapi.adset.limit"
+market = "global"
+claim = "Meta: non-deleted ad sets in a regular ad account"
+value = 5000
+unit = "ad sets"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+source_type = "official"
+quote = "5000 non-deleted ad sets"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The insights call reads one page of 500 rows and never follows `paging.next`: spend above that is lost from the caps."
+
+[[fact]]
+id = "metaapi.offset.one"
+market = "global"
+claim = "Meta currencies whose API amounts have no cents"
+value = "CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/currencies"
+source_type = "official"
+quote = "Hungarian Forint"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Checked against ZERO_DECIMAL in meta.py: identical. BHD and JOD use 100, not 1000. EGP, SAR, AED, TRY use 100."
+
+[[fact]]
+id = "metaapi.error.temporary"
+market = "global"
+claim = "Meta Graph error codes to wait and retry"
+value = "1, 2, 4, 17, 341"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/graph-api/guides/error-handling/"
+source_type = "official"
+quote = "API Too Many Calls"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "190 = token dead, 200-299 = permission missing, 100 = bad parameter: never retry these. 368 = temporarily blocked for policy: stop and tell the owner."
+
+[[fact]]
+id = "tiktokapi.sandbox.status"
+market = "global"
+claim = "TikTok sandbox ad accounts"
+value = "deprecated by 2026-12-01"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/sandbox-accounts/v1.3"
+source_type = "official"
+quote = "Sandbox accounts have been deprecated by December 1st, 2026. For a more comprehensive testing experience, please create your own test account in production."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Any guide that points to sandbox-ads.tiktok.com is out of date. Test with a real ad account that has no active ads."
+
+[[fact]]
+id = "tiktokapi.manual.create_end"
+market = "global"
+claim = "TikTok API stops creating manual (legacy flow) campaigns, ad groups and ads for sales, app and lead goals"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://business-api.tiktok.com/portal/docs/sandbox-accounts/v1.3"
+source_type = "official"
+quote = "will no longer support creating or copying non-Search Legacy Manual Flow campaigns"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Banner on every docs page, starting January 1, 2027. New campaigns become Upgraded Smart+, which need the /smart_plus/ endpoints for status and budget."
+
+[[fact]]
+id = "tiktokapi.smartplus.pause_path"
+market = "global"
+claim = "TikTok: endpoint that pauses Upgraded Smart+ ad groups"
+value = "/open_api/v1.3/smart_plus/adgroup/status/update/"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/update-the-operation-statuses-of-upgraded-smart-ad-groups/v1.3"
+source_type = "official"
+quote = "Use this endpoint to enable, pause, or delete Upgraded Smart+ Ad Groups."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The client sends every ad group to /adgroup/status/update/, whose page title says manual ad groups. The docs do not say what happens to a Smart+ id there: treat it as not paused."
+
+[[fact]]
+id = "tiktokapi.smartplus.silent_failure"
+market = "global"
+claim = "TikTok Smart+ pause that failed still answers code 0"
+value = "read data.error_list"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/update-the-operation-statuses-of-upgraded-smart-ad-groups/v1.3"
+source_type = "official"
+quote = "A list of errors and the corresponding failed ad groups."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Documented sample of a failed update has \"code\": 0 and the failure only in error_list."
+
+[[fact]]
+id = "tiktokapi.smartplus.listed"
+market = "global"
+claim = "TikTok /adgroup/get/ returns Upgraded Smart+ ad groups too"
+value = "returned by default"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/compatibility-changes-for-upgraded-smart-campaigns/v1.3"
+source_type = "official"
+quote = "Upgraded Smart+ Ad Groups are returned by default."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Ask for campaign_automation_type (MANUAL, SMART_PLUS, UPGRADED_SMART_PLUS) and split the ids by it before a write."
+
+[[fact]]
+id = "tiktokapi.smartplus.no_budget_update"
+market = "global"
+claim = "TikTok: the plain ad group update endpoints refuse Upgraded Smart+ ad groups"
+value = "not supported"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/compatibility-changes-for-upgraded-smart-campaigns/v1.3"
+source_type = "official"
+quote = "You cannot use these endpoints to create or update an Upgraded Smart+ Ad Group."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Covers /adgroup/create/, /adgroup/update/ and /adgroup/budget/update/."
+
+[[fact]]
+id = "tiktokapi.smartplus.allowlist"
+market = "global"
+claim = "TikTok: changing Upgraded Smart+ campaigns by API needs an allowlisted ad account"
+value = "allowlist"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/upgraded-smart-campaign/v1.3"
+source_type = "official"
+quote = "contact your TikTok sales representative to have your ad account allowlisted"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Reading and reports need no allowlist. Without it an emergency stop of Smart+ ads is by hand in TikTok Ads Manager."
+
+[[fact]]
+id = "tiktokapi.status.batch"
+market = "global"
+claim = "TikTok: ad groups per status request"
+value = 20
+unit = "ad groups"
+source_url = "https://business-api.tiktok.com/portal/docs/update-the-statuses-of-ad-groups/v1.3"
+source_type = "official"
+quote = "The IDs of the ad groups to be operated on. Size range: 1-20."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktokapi.status.partial"
+market = "global"
+claim = "TikTok: one bad ad group can fail a whole pause request unless partial success is asked for"
+value = "allow_partial_success default false"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/update-the-statuses-of-ad-groups/v1.3"
+source_type = "official"
+quote = "Whether to allow partial success for the operation. Enum values: true, false. Default value: false."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For an emergency stop send allow_partial_success true and read error_list. Code 20001 means partially successful."
+
+[[fact]]
+id = "tiktokapi.budget.next_day"
+market = "global"
+claim = "TikTok: a daily budget change by /adgroup/budget/update/ takes effect"
+value = "next day 00:00"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/update-the-budgets-of-ad-groups/v1.3"
+source_type = "official"
+quote = "The scheduled budget changes will take effect starting around 00:00 a.m. the next day in the ad account's time zone."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Lowering a budget does not stop today's spend: pause for that. Lifetime budgets change at once."
+
+[[fact]]
+id = "tiktokapi.budget.lock"
+market = "global"
+claim = "TikTok: budgets cannot be changed in this window"
+value = "23:55-00:00"
+unit = "account time"
+source_url = "https://business-api.tiktok.com/portal/docs/update-the-budgets-of-ad-groups/v1.3"
+source_type = "official"
+quote = "the budget cannot be set or updated during the budget lock time (23:55 - 00:00) in the ad account's time zone"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Amounts are plain currency units, not cents."
+
+[[fact]]
+id = "tiktokapi.report.days"
+market = "global"
+claim = "TikTok daily report: longest range in one request"
+value = 30
+unit = "days"
+source_url = "https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3"
+source_type = "official"
+quote = ", the query time range cannot exceed 30 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The client's 30-day windows fit (both ends count). Dates are in the ad account's time zone."
+
+[[fact]]
+id = "tiktokapi.report.page_max"
+market = "global"
+claim = "TikTok report: largest page"
+value = 1000
+unit = "rows"
+source_url = "https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3"
+source_type = "official"
+quote = "Value range: 1-1,000."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Default 10. The client asks for 200 and follows total_page."
+
+[[fact]]
+id = "tiktokapi.report.latency"
+market = "global"
+claim = "TikTok basic report: usual delay of spend and purchases"
+value = 30
+unit = "minutes"
+source_url = "https://business-api.tiktok.com/portal/docs/data-latency-for-reports/v1.3"
+source_type = "official"
+quote = "The following type of data is released as Real-time Data, and usually has a latency of 30 minutes:"
+accessed = 2026-12-30
+confidence = "high"
+notes = "May pass two hours in extreme cases."
+
+[[fact]]
+id = "tiktokapi.report.fix_time"
+market = "global"
+claim = "TikTok: yesterday's numbers are corrected daily at"
+value = "12:00 UTC"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/data-latency-for-reports/v1.3"
+source_type = "official"
+quote = "A data fix script is executed every day at 12:00 (UTC+0), so you are recommended to pull data after 12:00 (UTC+0)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Run the daily loop after this hour."
+
+[[fact]]
+id = "tiktokapi.report.purchases"
+market = "global"
+claim = "TikTok report metric for website purchases"
+value = "complete_payment"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/basic-reports-supported-metrics/v1.3"
+source_type = "official"
+quote = "Number of website purchase actions attributed to your ads."
+accessed = 2026-12-30
+confidence = "high"
+notes = "total_complete_payment_rate is the purchase VALUE despite its name; complete_payment_rate is the rate. All metrics arrive as strings."
+
+[[fact]]
+id = "tiktokapi.report.v2"
+market = "global"
+claim = "TikTok reporting API v2.0 exists beside v1.3"
+value = "/open_api/v2.0/report/integrated/get/"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v2.0"
+source_type = "official"
+quote = "The following table outlines the differences between v1.3 and v2.0 endpoints."
+accessed = 2026-12-30
+confidence = "high"
+notes = "v2.0 drops report_type, data_level and service_type and takes advertiser_ids. No end date for v1.3 was seen, so v1.3 may stay."
+
+[[fact]]
+id = "tiktokapi.rate.basic_minute"
+market = "global"
+claim = "TikTok API: requests per minute and endpoint for a new app"
+value = 600
+unit = "requests/minute"
+derived = "row Basic of the rate limit table: QPS 10, QPM 600, QPD 864,000"
+source_url = "https://business-api.tiktok.com/portal/docs/rate-limits/v1.3"
+source_type = "official"
+quote = "All apps are set to Basic level by default."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Table row Basic: 10 per second, 600 per minute, 864,000 per day."
+
+[[fact]]
+id = "tiktokapi.rate.wait"
+market = "global"
+claim = "TikTok API: wait after the per-minute limit"
+value = 5
+unit = "minutes"
+source_url = "https://business-api.tiktok.com/portal/docs/rate-limits/v1.3"
+source_type = "official"
+quote = "For QPM limit, you need to wait 5 minutes before you can make API requests again."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The client waits 10, 20, 40 and 80 seconds before its last try, 150 in all: too short. The daily limit lifts at 00:00 UTC."
+
+[[fact]]
+id = "tiktokapi.rate.codes"
+market = "global"
+claim = "TikTok API rate-limit return codes"
+value = "40016, 40100, 40133"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3"
+source_type = "official"
+quote = "The rate limit for the used endpoint at the advertiser level has been reached, thus your request is throttled."
+accessed = 2026-12-30
+confidence = "high"
+notes = "40133 is per ad account, the others per app. The client knows only 40100; the other two stop the run."
+
+[[fact]]
+id = "tiktokapi.code.precedence"
+market = "global"
+claim = "TikTok API: the code in the body decides, not the HTTP status"
+value = "body code first"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3"
+source_type = "official"
+quote = "These return codes take precedence over HTTP status codes in determining whether a call to a TikTok API for Business endpoint is successful."
+accessed = 2026-12-30
+confidence = "high"
+notes = "0 success, 20001 partly, 40001 no permission, 40002 bad parameter, 5xxxx service error."
+
+[[fact]]
+id = "tiktokapi.token.life"
+market = "global"
+claim = "TikTok Marketing API access token lifetime"
+value = "does not expire"
+unit = "text"
+source_url = "https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3"
+source_type = "official"
+quote = "A long-term access token does not expire, but it'll become invalid if the advertiser cancels the authorization."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The auth_code used to get it lives 1 hour and works once."
+
+[[fact]]
+id = "tiktokapi.app.review_days"
+market = "global"
+claim = "TikTok developer app review"
+value = "2 to 3"
+unit = "business days"
+source_url = "https://business-api.tiktok.com/portal/docs/create-a-developer-app/v1.3"
+source_type = "official"
+quote = "The review may take 2 to 3 business days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The developer profile must be approved first; its own review time was not read."
+
+[[fact]]
+id = "tiktokapi.scope.readonly"
+market = "global"
+claim = "TikTok: scopes that are enough to read only"
+value = "100, 210, 44"
+unit = "scope ids"
+source_url = "https://business-api.tiktok.com/portal/docs/permission-scope/v1.3"
+source_type = "official"
+quote = "Read Ad Groups"
+accessed = 2026-12-30
+confidence = "high"
+notes = "100 Read Ad Account Information, 210 Read Ad Groups, 44 Consolidated Report. Pausing adds 211 Create and Update Ad Groups."
+
+[[fact]]
+id = "gadsapi.version.latest"
+market = "global"
+claim = "Google Ads API newest version"
+value = "v26"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/get-started/make-first-call"
+source_type = "official"
+quote = "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/googleAds:searchStream"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Projected end November 2027 (months only, may change). v23 ends about February 2027, v24 May 2027, v25 August 2027, v27 due January 2027."
+
+[[fact]]
+id = "gadsapi.token.header"
+market = "global"
+claim = "Google Ads API: developer-token header after 9 September 2026"
+value = "ignored"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/developer-token"
+source_type = "official"
+quote = "ignored by the API servers."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The REST auth page still says the header is required: that text is stale. A later major version will reject it, so do not send it."
+
+[[fact]]
+id = "gadsapi.manager.needed"
+market = "global"
+claim = "Google Ads API sign-up without a manager account"
+value = "possible"
+unit = "text"
+source_url = "https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api"
+source_type = "official"
+quote = "without requiring a Google Ads manager account."
+accessed = 2026-12-30
+confidence = "high"
+notes = "login-customer-id is needed only when the access goes through a manager account."
+
+[[fact]]
+id = "gadsapi.serviceaccount.menu"
+market = "global"
+claim = "Google Ads: where a service account gets access"
+value = "Admin > Access and security"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/oauth/service-accounts"
+source_type = "official"
+quote = "service accounts don't support the Email only access level."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Users tab, + button, paste the service account's email. Read only access is enough for reports. A second admin may have to approve."
+
+[[fact]]
+id = "gadsapi.scope"
+market = "global"
+claim = "Google Ads API OAuth scope"
+value = "https://www.googleapis.com/auth/adwords"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/oauth/service-accounts"
+source_type = "official"
+quote = "https://www.googleapis.com/auth/adwords"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One scope for read and write: read-only is set by the user's access level in the Google Ads account."
+
+[[fact]]
+id = "gadsapi.ops.stream"
+market = "global"
+claim = "Google Ads API: cost of one searchStream call"
+value = 1
+unit = "operation"
+derived = "one API operation"
+source_url = "https://developers.google.com/google-ads/api/docs/best-practices/quotas"
+source_type = "official"
+quote = "One `SearchStream` request counts as one API operation irrespective of the number of batches."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A daily loop of one store uses under 20 a day, far below Explorer's limit (F:googleads.api.explorer_ops)."
+
+[[fact]]
+id = "gadsapi.mutate.max"
+market = "global"
+claim = "Google Ads API: operations in one mutate request"
+value = 10000
+unit = "operations"
+source_url = "https://developers.google.com/google-ads/api/docs/best-practices/quotas"
+source_type = "official"
+quote = "a mutate request cannot contain more than 10,000 mutate operations per request."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gadsapi.rate.error"
+market = "global"
+claim = "Google Ads API error for too many requests in a short time"
+value = "RESOURCE_TEMPORARILY_EXHAUSTED"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/productionize/rate-limits"
+source_type = "official"
+quote = "uses a token bucket algorithm to meter requests"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Retry with growing random waits, 2, 4, 8 seconds. RESOURCE_EXHAUSTED is the daily quota: do not retry it today."
+
+[[fact]]
+id = "gadsapi.freshness.cost"
+market = "global"
+claim = "Google Ads: delay of clicks, impressions and cost"
+value = 1
+unit = "hours"
+source_url = "https://support.google.com/google-ads/answer/2544985?hl=en"
+source_type = "official"
+quote = "subject to a 1-hour data freshness Service Level Objective (SLO)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Conversions take 3 hours with last-click and 15 hours with other models; imported from Google Analytics 12 to 24 hours."
+
+[[fact]]
+id = "gadsapi.budget.day_max"
+market = "global"
+claim = "Google Ads: most a campaign may spend on one day against its average daily budget"
+value = 2
+unit = "times"
+derived = "twice"
+source_url = "https://support.google.com/google-ads/answer/1704443?hl=en"
+source_type = "official"
+quote = "might spend up to twice your average daily budget"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plan the daily cap on twice the budget. The month is capped at 30.4 times."
+
+[[fact]]
+id = "gadsapi.budget.month_max"
+market = "global"
+claim = "Google Ads: monthly ceiling as a multiple of the daily budget"
+value = 30.4
+unit = "times"
+source_url = "https://developers.google.com/google-ads/api/docs/campaigns/budgets/overview"
+source_type = "official"
+quote = "you won't pay more than your daily budget times 30.4,"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gadsapi.test.metrics"
+market = "global"
+claim = "Google Ads test accounts: cost, clicks and conversions"
+value = "always empty"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/best-practices/test-accounts"
+source_type = "official"
+quote = "serving metrics—like impressions, conversions, or cost data—are empty."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Good for pause and budget writes, useless for the report. Free. validateOnly on the real account is the second safe test."
+
+[[fact]]
+id = "gadsapi.test.free"
+market = "global"
+claim = "Google Ads test accounts cost nothing"
+value = 0
+unit = "USD"
+derived = "does not charge"
+source_url = "https://developers.google.com/google-ads/api/docs/best-practices/test-accounts"
+source_type = "official"
+quote = "Test accounts don't affect your live ads or charge your account."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gadsapi.updatemask.clears"
+market = "global"
+claim = "Google Ads API: a field in updateMask but missing from the body is cleared"
+value = "cleared"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/rest/examples"
+source_type = "official"
+quote = "Attributes listed in the `updateMask` but not present in the request body are cleared on an object."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Name exactly one field in the mask: status, or amount_micros."
+
+[[fact]]
+id = "gadsapi.product.view"
+market = "global"
+claim = "Google Ads: resource for cost and conversions per product"
+value = "shopping_performance_view"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/shopping-ads/reporting"
+source_type = "official"
+quote = "segments.product_item_id"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Covers Shopping and Performance Max. A row carries the item id of the Merchant Center feed: map it to the Shopify product through that feed, not by guess. Performance Max has no ad groups."
+
+[[gap]]
+question = "Does TikTok /adgroup/status/update/ accept Upgraded Smart+ ad group ids, and does one such id fail the whole batch of 20?"
+tried = "The compatibility table names /adgroup/create/, /update/ and /budget/update/ only and is silent on status; the page title says manual ad groups. Test with one paused Smart+ ad group on a real account."
+
+[[gap]]
+question = "End date of TikTok API v1.3"
+tried = "v1.3 pages carry no date. The page Breaking changes and deprecation timeline was not opened."
+
+[[gap]]
+question = "Review time of the TikTok developer profile (before the app review)"
+tried = "Register as a developer page seen in search, not opened."
+
+[[gap]]
+question = "Verbatim text of Meta's ad account insights reference for v27.0 and a printed sample with actions"
+tried = "The new reference page answered a client error twice in WebFetch; field and enum names were taken from Meta's own SDK 27.0.2 on PyPI."
+
+[[gap]]
+question = "Unit of estimated_time_to_regain_access in Meta's usage header"
+tried = "The rate-limiting page names the field without a unit."
+
+[[gap]]
+question = "Exact day on which Google Ads API v23 to v26 end"
+tried = "The schedule post gives months only; the sunset-dates page came back without its table."
+
+[[gap]]
+question = "Does lowering a Meta DAILY budget below today's spend fail, or only a lifetime one?"
+tried = "The page's example is a lifetime budget. Test on a live ad set with a small amount."

@@ -3,7 +3,8 @@
 # Ask only for what is missing. Never put ID numbers, passwords or card details here.
 
 residence = "EG"            # ISO code of the country the owner lives in and is taxed in
-capital_usd = 1000          # money for the business. Without total_loss_limit_usd the owner must be able to lose a third of it without harm
+capital_usd = 1000          # money for the business, in US dollars at today's rate: `find fx --kind fact` lists the rates read (F:fx.eurusd.ref, F:eg.fx.usd.cbe.2026-12-28)
+                            # without total_loss_limit_usd the owner must be able to lose a third of it without harm
 monthly_loss_limit_usd = 300
 # total_loss_limit_usd = 350   # set it when the owner puts in more money than they accept to lose, e.g. 300000 in, 100000 lost at most
 ad_money = true             # false = no paid ads at all
@@ -13,5 +14,11 @@ markets = []                # restrict to these ISO codes; empty = every market 
 exclude_models = []         # model ids from data/model/models.toml the owner refuses
 has_company_in = []         # countries where the owner already has a registered company
 goods_on_hand_usd = 0       # value of stock the owner already holds
-goods_note = ""             # what the goods are
+goods_note = ""             # what the goods are, in plain words ("skin cream, expiry in 14 months"): it brings up the papers they need
+# vat_registered = false    # when the owner sells under the VAT limit of the home country: no VAT leaves the price
 store_and_ads_accounts = [] # platforms where accounts already exist
+
+# The owner's own numbers in place of the repo's, same names as `--set`. They apply to every option that has the parameter.
+# [overrides]
+# "model.fixed_month" = 0       # no paid apps or page builder
+# "model.test_cost" = 5

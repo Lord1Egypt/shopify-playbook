@@ -1,11 +1,11 @@
 <!--
-To a brand or maker that runs a dealer programme. The price it grants decides everything: at more than 65% of the shop price before tax there is nothing left for ads
+To a brand or maker that runs a dealer programme. The price it grants decides everything: at more than 65% of the shop price before tax there is nothing left for ads; the real limit is `product_must`. Never promise a selling price: agreed resale prices are a competition-law risk in the EU [F:eu.rpm.hardcore]
 (open catalogues give 12 to 20% off [F:dropxl.discount.typical], approved dealers about 35% [F:whitelotus.dropship.margin]). Some brands take no dropship-only shops [F:westpaw.dropship.closed]: say what you add.
 -->
 ## application
 Hello, we are {{legal_name}}, an online shop for {{niche}} in {{sales_country}}. We would like to sell {{brand_name}} as an approved dealer and have orders shipped from your warehouse.
 
-What we bring: our own product photos and guides, support in {{support_language}}, and sales only through our own shop at {{store_url}}, not on marketplaces unless you allow it. We keep to your price policy.
+What we bring: our own product photos and guides, support in {{support_language}}, and sales only through our own shop at {{store_url}}, not on marketplaces unless you allow it. We set our own selling prices and take your suggested retail price as guidance.
 
 Please send:
 1. Dealer price list with your suggested retail prices, and the discount level for new dealers.

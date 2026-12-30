@@ -60,7 +60,7 @@ Use it to choose what to sample first, never to justify a purchase. `maximum_los
 | Step | Do | Template | Stop if |
 |---|---|---|---|
 | 0 | Pick from the cards first: `python3 -m playbook suppliers --into <country> --max-share 0.65`, then `show <id>` for terms, returns, connection and first step | none | A card's `avoid_when` fits you |
-| 1 | Same message to 5 suppliers per product, same day | `supplier.first_message.en`, `supplier.first_message.zh`, `supplier.first_message.tr`, `supplier.first_message.ar-eg` | No answer after one reminder |
+| 1 | Same message to 5 suppliers per product, same day | `supplier.first_message.en`, `supplier.first_message.zh`, `supplier.first_message.tr`, `supplier.first_message.ar-eg`; to a brand or maker with its own dealers: `supplier.dealer_application.<language>` | No answer after one reminder |
 | 2 | One column per quote, same quantity and trade term | `supplier.quote_comparison` | Won't state weight or terms |
 | 3 | Licence: number in the official register, active, scope covers the product; name = invoice = bank account | `src.national-registers`, `src.companies-house` | Any mismatch, personal account, or a changed bank |
 | 4 | Papers for this exact model; look each number up at the issuer | section 6 | Other model, other factory, or not found |

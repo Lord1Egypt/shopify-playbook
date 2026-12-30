@@ -29,11 +29,18 @@ class Stock(unittest.TestCase):
 
     def test_offer_against_retail(self):
         kw = dict(cost_per_sale=7, fee_pct=0.161, holding_week=0.0187)
-        r = stock.compare_offer(4000, 26, 50, 1.8, 13, offer=5, **kw)
+        r = stock.compare_offer(4000, 26, 50, 1.8, 13, offer=5, one_product=True, **kw)
         need = r["weekly_sales_needed_to_beat_the_offer"]
         self.assertAlmostEqual(stock.best_price(4000, 26, need, 1.8, 13, **kw)["cash_from_retail"], 20000, delta=150)
         self.assertGreater(r["offer_today"], r["one_by_one"]["cash_from_retail"])       # nobody promised to buy the rest
         self.assertIn("keep", r["best_on_these_inputs"]["plan"])
+        lines = stock.compare_offer(4000, 26, 50, 1.8, 13, offer=5, **kw)["split"][0]["cash_total"]
+        self.assertLess(lines, r["split"][0]["cash_total"])         # a twentieth of the lines does not sell as fast as all of them
+
+    def test_vat_leaves_the_price(self):
+        a, b = stock.best_price(1000, 30, 40, 2, 12, cost_per_sale=5, vat=0.15), stock.best_price(1000, 30, 40, 2, 12, cost_per_sale=5, fee_pct=1 - 1 / 1.15)
+        self.assertEqual(a, b)
+        self.assertLess(a["cash_from_retail"], stock.best_price(1000, 30, 40, 2, 12, cost_per_sale=5)["cash_from_retail"])
 
     def test_elasticity(self):
         self.assertAlmostEqual(stock.fitted_elasticity(30, 40, 24, 62.5), 2.0)
@@ -138,6 +145,24 @@ class Calibrate(unittest.TestCase):
         self.assertGreater(many, 0.4)
 
 
+    def test_goods_figure_replaces_freight_and_duty(self):
+        o, _ = calibrate.from_counts("placed=100,delivered=95,average=50,prepaid=95")
+        o["cod_orders"] = 0
+        ov = calibrate.override("GB", "china_dropship", o, None, 1.27, 14.0)["override"]
+        from playbook import scenario
+        c = scenario.build("GB", "china_dropship", ov)
+        self.assertAlmostEqual(c.order.goods + c.order.inbound + c.order.duty_fixed + c.order.duty_pct * c.order.goods, 14.0)
+
+    def test_counts_without_a_store(self):
+        o, ads = calibrate.from_counts("placed=40,delivered=22,average=850,ads=3200")
+        self.assertEqual((o["orders"], o["cod_delivered"], ads["spend"]), (40, 22, 3200))
+        r = calibrate.override("EG", "cod_dropship", o, ads, 0.02)
+        self.assertAlmostEqual(r["measured_cpa_usd"], 3200 / 40 * 0.02 * 1.14, places=2)
+        for bad in ("placed=4,delivered=5,average=1", "placed=4", "x=1"):
+            with self.assertRaises(ValueError):
+                calibrate.from_counts(bad)
+
+
 class Cash(unittest.TestCase):
     base = {"bank": 1000, "orders_per_day": 10, "order_value": 100, "ads_per_day": 200, "start": "2027-01-01", "days": 10, "fee_pct": 0.0, "refund_share": 0.0,
             "goods_per_order": 30, "delivery_cost": 10, "prepaid_payout_days": 3}
@@ -148,10 +173,28 @@ class Cash(unittest.TestCase):
         self.assertEqual((r["lowest_bank"], r["first_day_under_minimum"]), (-800, "2027-01-02"))
 
     def test_hold_moves_money_and_never_loses_it(self):
-        free, hold = cash.forecast(self.base), cash.forecast({**self.base, "hold_until": "2027-01-08"})
+        free, hold = cash.forecast(self.base), cash.forecast({**self.base, "hold_until": "2027-01-08", "held_share": 1})
         self.assertEqual(hold["rows"][6]["held"], 4000)
         self.assertEqual((hold["end_bank"], hold["still_held"]), (free["end_bank"], 0))
-        self.assertEqual(cash.forecast({**self.base, "hold_until": "2027-01-08"}, never_released=True)["still_held"], 10000)
+        self.assertEqual(cash.forecast({**self.base, "hold_until": "2027-01-08", "held_share": 1}, never_released=True)["still_held"], 10000)
+
+    def test_one_gateway_holds_a_quarter(self):
+        with self.assertRaisesRegex(ValueError, "held_share"):
+            cash.forecast({**self.base, "held_now": 6000})
+        gone = cash.forecast({**self.base, "held_now": 6000, "held_share": 0}, never_released=True)
+        self.assertEqual((gone["end_bank"], gone["still_held"]), (cash.forecast(self.base)["end_bank"], 6000))
+        part = cash.forecast({**self.base, "held_now": 6000, "held_share": 0.25})
+        self.assertEqual(part["end_bank"], cash.forecast(self.base)["end_bank"] - 7 * 250)
+
+    def test_tax_is_not_the_owners_money(self):
+        r = cash.forecast({**self.base, "vat_rate": 0.25, "vat_back_per_order": 5, "vat_owed_now": 100, "vat_payments": [["2027-01-05", 100]]})
+        self.assertEqual(r["tax_owed_at_end"], 10 * (10 * 20 - 50))
+        self.assertEqual(r["end_bank"], cash.forecast(self.base)["end_bank"] - 100)
+        self.assertEqual(r["end_bank_less_tax_owed"], r["end_bank"] - r["tax_owed_at_end"])
+
+    def test_dropping_the_losers_beats_cutting_everything(self):
+        c = cash.compare({**self.base, "losing_ads_per_day": 100, "losing_orders_per_day": 1})["cases"]
+        self.assertGreater(c["only the losing ads off"]["end_bank"], c["as it is"]["end_bank"])
 
     def test_shelf_and_refusals(self):
         d = {**self.base, "stock_units": 25, "cod_share": 1.0, "cod_refused": 0.5, "cod_payout_days": 1}
@@ -165,7 +208,7 @@ class Cash(unittest.TestCase):
 class Cli(unittest.TestCase):
     def test_commands_run(self):
         runs = ("check", "find paymob --limit 2", "show etsy.listing.fee", "gaps china", "stale", "unit US china_dropship --set model.base_price=59", "adtest 60 2 14 20",
-                "abtest 0.015 0.2 --per-day 500", "etsy 40 16", "stock 1000 30 40 2 12 --offer 4", "ops rehearse --days 5", "cash data/cash.example.toml", "legal de", "sim US digital 1000 --runs 60")
+                "abtest 0.015 0.2 --per-day 500", "etsy 40 16", "stock 1000 30 40 2 12 --offer 4", "ops rehearse --days 5", "cash data/cash.example.toml", "calibrate EG cod_dropship --counts placed=40,delivered=22,average=850,ads=3200 --fx 0.0185", "reprice 800 24 12,9 2 8 20", "suppliers --into EG", "legal de", "sim US digital 1000 --runs 60")
         jobs = [(r, subprocess.Popen([sys.executable, "-m", "playbook", *r.split()], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)) for r in runs]
         for r, j in jobs:
             out, err = j.communicate(timeout=120)

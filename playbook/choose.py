@@ -9,12 +9,15 @@ from pathlib import Path
 from . import ROOT, adtest, listings, scenario
 
 EU = ["DE", "FR", "IT", "ES", "NL", "PL"]
+ELSEWHERE = {"amazon_sa": "SA", "amazon_ae": "AE", "amazon_eg": "EG", "amazon_tr": "TR"}      # marketplaces that sell in one country only
+CAPS = {"salla": ("withdrawals stop at 5,000 SAR a day (F:salla.payout.daily-cap.sa), and VAT invoices need the Pro plan (F:salla.pro.annual.sa)", 40_000)}
 KNOWN = {"EG", "TR", "SA", "AE"}
 ORDER = {"start with limits": 0, "measure first": 1, "bounded test only": 2, "do not start": 3,
          "too little capital": 4, "no margin": 5}
 LAST = {"digital", "high_ticket"}      # ranked after the rest: their inputs are the weakest in the repo
 LANGUAGE = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "NG": "en", "ZA": "en", "PH": "en", "IN": "en", "DE": "de", "FR": "fr", "IT": "it", "ES": "es", "MX": "es", "BR": "pt",
             "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id"}         # the rest of the markets: ar
+OVERRUN = 1.4               # bills under way take a loss up to this far past a stop, so the stop sits that much inside the owner's own limits
 MAX_FIXED_SHARE = 0.25      # legal and platform set-up may not eat more than this share of the capital
 
 
@@ -27,6 +30,29 @@ def expand(codes: list[str], home: str) -> list[str]:
     for c in codes:
         out += EU if c == "EU" else list(scenario.tables()["markets"]) if c == "worldwide" else [home] if c == "home country" else [c]
     return list(dict.fromkeys(out))
+
+
+def _has(market: str, model: str, key: str) -> bool:
+    try:
+        scenario.build(market, model, {key: 1.0} if key != "channel" else {})
+    except KeyError:
+        return False
+    return True
+
+
+def goods_papers(note: str, markets: list[str]) -> list[str]:
+    """What the law asks for the goods the owner holds, before anyone sells or lists them. Read from the words the owner used."""
+    from . import product
+    text = f" {note.lower()} "
+    flags = [c for c, words in product.config()["hints"].items() if any(w in text for w in words)] + [c for c in product.CLASSES if c.replace("_", " ") in text]
+    if not note.strip():
+        return ["goods_note is empty: say what the goods are, some may not be sold without a listing or certificate"]
+    out = []
+    for m in markets:
+        docs, unknown = product.documents_needed(sorted(set(flags)), m, True)
+        out += [f"Before one unit is sold or listed in {m}: {d['document']}. By: {d['who']} ({', '.join('F:' + f for f in d['facts'])})" for d in docs if d["class"] != "any"]
+        out += [f"{m}: the goods look like {u} and this repo has no rule for that there. Ask the authority before selling" for u in unknown]
+    return out
 
 
 def feasibility() -> dict:
@@ -70,9 +96,9 @@ def product_bar(market: str, model: str, ratio: float = 0.8, override: dict | No
 def _own_figures(job) -> dict | None:
     """The simulation at the money, stop and currency loss of this very option, not of the nearest row in the table."""
     from . import sim
-    market, model, bet, stop, fx, runs = job
+    market, model, bet, stop, override, runs = job
     pol = sim.with_policy(sim.Policy.for_capital(bet), max_loss=max(min(stop / bet, 1.0), 0.02))
-    return sim.run(market, model, bet, policy=pol, override={"common.fx_loss": fx}, runs=runs, draws=40).summary()
+    return sim.run(market, model, bet, policy=pol, override=override, runs=runs, draws=40).summary()
 
 
 def _verdicts(rows: list[dict], runs: int) -> bool:
@@ -81,20 +107,24 @@ def _verdicts(rows: list[dict], runs: int) -> bool:
         from . import studies
     except ImportError:
         return False
-    got = studies.pmap(_own_figures, [(x["market"], x["model"], x["money_for_this_bet_usd"], x["stop_this_bet_after_losing_usd"], x["fx_loss_pct"] / 100, runs) for x in rows])
+    got = studies.pmap(_own_figures, [(x["market"], x["model"], x["money_for_this_bet_usd"], x["stop_this_bet_after_losing_usd"], x["_override"], runs) for x in rows])
     for x, s in zip(rows, got):
-        c = scenario.build(x["market"], x["model"], {"common.fx_loss": x["fx_loss_pct"] / 100})
+        c = scenario.build(x["market"], x["model"], x["_override"])
         x |= {"verdict": studies.verdict(c, s, x["unsourced_inputs"]), "p_loss_1y": round(s["p_loss"], 3), "profit_p50_1y": round(s["profit_p50"]), "profit_p95_1y": round(s["profit_p95"]),
-              "beat_share": round(c.beat_share, 3), "figures_from": f"{runs} simulated years at this money, this stop and {x['fx_loss_pct']}% lost in currency conversion"}
+              "beat_share": round(c.beat_share, 3), "ads_spent_in_the_typical_year_usd": round(s["ad_spend_p50"]), "products_tested_on_average": round(s["tests_mean"], 1),
+              "figures_from": f"{runs} simulated years at this money, this stop and {x['fx_loss_pct']}% lost in currency conversion"
+              + (f", with the owner's {', '.join(k for k in x['_override'] if k != 'common.fx_loss')}" if len(x["_override"]) > 1 else "")}
     return True
 
 
 def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     home = intake["residence"].upper()
     capital = float(intake["capital_usd"])
-    monthly = float(intake.get("monthly_loss_limit_usd", capital * 0.3))
     ads = intake.get("ad_money", True)
     total = float(intake.get("total_loss_limit_usd") or 0.35 * capital)
+    monthly = min(float(intake.get("monthly_loss_limit_usd", capital * 0.3)), total)
+    company = {x.upper() for x in intake.get("has_company_in", [])}
+    own = dict(intake.get("overrides", {}))        # the owner's own numbers, same keys as `--set`
     want = {m.upper() for m in intake.get("markets", [])}
     known = scenario.tables()["markets"]
     cards = {c["id"]: c for c in _toml("data/countries.toml")["country"]}
@@ -112,12 +142,15 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         r, simulated = routes[path["route"]], path["evidence"] == "simulated"
         if r["residence"] != (home if home in KNOWN else "other"):
             continue
+        if r.get("person_only") and home in company:
+            blocked[r["id"]] = "only for a person without a company"
+            continue
         if home not in r.get("home_in", [home]):
             continue
         if simulated and not ads:
             blocked[r["id"]] = "needs ad money, and the owner has none"
             continue
-        owned = r.get("company_in") in set(intake.get("has_company_in", []))       # its yearly cost is paid anyway
+        owned = r.get("company_in") in company       # its yearly cost is paid anyway
         fixed = 0 if owned else r["yearly_cost_usd"] + r.get("upfront_cost_usd", 0)
         if fixed > MAX_FIXED_SHARE * capital:
             blocked[r["id"]] = f"fixed cost {fixed:.0f} USD a year is over {MAX_FIXED_SHARE:.0%} of the capital: opens at {fixed / MAX_FIXED_SHARE:.0f} USD"
@@ -128,29 +161,34 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         if simulated and tier is None:
             blocked[r["id"]] = f"{money:.0f} USD is under the smallest simulated budget of {budgets[0]}"
             continue
-        stop = min(0.35 * bet, monthly, total / (4 if money >= 25_000 else 1))
+        stop = min(0.35 * bet, monthly / OVERRUN, total / (4 if money >= 25_000 else 1) / (OVERRUN if intake.get("total_loss_limit_usd") else 1))
         for market in expand(r["sells_to"], home):
             if want and market not in want:
                 continue
             for model in path["models"]:
                 if model in refuse:
                     continue
+                ov = {"common.fx_loss": r["fx_loss_pct"] / 100, **own}
+                if intake.get("vat_registered") is False and market == home:       # under the limit: no VAT leaves the price, and none on costs comes back
+                    ov["market.vat"] = 0.0
                 try:
-                    c = scenario.build(market, model, {"common.fx_loss": r["fx_loss_pct"] / 100})
+                    c = scenario.build(market, model, ov)
                 except scenario.NotApplicable:
                     continue
+                except KeyError:        # an override that this model does not have
+                    c = scenario.build(market, model, ov := {k: v for k, v in ov.items() if _has(market, model, k)})
                 f = feas.get((market, model, tier)) if simulated else None
                 if simulated and f is None:
                     blocked.setdefault(f"{model}: not simulated yet, run `study feasibility`", []).append(market)
                     continue
-                row = {"route": r["id"], "model": model, "market": market, "platforms": path["platforms"], "money_for_this_bet_usd": round(bet, 2),
+                row = {"route": r["id"], "model": model, "market": market, "platforms": [p for p in path["platforms"] if p not in ELSEWHERE or ELSEWHERE[p] == market], "money_for_this_bet_usd": round(bet, 2),
                        "stop_this_bet_after_losing_usd": round(stop, 2), "model_confidence": scenario.tables()["models"][model]["confidence"]}
                 if simulated:
                     row |= {"verdict": f["verdict"], "p_loss_1y": float(f["p_loss"]), "profit_p50_1y": float(f["profit_p50"]), "profit_p95_1y": float(f["profit_p95"]),
                             "beat_share": round(c.beat_share, 3), "figures_from": f"results/feasibility.csv, row of {tier} USD with a stop at 35%", "ad_channel": scenario.tables()["models"][model]["channel"], "unsourced_inputs": f["unsourced_inputs"].split(), "first_test": first_test(c, stop)}
                 else:
                     row |= {"verdict": "listing test", "first_test": listings.first_test(c.order.price, c.order.goods + c.order.inbound, home, money)}
-                rows.append(row | {"fx_loss_pct": r["fx_loss_pct"], "_route": r})
+                rows.append(row | {"fx_loss_pct": r["fx_loss_pct"], "_route": r, "_override": ov})
     best: dict[tuple, dict] = {}
     for x in rows:      # the same market and model can be reached by several routes: keep the one that leaves most money
         k = (x["model"], x["market"], x["verdict"] == "listing test")
@@ -176,11 +214,15 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         y["market"].append(x["market"])
     for x in [*good, *shops.values()]:
         r = x.pop("_route")
+        x.pop("_override", None)
         if x in good:
             f = x["first_test"]
-            f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"keep and raise from {k['min_orders_to_scale']}"
+            f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"a winner so far from {k['min_orders_to_scale']}, raise only from 10 orders"
                                     for k in adtest.table(f["breakeven_cpa"], f["median_new_store_cpa"], multiples=(1, 2, 3, 5))]
             x["product_must"] = product_bar(x["market"], x["model"])
+            n = f["products_affordable_now"]
+            x["release_first_usd"] = min(round(n * f["all_in_per_product_usd"]), x["stop_this_bet_after_losing_usd"])
+            x["release_rule"] = f"{n} product tests at {f['all_in_per_product_usd']:.0f} USD. The rest of the money stays where it is until one passes; the stop is a ceiling, not a budget"
         x["seller_access"] = {p: plats[p]["seller_access"].get(home, plats[p]["seller_access"].get("other", "unknown")) for p in x["platforms"]}
         x["not_verified"] = r["unverified"][:3]
         channel = scenario.tables()["models"][x["model"]]["channel"]
@@ -193,27 +235,34 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         if lang:
             x["languages_the_owner_cannot_check"] = lang
         x["before_the_first_order"] = r["risks"][:3] + [f"{m}: {b}" for m in markets[:2] for b in cards.get(m, {}).get("blockers", [])[:2]]
-        x["legal_list"] = [f"legal {m}" for m in markets[:3] if m in legal]
+        x["legal_list"] = [f"legal {m}" if m in legal else f"{m}: no list in this repo. That is missing work, not permission: `show {m}`, then its ministry's site" for m in markets[:3]]
+        x["money_limits"] = [f"{p}: {CAPS[p][0]}" for p in x["platforms"] if p in CAPS and x["money_for_this_bet_usd"] > CAPS[p][1]]
     goods = float(intake.get("goods_on_hand_usd", 0))
     if good and good[0]["verdict"] == "start with limits":
         answer = "start, with the stop on each option"
     elif good:
-        answer = "test only: the average case loses. Spend no more than the stop of one option, then decide from measured numbers"
+        answer = "test only: the average case loses. Release `release_first_usd` of one option, never more than its stop, then decide from measured numbers"
     elif shops:
         answer = "no paid test is justified. Listing tests only: fees and samples, no ads, stop by the visit rule"
     else:
         answer = "do not start a store with this capital and these limits. Read `blocked` for what would open a way"
-    notes = ["A stop is a trigger, not a floor: bills already under way usually take the loss 10 to 40% past it. Set it that much lower than the real limit.",
+    notes = ["A stop is a trigger, not a floor: bills already under way usually take the loss 10 to 40% past it. The stops printed here already sit that far inside the limits the owner gave.",
              "Doing nothing keeps the capital. Every option has to beat that after tax and the owner's hours; neither is in the simulation.",
              "Read the route card and the country card of the option (`show <id>`), then rerun `sim` with the owner's own numbers."]
     if capital < 100:
         notes.append("No capital: first earn it with paid-in-advance work or orders for local goods, `find zero --kind channel` and docs/capital.md, plan 0.")
     if goods > 0:
+        notes[:0] = goods_papers(str(intake.get("goods_note", "")), sorted(want | {home}))
         notes.insert(0, f"The owner already holds goods worth {goods:.0f} USD: that decision comes first and does not need this list. docs/capital.md, section on goods, then `stock`.")
     if float(intake.get("hours_per_week", 15)) < 10:
         notes.append("Under 10 hours a week: no cash on delivery (daily confirmation calls) and one product at a time.")
     if len(good) > 1:
         notes.append("The options are alternatives. Their stops do not add up: the owner's monthly limit covers all of them together.")
+    hidden = len([x for x in sims if ORDER[x["verdict"]] <= 2 and x["first_test"]["products_affordable_now"] >= 1]) - len(good)
+    if hidden > 0:
+        notes.append(f"{hidden} more options passed and are not shown: --top {top + hidden}")
+    if intake.get("vat_registered") is None and home in known:
+        notes.append(f"VAT was taken out of every price as if the owner were registered. If the owner is under the limit in {home}, set vat_registered = false: the break-even rises by about the VAT.")
     return {"answer": answer, "total_stop_usd": round(min(total, 0.35 * capital), 2), "monthly_loss_limit_usd": monthly, "options": good, "listing_tests": list(shops.values()),
             "blocked": blocked, "notes": notes}
 

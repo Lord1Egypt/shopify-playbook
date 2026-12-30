@@ -42,7 +42,7 @@ CARDS = {
     }),
     "routes": ("route", {
         "required": {"id", "residence", "title", "sells_to", "opens", "needs", "yearly_cost_usd", "setup_days", "fx_loss_pct", "closed_to", "risks", "facts", "unverified"},
-        "optional": {"notes", "upfront_cost_usd", "company_in", "home_in"},
+        "optional": {"notes", "upfront_cost_usd", "company_in", "home_in", "person_only"},
     }),
     "suppliers": ("supplier", {
         "required": {"id", "name", "kind", "ships_from", "sells_into", "who_can_join", "cost", "price_level", "delivery", "returns", "connection", "invoice", "pros", "cons",

@@ -1,11 +1,11 @@
 <!--
-To a German brand or maker. Same rule: above 65% of the shop price before tax there is nothing left for ads [F:dropxl.discount.typical] [F:whitelotus.dropship.margin].
+To a German brand or maker. Same rule: above 65% of the shop price before tax there is nothing left for ads; the real limit is `product_must`. Never promise a selling price: agreed resale prices are a competition-law risk in the EU [F:eu.rpm.hardcore] [F:dropxl.discount.typical] [F:whitelotus.dropship.margin].
 German dealers are asked for a trade registration and VAT id [F:hatoch.requirements]: attach both to the first mail.
 -->
 ## application
 Guten Tag, wir sind {{legal_name}}, ein Onlineshop für {{niche}} in {{sales_country}}. Wir möchten {{brand_name}} als autorisierter Händler verkaufen, mit Versand der Bestellungen aus Ihrem Lager.
 
-Das bringen wir mit: eigene Produktfotos und Ratgeber, Kundendienst auf {{support_language}} und Verkauf nur über unseren Shop {{store_url}}, auf Marktplätzen nur mit Ihrer Zustimmung. Ihre Preisvorgaben prüfen wir gern gemeinsam.
+Das bringen wir mit: eigene Produktfotos und Ratgeber, Kundendienst auf {{support_language}} und Verkauf nur über unseren Shop {{store_url}}, auf Marktplätzen nur mit Ihrer Zustimmung. Unsere Verkaufspreise legen wir selbst fest; Ihre unverbindliche Preisempfehlung nehmen wir als Orientierung.
 
 Bitte senden Sie uns:
 1. Händlerpreisliste mit unverbindlichen Preisempfehlungen und die Rabattstufe für neue Händler.
@@ -13,7 +13,9 @@ Bitte senden Sie uns:
 3. Retouren: Wer nimmt sie an, unter welcher Adresse, was wird erstattet?
 4. Bestandsdaten: Format, Aktualisierung, EAN enthalten?
 5. Regeln für Werbung, und ob Google-Shopping-Anzeigen erlaubt sind.
-6. Voraussetzungen: Gewerbeanmeldung, USt-IdNr., Mindestumsatz im Jahr.
+6. Verpackung: Wer ist für die Versandverpackung bei LUCID registriert, wenn Sie direkt an unsere Kunden senden?
+7. Für jedes Gerät: Herstellerangaben, WEEE- und Batterienummer, EU-Konformitätserklärung.
+8. Voraussetzungen: Gewerbeanmeldung, USt-IdNr., Mindestumsatz im Jahr.
 
 Wir entscheiden am {{decision_date}} und können mit {{sample_qty}} bezahlten Musterbestellungen beginnen.
 

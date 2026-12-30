@@ -68,12 +68,33 @@ def read_ads(path: str | Path) -> dict:
         spend = next((c for c in cols if c.startswith("Amount spent")), None)
         name = next((c for c in cols if c in ("Campaign name", "Ad set name", "Ad name")), None)
         if not spend or not name:
-            raise ValueError("not a Meta export: needs 'Amount spent (...)' and a name column")
+            raise ValueError("not a Meta export: needs 'Amount spent (...)' and a name column. Spend of Google, TikTok and others: add it up and give --other-spend")
         rows = [r for r in rd if r[name].strip()]
     imp = sum(_num(r.get("Impressions")) for r in rows)
     total = sum(_num(r[spend]) for r in rows)
     return {"currency": spend[spend.find("(") + 1:-1] if "(" in spend else None, "spend": round(total, 2), "impressions": int(imp),
             "cpm": round(1000 * total / imp, 2) if imp else None}
+
+
+def from_counts(text: str) -> tuple[dict, dict | None]:
+    """For a store that lives in WhatsApp or on paper: placed=40,delivered=22,average=850,ads=3200, all in the store's currency.
+    Count only orders old enough to be decided. prepaid=5 if some were paid in advance, refunded=300 in money."""
+    v = {}
+    for part in text.split(","):
+        k, _, x = part.partition("=")
+        if k.strip() not in ("placed", "delivered", "average", "ads", "prepaid", "refunded"):
+            raise ValueError(f"unknown count {k.strip()!r}: placed, delivered, average, ads, prepaid, refunded")
+        v[k.strip()] = float(x)
+    if not {"placed", "delivered", "average"} <= set(v):
+        raise ValueError("needs at least placed=, delivered= and average=")
+    pre = int(v.get("prepaid", 0))
+    if not 0 <= pre <= v["delivered"] <= v["placed"]:
+        raise ValueError("prepaid <= delivered <= placed does not hold")
+    sales = v["delivered"] * v["average"]
+    orders = {"orders": int(v["placed"]), "currency": None, "cod_orders": int(v["placed"]) - pre, "cod_delivered": int(v["delivered"]) - pre, "prepaid_orders": pre, "cod_not_settled_left_out": None,
+              "average_order": v["average"], "units_per_order": None, "refunded_orders": None, "refund_share_of_sales": round(v.get("refunded", 0) / sales, 4) if sales else 0.0,
+              "sales": round(sales, 2), "refunds": v.get("refunded", 0)}
+    return orders, {"currency": None, "spend": v["ads"], "impressions": 0, "cpm": None} if "ads" in v else None
 
 
 def blend_rate(hits: int, n: int, prior: float, lo: float, hi: float) -> tuple[float, float, float]:
@@ -114,13 +135,21 @@ def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd:
             net_price = orders["average_order"] * fx_to_usd / (1 + scenario.tables()["markets"][market]["vat"])
             share = scenario.tables()["models"][model]["goods_mode"] != "abs"
             ov["model.goods_share" if share else "model.goods"] = round(goods_per_order / net_price if share else goods_per_order, 4)
+            # The owner's figure includes the way to the customer or the warehouse, so the model's own freight and duty must not come on top.
+            supply = scenario.tables()["models"][model]["supply"]
+            ov |= {"china": {"market.china_ship": 0.0, "market.china_duty_pct": 0.0, "market.china_duty_fixed": 0.0}, "pod": {"model.pod_ship": 0.0},
+                   "stock": {"model.freight": 0.0, "market.bulk_duty_pct": 0.0}}.get(supply, {})
+            notes.append("--goods is taken as everything per order until the goods are ready to go out: price, freight, duty; from China and print on demand also the parcel to the customer")
         else:
             notes.append(f"goods cost is still the repo's guess for ONE unit, and an order holds {orders['units_per_order']} units: give --goods, the real goods cost per order in USD, before using the break-even")
     out = {"override": ov, "notes": notes}
     if ads and orders["orders"]:
-        if ads["currency"] and ads["currency"] != orders["currency"]:
+        if ads["currency"] and orders["currency"] and ads["currency"] != orders["currency"]:
             raise ValueError(f"ads are in {ads['currency']}, orders in {orders['currency']}: convert one first")
-        cpa = ads["spend"] / orders["orders"] * fx_to_usd
+        tax = scenario.tables()["markets"][market].get("ad_tax", 0.0)
+        cpa = ads["spend"] / orders["orders"] * fx_to_usd * (1 + tax)
+        if tax:
+            notes.append(f"{tax:.0%} tax on ads added to the spend, as Ads Manager shows it without; a VAT-registered owner who reclaims it adds --set market.ad_tax=0")
         model_cpa = scenario.build(market, model, ov).median_cpa
         ov["model.cpa_adj"] = round(scenario.tables()["models"][model]["cpa_adj"] * cpa / model_cpa, 4)
         out["measured_cpa_usd"] = round(cpa, 2)

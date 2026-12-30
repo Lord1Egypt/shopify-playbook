@@ -1,0 +1,319 @@
+# Shopify Admin GraphQL API: access, limits, field meaning. Contracts (request and answer samples) come from the same pages.
+
+[[fact]]
+id = "shopify.gql.orders.protected_data.date"
+market = "global"
+claim = "New custom apps need protected customer data switched on before they can read orders or customers"
+value = "2026-12-10"
+unit = "date"
+source_url = "https://shopify.dev/changelog/posts/new-custom-apps-must-enable-access-to-protected-customer-data"
+source_type = "official"
+quote = "Starting today, all apps need access to protected customer data before they can read customer data with Shopify's APIs."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-10"
+notes = "Applies to custom apps created on or after 2026-12-10, on all API versions; older ones keep access. Path: Dev Dashboard, app, Settings, Access requests, Protected customer data access, Manage, select, Request access. Granted at once."
+
+[[fact]]
+id = "shopify.gql.protected_data.custom_apps"
+market = "global"
+claim = "Custom apps get protected customer data without a review"
+value = "granted at once"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/launch/protected-customer-data"
+source_type = "official"
+quote = "For custom apps, you request both levels in the Dev Dashboard, and Shopify grants them right away."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Public apps need a review. Without access a field comes back null with an entry in `errors`, HTTP 200."
+
+[[fact]]
+id = "shopify.gql.protected_data.level1"
+market = "global"
+claim = "Level 1: customer and order data without the personal fields; enough for totals, refunds, risk and UTM"
+value = "no name, address, phone, email"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/launch/protected-customer-data"
+source_type = "official"
+quote = "Customer data excluding name, address, phone, and email fields"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Order, FulfillmentOrder, Fulfillment and Customer count as protected objects."
+
+[[fact]]
+id = "shopify.gql.protected_data.level2"
+market = "global"
+claim = "Level 2: needed for names, addresses, phones, emails (sending an order to a supplier)"
+value = "name, address, phone, email"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/launch/protected-customer-data"
+source_type = "official"
+quote = "Customer data including name, address, phone, or email fields"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Comes on top of level 1, with more duties (encrypted backups, access log, incident plan)."
+
+[[fact]]
+id = "shopify.gql.scope.read_all_orders.own_org"
+market = "global"
+claim = "read_all_orders needs no approval for an app in the merchant's own organization"
+value = "no approval"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/access-scopes"
+source_type = "official"
+quote = "don't need to request Shopify approval for `read_all_orders`"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Add the scope, release a new version, approve it on the store. Apps of a Partner organization ask under Settings, Access requests."
+
+[[fact]]
+id = "shopify.gql.scope.payouts"
+market = "global"
+claim = "Scope that reads payouts and balance transactions"
+value = "read_shopify_payments_payouts"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/access-scopes"
+source_type = "official"
+quote = "read_shopify_payments_payouts | ShopifyPaymentsPayout, ShopifyPaymentsBalanceTransaction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No approval label. Shopify Payments stores only."
+
+[[fact]]
+id = "shopify.gql.scope.disputes"
+market = "global"
+claim = "Scope that reads disputes"
+value = "read_shopify_payments_disputes"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/access-scopes"
+source_type = "official"
+quote = "read_shopify_payments_disputes | ShopifyPaymentsDispute"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No approval label. The separate evidence scopes are given to single public apps only: answer disputes in the admin."
+
+[[fact]]
+id = "shopify.gql.token.seconds"
+market = "global"
+claim = "Token life in seconds as the token answer states it"
+value = 86399
+unit = "seconds"
+source_url = "https://shopify.dev/docs/apps/build/dev-dashboard/get-api-access-tokens?lang=node"
+source_type = "official"
+quote = "\"expires_in\": 86399"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Body documented as application/x-www-form-urlencoded. `scope` in the answer lists what the store granted."
+
+[[fact]]
+id = "shopify.gql.cost.first_size"
+market = "global"
+claim = "A connection's cost grows with the logarithm of `first`, not with `first`"
+value = "logarithmic"
+unit = "text"
+source_url = "https://community.shopify.dev/t/how-to-calculate-graphql-cost-estimates/24364"
+source_type = "secondary"
+quote = "We do incorporate logarithmic scaling into connection fields to cost them more favorably for a client."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-10-27"
+notes = "Post by a Shopify engineer. Formula given there: 2 + children x floor(2 x ln(first)). With the natural log it gives 90 for 250 products x 20 variants, the figure of the official calculator. Our orders query then costs about 273 of 1000 points a page. Not a promise: read extensions.cost."
+
+[[fact]]
+id = "shopify.gql.version.2026_10.until"
+market = "global"
+claim = "API 2026-10 is served at least until this date"
+value = "2027-10-01"
+unit = "date"
+source_url = "https://shopify.dev/docs/api/usage/versioning"
+source_type = "official"
+quote = "supported for a minimum of 12 months"
+accessed = 2026-12-30
+confidence = "high"
+derived = "release 2026-10-01 + 12 months; the release notes page gives the same date"
+notes = "The release notes page (https://shopify.dev/changelog/release-notes/2026-10) says stable until at least October 1, 2027 at 15:00 UTC."
+
+[[fact]]
+id = "shopify.gql.version.release_time"
+market = "global"
+claim = "New API version every quarter"
+value = "first day of the quarter"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/versioning"
+source_type = "official"
+quote = "at 5pm UTC on the first day of the quarter"
+accessed = 2026-12-30
+confidence = "high"
+notes = "2027-01 is a release candidate since 2026-10 and becomes stable next."
+
+[[fact]]
+id = "shopify.gql.idempotency.missing"
+market = "global"
+claim = "Refund and inventory mutations without @idempotent fail at runtime, not at validation"
+value = "runtime error"
+unit = "text"
+source_url = "https://shopify.dev/changelog/making-idempotency-mandatory-for-inventory-adjustments-and-refund-mutations"
+source_type = "official"
+quote = "calling these mutations without an idempotency directive will result in an error at runtime"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12-12"
+notes = "17 mutations: refundCreate, all inventorySet/Adjust/Move/Activate, shipments, transfers, location activate and deactivate. fulfillmentCreate, productCreate and price updates are not in the list."
+
+[[fact]]
+id = "shopify.gql.idempotency.concurrent"
+market = "global"
+claim = "Same key while the first call still runs"
+value = "IDEMPOTENCY_CONCURRENT_REQUEST"
+unit = "text"
+source_url = "https://shopify.dev/changelog/making-idempotency-mandatory-for-inventory-adjustments-and-refund-mutations"
+source_type = "official"
+quote = "Another request with the same idempotency key is currently being processed"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12-12"
+notes = "Wait and repeat with the same key. IDEMPOTENCY_KEY_PARAMETER_MISMATCH = same key, other content: stop, never make a new key to get past it. How long a key is kept is not stated."
+
+[[fact]]
+id = "shopify.gql.order.current_quantity"
+market = "global"
+claim = "Line quantity after refunds and removals is currentQuantity"
+value = "currentQuantity"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem"
+source_type = "official"
+quote = "The number of units ordered, excluding refunded and removed units."
+accessed = 2026-12-30
+confidence = "high"
+notes = "`quantity` keeps refunded and removed units: use currentQuantity to pack or to order from the supplier."
+
+[[fact]]
+id = "shopify.gql.order.financial.expired"
+market = "global"
+claim = "EXPIRED orders were never paid"
+value = "EXPIRED"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderDisplayFinancialStatus"
+source_type = "official"
+quote = "Payment wasn't captured before the payment provider's deadline on an authorized order."
+accessed = 2026-12-30
+confidence = "high"
+notes = "VOIDED too: the order can stay open after its payment is voided. Neither may count as income."
+
+[[fact]]
+id = "shopify.gql.order.financial.pending"
+market = "global"
+claim = "PENDING is not a paid order"
+value = "PENDING"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderDisplayFinancialStatus"
+source_type = "official"
+quote = "Orders have this status when the payment provider needs time to complete the payment."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page adds that it also applies to manual payment methods, so cash on delivery orders sit here until marked as paid."
+
+[[fact]]
+id = "shopify.gql.order.risk.cancel"
+market = "global"
+claim = "Shopify's order risk advice has four values, CANCEL is the strong one"
+value = "CANCEL"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderRiskRecommendationResult"
+source_type = "official"
+quote = "Recommends cancelling the order."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Others: ACCEPT, INVESTIGATE (contact the buyer), NONE. Field: Order.risk.recommendation, scope read_orders."
+
+[[fact]]
+id = "shopify.gql.order.journey.ready"
+market = "global"
+claim = "UTM data of an order can arrive after the order"
+value = "ready flag"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/objects/customerjourneysummary"
+source_type = "official"
+quote = "Whether the attributed sessions for the order have been created yet."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read again while `ready` is false. firstVisit, lastVisit and their utmParameters can be null."
+
+[[fact]]
+id = "shopify.gql.product.status.unlisted"
+market = "global"
+claim = "UNLISTED products can still be bought by direct link"
+value = "UNLISTED"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/enums/ProductStatus"
+source_type = "official"
+quote = "The product is active but you need a direct link to view it."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fourth status besides ACTIVE, ARCHIVED, DRAFT. Ads can point at it. Treat it as on sale."
+
+[[fact]]
+id = "shopify.gql.product.variants.page_max"
+market = "global"
+claim = "Variants readable in one query on one product"
+value = 2048
+unit = "variants"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/objects/Product"
+source_type = "official"
+quote = "If querying a single product at the root, you can fetch up to 2048 variants."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.gql.search.invalid_filter"
+market = "global"
+claim = "A wrong filter field is ignored and every record comes back"
+value = "all results"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/search-syntax"
+source_type = "official"
+quote = "all results are returned"
+accessed = 2026-12-30
+confidence = "high"
+notes = "HTTP 200, only a warning in extensions.search[].warnings. Fail on it, or a date window silently disappears."
+
+[[fact]]
+id = "shopify.gql.webhook.signature.key"
+market = "global"
+claim = "Webhook signature is made with the app's client secret over the raw body"
+value = "X-Shopify-Hmac-Sha256"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/webhooks/subscribe/https"
+source_type = "official"
+quote = "Shopify generates the signature using your app's client secret and the raw request body."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Base64 HMAC-SHA256, constant-time compare. Changing the client secret changes the key."
+
+[[gap]]
+question = "Does the token endpoint accept the JSON body our client sends, or only the documented form encoding?"
+tried = "get-api-access-tokens shows form encoding and is silent on JSON; client-credentials-grant page failed to load twice; a forum thread did not settle it. Send the documented form."
+
+[[gap]]
+question = "What does shopifyPaymentsAccount return for a store without Shopify Payments, or without the scope?"
+tried = "shopifyPaymentsAccount query page: not stated. Treat null as unknown, never as zero disputes."
+
+[[gap]]
+question = "Do orders paid through the Test payment gateway on a dev store carry test = true, and do manual (cash on delivery) orders there?"
+tried = "Order page says only that `test` marks a test order; development-stores page does not link the two. Place one of each on the dev store and read them."
+
+[[gap]]
+question = "OrderTransactionKind value for a refund, and whether @idempotent takes a variable as key"
+tried = "refundCreate, RefundInput and OrderTransactionInput pages: enum collapsed, sample uses a literal key. Try on the dev store."
+
+[[gap]]
+question = "What is the exact body of a THROTTLED error, and of an access denied error?"
+tried = "GraphQL Admin reference: the sample under Throttled shows code MAX_COST_EXCEEDED; protected-customer-data gives only message texts."
+
+[[gap]]
+question = "Does ProductVariant.inventoryQuantity need read_inventory?"
+tried = "ProductVariant page names only read_products; InventoryItem needs read_inventory or read_products."
+
+[[gap]]
+question = "How long does a dev store live and what does it cost?"
+tried = "development-stores page gives the limit of 250 per organization and no price or expiry."

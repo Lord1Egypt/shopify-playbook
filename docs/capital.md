@@ -1,11 +1,11 @@
 # Capital plans: 0 to 100M USD
 
 For the model planning an owner's money. Pick the row, then run `choose` with the owner's intake: it overrides this page.
-Capital = money the owner can lose completely. All amounts USD. Simulated figures come from `results/feasibility.csv`, `portfolio.csv`, `organic.csv`: first year, new store,
+Capital = money put into the business; a third of it must be losable without harm, or the owner sets `total_loss_limit_usd`. All amounts USD. Simulated figures come from `results/feasibility.csv`, `portfolio.csv`, `organic.csv`: first year, new store,
 benchmark ad prices, owner's time not counted. They are a model, not a track record. Allocation shares and gates are (know-how).
 
 ## What the simulation says about size
-Every run stops at 35% of capital lost, so nobody loses half; the question is how often that stop is reached. Tables: `docs/results.md`, `docs/coverage.md`.
+Every run stops at 35% of capital lost. Bills already under way go past it: up to 1,000 USD some runs lose more than half (column `p_lose_half`), from 2,500 almost none. The question is how often the stop is reached. Tables: `docs/results.md`, `docs/coverage.md`.
 | Finding | Rows |
 |---|---|
 | Under about 300 there is no ad test, only a fee: set-up eats it | EG cod_dropship 300: loss 95%, median -124 |
@@ -23,13 +23,14 @@ So capital buys (1) enough tests, (2) stock and cash for a winner, (3) above 25,
 |---|---|---|---|---|
 | 0 | plan 0 below: paid-in-advance work first, Etsy and own files from the first 60 earned | nothing | 60 posts with under 3 orders, or 600 listing visits with under 2: new offer | 20 paid orders from strangers |
 | 100 | same, plus samples. No ads: one clean ad test costs 3 x break-even plus set-up, so 100 cannot give an answer | 60 samples, 20 listings, 20 kept | money gone or 90 days | 20 orders, contribution over 0 |
-| 300 to 500 | Egypt: `cod_dropship` with a supplier network, 3 to 6 product tests at 3 x break-even. Elsewhere: Etsy or organic; paid test only with break-even over 25 | 60% ads, 15% samples, 25% kept | 35% of capital lost | one product at `scale` in `adtest` |
+| 300 to 500 | Egypt: `cod_dropship` with a supplier network, 3 to 6 product tests at 3 x break-even. Elsewhere: Etsy or organic; paid test only with break-even over 25 | ads up to the stop and no more, about 25%; 10% samples; the rest kept for the winner's goods | 35% of capital lost, bills included | one product at `scale` in `adtest` |
 | 1,000 | one market, one model, one store; as many products as `choose` prints under `products_affordable_now` | 45% ads, 15% store and samples, 40% kept for the winner's cash gap | the stop triggers at 350 lost; bills under way can take it to about 540; or 10 products failed | 30 delivered orders at CPA under 80% of break-even |
 | 5,000 | same store, 8 to 10 products in 90 days, then all money behind one winner; second payment processor from the start | 30% tests, 10% set-up, 60% kept for scaling and holds | 1,750 lost | 3 months positive after all costs |
 | 10,000 to 25,000 | winner known: small local lot (`landed` finds the switch quantity), 3PL, second ad channel. No winner: treat as 5,000 | 35% stock, 25% ads, 10% people, 30% cash | stock over 90 days of sales, 30% of capital lost | repeat orders or a second winner |
 | 50,000 to 100,000 | 3 to 5 bets that fail for different reasons: a dealer store with a signed dealer price, own brand in one country, marketplace listing, Etsy or digital line. 5,000 to 10,000 each without stock; own brand only after a bet proved the item, since 10,000 is too little for a first lot plus tests; then fund only the best one | 40% bets, 40% held for the winner, 20% never touched | each bet has its own cap; kill at month 4 without proof | 1 bet pays its operator a wage |
 | 250,000 to 1M | build one proven bet and buy one small profitable store; hire an operator before a second store | 30% build, 40% buy, 30% cash and stock lines | purchase: see gates below | profit covers a manager |
-| 10M | holding: 2 to 4 brands with own product, one shared team for buying, finance and media. Dropshipping only as a demand test at under 1% | 50% purchases at staged payments, 20% stock, 10% build, 20% liquid | any single deal over 20% | audited monthly close in 10 days |
+| 1M to 10M put in, 2 to 5M losable | release 1M: `choose` for the first bets, one purchase only at or under `buy` with paid staff in it. Second release after 6 months, on audited profit | purchases together never over the loss limit; the rest in treasury bills | half of the loss limit reached: nothing new | one store pays its team for 6 months |
+| 10M | 2 to 4 brands with own product, one shared team for buying, finance and media. Dropshipping only as a demand test at under 1% | purchases at staged payments, together at most the money that may be lost; 20% stock, 10% build, the rest liquid | a single deal over a third of the loss limit | audited monthly close in 10 days |
 | 100M | not a store question: distribution rights, a wholesaler, logistics, or a listed-company stake; e-commerce tests stay under 0.5% | set by an investment committee with counsel | committee rule | - |
 
 Not simulated: people, taxes, and anything above 1M. Above 1M use the page for structure and gates only.

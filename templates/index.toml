@@ -1612,7 +1612,7 @@ language = "en"
 market = ["global"]
 use = "Apply to a brand as an approved dealer with dropshipping, ask for a better level"
 placeholders = ["brand_name", "decision_date", "legal_name", "niche", "quoted_price", "retail_price", "sales_country", "sample_qty", "sent_date", "store_url", "support_language", "target_price", "volume_goal", "volume_period"]
-facts = ["dropxl.discount.typical", "westpaw.dropship.closed", "whitelotus.dropship.margin"]
+facts = ["eu.rpm.hardcore", "dropxl.discount.typical", "westpaw.dropship.closed", "whitelotus.dropship.margin"]
 check_before_use = ["Registration and tax number attached", "`unit <market> dealer_dropship --set model.goods_share=..` run with the offered price"]
 
 [[template]]
@@ -1622,5 +1622,5 @@ language = "de"
 market = ["DE", "AT"]
 use = "Dealer application in German"
 placeholders = ["brand_name", "decision_date", "legal_name", "niche", "quoted_price", "retail_price", "sales_country", "sample_qty", "sent_date", "store_url", "support_language", "target_price", "volume_goal", "volume_period"]
-facts = ["dropxl.discount.typical", "hatoch.requirements", "whitelotus.dropship.margin"]
+facts = ["eu.rpm.hardcore", "dropxl.discount.typical", "hatoch.requirements", "whitelotus.dropship.margin"]
 check_before_use = ["Registration and VAT id attached", "`unit DE dealer_dropship --set model.goods_share=..` run with the offered price"]

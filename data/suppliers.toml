@@ -1,5 +1,6 @@
 # Supplier cards: who sells to you, on what terms, and when to use them. Search: `find <word> --kind supplier`.
-# price_level decides: goods above 0.65 of the shop price before tax leave nothing for ads (grid in docs/coverage.md).
+# price_level decides. 0.65 of the shop price before tax is only the door: at that share almost every product still loses with ads. The real limit for a
+# price is `product_must` in `unit <country> <model>`; grid by price in docs/coverage.md.
 # goods_share = [low, high] of price_level where a page gave a number; absent = ask for prices first.
 # List and filter: `python3 -m playbook suppliers --into DE --max-share 0.65`.
 # [F:id] = read on a page. (know-how) = not. A supplier with unknown terms has no card.
@@ -215,7 +216,7 @@ pros = ["Goods already in the Gulf: no customs per parcel", "Weekly payout [F:za
 cons = ["Everybody sells the same catalogue", "Only five-star reviews in single digits", "80% delivery rate is its own claim"]
 use_when = "An owner abroad wants COD in the UAE or Saudi Arabia with ads and no stock."
 avoid_when = "The customer is in Egypt or Turkey, or the ad budget is under 10 test orders of product and refusals."
-first_step = "Open the free plan, take 3 items with cost + delivery under 0.45 of the local shop price, order one to a friend there."
+first_step = "Open the free plan, take 3 items whose cost is at or under `max_goods_usd` in `unit AE cod_dropship`, order one to a friend there."
 unverified = ["Payout method and minimum for a seller in Egypt", "Return window after delivery", "Invoice"]
 facts = ["zambeel.seller.anywhere", "zambeel.countries", "zambeel.gold.monthly", "zambeel.delivery-fee.ae", "zambeel.delivery-fee.sa", "zambeel.return-fee.ae", "zambeel.return-fee.sa", "zambeel.low-confirmation.charge", "zambeel.cogs.folding-bed.ae", "zambeel.uae.delivery.days", "zambeel.delivery.days.sa", "zambeel.shopify.app", "zambeel.payout.weekly"]
 
@@ -248,7 +249,7 @@ ships_from = ["EG", "SA", "AE"]
 sells_into = ["EG", "SA", "AE", "MA"]
 who_can_join = "No business registration needed to start, according to a rival [F:taager.no-registration]. Works in Egypt, Saudi Arabia and the Gulf [F:taager.countries.2026], Morocco since late 2025 [F:taager.morocco.launch]."
 cost = "No stock and no upfront payment [F:taager.model.no-inventory]. Delivery fee, refused-parcel fee and minimum withdrawal are not published."
-price_level = "unknown: Taager shows a base price and you add yours. Accept an item only when base price + delivery is under 0.45 of the price on noon, Amazon.eg or Facebook shops (know-how)."
+price_level = "unknown: Taager shows a base price and you add yours. Accept an item only when the base price is at or under `max_goods_usd` for its selling price in `unit EG cod_dropship`, `product_must`; the selling price is what noon, Amazon.eg or Facebook shops ask."
 delivery = "Handled by Taager inside each country; days not published."
 returns = "Profit is paid only after delivery is confirmed [F:taager.payout.trigger]; who pays a refused parcel is not published."
 connection = "Own app and web panel. Its WooCommerce plugin was closed for a security issue [F:taager.woocommerce.plugin.closed]; no public API or Shopify app verified. Expect to enter orders by hand or sheet."
@@ -269,7 +270,7 @@ ships_from = ["EG"]
 sells_into = ["EG"]
 who_can_join = "Anyone who walks in; shops sell wholesale and half-wholesale [F:eg.wholesale.attaba.mobile]."
 cost = "No fee. Phone accessories can be bought in small quantities on Abdel Aziz street [F:eg.wholesale.abdelaziz.small_qty]."
-price_level = "unknown: no page prints prices. Rule: buy only when price + delivery is under 0.45 of the lowest price on noon or Amazon.eg for the same item (know-how)."
+price_level = "unknown: no page prints prices. Rule: buy only at or under `max_goods_usd` for the lowest price on noon or Amazon.eg, from `unit EG cod_stock`, `product_must`."
 delivery = "You carry the goods home and ship with your own courier."
 returns = "By word with the shop. Buy 5 to 10 pieces first and agree on exchange of faulty ones (know-how)."
 connection = "None: visit, phone, WhatsApp. An agent can prepare the price list to fill, compare with marketplaces and build the listings."
