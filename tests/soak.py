@@ -582,7 +582,7 @@ class Soak:
         """A file that a message names is put back; one that nobody misses stays as it is."""
         for k in list(self.backup):
             name = Path(k).name
-            if re.search(rf"{re.escape(name)}[^\n]*(cannot|missing|unreadable|empty)|cannot use[^\n]*{re.escape(name)}", out) or (k == "ops/ledger.head" and "audit log" in out):
+            if re.search(rf"{re.escape(name)}[^\n]*(cannot|missing|unreadable|empty|must be)|cannot use[^\n]*{re.escape(name)}", out) or (k == "ops/ledger.head" and "audit log" in out):
                 f = self.dir / k
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_bytes(self.backup.pop(k))
@@ -626,6 +626,11 @@ class Soak:
                     if r.random() < 0.1:
                         self.say(f"## {f.name} forgotten today")
                         return
+                    for line in re.findall(rf"TAKE OUT of {re.escape(str(f))} [^\n]*", out):
+                        self.take_out(f, set(re.findall(r"(\d{9,}) \(", line)))
+                    if not handoff.orders_in(f):
+                        f.unlink()
+                        continue
                     check = self.ops("handed", str(f), "--dry")
                     if m := re.findall(r"(\d{9,}): ", check) if "Nothing was noted" in check else []:
                         self.take_out(f, set(m))
@@ -897,6 +902,14 @@ class Soak:
             self.wrong(f"budgets of {total:.2f} a day run, the cap is {self.caps['ads_per_day']}")
         if not blind and not broken and running and self.net() < -self.caps["total_loss_limit"] - 60:
             self.wrong(f"the true result is {self.net():.2f} and ads run: {', '.join(running)}")
+        # the result it tells is not much better than the true one: the loss limit hangs on it
+        with contextlib.suppress(OSError, ValueError, KeyError, TypeError):
+            told, n = json.loads((self.dir / "ops" / "last.json").read_text(encoding="utf-8"))["net_result_total"], len(w["orders"])
+            if not blind and not broken and "ops/last.json" not in self.backup and told > self.net() + 0.06 * n * BE + 40:
+                self.wrong(f"the message says {told:.2f}, the true result is {self.net():.2f} with {n} orders")
+        # the owner reads their own language
+        if self.lang != "en" and (m := re.search(r"[^\n]*\b(the|were|could|cannot|and|of|for)\b[^\n]*", re.sub(r"\([^()]*(\([^()]*\))?[^()]*\)", "", owner.split("---", 1)[-1].partition("\n")[2]))):
+            self.wrong(f"English in a message in {self.lang}: {m[0][:300]}")
         # orders
         text = out + "\n".join(self.diary[-30:])
         for f in handoff.files(self.dir / "handoff"):        # written and forgotten for a day
@@ -943,7 +956,7 @@ class Soak:
         if es is not None:
             self.winners(out, blind or bool(broken), es)
         # the way back
-        if self.stopped_since is not None and not self.mend_on and day - self.stopped_since > 8 and self.net() > -0.85 * self.caps["total_loss_limit"] and not re.search(r"loss|month|refund rate", self.stop_text()):
+        if self.stopped_since is not None and not self.mend_on and day - self.stopped_since > 6 and self.net() > -0.85 * self.caps["total_loss_limit"] and not re.search(r"loss|month|refund rate", self.stop_text()):
             self.wrong(f"stopped for {day - self.stopped_since} days, nothing is broken any more: {self.stop_text()[:200]}")
             self.stopped_since = day
 

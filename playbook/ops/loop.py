@@ -190,6 +190,7 @@ def safely(rep: Report, do, what: str):
         return do()
     except Exception as exc:
         rep.trips.append(f"could not {what} ({exc!r:.160})")
+        rep.notes += [x for x in [f"could not {what}: {exc!s:.300}"] if x not in rep.notes]      # the owner's line leaves the cause out
         return None
 
 

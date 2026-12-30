@@ -78,6 +78,18 @@ class Found(Store):
             self.assertIn("page: ", out)
             self.assertIn("the stop is lifted", self.ops("accept", practice.Practice(self.dir).owner_signs(out.split("page: ")[1].split()[0])))
 
+    def test_a_broken_log_in_the_owners_language(self):
+        self.ops("day", "write")
+        f = self.dir / "ops" / "ledger.jsonl"
+        f.write_bytes(f.read_bytes().replace(b'"', b"'", 2))
+        env = self.dir / "practice.env"
+        for lang, words in (("de", "das Protokoll aller Schritte lässt sich nicht lesen"), ("tr", "yapılan işlerin kaydı okunamıyor"), ("ar-EG", "السجل اللي فيه كل حاجة اتعملت مش بيتقري")):
+            env.write_text(re.sub("OWNER_LANG=.*", f"OWNER_LANG={lang}", env.read_text(encoding="utf-8")), encoding="utf-8")
+            owner, mine = self.day()
+            self.assertIn(words, owner)
+            self.assertNotIn("switched on by hand", owner)
+            self.assertIn("(note) could not read the audit log: audit log unreadable at line 1", mine)
+
     def test_an_ad_whose_product_lost_its_block(self):
         f = self.dir / "products.toml"
         f.write_text(re.sub(r"(?s)\[product\.8000000001\].*?(?=\[product)", "", f.read_text(encoding="utf-8")), encoding="utf-8")
