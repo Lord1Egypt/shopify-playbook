@@ -48,6 +48,8 @@ A store needs money before it earns any; a skill does not. Order: (1) paid custo
 5. Etsy when 120 USD is earned: 30 listings 6 USD [F:etsy.listing.fee], the unpublished set-up fee [F:etsy.setup.fee], Payoneer 29.95 a year when income is low [F:payoneer.annual.fee], which may take a quarter of the money at most (`choose` opens it at the same sum). `python3 -m playbook etsy 9 0 --home EG` shows what one sale leaves.
 6. Stop and change the offer: 60 posts or 30 honest replies to requests with under 3 paid orders. Raise the price 20% after every 5 orders until one in three says no.
 
+**A developer.** Same order, other goods: `python3 -m playbook find developer --kind path` (12 paths with fee, payout to Egypt and the region, what may run alone, stop rule). Start with one fixed-price integration for shops (courier, WhatsApp confirmation, orders into a sheet). What three clients asked for becomes a file on Polar (5% + 0.50 USD [F:polar.fee.free], pays out to Egypt [F:polar.payout.countries]) or Gumroad; what they would pay for every month becomes a Shopify app (0% of the first million [F:shopify.apps.revshare.free_tier]; whether Shopify pays out to Egypt is not confirmed: look into the payout form before writing code). Automated from there: checkout, delivery, licences, billing. Never: identity, reviews by the platform, support that was promised. Designs written or listed by a machine alone are banned on Etsy [F:etsy.ai.full_automation_ban], patterns and plans written by AI too [F:etsy.ai.instructions_ban].
+
 ## With and without ad money
 | | With | Without |
 |---|---|---|

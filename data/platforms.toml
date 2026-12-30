@@ -882,13 +882,14 @@ pros = [
   "Print on demand works with your own design and a disclosed production partner [F:etsy.policy.production-partner]",
 ]
 cons = [
+  "Listings made and posted by a machine alone are banned [F:etsy.ai.full_automation_ban], AI-written patterns and plans too [F:etsy.ai.instructions_ban]; active checks from early 2027 [F:etsy.ai.enforcement]",
   "Reselling and dropshipping are banned [F:etsy.policy.dropship]",
   "Egyptian shop pays 6.5% + 6.5% + 0.30 + 0.20 USD per sale [F:etsy.transaction.fee] [F:etsy.processing.eg] [F:etsy.listing.fee], and 15% more on sales from Offsite Ads [F:etsy.offsite-ads.fee.standard]",
   "First sale can trigger a reserve [F:etsy.reserve.first-sale-trigger] for up to 90 days [F:etsy.reserve.max-duration]",
   "Listing in another currency than the payout account costs 2.5% [F:etsy.currency-conversion.fee]",
 ]
 fees = ["etsy.listing.fee", "etsy.transaction.fee", "etsy.processing.eg", "etsy.processing.ae", "etsy.processing.tr", "etsy.processing.us", "etsy.processing.uk", "etsy.offsite-ads.fee.standard", "etsy.offsite-ads.fee.reduced", "etsy.currency-conversion.fee", "etsy.regulatory-fee.tr", "etsy.setup.fee", "etsy.plus.monthly"]
-policy_facts = ["etsy.policy.dropship", "etsy.policy.creativity", "etsy.policy.production-partner", "etsy.policy.photos"]
+policy_facts = ["etsy.ai.full_automation_ban", "etsy.ai.instructions_ban", "etsy.ai.enforcement", "etsy.policy.dropship", "etsy.policy.creativity", "etsy.policy.production-partner", "etsy.policy.photos"]
 dropshipping.allowed = "no"
 dropshipping.rule = "Not allowed [F:etsy.policy.dropship]. Items must be made, designed, handpicked or sourced by you [F:etsy.policy.creativity]; own photos only [F:etsy.policy.photos]. Legal shape: your design + declared production partner [F:etsy.policy.production-partner]."
 dropshipping.facts = ["etsy.policy.dropship", "etsy.policy.creativity", "etsy.policy.production-partner"]

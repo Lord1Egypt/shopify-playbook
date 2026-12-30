@@ -1,0 +1,88 @@
+# Levers with a measured effect that the repo did not have, or that correct an entry it has. Unit of size_of_effect stands in measured_effect or how_to_apply; percent if not said.
+# Most tests ran at larger shops in card markets: read the size as a ceiling. A shop under 10,000 sessions a month cannot prove the conversion ones.
+# Looked for and left out, because no exact source text or no size was found: calls, deposits, prepaid discounts, bundles, page speed, review photos, creator commission, mail and WhatsApp flows. See the gaps in income_levers.toml.
+
+[[lever]]
+id = "lever.late_offer_free_return"
+what = "Offer free returns, not only a reminder, to shoppers late in the buying process"
+measured_effect = "Purchase rate up 31.6% in the group reached; targeting profit up 37.8%. Plain product reminders: no significant rise"
+size_of_effect = 31.6
+where_measured = "Field experiment at an online retailer, published in Manufacturing and Service Operations Management"
+how_to_apply = "Design of this file: after 24 hours without an order, send one message to consented cart leavers: free return on this item. Split three ways: nothing, reminder, offer. Judge profit after returns"
+costs = "Return postage of those who send back; message price"
+breaks_when = "COD markets, goods with many returns, or when buyers learn to wait for the offer"
+improves = "tactic.cart.reminder-late"
+facts = ["retarget.free_return.lift"]
+
+[[lever]]
+id = "lever.late_offer_free_shipping"
+what = "Offer free shipping to shoppers late in the buying process instead of to everybody"
+measured_effect = "Purchase rate up 18.6% in the group reached; targeting profit up 28.2%"
+size_of_effect = 18.6
+where_measured = "Same field experiment"
+how_to_apply = "Keep the shipping fee for all; lift it once, for cart leavers, after 24 hours. Same three-way split"
+costs = "One parcel's shipping per order won, also on orders that would have come anyway"
+breaks_when = "Shipping is over the margin of one order; offer shown to all visitors"
+improves = "tactic.offer.threshold-not-blanket"
+facts = ["retarget.free_shipping.lift"]
+
+[[lever]]
+id = "lever.threshold_is_a_test"
+what = "Treat a free-shipping threshold as a test on margin per visitor, never as a sure gain"
+measured_effect = "Mixed. Free shipping for all converted at least 2.2% better than a threshold; a higher threshold gave fewer orders; a low threshold of 20 EUR did not change order value; older US data show 40% bigger baskets, without control for selection"
+size_of_effect = [-2.2, 0]
+where_measured = "One live shop (random test, 2018), one shop (random test of seven fee schedules, 2019), one European retailer with 26 million orders (2021), one US retailer (2005). First three read through reviews"
+how_to_apply = "Size of effect is on conversion of a threshold against free shipping for all. Set the threshold near 1.3 x median order, alternate weeks, compare contribution per session, not order value"
+costs = "Lost small orders; strategic returns"
+breaks_when = "Few orders lie just under the threshold, or parcel cost is small against margin"
+improves = "tactic.offer.threshold-not-blanket"
+facts = ["shipping.unconditional.cvr", "shipping.threshold.fewer_orders", "shipping.low_fee.aov", "shipping.contingent.aov.2005"]
+
+[[lever]]
+id = "lever.default_slow_delivery"
+what = "Preselect the slower, cheaper delivery option at checkout"
+measured_effect = "About 7% chose the slower option without a default, about 75% with it; small discounts did little"
+size_of_effect = 68
+where_measured = "Dutch online sock shop, 4,504 orders, field experiment 2025, preprint"
+how_to_apply = "Preselect economy delivery with its honest date; keep express one tap away. Track conversion as a guard. Unit: percentage points of orders that take the option"
+costs = "None in a shop that already has two services"
+breaks_when = "The slow option costs the buyer extra (a ticked paid extra is unlawful in the EU, know-how), or slow COD parcels get refused more often"
+improves = ""
+facts = ["delivery.default.slow"]
+
+[[lever]]
+id = "lever.marketplace_for_its_own_profit"
+what = "Judge a marketplace by its own profit; do not count on it to fill the own store"
+measured_effect = "1% more marketplace sales gives 0.014% more own-site sales; winning a customer there costs about 24% of the first sale"
+size_of_effect = 0.014
+where_measured = "A retailer's own data, peer-reviewed, 2021"
+how_to_apply = "Go marketplace first when its unit profit is positive after all fees. Open the own store when repeat buyers or margin ask for it, with its own traffic plan. Compare 24% with own CPA divided by order value"
+costs = "Marketplace fees; hours for two channels"
+breaks_when = "Fees plus returns eat the margin. Unit: percent of own-site sales per 1 percent"
+improves = ""
+facts = ["marketplace.spillover.own_store", "marketplace.acquisition.cost"]
+
+[[lever]]
+id = "lever.cod_confirm_measure_own"
+what = "Confirm COD orders, but take the size of the gain from own parcels only"
+measured_effect = "No independent measurement exists"
+size_of_effect = "unknown"
+where_measured = "A UAE routing firm and this round's searches both looked and found none; one Indian firm-level paper recommends it untested"
+how_to_apply = "Random split for 2 to 4 weeks: confirmed against shipped at once. 118 parcels an arm shows 30% to 15%, 291 shows 30% to 20%. Count orders lost by asking as a cost"
+costs = "Message price, a caller's hours, buyers who never answer"
+breaks_when = "Local prepaid mix is high, or the confirmation holds the parcel back a day"
+improves = "tactic.cod.confirm-before-ship"
+facts = ["cod.confirm.no_independent_study", "cod.rto.india.paper.scope"]
+
+[[lever]]
+id = "lever.preorder_paid_in_full"
+what = "Take full payment on a preorder: few are cancelled"
+measured_effect = "About 1 in 140 preorders cancelled; most paid in full"
+size_of_effect = 0.7
+where_measured = "5,560 stores of one Shopify preorder app, July 2025 to June 2026, vendor count"
+how_to_apply = "Percent cancelled. Use for a second lot of a proven item with a dated promise, or to finance a first lot; refund at once when the date slips"
+costs = "App price; refunds and trust when late"
+breaks_when = "No proven demand: the figure says nothing on how many people order. COD markets, Klarna and iDEAL, Algeria (payment only when in stock [F:dz.preorder.no_payment])"
+improves = "tactic.product.preorder"
+facts = ["preorder.cancel.rate", "dz.preorder.no_payment"]
+

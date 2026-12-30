@@ -1,6 +1,6 @@
 # shopify-playbook
 
-An operating base for a model that plans, starts and runs online stores: Shopify and 47 other platforms, 57 countries (45 with a legal checklist), capital from 0 to 100M USD, with or without ad money.
+An operating base for a model that plans, starts and runs online stores: Shopify and 47 other platforms, 57 countries (57 with a legal checklist), capital from 0 to 100M USD, with or without ad money.
 
 - Model: start at [AGENTS.md](AGENTS.md).
 - المالك: [OWNER.ar.md](OWNER.ar.md).

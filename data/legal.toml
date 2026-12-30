@@ -131,6 +131,13 @@ when = "before_order"
 facts = ["eu.machinery.dealer.check_ce", "eu.machinery.dealer.check_manual", "eu.machinery.apply_date", "eu.machinery.old_stock"]
 
 [[legal.FR]]
+duty = "Register the business and tell the tax office: micro-entreprise (sole trader, activity purchase and resale) at the online desk of INPI, free, from one month before to 15 days after the start. Do it before the first sale, payment providers ask for the SIRET number [L]. Up to 85,000 EUR of goods a year no VAT: write 'TVA non applicable, art. 293 B du CGI' on invoices [L]; you then cannot take back VAT on stock and ads, so with dear stock choose normal VAT. Send every online buyer an invoice with the order mail. Before 2027-09-01 move to invoicing software that reports sales to private persons"
+who = "sellers based in France"
+when = "before_order; VAT at_threshold (85,000 EUR/year of goods; read again in January 2027)"
+fine = "missing invoices: up to 75,000 EUR for a sole trader (state portal)"
+facts = ["fr.register.free", "fr.register.deadline", "fr.vat.exempt_limit.goods", "fr.micro.turnover_limit.goods", "fr.invoice.distance_b2c", "fr.invoice.fine.max", "fr.einvoice.small.start"]
+
+[[legal.FR]]
 duty = "French VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -164,6 +171,12 @@ when = "before_order"
 facts = ["fr.order_button.wording"]
 
 [[legal.NL]]
+duty = "Register the business and tell the tax office: eenmanszaak at KVK, once 85.15 EUR in 2026 (a little more in 2027), at the start of the shop; KVK tells the tax office, which sends the VAT ID to show on the site. Below 20,000 EUR a year you may apply for the KOR: no VAT on sales, no returns, no VAT back. With paid ads and stock most shops do better without it [L]. Consumers: send an order confirmation with each sale; an invoice to a private person is a duty only in some cases. Keep records 7 years [L]"
+who = "sellers based in the Netherlands"
+when = "before_order; KOR at_threshold (up to 20,000 EUR/year, on request)"
+facts = ["nl.register.when", "kvk.sole-trader.fee.nl", "nl.vat.exempt_limit"]
+
+[[legal.NL]]
 duty = "Dutch VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -190,6 +203,12 @@ when = "at_threshold (50,000 kg/year)"
 facts = ["nl.packaging.threshold", "nl.packaging.threshold.end", "nl.packaging.sup.no_threshold"]
 
 [[legal.ES]]
+duty = "Register the business and tell the tax office: autónomo. Modelo 036 at the tax office and sign-up with Social Security (Importass), both on or before the first day, up to 60 days ahead; no register fee found. Ask for the 80 EUR flat rate in the same form, it cannot be asked later [L]. No small-business VAT exemption: 21% VAT from the first euro and a return every quarter [L]. Bill each consumer with a simplified invoice (up to 3,000 EUR) that the shop makes by itself. Within 3 months report to the register of distance sellers of your region. Buying invoicing software: it must meet Veri*factu by 2028-10-06, not 2027"
+who = "sellers based in Spain"
+when = "before_order; distance seller register within 3 months of the start"
+facts = ["es.register.social_security.before", "es.autonomo.flat_rate.2027", "es.vat.small_exemption", "es.vat.standard", "es.invoice.simplified_retail", "es.distance_register.months", "es.verifactu.start"]
+
+[[legal.ES]]
 duty = "Spanish VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -210,6 +229,13 @@ fine = "not sourced"
 facts = []
 
 [[legal.IT]]
+duty = "Register the business and tell the tax office: ditta individuale. One filing (ComUnica) for VAT number, business register and INPS [L], then the e-commerce SCIA at the SUAP desk of the municipality; you may sell once you hold the receipt. A craftsman selling own goods from the workshop files no SCIA. Up to 85,000 EUR a year the flat-rate regime: no VAT on sales, none back on stock. Tick VIES in the opening form if you buy from EU suppliers; selling to consumers does not need it. Consumers in Italy: no invoice unless asked and no till receipt, but write each day's sales into the takings register. Count the fixed INPS fee for traders, a few thousand euro a year even without sales [L]"
+who = "sellers based in Italy"
+when = "before_order; flat rate at_threshold (85,000 EUR/year)"
+fine = "not sourced"
+facts = ["it.scia.online", "it.scia.start", "it.scia.artisan_exempt", "it.forfettario.limit", "it.vies.when", "it.receipt.online_exempt"]
+
+[[legal.IT]]
 duty = "Italian VAT on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -223,18 +249,18 @@ fine = "not sourced"
 facts = ["it.site.vat_number_home"]
 
 [[legal.IT]]
-duty = "SCIA start notice for online retail to the municipality (SUAP) [L]"
-who = "sellers based in Italy [L]"
-when = "before_order; trading may start on filing [L]"
-fine = "not sourced"
-facts = []
-
-[[legal.IT]]
 duty = "Join CONAI or run an own system; environmental label on packaging"
 who = "producers and importers of packaging"
 when = "before_order"
 fine = "15,500 to 46,500 EUR (no scheme); label fine 5,200 to 40,000 EUR per a private portal, not checked officially"
 facts = ["it.packaging.no_consortium.fine", "it.packaging.label.offence"]
+
+[[legal.GB]]
+duty = "Register the business and tell the tax office: sole trader, online with HMRC (Self Assessment), no fee named. Selling may start first: the duty comes when sales pass 1,000 GBP in a tax year, deadline 5 October after it. Below 90,000 GBP a year no VAT; see the VAT row. Income above 30,000 GBP: digital quarterly reports from April 2027, so keep the books in software from day one. Consumers need no invoice; send the order confirmation with the terms"
+who = "UK-based sellers"
+when = "register by 5 October after the tax year; VAT at_threshold (90,000 GBP/12 months)"
+fine = "late registration: penalty possible, amount not on the page"
+facts = ["uk.sole_trader.register_income", "uk.sole_trader.register_deadline", "uk.vat.registration_threshold", "uk.mtd_income_tax.2027", "uk.invoice.b2c"]
 
 [[legal.GB]]
 duty = "VAT: overseas seller registers from the first sale; on consignments up to 135 GBP the seller charges VAT at checkout; marketplaces do it for their own sales"
@@ -1762,6 +1788,7 @@ fine = "20% of CIF or NGN 2 million, whichever is higher; possible destruction"
 facts = ["ng.soncap.certificate", "ng.soncap.default"]
 
 # EU law that binds a shop selling into any EU country. `legal <country>` prints it after the country's own list; DE and PL carry their own full wording.
+
 [[legal.EU]]
 duty = "GPSR: an EU responsible person for each product; name, postal and electronic address, product image, type and warnings on the listing"
 who = "all consumer goods"
@@ -1842,6 +1869,13 @@ when = "before_order"
 facts = ["nl.dropship.liability"]
 
 [[legal.RO]]
+duty = "Register the business and tell the tax office: sole trade (PFA) at the trade register ONRC with an online retail code, free, about 3 working days, before regular sales; no extra licence for ordinary goods. No VAT up to 395,000 lei a year, unchanged in 2027: file by the day you pass it. Outside VAT or not, invoice every delivery and send it to e-Factura within 5 working days, private buyers too; use thirteen zeros where the buyer gives no personal number. Cash at the door: the courier issues the receipt, you need no till"
+who = "sellers based in Romania"
+when = "before_order; VAT at_threshold (395,000 RON/year)"
+fine = "e-Factura: 1,000 to 2,500 RON per invoice for a sole trade (accounting software's figure)"
+facts = ["ro.register.form", "ro.pfa.free", "ro.licence.none", "ro.vat.exempt_limit.2027", "ro.invoice.each_delivery", "ro.einvoice.b2c.deadline", "ro.einvoice.pfa", "ro.einvoice.no_cnp", "ro.cod.courier_receipt", "ro.till.not_needed"]
+
+[[legal.RO]]
 duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -1860,6 +1894,13 @@ when = "at the sale"
 facts = ["ro.sales.periods"]
 
 [[legal.GR]]
+duty = "Register the business and tell the tax office: sole proprietorship through gov.gr, free, one step for tax office and GEMI register, before the first transaction. Fill in the fields for website and e-commerce site, and change them when the domain changes. VAT exemption only up to 10,000 EUR a year. Each sale needs a retail receipt that reaches myDATA: settle with the accountant before launch whether by fiscal till or certified provider. Put the receipt into the parcel, then no digital delivery note is needed. Invoices to firms are electronic since 2026-11-02. Count social insurance and an accountant as fixed monthly cost [L]"
+who = "sellers based in Greece"
+when = "before_order; VAT at_threshold (10,000 EUR/year)"
+fine = "not sourced"
+facts = ["gr.register.before_sale", "gr.register.free", "gr.site.gemi", "gr.vat.exempt_limit", "gr.delivery_note.retail_exempt", "gr.einvoice.b2b.small.start", "gr.pos_link.distance_exempt", "gr.timologio.free"]
+
+[[legal.GR]]
 duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -1870,6 +1911,12 @@ duty = "Packaging register; a seller from another country needs a representative
 who = "sellers who send packaged goods to Greek homes"
 when = "before_order"
 facts = ["gr.packaging.representative"]
+
+[[legal.PT]]
+duty = "Register the business and tell the tax office: open the activity as empresário em nome individual in Portal das Finanças with the code for online retail, free, before the first sale. VAT exemption only up to 15,000 EUR a year. Invoice every sale at once, private buyers too (row on invoices below). First-time sole traders: ask for the relief from social security"
+who = "sellers based in Portugal"
+when = "before_order; VAT at_threshold (15,000 EUR/year)"
+facts = ["pt.activity.start", "pt.activity.free", "pt.vat.exempt_limit"]
 
 [[legal.PT]]
 duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
@@ -1902,6 +1949,12 @@ when = "at the sale"
 facts = ["pt.sales.days_max"]
 
 [[legal.BE]]
+duty = "Register the business and tell the tax office: sole trader at a business counter (guichet d'entreprises, ondernemingsloket), about 111.50 EUR, before the first sale [L]; let the counter activate the VAT number and join a social insurance fund, whose quarterly fee is due from the start [L]. VAT exemption up to 26,000 EUR in 2027: no VAT on sales, none back. A Belgian consumer needs no invoice; keep the daily takings book [L]. A sale to a consumer in another EU country needs an invoice unless you use OSS"
+who = "sellers based in Belgium"
+when = "before_order; VAT at_threshold (26,000 EUR/year)"
+facts = ["be.kbo.fee", "be.vat.exempt_limit.2027", "be.invoice.b2c"]
+
+[[legal.BE]]
 duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -1932,6 +1985,12 @@ when = "at the sale"
 facts = ["be.season.waiting_period", "be.season.winter_sales.2027", "be.season.summer_sales.2027"]
 
 [[legal.SE]]
+duty = "Register the business and tell the tax office: enskild firma on verksamt.se, F-tax and VAT, free. File six weeks before the first sale. The entry at Bolagsverket (1,800 SEK) only protects the name: skip it at the start. VAT is due above 120,000 SEK a year; foreign firms use the separate service. No cash register for distance sales; book every sale on its own and mail a receipt with the order"
+who = "sellers based in Sweden, foreign firms with a VAT duty there"
+when = "before_order; VAT at_threshold (120,000 SEK/year)"
+facts = ["se.register.free", "se.register.processing", "se.company_register.fee", "se.vat.exempt_limit", "se.till.distance_exempt", "se.records.each_sale"]
+
+[[legal.SE]]
 duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
@@ -1942,6 +2001,12 @@ duty = "Packaging: register, no exemption for micro sellers; yearly supervision 
 who = "all who send packaged goods"
 when = "before_order"
 facts = ["se.packaging.no_micro_exempt", "se.packaging.supervision_fee"]
+
+[[legal.CZ]]
+duty = "Register the business and tell the offices: free trade (volná živnost) at any trade office, 1,000 CZK, or 800 CZK online, before the first sale. No income tax registration for a person, but tell the health insurer within 8 days and social insurance by the 8th of the next month. Below 2,000,000 CZK a year no VAT; buying ads from Meta or Google in Ireland still makes you an identified person for VAT [L]. Send a proof of purchase with every order: it is a duty when the buyer asks"
+who = "sellers based in Czechia"
+when = "before_order; VAT at_threshold (2,000,000 CZK/year)"
+facts = ["cz.trade_licence.required", "cz.trade_licence.fee", "cz.register.income_tax_osvc", "cz.register.health_insurer_days", "cz.vat.register_limit", "cz.receipt.on_request"]
 
 [[legal.CZ]]
 duty = "VAT of the country on every sale there, through OSS once EU cross-border sales pass 10,000 EUR a year. The EU list below also applies, in the language of the buyer"
@@ -2848,12 +2913,6 @@ fine = "up to 50,000 BDT or one year of prison, or both, for missing pack data"
 facts = ["bd.label.origin", "bd.label.fine", "bd.product.bsti_toys", "bd.cosmetics.licence", "bd.import.duty.free_limit"]
 
 [[legal.RO]]
-duty = "Register a sole trade (PFA) or company (SRL) with an online retail code before regular sales; no extra licence for ordinary goods. VAT from 395,000 lei a year: file by the day you pass it"
-who = "sellers based in Romania"
-when = "before_order; VAT at_threshold (395,000 RON/year)"
-facts = ["ro.register.form", "ro.licence.none", "ro.vat.exempt_limit"]
-
-[[legal.RO]]
 duty = "Invoice every delivery and send invoices to private buyers through RO e-Factura. No fiscal till for a pure online shop; the courier gives the receipt for cash on delivery"
 who = "sellers taxable in Romania"
 when = "before_order"
@@ -2889,12 +2948,6 @@ fine = "GDPR fines"
 facts = ["ro.marketing.optin"]
 
 [[legal.GR]]
-duty = "Register the business (tax office and GEMI) before selling. VAT exemption only up to 10,000 EUR a year"
-who = "sellers based in Greece"
-when = "before_order; VAT at_threshold (10,000 EUR/year)"
-facts = ["gr.register.business", "gr.vat.exempt_limit"]
-
-[[legal.GR]]
 duty = "Greek texts on the site. Show company name, seat, VAT number, GEMI number, phone and e-mail, and the delivery deadline"
 who = "all"
 when = "before_site"
@@ -2921,12 +2974,6 @@ who = "all who send marketing"
 when = "before the first campaign"
 fine = "60,000 EUR in one case for five messages after an objection"
 facts = ["gr.marketing.optin"]
-
-[[legal.PT]]
-duty = "Declare the start of activity in Portal das Finanças before the first sale. VAT exemption only up to 15,000 EUR a year"
-who = "sellers based in Portugal"
-when = "before_order; VAT at_threshold (15,000 EUR/year)"
-facts = ["pt.activity.start", "pt.vat.exempt_limit"]
 
 [[legal.PT]]
 duty = "Join the electronic complaints book and put its link in a visible place on the site; answer each complaint within 15 working days"
@@ -2957,12 +3004,6 @@ fine = "serious economic offence"
 facts = ["pt.sales.notice_days", "pt.discount.fine_class"]
 
 [[legal.BE]]
-duty = "Get the enterprise number at a business counter (KBO/BCE) before selling [L]. VAT exemption up to 26,000 EUR in 2027"
-who = "sellers based in Belgium"
-when = "before_order; VAT at_threshold (26,000 EUR/year)"
-facts = ["be.vat.exempt_limit.2027"]
-
-[[legal.BE]]
 duty = "Show name, address, two ways of contact and the enterprise number on the site and on every selling social page. Then check the withdrawal text, the guarantee text and the unit prices: 96% of checked shops failed"
 who = "all"
 when = "before_site"
@@ -2988,12 +3029,6 @@ who = "all who pay creators"
 when = "before the first creator post"
 fine = "80,000 EUR threatens creators without an address; the brand is liable too"
 facts = ["be.creator.liability", "be.creator.fine.address"]
-
-[[legal.SE]]
-duty = "Register the firm, F-tax and VAT; VAT is due above 120,000 SEK a year, foreign firms use the separate service. Book every sale on its own"
-who = "sellers based in Sweden, foreign firms with a VAT duty there"
-when = "before_order; VAT at_threshold (120,000 SEK/year)"
-facts = ["se.vat.exempt_limit", "se.records.each_sale"]
 
 [[legal.SE]]
 duty = "Checkout: card, Swish or bank transfer above invoice and instalments, and no credit option ticked in advance. Set this order in Klarna or your gateway"
@@ -3023,12 +3058,6 @@ fine = "injunction with penalty"
 facts = ["se.creator.both_liable"]
 
 [[legal.CZ]]
-duty = "Trade licence before the first sale: notify at any trade office, 1,000 CZK, or 800 CZK online. VAT above 2,000,000 CZK a year"
-who = "sellers based in Czechia"
-when = "before_order; VAT at_threshold (2,000,000 CZK/year)"
-facts = ["cz.trade_licence.required", "cz.trade_licence.fee", "cz.vat.register_limit"]
-
-[[legal.CZ]]
 duty = "Withdrawal button: law from 1 January 2027. Text button 'zde odstoupit od smlouvy' on every page of the account or footer, second button 'potvrdit odstoupení od smlouvy', automatic receipt"
 who = "all sales to consumers over the internet"
 when = "2027-01-01, before_order"
@@ -3055,3 +3084,810 @@ who = "all who send marketing"
 when = "before the first campaign"
 fine = "up to 10 million CZK"
 facts = ["cz.marketing.fine.max"]
+
+[[legal.AT]]
+duty = "Register the business and tell the tax office: Gewerbeanmeldung for the free trade of retail (Handelsgewerbe [L]) on USP or GISA, no fee; you may sell from that day. Then ask the tax office for a tax number within a month [L] and register with the social insurance SVS [L]. Up to 55,000 EUR gross a year no VAT on sales and none back; write the reason for the missing VAT on the invoice [L]. Online payments need no cash register; for cash give a receipt"
+who = "sellers based in Austria"
+when = "before_order; VAT at_threshold (55,000 EUR/year gross)"
+facts = ["at.register.free", "at.register.start", "at.vat.exempt_limit", "at.till.online_exempt"]
+
+[[legal.AT]]
+duty = "VAT 20% on every sale to Austria, through OSS once EU cross-border sales pass 10,000 EUR a year. The parcel tax of 2 EUR does not touch a shop below 100 million EUR"
+who = "sellers abroad"
+when = "before_order"
+facts = ["eu.vat.oss_threshold", "at.vat.standard", "at.parcel_tax.rate", "at.parcel_tax.threshold"]
+
+[[legal.AT]]
+duty = "Packaging: contract with a collection system before the first parcel, from the first kilo. Under 1,500 kg a year ask for the flat yearly fee. From abroad: appoint a representative with a notarised mandate, or have an answer in writing from a collection system that the EU pause frees you"
+who = "all who send packaged goods to Austrian homes"
+when = "before_order"
+fine = "450 to 8,400 EUR a case, serious ones up to 41,200 EUR (shipping software's figure)"
+facts = ["at.packaging.no_small_exempt", "at.packaging.flat_fee_limit", "at.packaging.representative", "eu.packaging.authorised_rep.suspension"]
+
+[[legal.AT]]
+duty = "Imprint page linked from every page: name, address, e-mail and a second quick contact, VAT number if held, chamber membership, trade authority, trade rules with a link to ris.bka.gv.at"
+who = "all; chamber and authority only for sellers based in Austria [L]"
+when = "before_site"
+fine = "up to 20,000 EUR"
+facts = ["at.site.imprint_email", "at.site.imprint.fine"]
+
+[[legal.AT]]
+duty = "Withdrawal button 'Vertrag widerrufen', then 'Widerruf bestätigen', with an automatic receipt. The German button of a shared shop does for both countries"
+who = "all sales to consumers"
+when = "since 2026-10-01, before_order"
+fine = "not sourced"
+facts = ["at.withdrawal_button.start", "at.withdrawal_button.label", "eu.consumer.withdrawal_button"]
+
+[[legal.AT]]
+duty = "German shop text. Order button 'zahlungspflichtig bestellen' [L]. Discounts: export the price history before each sale and keep it, the authority may ask for it"
+who = "all"
+when = "before_site"
+fine = "price marking: up to 2,500 EUR a breach, 10,000 EUR for several"
+facts = ["at.price.fine.max"]
+
+[[legal.AT]]
+duty = "Marketing e-mail and SMS only after an opt-in. Own customers may get similar own products with a way out in each message, after a check against the ECG list. No sales calls or faxes without consent"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "up to 50,000 EUR, calls up to 100,000 EUR"
+facts = ["at.marketing.optin", "at.marketing.fine.max"]
+
+[[legal.AT]]
+duty = "Electrical goods and batteries: maker or importer registers in the EDM system before the first sale; from abroad through a representative. Reseller: ask the supplier for proof first"
+who = "sellers of electrical goods or batteries"
+when = "before_order"
+fine = "not sourced"
+facts = ["at.weee.foreign_rep"]
+
+[[legal.IE]]
+duty = "Register the business and tell the tax office: sole trader, register for income tax with Revenue online, free [L]. A shop name other than your own surname goes to the Companies Registration Office within one month, 20 EUR online; show owner and business name in mails and on the site. Up to 85,000 EUR of goods a year no VAT; buying more than 41,000 EUR of stock from other EU states ends that. Meta and Google ads bought in the course of business can bring a VAT duty for services from abroad [L]: ask before the first campaign. Send a receipt with each order [L]"
+who = "sellers based in Ireland"
+when = "before_order; business name within one month; VAT at_threshold (85,000 EUR/year of goods)"
+fine = "not sourced"
+facts = ["ie.name.register", "ie.name.deadline", "ie.name.fee", "ie.vat.exempt_limit"]
+
+[[legal.IE]]
+duty = "VAT 23% on every sale to Ireland, through OSS once EU cross-border sales pass 10,000 EUR a year. A UK shop has no small limit: register, or use IOSS for parcels up to 150 EUR"
+who = "sellers abroad"
+when = "before_order"
+facts = ["eu.vat.oss_threshold", "ie.vat.standard", "ie.vat.exempt_limit"]
+
+[[legal.IE]]
+duty = "Faulty goods: within 30 days the buyer may take the money back at once, then repair or replacement, for up to 6 years. In the first year you prove the item was fine. Write this into the returns page and plan 1 to 2% of sales for it [L]"
+who = "all sales to consumers"
+when = "every sale"
+facts = ["ie.goods.reject_days", "ie.goods.remedy_years"]
+
+[[legal.IE]]
+duty = "Checkout and terms in plain English: button 'Order with obligation to pay', full price with VAT, name, address, phone and delivery details before it. Withdrawal function 'withdraw from contract here' [L: Irish text not read], confirm step, automatic receipt"
+who = "all sales to consumers"
+when = "before_order"
+fine = "not sourced"
+facts = ["ie.order_button.wording", "eu.consumer.withdrawal_button"]
+
+[[legal.IE]]
+duty = "Discounts: former price is the lowest of the last 30 days; no recommended price that looks like a former price. The regulator took large stores to court over it"
+who = "all"
+when = "at the sale"
+fine = "court case; one store paid 1,000 EUR plus costs"
+facts = ["ie.discount.enforced", "eu.pricing.discount_30_days"]
+
+[[legal.IE]]
+duty = "Marketing mail and SMS: opt-in, or own customers when the first message goes out within 12 months of the sale. Start the welcome mail at once and drop addresses that were silent longer"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "5,000 EUR a message on summary conviction, up to 250,000 EUR for a company"
+facts = ["ie.marketing.existing_customers", "ie.marketing.fine"]
+
+[[legal.IE]]
+duty = "Packaging: weigh what you send. The paid Repak membership starts above both 1 million EUR turnover and 10 tonnes; below that keep the calculation and read the rule again. A firm without an Irish seat: representative, unless it is an EU firm under one tonne"
+who = "all who send packaged goods; sellers from outside the EU need the representative"
+when = "before_order"
+fine = "not sourced"
+facts = ["ie.packaging.threshold", "ie.packaging.representative", "eu.packaging.authorised_rep.suspension"]
+
+[[legal.IE]]
+duty = "Electrical goods and batteries: register with the Irish WEEE register before the first sale and show the number at checkout [L]"
+who = "sellers of electrical goods or batteries"
+when = "before_order"
+fine = "not sourced"
+facts = []
+
+[[legal.DK]]
+duty = "Register the business and tell the tax office: enkeltmandsvirksomhed on virk.dk with MitID, no fee found, at least 8 days before the first sale; you get the CVR number. Below 50,000 DKK a year VAT is not owed, but a shop that works passes that in weeks: register for VAT at once and take the VAT on stock and ads back. Send each buyer an order mail with price and VAT and book it in digital software [L]"
+who = "sellers based in Denmark"
+when = "before_order, 8 days ahead; VAT at_threshold (50,000 DKK/year)"
+fine = "not sourced"
+facts = ["dk.register.days_before", "dk.vat.exempt_limit"]
+
+[[legal.DK]]
+duty = "VAT 25% on every sale to Denmark, through OSS once EU cross-border sales pass 10,000 EUR a year"
+who = "sellers abroad"
+when = "before_order"
+facts = ["eu.vat.oss_threshold", "dk.vat.standard"]
+
+[[legal.DK]]
+duty = "Take the money when the parcel leaves, not at the order: set the gateway to authorise first and capture at fulfilment (Shopify: Payment capture, when the order is fulfilled [L]). A dropship order with a long lead time can lose the authorisation before it ships: ship within 7 days or do not sell it there [L]. Earlier payment only for goods made to order and clearly agreed"
+who = "all shops that sell to Danish consumers"
+when = "before_order"
+fine = "not sourced; breach of good marketing practice"
+facts = ["dk.charge.at_dispatch", "dk.charge.ombudsman"]
+
+[[legal.DK]]
+duty = "Danish terms, product information and mails when you advertise in Danish. On the site: name, physical address, e-mail, CVR number [L]. In the terms: your complaint steps with an e-mail address and the complaint body (Nævnenes Hus, Forbrugerklagenævnet)"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["dk.language.danish", "dk.site.identity", "dk.terms.complaint_body"]
+
+[[legal.DK]]
+duty = "Order button 'ordre med betalingsforpligtelse' or as clear. Notice on 14 days before the order, and say there that the buyer pays the way back, else you pay. Button 'Fortryd aftale' with a confirm step and a receipt"
+who = "all sales to consumers"
+when = "since 2026-06-19 (button), before_order"
+fine = "wrong button: buyer not bound; missing notice: 20,000 DKK in one case, up to 4% of turnover"
+facts = ["dk.order_button.wording", "dk.return.who_pays", "dk.withdrawal_button.label", "eu.consumer.withdrawal_button", "dk.withdrawal.not_told.fine"]
+
+[[legal.DK]]
+duty = "Marketing mail and SMS only with consent you can prove (date, text, source). Own customers only if they were told at the sale and could say no. One wrong mail is enough for a fine"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "20,000 DKK for 1 to 30 messages, more above"
+facts = ["dk.spam.fine"]
+
+[[legal.DK]]
+duty = "Packaging: enter the producer register 14 days before the first parcel, join a collective scheme for single-use packaging, report by 1 June. Under 8 tonnes the report is simpler, not gone. From abroad: representative, unless an EU firm under one tonne"
+who = "all who send packaged goods to Danish homes"
+when = "before_order"
+fine = "not sourced"
+facts = ["dk.packaging.register_days", "dk.packaging.small_simplified", "dk.packaging.representative", "eu.packaging.authorised_rep.suspension"]
+
+[[legal.HU]]
+duty = "Register the business and tell the tax office: egyéni vállalkozó online at NAV, free; you may sell from the day of the entry. Before selling also notify the clerk (jegyző) of your town that you trade by mail order. For 2027 no VAT up to 22,000,000 HUF a year: tick it at the start [L]. Connect a Hungarian invoicing program to the shop, send an invoice for every order, cash at the door included, and let it report to NAV by itself; then the separate receipt report since 2026-09-01 does not arise [L]"
+who = "sellers based in Hungary"
+when = "before_order; VAT at_threshold (22,000,000 HUF/year)"
+fine = "mail order without the notice: trade stopped for up to 90 days"
+facts = ["hu.register.free", "hu.register.start", "hu.register.notary", "hu.vat.exempt_limit.2027", "hu.invoice.online_report", "hu.receipt.enough_limit", "hu.receipt.report.start"]
+
+[[legal.HU]]
+duty = "VAT 27% on every sale to Hungary, through OSS once EU cross-border sales pass 10,000 EUR a year. Price it in: of 100 HUF only 78.7 are yours"
+who = "sellers abroad"
+when = "before_order"
+facts = ["eu.vat.oss_threshold", "hu.vat.standard"]
+
+[[legal.HU]]
+duty = "Mandatory guarantee on listed durable goods: 2 years from 10,000 HUF, 3 years above 250,000 HUF, with a guarantee card above 100,000 HUF. Check each product against the list of 38 groups; appliances, tools, phones, bicycles, furniture, sports gear, electric toys, watches and jewellery are on it. The shop repairs or pays, so ask the supplier for the same period first"
+who = "all who sell such goods to Hungarian consumers"
+when = "before_order"
+fine = "not sourced; same band as other e-commerce breaches [L]"
+facts = ["hu.guarantee.list", "hu.guarantee.mid", "hu.guarantee.high", "hu.guarantee.card_limit"]
+
+[[legal.HU]]
+duty = "Hungarian manual and label with every product, printed and in the parcel. No Hungarian text from the supplier: do not list the product"
+who = "all goods except food"
+when = "before_order"
+fine = "warning first; repeat from 400,000 HUF, guide amount 2.2 million HUF"
+facts = ["hu.manual.hungarian"]
+
+[[legal.HU]]
+duty = "Site in Hungarian: seller data, hosting provider with address [L], arbitration board (békéltető testület) of your county with contact, model form for withdrawal, and a withdrawal function whose label names the withdrawal ('Mégsem' or 'Visszaküldés' does not do). The authority checks shops for it"
+who = "all"
+when = "since 2026-06-19 (withdrawal), before_site"
+fine = "warning first; repeat from 400,000 HUF, guide amount 2.2 million HUF"
+facts = ["hu.site.arbitration", "hu.withdrawal_button.start", "hu.fine.repeat.min"]
+
+[[legal.HU]]
+duty = "Answer written complaints in writing within 30 days and keep them 3 years. When you refuse, name the arbitration board and the authority with address"
+who = "all"
+when = "from the first order"
+fine = "same band as above [L]"
+facts = ["hu.complaint.days"]
+
+[[legal.HU]]
+duty = "Packaging: register with MOHU and pay per kilo from the first parcel. A foreign shop only through a representative with a Hungarian tax number"
+who = "all who send packaged goods to Hungary"
+when = "before_order"
+fine = "not sourced"
+facts = ["hu.packaging.registration", "hu.packaging.representative"]
+
+[[legal.HU]]
+duty = "Marketing mail and SMS only after an opt-in, own customers too. Mark the mail as advertising, name yourself, visible way out"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "not sourced"
+facts = ["hu.marketing.optin"]
+
+[[legal.BG]]
+duty = "Register the business and tell the tax office: sole trader (ET) in the commercial register, 7.67 EUR online, entered by the next working day, before the first sale; the entry gives the tax number, then register for social insurance [L]. From 2027 no VAT up to 60,000 EUR a year (51,130 before). Decide the payment methods before launch, they decide the paperwork: bank transfer and courier cash paid out as postal money transfer (пощенски паричен превод) need no fiscal receipt; cards need a fiscal receipt or the electronic document of a card-only shop, and then the shop is declared to NRA with annex 33 before the first sale"
+who = "sellers based in Bulgaria"
+when = "before_order; VAT at_threshold (60,000 EUR/year)"
+fine = "not sourced"
+facts = ["bg.register.et.fee", "bg.vat.exempt_limit.2027", "bg.shop.no_fiscal_payments", "bg.shop.card_only", "bg.shop.declare_nra"]
+
+[[legal.BG]]
+duty = "VAT 20% on every sale to Bulgaria, through OSS once EU cross-border sales pass 10,000 EUR a year. Prices in euro"
+who = "sellers abroad"
+when = "before_order"
+facts = ["eu.vat.oss_threshold", "bg.vat.standard", "bg.currency.euro"]
+
+[[legal.BG]]
+duty = "Bulgarian label on every product and Bulgarian shop text and manual [L: manual]. Imported goods: stick the label on before the parcel leaves"
+who = "all goods"
+when = "before_order"
+fine = "not sourced"
+facts = ["bg.language.labels"]
+
+[[legal.BG]]
+duty = "Site: name, seat, contact, register entry, and whether prices hold tax and delivery. Order button 'поръчка със задължение за плащане'"
+who = "all"
+when = "before_site"
+fine = "wrong button: buyer not bound; missing data 500 to 2,500 leva (about 256 to 1,278 EUR) for firms"
+facts = ["bg.site.identity", "bg.order_button.wording"]
+
+[[legal.BG]]
+duty = "Withdrawal button 'откажете се от договора тук', then 'потвърждавам отказа', with an automatic receipt"
+who = "all sales to consumers"
+when = "since 2026-09-24, before_order"
+fine = "200 to 1,500 or 700 to 3,000 EUR"
+facts = ["bg.withdrawal_button.label", "bg.withdrawal_button.fine.max", "eu.consumer.withdrawal_button"]
+
+[[legal.BG]]
+duty = "Discounts: former price is the lowest of at least the last 30 days. Write it next to the new price in euro"
+who = "all"
+when = "at the sale"
+fine = "not sourced"
+facts = ["bg.discount.prior_price"]
+
+[[legal.BG]]
+duty = "Marketing mail and SMS to consumers only with prior consent. Firms: check the register of addresses that refuse [L]"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "firms 500 to 2,000 leva (about 256 to 1,023 EUR), double on repeat"
+facts = ["bg.marketing.optin"]
+
+[[legal.BG]]
+duty = "Packaging: register in NISO and sign with a collection organisation, which costs less than the state fee [L]. EU firms under one tonne need no representative"
+who = "all who send packaged goods to Bulgaria"
+when = "before_order"
+fine = "not sourced"
+facts = ["bg.packaging.registration", "eu.packaging.authorised_rep.suspension"]
+
+[[legal.SG]]
+duty = "Register the business: sole proprietorship with ACRA on Bizfile, 15 SGD for the name and 100 SGD for the entry, before the start. Only somebody trading under the full own name is free of it. Foreigners go through a corporate service provider and need a resident; selling from abroad needs no local firm. GST only above 1,000,000 SGD a year, then apply by 30 January. No GST line on receipts before that [L]. Send a numbered receipt with each order and keep records 5 years; profit goes into the yearly income tax return [L]"
+who = "sellers based in Singapore"
+when = "before_site; GST at_threshold (1,000,000 SGD/year)"
+fine = "offence, amount not sourced"
+facts = ["sg.register.fee", "sg.register.before_start", "sg.register.own_name_exempt", "sg.register.foreigners", "sg.gst.local_limit", "sg.records.years"]
+
+[[legal.SG]]
+duty = "GST 9% for sellers abroad: only above 1,000,000 SGD worldwide and 100,000 SGD of sales to Singapore consumers together. Below: ship parcels up to 400 SGD by air or post, nothing is charged at the border; above 400 SGD tell the buyer that import GST comes on top"
+who = "sellers abroad"
+when = "at_threshold"
+fine = "not sourced"
+facts = ["sg.gst.standard", "sg.gst.ovr.global", "sg.gst.ovr.local", "sg.import.lvg_limit"]
+
+[[legal.SG]]
+duty = "Price: every charge nobody can avoid sits in the first price shown. Add-ons unticked. A sale has a real end date and a former price you really charged: keep a price log"
+who = "all"
+when = "before_site"
+fine = "undertaking or court order; no fixed fine found"
+facts = ["sg.price.headline_total", "sg.price.discount_period"]
+
+[[legal.SG]]
+duty = "Take visitor counters, countdowns without effect and 'almost sold out' badges off the shop. The watchdog caught three online retailers in May 2026, one of them selling from abroad"
+who = "all"
+when = "before_site"
+fine = "undertakings and public naming"
+facts = ["sg.dark_patterns.case.2026"]
+
+[[legal.SG]]
+duty = "Returns: no legal right to change one's mind, so write your own term and keep it. Faulty goods: a defect within 6 months counts as there at the sale; repair or replace at your cost, postage too, else price cut or refund. Delete 'no refunds' lines"
+who = "all sellers to consumers"
+when = "before_site"
+fine = "claims at the Small Claims Tribunals [L]"
+facts = ["sg.consumer.withdrawal", "sg.lemon.months", "sg.lemon.cost", "sg.lemon.no_contracting_out"]
+
+[[legal.SG]]
+duty = "Show who you are: business name, UEN [L], address or contact, delivery time, refund rules, before the payment step. TR 76 is a guideline: use it as the checklist against the suspicion of a scam"
+who = "all"
+when = "before_site"
+fine = "none, guideline"
+facts = ["sg.ecom.tr76"]
+
+[[legal.SG]]
+duty = "Electrical and gas goods: check the 33 controlled groups first. On the list: no listing and no test ad before the product has its registration and the SAFETY Mark"
+who = "sellers and advertisers of such goods"
+when = "before the first ad"
+fine = "up to 10,000 SGD or two years in prison for each offence"
+facts = ["sg.safety_mark.categories", "sg.safety_mark.fine.max", "sg.safety_mark.advertising"]
+
+[[legal.SG]]
+duty = "Cosmetics: notified with HSA before sale through a local company, 13 or 28 SGD a product. Supplements and medicines: read the HSA import rules or leave them out [L]"
+who = "sellers of cosmetics and health goods"
+when = "before_order"
+fine = "not sourced"
+facts = ["sg.cosmetics.fee"]
+
+[[legal.SG]]
+duty = "Privacy: name a data protection officer (yourself is fine [L]) with a public contact, say what you use data for, get consent. A serious breach goes to the regulator within 3 days of your assessment"
+who = "all"
+when = "before_site"
+fine = "up to 1,000,000 SGD, or 10% of local turnover if more"
+facts = ["sg.privacy.dpo", "sg.privacy.fine.max"]
+
+[[legal.SG]]
+duty = "Marketing: SMS, WhatsApp and calls to Singapore numbers only with clear consent, or after a check of the Do Not Call register not older than 21 days. E-mail: working unsubscribe, done within 10 business days"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "calls and messages: up to 1,000,000 SGD"
+facts = ["sg.dnc.check_days", "sg.spam.stop_days"]
+
+[[legal.SG]]
+duty = "Creators mark paid posts and reviews clearly; no reviews that pretend to be neutral"
+who = "brands that pay or gift creators"
+when = "before the first creator post"
+fine = "self-regulation, no fine found"
+facts = ["sg.creator.disclosure"]
+
+[[legal.SG]]
+duty = "Packaging: nothing to file below 10 million SGD turnover a year"
+who = "all"
+when = "at_threshold (10,000,000 SGD/year)"
+facts = ["sg.packaging.reporting_threshold"]
+
+
+# Entries for data/legal.toml: PE, AR, LK, GH, NZ, JP. [L] = know-how with no fact behind it.
+
+[[legal.PE]]
+duty = "Get the tax number RUC (free, with the national ID) and pick the tax regime before the first sale; write the RUC on the site, in each social profile and in every offer"
+who = "everyone who sells online, sellers on social networks included; a seller abroad asks an adviser about the VAT on parcels [L]"
+when = "before_site"
+fine = "undeclared sales bring back taxes with fines and interest; amount not sourced"
+facts = ["pe.ruc.free", "pe.law.ruc_in_offers"]
+
+[[legal.PE]]
+duty = "Put a virtual complaints book (Libro de Reclamaciones) on the site: link in the footer, at checkout and in the social profiles. The consumer agency has a free one. Send the buyer the copy at once and answer each entry within 15 working days"
+who = "all shops; a seller abroad who targets Peru keeps at least a working complaints e-mail address"
+when = "before_site"
+fine = "micro and small firms about 1 to 2.5 tax units (PEN 5,500 each in 2026) for having no book"
+facts = ["pe.complaints_book.online", "pe.complaints_book.days", "pe.law.ecommerce.complaints", "pe.complaints.foreign_email", "pe.complaints_book.fine.small", "pe.tax_unit.2026"]
+
+[[legal.PE]]
+duty = "Show one full price in soles with IGV, commissions and charges, and the shipping cost before the last click [L]. Each promotion shows start and end date, the smallest number of units and its limits; honour the advertised price"
+who = "all"
+when = "before_site"
+fine = "up to 450 tax units (about PEN 2.48 million at the 2026 unit); less for small firms"
+facts = ["pe.price.total", "pe.vat.standard", "pe.promo.law", "pe.promo.dates", "pe.promo.stock"]
+
+[[legal.PE]]
+duty = "Write your own return policy, for the law gives no right to return for a change of mind; but take back faulty goods: repair, replace or refund, with the freight on you. Say plainly when goods are used, repaired or have a flaw. State delivery days and keep them [L]"
+who = "all B2C"
+when = "before_order"
+fine = "up to 450 tax units"
+facts = ["pe.consumer.no_withdrawal", "pe.product.defect_notice", "pe.consumer.fine.max_uit"]
+
+[[legal.PE]]
+duty = "Issue an electronic boleta for each sale (or a factura to a business), through the tax office's own free tool [L]; add 18% IGV if your regime charges it"
+who = "sellers based in Peru"
+when = "before_order"
+fine = "not sourced"
+facts = ["pe.vat.standard", "pe.law.ruc_in_offers", "pe.ruc.free"]
+
+[[legal.PE]]
+duty = "Register the customer database with the national data protection register, publish a privacy policy and ask for consent in a box of its own"
+who = "all who keep customer data, sellers abroad who target Peru included"
+when = "before_order"
+fine = "in tax units, amount not sourced"
+facts = ["pe.data.register", "pe.data.foreign"]
+
+[[legal.PE]]
+duty = "Send marketing calls, texts and WhatsApp only after a clear yes, and store the proof. If the first contact brings no yes, do not write again"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "counts as a serious breach; amount not sourced"
+facts = ["pe.marketing.ban", "pe.data.first_contact"]
+
+[[legal.PE]]
+duty = "Before you buy stock: cosmetics need the health notification NSO for each product, toys a DIGESA permit, phones and radio goods the ministry's homologation, food a DIGESA check, vitamins DIGEMID. Without your own papers buy from a Peruvian importer and keep a copy of the paper"
+who = "importers and dealers of these goods"
+when = "before the goods ship"
+fine = "goods can be seized"
+facts = ["pe.cosmetics.nso", "pe.cosmetics.personal_units", "pe.toys.digesa", "pe.phones.mtc", "pe.food.digesa"]
+
+[[legal.PE]]
+duty = "Give the product details and the label in Spanish, with the importer's name, address and RUC [L for goods other than toys]"
+who = "all; importers for the label"
+when = "before_site"
+fine = "up to 450 tax units"
+facts = ["pe.info.spanish", "pe.toys.digesa"]
+
+[[legal.PE]]
+duty = "Put the word publicidad or anuncio contratado on every post you pay for with money or goods, and write that into the creator's brief. Post no made-up reviews [L]"
+who = "all who pay creators"
+when = "before the first creator post"
+fine = "one tax unit for each hidden story in a known case; companies are pursued too"
+facts = ["pe.creators.words", "pe.creators.fine_case", "pe.tax_unit.2026"]
+
+[[legal.PE]]
+duty = "Parcels straight from abroad: free of duty and IGV up to 200 USD each, 4% duty plus IGV above. Put both in the price, and watch the plan to cut the limit"
+who = "sellers who ship from abroad"
+when = "before_order, in the price"
+fine = "no fine; a wrong price eats the margin"
+facts = ["pe.import.parcel.free_limit", "pe.import.parcel.duty_over200", "pe.import.parcel.change_plan"]
+
+[[legal.AR]]
+duty = "Register with the tax office ARCA as monotributo (small) or responsable inscripto and put the tax QR code (form 960) on the site; register for the provincial turnover tax as well [L]"
+who = "sellers based in Argentina; the rules for a seller abroad were not found"
+when = "before_site"
+fine = "not sourced"
+facts = ["ar.law.seller_registration", "ar.tax.monotributo.cap"]
+
+[[legal.AR]]
+duty = "Put a link named BOTON DE ARREPENTIMIENTO in plain sight on the first page. It works without an account; ask only for order number and e-mail. Send the buyer a case number within 24 hours, by the same channel"
+who = "every online shop that sells to consumers"
+when = "before_site"
+fine = "0.5 to 2,100 basic household baskets, so from about ARS 850,000"
+facts = ["ar.consumer.withdrawal_button", "ar.withdrawal_button.place", "ar.withdrawal_button.no_login", "ar.withdrawal_button.code_hours", "ar.withdrawal_button.identity", "ar.consumer.fine.max_baskets", "ar.basket.family4"]
+
+[[legal.AR]]
+duty = "Take back online purchases for 10 calendar days from delivery and pay the return yourself; say so in the terms and in the order mail, and plan the return freight in the price"
+who = "all distance sales; perishable, custom and used-up goods are out"
+when = "before_order"
+fine = "0.5 to 2,100 baskets"
+facts = ["ar.consumer.withdrawal_law", "ar.consumer.withdrawal_days", "ar.consumer.return_cost"]
+
+[[legal.AR]]
+duty = "Show one final price in pesos. Beside it, in smaller print, the line PRECIO SIN IMPUESTOS NACIONALES. For instalments show number, amount and the yearly total cost"
+who = "all; a monotributo seller asks an accountant how to fill the second line"
+when = "before_site"
+fine = "consumer law fines; tax law fines for the second line"
+facts = ["ar.price.total", "ar.price.net_label", "ar.vat.standard", "ar.consumer.fine.max_baskets"]
+
+[[legal.AR]]
+duty = "Ads with an offer link to a page with its terms, dates and stock [L]. A giveaway shows Sin obligación de compra on the picture itself. Mark paid creator posts as publicidad [L]; no invented reviews or old prices [L]"
+who = "all who advertise, creators included"
+when = "before the first advert"
+fine = "trade fairness decree and consumer law"
+facts = ["ar.ads.information", "ar.consumer.fine.max_baskets"]
+
+[[legal.AR]]
+duty = "Answer for faulty goods for 6 months (used goods 3): name the way to claim in the order mail. Agree the same term with your supplier. Deliver by the day you wrote; if you miss it the buyer may cancel [L]"
+who = "all sellers, dropshippers included"
+when = "before_order"
+fine = "0.5 to 2,100 baskets; half off if paid within 10 working days"
+facts = ["ar.consumer.warranty_months", "ar.consumer.fine.max_baskets", "ar.consumer.fine.discount"]
+
+[[legal.AR]]
+duty = "Issue an electronic invoice for each sale through ARCA: type C as monotributo, type B to a consumer as responsable inscripto [L], and send it with the order mail"
+who = "sellers based in Argentina"
+when = "before_order"
+fine = "closure or a fine by the tax office [L]"
+facts = ["ar.invoice.monotributo", "ar.vat.standard"]
+
+[[legal.AR]]
+duty = "Register the customer database with the data agency and publish a privacy notice. Each marketing mail tells how to get off the list and quotes article 27 item 3 of Law 25326; a mail nobody asked for carries the word publicidad in its subject line"
+who = "all who keep customer data; also firms abroad with data of people in Argentina"
+when = "before_order; marketing before the first campaign"
+fine = "up to ARS 100,000 for one breach in the law"
+facts = ["ar.data.register", "ar.marketing.optout", "ar.data.fine.max"]
+
+[[legal.AR]]
+duty = "Before you buy stock ask the importer for the paper: sworn declaration and QR mark for toys, declaration of conformity for electrical goods, ANMAT notification for cosmetics, and the food registrations for supplements [L]. Keep a copy. No paper, no listing"
+who = "all dealers of these goods; own import needs an authorised firm"
+when = "before the goods ship"
+fine = "listings are taken down and sale is banned"
+facts = ["ar.toys.declaration", "ar.product.conformity_mark", "ar.electrical.seller_copy", "ar.cosmetics.anmat", "ar.cosmetics.online_ban"]
+
+[[legal.AR]]
+duty = "China parcels go to the buyer's own name and allowance: five a year, 400 USD free of duty, VAT always. Never bring in stock for resale that way; buy it from a local importer or import it as a business"
+who = "sellers who ship from abroad"
+when = "before_order"
+fine = "goods held or taxed in full [L]"
+facts = ["ar.import.parcel.personal_only", "ar.import.parcel.free_limit", "ar.import.parcel.count", "ar.import.parcel.units_max"]
+
+[[legal.LK]]
+duty = "Register the business name within 14 days of the start and get a tax number [L]. Keep the certificate: gateways and couriers ask for it [L]. Look each quarter whether the planned register of online sellers is in force"
+who = "everyone who trades under a business name; a foreigner needs a local owner or 5 million USD for retail"
+when = "before_site"
+fine = "up to LKR 100 for each day"
+facts = ["lk.business_name.days", "lk.business_name.fine_day", "lk.law.online_registration.plan", "lk.law.foreign_retail_capital"]
+
+[[legal.LK]]
+duty = "Show before the sale: who you are and a contact that works, all charges, delivery terms and fees, return, exchange, refund and warranty terms. Let the buyer check a summary before confirming, and send a record they can keep"
+who = "all online sellers, page sellers and marketplace sellers included"
+when = "before_site"
+fine = "first offence up to LKR 10,000 or six months of prison for a person, LKR 100,000 for a company"
+facts = ["lk.law.online_seller.disclosure", "lk.order.record", "lk.receipt"]
+
+[[legal.LK]]
+duty = "Charge exactly the price you post, with all extra charges beside it. A discount states its terms and length [L]; no made-up old price"
+who = "all"
+when = "before_site"
+fine = "as above, double on repeat"
+facts = ["lk.price.posted", "lk.consumer.misleading", "lk.consumer.fine.person.max", "lk.consumer.fine.company.max"]
+
+[[legal.LK]]
+duty = "Write a return policy and let the buyer cancel a confirmed order where that is practicable, best until it is handed to the courier [L]. Deliver without needless delay: name the days on the page [L]. A prepayment has no cap in what was read; refund at once if you cannot ship [L]"
+who = "all"
+when = "before_order"
+fine = "as above"
+facts = ["lk.law.online_seller.disclosure", "lk.receipt"]
+
+[[legal.LK]]
+duty = "VAT: register at 36 million LKR of sales a year; below it add none. Give a receipt with date, goods, quantity and price whenever the buyer asks, best with every parcel"
+who = "sellers based in Sri Lanka"
+when = "at_threshold (36,000,000 LKR/year); receipts before_order"
+fine = "not sourced for VAT"
+facts = ["lk.vat.threshold", "lk.vat.standard", "lk.receipt"]
+
+[[legal.LK]]
+duty = "Data: publish a privacy statement and show it where you collect data, take only what the order needs, keep it safe, and write down why you hold it. The core of the data act starts on 1 January 2027"
+who = "all who keep customer data"
+when = "before_site; the act from 2027-01-01"
+fine = "no fines under the act yet; orders and compensation are possible"
+facts = ["lk.privacy.statement", "lk.data.act.start", "lk.data.fines_later"]
+
+[[legal.LK]]
+duty = "Marketing mails and messages only to buyers who chose them, with a way out in each"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "first offence up to LKR 10,000 for a person, LKR 100,000 for a company"
+facts = ["lk.marketing.choice"]
+
+[[legal.LK]]
+duty = "Post no false ratings, do not hide bad reviews, and say when a review or a creator's post was paid or rewarded"
+who = "all, creators included"
+when = "before the first review or post"
+fine = "as above"
+facts = ["lk.reviews.no_fake", "lk.consumer.misleading", "lk.consumer.fine.company.max"]
+
+[[legal.LK]]
+duty = "Before you import: register as an importer with customs. Ask for the standards institute's inspection for listed goods (122 items, household electrical goods among them). Cosmetics: sample licence, then registration. Supplements: ask the medicines authority whether they count as borderline goods [L]"
+who = "importers; a dealer asks the importer for the papers"
+when = "before the goods ship"
+fine = "goods held at customs [L]"
+facts = ["lk.import.commercial_registration", "lk.import.slsi_items", "lk.cosmetics.registration"]
+
+[[legal.LK]]
+duty = "Budget 18% VAT on foreign ads as an unregistered buyer, and the import levies on stock"
+who = "all who buy foreign ads or import"
+when = "before the first advert"
+fine = "no fine; a wrong price eats the margin"
+facts = ["lk.ads.vat.digital", "lk.import.pal", "lk.import.sscl"]
+
+[[legal.GH]]
+duty = "Register the business name (GHS 130, renewed each year for GHS 70) with a Ghana Card and tax number"
+who = "all who trade in Ghana; a foreign-owned trader needs 500,000 USD of capital"
+when = "before_site"
+fine = "not sourced"
+facts = ["gh.business_name.fee", "gh.business_name.renewal", "gh.business_name.yearly", "gh.law.foreign_trading_capital"]
+
+[[legal.GH]]
+duty = "Show on the site: full name and legal status, address, phone, registration, delivery time, return and refund terms, privacy and payment safety. Let the buyer check, correct and stop before ordering"
+who = "all online sellers; sellers abroad who deliver to buyers in Ghana too [L]"
+when = "before_site"
+fine = "the buyer may cancel within 14 days if something is missing"
+facts = ["gh.site.identity", "gh.site.breach_cancel"]
+
+[[legal.GH]]
+duty = "Show one full price with transport, taxes and all fees before the order. A was price is one you really charged [L]"
+who = "all"
+when = "before_site"
+fine = "the buyer may cancel within 14 days"
+facts = ["gh.price.full", "gh.vat.standard", "gh.vat.levies"]
+
+[[legal.GH]]
+duty = "Take goods back for 14 days from receipt with no reason asked. The buyer pays only the direct return cost; refund within 30 days"
+who = "all B2C; food, custom goods and a few others are out"
+when = "before_order"
+fine = "not sourced"
+facts = ["gh.consumer.withdrawal_days", "gh.consumer.return_cost"]
+
+[[legal.GH]]
+duty = "Ship and deliver within 14 days, or write another date into the order and have the buyer agree. Out of stock: tell the buyer at once and pay back within 7 days. So take prepayment only for goods you can ship"
+who = "all"
+when = "before_order"
+fine = "up to 5,000 penalty units [L for the unit]"
+facts = ["gh.delivery.days"]
+
+[[legal.GH]]
+duty = "VAT: register at GHS 750,000 of goods a year. Then add 15% VAT and 5% levies and issue receipts from the tax authority's electronic system. Below it charge none, and keep records"
+who = "sellers based in Ghana"
+when = "at_threshold (750,000 GHS/year)"
+fine = "penalties for not registering were raised; amount not sourced"
+facts = ["gh.vat.threshold.goods", "gh.vat.standard", "gh.vat.levies", "gh.vat.invoice_device"]
+
+[[legal.GH]]
+duty = "Register with the Data Protection Commission, renew every two years, and publish a privacy notice [L]. Ask for the fee first, no price list was found"
+who = "every business that keeps customer data; the commission says no exemptions"
+when = "before_order"
+fine = "up to GHS 60,000 in general, prison possible"
+facts = ["gh.data.register", "gh.data.renew_years", "gh.data.fine.general"]
+
+[[legal.GH]]
+duty = "Marketing by SMS, mail or WhatsApp only with prior consent, with a way out in each message; stop at the first no"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "up to 5,000 penalty units"
+facts = ["gh.marketing.consent", "gh.marketing.fine.max"]
+
+[[legal.GH]]
+duty = "Cosmetics, food and supplements: no listing before the food and drugs authority has registered the product. The importing firm files it itself. Simple way: buy registered goods and ask for the number. Get the authority's yes for the advert too [L]"
+who = "importers, dealers and creators who promote such goods"
+when = "before the goods ship; before the first post"
+fine = "7,500 to 15,000 penalty units, prison possible"
+facts = ["gh.cosmetics.importer", "gh.fda.creators", "gh.fda.fine.min"]
+
+[[legal.GH]]
+duty = "Electrical goods, toys and other made goods from abroad: get the certificate of conformity before shipping, and plan 20% of the customs value in advance if you have no VAT number"
+who = "importers"
+when = "before the goods ship"
+fine = "goods wait at customs"
+facts = ["gh.import.conformity", "gh.import.upfront_vat", "gh.import.duty.finished"]
+
+[[legal.GH]]
+duty = "Mark paid posts as adverts and publish no made-up reviews [L]; the creator is warned together with the brand"
+who = "all who pay creators"
+when = "before the first creator post"
+fine = "7,500 to 15,000 penalty units for unregistered health goods"
+facts = ["gh.fda.creators"]
+
+[[legal.NZ]]
+duty = "Tell the tax office you are in business and take the free business number; a sole trader needs no company. Register for GST at 60,000 NZD of sales in 12 months; an overseas seller has the same limit"
+who = "all sellers to New Zealand"
+when = "before_site; GST at_threshold (60,000 NZD in 12 months)"
+fine = "not sourced"
+facts = ["nz.register.nzbn", "nz.gst.threshold.local", "nz.gst.threshold", "nz.gst.rate"]
+
+[[legal.NZ]]
+duty = "Say on the site, on the marketplace page and in the social profile that you are a business, with name, address and contact [L for the details]"
+who = "all who sell in trade online"
+when = "before_site"
+fine = "1,000 NZD on the spot"
+facts = ["nz.trader.disclose", "nz.consumer.infringement"]
+
+[[legal.NZ]]
+duty = "Show the full price: GST, shipping and fees before the last click [L]. A discount starts from a price you really charged; no endless sale or false countdown [L]"
+who = "all"
+when = "before_site"
+fine = "up to 600,000 NZD for a business, 200,000 for a person, per offence"
+facts = ["nz.price.discount", "nz.gst.rate", "nz.consumer.fine.company"]
+
+[[legal.NZ]]
+duty = "Repair, replace or refund faulty goods, whatever your policy says; never write No refunds. For a change of mind your own policy decides, so write one and keep to it"
+who = "all B2C"
+when = "before_order"
+fine = "up to 600,000 NZD for a misleading policy"
+facts = ["nz.guarantee.remedy", "nz.consumer.change_of_mind", "nz.consumer.fine.company"]
+
+[[legal.NZ]]
+duty = "Name delivery days you can keep and carry the risk until the parcel arrives. Lost or late: send again or pay back, then settle with the courier. With prepayment for goods not in stock, say so before the order [L]"
+who = "all"
+when = "before_order"
+fine = "buyers may claim at the Disputes Tribunal [L]"
+facts = ["nz.delivery.duty", "nz.trader.disclose"]
+
+[[legal.NZ]]
+duty = "GST at checkout on goods up to 1,000 NZD if you are registered; above that customs charges the buyer, so say it. Give a receipt, and a supply record with GST to buyers who ask [L]"
+who = "registered sellers, overseas ones too"
+when = "at_threshold"
+fine = "not sourced"
+facts = ["nz.gst.low_value_limit", "nz.gst.rate", "nz.import.low_value_levy"]
+
+[[legal.NZ]]
+duty = "Publish a privacy notice, name one person for privacy [L], and tell people when you got their data from somebody else. Report a serious leak to the privacy commissioner [L]"
+who = "all who keep customer data"
+when = "before_site"
+fine = "not sourced"
+facts = ["nz.privacy.ipp3a"]
+
+[[legal.NZ]]
+duty = "Marketing mails and texts only with consent, with your name and a working unsubscribe in each"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "up to 500,000 NZD"
+facts = ["nz.spam.fine.max"]
+
+[[legal.NZ]]
+duty = "Test reports before stock: toys for under threes, children's nightwear, sunscreen, cots, lighters, ladders and bicycles meet the mandatory standard. No small strong magnets. New clothing and shoes carry a country of origin label [L]"
+who = "all who import or sell these goods, dropshippers too"
+when = "before the goods ship"
+fine = "up to 600,000 NZD for a business"
+facts = ["nz.toys.standard", "nz.product.standards", "nz.consumer.fine.company"]
+
+[[legal.NZ]]
+duty = "Electrical goods: declaration of conformity for listed goods and a New Zealand plug. Cosmetics: ingredient list on the pack, no PFAS made or imported after 31 December 2026. Supplements: the words Dietary Supplement, no healing claims, import through a registered food importer"
+who = "importers and dealers"
+when = "before the goods ship"
+fine = "not sourced"
+facts = ["nz.electrical.sdoc", "nz.electrical.plug", "nz.cosmetics.ingredients", "nz.cosmetics.pfas", "nz.supplements.approval", "nz.supplements.importer"]
+
+[[legal.NZ]]
+duty = "Creators put Ad, Advert or Advertisement at the start of each paid post and story part. Publish no made-up reviews and do not hide bad ones"
+who = "all who pay creators or show reviews"
+when = "before the first post"
+fine = "up to 600,000 NZD for a business; one online seller paid 1,104,000 NZD in 2026"
+facts = ["nz.ads.influencer_label", "nz.ads.fine_case", "nz.consumer.fine.company"]
+
+[[legal.JP]]
+duty = "File the opening notice with the tax office, at the latest by the tax return deadline of that year; apply for the blue return within two months"
+who = "sole traders living in Japan; a seller abroad needs a domestic manager for marked goods"
+when = "before_order; notice by the return deadline"
+fine = "not sourced"
+facts = ["jp.trade_registration.when", "jp.tax.blue_return", "jp.law.product_safety.domestic_manager"]
+
+[[legal.JP]]
+duty = "Publish the seller notice (特定商取引法に基づく表記), linked from each page [L]: legal name, address, phone, a company's head or person in charge, price with tax, shipping and other costs, payment time and way, delivery time, return terms. If you leave out address or phone, say they are sent on request, and answer at once"
+who = "every online seller to consumers in Japan"
+when = "before_site"
+fine = "orders and a stop to the business; an exaggerated ad up to JPY 1 million"
+facts = ["jp.site.notice.identity", "jp.site.notice.on_request"]
+
+[[legal.JP]]
+duty = "Set the last screen before the order so that it lists quantity, full price with shipping, payment, delivery time, any order period and cancellation terms, and label the button as an order"
+who = "all"
+when = "before_site"
+fine = "up to 3 years of prison or JPY 3 million; a company up to JPY 100 million; the buyer may cancel"
+facts = ["jp.checkout.final_screen", "jp.checkout.fine.person"]
+
+[[legal.JP]]
+duty = "Write a return policy in Japanese on the product page and at checkout. Without one the buyer may send goods back within 8 days and pays the return; faulty goods are always yours to fix"
+who = "all"
+when = "before_site"
+fine = "orders by the consumer agency"
+facts = ["jp.consumer.return_default_days", "jp.consumer.return_policy_wins"]
+
+[[legal.JP]]
+duty = "If you take payment first and ship more than about a week later, send a written notice that accepts or refuses the order, with amount, day received, goods and delivery day. Refund at once when you refuse [L]"
+who = "all who take prepayment (bank transfer, convenience store, card at order)"
+when = "before_order"
+fine = "not sourced"
+facts = ["jp.prepay.notice"]
+
+[[legal.JP]]
+duty = "Subscriptions: show number of deliveries, total amount and how to cancel, in the ad and on the last screen"
+who = "shops that sell repeat orders"
+when = "before the first subscription"
+fine = "up to JPY 3 million, a company JPY 100 million"
+facts = ["jp.subscription.notice", "jp.checkout.final_screen", "jp.checkout.fine.person"]
+
+[[legal.JP]]
+duty = "Show prices with 10% tax included [L]. Use a was price only if it applied for at least half of the last 8 weeks; a new shop shows none. No endless sale"
+who = "all"
+when = "before_site"
+fine = "order, and 3% of the sales made with the claim"
+facts = ["jp.vat.standard", "jp.price.false_was", "jp.price.was_weeks", "jp.ads.surcharge"]
+
+[[legal.JP]]
+duty = "Consumption tax: a new small seller owes none up to JPY 10 million of sales a year. Register as an invoice issuer only if business buyers need it, for then you always pay. Parcels from abroad up to JPY 10,000 come in free until 31 March 2028"
+who = "sellers based in Japan; importers"
+when = "at_threshold (10,000,000 JPY/year)"
+fine = "not sourced"
+facts = ["jp.tax.small_exempt", "jp.import.parcel.free_limit", "jp.import.parcel.change"]
+
+[[legal.JP]]
+duty = "Publish what you use customer data for, keep it safe, and ask before you give it to others. Marketing mails need a prior yes: store the proof for three years, show sender and unsubscribe"
+who = "all, however small"
+when = "before_site; marketing before the first campaign"
+fine = "mail law: a company up to JPY 30 million; privacy law up to JPY 100 million for ignoring an order"
+facts = ["jp.privacy.all_businesses", "jp.privacy.purpose", "jp.privacy.fine.steps", "jp.privacy.amend.2026", "jp.marketing.optin", "jp.marketing.fine.company"]
+
+[[legal.JP]]
+duty = "Before you buy stock: PS mark with the notified firm's name on chargers, power banks and mains goods, and the child mark on toys for under threes. Without the mark do not even list them"
+who = "all sellers of these goods"
+when = "before the goods ship"
+fine = "up to one year of prison or JPY 1 million, or both"
+facts = ["jp.electronics.ps_mark", "jp.electronics.fine", "jp.toys.under3", "jp.law.product_safety.domestic_manager"]
+
+[[legal.JP]]
+duty = "Cosmetics: own import needs a marketing licence and a notice per product, so resell goods of a licensed Japanese firm. Food, supplements, tableware and some toys: file the import notice at the quarantine station. Japanese label on all. No claim that a supplement cures or slims"
+who = "importers and dealers"
+when = "before the goods ship; claims before the first advert"
+fine = "up to six months of prison or JPY 1 million for ignoring an order on claims"
+facts = ["jp.cosmetics.licence", "jp.food.import_notice", "jp.supplements.claims"]
+
+[[legal.JP]]
+duty = "Mark each paid or gifted post with 広告 or PR where it is seen at once, put that into the creator's brief and check the post: you answer for it, not the creator. The same for reviews you reward"
+who = "all who pay creators or reviewers"
+when = "before the first post"
+fine = "public order against the seller"
+facts = ["jp.ads.stealth", "jp.ads.stealth.who", "jp.ads.exaggerated.fine"]

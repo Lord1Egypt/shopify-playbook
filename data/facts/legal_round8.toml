@@ -1,0 +1,1832 @@
+# Round 8: registration, small-business VAT limit in 2027 and receipts for 16 European countries; national duties for AT, IE, DK, HU, BG and the full list for SG. Facts and gaps for legal_add8.toml.
+
+[[fact]]
+id = "fr.register.free"
+market = "FR"
+claim = "France: entry of a trading sole trader in the trade register and the business register costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F36746?lang=fr"
+source_type = "government"
+quote = "Pour une activité commerciale, l'inscription au RCS et au RNE est gratuite."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Filed online at the business formalities desk (guichet des formalités des entreprises, run by INPI). Page checked by the state on 18 March 2026. Letters that ask for a register fee afterwards are a known scam [know-how]."
+
+[[fact]]
+id = "fr.register.deadline"
+market = "FR"
+claim = "France: latest day to file the registration of a sole trader, counted from the start of activity"
+value = 15
+unit = "days"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F36746?lang=fr"
+source_type = "government"
+quote = "au plus tard dans les 15 jours qui suivent la date de début d'activité"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Earliest one month before the start."
+
+[[fact]]
+id = "fr.vat.exempt_limit.goods"
+market = "FR"
+claim = "France: yearly sales of goods up to which a small seller stays outside VAT"
+value = 85000
+unit = "EUR"
+source_url = "https://www.lecoindesentrepreneurs.fr/nouveaux-seuils-micro-entreprise-2026-2027-2028/"
+source_type = "secondary"
+quote = "85 000 euros pour les ventes de marchandises"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Guide of 2 March 2026 for 2026. No page that fixes 2027 was found and the budget debates of autumn 2025 tried to lower it: read impots.gouv.fr in January 2027. Tolerance ceiling 93,500 EUR; past it VAT is due at once [know-how]."
+
+[[fact]]
+id = "fr.micro.turnover_limit.goods"
+market = "FR"
+claim = "France: yearly sales of goods up to which the micro-entreprise regime is open, 2026 to 2028"
+value = 203100
+unit = "EUR"
+source_url = "https://www.lecoindesentrepreneurs.fr/nouveaux-seuils-micro-entreprise-2026-2027-2028/"
+source_type = "secondary"
+quote = "203 100 euros (contre 188 700 euros précédemment) pour les activités d'achat-revente"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Not the VAT limit: between the two the shop stays micro but charges VAT."
+
+[[fact]]
+id = "fr.invoice.distance_b2c"
+market = "FR"
+claim = "France: a distance sale to a private person needs an invoice, also when the buyer does not ask"
+value = "required"
+unit = "text"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F23208?lang=fr"
+source_type = "government"
+quote = "pour les ventes à distance"
+accessed = 2026-12-30
+confidence = "high"
+notes = "List under the sentence: l'émission d'une facture (ou d'une note) est obligatoire uniquement dans les cas suivants. A shop counter sale needs only a till receipt."
+
+[[fact]]
+id = "fr.invoice.fine.max"
+market = "FR"
+claim = "France: highest fine for a sole trader who does not issue a required invoice"
+value = 75000
+unit = "EUR"
+source_url = "https://entreprendre.service-public.gouv.fr/vosdroits/F23208?lang=fr"
+source_type = "government"
+quote = "l'amende peut aller jusqu'à 75 000 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "375,000 EUR for a company."
+
+[[fact]]
+id = "fr.einvoice.small.start"
+market = "FR"
+claim = "France: small and micro firms must send e-invoices and report their sales data from 1 September 2027"
+value = "2027-09-01"
+unit = "date"
+source_url = "https://impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation"
+source_type = "government"
+quote = "sera obligatoire pour les petites et moyennes entreprises ainsi que pour les micro-entreprises"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Receiving e-invoices is a duty for all firms since 1 September 2026. The report of sales covers sales to private persons: choose shop or invoicing software that is an approved platform or connected to one."
+
+[[fact]]
+id = "nl.register.when"
+market = "NL"
+claim = "Netherlands: the web shop is entered in the KVK trade register at its start"
+value = "at the start"
+unit = "text"
+source_url = "https://ondernemersplein.overheid.nl/webshop-beginnen-stappenplan-en-tips/"
+source_type = "government"
+quote = "Bij de start van uw webshop moet u uw onderneming inschrijven in het Handelsregister van KVK."
+accessed = 2026-12-30
+confidence = "high"
+notes = "KVK passes the data to the tax office, no separate VAT registration. Fee: kvk.sole-trader.fee.nl."
+
+[[fact]]
+id = "nl.vat.exempt_limit"
+market = "NL"
+claim = "Netherlands: yearly turnover up to which the small-business scheme KOR applies"
+value = 20000
+unit = "EUR"
+source_url = "https://www.belastingdienst.nl/kleineondernemersregeling"
+source_type = "government"
+quote = "En is uw omzet niet meer dan € 20.000 per kalenderjaar?"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page of September 2026 names no change for 2027. It has to be applied for. In the scheme: no VAT on sales, no VAT back on stock and ads, no returns."
+
+[[fact]]
+id = "es.vat.small_exemption"
+market = "ES"
+claim = "Spain: the EU VAT exemption for small firms has not been brought into Spanish law"
+value = "none"
+unit = "text"
+source_url = "https://www.supercontable.com/boletin/H/articulos/espana_tribunales_europa_tjue_franquicia_iva_exencion_autonomos_pequenas_empresas.html"
+source_type = "secondary"
+quote = "España es, a fecha de hoy, el único Estado miembro que no ha notificado su incorporación al Derecho nacional."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax publisher, 13 March 2026; the Commission took Spain to the EU Court. No later change was found up to 30 December 2026: VAT is owed from the first euro."
+
+[[fact]]
+id = "es.register.social_security.before"
+market = "ES"
+claim = "Spain: a sole trader (autónomo) signs up with Social Security on the first day of work or up to this many days before"
+value = 60
+unit = "days"
+source_url = "https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/Guia"
+source_type = "government"
+quote = "Debes comunicar el alta el mismo día en el que empieces a trabajar por cuenta propia o hasta 60 días antes."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Both sign-ups, Social Security (Importass) and tax office (modelo 036 [know-how: form]), carry the same start date and are done before or on it."
+
+[[fact]]
+id = "es.autonomo.flat_rate.2027"
+market = "ES"
+claim = "Spain: reduced monthly Social Security fee for a new sole trader in 2027"
+value = 80
+unit = "EUR/month"
+source_url = "https://okdiario.com/economia/oficial-esta-confirmado-boe-avala-cuota-reducida-80-euros-partir-del-1-enero-2027-nuevos-autonomos-21463783"
+source_type = "secondary"
+quote = "la cuota reducida para los nuevos autónomos seguirá siendo de 80 euros al mes."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Press on Real Decreto-ley 46/2026 of 15 December 2026. Normally for the first 12 months and only when asked for at sign-up [know-how]; a small surcharge comes on top. Afterwards the fee follows income: count it as a fixed cost of the shop."
+
+[[fact]]
+id = "es.verifactu.start"
+market = "ES"
+claim = "Spain: invoicing software of firms and sole traders must meet the Veri*factu rules by 6 October 2028"
+value = "2028-10-06"
+unit = "date"
+source_url = "https://www.cuatrecasas.com/es/spain/fiscalidad/art/rdl-43-2026-veri-factu"
+source_type = "secondary"
+quote = "pasan a ser el 6 de octubre de 2028"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Real Decreto-ley 43/2026 of November 2026 moved the old dates of 1 January and 1 July 2027. Guides that still say 2027 are out of date."
+
+[[fact]]
+id = "es.invoice.simplified_retail"
+market = "ES"
+claim = "Spain: a retail sale to a consumer may be billed with a simplified invoice up to this amount, VAT included"
+value = 3000
+unit = "EUR"
+source_url = "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-10-obligac-formales-suj-registro/obligaciones-materia-facturacion/facturas-simplificadas.html"
+source_type = "government"
+quote = "podrá expedirse factura simplificada cuando su importe no exceda de 3.000 euros, IVA incluido"
+accessed = 2026-12-30
+confidence = "high"
+notes = "VAT manual 2026 of the tax office. Any other sale: up to 400 EUR. Every sale needs one or the other; a sale taxed in another EU country is outside this [know-how]."
+
+[[fact]]
+id = "es.distance_register.months"
+market = "ES"
+claim = "Spain: a new distance seller reports its data to the register of distance sellers within this time after the start"
+value = 3
+unit = "months"
+source_url = "https://boe.es/buscar/pdf/2010/BOE-A-2010-4174-consolidado.pdf"
+source_type = "government"
+quote = "Tienen la obligación de comunicar sus datos en el plazo de 3 meses desde el inicio de su actividad"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Royal Decree 225/2006 as changed by 200/2010: to the region where the shop starts, else to the national register. A seller set up in another EU state reports nothing. Whether the region still runs the register was not checked."
+
+[[fact]]
+id = "it.scia.online"
+market = "IT"
+claim = "Italy: an online shop files the e-commerce SCIA with the SUAP desk of its municipality"
+value = "required"
+unit = "text"
+source_url = "https://www.fiscozen.it/guide/quanto-costa-scia/"
+source_type = "vendor"
+quote = "devi presentare la SCIA Commercio Elettronico al SUAP del Comune"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Accounting service, August 2026. Craftsmen who sell their own goods from the workshop are out (it.scia.artisan_exempt)."
+
+[[fact]]
+id = "it.scia.start"
+market = "IT"
+claim = "Italy: selling may start at once with the filing receipt of the SCIA"
+value = "same day"
+unit = "text"
+source_url = "https://www.fiscozen.it/guide/quanto-costa-scia/"
+source_type = "vendor"
+quote = "L’attività parte subito con ricevuta protocollata"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Municipal fees usually 0 to 150 EUR by the same page."
+
+[[fact]]
+id = "it.scia.artisan_exempt"
+market = "IT"
+claim = "Italy: the SCIA duty of article 18 covers only sellers who buy goods to resell them to consumers"
+value = "resellers only"
+unit = "text"
+source_url = "https://www.informaimpresa.it/e-commerce-esenzione-dalla-compilazione-del-modulo-scia-da-presentare-al-comune-competente-per-territorio/"
+source_type = "secondary"
+quote = "si applica unicamente agli operatori che svolgono l'attività di acquisto per la rivendita ai consumatori finali"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Small-firm portal of Confindustria Vicenza. A craft firm that sells what it makes is outside when the sale closes at its own premises."
+
+[[fact]]
+id = "it.forfettario.limit"
+market = "IT"
+claim = "Italy: yearly revenue up to which the flat-rate regime (regime forfettario) is open"
+value = 85000
+unit = "EUR"
+source_url = "https://www.fiscozen.it/guide/regime-forfettario-commercio-online/"
+source_type = "vendor"
+quote = "Il limite di accesso e permanenza è 85.000 euro di ricavi/compensi dell'anno precedente."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "August 2026; a change by the budget law for 2027 was not checked. Under it: no VAT on sales and no VAT back on stock or ads."
+
+[[fact]]
+id = "it.vies.when"
+market = "IT"
+claim = "Italy: entry in VIES is a duty for trade with firms in other EU states"
+value = "B2B only"
+unit = "text"
+source_url = "https://www.fiscozen.it/guide/come-abilitare-la-partita-iva-al-vies/"
+source_type = "vendor"
+quote = "Per operazioni con privati consumatori UE (B2C), il VIES non è richiesto."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A flat-rate seller who buys stock from an EU supplier needs it too and then owes Italian VAT on that purchase by reverse charge. Tick it when opening the VAT number."
+
+[[fact]]
+id = "it.receipt.online_exempt"
+market = "IT"
+claim = "Italy: an online shop shipping goods to consumers in Italy owes neither invoice, unless asked, nor till receipt"
+value = "no till, no invoice unless asked"
+unit = "text"
+source_url = "https://fiscomania.com/certificazione-corrispettivi-ecommerce/"
+source_type = "secondary"
+quote = "non sono soggette né all'obbligo di fatturazione, salvo richiesta del cliente (art. 22 del DPR n. 633/72)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "April 2026. Every day of sales is still written into the sales register (registro dei corrispettivi)."
+
+[[fact]]
+id = "uk.sole_trader.register_income"
+market = "GB"
+claim = "UK: a sole trader registers with HMRC once trading income in a tax year passes this amount"
+value = 1000
+unit = "GBP"
+source_url = "https://www.gov.uk/become-sole-trader/register-sole-trader"
+source_type = "government"
+quote = "earn more than £1,000 in a tax year (from 6 April to 5 April)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Registration means registering for Self Assessment online; no fee is named on the page."
+
+[[fact]]
+id = "uk.sole_trader.register_deadline"
+market = "GB"
+claim = "UK: latest day to tell HMRC after the end of the tax year"
+value = "5 October"
+unit = "date"
+source_url = "https://www.gov.uk/become-sole-trader/register-sole-trader"
+source_type = "government"
+quote = "by 5 October 2026 if you need to complete a tax return for the previous year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For trade between 6 April 2026 and 5 April 2027 the day is 5 October 2027 [same rule, next year]."
+
+[[fact]]
+id = "uk.mtd_income_tax.2027"
+market = "GB"
+claim = "UK: digital quarterly income tax reports become a duty from April 2027 above this yearly income"
+value = 30000
+unit = "GBP"
+source_url = "https://www.gov.uk/government/publications/extension-of-making-tax-digital-for-income-tax-self-assessment-to-sole-traders-and-landlords/making-tax-digital-for-income-tax-self-assessment-for-sole-traders-and-landlords"
+source_type = "government"
+quote = "from April 2027, for those with qualifying income over £30,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Above 50,000 GBP since April 2026, above 20,000 GBP from April 2028. Income means sales before costs."
+
+[[fact]]
+id = "uk.invoice.b2c"
+market = "GB"
+claim = "UK: the law asks for an invoice only between two VAT-registered businesses"
+value = "not to consumers"
+unit = "text"
+source_url = "https://www.gov.uk/invoicing-and-taking-payment-from-customers"
+source_type = "government"
+quote = "you need to give them an invoice (bill) by law if both you and the customer are registered for VAT"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A consumer still gets the order confirmation with the contract terms (uk.consumer.cancel_days)."
+
+[[fact]]
+id = "gr.register.before_sale"
+market = "GR"
+claim = "Greece: the start of business is declared to the tax office before the first transaction"
+value = "before the first sale"
+unit = "text"
+source_url = "https://aade.gr/exypiretisi-enimerosi/hristikoi-odigoi/enarxi-epiheirimatikis-drastiriotitas/enarxi-epiheirimatikis-drastiriotitas-fysikoy"
+source_type = "government"
+quote = "πριν την πραγματοποίηση οποιασδήποτε συναλλαγής στο πλαίσιο της δραστηριότητας σας"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A trading business goes through the gov.gr service that also enters it in the GEMI register, no pre-registration."
+
+[[fact]]
+id = "gr.register.free"
+market = "GR"
+claim = "Greece: starting a sole proprietorship through gov.gr, tax office and GEMI in one step, costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://en.mitos.gov.gr/index.php/%CE%94%CE%94:Starting_a_sole_proprietorship"
+source_type = "government"
+quote = "Provided without cost."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Only digital, TAXISnet login needed. The form has fields for the website and the e-commerce site: fill them in, that is the e-shop declaration found. A yearly GEMI fee and the social insurance (EFKA) come on top [know-how]."
+
+[[fact]]
+id = "gr.einvoice.b2b.small.start"
+market = "GR"
+claim = "Greece: e-invoicing is a duty for the smaller businesses since 2 November 2026"
+value = "2026-11-02"
+unit = "date"
+source_url = "https://aade.gr/ypohreotiki-ilektroniki-timologisi-psifiaka-parastatika-diakinisis-syhnes-erotiseis"
+source_type = "government"
+quote = "Για τις λοιπές επιχειρήσεις η ηλεκτρονική τιμολόγηση καθίσταται υποχρεωτική από 02.11.2026."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page speaks of trade between businesses and does not name retail receipts. Businesses above 1 million EUR since 2 March 2026."
+
+[[fact]]
+id = "gr.delivery_note.retail_exempt"
+market = "GR"
+claim = "Greece: retail parcels need no digital delivery note when a receipt or invoice goes with them"
+value = "exempt with receipt"
+unit = "text"
+source_url = "https://aade.gr/ypohreotiki-ilektroniki-timologisi-psifiaka-parastatika-diakinisis-syhnes-erotiseis"
+source_type = "government"
+quote = "οι συναλλαγές λιανικής εφόσον συνοδεύονται από παραστατικό αξίας"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So the receipt goes into the parcel or to the buyer before it leaves."
+
+[[fact]]
+id = "gr.pos_link.distance_exempt"
+market = "GR"
+claim = "Greece: card payments of distance sales are free of the duty to link card terminal and till"
+value = "exempt"
+unit = "text"
+source_url = "https://aade.gr/sites/default/files/2024-07/e_2044_2024_ada.pdf"
+source_type = "government"
+quote = "δεν υφίσταται υποχρέωση διασύνδεσης για εξ αποστάσεως πωλήσεις αγαθών και υπηρεσιών"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Circular E.2044/2024. A terminal used at your own pick-up point is not a distance sale."
+
+[[fact]]
+id = "gr.timologio.free"
+market = "GR"
+claim = "Greece: the tax office offers a free app (timologio) to issue documents that reach myDATA"
+value = "free"
+unit = "text"
+source_url = "https://aade.gr/timologio"
+source_type = "government"
+quote = "η εφαρμογή που παρέχει δωρεάν η ΑΑΔΕ"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page does not say whether it covers retail receipts: ask the accountant before you rely on it."
+
+[[fact]]
+id = "pt.activity.free"
+market = "PT"
+claim = "Portugal: opening the activity as a sole trader costs nothing, online or at the tax office"
+value = "free"
+unit = "text"
+source_url = "https://www.vendus.pt/blog/iniciar-atividade-trabalhador-independente/"
+source_type = "vendor"
+quote = "Em ambos os casos o processo é totalmente gratuito."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Invoicing software vendor, June 2025. First-time sole traders can be free of social security at the start by the same page."
+
+[[fact]]
+id = "be.kbo.fee"
+market = "BE"
+claim = "Belgium: price of the entry in the enterprise register KBO/BCE at a business counter, 2026"
+value = 111.5
+unit = "EUR"
+source_url = "https://www.partena-professional.be/sites/default/files/uploads/Tarieven%20EOL/Partena%20Professional%20Tarieven%20Ondernemingsloket%201%20maart%202026.pdf"
+source_type = "official"
+quote = "Inschrijving in de KBO 111,50*"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Price list of the business counter Partena, 1 March 2026, no VAT on it. The 2027 price was not published there; it usually rises a little in January [know-how]."
+
+[[fact]]
+id = "be.invoice.b2c"
+market = "BE"
+claim = "Belgium: a web shop owes a Belgian consumer no invoice"
+value = "not required"
+unit = "text"
+source_url = "https://www.unizo.be/ondernemersgids/financieel/factuur/correct-factureren"
+source_type = "secondary"
+quote = "Ook niet wanneer je via jouw webshop verkoopt aan een Belgische consument."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Employers association UNIZO. Without invoices the sales go into the daily takings book [know-how]. Shipping to a consumer in another EU state needs an invoice unless you use OSS."
+
+[[fact]]
+id = "se.register.free"
+market = "SE"
+claim = "Sweden: registration with the tax agency (F-tax, VAT, employer) costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/fordigsomvillstartaforetag.4.6e8a1495181dad540842251.html"
+source_type = "government"
+quote = "Allt är kostnadsfritt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Filed on verksamt.se."
+
+[[fact]]
+id = "se.register.processing"
+market = "SE"
+claim = "Sweden: longest time the tax agency takes for a registration"
+value = 6
+unit = "weeks"
+source_url = "https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/fordigsomvillstartaforetag.4.6e8a1495181dad540842251.html"
+source_type = "government"
+quote = "Det kan ta upp till sex veckor för oss på Skatteverket att hantera en registrering."
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes six in words (sex veckor)"
+notes = "File at least that long before the first sale: suppliers and payment providers ask for the F-tax proof."
+
+[[fact]]
+id = "se.company_register.fee"
+market = "SE"
+claim = "Sweden: price of the optional entry of a sole trader at Bolagsverket, online"
+value = 1800
+unit = "SEK"
+source_url = "https://vivid.money/sv-se/blog/starta-eget-foretag/"
+source_type = "vendor"
+quote = "Enskild näringsverksamhet hos Bolagsverket (oftast frivilligt) | 1 800 kr | 2 100 kr"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Second price is the paper form. It protects the business name in the county and is not needed to sell."
+
+[[fact]]
+id = "se.till.distance_exempt"
+market = "SE"
+claim = "Sweden: distance sales are outside the cash register rules"
+value = "exempt"
+unit = "text"
+source_url = "https://skatteverket.se/foretag/drivaforetag/kassaregister/undantagfrankravpakassaregister.4.6efe6285127ab4f1d2580005105.html"
+source_type = "government"
+quote = "Distans- och hemförsäljning."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Entry in the list of exempt trades."
+
+[[fact]]
+id = "cz.register.income_tax_osvc"
+market = "CZ"
+claim = "Czechia: a person who starts a trade need not register for income tax; the 15-day duty holds for companies"
+value = "companies only"
+unit = "text"
+source_url = "https://www.fakturoid.cz/almanach/zacatky-podnikani/prvni-rok-podnikani-povinnosti-osvc"
+source_type = "vendor"
+quote = "15 dnů od zahájení podnikání (pokud jste právnická osoba)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Invoicing software guide, updated 14 December 2026. Older guides still name 15 days for everybody. The tax return itself is still due."
+
+[[fact]]
+id = "cz.register.health_insurer_days"
+market = "CZ"
+claim = "Czechia: a new sole trader tells the health insurer within this time after the start"
+value = 8
+unit = "days"
+source_url = "https://www.fakturoid.cz/almanach/zacatky-podnikani/prvni-rok-podnikani-povinnosti-osvc"
+source_type = "vendor"
+quote = "do 8 dnů od zahájení"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Social insurance office: by the 8th day of the month after the start. The trade office can pass both notices on with one form [know-how]."
+
+[[fact]]
+id = "cz.receipt.on_request"
+market = "CZ"
+claim = "Czechia: the shop gives a proof of purchase when the consumer asks"
+value = "on request"
+unit = "text"
+source_url = "https://businesscenter.podnikatel.cz/pravo/zakony/spotrebitel/f1469673/"
+source_type = "secondary"
+quote = "Na žádost spotřebitele je prodávající povinen vydat doklad o zakoupení výrobku nebo o poskytnutí služby"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 16 of the Consumer Protection Act: date, item, price, seller name and company number. Send it by e-mail with every order, returns get easier."
+
+[[fact]]
+id = "ro.pfa.free"
+market = "RO"
+claim = "Romania: entering a sole trade (PFA) in the trade register costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://www.infocontact.ro/cum-infiintezi-un-pfa-2027/"
+source_type = "secondary"
+quote = "Înregistrarea unui PFA la Registrul Comerțului este gratuită și durează în medie 3 zile lucrătoare de la dosarul complet."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Page updated 27 December 2026. An online filing needs a qualified electronic signature, which costs money."
+
+[[fact]]
+id = "ro.vat.exempt_limit.2027"
+market = "RO"
+claim = "Romania: yearly turnover up to which a small seller stays outside VAT, unchanged for 2027"
+value = 395000
+unit = "RON"
+source_url = "https://www.infocontact.ro/cum-infiintezi-un-pfa-2027/"
+source_type = "secondary"
+quote = "dacă cifra de afaceri depășește plafonul de scutire de 395.000 lei, neschimbat în 2027"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Confirms ro.vat.exempt_limit for the new year."
+
+[[fact]]
+id = "ro.cod.courier_receipt"
+market = "RO"
+claim = "Romania: the courier gives the buyer the receipt for cash paid at the door"
+value = "courier issues it"
+unit = "text"
+source_url = "https://www.fiscalitatea.ro/comert-online-contabilitate-tva-casa-de-marcat-declaratia-394-24910/"
+source_type = "secondary"
+quote = "firmele de curierat vor emite chitante-ramburs pentru sumele incasate in numerar"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax press, July 2026. Your invoice goes with the parcel all the same; keep the courier statement of each payout."
+
+[[fact]]
+id = "ro.einvoice.b2c.deadline"
+market = "RO"
+claim = "Romania: the deadline of 5 working days for sending an invoice to e-Factura holds for private buyers too"
+value = "same deadline"
+unit = "text"
+source_url = "https://contapp.ro/blog/e-factura/"
+source_type = "vendor"
+quote = "același termen se aplică și în relația B2C."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Accounting software, 22 September 2026: 5 working days since 1 January 2026."
+
+[[fact]]
+id = "ro.einvoice.pfa"
+market = "RO"
+claim = "Romania: a sole trade outside VAT sends its invoices to e-Factura like any company"
+value = "included"
+unit = "text"
+source_url = "https://contapp.ro/blog/e-factura/"
+source_type = "vendor"
+quote = "Un PFA neplătitor de TVA transmite facturile în sistem exact ca o firmă mare."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Fine for a sole trade 1,000 to 2,500 lei for each late or missing invoice by the same page."
+
+[[fact]]
+id = "ro.einvoice.no_cnp"
+market = "RO"
+claim = "Romania: thirteen zeros stand for the personal number when a private buyer gives none"
+value = "0000000000000"
+unit = "text"
+source_url = "https://contapp.ro/blog/e-factura/"
+source_type = "vendor"
+quote = "se folosește un cod format din 13 cifre de zero: 0000000000000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So do not ask buyers for their personal number at checkout: it costs orders and is data you do not need."
+
+[[fact]]
+id = "at.register.free"
+market = "AT"
+claim = "Austria: the trade registration (Gewerbeanmeldung) carries no stamp or federal fee"
+value = "free"
+unit = "text"
+source_url = "https://www.usp.gv.at/gruendung/EAP/gewerbeanmeldung.html"
+source_type = "government"
+quote = "Es sind keine Stempelgebühren und Bundesverwaltungsabgaben zu entrichten."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Online through USP or GISA. Social insurance (SVS) and the chamber are separate costs [know-how]."
+
+[[fact]]
+id = "at.register.start"
+market = "AT"
+claim = "Austria: trading may start on the day of the registration"
+value = "same day"
+unit = "text"
+source_url = "https://www.usp.gv.at/gruendung/EAP/gewerbeanmeldung.html"
+source_type = "government"
+quote = "Das Gewerbe kann ab dem Tag der Anmeldung ausgeübt werden."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Holds for free trades, retail included. Regulated trades wait for a decision."
+
+[[fact]]
+id = "at.vat.exempt_limit"
+market = "AT"
+claim = "Austria: yearly turnover up to which a small seller stays outside VAT, counted gross"
+value = 55000
+unit = "EUR"
+source_url = "https://www.wko.at/oe/steuern/kleinunternehmerregelung-umsatzsteuer"
+source_type = "official"
+quote = "Die neue Grenze von 55.000 EUR ist die Brutto-Grenze!"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Economic Chamber, 1 June 2026; no change for 2027 named. It must hold for this year and the year before; up to 10% over, invoices may stay without VAT to the end of the year."
+
+[[fact]]
+id = "at.till.online_exempt"
+market = "AT"
+claim = "Austria: online shop sales not paid in cash need no cash register"
+value = "exempt unless cash"
+unit = "text"
+source_url = "https://www.wko.at/oe/steuern/registrierkassenpflicht-unternehmen"
+source_type = "official"
+quote = "Onlineshop-Umsätze, die nicht mit Bargeld erzielt werden"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For cash the register comes above 15,000 EUR of turnover and 7,500 EUR of cash a year; every cash payment needs a receipt. How cash collected by the Post counts is not said."
+
+[[fact]]
+id = "at.site.imprint_email"
+market = "AT"
+claim = "Austria: the site shows contact data with an e-mail address for quick, direct contact"
+value = "required"
+unit = "text"
+source_url = "https://www.wko.at/sbg/wirtschaftsrecht-gewerberecht/das-korrekte-website-impressum.pdf"
+source_type = "official"
+quote = "Kontaktdaten inkl. E-Mail, über die ein Nutzer unmittelbar und rasch in Verbindung treten kann"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same sheet: VAT number if held, chamber membership, trade authority, the trade rules with a link to ris.bka.gv.at."
+
+[[fact]]
+id = "at.site.imprint.fine"
+market = "AT"
+claim = "Austria: highest fine for a missing imprint"
+value = 20000
+unit = "EUR"
+source_url = "https://www.wko.at/oe/internetrecht/e-mail-fax-telefonwerbung-telekommunikationsgesetz-detail"
+source_type = "official"
+quote = "bis zu 20.000 Euro Geldstrafe"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Row Fehlendes Impressum in the table of fines of the Economic Chamber."
+
+[[fact]]
+id = "at.marketing.fine.max"
+market = "AT"
+claim = "Austria: highest fine for unwanted marketing e-mails"
+value = 50000
+unit = "EUR"
+source_url = "https://www.wko.at/oe/internetrecht/e-mail-fax-telefonwerbung-telekommunikationsgesetz-detail"
+source_type = "official"
+quote = "bis zu 50.000 Euro Geldstrafe"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Telecom act 2021 section 174, same table. Unwanted calls: up to 100,000 EUR."
+
+[[fact]]
+id = "at.marketing.optin"
+market = "AT"
+claim = "Austria: people must agree before they get a marketing e-mail"
+value = "opt-in"
+unit = "text"
+source_url = "https://www.wko.at/oe/internetrecht/e-mail-fax-telefonwerbung-telekommunikationsgesetz-detail"
+source_type = "official"
+quote = "müssen die Empfänger:innen vorher einwilligen"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Own customers may get similar own products with an opt-out in every message, unless they are on the ECG list of the regulator RTR: check that list before a send without consent."
+
+[[fact]]
+id = "at.withdrawal_button.start"
+market = "AT"
+claim = "Austria: the withdrawal button is national law since 1 October 2026"
+value = "2026-10-01"
+unit = "date"
+source_url = "https://www.wko.at/internetrecht/e-commerce-widerrufsbutton-webshop"
+source_type = "official"
+quote = "tritt mit 1. Oktober 2026 in Kraft"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For contracts made after 30 September 2026. The page names no fine."
+
+[[fact]]
+id = "at.withdrawal_button.label"
+market = "AT"
+claim = "Austria: label of the withdrawal button"
+value = "Vertrag widerrufen"
+unit = "text"
+source_url = "https://www.wko.at/internetrecht/e-commerce-widerrufsbutton-webshop"
+source_type = "official"
+quote = "Vertrag widerrufen"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Second button: Widerruf bestätigen. The same texts as in Germany."
+
+[[fact]]
+id = "at.price.fine.max"
+market = "AT"
+claim = "Austria: highest fine for one breach of the price marking act, first time"
+value = 2500
+unit = "EUR"
+source_url = "https://www.wko.at/wettbewerbsrecht/preisauszeichnung-rechtsfolgen-behoerden"
+source_type = "official"
+quote = "bis 2.500 Euro maximal jedoch mit bis zu 10.000 Euro belegt werden"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Up to 10,000 EUR for several breaches at once; 3,750 and 15,000 EUR on repeat. Keep the price history of 30 days: the authority may ask for it."
+
+[[fact]]
+id = "at.packaging.no_small_exempt"
+market = "AT"
+claim = "Austria: household packaging has no general small-quantity exemption"
+value = "no exemption"
+unit = "text"
+source_url = "https://www.letmeship.com/at/blog/verpackungsverordnung-osterreich/"
+source_type = "vendor"
+quote = "Eine generelle Bagatellgrenze gibt es nicht."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Shipping software, June 2026. Fines by the same page 450 to 8,400 EUR a case, up to 41,200 EUR for serious ones."
+
+[[fact]]
+id = "at.packaging.flat_fee_limit"
+market = "AT"
+claim = "Austria: up to this yearly weight of household packaging a flat yearly fee settles the duty"
+value = 1500
+unit = "kg/year"
+source_url = "https://www.wko.at/noe/e-commerce/umweltrechtliche-aspekte-im-versandhandel"
+source_type = "official"
+quote = "Werden im Kalenderjahr nicht mehr als 1.500 kg an Haushaltsverpackungen in Verkehr gebracht"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Economic Chamber: yearly flat amount with a collection system. No amount is named: ask ARA, Interseroh, Reclay for a quote [names are know-how]."
+
+[[fact]]
+id = "at.weee.foreign_rep"
+market = "AT"
+claim = "Austria: a foreign online seller of electrical goods to Austrian end users needs an authorised representative"
+value = "representative in Austria"
+unit = "text"
+source_url = "https://www.wko.at/oe/abfall/elektroaltgeraeteverordnung-uebersicht"
+source_type = "official"
+quote = "müssen sich eines Bevollmächtigten bedienen."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Makers and importers in Austria register in the EDM system before the first sale."
+
+[[fact]]
+id = "ie.name.register"
+market = "IE"
+claim = "Ireland: a person who trades under a name other than their own surname registers the business name"
+value = "required"
+unit = "text"
+source_url = "https://cro.ie/information-leaflets/business-names-registration-leaflet-5"
+source_type = "government"
+quote = "an individual who trades under a name which is not his/her true surname"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Companies Registration Office. Put owner name and business name on letters and e-mails."
+
+[[fact]]
+id = "ie.name.deadline"
+market = "IE"
+claim = "Ireland: time to register the business name after first use"
+value = "one month"
+unit = "text"
+source_url = "https://cro.ie/information-leaflets/business-names-registration-leaflet-5"
+source_type = "government"
+quote = "within one month of the date of adoption of the business name"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ie.name.fee"
+market = "IE"
+claim = "Ireland: price of registering a business name online"
+value = 20
+unit = "EUR"
+source_url = "https://www.gov.ie/en/service/b90c1-registering-a-business-name"
+source_type = "government"
+quote = "The fee for online registration is €20."
+accessed = 2026-12-30
+confidence = "high"
+notes = "40 EUR on paper."
+
+[[fact]]
+id = "ie.vat.exempt_limit"
+market = "IE"
+claim = "Ireland: yearly sales of goods above which a seller based there registers for VAT"
+value = 85000
+unit = "EUR"
+source_url = "https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/vat-thresholds.aspx"
+source_type = "government"
+quote = "€85,000, for persons supplying goods."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page of 6 May 2026; no change for 2027 found. Buying more than 41,000 EUR a year of stock from other EU states also triggers registration. A foreign seller has no limit."
+
+[[fact]]
+id = "ie.goods.reject_days"
+market = "IE"
+claim = "Ireland: a buyer may cancel and get a full refund for a fault reported within this time after delivery"
+value = 30
+unit = "days"
+source_url = "https://www.ccpc.ie/information-for-businesses/selling-goods-and-services/selling-products"
+source_type = "government"
+quote = "a short-term right to cancel and receive a full refund if they report a fault within 30 days of receiving the goods."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Rights Act 2022. After that: free repair or replacement first."
+
+[[fact]]
+id = "ie.goods.remedy_years"
+market = "IE"
+claim = "Ireland: years a buyer can claim for faulty goods"
+value = 6
+unit = "years"
+source_url = "https://www.ccpc.ie/information-for-businesses/selling-goods-and-services/selling-products"
+source_type = "government"
+quote = "Consumers can seek remedies for up to six years from the date they received the goods."
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes six in words"
+notes = "Three times the EU minimum. In the first year the shop has to prove the item was fine at delivery."
+
+[[fact]]
+id = "ie.order_button.wording"
+market = "IE"
+claim = "Ireland: the order button carries the words obligation to pay or similar"
+value = "obligation to pay"
+unit = "text"
+source_url = "https://www.ccpc.ie/information-for-businesses/selling-goods-and-services/selling-products"
+source_type = "government"
+quote = "it must be clearly labelled with words indicating 'obligation to pay' or similar."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Shopify text Pay now is widely used [know-how]."
+
+[[fact]]
+id = "ie.discount.enforced"
+market = "IE"
+claim = "Ireland: stores were taken to court for discounts not based on the lowest price of the previous 30 days"
+value = "court case 2026"
+unit = "text"
+source_url = "https://www.rte.ie/news/business/2026/0316/1563726-brown-thomas-arnotts-spared-conviction"
+source_type = "secondary"
+quote = "traders must base any discount on the lowest price in the previous 30 days."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Brown Thomas Arnotts paid 1,000 EUR to charity plus the costs of the regulator and avoided a conviction (March 2026)."
+
+[[fact]]
+id = "ie.marketing.fine"
+market = "IE"
+claim = "Ireland: fine on summary conviction for one unwanted marketing message"
+value = 5000
+unit = "EUR"
+source_url = "https://www.beauchamps.ie/publications/16996"
+source_type = "secondary"
+quote = "on summary conviction, a fine of €5,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm. Each message is its own offence; on indictment up to 250,000 EUR for a company."
+
+[[fact]]
+id = "ie.marketing.existing_customers"
+market = "IE"
+claim = "Ireland: own customers may get marketing without consent only when the first message goes out within 12 months of the sale"
+value = 12
+unit = "months"
+source_url = "https://www.dataprotection.ie/sites/default/files/uploads/2026-05/FAQ_Consent_Electronic_Direct_Marketing_April2020.pdf"
+source_type = "government"
+quote = "the initial direct marketing communication must be sent within 12 months of the date of the original sale."
+accessed = 2026-12-30
+confidence = "high"
+notes = "And only for similar own products, with a way out at the sale and in every message. An address list older than a year without a message is dead: ask for consent again."
+
+[[fact]]
+id = "dk.register.days_before"
+market = "DK"
+claim = "Denmark: a business that owes VAT registers at least this many days before it starts"
+value = 8
+unit = "days"
+source_url = "https://danskelove.dk/momsloven/47"
+source_type = "secondary"
+quote = "Anmeldelse til registrering skal ske senest 8 dage inden påbegyndelse af registreringspligtig virksomhed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "VAT act section 47. Done on virk.dk with MitID; you get the CVR number. No fee is named on the state pages read."
+
+[[fact]]
+id = "dk.vat.exempt_limit"
+market = "DK"
+claim = "Denmark: yearly sales above which a business registers for VAT"
+value = 50000
+unit = "DKK"
+source_url = "https://skat.dk/erhverv/moms/moms-saadan-goer-du/saadan-registrerer-du-din-virksomhed-for-moms?oid=1906460"
+source_type = "government"
+quote = "Din virksomhed skal momsregistreres, når virksomheden sælger momspligtige varer og ydelser for mere end 50.000 kr."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read as of November 2026; no change for 2027 found. About 6,700 EUR: a shop that works passes it in weeks, so register from the start and take the VAT on stock back."
+
+[[fact]]
+id = "dk.charge.at_dispatch"
+market = "DK"
+claim = "Denmark: the shop takes the money when the goods are sent, not at the order"
+value = "at dispatch"
+unit = "text"
+source_url = "https://www.danskerhverv.dk/presse-og-nyheder/nyheder/2024/december/hvornar-ma-du-trakke-pengene-for-forbrugernes-kob/"
+source_type = "secondary"
+quote = "Som udgangspunkt må du trække pengene, når varen bliver sendt og altså ikke på tidspunktet for selve købet."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Chamber of commerce on the view of the consumer ombudsman of March 2024; the ombudsman says the same (dk.charge.ombudsman). Goods made to order can be charged earlier when that is clearly agreed, not only in the terms."
+
+[[fact]]
+id = "dk.charge.ombudsman"
+market = "DK"
+claim = "Denmark: the consumer ombudsman says a shop normally cannot ask for payment before dispatch"
+value = "not before dispatch"
+unit = "text"
+source_url = "https://forbrugerombudsmanden.dk/media/18319/nettjek.pdf"
+source_type = "government"
+quote = "Du kan normalt ikke kræve betaling, før varen er afsendt, eller du har påbegyndt levering af tjenesteydelsen."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Official checklist Net-tjek."
+
+[[fact]]
+id = "dk.language.danish"
+market = "DK"
+claim = "Denmark: the information for the buyer is in Danish when you market in Danish"
+value = "Danish"
+unit = "text"
+source_url = "https://forbrugerombudsmanden.dk/media/18319/nettjek.pdf"
+source_type = "government"
+quote = "Oplysningerne skal være på dansk, hvis du markedsfører dine varer på dansk."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Terms included. Safety texts and manuals in Danish [know-how for the product law]."
+
+[[fact]]
+id = "dk.site.identity"
+market = "DK"
+claim = "Denmark: the site shows the business, its physical address and an e-mail address"
+value = "required"
+unit = "text"
+source_url = "https://forbrugerombudsmanden.dk/media/18319/nettjek.pdf"
+source_type = "government"
+quote = "Du skal give en række oplysninger på din hjemmeside om din virksomhed, dens fysiske adresse og e-mail-adressen."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Add the CVR number [know-how]."
+
+[[fact]]
+id = "dk.terms.complaint_body"
+market = "DK"
+claim = "Denmark: the terms name the complaint body for consumers"
+value = "required"
+unit = "text"
+source_url = "https://www.lovguiden.dk/praksisoversigt/erhverv-og-kontrakter/handelsbetingelser-webshop"
+source_type = "secondary"
+quote = "henvisning til det relevante klageorgan"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law guide on section 5 of the consumer complaints act: the board at Nævnenes Hus or an approved private one, plus your own complaint steps and an e-mail address."
+
+[[fact]]
+id = "dk.order_button.wording"
+market = "DK"
+claim = "Denmark: the order button says order with obligation to pay or something as clear"
+value = "ordre med betalingsforpligtelse"
+unit = "text"
+source_url = "https://www.lovguiden.dk/praksisoversigt/erhverv-og-kontrakter/handelsbetingelser-webshop"
+source_type = "secondary"
+quote = "»ordre med betalingsforpligtelse« el.lign."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consumer contracts act section 12: with a wrong button the buyer is not bound."
+
+[[fact]]
+id = "dk.withdrawal.not_told.fine"
+market = "DK"
+claim = "Denmark: fine a court gave a web shop that did not tell buyers about the 14 days"
+value = 20000
+unit = "DKK"
+source_url = "https://www.lovguiden.dk/praksisoversigt/erhverv-og-kontrakter/handelsbetingelser-webshop"
+source_type = "secondary"
+quote = "bøde på 20.000 kr. ved byretten"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Upper limit for such breaches 4% of turnover by the same page."
+
+[[fact]]
+id = "dk.withdrawal_button.label"
+market = "DK"
+claim = "Denmark: accepted label of the withdrawal function"
+value = "Fortryd aftale"
+unit = "text"
+source_url = "https://plesner.com/en/news/new-bill-introduces-mandatory-withdrawal-function-and-new-obligations-providers-financial"
+source_type = "secondary"
+quote = "Fortryd aftale"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm on the bill: from 19 June 2026, label Fortryd aftale, Withdraw from contract here or as clear. The state portal virk.dk lists the act with the start 19/06/2026."
+
+[[fact]]
+id = "dk.spam.fine"
+market = "DK"
+claim = "Denmark: fine for a marketing mail without consent, 1 to 30 messages"
+value = 20000
+unit = "DKK"
+source_url = "https://www.danskerhverv.dk/presse-og-nyheder/nyheder/2024/januar/forbrugerombudsmanden-giver-20.000-kr.-i-bode-for-en-spam-mail"
+source_type = "secondary"
+quote = "Bødetaksten er 20.000 kr., når der er sendt mellem 1 og 30 uanmodede mails i en udsendelse."
+accessed = 2026-12-30
+confidence = "high"
+notes = "More messages cost more, repeats plus 20%. One single mail was fined. Own customers only when they were told at the sale and could say no."
+
+[[fact]]
+id = "dk.packaging.register_days"
+market = "DK"
+claim = "Denmark: entry in the producer register is due this many days before the first packaging goes out"
+value = 14
+unit = "days"
+source_url = "https://dinero.dk/nyheder/udvidet-producentansvar-emballage/"
+source_type = "vendor"
+quote = "senest 14 dage før, tilgængeliggørelsen af emballagen påbegyndes"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Accounting software, October 2025. Single-use packaging also needs membership in a collective scheme."
+
+[[fact]]
+id = "dk.packaging.small_simplified"
+market = "DK"
+claim = "Denmark: under eight tonnes of packaging a year the report is simpler, the duty stays"
+value = "simpler report under 8 tonnes"
+unit = "text"
+source_url = "https://dinero.dk/nyheder/udvidet-producentansvar-emballage/"
+source_type = "vendor"
+quote = "Bagatelgrænsen på otte ton betyder i stedet"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Yearly report by 1 June. Example costs of 2025: about 2.90 DKK a kilo of paper packaging and 1,500 DKK a year membership at one scheme."
+
+[[fact]]
+id = "hu.register.free"
+market = "HU"
+claim = "Hungary: reporting the start as a sole trader (egyéni vállalkozó) costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://nav.gov.hu/Elethelyzetek-adozasa/vallalkozas/Egyeni-vallalkozas-inditasa"
+source_type = "government"
+quote = "A tevékenység megkezdésének bejelentése díj- és illetékmentes, azaz ingyenes."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Online at the tax office NAV or at its counters."
+
+[[fact]]
+id = "hu.register.start"
+market = "HU"
+claim = "Hungary: the sole trader may start on the day of the entry in the register"
+value = "day of entry"
+unit = "text"
+source_url = "https://nav.gov.hu/Elethelyzetek-adozasa/vallalkozas/Egyeni-vallalkozas-inditasa"
+source_type = "government"
+quote = "Az egyéni vállalkozó a nyilvántartásba vétel napján kezdheti meg tevékenységét."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hu.register.notary"
+market = "HU"
+claim = "Hungary: a mail-order trader notifies the municipal clerk (jegyző) of the town of its seat"
+value = "clerk of the seat"
+unit = "text"
+source_url = "https://njt.jog.gov.hu/jogszabaly/2009-210-20-22"
+source_type = "government"
+quote = "a kereskedő székhelye szerinti település"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Government decree 210/2009, sections 2 and 6. The notice says in which area you sell. Without it the clerk can stop the trade for up to 90 days."
+
+[[fact]]
+id = "hu.vat.exempt_limit.2027"
+market = "HU"
+claim = "Hungary: yearly turnover up to which a small seller can choose VAT exemption in 2027"
+value = 22000000
+unit = "HUF"
+source_url = "https://nav.gov.hu/ado/afa/2027-tol_emelkedik_az_alanyi_adomentesseg_ertekhatara"
+source_type = "government"
+quote = "22 millió forintra emelkedik"
+accessed = 2026-12-30
+confidence = "high"
+derived = "22 million (millió) in the quote"
+notes = "An existing business had to choose it by 31 December 2026; a new one chooses it with the registration [know-how]. About 60,000 EUR."
+
+[[fact]]
+id = "hu.invoice.online_report"
+market = "HU"
+claim = "Hungary: invoices to private persons are reported to the tax office online too"
+value = "included"
+unit = "text"
+source_url = "https://nav.gov.hu/ado/afa/A_szamlakibocsatok_sz20201231"
+source_type = "government"
+quote = "a nem áfaalany személynek, szervezetnek és a külföldi áfaalanynak kiállított számla is."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Since January 2021. Name and address of a private buyer are left out of the report. Use Hungarian invoicing software with the NAV link and connect it to the shop."
+
+[[fact]]
+id = "hu.receipt.report.start"
+market = "HU"
+claim = "Hungary: data of handwritten and computer-made receipts go to the tax office since 1 September 2026"
+value = "2026-09-01"
+unit = "date"
+source_url = "https://nav.gov.hu/ado/enyugta/nyugtaadat-szolgaltatas"
+source_type = "government"
+quote = "2026. szeptember 1-től"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Within 3 calendar days of issue. A shop that sends an invoice for every order through linked software avoids this second report."
+
+[[fact]]
+id = "hu.receipt.enough_limit"
+market = "HU"
+claim = "Hungary: below this amount a receipt is enough for a private buyer who has paid by delivery and asks for no invoice"
+value = 900000
+unit = "HUF"
+source_url = "https://hbkik.hu/wp-content/uploads/2025/02/18Aszamlanyugtakibocsatasanakalapvetoszabalyai2025.02.03.pdf"
+source_type = "secondary"
+quote = "Áfával számítottan 900 000 forintos értékhatár alatt mentesül a számlaadási kötelezettség alól az adóalany"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "County chamber of commerce, February 2025. An invoice for every order is simpler and always allowed."
+
+[[fact]]
+id = "hu.guarantee.mid"
+market = "HU"
+claim = "Hungary: mandatory guarantee for listed durable goods from 10,000 to 250,000 HUF"
+value = 2
+unit = "years"
+source_url = "https://njt.jog.gov.hu/jogszabaly/2003-151-20-22"
+source_type = "government"
+quote = "10 000 forintot elérő, de 250 000 forintot meg nem haladó eladási ár esetén két év"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes two in words (két év)"
+notes = "Decree 151/2003, text of 9 December 2026. In this guarantee the seller has to prove that a fault came later [know-how]."
+
+[[fact]]
+id = "hu.guarantee.high"
+market = "HU"
+claim = "Hungary: mandatory guarantee for listed durable goods above 250,000 HUF"
+value = 3
+unit = "years"
+source_url = "https://njt.jog.gov.hu/jogszabaly/2003-151-20-22"
+source_type = "government"
+quote = "250 000 forint eladási ár felett három év."
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes three in words (három év)"
+
+[[fact]]
+id = "hu.guarantee.card_limit"
+market = "HU"
+claim = "Hungary: up to this price no guarantee card is needed, the proof of payment is enough"
+value = 100000
+unit = "HUF"
+source_url = "https://njt.jog.gov.hu/jogszabaly/2003-151-20-22"
+source_type = "government"
+quote = "nem köteles jótállási jegy kiállítására"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "amount read in the same paragraph (100,000 HUF), the quote carries the exemption only"
+notes = "Section 3/A: price not above 100,000 HUF. Above it the card goes to the buyer with the goods."
+
+[[fact]]
+id = "hu.guarantee.list"
+market = "HU"
+claim = "Hungary: the mandatory guarantee covers the new durable goods on a list once the price reaches 10,000 HUF"
+value = 10000
+unit = "HUF"
+source_url = "https://njt.jog.gov.hu/jogszabaly/2024-10-20-06"
+source_type = "government"
+quote = "új tartós fogyasztási cikkekre terjed ki, ha azok eladási ára eléri a 10 000 forintot."
+accessed = 2026-12-30
+confidence = "high"
+notes = "38 groups: home appliances, tools, garden machines, bicycles, phones and IT, furniture, mattresses, lamps, sports gear, electric toys, watches, jewellery, instruments and their parts."
+
+[[fact]]
+id = "hu.manual.hungarian"
+market = "HU"
+claim = "Hungary: every product except food comes with a clear manual in Hungarian"
+value = "Hungarian"
+unit = "text"
+source_url = "https://cdn.nkfh.gov.hu/static/uploads/PE_002_00574_6_2026_hatarozat_cc1d67925d.pdf"
+source_type = "government"
+quote = "minden nem élelmiszer termékhez közérthető és egyértelmű, magyar nyelvű használati és kezelési útmutatót kell biztosítson"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decision of 2026 against a web shop. An English manual with a note is not enough."
+
+[[fact]]
+id = "hu.fine.repeat.min"
+market = "HU"
+claim = "Hungary: lowest fine for a repeated breach in e-commerce"
+value = 400000
+unit = "HUF"
+source_url = "https://cdn.nkfh.gov.hu/static/uploads/PE_002_00574_6_2026_hatarozat_cc1d67925d.pdf"
+source_type = "government"
+quote = "a bírság minimum összege 400 ezer forint, az irányadó bírságösszeg pedig 2,2 millió forint"
+accessed = 2026-12-30
+confidence = "high"
+derived = "400 thousand (ezer) in the quote"
+notes = "The guide amount is 2.2 million HUF. The first time this shop got a warning and 30 days to repair."
+
+[[fact]]
+id = "hu.site.arbitration"
+market = "HU"
+claim = "Hungary: a shop was ordered to name the arbitration board (békéltető testület) of its county on the site"
+value = "required"
+unit = "text"
+source_url = "https://cdn.nkfh.gov.hu/static/uploads/PE_002_00574_6_2026_hatarozat_cc1d67925d.pdf"
+source_type = "government"
+quote = "hiányzik a Pest vármegyei békéltető testület."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The same decision found no model form for withdrawal and a former price that was not the lowest of 30 days."
+
+[[fact]]
+id = "hu.complaint.days"
+market = "HU"
+claim = "Hungary: a written complaint is answered in writing within this time"
+value = 30
+unit = "days"
+source_url = "https://njt.jog.gov.hu/jogszabaly/1997-155-00-00"
+source_type = "government"
+quote = "harminc napon belül köteles írásban érdemben igazolható módon megválaszolni."
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes thirty in words (harminc)"
+notes = "Consumer protection act section 17/A. Keep complaint and answer 3 years. A refusal names the authority and the arbitration board with address."
+
+[[fact]]
+id = "hu.withdrawal_button.start"
+market = "HU"
+claim = "Hungary: web shops offer an electronic cancellation option since 19 June 2026"
+value = "2026-06-19"
+unit = "date"
+source_url = "https://nkfh.gov.hu/en/news/the-consumer-protection-authority-is-checking-that-online-stores-provide-a-cancellation-option"
+source_type = "government"
+quote = "starting June 19, 2026, companies will be required to provide consumers with an electronic cancellation option"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The authority checks it. A label such as Mégsem or Visszaküldés is not enough by the press: name the withdrawal from the contract, for example Elállás a szerződéstől [wording is know-how]."
+
+[[fact]]
+id = "hu.marketing.optin"
+market = "HU"
+claim = "Hungary: advertising by e-mail or SMS needs prior consent"
+value = "opt-in"
+unit = "text"
+source_url = "https://english.nmhh.hu/electronic-advertising"
+source_type = "government"
+quote = "the prior, unambiguous, explicit and voluntary consent of the natural person to receive the advertisements is required."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Media authority. No exception for own customers is named. Mark the message as advertising, name the sender, give a visible way out."
+
+[[fact]]
+id = "bg.register.et.fee"
+market = "BG"
+claim = "Bulgaria: state fee to enter a sole trader (ET) in the commercial register online"
+value = 7.67
+unit = "EUR"
+source_url = "https://vivid.money/bg-bg/blog/registratsiya-na-firma/"
+source_type = "vendor"
+quote = "7,67 €"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "15.34 EUR on paper; a one-person company (EOOD) 28.12 EUR online. Decided by the end of the next working day by the same page."
+
+[[fact]]
+id = "bg.vat.exempt_limit.2027"
+market = "BG"
+claim = "Bulgaria: yearly turnover above which a business registers for VAT, from 1 January 2027"
+value = 60000
+unit = "EUR"
+source_url = "https://kik-info.com/novini/novini-i-akcenti/Novo-ot-DV-br-110-Promenite-v-ZDDS.208960.php"
+source_type = "secondary"
+quote = "60 000 евро от 1 януари 2027 г."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tax publisher on State Gazette 110 of 2026. Until the end of 2026 it was 51,130 EUR; 70,000 from 2028, 75,000 from 2029."
+
+[[fact]]
+id = "bg.shop.declare_nra"
+market = "BG"
+claim = "Bulgaria: a shop whose payments need a fiscal receipt files annex 33 (data of the e-shop) with the tax agency NRA"
+value = "annex 33"
+unit = "text"
+source_url = "https://kik-info.com/stanovishta-na-nap/27b646afb7c33ba89f33b5f338f85f1b"
+source_type = "secondary"
+quote = "възниква задължение за подаване на Приложение № 33 до НАП"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Summary of an NRA opinion on Ordinance N-18. File before the first sale (bg.shop.card_only names the shop data asked)."
+
+[[fact]]
+id = "bg.shop.no_fiscal_payments"
+market = "BG"
+claim = "Bulgaria: bank transfer and postal money transfer need no fiscal receipt"
+value = "bank and postal transfer"
+unit = "text"
+source_url = "https://kik-info.com/novini/novini-i-akcenti/Elektronnite-magazini-koito-nyamat-zadalzhenie-da-izdavat-kasov.143994.php"
+source_type = "secondary"
+quote = "(например, банкови парични преводи и пощенски парични преводи)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax agency answer of January 2019. Cash on delivery through a courier that pays out as postal money transfer (пощенски паричен превод) fits here: ask the courier for that product."
+
+[[fact]]
+id = "bg.shop.card_only"
+market = "BG"
+claim = "Bulgaria: a shop that takes only cards online may send its own electronic document instead of a fiscal receipt"
+value = "electronic document"
+unit = "text"
+source_url = "https://kik-info.com/novini/novini-i-akcenti/Promenite-za-onlayn-magazinite-pri-plashtaniya-s-karti.154920.php"
+source_type = "secondary"
+quote = "може да не се издава касов бон от фискално устройство"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Rules of 2020, not re-read for 2027. Conditions: numbered document with QR code by e-mail, payment data filed with NRA, monthly audit file by the 15th. Shopify does not make it by itself: take a Bulgarian app."
+
+[[fact]]
+id = "bg.language.labels"
+market = "BG"
+claim = "Bulgaria: goods are offered with labels in Bulgarian"
+value = "Bulgarian"
+unit = "text"
+source_url = "https://kik-info.com/normativna-baza/zakoni/zzp/"
+source_type = "government"
+quote = "Търговецът е длъжен да предлага на потребителите стоки с етикети на български език"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer protection act article 9, text on a tax publisher site. Stick a Bulgarian label on imported goods before they leave."
+
+[[fact]]
+id = "bg.order_button.wording"
+market = "BG"
+claim = "Bulgaria: the order button says order with obligation to pay"
+value = "поръчка със задължение за плащане"
+unit = "text"
+source_url = "https://kik-info.com/normativna-baza/zakoni/zzp/"
+source_type = "government"
+quote = "поръчка със задължение за плащане"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 49. Another equally clear text is allowed; without it the buyer is not bound."
+
+[[fact]]
+id = "bg.discount.prior_price"
+market = "BG"
+claim = "Bulgaria: the former price is the lowest price the seller used in at least the last 30 days"
+value = 30
+unit = "days"
+source_url = "https://kik-info.com/normativna-baza/zakoni/zzp/"
+source_type = "government"
+quote = "Предишна цена е най-ниската цена на стоката или услугата, която търговецът е прилагал през период, не по-кратък от 30 дни"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 65."
+
+[[fact]]
+id = "bg.withdrawal_button.label"
+market = "BG"
+claim = "Bulgaria: label of the withdrawal button, in law since 24 September 2026"
+value = "откажете се от договора тук"
+unit = "text"
+source_url = "https://kik-info.com/normativna-baza/darzhaven-vestnik/2026/87/"
+source_type = "government"
+quote = "откажете се от договора тук"
+accessed = 2026-12-30
+confidence = "high"
+notes = "New article 52a, State Gazette 87 of 24 September 2026. Second button: потвърждавам отказа."
+
+[[fact]]
+id = "bg.withdrawal_button.fine.max"
+market = "BG"
+claim = "Bulgaria: highest fine for a shop without the withdrawal button"
+value = 3000
+unit = "EUR"
+source_url = "https://kik-info.com/normativna-baza/darzhaven-vestnik/2026/87/"
+source_type = "government"
+quote = "700 до 3000 евро"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The other band in the act is 200 to 1,500 EUR; which one is for persons and which for firms was not spelled out on the page, by the usual pattern the higher one is for firms and sole traders."
+
+[[fact]]
+id = "bg.marketing.optin"
+market = "BG"
+claim = "Bulgaria: no unsolicited commercial message to a consumer without prior consent"
+value = "opt-in"
+unit = "text"
+source_url = "https://kik-info.com/normativna-baza/zakoni/0X2135530547/"
+source_type = "government"
+quote = "Забранява се изпращането на непоискани търговски съобщения на потребители без предварителното им съгласие."
+accessed = 2026-12-30
+confidence = "high"
+notes = "E-commerce act article 6. Fines in the text read still stand in leva: 500 to 2,000 for firms and sole traders, 1,000 to 4,000 on repeat (divide by 1.95583)."
+
+[[fact]]
+id = "bg.site.identity"
+market = "BG"
+claim = "Bulgaria: the site gives free, direct and permanent access to the seller data"
+value = "required"
+unit = "text"
+source_url = "https://kik-info.com/normativna-baza/zakoni/0X2135530547/"
+source_type = "government"
+quote = "Доставчикът на услуги на информационното общество е длъжен да предоставя безпрепятствен, пряк и постоянен достъп"
+accessed = 2026-12-30
+confidence = "high"
+notes = "E-commerce act article 4: name, seat, contact, register entry, and whether prices include tax and delivery. Fine for firms 500 to 2,500 leva in the text read."
+
+[[fact]]
+id = "sg.register.fee"
+market = "SG"
+claim = "Singapore: price of registering a sole proprietorship with ACRA"
+value = 100
+unit = "SGD"
+source_url = "https://www.acra.gov.sg/manage/sole-proprietorship-partnerships/service-transaction-fees"
+source_type = "government"
+quote = "Register new business entity | $100"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rows of the fee table; plus 15 SGD for the name, renewal 30 SGD. The page read gave no split by one or three years."
+
+[[fact]]
+id = "sg.register.before_start"
+market = "SG"
+claim = "Singapore: the business is registered before it starts"
+value = "before the start"
+unit = "text"
+source_url = "https://www.acra.gov.sg/manage/sole-proprietorship-partnerships/key-requirements-common-offences/common-offences/"
+source_type = "government"
+quote = "You must register your business before you start operating"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Trading without it is an offence under section 35 of the Business Names Registration Act."
+
+[[fact]]
+id = "sg.register.own_name_exempt"
+market = "SG"
+claim = "Singapore: a person trading only under their full own name need not register"
+value = "exempt"
+unit = "text"
+source_url = "https://sso.agc.gov.sg/Act/BNRA2014"
+source_type = "government"
+quote = "any individual proprietor carrying on business under only the individual proprietor's full name"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A shop with a brand name is not this case. Payment providers and marketplaces ask for a UEN [know-how]."
+
+[[fact]]
+id = "sg.register.foreigners"
+market = "SG"
+claim = "Singapore: foreigners register a business only through a corporate service provider"
+value = "service provider"
+unit = "text"
+source_url = "https://www.acra.gov.sg/register/business/requirements-eligibility/"
+source_type = "government"
+quote = "Foreigners must engage a Corporate Service Provider (CSP) to reserve a name and register a business structure."
+accessed = 2026-12-30
+confidence = "high"
+notes = "And at least one person resident in Singapore. A foreign shop can sell from abroad without a local firm."
+
+[[fact]]
+id = "sg.gst.local_limit"
+market = "SG"
+claim = "Singapore: yearly taxable turnover above which a local business registers for GST"
+value = 1000000
+unit = "SGD"
+source_url = "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst"
+source_type = "government"
+quote = "more than $1 million at the end of the calendar year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Apply by 30 January of the next year, or within 30 days once you expect to pass it in the next 12 months."
+
+[[fact]]
+id = "sg.records.years"
+market = "SG"
+claim = "Singapore: years a self-employed person keeps records"
+value = 5
+unit = "years"
+source_url = "https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/keeping-proper-records-and-accounts"
+source_type = "government"
+quote = "You should keep proper records and accounts for 5 years."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Send a numbered order receipt for each sale and keep it [the detail of the receipt duty was not readable]."
+
+[[fact]]
+id = "sg.price.headline_total"
+market = "SG"
+claim = "Singapore: charges a buyer cannot avoid belong in the headline price"
+value = "included"
+unit = "text"
+source_url = "https://www.ccs.gov.sg/consumer-protection/legislation-and-guidelines/guidelines-on-price-transparency/"
+source_type = "government"
+quote = "are included in the total headline price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Guidelines of the consumer watchdog CCS on price transparency. Add-ons only as opt-in."
+
+[[fact]]
+id = "sg.price.discount_period"
+market = "SG"
+claim = "Singapore: a time-limited discount states its period clearly and truly"
+value = "required"
+unit = "text"
+source_url = "https://www.ccs.gov.sg/consumer-protection/legislation-and-guidelines/guidelines-on-price-transparency/"
+source_type = "government"
+quote = "should state the time period clearly and accurately"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Keep a record of past sales and prices to prove the former price."
+
+[[fact]]
+id = "sg.dark_patterns.case.2026"
+market = "SG"
+claim = "Singapore: three online retailers were caught with random visitor counts, empty countdowns and endless sales"
+value = "May 2026"
+unit = "text"
+source_url = "https://ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/three-online-retailers-caught-using-false-urgency-tactics-and-misleading-claims-to-pressure-shoppers/"
+source_type = "government"
+quote = "XX people are looking at this product right now."
+accessed = 2026-12-30
+confidence = "high"
+notes = "18 May 2026. One of them, Light In The Box, sells from abroad and had to clean its sites too. No fine, they signed undertakings. Take urgency apps off the shop."
+
+[[fact]]
+id = "sg.lemon.months"
+market = "SG"
+claim = "Singapore: a defect that shows within this time counts as there at the sale"
+value = 6
+unit = "months"
+source_url = "https://www.mti.gov.sg/-/media/MTI/Legislation/Legislation/General-Advisory-on-Amendments-to-the-Consumer-Protection-Fair-Trading-Act-and-Hire-Purchase-Act/Lemon-Law-FAQs.pdf"
+source_type = "government"
+quote = "if a defect is detected within 6 months, it is presumed that the defect existed at the time of sale or delivery."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Ministry FAQ on the lemon law."
+
+[[fact]]
+id = "sg.lemon.cost"
+market = "SG"
+claim = "Singapore: the shop pays for the repair, postage included"
+value = "shop pays"
+unit = "text"
+source_url = "https://www.mti.gov.sg/-/media/MTI/Legislation/Legislation/General-Advisory-on-Amendments-to-the-Consumer-Protection-Fair-Trading-Act-and-Hire-Purchase-Act/Lemon-Law-FAQs.pdf"
+source_type = "government"
+quote = "the retailer must bear any necessary costs incurred in providing repairs"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Foreign online shops are covered as well by the same FAQ."
+
+[[fact]]
+id = "sg.lemon.no_contracting_out"
+market = "SG"
+claim = "Singapore: a no refunds line does not free the shop from faulty goods"
+value = "void"
+unit = "text"
+source_url = "https://www.mti.gov.sg/-/media/MTI/Legislation/Legislation/General-Advisory-on-Amendments-to-the-Consumer-Protection-Fair-Trading-Act-and-Hire-Purchase-Act/Lemon-Law-FAQs.pdf"
+source_type = "government"
+quote = "The retailer cannot contract out his obligations under the law."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sg.privacy.dpo"
+market = "SG"
+claim = "Singapore: every organisation names a data protection officer and publishes the contact"
+value = "required"
+unit = "text"
+source_url = "https://chambers.com/practice-guides/guides/data-protection-privacy-2026/singapore/law-and-practice"
+source_type = "secondary"
+quote = "Appoint a Data Protection Officer (DPO) and make the DPO's business contact details publicly available."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A sole trader names themself and puts a role address such as privacy@ on the site."
+
+[[fact]]
+id = "sg.privacy.fine.max"
+market = "SG"
+claim = "Singapore: highest fixed penalty under the data protection act; 10% of local turnover if that is more"
+value = 1000000
+unit = "SGD"
+source_url = "https://chambers.com/practice-guides/guides/data-protection-privacy-2026/singapore/law-and-practice"
+source_type = "secondary"
+quote = "currently can reach SGD1 million or 10% of the organisation's annual turnover in Singapore, whichever is higher"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A breach that must be told goes to the regulator within three calendar days of the assessment."
+
+[[fact]]
+id = "sg.dnc.check_days"
+market = "SG"
+claim = "Singapore: a check of phone numbers against the Do Not Call register holds this long"
+value = 21
+unit = "days"
+source_url = "https://singaporelegaladvice.com/law-articles/do-not-call-registry-marketing-singapore-phone-numbers/"
+source_type = "secondary"
+quote = "All results are valid for 21 days."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "For calls, SMS and WhatsApp marketing to Singapore numbers. Clear written consent of the person makes the check unnecessary."
+
+[[fact]]
+id = "sg.spam.stop_days"
+market = "SG"
+claim = "Singapore: marketing e-mail stops within this time after an unsubscribe request"
+value = 10
+unit = "business days"
+source_url = "https://sso.agc.gov.sg/Act/SCA2007"
+source_type = "government"
+quote = "the expiry of 10 business days after the day on which the unsubscribe request is submitted"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Spam Control Act. Bulk starts above 100 similar messages in 24 hours."
+
+[[fact]]
+id = "sg.safety_mark.categories"
+market = "SG"
+claim = "Singapore: number of groups of electrical and gas goods that need registration and the SAFETY Mark before sale"
+value = 33
+unit = "categories"
+source_url = "https://consumerproductsafety.gov.sg/suppliers/cpsr/overview-of-cpsr"
+source_type = "government"
+quote = "33 categories of household electrical, electronic and gas appliances & accessories"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Adapters, chargers, hair dryers, kettles, fans, plugs are typical [examples are know-how]."
+
+[[fact]]
+id = "sg.safety_mark.fine.max"
+market = "SG"
+claim = "Singapore: highest fine for selling an unregistered controlled good, or two years in prison"
+value = 10000
+unit = "SGD"
+source_url = "https://consumerproductsafety.gov.sg/suppliers/cpsr/overview-of-cpsr"
+source_type = "government"
+quote = "a fine not exceeding S$10,000 or imprisonment for a term not exceeding two years or both"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Per offence: a supplier paid 15,000 SGD for three (circular of March 2026)."
+
+[[fact]]
+id = "sg.safety_mark.advertising"
+market = "SG"
+claim = "Singapore: advertising an unregistered controlled good is already an offence"
+value = "offence"
+unit = "text"
+source_url = "https://www.consumerproductsafety.gov.sg/files/circulars/2026_03_18_circular.pdf"
+source_type = "government"
+quote = "supplying (or advertising for supply) of unregistered Controlled Goods (CGs) in Singapore constitutes an offence"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So no test ads before the registration number is in hand."
+
+[[fact]]
+id = "sg.cosmetics.fee"
+market = "SG"
+claim = "Singapore: price of notifying a cosmetic product, each of the first three variants"
+value = 13
+unit = "SGD"
+source_url = "https://www.hsa.gov.sg/cosmetic-products/fees/"
+source_type = "government"
+quote = "Single product or each of the first 3 variants of a product | $ 13"
+accessed = 2026-12-30
+confidence = "high"
+notes = "28 SGD for eye, lip, dental products and some hair dyes; 8 SGD for each further variant. The notification is filed by a local company [know-how]."
+
+[[fact]]
+id = "sg.creator.disclosure"
+market = "SG"
+claim = "Singapore: paid reviews and endorsements are clearly marked"
+value = "required"
+unit = "text"
+source_url = "https://www.marketing-interactive.com/asas-issues-new-guidelines-for-online-and-social-media-marketing"
+source_type = "secondary"
+quote = "Paid reviews, testimonials and endorsements have to be clearly indicated."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Self-regulation of the advertising authority ASAS since 2016; no state fine found."
+
+[[fact]]
+id = "sg.ecom.tr76"
+market = "SG"
+claim = "Singapore: the national e-commerce guideline TR 76 asks shops to show who they are and how to reach them"
+value = "guideline"
+unit = "text"
+source_url = "https://cms.law/en/sgp/legal-updates/singapore-issues-new-national-e-commerce-standard-to-build-trust-and-transparency-in-online-transactions"
+source_type = "secondary"
+quote = "display its organisational information and contact details on its website"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Practical guidance, not a law; revised in September 2025 against scams. Banks and buyers look for it."
+
+[[gap]]
+question = "France: does the small-business VAT limit of 85,000 EUR stand on 1 January 2027"
+tried = "No official page for 2027 found; the guide read is of March 2026. Read impots.gouv.fr in January."
+
+[[gap]]
+question = "Netherlands: in which cases an invoice to a private person is a duty, and the KVK fee of 2027"
+tried = "The tax office refers to a page \"Wie zijn verplicht te factureren?\" that was not reached; KVK says only that the fee follows inflation."
+
+[[gap]]
+question = "Spain: does each region still run the register of distance sellers, and is the invoice duty different for sales by post"
+tried = "The decree of 2010 was read, no regional office."
+
+[[gap]]
+question = "Italy: exact cost of the register entry, and the flat-rate limit in the budget law for 2027"
+tried = "The accounting guides name \"a few dozen euro\" for chamber duties; the page for 2027 at economia-italia.com did not open. A fine for a missing SCIA was not found."
+
+[[gap]]
+question = "Greece: which device or provider an online shop must use for retail receipts, and who gives the receipt for cash at the door"
+tried = "The decision of 2014 on exemptions from the till names no online sale; the circular on card terminals leaves it open. Ask the accountant: fiscal till, certified provider or both. myDATA fines were not read."
+
+[[gap]]
+question = "Belgium: business counter price from January 2027"
+tried = "The list of March 2026 is the newest found; Acerta did not open."
+
+[[gap]]
+question = "Portugal: months free of social security for a first-time sole trader"
+tried = "The vendor guide says that relief exists, without the length; gov.pt could not be read by machine."
+
+[[gap]]
+question = "Austria: is an invoice to a private buyer a duty for sales inside Austria, and the flat packaging fee in euro"
+tried = "The chamber page for distance sales is old and does not say; collection systems show prices on request."
+
+[[gap]]
+question = "Austria: how cash collected by the Post counts for the cash register duty"
+tried = "The chamber page is silent on cash on delivery."
+
+[[gap]]
+question = "Ireland: text and start of the Irish withdrawal button rule for goods, and its penalty"
+tried = "Arthur Cox and William Fry speak of a new section 115A and of a late transposition; the statutory instrument of 2026 was not opened."
+
+[[gap]]
+question = "Ireland: price and way of registering for electrical goods as a small online seller"
+tried = "Not opened; ask the WEEE register before the first electrical item."
+
+[[gap]]
+question = "Denmark: official statement that a sole trader registers free of charge"
+tried = "The state pages name no fee; a legal service calls its own help free."
+
+[[gap]]
+question = "Denmark: product groups with a duty for Danish manuals outside the general product safety law"
+tried = "Guides of the safety authority were listed but not read."
+
+[[gap]]
+question = "Hungary: price per kilo of the MOHU fee in 2027 and any small-quantity relief for web shops"
+tried = "The Austrian chamber names neither; the Hungarian decree 80/2023 was not read."
+
+[[gap]]
+question = "Bulgaria: current fine in euro for a shop not declared to the tax agency, and the rules for card-only shops in 2027"
+tried = "The opinions are of 2019 and 2020 and one stands behind a subscription."
+
+[[gap]]
+question = "Bulgaria: may a person sell without the entry as sole trader, as a freelancer with a BULSTAT number"
+tried = "Not settled by the pages read. Buying to resell is trade: register the ET or EOOD."
+
+[[gap]]
+question = "Singapore: must a sole trader print name and UEN on site and invoices, and the fine for trading unregistered"
+tried = "The act was cut off in the reader; ACRA names the offence without the amount."
+
+[[gap]]
+question = "Singapore: fine or damages under the Spam Control Act and the <ADV> label"
+tried = "The part of the act read does not hold them."

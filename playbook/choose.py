@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import ROOT, adtest, listings, scenario
 
-EU = ["DE", "FR", "IT", "ES", "NL", "PL", "RO", "GR", "PT", "BE", "SE", "CZ"]
+EU = ["DE", "FR", "IT", "ES", "NL", "PL", "RO", "GR", "PT", "BE", "SE", "CZ", "AT", "IE", "DK", "HU", "BG"]
 ELSEWHERE = {"amazon_sa": "SA", "amazon_ae": "AE", "amazon_eg": "EG", "amazon_tr": "TR"}      # marketplaces that sell in one country only
 NOT_FOR = {("other-us-llc", "DZ"): "whether a resident of Algeria may own a company abroad and leave its money there without the central bank's permission is not in this repo. Get the bank's written answer first"}
 CAPS = {"salla": ("withdrawals stop at 5,000 SAR a day (F:salla.payout.daily-cap.sa), and VAT invoices need the Pro plan (F:salla.pro.annual.sa)", 40_000)}

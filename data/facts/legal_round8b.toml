@@ -1,0 +1,2607 @@
+# Legal checklists for PE, AR, LK, GH, NZ, JP and currency rules for owners in DZ, EG, TN, MA, BD, LK, NG, PK, IQ, AR. Read on 2026-12-30.
+# Percent values are percent numbers, as docs/research/PROTOCOL.md says.
+
+[[fact]]
+id = "jp.site.notice.identity"
+market = "JP"
+claim = "Japan: a shop that sells at a distance must show the seller's name, address and phone number"
+value = "name, address, phone"
+unit = "text"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/torihiki/compliance/documents/b01.pdf"
+source_type = "government"
+quote = "販売業者の氏名・名称、住所及び電話番号（省令8条1号）"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Specified Commercial Transactions Act, article 11. A company selling on the internet adds the name of its head or of the person in charge. The page also needs price, shipping, payment time and way, delivery time and the return terms."
+
+[[fact]]
+id = "jp.site.notice.on_request"
+market = "JP"
+claim = "Japan: some items of the seller notice may be left out if the ad says they are sent without delay on request"
+value = "on request, without delay"
+unit = "text"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/torihiki/compliance/documents/b01.pdf"
+source_type = "government"
+quote = "消費者から請求があれば取引条件を記載した書面か電子メールを遅滞なく提供できる旨表示してあるときは、表示の一部を省略できる"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 11, last sentence. A home seller may use it for address and phone (know-how), but must really answer. Return terms, sales limits and the terms of repeat orders may never be left out."
+
+[[fact]]
+id = "jp.checkout.final_screen"
+market = "JP"
+claim = "Japan: the last screen before the order must list six items together"
+value = 6
+unit = "items"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/center/kyoiku/web/kou05/assets/data/kaisetsu_4.pdf"
+source_type = "government"
+quote = "最終確認画面では、消費者が申込内容に関する必要な情報をきちんと一覧性をもって確認できるようにするため、次の６つの項目を表示しなければならないことになっています。"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes 6 as a full-width digit"
+notes = "Article 12-6: quantity, price with shipping, payment time and way, delivery time, order period if any, cancellation terms. A buyer misled by the screen may cancel the order (article 15-4)."
+
+[[fact]]
+id = "jp.checkout.fine.person"
+market = "JP"
+claim = "Japan: fine for a person who leaves items off the final order screen"
+value = 3000000
+unit = "JPY"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/torihiki/compliance/documents/b01.pdf"
+source_type = "government"
+quote = "３年以下の懲役又は３００万円以下の罰金／法人は１億円以下の罰金刑"
+accessed = 2026-12-30
+confidence = "high"
+derived = "300万円 is 3,000,000 yen"
+notes = "Also up to three years of prison; a company pays up to JPY 100 million. A screen that misleads: up to JPY 1 million."
+
+[[fact]]
+id = "jp.ads.exaggerated.fine"
+market = "JP"
+claim = "Japan: fine for false or exaggerated ads of a distance seller"
+value = 1000000
+unit = "JPY"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/torihiki/compliance/documents/b01.pdf"
+source_type = "government"
+quote = "特商法の虚偽誇大広告違反 100万円以下の罰金"
+accessed = 2026-12-30
+confidence = "high"
+derived = "100万円 is 1,000,000 yen"
+notes = "Specified Commercial Transactions Act, article 12. The authority may also order the business to stop."
+
+[[fact]]
+id = "jp.prepay.notice"
+market = "JP"
+claim = "Japan: who takes payment first and ships later must send the buyer a written notice of acceptance"
+value = "notice needed"
+unit = "text"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/center/kyoiku/web/kou05/assets/data/kaisetsu_4.pdf"
+source_type = "government"
+quote = "事業者が前払式の通信販売を行う場合で、代金を受け取った後の商品の引渡しに時間がかかるとき"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 13; the page puts the line at about a week after payment. The notice says whether the order is accepted, who sells, the amount and day received, the goods, and the delivery day."
+
+[[fact]]
+id = "jp.subscription.notice"
+market = "JP"
+claim = "Japan: an ad must say so if the buyer has to order two or more times, with the terms"
+value = 2
+unit = "orders"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/center/kyoiku/web/kou05/assets/data/kaisetsu_4.pdf"
+source_type = "government"
+quote = "契約を２回以上継続して締結する必要があるときは、その旨及び販売条件又は提供条件"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes 2 as a full-width digit"
+notes = "Article 11. Show the number of deliveries and the total amount, also on the final screen."
+
+[[fact]]
+id = "jp.marketing.optin"
+market = "JP"
+claim = "Japan: no e-mail or fax ads without the buyer's prior consent"
+value = "opt-in"
+unit = "text"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/torihiki/compliance/documents/b01.pdf"
+source_type = "government"
+quote = "事前の承諾を得た顧客以外には、電子メール・FAX広告の送信を禁止"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Specified Commercial Transactions Act, article 12-3. Keep the proof of consent for three years. Ads inside an order confirmation are allowed."
+
+[[fact]]
+id = "jp.marketing.fine.company"
+market = "JP"
+claim = "Japan: top fine for a company that breaks the anti-spam mail law"
+value = 30000000
+unit = "JPY"
+source_url = "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/pdf/m_mail_pamphlet.pdf"
+source_type = "government"
+quote = "法人に対して3,000万円以下の罰金"
+accessed = 2026-12-30
+confidence = "high"
+derived = "3,000万円 is 30,000,000 yen"
+notes = "Act on Regulation of Specified Electronic Mail. Each ad mail shows the sender and a way to stop."
+
+[[fact]]
+id = "jp.trade_registration.when"
+market = "JP"
+claim = "Japan: a sole trader files the opening notice with the tax office by the income tax return deadline of that year"
+value = "by the tax return deadline"
+unit = "text"
+source_url = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm"
+source_type = "government"
+quote = "事業の開始等の事実があった日の属する年分の確定申告期限まで"
+accessed = 2026-12-30
+confidence = "high"
+notes = "National Tax Agency page with the law of 1 January 2026; older guides still say one month. The return is due in mid-March of the next year (know-how)."
+
+[[fact]]
+id = "jp.tax.blue_return"
+market = "JP"
+claim = "Japan: a new business that wants the blue return applies within two months of the start"
+value = 2
+unit = "months"
+source_url = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm"
+source_type = "government"
+quote = "その事業開始等の日から2月以内"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For a business begun on or after 16 January. The blue return gives a larger deduction (know-how)."
+
+[[fact]]
+id = "jp.ads.stealth"
+market = "JP"
+claim = "Japan: an ad that hides that it is an ad is banned since 1 October 2023"
+value = "banned"
+unit = "text"
+source_url = "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/?yj_r=19"
+source_type = "government"
+quote = "広告であるにもかかわらず、広告であることを隠すことがいわゆる「ステルスマーケティング」です。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rule under the Act against Unjustifiable Premiums and Misleading Representations. Paid or free-goods posts need a clear 広告 or PR mark (know-how)."
+
+[[fact]]
+id = "jp.ads.stealth.who"
+market = "JP"
+claim = "Japan: the business that supplies the goods answers for a hidden ad, not the creator"
+value = "the seller"
+unit = "text"
+source_url = "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/?yj_r=19"
+source_type = "government"
+quote = "企業から広告・宣伝の依頼を受けたインフルエンサー等の第三者は規制の対象とはなりません。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So write the mark into the creator's brief and check each post."
+
+[[fact]]
+id = "jp.price.false_was"
+market = "JP"
+claim = "Japan: a higher price next to the sale price to make it look cheap is a misleading offer"
+value = "misleading"
+unit = "text"
+source_url = "https://www.pref.tokushima.lg.jp/file/attachment/898143.pdf"
+source_type = "government"
+quote = "販売価格よりも高い価格を併記することにより、あたかも、実際の販売価格が安いかのように表示"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 5 item 2 of the Act against Misleading Representations."
+
+[[fact]]
+id = "jp.toys.under3"
+market = "JP"
+claim = "Japan: toys for children under three need the child PSC mark, or a shop may not sell them"
+value = "child PSC mark"
+unit = "text"
+source_url = "https://www.meti.go.jp/product_safety/kodomo/gangu_kisei.html"
+source_type = "government"
+quote = "子供PSCマークの貼られていない3歳未満向け玩具を販売することができなくなります。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Since 25 December 2025. Maker or importer puts the round mark on."
+
+[[fact]]
+id = "jp.cosmetics.licence"
+market = "JP"
+claim = "Japan: importing and selling cosmetics needs a cosmetics marketing licence"
+value = "licence needed"
+unit = "text"
+source_url = "https://www.jetro.go.jp/world/qa/04M-010768/"
+source_type = "government"
+quote = "化粧品を輸入し販売するには、化粧品製造販売業許可が必要です。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "From the prefecture. Each product is notified, with all ingredients on the pack in Japanese. A shop that resells goods of a licensed Japanese firm does not need it (know-how)."
+
+[[fact]]
+id = "jp.food.import_notice"
+market = "JP"
+claim = "Japan: whoever imports food, tableware or some toys for business files an import notice"
+value = "notice needed"
+unit = "text"
+source_url = "https://www.jetro.go.jp/world/qa/04A-010154.html"
+source_type = "government"
+quote = "食品、食品添加物、食器具、食品容器食品用包装材および一部のおもちゃを営業目的で輸入する者は、"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Food Sanitation Act, to the quarantine station of the health ministry. Food supplements are food in Japan (know-how)."
+
+[[fact]]
+id = "jp.privacy.amend.2026"
+market = "JP"
+claim = "Japan: an amendment of the privacy act was published on 17 July 2026"
+value = "2026-07-17"
+unit = "date"
+source_url = "https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou"
+source_type = "government"
+quote = "令和８年７月17日に「個人情報の保護に関する法律等の一部を改正する法律」が公布されました"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No start date on the page when read. The present act holds until then."
+
+[[fact]]
+id = "pe.complaints_book.days"
+market = "PE"
+claim = "Peru: working days to answer an entry in the complaints book"
+value = 15
+unit = "business days"
+source_url = "https://kom.pe/libro-reclamaciones-virtual-obligatorio-ecommerce-ley-32495/"
+source_type = "secondary"
+quote = "Tienes 15 días hábiles improrrogables para responder cada reclamo"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 101-2022-PCM; no extension. Infobae of 25 December 2026 gives the same."
+
+[[fact]]
+id = "pe.complaints_book.online"
+market = "PE"
+claim = "Peru: an online shop must have a virtual complaints book"
+value = "required"
+unit = "text"
+source_url = "https://kom.pe/libro-reclamaciones-virtual-obligatorio-ecommerce-ley-32495/"
+source_type = "secondary"
+quote = "Si vendes por una tienda online, ya lo exige el Reglamento del Libro de Reclamaciones."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Link in the footer, at checkout and in the social profile. Indecopi offers a free tool named Tu Libro de Reclamaciones. Law 32495 widens it to platforms once its rules are out; the draft of 18 July 2026 was not final when read."
+
+[[fact]]
+id = "pe.complaints_book.fine.small"
+market = "PE"
+claim = "Peru: likely fine for a micro or small firm without a complaints book, in tax units"
+value = "1 to 2.5 UIT"
+unit = "text"
+source_url = "https://kom.pe/libro-reclamaciones-virtual-obligatorio-ecommerce-ley-32495/"
+source_type = "secondary"
+quote = "se ubicarían entre 1 y 2.5 UIT"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "About PEN 5,500 to 13,750 at the 2026 unit."
+
+[[fact]]
+id = "pe.tax_unit.2026"
+market = "PE"
+claim = "Peru: tax unit UIT of 2026, the base of fines"
+value = 5500
+unit = "PEN"
+source_url = "https://infobae.com/peru/2026/12/26/uit-2027-en-peru-cuando-se-conocera-el-nuevo-valor-y-desde-que-fecha-comenzara-a-regir"
+source_type = "secondary"
+quote = "sigue vigente la UIT 2026 de S/ 5.500"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The unit of 2027 was not published on 26 December 2026; press expects 5,650 to 5,700. It applies from 1 January 2027."
+
+[[fact]]
+id = "pe.promo.dates"
+market = "PE"
+claim = "Peru: a promotion must show its first and last day"
+value = "start and end date"
+unit = "text"
+source_url = "https://infobae.com/peru/2026/12/25/indecopi-explica-como-reclamar-si-un-comercio-incumplio-una-promocion-navidena"
+source_type = "secondary"
+quote = "el comercio debe informar claramente las fechas de inicio y finalización de la promoción"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Indecopi, through the press."
+
+[[fact]]
+id = "pe.promo.stock"
+market = "PE"
+claim = "Peru: a promotion must show the smallest number of units on offer"
+value = "minimum stock"
+unit = "text"
+source_url = "https://infobae.com/peru/2026/12/25/indecopi-explica-como-reclamar-si-un-comercio-incumplio-una-promocion-navidena"
+source_type = "secondary"
+quote = "debe indicar la cantidad mínima de unidades disponibles cuando corresponda"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Also the final price and any limits, in plain sight. The buyer may insist on the advertised price."
+
+[[fact]]
+id = "pe.data.register"
+market = "PE"
+claim = "Peru: whoever keeps a customer database registers it with the national data protection register"
+value = "required"
+unit = "text"
+source_url = "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ds_016-2024-jus.pdf"
+source_type = "government"
+quote = "están obligadas a tramitar la inscripción de dichos actos ante el Registro Nacional"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 016-2024-JUS, article 42.1, in force since 31 March 2025."
+
+[[fact]]
+id = "pe.data.first_contact"
+market = "PE"
+claim = "Peru: if the first contact brings no consent, no second marketing contact is allowed"
+value = "one contact"
+unit = "text"
+source_url = "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ds_016-2024-jus.pdf"
+source_type = "government"
+quote = "no es lícito realizar un nuevo contacto o tratamiento de datos personales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 26 of Decree 016-2024-JUS."
+
+[[fact]]
+id = "pe.data.foreign"
+market = "PE"
+claim = "Peru: the data rules also bind sellers abroad who offer goods to people in Peru"
+value = "covered"
+unit = "text"
+source_url = "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ds_016-2024-jus.pdf"
+source_type = "government"
+quote = "realiza actividades relacionadas a la oferta de bienes o servicios dirigidos a los titulares"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 016-2024-JUS, article VI. A published privacy policy meets the duty to inform but is no consent (article 7)."
+
+[[fact]]
+id = "pe.marketing.ban"
+market = "PE"
+claim = "Peru: no promotional calls or text messages without prior express consent"
+value = "banned without consent"
+unit = "text"
+source_url = "https://elperuano.pe/noticia/273332-protege-tus-datos-ley-no-32323-prohibe-publicidad-sin-tu-consentimiento-expreso"
+source_type = "government"
+quote = "prohibición expresa en el uso de llamadas telefónicas y envío de mensajes de texto"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 32323 of 9 May 2025; a breach counts as serious. Official gazette's news page."
+
+[[fact]]
+id = "pe.toys.digesa"
+market = "PE"
+claim = "Peru: toys on sale need a health permit from DIGESA"
+value = "permit needed"
+unit = "text"
+source_url = "https://www.infobae.com/peru/2026/12/23/juguetes-navidenos-como-verificar-si-tienen-autorizacion-sanitaria-y-evitar-productos-peligrosos/"
+source_type = "secondary"
+quote = "Los juguetes destinados a la venta deben contar con una autorización sanitaria otorgada por la DIGESA."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Maker and importer also stand in a national register; the label shows their name, address and tax number."
+
+[[fact]]
+id = "pe.phones.mtc"
+market = "PE"
+claim = "Peru: smartphones need a homologation certificate of the transport and communications ministry"
+value = "certificate needed"
+unit = "text"
+source_url = "https://elperuano.pe/noticia/309603-compraras-en-black-friday-revisa-que-productos-necesitan-autorizacion-para-ingresar-al-peru"
+source_type = "government"
+quote = "el certificado de homologación emitido por el Ministerio de Transportes y Comunicaciones (MTC)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read for all goods with radio, such as Bluetooth speakers, as well (know-how): ask before buying stock."
+
+[[fact]]
+id = "pe.food.digesa"
+market = "PE"
+claim = "Peru: importing food for sale needs DIGESA first"
+value = "DIGESA first"
+unit = "text"
+source_url = "https://elperuano.pe/noticia/309603-compraras-en-black-friday-revisa-que-productos-necesitan-autorizacion-para-ingresar-al-peru"
+source_type = "government"
+quote = "deberá consultar previamente con la Dirección General de Salud Ambiental (Digesa)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Vitamins and medicines go to DIGEMID instead, on the same page. So check which of the two takes a supplement."
+
+[[fact]]
+id = "pe.cosmetics.personal_units"
+market = "PE"
+claim = "Peru: cosmetics that may enter without a health notification, for personal use only"
+value = 4
+unit = "units"
+source_url = "https://elperuano.pe/noticia/309603-compraras-en-black-friday-revisa-que-productos-necesitan-autorizacion-para-ingresar-al-peru"
+source_type = "government"
+quote = "Se permite el ingreso de hasta cuatro (4) unidades de cosméticos o productos sanitarios para uso personal"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So stock for sale needs the notification."
+
+[[fact]]
+id = "ar.withdrawal_button.place"
+market = "AR"
+claim = "Argentina: the withdrawal button stands in plain sight on the first page of the shop"
+value = "first page, in plain sight"
+unit = "text"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/norma-417152/texto"
+source_type = "government"
+quote = "a simple vista, en lugar destacado y en el primer acceso"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Disposition 954/2025, article 1, which replaced Resolution 424/2020. The link is named BOTON DE ARREPENTIMIENTO."
+
+[[fact]]
+id = "ar.withdrawal_button.no_login"
+market = "AR"
+claim = "Argentina: the withdrawal button may not ask for an account or other steps"
+value = "no account, no extra step"
+unit = "text"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/norma-417152/texto"
+source_type = "government"
+quote = "no podrá requerir al consumidor registración previa ni ningún otro trámite adicional."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Disposition 954/2025. Disposition 3/2026 allows a reasonable identity check, see ar.withdrawal_button.identity."
+
+[[fact]]
+id = "ar.withdrawal_button.code_hours"
+market = "AR"
+claim = "Argentina: the shop sends the buyer a case number for a withdrawal within 24 hours"
+value = 24
+unit = "hours"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/norma-417152/texto"
+source_type = "government"
+quote = "el proveedor deberá informar al consumidor el código de identificación o registración de la petición efectuada."
+accessed = 2026-12-30
+confidence = "high"
+derived = "the article opens with the 24 hours after the request; the quote is its second half"
+notes = "Article 5 of Disposition 954/2025, by the same channel the buyer used."
+
+[[fact]]
+id = "ar.withdrawal_button.identity"
+market = "AR"
+claim = "Argentina: since February 2026 a shop may check who presses the withdrawal button, with ordinary and reasonable steps"
+value = "reasonable identity check"
+unit = "text"
+source_url = "https://www.derechoenzapatillas.com/2026/boton-de-baja-verificar-identidiad/"
+source_type = "secondary"
+quote = "no debe ser interpretada como un obstáculo burocrático"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Disposition 3/2026 of 5 February 2026, text quoted on a law blog. Order number and e-mail are enough (know-how)."
+
+[[fact]]
+id = "ar.consumer.withdrawal_law"
+market = "AR"
+claim = "Argentina: the law gives the buyer ten calendar days to cancel a distance purchase"
+value = 10
+unit = "days"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/638/actualizacion"
+source_type = "government"
+quote = "el consumidor tiene derecho a revocar la aceptación durante el plazo de DIEZ (10) días corridos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 24240, article 34. The seller pays the return."
+
+[[fact]]
+id = "ar.consumer.warranty_months"
+market = "AR"
+claim = "Argentina: legal warranty on new goods"
+value = 6
+unit = "months"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/638/actualizacion"
+source_type = "government"
+quote = "por SEIS (6) meses en los demás casos a partir de la entrega"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 24240, article 11; used goods three months. A dropshipper answers for it as seller."
+
+[[fact]]
+id = "ar.consumer.fine.max_baskets"
+market = "AR"
+claim = "Argentina: consumer law fine, in basic household baskets"
+value = 2100
+unit = "baskets"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/638/actualizacion"
+source_type = "government"
+quote = "de cero coma cinco (0,5) a dos mil cien (2.100) canastas básicas total para el hogar 3"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 24240, article 47. The basket of household 3 was above ARS 1.697 million in November 2026 (ar.basket.family4), so even the smallest fine is close to ARS 0.9 million."
+
+[[fact]]
+id = "ar.basket.family4"
+market = "AR"
+claim = "Argentina: basic basket of a family of four in November 2026"
+value = 1697128
+unit = "ARS"
+source_url = "https://www.perfil.com/economia/para-no-ser-pobre-una-familia-necesito-en-noviembre-al-menos-1.697.128-segun-el-indec-auf8g2l5MwF1"
+source_type = "secondary"
+quote = "necesitó en noviembre al menos ingresos por $1.697.128"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The fines use the basket of household 3 (five people), which is higher; its figure was not on the page."
+
+[[fact]]
+id = "ar.consumer.fine.discount"
+market = "AR"
+claim = "Argentina: half of a consumer fine is dropped if it is accepted and paid in ten working days"
+value = 50
+unit = "percent"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/norma-426028/texto"
+source_type = "government"
+quote = "pagando el CINCUENTA POR CIENTO (50 %) de la suma fijada dentro de los DIEZ (10) días hábiles"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree 377/2026, May 2026. Never below the legal minimum, and not after an appeal."
+
+[[fact]]
+id = "ar.price.total"
+market = "AR"
+claim = "Argentina: the price shown is the full and final amount the buyer pays, in pesos"
+value = "total and final"
+unit = "text"
+source_url = "https://www.boletinoficial.gob.ar/detalleAviso/primera/319787/1"
+source_type = "government"
+quote = "El precio exhibido corresponderá al importe total y final que deba abonar el consumidor."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Resolution 4/2025, article 2. A dollar price may stand beside it."
+
+[[fact]]
+id = "ar.price.net_label"
+market = "AR"
+claim = "Argentina: next to the final price stands the price without national taxes, in smaller print"
+value = "second price in smaller print"
+unit = "text"
+source_url = "https://www.boletinoficial.gob.ar/detalleAviso/primera/319787/1"
+source_type = "government"
+quote = "en caracteres tipográficos menores"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Resolution 4/2025, article 2 c, for ads in any medium: the words are PRECIO SIN IMPUESTOS NACIONALES. In force for all since 1 April 2025. For instalments show number, amount and the yearly total cost. How a monotributo seller without VAT handles the line is not in the text."
+
+[[fact]]
+id = "ar.ads.information"
+market = "AR"
+claim = "Argentina: every ad that carries an offer gives access to the offer's details"
+value = "details by link"
+unit = "text"
+source_url = "https://contadoresenred.com/publicidad-nuevas-obligaciones-para-influencers-y-marcas/"
+source_type = "secondary"
+quote = "Toda publicidad de bienes o servicios que implique una oferta"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Resolution 446/2025 of 29 October 2025. Prices in ads follow Resolution 4/2025; a giveaway shows the words Sin obligación de compra on the piece itself. The page names no wording for paid creator posts."
+
+[[fact]]
+id = "ar.data.register"
+market = "AR"
+claim = "Argentina: customer databases are registered with the national data protection register"
+value = "required"
+unit = "text"
+source_url = "https://www.argentina.gob.ar/aaip/datospersonales/tramites"
+source_type = "government"
+quote = "deben estar inscriptos en el Registro Nacional de Bases de Datos Personales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Agency for Access to Public Information; also for firms abroad that handle data of people in Argentina."
+
+[[fact]]
+id = "ar.data.fine.max"
+market = "AR"
+claim = "Argentina: top amount of one data protection fine in the law"
+value = 100000
+unit = "ARS"
+source_url = "https://www.boletinoficial.gob.ar/detalleAviso/primera/308122/1"
+source_type = "government"
+quote = "MIL PESOS ($ 1.000.-) a CIEN MIL PESOS ($ 100.000.-)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 25326, article 31; small today, but the agency can add up several breaches and close the file."
+
+[[fact]]
+id = "ar.marketing.optout"
+market = "AR"
+claim = "Argentina: each marketing message tells the buyer how to be taken off the list"
+value = "notice in each message"
+unit = "text"
+source_url = "https://www.argentina.gob.ar/normativa/nacional/norma-151221/texto"
+source_type = "government"
+quote = "el banco de datos emisor debe incorporar un aviso que informe al titular del dato"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Disposition 4/2009, article 1, with the text of article 27 item 3 of Law 25326. A mail nobody asked for carries the word publicidad in its subject line (article 2)."
+
+[[fact]]
+id = "ar.invoice.monotributo"
+market = "AR"
+claim = "Argentina: a monotributo seller issues an electronic invoice of type C"
+value = "type C, electronic"
+unit = "text"
+source_url = "https://www.iprofesional.com/impuestos/451928-arca-y-facturacion-electronica-que-deben-cumplir-los-monotributistas"
+source_type = "secondary"
+quote = "Los monotributistas en Argentina deben emitir factura electrónica tipo"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Through ARCA's Comprobantes en linea or the Facturador app; type E for exports. July 2026."
+
+[[fact]]
+id = "ar.cosmetics.anmat"
+market = "AR"
+claim = "Argentina: only authorised firms may import and sell cosmetics, each product notified to ANMAT"
+value = "authorised firm"
+unit = "text"
+source_url = "https://www.iprofesional.com/actualidad/447686-la-anmat-simplifico-los-requisitos-para-importar-y-vender-productos-medicos-y-cosmeticos"
+source_type = "secondary"
+quote = "solo podrán ser importados y comercializados por empresas debidamente habilitadas"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "ANMAT Disposition 236/2026: a sworn statement online, with a certificate of free sale from the origin country. Resell goods of a registered Argentine firm instead."
+
+[[fact]]
+id = "ar.cosmetics.online_ban"
+market = "AR"
+claim = "Argentina: ANMAT bans the online listing of cosmetics without registration"
+value = "listing banned"
+unit = "text"
+source_url = "https://www.argentina.gob.ar/node/505412"
+source_type = "government"
+quote = "se prohíbe el uso, comercialización, publicidad, publicación en plataformas de venta en línea"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Case of June 2026 (Disposition 3754/2026): the labels showed no health registration, and the listings were taken down."
+
+[[fact]]
+id = "ar.toys.declaration"
+market = "AR"
+claim = "Argentina: a toy shop keeps a copy of the maker's or importer's safety declaration"
+value = "copy of the declaration"
+unit = "text"
+source_url = "https://www.derechoenzapatillas.com/2026/juguetes-derechos-ley-argentina-seguridad-fallos/"
+source_type = "secondary"
+quote = "Mayoristas y minoristas deben tener copia de la declaración jurada para exhibirla si se la piden."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Resolution 313/2025, since 14 August 2025. The toy carries the conformity mark with a QR code."
+
+[[fact]]
+id = "ar.product.conformity_mark"
+market = "AR"
+claim = "Argentina: goods under a technical rule may not be sold without the old seal or the new conformity mark"
+value = "mark or seal"
+unit = "text"
+source_url = "https://argentina.gob.ar/sites/default/files/marcado_de_conformidad.pdf"
+source_type = "government"
+quote = "no está permitido que un producto alcanzado por un reglamento técnico se comercialice"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read for toys; low-voltage electrical goods have their own rule (know-how), ask the importer for the declaration."
+
+[[fact]]
+id = "dz.fx.export.days"
+market = "DZ"
+claim = "Algeria: days to bring export money home, goods and services alike"
+value = 120
+unit = "days"
+source_url = "https://www.upgrowth.dz/journal-officiel/reglement-26-02-comptes-devises-rapatriement-exportations"
+source_type = "secondary"
+quote = "L'exportateur doit rapatrier la recette provenant de l'exportation dans un délai n'excédant pas cent vingt (120) jours"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Regulation 26-02 of the Bank of Algeria, official gazette 58 of 12 August 2026; was 360. Counted from shipment, for services from the work done. Press of August 2026 reports the same."
+
+[[fact]]
+id = "dz.fx.export.kept_share"
+market = "DZ"
+claim = "Algeria: share of export money booked to the exporter account in foreign currency"
+value = 20
+unit = "percent"
+source_url = "https://www.upgrowth.dz/journal-officiel/reglement-26-02-comptes-devises-rapatriement-exportations"
+source_type = "secondary"
+quote = "affectation de vingt pour cent (20 %) des recettes rapatriées au compte exportateur"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Instruction 06-2021, for export promotion costs. The rest is turned into dinars or booked by the bank's rules: ask before you invoice."
+
+[[fact]]
+id = "dz.fx.digital_export.domiciliation"
+market = "DZ"
+claim = "Algeria: online exports of digital services are free of the bank's domiciliation file"
+value = "no bank file"
+unit = "text"
+source_url = "https://www.upgrowth.dz/journal-officiel/reglement-26-02-comptes-devises-rapatriement-exportations"
+source_type = "secondary"
+quote = "les exportations en ligne des services numériques"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Regulation 21-01; also services of professionals who are not traders. The money still has to come home."
+
+[[fact]]
+id = "dz.fx.account.resident"
+market = "DZ"
+claim = "Algeria: any resident person may open a foreign currency account at a bank in Algeria"
+value = "allowed"
+unit = "text"
+source_url = "https://www.upgrowth.dz/journal-officiel/reglement-26-02-comptes-devises-rapatriement-exportations"
+source_type = "secondary"
+quote = "toute personne physique ou morale, résidente ou non résidente, est autorisée à ouvrir un ou plusieurs comptes devises"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Regulation 07-01, article 22."
+
+[[fact]]
+id = "dz.fx.foreign_company"
+market = "DZ"
+claim = "Algeria: money leaves for a company abroad only with the prior approval of the Money and Credit Council"
+value = "prior approval"
+unit = "text"
+source_url = "https://www.bank-of-algeria.dz/conseil-adopte-reglement-fixant-conditions-transfert-capitaux-a-letranger/"
+source_type = "government"
+quote = "à autorisation préalable du Conseil de la monnaie et du crédit (CMC)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 14-04. Only for firms under Algerian law that export regularly, and only to complete their business in Algeria. A private person has no route on this page."
+
+[[fact]]
+id = "ma.fx.ecommerce.personal"
+market = "MA"
+claim = "Morocco: yearly allowance of a private person for online purchases abroad"
+value = 20000
+unit = "MAD"
+source_url = "https://ecoactu.ma/igoc-dotations-ecommerce-plafonds-instruments-2026/"
+source_type = "secondary"
+quote = "est porté à 20.000 dirhams, au lieu de 15.000 DH"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Exchange Office general instruction 2026, since January 2026. Loaded on an international card."
+
+[[fact]]
+id = "ma.fx.ecommerce.company"
+market = "MA"
+claim = "Morocco: smallest yearly online purchase allowance of a company without a foreign currency account"
+value = 50000
+unit = "MAD"
+source_url = "https://ecoactu.ma/igoc-dotations-ecommerce-plafonds-instruments-2026/"
+source_type = "secondary"
+quote = "une dotation minimale annuelle de 50.000 DH par année civile pour les sociétés de droit marocain"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "General instruction 2026."
+
+[[fact]]
+id = "ma.fx.ecommerce.startup"
+market = "MA"
+claim = "Morocco: yearly online purchase allowance of a start-up with the label of the digital agency ADD"
+value = 2000000
+unit = "MAD"
+source_url = "https://upsilon-consulting.com/instruction-generale-operations-change-igoc-2026/"
+source_type = "secondary"
+quote = "portée à 2 000 000 MAD par année civile (contre 1 000 000 MAD)"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "written with spaces: 2 000 000"
+notes = "The label is the cheapest way to a real ad budget by card."
+
+[[fact]]
+id = "ma.fx.invest_abroad.company"
+market = "MA"
+claim = "Morocco: yearly ceiling for a company's investment abroad without a permit"
+value = 200000000
+unit = "MAD"
+source_url = "https://upsilon-consulting.com/instruction-generale-operations-change-igoc-2026/"
+source_type = "secondary"
+quote = "conserve son plafond général de 200 millions MAD par personne morale et par an"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "200 millions MAD"
+notes = "For companies, after three years of business; start-ups with the ADD label up to MAD 10 million without the three years."
+
+[[fact]]
+id = "bd.fx.export.kept_share"
+market = "BD"
+claim = "Bangladesh: share of export money a service exporter may keep in foreign currency"
+value = 50
+unit = "percent"
+source_url = "https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf"
+source_type = "government"
+quote = "Service exporters may retain up to 50% of net export earnings in foreign currency."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Bangladesh Bank FEPD-1 Circular 22 of 22 July 2026, for IT services; other services 30%. The rest becomes taka."
+
+[[fact]]
+id = "bd.fx.freelancer_card"
+market = "BD"
+claim = "Bangladesh: banks issue a two-currency Freelancer Card to freelancers"
+value = "allowed"
+unit = "text"
+source_url = "https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf"
+source_type = "government"
+quote = "ADs may issue dual-currency 'Freelancer Cards' to eligible freelancers for receipt of export proceeds."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The kept foreign currency on it pays for current business abroad, such as software and ads (circular 26 of 30 July 2026, part I)."
+
+[[fact]]
+id = "bd.fx.export.no_form_limit"
+market = "BD"
+claim = "Bangladesh: service income up to this amount is credited without Form C"
+value = 20000
+unit = "USD"
+source_url = "https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf"
+source_type = "government"
+quote = "Inward remittances up to USD 20,000 (twenty thousand) or equivalent may be credited without submission of Form-C."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payment gateways such as Payoneer carry up to USD 10,000 each time."
+
+[[fact]]
+id = "bd.fx.export.months"
+market = "BD"
+claim = "Bangladesh: months to bring export money home, services included"
+value = 4
+unit = "months"
+source_url = "https://www.bb.org.bd/mediaroom/circulars/fepd/jul302026fepd-126e.pdf"
+source_type = "government"
+quote = "The prescribed period for repatriating export proceeds is four months"
+accessed = 2026-12-30
+confidence = "high"
+derived = "four in words"
+notes = "FEPD-1 Circular 26 of 30 July 2026, part A paragraph 8 and part H paragraph 4."
+
+[[fact]]
+id = "bd.fx.foreign_company.who"
+market = "BD"
+claim = "Bangladesh: only a company may apply to own a business abroad"
+value = "companies only"
+unit = "text"
+source_url = "https://juralacuity.com/foreign-equity-investment-by-bangladeshi-residents/"
+source_type = "secondary"
+quote = "applicant means any company as defined under the Company Act, 1994"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Overseas Equity Investment Rules 2022: an exporting company, out of its retention account, with the approval of a committee under the Bangladesh Bank governor. A private person has no route."
+
+[[fact]]
+id = "bd.fx.foreign_company.cap"
+market = "BD"
+claim = "Bangladesh: cap on an exporter's investment abroad, share of average yearly export income"
+value = "20 percent of exports, or 25 percent of net assets"
+unit = "text"
+source_url = "https://juralacuity.com/foreign-equity-investment-by-bangladeshi-residents/"
+source_type = "secondary"
+quote = "20 percent of their average annual export earnings for five years or less than 25 percent of the net assets"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The lower of the two (know-how)."
+
+[[fact]]
+id = "ng.fx.export.days"
+market = "NG"
+claim = "Nigeria: days to bring home money from exports of goods other than oil"
+value = 180
+unit = "days"
+source_url = "https://www.cbn.gov.ng/Out/2026/CCD/The%20new%20Forex%20Manual%20-%204th%20Edition.PDF"
+source_type = "government"
+quote = "within 180 days from the Bill of Lading date"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Central Bank foreign exchange manual, 4th edition, 2026. For services the readable part gives no number of days, but the bank records all receipts."
+
+[[fact]]
+id = "ng.fx.export.sale"
+market = "NG"
+claim = "Nigeria: an exporter may sell export money to a bank of choice"
+value = "own choice of bank"
+unit = "text"
+source_url = "https://www.cbn.gov.ng/Out/2026/CCD/The%20new%20Forex%20Manual%20-%204th%20Edition.PDF"
+source_type = "government"
+quote = "may be sold to the exporter's bank or any other bank of the exporter's choice"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The money sits in an export domiciliary account."
+
+[[fact]]
+id = "ng.fx.travel_allowance"
+market = "NG"
+claim = "Nigeria: personal travel allowance per quarter"
+value = 4000
+unit = "USD"
+source_url = "https://www.cbn.gov.ng/Out/2026/CCD/The%20new%20Forex%20Manual%20-%204th%20Edition.PDF"
+source_type = "government"
+quote = "The allowable limit for Personal Travel Allowance (PTA) is US$4,000.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For travel, at least 75% on a card; not a budget for ads."
+
+[[fact]]
+id = "pk.fx.freelancer.kept"
+market = "PK"
+claim = "Pakistan: export income a freelancer or IT firm may keep in a special foreign currency account, per month"
+value = 5000
+unit = "USD"
+source_url = "https://www.sbp.org.pk/epd/2026/FECL6-Annexure.pdf"
+source_type = "government"
+quote = "retain USD 5,000/- (or equivalent) per month or 50% of the export proceeds, whichever is higher"
+accessed = 2026-12-30
+confidence = "high"
+notes = "State Bank circular letter 6 of 2026: exporters' special foreign currency account, ESFCA."
+
+[[fact]]
+id = "pk.fx.freelancer.spend"
+market = "PK"
+claim = "Pakistan: the special account pays for digital services and marketing abroad"
+value = "allowed"
+unit = "text"
+source_url = "https://www.sbp.org.pk/epd/2026/FECL6-Annexure.pdf"
+source_type = "government"
+quote = "digital services, digital marketing, membership/ subscription fees"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So ads and software come out of the kept half, with no rupee card limit."
+
+[[fact]]
+id = "pk.fx.foreign_company"
+market = "PK"
+claim = "Pakistan: freelancers and IT firms may use the special account to invest in a company abroad"
+value = "allowed from the account"
+unit = "text"
+source_url = "https://www.sbp.org.pk/epd/2026/FECL6-Annexure.pdf"
+source_type = "government"
+quote = "such as equity investment abroad and foreign currency loan repayments"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Under the foreign exchange manual's chapter on investment abroad; file through the bank, limits there."
+
+[[fact]]
+id = "pk.fx.card.personal"
+market = "PK"
+claim = "Pakistan: yearly limit of a private person for card payments abroad, all banks together"
+value = 30000
+unit = "USD"
+source_url = "https://www.sbp.org.pk/circulars/fe-circular-no-07-of-2022"
+source_type = "government"
+quote = "an annual limit of USD 30,000 per individual on card based cross-border transactions"
+accessed = 2026-12-30
+confidence = "high"
+notes = "FE Circular 7 of November 2022, still on the State Bank's page. Personal needs; see pk.fx.card.company for a business."
+
+[[fact]]
+id = "pk.fx.card.company"
+market = "PK"
+claim = "Pakistan: banks may give business customers a corporate card for payments abroad"
+value = "corporate card"
+unit = "text"
+source_url = "https://www.sbp.org.pk/circulars/fe-circular-no-07-of-2022"
+source_type = "government"
+quote = "ADs desirous to facilitate their business customers may issue corporate cards"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Limit by the bank, on the firm's profile."
+
+[[fact]]
+id = "tn.fx.reform_bill"
+market = "TN"
+claim = "Tunisia: a bill for a new currency code is in parliament, not adopted when read"
+value = "pending"
+unit = "text"
+source_url = "https://www.lapresse.tn/2026/02/20/comptes-en-devises-crypto-actifs-simplification-ce-que-prevoit-le-nouveau-code-des-changes/"
+source_type = "secondary"
+quote = "déposé au Parlement depuis octobre 2025"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It would free residents to open foreign currency accounts. Read again before relying on it."
+
+[[fact]]
+id = "lk.fx.export.days"
+market = "LK"
+claim = "Sri Lanka: days to bring export money home, goods and services"
+value = 180
+unit = "days"
+source_url = "https://www.ft.lk/columns/Repatriation-of-export-proceeds-into-Sri-Lanka-and-conversion-A-practical-perspective/4-793764"
+source_type = "secondary"
+quote = "The repatriation timeline was within 180 days from the date of shipment or provisioning of services."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A 2026 column on the central bank's rules; the limit still applies."
+
+[[fact]]
+id = "lk.fx.export.services_keep"
+market = "LK"
+claim = "Sri Lanka: service exporters need not turn their export dollars into rupees"
+value = "no forced conversion"
+unit = "text"
+source_url = "https://www.ft.lk/columns/Repatriation-of-export-proceeds-into-Sri-Lanka-and-conversion-A-practical-perspective/4-793764"
+source_type = "secondary"
+quote = "the mandatory conversion requirement of the foreign currency to LKR was removed for service exporters"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Gazette 2292/50 of 12 August 2022. A June 2026 notice rewrote the conversion rule for others, see lk.fx.export.goods_convert."
+
+[[fact]]
+id = "lk.fx.export.goods_convert"
+market = "LK"
+claim = "Sri Lanka: exporters turn what is left of the export money into rupees by this day of the next month"
+value = 10
+unit = "day of the month"
+source_url = "https://www.documents.gov.lk/view/egz/2026/6/2492-10_E.pdf"
+source_type = "government"
+quote = "on or before the tenth (10th) day of the following month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "After permitted uses: business payments, foreign loans, travel. The notice of June 2026 says it takes effect once parliament approves it; approval was not checked."
+
+[[fact]]
+id = "lk.fx.foreign_company"
+market = "LK"
+claim = "Sri Lanka: limit for a business to send capital abroad out of its foreign currency account"
+value = 500000
+unit = "USD"
+source_url = "https://documents.gov.lk/view/egz/2026/6/2493-38_E.pdf"
+source_type = "government"
+quote = "up to USD 500,000 or equivalent in any other designated foreign currency"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Order under the Foreign Exchange Act, valid six months from 20 June 2026. The cabinet approved fresh rules in December 2026; their limits were not public when read, see lk.fx.foreign_company.renewal. From an outward investment account residents were barred, with narrow exceptions."
+
+[[fact]]
+id = "lk.fx.personal_capital"
+market = "LK"
+claim = "Sri Lanka: limit for a person to send capital abroad out of a personal foreign currency account"
+value = 25000
+unit = "USD"
+source_url = "https://documents.gov.lk/view/egz/2026/6/2493-38_E.pdf"
+source_type = "government"
+quote = "up to USD 25,000 or equivalent in any other designated foreign currency"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same order of 20 June 2026, six months. So own a foreign company with money already earned in foreign currency, not with rupees."
+
+[[fact]]
+id = "lk.fx.foreign_company.renewal"
+market = "LK"
+claim = "Sri Lanka: the capital limits of June 2026 ended in December 2026 and are to be replaced"
+value = "2026-12-19"
+unit = "date"
+source_url = "https://www.ft.lk/a/b/1-801230"
+source_type = "secondary"
+quote = "expire on 19 December"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cabinet approved new regulations to keep restrictions; limits not stated. Read dfe.lk before any transfer."
+
+[[fact]]
+id = "ma.fx.export.days"
+market = "MA"
+claim = "Morocco: days to bring home money from exported goods"
+value = 150
+unit = "days"
+source_url = "https://www.oc.gov.ma/fr/personnes-morales/rapatriement-des-produits-des-exportations-de-biens"
+source_type = "government"
+quote = "délai maximum de 150 jours à compter de la date de l’imputation douanière"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exchange Office, general instruction, article 333. The bank may credit the exporter's foreign currency account (article 336); the share was not on the page."
+
+[[fact]]
+id = "tn.fx.export.days"
+market = "TN"
+claim = "Tunisia: days to bring export money home"
+value = 120
+unit = "days"
+source_url = "https://www.lapresse.tn/2025/11/06/bct-que-change-la-circulaire-2025-13-pour-les-exportateurs-tunisiens/"
+source_type = "secondary"
+quote = "un délai étendu à 120 jours pour rapatrier leurs recettes d'exportation"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Central bank circular 2025-13; was 60 days. The page speaks of exports in general, services are not named."
+
+[[fact]]
+id = "tn.fx.account.resident"
+market = "TN"
+claim = "Tunisia: the finance law for 2026 lets residents hold foreign currency accounts in Tunisia"
+value = "allowed from 2026"
+unit = "text"
+source_url = "https://www.lapresse.tn/2025/12/13/tous-les-tunisiens-peuvent-enfin-ouvrir-des-comptes-en-devises-sans-autorisation-les-details/"
+source_type = "secondary"
+quote = "L'entrée en vigueur de cette disposition est prévue à compter du 1er janvier 2026"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page says holders may pay abroad without a further permit, once the decrees are out. A February 2026 article still treats free accounts as part of a pending bill: ask the bank before you count on it."
+
+[[fact]]
+id = "ng.fx.card.gtbank"
+market = "NG"
+claim = "Nigeria: limit for payments abroad on a GTBank naira card, per quarter"
+value = 40000
+unit = "USD"
+source_url = "https://nairametrics.com/2026/09/07/gtco-firstbank-zenith-bank-others-raise-dollar-spending-limits-as-fx-scarcity-eases"
+source_type = "secondary"
+quote = "raising the quarterly international spending limit on its naira cards to $40,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "September 2026. Set by the bank, not by law; it can fall again, so keep two banks."
+
+[[fact]]
+id = "ng.fx.card.firstbank"
+market = "NG"
+claim = "Nigeria: limit for payments abroad on a FirstBank naira card, per quarter"
+value = 10000
+unit = "USD"
+source_url = "https://nairametrics.com/2026/09/07/gtco-firstbank-zenith-bank-others-raise-dollar-spending-limits-as-fx-scarcity-eases"
+source_type = "secondary"
+quote = "a cumulative quarterly limit of $10,000 across POS and online channels"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "September 2026."
+
+[[fact]]
+id = "ng.fx.card.zenith"
+market = "NG"
+claim = "Nigeria: limit for payments abroad on a Zenith Bank naira card, per year"
+value = 50000
+unit = "USD"
+source_url = "https://nairametrics.com/2026/09/07/gtco-firstbank-zenith-bank-others-raise-dollar-spending-limits-as-fx-scarcity-eases"
+source_type = "secondary"
+quote = "allows international transactions of up to $50,000 annually on its naira cards"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "September 2026."
+
+[[fact]]
+id = "ng.fx.account.use"
+market = "NG"
+claim = "Nigeria: holders of an ordinary dollar account have free access to their money"
+value = "unrestricted"
+unit = "text"
+source_url = "https://thenigerialawyer.com/cbn-grants-domiciliary-account-holders-unrestricted-access-to-dollar-balances-tightens-rules-on-export-proceeds/"
+source_type = "secondary"
+quote = "unfettered and unrestricted access"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Foreign exchange manual of 2026. No more cash out of the export proceeds account; that one pays eligible transactions."
+
+[[fact]]
+id = "ar.fx.services.days"
+market = "AR"
+claim = "Argentina: working days to bring in and sell export money from services, counted from the payment"
+value = 20
+unit = "business days"
+source_url = "https://www.bcra.gob.ar/archivos/Pdfs/texord/t-excbio.pdf"
+source_type = "government"
+quote = "deberán ser ingresados y liquidados en el mercado de cambios en un plazo no mayor a los 20 (veinte) días hábiles"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Central bank consolidated rules, point 2.2.1, for companies. Persons: see ar.fx.services.person."
+
+[[fact]]
+id = "ar.fx.services.person"
+market = "AR"
+claim = "Argentina: a person who exports services need not sell the dollars for pesos, for all kinds of service"
+value = "no forced sale"
+unit = "text"
+source_url = "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8417.pdf"
+source_type = "government"
+quote = "Extender a todos los conceptos de servicios la excepción a la obligación de liquidación"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Communication A 8417 of 9 April 2026. The dollars go into the person's own foreign currency account in Argentina."
+
+[[fact]]
+id = "ar.fx.goods.person"
+market = "AR"
+claim = "Argentina: a person who exports goods need not sell the dollars for pesos either"
+value = "no forced sale"
+unit = "text"
+source_url = "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8417.pdf"
+source_type = "government"
+quote = "quedarán exceptuadas de la obligación de liquidación de los cobros de exportaciones de bienes"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Communication A 8417: if the money comes in through the exchange market in time. Not for exports in a company's name."
+
+[[fact]]
+id = "ar.fx.person.hold_abroad"
+market = "AR"
+claim = "Argentina: a resident person may buy foreign currency to hold it as assets abroad"
+value = "allowed"
+unit = "text"
+source_url = "https://www.bcra.gob.ar/archivos/Pdfs/texord/t-excbio.pdf"
+source_type = "government"
+quote = "para la formación de activos externos en forma de billetes y/o depósitos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Point 3.8, from a local bank account with a sworn statement. No fixed amount seen there except USD 100 a month in cash. Report foreign accounts and companies in the tax return (know-how)."
+
+[[fact]]
+id = "bd.fx.card.online_cap"
+market = "BD"
+claim = "Bangladesh: cap for one online purchase abroad by card"
+value = 300
+unit = "USD"
+source_url = "https://unb.com.bd/category/Business/bb-lifts-300-per-transaction-card-cap-for-overseas-education-travel-and-authorized-expenses/202239"
+source_type = "secondary"
+quote = "the $300 per-transaction ceiling applies strictly to transactions covered under Paragraph 2(20)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Clarified on 7 December 2026: goods and services bought online. Study, travel and hotels are free of the cap. Ads go through an agency or the SME card, see bd.ads.payment.agency and bd.ads.payment.sme_card."
+
+[[fact]]
+id = "pk.fx.invest_abroad.person"
+market = "PK"
+claim = "Pakistan: yearly amount a resident person may send abroad for listed shares and the like"
+value = 25000
+unit = "USD"
+source_url = "https://www.sbp.org.pk/assets/document/Chapter-20-foreign-exchange-manual.pdf"
+source_type = "government"
+quote = "Designated Authorized Dealer is allowed to remit a maximum amount of USD 25,000 or equivalent during a calendar year."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Foreign exchange manual chapter 20, paragraph 13. At most 1% of a listed company, so it is no route to an own company."
+
+[[fact]]
+id = "pk.fx.invest_abroad.company"
+market = "PK"
+claim = "Pakistan: a company that is no exporter needs the State Bank's permission to own a business abroad"
+value = "prior permission"
+unit = "text"
+source_url = "https://www.sbp.org.pk/assets/document/Chapter-20-foreign-exchange-manual.pdf"
+source_type = "government"
+quote = "with prior permission of State Bank of Pakistan"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exporters may set up a subsidiary through their bank within a cap tied to export income, or USD 100,000 (chapter 20, paragraph 13)."
+
+[[fact]]
+id = "eg.fx.hold"
+market = "EG"
+claim = "Egypt: every person or company may keep the foreign currency that comes to them"
+value = "allowed"
+unit = "text"
+source_url = "https://www.parlmany.com/News/2/511654/حيازة-العملة-بين-التجريم-والإباحة-عقوبة-الاتجار-تصل-للسجن-10"
+source_type = "secondary"
+quote = "لكل شخص طبيعي أو اعتباری أن يحتفظ بكل ما يئول إليه أو يملكه أو يحوزه من نقد أجنبي"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Banking law 194 of 2020, article 212, quoted by a law news site. No yearly cap and no permit in the article."
+
+[[fact]]
+id = "eg.fx.transfer"
+market = "EG"
+claim = "Egypt: that right includes transfers into and out of the country, through banks"
+value = "allowed through banks"
+unit = "text"
+source_url = "https://www.parlmany.com/News/2/511654/حيازة-العملة-بين-التجريم-والإباحة-عقوبة-الاتجار-تصل-للسجن-10"
+source_type = "secondary"
+quote = "وله الحق في التعامل أو القيام بأي عملية من عمليات النقد الأجنبي بما في ذلك التحويل للداخل والخارج"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same article 212. No article read forbids owning a company abroad. In practice the bank asks for papers and may have no dollars for pounds (know-how)."
+
+[[fact]]
+id = "eg.fx.outside_banks.prison"
+market = "EG"
+claim = "Egypt: least prison term for dealing in foreign currency outside banks and licensed bureaus"
+value = 3
+unit = "years"
+source_url = "https://www.parlmany.com/News/2/511654/حيازة-العملة-بين-التجريم-والإباحة-عقوبة-الاتجار-تصل-للسجن-10"
+source_type = "secondary"
+quote = "يعاقب بالسجن مدة لا تقل عن ثلاث سنوات ولا تزيد على عشر سنوات وبغرامة لا تقل عن مليون جنيه"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "three in words: ثلاث"
+notes = "Article 233: up to ten years and a fine from EGP 1 to 5 million. So never swap dollars with a private person to pay for ads or a supplier."
+
+[[fact]]
+id = "eg.fx.card.debit"
+market = "EG"
+claim = "Egypt: CIB debit cards on pound accounts do not work for payments abroad"
+value = "stopped"
+unit = "text"
+source_url = "https://www.cibeg.com/-/media/project/downloads/fees-and-charges/personal-english/new-international-limits-for-debit-and-credit-cards---e.pdf"
+source_type = "official"
+quote = "International spend on debit cards linked to local currency accounts has been stopped"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Page of 24 June 2024. A credit card or a card on a dollar account is needed."
+
+[[fact]]
+id = "eg.fx.card.bank_rule"
+market = "EG"
+claim = "Egypt: each bank sets its own card limit for foreign currency"
+value = "by bank"
+unit = "text"
+source_url = "https://www.nsave.com/article/card-foreign-currency-limits-egypt"
+source_type = "vendor"
+quote = "each bank sets its own limits within it"
+accessed = 2026-12-30
+confidence = "low"
+notes = "A card seller's page of 2026: some banks allow up to USD 10,000 a month abroad, with a lower cap for online payments unless you told the bank that you travel."
+
+[[fact]]
+id = "ma.fx.invest_abroad.person"
+market = "MA"
+claim = "Morocco: what a resident private person may hold in a foreign company without a permit"
+value = "shares through the employer"
+unit = "text"
+source_url = "https://www.oc.gov.ma/fr/marocains-residents/investissements-a-l-etranger-des-personnes-physiques"
+source_type = "government"
+quote = "les participations des salariés actifs résidents de sociétés marocaines au capital des personnes morales étrangères"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exchange Office, article 185: employee shares and a director's guarantee shares, no more. An own LLC in the US or UK is not on the list: it needs the Exchange Office's permit first, or goes through a Moroccan company."
+
+[[fact]]
+id = "ma.fx.invest_abroad.years"
+market = "MA"
+claim = "Morocco: years a company must have worked before it may invest abroad"
+value = 3
+unit = "years"
+source_url = "https://www.oc.gov.ma/fr/personnes-morales/investissements-a-l-etranger"
+source_type = "government"
+quote = "doit avoir au moins trois (3) années d’activité"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Articles 178 and 179: audited accounts, and the investment fits the company's business. Start-ups with the label are free of the three years, up to MAD 10 million a year (article 184)."
+
+[[fact]]
+id = "ma.fx.export.kept_share"
+market = "MA"
+claim = "Morocco: share of export money an exporter may keep in foreign currency or convertible dirhams"
+value = 70
+unit = "percent"
+source_url = "https://www.oc.gov.ma/fr/faq?page=1"
+source_type = "government"
+quote = "jusqu’à 70% des recettes d’exportation rapatriées"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exchange Office questions page: exporters of goods and services in the trade register. Pay foreign ads and tools from this account."
+
+[[fact]]
+id = "ng.fx.no_invest_from_accounts"
+market = "NG"
+claim = "Nigeria: dollars from export or ordinary dollar accounts may not go into securities"
+value = "not for investment"
+unit = "text"
+source_url = "https://www.cbn.gov.ng/Out/2026/CCD/The%20new%20Forex%20Manual%20-%204th%20Edition.PDF"
+source_type = "government"
+quote = "Export proceeds and ordinary domiciliary account balances are not permitted for investment purposes."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section on buying and selling securities. Whether it reaches shares in an own company abroad is not stated: ask the bank."
+
+[[fact]]
+id = "iq.fx.transfer.personal"
+market = "IQ"
+claim = "Iraq: a private person may transfer abroad for medical costs, tuition and family"
+value = "listed purposes"
+unit = "text"
+source_url = "https://www.iraq-businessnews.com/wp-content/uploads/2023/12/Iraqs-Central-Bank-Introduces-Rigorous-Regulations-for-Foreign-Currency-in-Cross-Border-Transactions.pdf"
+source_type = "secondary"
+quote = "medical expenses, tuition fees, and family remittances are permitted"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Summary of the central bank's rules of late 2023."
+
+[[fact]]
+id = "iq.fx.transfer.investment"
+market = "IQ"
+claim = "Iraq: transfers for investments abroad are allowed with the papers"
+value = "allowed with papers"
+unit = "text"
+source_url = "https://www.iraq-businessnews.com/wp-content/uploads/2023/12/Iraqs-Central-Bank-Introduces-Rigorous-Regulations-for-Foreign-Currency-in-Cross-Border-Transactions.pdf"
+source_type = "secondary"
+quote = "Transfers related to foreign investments, including dividends and profits, are allowed, whether inbound or outbound."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The bank wants the investment licence and the shareholding papers, so set up the company first and send its papers with the transfer."
+
+[[fact]]
+id = "iq.fx.card.general_month"
+market = "IQ"
+claim = "Iraq: monthly limit of an Iraqi card for general use abroad"
+value = 5000
+unit = "USD"
+source_url = "https://shafaq.com/ar/اقتصـاد/البنك-المركزي-العراقي-يحدد-ضوابط-استخدام-البطاقات-المصرفية-دوليا-وثيقة"
+source_type = "secondary"
+quote = "الاستخدامات العامة خارج العراق: 5 آلاف دولار شهرياً أو ما يعادلها"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "5 آلاف is 5 thousand"
+notes = "Central bank circular of 7 April 2025; travel 20,000, merchants' cards 20,000. A rise to 10,000 was announced on 24 December 2026, see iq.card.limit.2026-12."
+
+[[fact]]
+id = "ma.fx.export.services_days"
+market = "MA"
+claim = "Morocco: days to bring home money from exported services, counted from the work done"
+value = 90
+unit = "days"
+source_url = "https://www.oc.gov.ma/fr/personnes-morales/exportations-de-services"
+source_type = "government"
+quote = "dans un délai de quatre-vingt-dix (90) jours à compter de la date de la réalisation des prestations de services"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exchange Office, article 97: the whole income, no matter how small. Freelancers and creators are covered too, see ma.fx.freelancer.declare."
+
+[[fact]]
+id = "ma.fx.freelancer.declare"
+market = "MA"
+claim = "Morocco: a person without a trade register entry who earns abroad declares it to the Moroccan bank"
+value = "declare to the bank"
+unit = "text"
+source_url = "https://fr.hespress.com/396583-396583.html"
+source_type = "secondary"
+quote = "doivent déclarer leurs revenus étrangers auprès de leur banque marocaine en spécifiant la nature des transactions"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Press on the Exchange Office's guide of 2024 and its checks of influencers."
+
+[[fact]]
+id = "dz.fx.assets_abroad.ban"
+market = "DZ"
+claim = "Algeria: a resident may not build up money, financial assets or property abroad out of business in Algeria"
+value = "forbidden without approval"
+unit = "text"
+source_url = "https://algerie-eco.com/2019/04/02/detention-davoirs-financiers-letranger-residents-algeriens/"
+source_type = "secondary"
+quote = "la constitution d’avoirs monétaires, financiers et immobiliers à l’étranger par les résidents"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Regulation 07-01, article 8, as explained by an Algerian business site; only with the Bank of Algeria's express approval. So a resident's own US or UK company and its account are a legal risk: ask a lawyer first."
+
+[[fact]]
+id = "dz.fx.assets_abroad.prison"
+market = "DZ"
+claim = "Algeria: prison term for breaking the currency law"
+value = "2 to 7 years"
+unit = "text"
+source_url = "https://algerie-eco.com/2019/04/02/detention-davoirs-financiers-letranger-residents-algeriens/"
+source_type = "secondary"
+quote = "Une peine de prison allant de deux (02) à sept (07) ans"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Ordinance 96-22, with a fine of at least twice the sum and seizure."
+
+[[fact]]
+id = "dz.fx.card.online_scope"
+market = "DZ"
+claim = "Algeria: the allowance card pays online only for things tied to a trip abroad"
+value = "trip only"
+unit = "text"
+source_url = "https://www.algerie360.com/faq-allocation-touristique-750-e-la-ba-repond-a-toutes-vos-questions-sur-la-carte-bancaire/"
+source_type = "secondary"
+quote = "La Banque d’Algérie autorise également les achats en ligne lorsqu’ils sont liés au voyage à l’étranger."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Since 19 July 2026. So no ads and no software for a shop. No legal yearly limit for business purchases by card was found."
+
+[[fact]]
+id = "tn.fx.freelancer.bill"
+market = "TN"
+claim = "Tunisia: a bill of August 2026 would open payment platforms to freelancers and take a share of each withdrawal"
+value = 15
+unit = "percent"
+source_url = "https://businessnews.com.tn/2026/08/10/freelances-la-loi-qui-veut-ouvrir-paypal-et-preleve-15/1413684/"
+source_type = "secondary"
+quote = "un prélèvement de 15 % sur les retraits"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Filed by eleven members of parliament, not law when read; monthly cap of USD 5,000. Today a resident declares foreign assets and brings service income home."
+
+[[fact]]
+id = "tn.fx.transfer.permit"
+market = "TN"
+claim = "Tunisia: any transfer of foreign currency by a resident needs the central bank's prior approval, unless a rule frees it"
+value = "prior approval"
+unit = "text"
+source_url = "https://www.freiheit.org/sites/default/files/2025-08/la-reforme-du-code-de-change-en-tunisie.pdf"
+source_type = "secondary"
+quote = "une autorisation préalable de la Banque Centrale de Tunisie(BCT) pour tout transfert de devises"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 76-18 of 1976, in a study of August 2025. So paying in the capital of a foreign company needs the permit. The free allowances, such as the technology card, are the exceptions."
+
+[[fact]]
+id = "gh.business_name.fee"
+market = "GH"
+claim = "Ghana: fee to register a business name for a sole trader in 2026"
+value = 130
+unit = "GHS"
+source_url = "https://orc.gov.gh/wp-content/uploads/2026/07/FINAL-FEES-AND-CHARGES-2026.pdf"
+source_type = "government"
+quote = "GH₵130.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Office of the Registrar of Companies, fee list 2026. A company limited by shares GHS 585 plus 1% of the stated capital."
+
+[[fact]]
+id = "gh.business_name.renewal"
+market = "GH"
+claim = "Ghana: fee to renew a business name, each year"
+value = 70
+unit = "GHS"
+source_url = "https://orc.gov.gh/wp-content/uploads/2026/07/FINAL-FEES-AND-CHARGES-2026.pdf"
+source_type = "government"
+quote = "GH₵70.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sole traders and partnerships renew each year (gh.business_name.yearly)."
+
+[[fact]]
+id = "gh.business_name.yearly"
+market = "GH"
+claim = "Ghana: sole traders and partnerships renew their registration every year"
+value = "yearly"
+unit = "text"
+source_url = "https://yen.com.gh/business-economy/money/316097-business-registration-ghana-2026-requirements-fees-how-apply/"
+source_type = "secondary"
+quote = "must renew their registrations annually"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Needs a Ghana Card and, where it applies, a tax number."
+
+[[fact]]
+id = "pe.price.total"
+market = "PE"
+claim = "Peru: the price shown is the full price with taxes, commissions and charges"
+value = "total price"
+unit = "text"
+source_url = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
+source_type = "government"
+quote = "el precio total de los mismos, el cual debe incluir los tributos, comisiones y cargos aplicables"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Code, Law 29571, article 4.1."
+
+[[fact]]
+id = "pe.promo.law"
+market = "PE"
+claim = "Peru: the law makes every promotion show its length and the smallest number of units"
+value = "length and minimum units"
+unit = "text"
+source_url = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
+source_type = "government"
+quote = "la indicación clara de su duración y la cantidad mínima de unidades disponibles de productos ofrecidos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Code, article 14.1."
+
+[[fact]]
+id = "pe.info.spanish"
+market = "PE"
+claim = "Peru: product information is given in Spanish that a buyer can understand"
+value = "Spanish"
+unit = "text"
+source_url = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
+source_type = "government"
+quote = "debe efectuarse en términos comprensibles en idioma castellano"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Code, article 8. An imported pack needs a Spanish label."
+
+[[fact]]
+id = "pe.product.defect_notice"
+market = "PE"
+claim = "Peru: used, repaired or faulty goods must be named as such, in plain sight"
+value = "plain notice"
+unit = "text"
+source_url = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
+source_type = "government"
+quote = "debe informarse notoriamente esta circunstancia al consumidor"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Code, article 11."
+
+[[fact]]
+id = "pe.complaints.foreign_email"
+market = "PE"
+claim = "Peru: a seller abroad who targets Peru keeps a working e-mail address for complaints and returns"
+value = "e-mail needed"
+unit = "text"
+source_url = "https://elperuano.pe/noticia/289129-fortalecen-atencion-de-reclamos-en-el-comercio-electronico"
+source_type = "government"
+quote = "operativa una dirección de correo electrónico para gestionar preguntas, reclamos, sugerencias y devoluciones"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Legislative Decree 1729, since February 2026; official gazette's news page."
+
+[[fact]]
+id = "lk.receipt"
+market = "LK"
+claim = "Sri Lanka: the seller gives a receipt whenever the buyer asks for one"
+value = "receipt on demand"
+unit = "text"
+source_url = "https://www.srilankalaw.lk/consumer-affairs-authority-act/"
+source_type = "secondary"
+quote = "Every trader who sells any goods shall on demand, issue to the purchaser thereof, a receipt"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consumer Affairs Authority Act, section 28: date, quantity, price and kind of sale."
+
+[[fact]]
+id = "lk.consumer.misleading"
+market = "LK"
+claim = "Sri Lanka: no misleading conduct in trade"
+value = "banned"
+unit = "text"
+source_url = "https://www.srilankalaw.lk/consumer-affairs-authority-act/"
+source_type = "secondary"
+quote = "No trader shall, in the course of a trade or business, engage in any type of conduct that is misleading"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Section 30; false claims of quality are banned in section 31."
+
+[[fact]]
+id = "lk.consumer.fine.person.max"
+market = "LK"
+claim = "Sri Lanka: top consumer law fine for a person, first offence"
+value = 10000
+unit = "LKR"
+source_url = "https://www.srilankalaw.lk/consumer-affairs-authority-act/"
+source_type = "secondary"
+quote = "to a fine not less than rupees one thousand and not exceeding rupees ten thousand"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "ten thousand in words"
+notes = "Section 60(5), or up to six months of prison; double on repeat. Text of a law site: an amendment may have raised it, price offences have their own band."
+
+[[fact]]
+id = "lk.consumer.fine.company.max"
+market = "LK"
+claim = "Sri Lanka: top consumer law fine for a company, first offence"
+value = 100000
+unit = "LKR"
+source_url = "https://www.srilankalaw.lk/consumer-affairs-authority-act/"
+source_type = "secondary"
+quote = "to a fine not less than rupees ten thousand and not exceeding rupees one hundred thousand"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "one hundred thousand in words"
+notes = "Section 60(5); up to LKR 200,000 on repeat."
+
+[[fact]]
+id = "lk.reviews.no_fake"
+market = "LK"
+claim = "Sri Lanka: an online seller may not publish false ratings or reviews"
+value = "banned"
+unit = "text"
+source_url = "https://www.documents.gov.lk/view/extra-gazettes/2023/5/2332-15_E.pdf"
+source_type = "government"
+quote = "shall not publish false ratings or false reviews on the rating and review of consumers"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Direction 91 of 17 May 2023: treat good and bad reviews alike, and say when a review was rewarded."
+
+[[fact]]
+id = "lk.price.posted"
+market = "LK"
+claim = "Sri Lanka: the price charged is the price posted online"
+value = "same price"
+unit = "text"
+source_url = "https://www.documents.gov.lk/view/extra-gazettes/2023/5/2332-15_E.pdf"
+source_type = "government"
+quote = "shall ensure that the actual purchasing price of a good is the price posted on the platform for such good"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Direction 91: all extra charges are shown as well."
+
+[[fact]]
+id = "lk.marketing.choice"
+market = "LK"
+claim = "Sri Lanka: buyers must be able to choose whether they get marketing mails"
+value = "choice"
+unit = "text"
+source_url = "https://www.documents.gov.lk/view/extra-gazettes/2023/5/2332-15_E.pdf"
+source_type = "government"
+quote = "the option of receiving or non-receiving of unsolicited commercial e-mail messages, etc."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Direction 91."
+
+[[fact]]
+id = "lk.privacy.statement"
+market = "LK"
+claim = "Sri Lanka: the shop gives a privacy statement when it collects personal data"
+value = "statement needed"
+unit = "text"
+source_url = "https://www.documents.gov.lk/view/extra-gazettes/2023/5/2332-15_E.pdf"
+source_type = "government"
+quote = "send a privacy statement to consumers when obtaining their personal data"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Direction 91."
+
+[[fact]]
+id = "lk.order.record"
+market = "LK"
+claim = "Sri Lanka: the buyer must be able to keep a full record of the order"
+value = "record"
+unit = "text"
+source_url = "https://www.documents.gov.lk/view/extra-gazettes/2023/5/2332-15_E.pdf"
+source_type = "government"
+quote = "retain a complete, accurate, and durable record of the transaction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Direction 91. A confirmation e-mail or message with all terms does it (know-how)."
+
+[[fact]]
+id = "lk.law.online_registration.plan"
+market = "LK"
+claim = "Sri Lanka: the trade minister plans a register of online businesses"
+value = "planned"
+unit = "text"
+source_url = "https://www.dailymirror.lk/news/Government-moves-to-regulate-online-marketplaces-and-deliveries/239-335542"
+source_type = "secondary"
+quote = "a mandatory registration system for online businesses"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "March 2026, sellers and couriers alike. No register in force in what was read; look again each quarter."
+
+[[fact]]
+id = "gh.site.identity"
+market = "GH"
+claim = "Ghana: an online seller shows full name and legal status, address and telephone number"
+value = "name, status, address, phone"
+unit = "text"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "physical address and telephone number;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Electronic Transactions Act, Act 772, section 47: also registration, delivery time, return and refund terms, security and privacy practice."
+
+[[fact]]
+id = "gh.price.full"
+market = "GH"
+claim = "Ghana: the site shows the full price with transport, taxes and all fees"
+value = "full price"
+unit = "text"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "the full price of the goods or services, including transport costs, taxes and any other fees or costs;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Act 772, section 47(1)(h)."
+
+[[fact]]
+id = "gh.site.breach_cancel"
+market = "GH"
+claim = "Ghana: if the site leaves out the required details, the buyer may cancel within fourteen days"
+value = 14
+unit = "days"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "the consumer may cancel the contract within fourteen days of receipt of the goods or services"
+accessed = 2026-12-30
+confidence = "high"
+derived = "fourteen in words"
+notes = "Act 772, section 47(3)."
+
+[[fact]]
+id = "gh.delivery.days"
+market = "GH"
+claim = "Ghana: days to deliver an online order unless agreed otherwise"
+value = 14
+unit = "days"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "The supplier shall execute the order within fourteen days after the day on which the supplier receives the order"
+accessed = 2026-12-30
+confidence = "high"
+derived = "fourteen in words"
+notes = "Act 772, section 48. Out of stock: tell the buyer at once and refund within seven days."
+
+[[fact]]
+id = "gh.marketing.consent"
+market = "GH"
+claim = "Ghana: no unasked marketing message to a buyer without prior consent"
+value = "opt-in"
+unit = "text"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "a person shall not send unsolicited electronic communications to a consumer without obtaining the prior consent of the consumer"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Act 772, section 50. Each message offers a way out."
+
+[[fact]]
+id = "gh.marketing.fine.max"
+market = "GH"
+claim = "Ghana: top fine for unasked marketing messages, in penalty units"
+value = 5000
+unit = "penalty units"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "is liable on summary conviction to a fine of not more than five thousand penalty units"
+accessed = 2026-12-30
+confidence = "high"
+derived = "five thousand in words"
+notes = "A penalty unit was GHS 12 (know-how), so about GHS 60,000."
+
+[[fact]]
+id = "gh.fda.creators"
+market = "GH"
+claim = "Ghana: the food and drugs authority warns creators who promote unregistered goods"
+value = "covered"
+unit = "text"
+source_url = "https://www.ghanaweb.com/GhanaHomePage/business/It-is-an-offence-to-advertise-sell-unregistered-products-FDA-warns-1698155"
+source_type = "secondary"
+quote = "social media influencers and celebrities who endorse products"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Public Health Act, Act 851: food, drugs, cosmetics, medical devices and household chemicals must be registered before sale. January 2023."
+
+[[fact]]
+id = "gh.fda.fine.min"
+market = "GH"
+claim = "Ghana: least fine for selling unregistered food, cosmetics or devices, in penalty units"
+value = 7500
+unit = "penalty units"
+source_url = "https://www.ghanaweb.com/GhanaHomePage/business/It-is-an-offence-to-advertise-sell-unregistered-products-FDA-warns-1698155"
+source_type = "secondary"
+quote = "a fine of not less than 7500 penalty units and not more than fifteen thousand penalty units"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Act 851, section 129, prison possible. At GHS 12 a unit (know-how) from GHS 90,000."
+
+[[fact]]
+id = "gh.cosmetics.importer"
+market = "GH"
+claim = "Ghana: the firm itself, not a clearing agent, files the FDA registration of imported cosmetics"
+value = "own application"
+unit = "text"
+source_url = "https://fdaghana.gov.gh/imported-cosmetics"
+source_type = "government"
+quote = "Clearing agents are not allowed to complete application forms"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Importer, product and store are each registered."
+
+[[fact]]
+id = "nz.toys.standard"
+market = "NZ"
+claim = "New Zealand: toys for children under three must meet the joint standard of 2002 until new rules come"
+value = 2002
+unit = "standard version"
+source_url = "https://www.mbie.govt.nz/about/news/modern-toy-safety-settings-to-protect-children"
+source_type = "government"
+quote = "comply with the 2002 version of an Australia/New Zealand joint standard"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On 1 July 2026 the government decided to accept the 2023 version, a European or a US standard too; the rules were not out yet when read. Keep the test report of the supplier."
+
+[[fact]]
+id = "nz.spam.fine.max"
+market = "NZ"
+claim = "New Zealand: top fine for marketing messages that break the spam law"
+value = 500000
+unit = "NZD"
+source_url = "https://www.dia.govt.nz/Spam-NZ-Spam-Law-for-Businesses"
+source_type = "government"
+quote = "Failure to comply could mean a fine of up to $500,000."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consent, a clear sender and a working unsubscribe in each e-mail or text."
+
+[[fact]]
+id = "nz.supplements.approval"
+market = "NZ"
+claim = "New Zealand: food supplements need no approval before sale"
+value = "no approval"
+unit = "text"
+source_url = "https://medsafe.govt.nz/regulatory/dietarysupplements/Regulation.asp"
+source_type = "government"
+quote = "There is no pre-approval process for dietary supplements."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The words Dietary Supplement stand on the label; no healing claims (Regulations 1985)."
+
+[[fact]]
+id = "nz.supplements.importer"
+market = "NZ"
+claim = "New Zealand: food for sale, supplements included, comes in through a registered food importer"
+value = "registered importer"
+unit = "text"
+source_url = "https://medsafe.govt.nz/regulatory/dietarysupplements/Regulation.asp"
+source_type = "government"
+quote = "The Food Act requires import of all food for sale to be via a Registered Food Importer."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Registration with the Ministry for Primary Industries, for a fee."
+
+[[fact]]
+id = "nz.register.nzbn"
+market = "NZ"
+claim = "New Zealand: a business may get a free business number, NZBN"
+value = "optional"
+unit = "text"
+source_url = "https://www.business.govt.nz/business-stage-or-type/starting-a-business/registering-with-government-agencies"
+source_type = "government"
+quote = "The New Zealand Business Number (NZBN) is a unique identifier, which any business in New Zealand can have."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A sole trader tells the tax office and needs no company; a company is registered with the Companies Office."
+
+[[fact]]
+id = "nz.gst.threshold.local"
+market = "NZ"
+claim = "New Zealand: yearly sales from which a local business registers for GST"
+value = 60000
+unit = "NZD"
+source_url = "https://www.business.govt.nz/business-stage-or-type/starting-a-business/registering-with-government-agencies"
+source_type = "government"
+quote = "If you earn more than $60,000 in 12 months, you need to register for GST."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sales, not profit (know-how)."
+
+[[fact]]
+id = "nz.cosmetics.pfas"
+market = "NZ"
+claim = "New Zealand: last day to import or make cosmetics with PFAS"
+value = "2026-12-31"
+unit = "date"
+source_url = "https://cosmetic.chemlinked.com/cosmepedia/new-zealands-cosmetic-products-group-standard-2020"
+source_type = "secondary"
+quote = "Import/Manufacture end date: 31 December 2026"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Sales end on 31 December 2027. Ask the supplier for a PFAS-free statement."
+
+[[fact]]
+id = "nz.cosmetics.ingredients"
+market = "NZ"
+claim = "New Zealand: cosmetics list their ingredients in falling order"
+value = "ingredient list"
+unit = "text"
+source_url = "https://cosmetic.chemlinked.com/cosmepedia/new-zealands-cosmetic-products-group-standard-2020"
+source_type = "secondary"
+quote = "Ingredients must be listed in descending order of concentration for those ≥ 1%."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cosmetic Products Group Standard 2020. Nanomaterials are notified to the EPA at first import."
+
+[[fact]]
+id = "nz.privacy.ipp3a"
+market = "NZ"
+claim = "New Zealand: since 1 May 2026 a business that gets personal data from someone else tells the person"
+value = "tell the person"
+unit = "text"
+source_url = "https://www.privacy.org.nz/focus-areas/ipp3a"
+source_type = "government"
+quote = "that agency is required to tell the person, unless an exception applies"
+accessed = 2026-12-30
+confidence = "high"
+notes = "New principle 3A of the Privacy Act 2020: name it in the privacy notice if you buy or import leads."
+
+[[fact]]
+id = "nz.guarantee.remedy"
+market = "NZ"
+claim = "New Zealand: for faulty goods the seller gives repair, replacement or money back"
+value = "repair, replacement or refund"
+unit = "text"
+source_url = "https://www.consumerprotection.govt.nz/guidance-for-businesses/complying-with-consumer-laws/obligations-under-the-consumer-guarantees-act"
+source_type = "government"
+quote = "a repair, replacement, or refund"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Guarantees Act. The seller answers for it, not the factory; no contract with a private buyer can take it away."
+
+[[fact]]
+id = "nz.delivery.duty"
+market = "NZ"
+claim = "New Zealand: the seller answers for goods arriving at the agreed time and in good condition"
+value = "seller answers"
+unit = "text"
+source_url = "https://www.consumerprotection.govt.nz/guidance-for-businesses/complying-with-consumer-laws/obligations-under-the-consumer-guarantees-act"
+source_type = "government"
+quote = "Make sure deliveries arrive at the agreed time and in acceptable condition."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Guarantees Act. So the courier's loss is the seller's loss."
+
+[[fact]]
+id = "nz.electrical.sdoc"
+market = "NZ"
+claim = "New Zealand: listed electrical goods need an approval or a supplier declaration of conformity before they are offered"
+value = "approval or declaration first"
+unit = "text"
+source_url = "https://worksafe.govt.nz/topic-and-industry/electricity/appliances-and-fittings/core-requirements/"
+source_type = "government"
+quote = "require an approval and/or a Supplier Declaration of Conformity (SDoC) before being offered for sale"
+accessed = 2026-12-30
+confidence = "high"
+notes = "High and medium risk lists of WorkSafe."
+
+[[fact]]
+id = "nz.electrical.plug"
+market = "NZ"
+claim = "New Zealand: an appliance with a lead may be sold only with a New Zealand plug"
+value = "NZ plug"
+unit = "text"
+source_url = "https://worksafe.govt.nz/topic-and-industry/electricity/appliances-and-fittings/core-requirements/"
+source_type = "government"
+quote = "cannot be sold unless fitted with an appropriate plug for New Zealand"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plug AS/NZS 3112. An adapter in the box is no answer (know-how)."
+
+[[fact]]
+id = "nz.trader.disclose"
+market = "NZ"
+claim = "New Zealand: a business that sells online makes clear that it is in trade"
+value = "required"
+unit = "text"
+source_url = "https://comcom.govt.nz/business/dealing-with-typical-situations/selling-goods-and-services/selling-online/"
+source_type = "government"
+quote = "make it clear to potential buyers that you are in trade"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Commerce Commission; matters most on marketplaces and social media."
+
+[[fact]]
+id = "nz.price.discount"
+market = "NZ"
+claim = "New Zealand: discounts online may not be exaggerated"
+value = "no false discounts"
+unit = "text"
+source_url = "https://comcom.govt.nz/business/dealing-with-typical-situations/selling-goods-and-services/selling-online/"
+source_type = "government"
+quote = "When selling goods or services online, you must not exaggerate price discounts."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fair Trading Act. The was price is one you really charged recently (know-how)."
+
+[[fact]]
+id = "pe.creators.words"
+market = "PE"
+claim = "Peru: a paid post says publicidad or anuncio contratado"
+value = "publicidad"
+unit = "text"
+source_url = "https://www.peru-retail.com/indecopi-actualiza-la-guia-de-publicidad-para-influencers-estas-son-las-claves/"
+source_type = "secondary"
+quote = "anuncio contratado"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Indecopi's updated guide, in the press: no vague tags such as #Publi or #Ad, no Embajador or Socio alone."
+
+[[fact]]
+id = "jp.tax.small_exempt"
+market = "JP"
+claim = "Japan: yearly taxed sales up to which a business owes no consumption tax"
+value = 10000000
+unit = "JPY"
+source_url = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6531.htm"
+source_type = "government"
+quote = "1,000万円以下"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "1,000万円 is 10,000,000 yen"
+notes = "National Tax Agency page: a new sole trader is normally exempt, as it has no base period. A registered invoice issuer (適格請求書発行事業者) always pays. Consumers need no such invoice, so register only when business buyers ask (know-how). Page states the law of April 2025."
+
+[[fact]]
+id = "jp.electronics.ps_mark"
+market = "JP"
+claim = "Japan: listed electrical and other goods may not be sold without the PS mark and the name of the notified firm"
+value = "mark needed"
+unit = "text"
+source_url = "https://www.meti.go.jp/product_safety/consumer/system/seller_product-safety-4law-overview.pdf"
+source_type = "government"
+quote = "対象品目はPSマーク及び届出事業者名の表示がないと販売できません。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Economy ministry's sheet for online sellers. AC adapters and power banks are listed; showing them for sale without the mark is banned too."
+
+[[fact]]
+id = "jp.electronics.fine"
+market = "JP"
+claim = "Japan: fine for selling listed goods without the PS mark"
+value = 1000000
+unit = "JPY"
+source_url = "https://www.meti.go.jp/product_safety/consumer/system/seller_product-safety-4law-overview.pdf"
+source_type = "government"
+quote = "一年以下の懲役若しくは百万円以下の罰金に処し又はこれを併科されます。"
+accessed = 2026-12-30
+confidence = "high"
+derived = "百万円 is one million yen"
+notes = "Up to a year of prison, a fine, or both."
+
+[[fact]]
+id = "jp.privacy.all_businesses"
+market = "JP"
+claim = "Japan: the privacy act covers every business, however small, since 30 May 2017"
+value = "all businesses"
+unit = "text"
+source_url = "https://www.kaigo-wel.city.nagoya.jp/view/kaigo/company/docs/2017091100012/file_contents/02panfuretto.pdf"
+source_type = "government"
+quote = "平成29年5月30日から、すべての事業者に"
+accessed = 2026-12-30
+confidence = "high"
+notes = "City of Nagoya copy of the official leaflet. Earlier, firms with data of 5,000 people or fewer were out."
+
+[[fact]]
+id = "jp.privacy.purpose"
+market = "JP"
+claim = "Japan: the business tells buyers or publishes what it uses their data for"
+value = "notify or publish"
+unit = "text"
+source_url = "https://www.kaigo-wel.city.nagoya.jp/view/kaigo/company/docs/2017091100012/file_contents/02panfuretto.pdf"
+source_type = "government"
+quote = "利用目的を通知又は公表する。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A page on the site does it. Giving data to a third party needs prior consent, apart from work done on the shop's behalf."
+
+[[fact]]
+id = "jp.privacy.fine.steps"
+market = "JP"
+claim = "Japan: a breach of the privacy act first brings an inspection, advice and orders"
+value = "orders first"
+unit = "text"
+source_url = "https://www.ppc.go.jp/all_faq_index/faq1-q11-1/"
+source_type = "government"
+quote = "個人情報保護委員会は、必要に応じて、当該個人情報取扱事業者等その他の関係者に対して報告徴収・立入検査を実施し"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same answer: ignoring an order costs a person up to a year of prison or JPY 1 million, a company up to JPY 100 million."
+
+[[fact]]
+id = "jp.price.was_weeks"
+market = "JP"
+claim = "Japan: a was price counts as real if it applied for at least half of this many past weeks"
+value = 8
+unit = "weeks"
+source_url = "https://biz.moneyforward.com/contract/basic/20045/"
+source_type = "secondary"
+quote = "過去8週間のうち、半分以上の期間でその価格が適用されていた場合を指します。"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "How the consumer agency's guideline is explained. A new shop with no sales history shows no was price."
+
+[[fact]]
+id = "jp.ads.surcharge"
+market = "JP"
+claim = "Japan: surcharge on sales made with a misleading offer"
+value = 3
+unit = "percent"
+source_url = "https://www.caa.go.jp/policies/policy/representation/fair_labeling/assets/representation_cms201_260723_01.pdf"
+source_type = "government"
+quote = "売上額に3%を乗じた金額"
+accessed = 2026-12-30
+confidence = "high"
+notes = "4.5% for a repeat within ten years. A hidden ad alone brings an order, no surcharge (page of Tokushima prefecture)."
+
+[[fact]]
+id = "jp.supplements.claims"
+market = "JP"
+claim = "Japan: no health claim for food that is far from the facts or misleads"
+value = "banned"
+unit = "text"
+source_url = "https://www.city.minato.tokyo.jp/kenkouzukuri/kenko/kenko/eyo/kigyo/documents/ryuijikou_sasshi.pdf"
+source_type = "government"
+quote = "著しく事実に相違する表示をし、又は著しく人を誤認させるような表示をしてはならない"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Health Promotion Act, article 65. Ignoring an order: up to six months of prison or JPY 1 million. A supplement that claims to cure counts as an unapproved medicine."
+
+[[fact]]
+id = "nz.consumer.fine.company"
+market = "NZ"
+claim = "New Zealand: top Fair Trading Act fine for a business, per offence"
+value = 600000
+unit = "NZD"
+source_url = "https://comcom.govt.nz/business/what-happens-when-you-do-not-comply-with-the-law"
+source_type = "government"
+quote = "$200,000 for an individual and $600,000 for a business (per offence)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Commerce Commission. A rise to NZD 5 million is proposed; it was no law in what was read."
+
+[[fact]]
+id = "nz.consumer.infringement"
+market = "NZ"
+claim = "New Zealand: on-the-spot fine, for instance for not saying online that you are a trader"
+value = 1000
+unit = "NZD"
+source_url = "https://comcom.govt.nz/business/what-happens-when-you-do-not-comply-with-the-law"
+source_type = "government"
+quote = "$1,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Infringement notice of the Commerce Commission."
+
+[[fact]]
+id = "nz.ads.influencer_label"
+market = "NZ"
+claim = "New Zealand: a paid post is clear as an ad before the viewer does anything more"
+value = "Ad, Advert or Advertisement"
+unit = "text"
+source_url = "https://asa.co.nz/?p=10915"
+source_type = "official"
+quote = "The ASA recommends the labels “Ad”, “Advert” or “Advertisement” with or without hashtags."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Advertising Standards Authority, a self-regulator: on each post and each story part. Fake reviews are misleading conduct and the Commission goes to court over them."
+
+[[fact]]
+id = "nz.ads.fine_case"
+market = "NZ"
+claim = "New Zealand: fine of an online and TV seller in 2026 for breaches of the Fair Trading Act"
+value = 1104000
+unit = "NZD"
+source_url = "https://www.simpsongrierson.com/insights-news/legal-updates/when-marketing-misses-the-mark-misleading-online-sales-conduct-under-scrutiny"
+source_type = "secondary"
+quote = "fined NZ$1,104,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Brand Developers (TV Shop), 13 breaches; HelloFresh paid NZD 845,000 over its calls to old customers."
+
+[[fact]]
+id = "nz.product.standards"
+market = "NZ"
+claim = "New Zealand: suppliers of some goods must meet mandatory safety standards"
+value = "listed goods"
+unit = "text"
+source_url = "https://comcom.govt.nz/business/your-obligations-as-a-business/product-safety-standards"
+source_type = "government"
+quote = "Product safety regulations set product safety standards that suppliers of certain products must comply with."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Listed: baby walkers, children's nightwear and toys, lighters, cots, pedal bicycles, sunscreen, multipurpose ladders. Small strong magnets are banned."
+
+[[fact]]
+id = "lk.data.act.start"
+market = "LK"
+claim = "Sri Lanka: the core duties of the data protection act start on 1 January 2027"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://www.ft.lk/front-page/Data-protection-compliance-regime-takes-effect-on-1-Jan-2027/44-795776"
+source_type = "secondary"
+quote = "will become operational on 1 January 2027"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Act 9 of 2022, gazette 2498/16 of 22 July 2026: lawful, open processing and the duties of whoever holds the data."
+
+[[fact]]
+id = "lk.data.fines_later"
+market = "LK"
+claim = "Sri Lanka: the data authority cannot fine yet when the act starts"
+value = "no fines yet"
+unit = "text"
+source_url = "https://www.dailymirror.lk/breaking-news/Legal-experts-flag-unique-compliance-landscape-in-staggered-PDPA-rollout/108-346685"
+source_type = "secondary"
+quote = "the DPA will not have the power to impose administrative penalties on non-compliant organizations"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It can give orders and compensation. The parts on buyers' rights, marketing messages and fines come later."
+
+[[fact]]
+id = "lk.business_name.days"
+market = "LK"
+claim = "Sri Lanka: days after the start to register a business name"
+value = 14
+unit = "days"
+source_url = "https://www.srilankalaw.lk/business-names-ordinance/"
+source_type = "secondary"
+quote = "within fourteen days after the firm or person commences business"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "fourteen in words"
+notes = "Business Names Ordinance, section 6; done at the Divisional Secretariat (know-how). A person who trades under the own full name is not named in it. Provinces have their own statutes."
+
+[[fact]]
+id = "lk.business_name.fine_day"
+market = "LK"
+claim = "Sri Lanka: fine for each day without the business name registration"
+value = 100
+unit = "LKR"
+source_url = "https://www.srilankalaw.lk/business-names-ordinance/"
+source_type = "secondary"
+quote = "a fine not exceeding one hundred rupees for every day during which the default continues"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "one hundred in words"
+notes = "Section 8 of the ordinance. Small, but banks and gateways ask for the certificate (know-how)."
+
+[[fact]]
+id = "lk.cosmetics.registration"
+market = "LK"
+claim = "Sri Lanka: imported cosmetics go through a sample licence and then product registration"
+value = "registration steps"
+unit = "text"
+source_url = "https://nmra.gov.lk/pages/cosmetics"
+source_type = "government"
+quote = "First step: Obtaining the sample import license."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "National Medicines Regulatory Authority. A Daily Mirror report quotes the authority that no act forces it and that registration is encouraged: ask the authority, and buy from a local importer with the papers."
+
+[[fact]]
+id = "lk.import.slsi_items"
+market = "LK"
+claim = "Sri Lanka: goods that pass the standards institute's inspection at import"
+value = 122
+unit = "items"
+source_url = "https://www.trade.gov/index.php/country-commercial-guides/sri-lanka-standards-trade"
+source_type = "government"
+quote = "A mandatory SLSI import inspection scheme applies to 122 items identified under national health and safety requirements."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "US government guide; household electrical items are among them. Whether toys are listed was not on the page."
+
+[[fact]]
+id = "gh.import.conformity"
+market = "GH"
+claim = "Ghana: shipments sent from 1 July 2026 need a certificate of conformity from the standards authority"
+value = "2026-07-01"
+unit = "date"
+source_url = "https://gsa.gov.gh/wp-content/uploads/2026/07/VERIFICATION-OF-CONFORMITY.pdf"
+source_type = "government"
+quote = "from the 1st of July 2026"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Easypass programme: electrical goods, machines and many made goods. The German trade office lists tariff chapter 95 (toys) as well and says that food and cosmetics under the FDA are out. No free value for small parcels found."
+
+[[fact]]
+id = "gh.data.register"
+market = "GH"
+claim = "Ghana: every business that handles personal data registers with the Data Protection Commission"
+value = "required"
+unit = "text"
+source_url = "https://www.ghanaweb.com/GhanaHomePage/business/Data-Protection-Commission-pledges-action-against-Act-843-breaches-2019640"
+source_type = "secondary"
+quote = "requires every data controller intending to process personal data to register with the Commission"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Act 843, section 27. The Commission says no exemptions and full checks in 2026; fines and prison under section 56. Fee not found."
+
+[[fact]]
+id = "gh.data.renew_years"
+market = "GH"
+claim = "Ghana: years a data protection registration lasts"
+value = 2
+unit = "years"
+source_url = "https://www.templars-law.com/app/uploads/2023/05/Data-Protection-Compliance-in-Ghana_final.pdf"
+source_type = "secondary"
+quote = "must register with the DPC and renew their registration every 2 years"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm note of 2023."
+
+[[fact]]
+id = "gh.data.fine.general"
+market = "GH"
+claim = "Ghana: general top fine under the data protection act"
+value = 60000
+unit = "GHS"
+source_url = "https://www.templars-law.com/app/uploads/2023/05/Data-Protection-Compliance-in-Ghana_final.pdf"
+source_type = "secondary"
+quote = "the general liability of up to GHS60,000 (approximately US$5,000)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm note of 2023, on conviction."
+
+[[fact]]
+id = "gh.vat.invoice_device"
+market = "GH"
+claim = "Ghana: receipts from a fiscal electronic device count as VAT invoices"
+value = "device receipt"
+unit = "text"
+source_url = "https://www.ghanaweb.com/GhanaHomePage/features/Dissecting-the-Value-Added-Tax-Act-2025-Act-1151-Why-it-matters-to-every-taxpayer-2017777"
+source_type = "secondary"
+quote = "Businesses that issue fiscal receipts through FEDs are deemed to have complied with VAT invoicing requirements."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "VAT Act 2025, Act 1151. The tax authority's E-VAT system does it for registered sellers."
+
+[[fact]]
+id = "ar.electrical.seller_copy"
+market = "AR"
+claim = "Argentina: who sells low-voltage electrical goods keeps a copy of the importer's declaration of conformity"
+value = "copy of the declaration"
+unit = "text"
+source_url = "https://www.derechoenzapatillas.com/amp/2025/seguridad-electrica-flexibilizan-requisitos/"
+source_type = "secondary"
+quote = "deberán contar con una copia simple de la declaración jurada de conformidad"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Resolution 16/2025, article 4, paper or digital. Without an Argentine plug the web listing must carry the warning text."
+
+[[fact]]
+id = "pe.ruc.free"
+market = "PE"
+claim = "Peru: the tax number RUC is free of charge with the national ID"
+value = "free"
+unit = "text"
+source_url = "https://kom.pe/vender-por-internet-sin-ruc/"
+source_type = "secondary"
+quote = "El RUC se obtiene gratis con tu DNI."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From SUNAT. The simple regime Nuevo RUS costs a fixed monthly amount, first class up to PEN 5,000 of sales a month, and issues electronic boletas."
+
+[[fact]]
+id = "pe.cosmetics.nso"
+market = "PE"
+claim = "Peru: cosmetics without the health notification NSO may not be sold"
+value = "NSO needed"
+unit = "text"
+source_url = "https://tramitesperu.com/minsa/notificacion-sanitaria/"
+source_type = "secondary"
+quote = "Sin NSO no pueden comercializarse legalmente."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From DIGEMID, for each product; without it the goods can be seized. Buy from an importer and ask for the NSO number."
+
+[[fact]]
+id = "pe.creators.fine_case"
+market = "PE"
+claim = "Peru: fine for one hidden paid story, in tax units"
+value = 1
+unit = "UIT"
+source_url = "https://www.elperuano.pe/noticia/267298-indecopi-multa-a-influencers-por-publicidad-enganosa-evita-sanciones-y-enterate-aqui"
+source_type = "government"
+quote = "1 UIT por cada historia publicada"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One creator reached 47 units in total. Indecopi opens cases against companies too."
+
+[[fact]]
+id = "eg.fx.transfer.cap_gone"
+market = "EG"
+claim = "Egypt: the old yearly cap for transfers abroad by a person, dropped in June 2017"
+value = 100000
+unit = "USD"
+source_url = "https://www.jetro.go.jp/world/africa/eg/trade_04.html"
+source_type = "government"
+quote = "個人の国外への外貨送金については1人当たり年間10万ドルを上限としていた"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "10万ドル is 100,000 dollars"
+notes = "Japan's trade office on Egyptian currency rules. No newer legal cap was found; banks set their own."
+
+[[fact]]
+id = "eg.fx.export.prepaid"
+market = "EG"
+claim = "Egypt: listed export goods must be paid in full in foreign currency through a bank before they ship"
+value = "payment before shipping"
+unit = "text"
+source_url = "https://www.dailynewsegypt.com/?p=833538"
+source_type = "secondary"
+quote = "the list of export goods that require full advance payment in convertible foreign currency"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decree 273 of 2025; the goods were not named on the page. The bank's certificate goes to customs. Services are not named."
+
+[[fact]]
+id = "tn.fx.foreign_assets.declare"
+market = "TN"
+claim = "Tunisia: a resident declares all assets abroad to the central bank"
+value = "declare"
+unit = "text"
+source_url = "https://chaexpert.com/documents/code%20change%20et%20commerce%20ext%C3%A9rieur%20Tunisie%202020.pdf"
+source_type = "secondary"
+quote = "est tenu de déclarer à la Banque Centrale de Tunisie tous ses avoirs à l'étranger"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Currency code, article 16, edition of 2020. Buying assets abroad is forbidden without a permit (decree 77-608, article 23), and income must come home (article 20)."
+
+[[fact]]
+id = "tn.fx.prison"
+market = "TN"
+claim = "Tunisia: penalty for breaking the currency code"
+value = "1 month to 5 years"
+unit = "text"
+source_url = "https://chaexpert.com/documents/code%20change%20et%20commerce%20ext%C3%A9rieur%20Tunisie%202020.pdf"
+source_type = "secondary"
+quote = "sont punies d'un emprisonnement d'un mois à cinq ans et d'une amende de 150 dinars à 300.000 dinars"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Article 35; the fine is at least five times the sum. A softer bill was in parliament in 2026."
+
+[[fact]]
+id = "lk.fx.card.personal"
+market = "LK"
+claim = "Sri Lanka: bank cards may pay abroad for current personal needs"
+value = "personal use"
+unit = "text"
+source_url = "https://www.cbsl.gov.lk/en/node/10848"
+source_type = "government"
+quote = "are permitted to use them to make payments to persons resident outside Sri Lanka in respect of current transactions of personal nature"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Central bank notice of 20 August 2021; no amount in the rule, banks set their own. Business payments are not named: pay ads from a business foreign currency account or ask the bank in writing."
+
+[[gap]]
+question = "Argentina: food supplements, which registration a seller must see"
+tried = "ANMAT's page on supplements refused the fetcher; a ban case of ANMAT names RNE and RNPA numbers for one brand but no general rule."
+
+[[gap]]
+question = "Argentina: an official yearly limit for card payments abroad"
+tried = "The central bank's rules (first 100,000 of 120,000 characters) and press name no fixed amount for consumers; the bank's own card limit applies."
+
+[[gap]]
+question = "Argentina: exact text of a duty to mark paid creator posts"
+tried = "Resolution 446/2025 covers ads with an offer and gambling warnings; the page read holds no wording for paid posts."
+
+[[gap]]
+question = "Argentina: INDEC basic basket of household 3 in late 2026"
+tried = "Press gives the family of four only; fines count in household 3."
+
+[[gap]]
+question = "Peru: how supplements are registered in 2026 (DIGEMID or DIGESA)"
+tried = "The gazette's article sends vitamins to DIGEMID and food to DIGESA; the health ministry's pages on gob.pe refused the fetcher."
+
+[[gap]]
+question = "Peru: fines for breaches of the data protection law, in tax units"
+tried = "The decree's text was cut before the part on sanctions; the CMS page refused the fetcher."
+
+[[gap]]
+question = "Peru: value of the tax unit for 2027"
+tried = "Not published on 26 December 2026."
+
+[[gap]]
+question = "Sri Lanka: limits for capital transfers abroad from 20 December 2026"
+tried = "Cabinet approved new regulations on 9 December; the gazette with the amounts was not found."
+
+[[gap]]
+question = "Sri Lanka: may a shop pay foreign ads and software by card, and up to what amount"
+tried = "The central bank's notice speaks of personal payments only; bank pages gave no amounts."
+
+[[gap]]
+question = "Sri Lanka: rule for marking paid creator posts"
+tried = "Direction 91 covers reviews and deceptive ads; no text on creators found."
+
+[[gap]]
+question = "Ghana: fee and form for data protection registration"
+tried = "The Commission's old site shows a maintenance page and points to dpc.gov.gh; a law firm note gives no fee."
+
+[[gap]]
+question = "Ghana: penalty for a sale without a VAT invoice"
+tried = "EY, Crowe and an analysis of Act 1151 speak of registration penalties only."
+
+[[gap]]
+question = "New Zealand: which cosmetics papers an importer of ordinary creams needs"
+tried = "A compliance site covers nanomaterials, labels and PFAS; the environment authority's own page was not opened."
+
+[[gap]]
+question = "Japan: start date of the 2026 privacy act amendment"
+tried = "The privacy commission's page gives the publication date only."
+
+[[gap]]
+question = "Nigeria: may a resident own a company abroad, and who permits it"
+tried = "The part of the 2026 manual on capital transactions could not be reached by the fetcher; two law firm notes do not cover it."
+
+[[gap]]
+question = "Nigeria: days to bring home money from exported services"
+tried = "The manual names 180 days for goods and asks banks to record service receipts; no number of days in the readable part."
+
+[[gap]]
+question = "Iraq: must private exporters bring their money home, and in how many days"
+tried = "Central bank papers and the ministry of justice gazettes searched name no such duty; the documents read cover investment and transfers out."
+
+[[gap]]
+question = "Iraq: special account for freelancers or digital exporters"
+tried = "Nothing found in English or Arabic searches."
+
+[[gap]]
+question = "Egypt: days to bring export money home and a special account for freelancers"
+tried = "The banking law articles read let holders keep foreign currency; no page read gives a number of days or a freelancer account."
+
+[[gap]]
+question = "Egypt: card limits of the big banks in December 2026"
+tried = "Bank tables read are of June 2024 and August 2025 and lose their columns in the fetcher."
+
+[[gap]]
+question = "Bangladesh: yearly card limit for a private person's online purchases"
+tried = "The clarification of 7 December 2026 names the 300 USD cap per purchase; no yearly amount on the page."
+
+[[gap]]
+question = "Tunisia: freelancer account in foreign currency in force today"
+tried = "A bill of August 2026 and the pending code would create one; the finance law for 2026 opens accounts but the decrees were not found."

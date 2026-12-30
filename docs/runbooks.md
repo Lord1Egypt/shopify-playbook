@@ -109,7 +109,7 @@ Steps, Shopify
 4. Policies: `policies.<country>`. Dropshippers must publish refund and shipping information [F:shopify.dropshipping.refund_policy] [F:shopify.dropshipping.shipping_info]. EU: withdrawal button [F:eu.consumer.withdrawal_button].
 5. One free theme, one product (`rb.product`), contact page with a real address. No other apps than the gateway, courier and reviews.
 6. EU and UK: a consent banner first, no ad pixel before an opt-in (`legal DE`, `legal GB`). Then Meta pixel and server events through the official Meta app; send one test purchase.
-7. `python3 -m playbook legal <country>` for every country sold into (DE, FR, NL, ES, IT, GB, US, SA, AE, EG, TR, CA, AU): all `before_site` and `before_order` lines done or marked by the adviser. German order button "zahlungspflichtig bestellen", Impressum with register court, LUCID number, withdrawal button: without them each order is a risk, not a sale.
+7. `python3 -m playbook legal <country>` for every country sold into: all `before_site` and `before_order` lines done or marked by the adviser. German order button "zahlungspflichtig bestellen", Impressum with register court, LUCID number, withdrawal button: without them each order is a risk, not a sale.
 Steps, cash on delivery, any country (couriers and their terms: the table in `rb.cod`)
 1. Shop system: Shopify with a manual payment method, or a local builder (`python3 -m playbook find "cash on delivery" --kind platform`; in Egypt EasyOrders: no subscription, 0.04 USD an order [F:easyorders.regular.per-order.eg]). The live loop reads Shopify only: on another builder it does not run, work from exports.
 2. Written offers from two couriers: price per zone and to a locker, cash fee, price of a refused parcel both ways, days until the cash is paid out, cash limit, whether the buyer may open the parcel before paying. Usually the seller pays for a refused parcel, as at Bosta in Egypt [F:bosta.refused.shipping.liability.eg].
@@ -140,7 +140,7 @@ Owner does: approves publishing; confirms permits.
 When: before a first ad, a bulk order, or a new batch, packaging or factory.
 Needs: 20 to 150 USD for samples, delivery address in the buyer's country.
 Steps
-1. Write to five suppliers with `supplier.first_message.en` (or `.zh`, `.ar-eg`, `.tr`), follow up once. A brand or maker with its own dealers gets `supplier.dealer_application.<en|de>` and a phone call.
+1. Write to five suppliers with `supplier.first_message.en` (or `.zh`, `.ar-eg`, `.tr`), follow up once. A brand or maker with its own dealers gets `supplier.dealer_application.<en|de|nl>` and a phone call.
 2. Fill `supplier.quote_comparison`, drop every supplier that hits a `reject_if`. Keep one chosen, one backup.
 3. Order the sample the way a buyer would, from the two best. Pay inside the platform's protection, free to the buyer on Alibaba [F:alibaba.trade-assurance.cost]. Note the claim window now: Alibaba 30 days [F:alibaba.trade-assurance.refund.days], AliExpress 15 [F:aliexpress.dispute.window.days].
 4. Run `supplier.sample_checklist`. Result PASS, FIX or REJECT.

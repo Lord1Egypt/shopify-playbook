@@ -614,7 +614,8 @@ class Guard:
             # raises made after the numbers were read are not in them yet
             fresh = sum(e["cost_usd"] for e in exposed if e["kind"] in ("activate_ad", "raise_budget") and when(e) >= live["read_at"])
             f = self.policy["platform"]
-            worst = (live["ads_daily_budget_total"] + fresh + a.cost_usd) * f["overspend_factor"] + live.get("ads_google_budget", 0.0) * (f.get("overspend_factor_google", f["overspend_factor"]) - f["overspend_factor"])
+            own = float(a.params.get("worst_day", 0.0)) if a.kind == "activate_ad" else 0.0       # Google may spend twice the day's budget
+            worst = (live["ads_daily_budget_total"] + fresh) * f["overspend_factor"] + max(own, a.cost_usd * f["overspend_factor"]) + live.get("ads_google_budget", 0.0) * (f.get("overspend_factor_google", f["overspend_factor"]) - f["overspend_factor"])
             if worst > caps["ads_per_day"]:
                 raise Refused(f"daily budgets could spend {worst:.2f} USD with platform overspend, cap is {caps['ads_per_day']}")
             if live["ads_spent_month"] + a.cost_usd > caps["ads_per_month"]:

@@ -1,0 +1,161 @@
+# Income paths for a developer without ad money, around commerce. Ordered by how soon the first money can come (know-how).
+# Facts are cited as [F:id]; Everything without [F:] is know-how.
+# stop_rule numbers and start_cost_usd are design choices of this file unless a fact is named. start_cost_usd leaves out hosting, tax and the owner's hours.
+# Order to follow: paid jobs first, then turn what three clients asked for into a product. Counts of app and plugin stores say most products never sell.
+
+[[path]]
+id = "path.fixed_price_integration"
+name = "Fixed-price API jobs for shops (Upwork, Fiverr, Khamsat, Mostaql)"
+for_whom = "Developer who needs the first money soonest: the only path here where a buyer already has the job and the budget"
+start_cost_usd = 0
+fee = "Upwork 0 to 15% [F:upwork.fee.range]; Fiverr keeps 20%, pays 80% [F:fiverr.share]; Khamsat 20% [F:khamsat.commission]; Mostaql: open gap. Price level: Upwork Shopify developers 15 to 29 USD an hour, experts 95 [F:upwork.rate.shopify.median] [F:upwork.rate.shopify.expert]"
+payout_mena = "Egypt: Upwork to an Egyptian bank 0.99 USD [F:upwork.withdraw.local-bank.eg]; Fiverr through Payoneer or PayPal [F:fiverr.withdraw.payoneer]; Khamsat bank from 250 USD, PayPal from 25 [F:khamsat.withdraw.bank.min] [F:khamsat.withdraw.paypal.min]. Other MENA: check PayPal or Payoneer per country"
+automates = "The delivery: own code library, tests, set-up scripts, hand-over text. Not read whether proposals or replies may be sent by a program, so treat both as work for a person"
+needs_person = "Account and identity, proposals, scoping, client calls, final acceptance, tax"
+first_step = "One narrow offer with a fixed price and a fixed result, e.g. 'connect your store to courier X' or 'orders into a sheet and WhatsApp'. Build the demo once, publish it on two platforms"
+stop_rule = "20 fitting proposals or 60 days without 2 paid jobs: change the offer. Under 15 USD an hour after fees over 5 jobs: raise the price or stop"
+facts = ["upwork.fee.range", "upwork.withdraw.local-bank.eg", "upwork.rate.shopify.median", "upwork.rate.shopify.expert", "fiverr.share", "fiverr.withdraw.payoneer", "fiverr.hold.days", "khamsat.commission", "khamsat.hold.days", "khamsat.withdraw.bank.min", "khamsat.withdraw.paypal.min"]
+
+[[path]]
+id = "path.shopify_partner_builds"
+name = "Build stores for clients as a Shopify Partner"
+for_whom = "Developer who already gets clients: a small recurring share on top of the build fee"
+start_cost_usd = 0
+fee = "None. Shopify pays 20% of the subscription for 4 years [F:shopify.partners.store_build.share.pct] plus 0.1% of online sales [F:shopify.partners.gmv.share.pct]; Plus referral 2,500 USD once [F:shopify.partners.plus.referral]; Starter and Lite pay nothing [F:shopify.partners.starter.excluded]"
+payout_mena = "PayPal or bank account, by country; Egypt not confirmed [F:shopify.partners.payout.methods]"
+automates = "Store set-up from a script, theme and settings copies, reports. The recurring share itself needs no work"
+needs_person = "Finding clients, the transfer, the merchant's own sign-up and payment, support that was promised"
+first_step = "Open the payout form in a partner account and see what the owner's country offers; then make one client transfer store as a demo"
+stop_rule = "3 stores handed over and none pays after 60 days: charge for builds only and ignore the share. Never build for the share alone: at a 39 USD plan it is 7.80 USD a month (computed, plan price to be checked)"
+facts = ["shopify.partners.store_build.share.pct", "shopify.partners.gmv.share.pct", "shopify.partners.model.start", "shopify.partners.starter.excluded", "shopify.partners.plus.referral", "shopify.partners.payout.methods"]
+
+[[path]]
+id = "path.shopify_app"
+name = "Public Shopify app with a monthly price"
+for_whom = "Developer with 6 months without income from it and one problem that merchants already paid to solve in path.fixed_price_integration"
+start_cost_usd = 19
+fee = "19 USD once [F:shopify.apps.registration.fee]; 0% on the first 1,000,000 USD over the account's life [F:shopify.apps.revshare.free_tier], then 15%; 2.9% processing on all [F:shopify.apps.billing.processing.pct]. Hosting is extra"
+payout_mena = "PayPal or bank account, by country; Egypt not confirmed [F:shopify.partners.payout.methods]"
+automates = "Billing, installs, the service itself, updates by tested release"
+needs_person = "App review and its corrections, merchant support, data protection duties, finding the first users"
+first_step = "Sell the function to 3 merchants as a private job first. Build the public version only from what they all needed"
+stop_rule = "90 days after listing with under 5 shops that pay, or under 10 real reviews after 6 months: keep it running if it costs nothing, stop building. Counts agree that most apps never get a review"
+facts = ["shopify.apps.registration.fee", "shopify.apps.revshare.free_tier", "shopify.apps.revshare.above.pct", "shopify.apps.billing.processing.pct", "shopify.apps.review.days.report", "shopify.apps.count.2026_06", "shopify.apps.revenue.middle.model", "shopify.partners.payout.methods"]
+
+[[path]]
+id = "path.shopify_theme"
+name = "Theme in the Shopify Theme Store"
+for_whom = "Front-end specialist with a designer and months of time. Weakest path for one developer without money"
+start_cost_usd = 0
+fee = "15% from the first dollar [F:shopify.themes.revshare.pct] plus 2.9% [F:shopify.themes.processing.pct]; no free first million"
+payout_mena = "As for apps [F:shopify.partners.payout.methods]"
+automates = "Sales and billing"
+needs_person = "Original design (nothing made from Dawn or Horizon) [F:shopify.themes.no_dawn_horizon], answers within two business days [F:shopify.themes.support.reply], every review round"
+first_step = "Test one page against the bar: Lighthouse performance 60 [F:shopify.themes.lighthouse.performance] and accessibility 90, before drawing the rest"
+stop_rule = "Two rejections (30 days wait each [F:shopify.themes.resubmit.wait]) or 6 months without approval: stop. It cannot be sold elsewhere while listed [F:shopify.themes.exclusive]"
+facts = ["shopify.themes.revshare.pct", "shopify.themes.processing.pct", "shopify.themes.exclusive", "shopify.themes.no_dawn_horizon", "shopify.themes.lighthouse.performance", "shopify.themes.support.reply", "shopify.themes.resubmit.wait", "shopify.themes.one_submission", "shopify.partners.payout.methods"]
+
+[[path]]
+id = "path.woo_plugin_own"
+name = "WooCommerce plugin: free version on WordPress.org, paid version through Freemius"
+for_whom = "PHP developer; best for a local gap that big makers ignore (an Egyptian courier, wallet or COD check)"
+start_cost_usd = 0
+fee = "3.8% + 0.50 USD plus gateway 3.5% [F:freemius.fee.pct] [F:freemius.gateway.pct], and 2.3% more for WordPress products per the same page"
+payout_mena = "PayPal, Payoneer, wire or Wise from 100 USD [F:freemius.payout.min]. Egypt through Payoneer; countries are not listed, so ask first"
+automates = "Licences, renewals, tax, updates, invoices"
+needs_person = "WordPress.org review, support, security fixes, compatibility with each WooCommerce release"
+first_step = "Publish the free plugin for one local courier or payment method; put the paid version on Freemius only after 100 active installs"
+stop_rule = "6 months with under 100 active installs, or 100 installs and under 3 sales: stop and sell set-up as a job"
+facts = ["freemius.fee.pct", "freemius.gateway.pct", "freemius.payout.min", "freemius.payout.default"]
+
+[[path]]
+id = "path.woo_marketplace"
+name = "Extension in the official Woo Marketplace"
+for_whom = "Maker of an extension that already sells on its own site"
+start_cost_usd = 0
+fee = "Woo keeps 30% of net revenue, maker gets 70% [F:woocommerce.marketplace.share.pct]"
+payout_mena = "Tipalti, 10th of each month [F:woocommerce.marketplace.payout.day]; MENA countries not on the page"
+automates = "Sales, licences, payouts"
+needs_person = "Partner application, UX and security review, documentation, support"
+first_step = "Apply with the plugin of path.woo_plugin_own once it has paying users"
+stop_rule = "Refused twice, or under 3 sales in 90 days after listing: stay on the own site"
+facts = ["woocommerce.marketplace.share.pct", "woocommerce.marketplace.payout.day"]
+
+[[path]]
+id = "path.codecanyon"
+name = "Script or plugin on CodeCanyon"
+for_whom = "Developer with a finished script who wants a second shop window, never the only one"
+start_cost_usd = 0
+fee = "Half of the item price since 2026-07-01 [F:envato.author_fee.pct]"
+payout_mena = "From 50 USD [F:envato.payout.min]; methods and MENA countries: open gap"
+automates = "Sales and downloads"
+needs_person = "Item review, support if offered, updates"
+first_step = "List the same file that already sells on Polar or Gumroad: Envato is non-exclusive now [F:envato.non_exclusive]"
+stop_rule = "Under 5 sales in 90 days: leave it listed, spend no more hours"
+facts = ["envato.author_fee.pct", "envato.payout.min", "envato.non_exclusive"]
+
+[[path]]
+id = "path.scripts_templates_mor"
+name = "Paid scripts, templates and small tools through Polar or Gumroad"
+for_whom = "Developer in Egypt, Jordan, Tunisia, Algeria or the Gulf without a foreign company who already has readers, a repo or clients"
+start_cost_usd = 0
+fee = "Polar 5% + 0.50 USD, 1.5% more on non-US cards [F:polar.fee.free]; Gumroad 10% + 0.50 [F:gumroad.direct_fee], 30% when its own market brings the buyer [F:gumroad.discover_fee]. Lemon Squeezy is closing [F:lemonsqueezy.closing.date]"
+payout_mena = "Polar: Egypt, Tunisia, Algeria, Jordan, Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman, Turkey; not Morocco, Iraq, Libya, Lebanon [F:polar.payout.countries]. Gumroad: Egypt, Turkey, Saudi Arabia, UAE firms [F:gumroad.payout.countries]"
+automates = "Checkout, tax, delivery, licence keys, refunds by rule"
+needs_person = "Identity check, product, updates, answers to buyers. Neither shop brings buyers by itself: traffic is the work"
+first_step = "Turn one finished client job into a file with a read-me, price it above 15 USD (a dispute costs 15 [F:polar.dispute.fee]), publish a free smaller version where the users already look"
+stop_rule = "300 real visits with no sale: change the offer once; 600 with under 3 sales: stop"
+facts = ["polar.fee.free", "polar.payout.countries", "polar.payout.why_wider", "polar.dispute.fee", "gumroad.direct_fee", "gumroad.discover_fee", "gumroad.payout.countries", "gumroad.payout.min", "lemonsqueezy.closing.date", "lemonsqueezy.signups.closed"]
+
+[[path]]
+id = "path.apify_actor"
+name = "Paid Actors on the Apify Store"
+for_whom = "Developer who can keep a data tool alive when its source changes; fits running almost without a person"
+start_cost_usd = 0
+fee = "Apify keeps 20%; the maker pays running cost out of the 80% [F:apify.actor.share]; free users bring nothing [F:apify.actor.free_users]"
+payout_mena = "PayPal or Wise from 20 USD, others 100; identity check; MENA countries not listed"
+automates = "Runs, metering, billing, monthly invoice, tests that raise an alarm when the source changes"
+needs_person = "Choice of a lawful source: this repo forbids scraping against a site's rules. Identity check, repairs, user questions"
+first_step = "Pick a source with an open licence or an official API that merchants need (tariffs, public registers, currency), search the Store for it, publish one Actor with pay per event"
+stop_rule = "60 days with under 5 paying users, or repairs over 2 hours a month per 20 USD earned: stop"
+facts = ["apify.actor.share", "apify.actor.free_users"]
+
+[[path]]
+id = "path.automation_templates"
+name = "n8n, Make and Zapier templates"
+for_whom = "Developer who sells set-up: the template is the advertisement, the set-up is the product"
+start_cost_usd = 0
+fee = "n8n takes no part in the sale: payment runs through Polar or Gumroad. Zapier pays only its partners [F:zapier.referral.eligible]"
+payout_mena = "As for the merchant of record used, see path.scripts_templates_mor"
+automates = "Delivery of the file, demo runs"
+needs_person = "Three approved free templates first [F:n8n.templates.verified.after], then selling, set-up and support"
+first_step = "Publish three free n8n templates for shop work (COD confirmation, courier status, stock alert) with an offer to set them up"
+stop_rule = "3 templates live for 60 days without one paid set-up: stop. Do not count on file sales: the only first-hand report found is zero [F:n8n.templates.first_hand.zero]"
+facts = ["n8n.templates.paid.gate", "n8n.templates.verified.after", "n8n.templates.nondelivery", "n8n.templates.first_hand.zero", "zapier.referral.eligible"]
+
+[[path]]
+id = "path.pod_by_code"
+name = "Print on demand by code: Printify plus Etsy"
+for_whom = "Developer with a real design idea who uses code for upload, prices, tags and stock, not for making designs without a person"
+start_cost_usd = 20
+fee = "Etsy listing and sale fees [F:etsy.listing.fee] [F:etsy.transaction.fee]; Printify free plan 0 [F:printify.free.monthly]. Start cost is an estimate: 30 listings and one sample; Etsy's set-up fee is not published [F:etsy.setup.fee]"
+payout_mena = "Egypt through Payoneer [F:etsy.payments.country.eg]; others in etsy.payments.country.payoneer_list"
+automates = "Products by Printify API [F:printify.api.products], 600 requests a minute [F:printify.api.rate.minute]; own-shop Etsy app approved in minutes [F:etsy.api.seller-app.approval] [F:etsy.api.seller-app.scope]; bulk listing tools are allowed [F:etsy.bulk_tools.allowed]"
+needs_person = "Creative input to every design: fully automated listings are banned [F:etsy.ai.full_automation_ban]. A real unedited photo per listing, AI disclosure [F:etsy.ai.art.allowed], production partner named, customer answers"
+first_step = "10 designs in one theme, one ordered sample photographed for each listing, then upload by script"
+stop_rule = "600 listing visits with under 2 orders, or any policy removal: stop uploading. AI-written patterns and plans are banned outright [F:etsy.ai.instructions_ban]; active checks from early 2027 [F:etsy.ai.enforcement]"
+facts = ["etsy.listing.fee", "etsy.transaction.fee", "etsy.setup.fee", "etsy.payments.country.eg", "etsy.payments.country.payoneer_list", "etsy.api.seller-app.approval", "etsy.api.seller-app.scope", "etsy.bulk_tools.allowed", "etsy.ai.full_automation_ban", "etsy.ai.instructions_ban", "etsy.ai.art.allowed", "etsy.ai.enforcement", "printify.free.monthly", "printify.api.products", "printify.api.rate.minute", "printify.api.no_bypass"]
+
+[[path]]
+id = "path.gulf_app_market"
+name = "App for Arabic store platforms (Zid; Salla still to be read)"
+for_whom = "Arabic-speaking developer: fewer rivals is likely but not measured"
+start_cost_usd = 0
+fee = "Zid: share stated only in the partner agreement [F:zid.app.share]. Salla: open gap"
+payout_mena = "Not known for a developer outside Saudi Arabia: open gap, close it before any code"
+automates = "Billing by the platform, the service itself"
+needs_person = "Arabic support, platform review, agreement signed by the owner"
+first_step = "Sign-up to build is free and without a wait on Zid [F:zid.app.join]: the owner opens the account and reads share and payout country in the agreement"
+stop_rule = "Payout to the owner's country not possible: stop before coding. 90 days live with under 5 paying stores: stop"
+facts = ["zid.app.join", "zid.app.share"]
+

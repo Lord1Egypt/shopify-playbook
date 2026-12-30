@@ -1,0 +1,889 @@
+# Developer income paths and measured shop levers. Read 2026-12-30 through a page reader that returns quotes; table cells joined with |.
+# source_type uses the words the repo's linter accepts: press and blogs are secondary or vendor, studies are benchmark.
+# '(computed)' in notes marks arithmetic of this file. A gap that lists figures means: read, but exact words still to be copied.
+
+[[fact]]
+id = "shopify.themes.revshare.pct"
+market = "global"
+claim = "Shopify keeps 15% of all Theme Store revenue from the first dollar"
+value = 15
+unit = "percent"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/revenue-share"
+source_type = "official"
+quote = "total theme revenues are subject to a 15% revenue share"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No free first million as apps have (shopify.apps.revshare.free_tier): app and referral income is counted apart. Counted on gross sales, not net. Submitting costs no fee per the same page."
+
+[[fact]]
+id = "shopify.themes.processing.pct"
+market = "global"
+claim = "Processing fee on theme sales, on top of the revenue share"
+value = 2.9
+unit = "percent"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/revenue-share"
+source_type = "official"
+quote = "All billing is subject to a 2.9% processing fee and applicable sales tax."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Some countries add a Regulatory Operating Fee. So a theme maker keeps about 82% before tax (100 less 15 less 2.9), computed."
+
+[[fact]]
+id = "shopify.themes.exclusive"
+market = "global"
+claim = "A theme in the Shopify Theme Store may not be sold anywhere else"
+value = "Theme Store only"
+unit = "text"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/requirements.md"
+source_type = "official"
+quote = "Themes listed on the Shopify Theme Store can only be distributed through the Shopify Theme Store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rules out selling the same theme on ThemeForest, Gumroad or an own site."
+
+[[fact]]
+id = "shopify.themes.no_dawn_horizon"
+market = "global"
+claim = "Themes made from Dawn or Horizon are refused by the Theme Store"
+value = "not eligible"
+unit = "text"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/requirements.md"
+source_type = "official"
+quote = "built on or derived from Dawn or Horizon are not eligible for the Shopify Theme Store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A theme must be written from nothing. Also asked: fundamentally different from every other theme in the store, your own included."
+
+[[fact]]
+id = "shopify.themes.lighthouse.performance"
+market = "global"
+claim = "Lowest average Lighthouse performance score for a submitted theme"
+value = 60
+unit = "score"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/requirements.md"
+source_type = "official"
+quote = "minimum average Lighthouse performance score of 60"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Average of product, collection and home page. Accessibility must average 90. Bold marks around the number removed from the quote."
+
+[[fact]]
+id = "shopify.themes.support.reply"
+market = "global"
+claim = "Theme makers must answer merchants within two business days"
+value = "two business days"
+unit = "text"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/requirements.md"
+source_type = "official"
+quote = "You must reply to support requests from merchants within two business days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "This path cannot run without a person on call."
+
+[[fact]]
+id = "shopify.themes.resubmit.wait"
+market = "global"
+claim = "Wait after a rejected theme before it can be sent again"
+value = 30
+unit = "days"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/review-process/submit-theme.md"
+source_type = "official"
+quote = "You must wait 30 days before resubmitting."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Each failed review costs a month. No review time is published."
+
+[[fact]]
+id = "shopify.themes.one_submission"
+market = "global"
+claim = "Only one theme can be in review at a time"
+value = "one at a time"
+unit = "text"
+source_url = "https://shopify.dev/docs/storefronts/themes/store/review-process/submit-theme.md"
+source_type = "official"
+quote = "You can have only one theme submitted for review at a time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The limit falls away once a theme of yours is published."
+
+[[fact]]
+id = "shopify.partners.model.start"
+market = "global"
+claim = "New Shopify Partner earning model applies to deals and store transfers from this date"
+value = "2026-08-10"
+unit = "date"
+source_url = "https://www.shopify.com/partners/blog/a-new-partner-earning-model"
+source_type = "official"
+quote = "deals signed or stores transferred on or after August 10, 2026."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Older payouts stay as they were. Improves shopify.partners.store_build.share.pct, which gives the 20% without its start date. The quote writes the date as August 10, 2026."
+
+[[fact]]
+id = "shopify.partners.gmv.share.pct"
+market = "global"
+claim = "Partner share of the online sales of a store they built and handed over"
+value = 0.1
+unit = "percent"
+source_url = "https://www.shopify.com/partners/blog/a-new-partner-earning-model"
+source_type = "official"
+quote = "0.1% of eligible online Gross Merchandise Volume (GMV) on all plans, for 4 years."
+accessed = 2026-12-30
+confidence = "high"
+notes = "On top of 20% of the subscription for 4 years. A store selling 10,000 USD a month gives 10 USD a month from this part (computed). Shop must be a client transfer store that the merchant takes over and pays for."
+
+[[fact]]
+id = "shopify.partners.starter.excluded"
+market = "global"
+claim = "Starter and Lite plans pay the partner nothing"
+value = "not eligible"
+unit = "text"
+source_url = "https://help.shopify.com/en/partners/partner-program/how-to-earn"
+source_type = "official"
+quote = "Starter and Lite plans are not eligible for revenue share."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A client who only wants a link shop brings no recurring share: charge the build itself."
+
+[[fact]]
+id = "shopify.partners.plus.referral"
+market = "global"
+claim = "One-time payout for referring a merchant to Shopify Plus or Enterprise"
+value = 2500
+unit = "USD"
+source_url = "https://help.shopify.com/en/partners/partner-program/how-to-earn"
+source_type = "official"
+quote = "$2,500 USD one-time payout per qualifying Plus or Enterprise referral or upgrade to Plus."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The merchant must not have spoken to Shopify Sales first, must pass 5,000 USD of sales and pay the first Plus invoice (reader's summary of the page). The page read names no payout for referring an ordinary plan without building the store."
+
+[[fact]]
+id = "shopify.partners.payout.methods"
+market = "global"
+claim = "How Shopify pays partners, app and theme makers"
+value = "PayPal or bank account"
+unit = "text"
+source_url = "https://help.shopify.com/en/partners/manage-account/manage-payouts-invoices/payout-method"
+source_type = "official"
+quote = "Partners can receive payouts by PayPal or Bank Account."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The choice shown depends on country and currency; the page lists no countries, so Egypt is not confirmed. Look at the payout form before building. Fees after PayPal: paypal.fx.receive.eg, paypal.withdraw.bank.eg."
+
+[[fact]]
+id = "shopify.apps.review.days.report"
+market = "global"
+claim = "App review time printed in the submission mail, as told by a developer"
+value = "up to 14 business days"
+unit = "text"
+source_url = "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728?page=4"
+source_type = "secondary"
+quote = "The submission email still said review up to 14 business days,"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Developer post of 2026-04-17 in Shopify's own forum. Staff there gave no number and said the review line was being rebuilt. Plan on a month and send early."
+
+[[fact]]
+id = "shopify.apps.revenue.middle.model"
+market = "global"
+claim = "Modelled monthly revenue of the middle Shopify app that could be measured"
+value = "2,500 to 5,200"
+unit = "USD/month"
+source_url = "https://barn2.com/blog/shopify-app-store-saturation/"
+source_type = "vendor"
+quote = "somewhere between $2,500 and $5,200 a month, before Shopify's cut."
+accessed = 2026-12-30
+confidence = "low"
+notes = "NOT a forecast for a new app. A plugin maker's model of 1,675 apps that Store Leads can detect and that show prices, so dead apps are left out; the author says it can be wrong by a factor of two. The same article puts the youngest fifth near 190 USD a month (figure read, wording not kept)."
+
+[[fact]]
+id = "shopify.apps.sample.barn2"
+market = "global"
+claim = "Size and date of the app list behind the Barn2 revenue model"
+value = 4438
+unit = "apps"
+source_url = "https://barn2.com/blog/shopify-app-store-saturation/"
+source_type = "vendor"
+quote = "Collected from the Shopify App Store's own listing pages on 7 September 2026, covering 4,438 apps."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Other counts of the whole store are far larger (22,546 in June 2026, shopify.apps.count.2026_06), so this list covers a part only."
+
+[[fact]]
+id = "shopify.apps.count.2026_06"
+market = "global"
+claim = "Live apps in the Shopify App Store, June 2026"
+value = 22546
+unit = "apps"
+source_url = "https://revenuehunt.com/state-of-the-shopify-app-economy/"
+source_type = "vendor"
+quote = "22,546 live app listings."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Count of public listings by an app maker. Its revenue figures are estimates, as the article says itself."
+
+[[fact]]
+id = "freemius.fee.pct"
+market = "global"
+claim = "Freemius fee per sale at up to 50,000 USD a month"
+value = 3.8
+unit = "percent"
+source_url = "https://freemius.com/help/documentation/getting-started/our-pricing/"
+source_type = "official"
+quote = "3.8% + $0.50 per successful transaction, plus gateway fees."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Merchant of record for plugins, themes and software. The same page says its WordPress and templates solution costs 2.3% more, so count 6.1% + 0.50 + gateway for a WordPress plugin (computed; read the pricing page again before signing up)."
+
+[[fact]]
+id = "freemius.gateway.pct"
+market = "global"
+claim = "Average card and PayPal cost that Freemius passes on"
+value = 3.5
+unit = "percent"
+source_url = "https://freemius.com/help/documentation/getting-started/our-pricing/"
+source_type = "official"
+quote = "The current average effective rate is 3.5%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "On top of freemius.fee.pct. A 49 USD WordPress plugin sale leaves about 43.8 USD: 49 less 6.1%, less 0.50, less 3.5% (computed)."
+
+[[fact]]
+id = "freemius.payout.min"
+market = "global"
+claim = "Lowest balance Freemius pays out"
+value = 100
+unit = "USD"
+source_url = "https://freemius.com/help/payout-methods/"
+source_type = "official"
+quote = "The minimum account balance required for payment is $100.00."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payout by PayPal (default), Payoneer, bank wire or Wise. No payout country list on the page and Egypt is not named; Payoneer is open to Egypt (etsy.payments.country.eg shows it in use)."
+
+[[fact]]
+id = "freemius.payout.default"
+market = "global"
+claim = "Freemius default payout route"
+value = "PayPal"
+unit = "text"
+source_url = "https://freemius.com/help/payout-methods/"
+source_type = "official"
+quote = "PayPal (default payment method, using PayPal MassPay)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payoneer, wire and Wise are the other three. Payoneer avoids the PayPal conversion margin in Egypt (paypal.fx.receive.eg)."
+
+[[fact]]
+id = "woocommerce.marketplace.share.pct"
+market = "global"
+claim = "Seller's share of a sale in the official Woo Marketplace"
+value = 70
+unit = "percent"
+source_url = "https://developer.woocommerce.com/docs/woo-marketplace/payouts-and-revenue-share"
+source_type = "official"
+quote = "You receive 70% of the Product Net Revenue."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Net means after affiliate cost, refunds, payment fees and tax. Own site through Freemius keeps far more, but the marketplace brings buyers."
+
+[[fact]]
+id = "woocommerce.marketplace.payout.day"
+market = "global"
+claim = "Woo Marketplace payout day"
+value = 10
+unit = "day of month"
+source_url = "https://developer.woocommerce.com/docs/woo-marketplace/payouts-and-revenue-share"
+source_type = "official"
+quote = "We send payouts on the 10th of each month."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Paid through Tipalti for the calendar month before. Minimum varies by currency; amounts and countries are not on the page."
+
+[[fact]]
+id = "envato.author_fee.pct"
+market = "global"
+claim = "Envato Market (CodeCanyon, ThemeForest) keeps half of the item price"
+value = 50
+unit = "percent"
+source_url = "https://help.author.envato.com/hc/en-us/articles/360000472943-Introduction-to-Earnings"
+source_type = "official"
+quote = "The Author Fee is always 50% of your Item Price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Flat since 2026-07-01, exclusive or not; before that exclusive authors could pay as little as 12.5% (Purethemes, 2026-07-02). Older guides are wrong. Envato adds a buyer fee on top."
+
+[[fact]]
+id = "envato.payout.min"
+market = "global"
+claim = "Lowest Envato earnings paid out"
+value = 50
+unit = "USD"
+source_url = "https://help.author.envato.com/hc/en-us/articles/360000472943-Introduction-to-Earnings"
+source_type = "official"
+quote = "Your earnings will accumulate until they reach the minimum payout threshold of $50 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Moved on the 8th of each month. Methods and countries were not read."
+
+[[fact]]
+id = "envato.non_exclusive"
+market = "global"
+claim = "Envato items may be sold elsewhere too"
+value = "non-exclusive"
+unit = "text"
+source_url = "https://help.author.envato.com/hc/en-us/articles/41371538488473-Author-Terms"
+source_type = "official"
+quote = "You make your Items available on Envato Market on a non-exclusive basis."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Terms last revised 1 July 2026. So the same script can be listed there for reach and on Gumroad or Freemius for margin."
+
+[[fact]]
+id = "polar.payout.countries"
+market = "global"
+claim = "Polar pays people and firms in Egypt, Tunisia, Algeria, Jordan and the Gulf states"
+value = "EG, TN, DZ, JO, SA, AE, KW, QA, BH, OM, TR listed; MA, IQ, LY, LB not"
+unit = "text"
+source_url = "https://polar.sh/docs/merchant-of-record/supported-countries.md"
+source_type = "official"
+quote = "Polar pays out through Stripe Connect Express to individuals and businesses in the countries below."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A second merchant of record with an Egypt payout beside Gumroad, although Stripe itself does not open accounts there (stripe.countries.unsupported.eg). Country names checked in the list on the page."
+
+[[fact]]
+id = "polar.payout.why_wider"
+market = "global"
+claim = "Why Polar reaches countries that Stripe Payments does not"
+value = "payouts only need Connect Express"
+unit = "text"
+source_url = "https://polar.sh/docs/merchant-of-record/supported-countries.md"
+source_type = "official"
+quote = "You only need Stripe Connect Express to receive payouts, and it covers more countries than Stripe Payments."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Being paid by Polar is not a Stripe merchant account: it cannot be used for a shop with physical goods."
+
+[[fact]]
+id = "polar.fee.free"
+market = "global"
+claim = "Polar fee per sale on the free plan"
+value = "5% + 50¢"
+unit = "text"
+source_url = "https://polar.sh/resources/pricing"
+source_type = "official"
+quote = "5% + 50¢"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Half of Gumroad's 10% + 50 cents (gumroad.direct_fee). Non-US cards cost 1.5% more, and payouts 2 USD a month plus 0.25% + 0.25 USD and up to 1% conversion, per the same page. A 20 USD sale on a foreign card leaves about 18.2 USD before payout costs, Gumroad 17.5 (computed)."
+
+[[fact]]
+id = "polar.dispute.fee"
+market = "global"
+claim = "Polar fee per dispute"
+value = 15
+unit = "USD"
+source_url = "https://polar.sh/resources/pricing"
+source_type = "official"
+quote = "Disputes cost $15 per dispute"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Charged whoever wins. One dispute eats the margin of a cheap template: price above 15 USD."
+
+[[fact]]
+id = "apify.actor.share"
+market = "global"
+claim = "Share of event revenue an Apify Actor maker gets, before running costs"
+value = 0.8
+unit = "share"
+source_url = "https://docs.apify.com/actors/publishing/monetize/pay-per-event.md"
+source_type = "official"
+quote = "profit = (0.8 * revenue) - platform costs"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Platform costs of paying users are taken from the maker's 80% unless the option that lets users pay them is on."
+
+[[fact]]
+id = "apify.actor.free_users"
+market = "global"
+claim = "Use by free-plan users brings an Actor maker nothing"
+value = "excluded"
+unit = "text"
+source_url = "https://docs.apify.com/actors/publishing/monetize/pay-per-event.md"
+source_type = "official"
+quote = "Users on the free plan are excluded from the calculation."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Apify pays their running cost. Count paying users only when judging an Actor. A loss-making Actor counts as zero, not as a debt."
+
+[[fact]]
+id = "n8n.templates.paid.gate"
+market = "global"
+claim = "Paid n8n templates are open to verified creators only"
+value = "verified creators only"
+unit = "text"
+source_url = "https://docs.n8n.io/contribute/create-templates.md"
+source_type = "official"
+quote = "You must become a verified creator before you can offer paid templates."
+accessed = 2026-12-30
+confidence = "high"
+notes = "n8n does not collect the money: the maker takes payment and delivers the file alone, so a merchant of record (Gumroad, Polar) is still needed."
+
+[[fact]]
+id = "n8n.templates.verified.after"
+market = "global"
+claim = "How an n8n creator becomes verified"
+value = "three approved templates"
+unit = "text"
+source_url = "https://docs.n8n.io/contribute/create-templates.md"
+source_type = "official"
+quote = "After n8n approves three of your templates, you become a verified creator."
+accessed = 2026-12-30
+confidence = "high"
+notes = "New creators can send one template at a time."
+
+[[fact]]
+id = "n8n.templates.nondelivery"
+market = "global"
+claim = "Not delivering a paid n8n template can end the account"
+value = "suspension or ban"
+unit = "text"
+source_url = "https://docs.n8n.io/contribute/create-templates.md"
+source_type = "official"
+quote = "Failure to deliver a paid template may result in account suspension or a ban."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Use instant file delivery, never delivery by hand."
+
+[[fact]]
+id = "n8n.templates.first_hand.zero"
+market = "global"
+claim = "One seller of a paid automation kit reports no sale at all"
+value = "zero sales"
+unit = "text"
+source_url = "https://community.n8n.io/t/do-people-actually-pay-for-n8n-templates-or-only-for-someone-to-set-them-up/326627?tl=en"
+source_type = "secondary"
+quote = "Zero sales on the paid one so far, sad."
+accessed = 2026-12-30
+confidence = "low"
+notes = "One person in n8n's forum; no price or visits given. The seller says that people ask for set-up instead. No serious figures on template sales were found."
+
+[[fact]]
+id = "zapier.referral.eligible"
+market = "global"
+claim = "Zapier pays referrals only to its Solution and Reseller Partners"
+value = "partners only"
+unit = "text"
+source_url = "https://zapier.com/legal/partner-referral-program-terms"
+source_type = "official"
+quote = "(i) Zapier Solution Partners; and (ii) Authorized Zapier Reseller Partners."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page gives no percentage and no country list. Not an income path for a developer who starts alone."
+
+[[fact]]
+id = "upwork.rate.shopify.median"
+market = "global"
+claim = "Hourly price of Shopify developers published by Upwork"
+value = "15 to 29"
+unit = "USD/hour"
+source_url = "https://www.upwork.com/hire/shopify-developers/cost/"
+source_type = "official"
+quote = "Shopify Developers on Upwork Cost $15–$29/hr."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated page made for clients. The band is what Upwork calls the median. Prices a fixed job: 10 hours at this rate is 150 to 290 USD before the fee (upwork.fee.range)."
+
+[[fact]]
+id = "upwork.rate.shopify.expert"
+market = "global"
+claim = "Hourly price of expert Shopify developers published by Upwork"
+value = 95
+unit = "USD/hour"
+source_url = "https://www.upwork.com/hire/shopify-developers/cost/"
+source_type = "official"
+quote = "Expert: $95 per hour"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same page: beginner 15, intermediate 33. A narrow proven skill (API integration) moves price more than hours do."
+
+[[fact]]
+id = "zid.app.join"
+market = "SA"
+claim = "Zid lets app makers start building without waiting for approval"
+value = "free, no wait"
+unit = "text"
+source_url = "https://zid.sa/en/partners/developers/apps/"
+source_type = "official"
+quote = "Sign up free and start building right away, no waiting for approval."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Saudi store platform with an app market. Review comes before publishing."
+
+[[fact]]
+id = "zid.app.share"
+market = "SA"
+claim = "Zid's share of app income is stated only in the partner agreement"
+value = "not public"
+unit = "text"
+source_url = "https://zid.sa/en/partners/developers/apps/"
+source_type = "official"
+quote = "The share and billing details are in the partner agreement you review before publishing."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read it before the build, not after."
+
+[[fact]]
+id = "printify.api.products"
+market = "global"
+claim = "Printify allows products to be made by API"
+value = "allowed"
+unit = "text"
+source_url = "https://printify.com/api-terms/"
+source_type = "official"
+quote = "Printify allows for product creation via API."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Designs sent this way can skip Printify's usual quality check, so check print files by code (size, resolution, transparent edges). Designs must be owned or licensed."
+
+[[fact]]
+id = "printify.api.rate.minute"
+market = "global"
+claim = "Printify API request limit"
+value = 600
+unit = "requests/minute"
+source_url = "https://developers.printify.com/"
+source_type = "official"
+quote = "600 requests per minute."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The same page limits publishing to 200 products in 30 minutes, catalogue reads to 100 a minute, and wants errors under 5% of requests."
+
+[[fact]]
+id = "printify.api.no_bypass"
+market = "global"
+claim = "Printify forbids going round its API limits"
+value = "forbidden"
+unit = "text"
+source_url = "https://printify.com/api-terms/"
+source_type = "official"
+quote = "not bypass Printify API restrictions for any reason"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Printify may cut access at any time."
+
+[[fact]]
+id = "etsy.ai.instructions_ban"
+market = "global"
+claim = "Etsy bans patterns, recipes, plans and manuals written by AI"
+value = "banned"
+unit = "text"
+source_url = "https://www.valueaddedresource.net/etsy-bans-ai-patterns/"
+source_type = "secondary"
+quote = "explicitly prohibits AI-generated functional instructions."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Announced 2026-10-22, reported also by Digital Commerce 360 on 2026-10-26. Covers knitting, crochet, sewing and woodworking plans, recipes and instruction manuals; prompt bundles were already banned. Etsy's own page was not opened in this round."
+
+[[fact]]
+id = "etsy.ai.full_automation_ban"
+market = "global"
+claim = "Etsy bans fully automated listings without human creative input"
+value = "banned"
+unit = "text"
+source_url = "https://fitsmallbusiness.com/smb-news/etsy-ai-rules-for-sellers/"
+source_type = "secondary"
+quote = "fully automated listings and products lacking the required human creative input violate Etsy's policies."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So a script may upload, price and tag, but a person must shape each design. Changes what platform:etsy says can be automated."
+
+[[fact]]
+id = "etsy.bulk_tools.allowed"
+market = "global"
+claim = "Bulk listing software is not banned as such on Etsy"
+value = "allowed"
+unit = "text"
+source_url = "https://fitsmallbusiness.com/smb-news/etsy-ai-rules-for-sellers/"
+source_type = "secondary"
+quote = "Bulk listing software is not categorically prohibited"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The seller answers for every tool, script and extension they connect."
+
+[[fact]]
+id = "etsy.ai.art.allowed"
+market = "global"
+claim = "AI art made from the seller's own prompt and direction stays allowed on Etsy, with disclosure"
+value = "allowed"
+unit = "text"
+source_url = "https://digitalcommerce360.com/2026/10/26/etsy-ai-policy"
+source_type = "secondary"
+quote = "a fantasy illustration based on the seller's own prompt and creative direction."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Must be disclosed as made with AI and not called handmade. Each listing needs at least one unedited photo of the real item."
+
+[[fact]]
+id = "etsy.ai.enforcement"
+market = "global"
+claim = "Etsy plans active checks of the new AI and photo rules from early 2027"
+value = "early 2027"
+unit = "date"
+source_url = "https://www.valueaddedresource.net/etsy-bans-ai-patterns/"
+source_type = "secondary"
+quote = "proactive enforcement is planned for early 2027, with advance notice promised."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From Etsy's update of 2026-11-07. Order one sample per design and photograph it before then."
+
+[[fact]]
+id = "marketplace.spillover.own_store"
+market = "global"
+claim = "Rise in a retailer's own website sales for each 1% more marketplace sales"
+value = 0.014
+unit = "percent"
+source_url = "https://ideas.repec.org/a/eee/ijrema/v38y2021i2p311-328.html"
+source_type = "benchmark"
+quote = "marketplace sales increase sales on a retailer's website (0.014% for every 1% in marketplace sales)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Peer-reviewed study of a retailer's own data (International Journal of Research in Marketing, 2021). The effect is positive and close to nothing: doubling marketplace sales lifts own-site sales by about 1.4% (computed). Strongest in categories with large choice and low prices."
+
+[[fact]]
+id = "marketplace.acquisition.cost"
+market = "global"
+claim = "Cost of winning a customer through a marketplace, share of first sale"
+value = 24
+unit = "percent"
+source_url = "https://ideas.repec.org/a/eee/ijrema/v38y2021i2p311-328.html"
+source_type = "benchmark"
+quote = "estimated at 24% of initial sales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The authors say this might be cheaper than other sources. Compare it with your own CPA as a share of the order."
+
+[[fact]]
+id = "retarget.free_shipping.lift"
+market = "global"
+claim = "Rise in purchase rate from a free-shipping offer to shoppers late in the buying process"
+value = 18.6
+unit = "percent"
+source_url = "https://pubsonline.informs.org/doi/10.1287/msom.2024.0779"
+source_type = "benchmark"
+quote = "significant increases in both purchase rates (18.6% and 31.6%) and targeting profitability (28.2% and 37.8%)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Field experiment, Manufacturing and Service Operations Management. First number of each pair is free shipping. Relative lift in the group reached, not store-wide. Plain reminders without an offer did not raise purchases significantly."
+
+[[fact]]
+id = "retarget.free_return.lift"
+market = "global"
+claim = "Rise in purchase rate from a free-return offer to shoppers late in the buying process"
+value = 31.6
+unit = "percent"
+source_url = "https://pubsonline.informs.org/doi/10.1287/msom.2024.0779"
+source_type = "benchmark"
+quote = "significant increases in both purchase rates (18.6% and 31.6%) and targeting profitability (28.2% and 37.8%)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Second number of each pair. Larger than free shipping in the same study; targeting profit rose 37.8%. Do not use it on goods with many returns or on COD."
+
+[[fact]]
+id = "shipping.unconditional.cvr"
+market = "global"
+claim = "Free shipping for all against free shipping above a threshold: gain in conversion rate"
+value = 2.2
+unit = "percent"
+source_url = "https://boldnsmart.com/notes/free-shipping-threshold-evidence"
+source_type = "secondary"
+quote = "leads to higher conversion rates, by at least 2.2%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Li, Tsekouras and Cheng, ICIS 2018, random field test in a live shop, read through this review and not in the paper. Speaks against a threshold as a sure win: test on margin per visitor."
+
+[[fact]]
+id = "shipping.low_fee.aov"
+market = "global"
+claim = "A low flat fee with free shipping from 20 EUR did not change order value in 26 million orders"
+value = "no significant effect"
+unit = "text"
+source_url = "https://boldnsmart.com/notes/free-shipping-threshold-evidence"
+source_type = "secondary"
+quote = "no evidence for a significant effect"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Hirche, Gijsenberg and Bijmolt, Groningen working paper 2021, read through this review. Orders rose about 44% where fees fell. So a low threshold buys orders, not bigger baskets."
+
+[[fact]]
+id = "shipping.threshold.fewer_orders"
+market = "global"
+claim = "A higher free-shipping threshold led to fewer orders in a random test of seven fee schedules"
+value = "fewer orders"
+unit = "text"
+source_url = "https://www.dimensionlabs.io/blog/free-shipping-threshold-change-effect"
+source_type = "secondary"
+quote = "a higher threshold led to fewer orders."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Lepthien and Clement, Marketing Letters 2019, one shop, read through a review. Another review says order value did not rise and strategic returns did."
+
+[[fact]]
+id = "shipping.contingent.aov.2005"
+market = "US"
+claim = "Average order under free shipping above a threshold, against 46.05 USD when all shipping is free"
+value = 64.68
+unit = "USD"
+source_url = "https://knowledge.wharton.upenn.edu/wp-content/uploads/2013/09/1309.pdf"
+source_type = "secondary"
+quote = "Contingent free shipping | $4.99 | $6.99 | $0 | $64.68"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Table from Lewis, Singh and Fay 2005: 40% bigger baskets (computed), but the paper warns of selection, and small orders simply vanish. Old and not random; never count it as profit."
+
+[[fact]]
+id = "cod.confirm.no_independent_study"
+market = "AE"
+claim = "No independent study measures how much confirming COD orders cuts refusals"
+value = "none found"
+unit = "text"
+source_url = "https://www.circleroutes.ae/blog/cash-on-delivery-refusals-start-in-the-plan"
+source_type = "vendor"
+quote = "We could not find an independent study that measures how much this reduces refusals."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A UAE routing firm looked and found none; our own search of papers in this round found none either. Every published cut is a vendor's claim. Run the split test in tactic.cod.confirm-before-ship and use your own number."
+
+[[fact]]
+id = "preorder.cancel.rate"
+market = "global"
+claim = "Preorders cancelled, stores using one Shopify preorder app"
+value = "1 in 140"
+unit = "text"
+source_url = "https://notify-me.io/reports/preorder-advantage-cash-up-front"
+source_type = "vendor"
+quote = "roughly 1 in 140."
+accessed = 2026-12-30
+confidence = "low"
+notes = "0.7% of preorders at 5,560 stores, July 2025 to June 2026; 91% were paid in full at checkout. Vendor of a preorder app, card markets, no method for the count, no conversion rate. Says that a paid preorder holds, not that people will place one."
+
+[[fact]]
+id = "delivery.default.slow"
+market = "NL"
+claim = "Preselecting the slower delivery option moves most buyers to it"
+value = "default is by far the strongest"
+unit = "text"
+source_url = "https://wuunder.com/files/images/beeldbank/Whitepapers/ssrn-7154300-10.pdf"
+source_type = "benchmark"
+quote = "The results show that the sustainable default is by far the most effective intervention."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Field experiment at a Dutch online sock shop, 4,504 orders, April to December 2025, preprint. The slower option (up to 3 working days) went from about 7% to about 75% when preselected; discounts of 0.50 or 1 EUR and texts did little. Preselect only an option that costs the buyer nothing extra."
+
+[[fact]]
+id = "cod.rto.india.paper.scope"
+market = "IN"
+claim = "The one firm-level paper on COD returns cannot give a refusal rate by payment method"
+value = "association only"
+unit = "text"
+source_url = "https://papjournals.com/index.php/edm/article/download/1445/941/3057"
+source_type = "benchmark"
+quote = "a pattern and association rather than the probability of an order being RTO."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "One Indian D2C firm, 92,245 orders in three months, 14% returned overall (computed from the monthly table). Data held returned parcels only. Its advice to confirm by WhatsApp was not tested. Do not quote its odds ratio of 11 as a COD refusal multiple."
+
+[[gap]]
+question = "Share of Shopify apps that get any traction (exact quotes)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. RevenueHunt, 22,546 listings, June 2026: 51% have no review, 81% fewer than 10 (https://revenuehunt.com/state-of-the-shopify-app-economy/). SaaScity, 27 Nov 2026, random draw of 100 apps launched in 2025 and 2026: 71% no review, 3% reached 10 (https://saascity.io/blog/indie-saas-marketplace-inequality-index-study). LetsMetrix, Q3 2026: 30,485 live apps, 1,471 removed in the quarter, median age at abandonment 567 days (https://letsmetrix.com/reports/shopify-app-market). Two separate counts agree that most apps get no review."
+
+[[gap]]
+question = "Real revenue per Shopify app"
+tried = "No source has billing data. Barn2 and RevenueHunt model it; Barn2 puts half of its measured apps at 0.6% of all revenue. Shopify publishes no distribution."
+
+[[gap]]
+question = "Payout to Egypt, Morocco and other MENA countries by Shopify Partners"
+tried = "Help page read: method depends on country, no list. Must be read in the payout form of a partner account, which needs the owner."
+
+[[gap]]
+question = "Shopify Partner payout minimum (exact quote)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. 25 USD, twice a month (https://help.shopify.com/en/partners/help-support/faq/earnings)."
+
+[[gap]]
+question = "Theme Store: review time, price limits, revenue per theme"
+tried = "Requirements, submission and overview pages read; none gives them. No study found."
+
+[[gap]]
+question = "Apify payout rules (exact quotes)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. Minimum 20 USD by PayPal or Wise, 100 USD otherwise, paid on days 21 to 25 after an identity check (https://docs.apify.com/actors/publishing/monetize/monthly-payouts.md). MENA countries are not listed on the page."
+
+[[gap]]
+question = "Share of Apify Actors that earn"
+tried = "Two articles found, not opened, budget ran out: dev.to 'I Measured 900 Apify Actors' and itzkashan.dev payout data; official numbers may stand on https://apify.com/partners/actor-developers."
+
+[[gap]]
+question = "Make affiliate programme (exact quotes)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. 35% of subscription payments for 12 months, paid only through Wise from 100 USD and three paying users (https://help.make.com/affiliate-program.md, copy of 2026-10-26). Wise in Egypt: see wise.hold.eg."
+
+[[gap]]
+question = "Mostaql: commission, hold, withdrawal"
+tried = "mostaql.com/p/fees refused the reader. Not opened, budget ran out: https://support.mostaql.com/freelancers-fees, https://support.mostaql.com/how-to-withdraw-profits, and a post on lower commission and new memberships, https://blog.mostaql.com/lower-commission-and-new-membership-plans/. Old 20% figures are likely out of date."
+
+[[gap]]
+question = "Upwork: official fee and price of Connects; Fiverr price level for API jobs"
+tried = "Not opened, budget ran out: https://www.upwork.com/pricing/freelancer, https://www.upwork.com/resources/upwork-hourly-rates, https://www.fiverr.com/gigs/shopify-api. https://www.upwork.com/hire/api-developers/cost/ failed at the site. upwork.fee.range rests on a third-party page only."
+
+[[gap]]
+question = "Salla app store: developer share, payout, whether a developer outside Saudi Arabia may join, and earnings"
+tried = "Not opened, budget ran out: https://partners.salla.com/en/legal-en/apps-policy and https://salladata.com/salla-apps-and-themes-report/. Zid payouts: https://help-partner.zid.sa/en/articles/11501759-app-payouts. First thing to close: Arabic app markets are a natural fit for an Arabic-speaking developer."
+
+[[gap]]
+question = "WordPress.org plugin review queue in days; share of plugins with users (exact quotes)"
+tried = "Weekly team posts exist at make.wordpress.org/updates, not opened. Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. SaaScity sample of 300 plugins: mid-tier median 10 active installs, 60% without a review."
+
+[[gap]]
+question = "CodeCanyon: are new authors accepted, payout methods and countries"
+tried = "Not opened, budget ran out: Envato help articles 'Becoming an Envato Author FAQs' and 'Getting Started with the Envato Payout System'."
+
+[[gap]]
+question = "Payhip fee and payout from Egypt"
+tried = "Not opened, budget ran out: https://checkoutpage.com/blog/payhip-pricing. It pays through the seller's own PayPal or Stripe, so in Egypt only PayPal could work (know-how)."
+
+[[gap]]
+question = "Measured effect of a confirmation call, WhatsApp, deposit or prepaid discount on COD refusal"
+tried = "Extended searches for papers and field experiments found none. Vendor claims only, already in cod.toml. Test on own parcels: 118 to 291 per arm (sizes in the header of tactics.toml)."
+
+[[gap]]
+question = "COD returns by days until the first attempt (exact quote)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. Shipway, India, FY25: 22% returned when first tried in 1 to 2 days, 27% at 3 to 5, 35% after 5 days, prepaid under 2% (told by https://www.circleroutes.ae/blog/cash-on-delivery-refusals-start-in-the-plan). If quoted it improves tactic.page.delivery-date-promise and tactic.cod.courier-by-lane: ship COD from local stock first."
+
+[[gap]]
+question = "Page speed by random test (exact quotes)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. Vodafone, equal split: 31% faster main content, 8% more sales. Rakuten 24, one-month split: 0.4 s faster, 33% more conversion, too large to plan on. Farfetch: 1% to 5%. All self-reported on web.dev, listed by https://newlifemarketing.ca/articles/page-speed-conversion-rates-2026/. They would back tactic.page.mobile-speed, whose Deloitte figure is a correlation."
+
+[[gap]]
+question = "Effect of buyers' photos in reviews on conversion"
+tried = "University of Illinois news of 2026-05-18 says photos of use lower returns, with no size of effect. No random test with a size was opened. tactic.page.first-five-reviews stays the best number."
+
+[[gap]]
+question = "TikTok Shop: sales per creator, samples per sale (exact quotes)"
+tried = "Read through the page reader on 2026-12-30, which gave the figures but not the page's exact words, so they are not facts yet; the fetch budget ran out before a second read. Cubelink, 155,827 active US affiliate creators, 1 Dec 2026: 87.1% sold under 5,000 USD in 30 days, sample leans to sellers (https://cubelinkagency.com/us-tiktok-creator-data.html). Media Labs, 2,900 top products, Dec 2026: 69.2% of revenue from affiliates, 11.6% from brands' own accounts, median commission 10% (https://medialabs-co.com/research/founders-creator-programmes). Nobody publishes samples sent per sale."
+
+[[gap]]
+question = "Creator commission in an own store"
+tried = "No measured result found."
+
+[[gap]]
+question = "Extra sales from mail or WhatsApp flows against a holdout group"
+tried = "No study with sample size was opened. Two agency anecdotes (one mail flow, one postal mailing) say that most credited revenue would have come anyway. Two leads: Sahni, Zou, Chintagunta, 70 field experiments on mailed offers, https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2016.2450, and WhatsApp's own experiment tool, https://developers.facebook.com/documentation/business-messaging/whatsapp/support/experiments.md."
+
+[[gap]]
+question = "Bundles: random test of profit per visitor"
+tried = "Reviews name Kumar, Eckles and Aral (arxiv.org/abs/2002.00100), 0.1% of bundle views bought. Not opened. tactic.offer.bundle-co-viewed already holds the published version."
+
+[[gap]]
+question = "Lemon Squeezy fees"
+tried = "Not pursued: repo has it closing on 2027-03-31 and shut to new stores (lemonsqueezy.closing.date, lemonsqueezy.signups.closed)."
+
