@@ -1,0 +1,61 @@
+# What the agent may do alone, what waits for the owner, what it may never do.
+# The executor enforces this file. A sentence in a prompt is not a limit; this is, together with the caps set on the ad
+# platform and on the card themselves.
+
+[caps_usd]
+ads_per_day = 20            # all platforms together; the owner sets it from first_test in `playbook choose`
+ads_per_month = 300
+per_action = 100            # most one approved action may cost
+supplier_per_day = 100
+refund_auto = 0             # refunds up to this amount without asking; 0 = every refund is asked
+total_loss_limit = 300      # spend minus contribution since the start; reaching it stops everything
+
+[platform]
+overspend_factor = 1.25     # Meta may spend 25% over a daily budget: F:meta.budget.daily.overspend
+budget_changes_per_hour = 4 # per ad set: F:meta.api.budget_changes_hour
+approval_hours = 24         # an approval request expires after this
+
+# level: auto = the agent does it and logs it; approve = needs a signed owner approval or an unexpired mandate; never = refused
+[actions]
+read = "auto"
+pause_ad = "auto"
+lower_budget = "auto"
+unpublish_product = "auto"
+create_paused_campaign = "auto"
+create_draft_product = "auto"
+draft_reply = "auto"
+answer_with_approved_macro = "auto"
+activate_ad = "approve"
+raise_budget = "approve"
+publish_product = "approve"
+change_price = "approve"
+place_supplier_order = "approve"
+refund = "approve"
+send_marketing_message = "approve"
+change_theme = "approve"
+start_subscription = "approve"
+delete_product = "never"
+open_account = "never"
+accept_terms = "never"
+change_payout_account = "never"
+change_tax_settings = "never"
+borrow_money = "never"
+buy_reviews_or_followers = "never"
+use_second_account_after_ban = "never"
+handle_card_or_password = "never"
+
+# Actions a mandate may cover: the owner signs once for a kind, a daily cap, a total and an end date.
+[mandate]
+allowed = ["raise_budget", "activate_ad", "refund", "place_supplier_order"]
+max_days = 14
+
+# Trips: the loop pauses all ads, or one product's ads, and reports. Values are know-how; replace with measured ones.
+[trips]
+spend_over_cap = 1.10           # yesterday or today above cap x this -> stop everything
+orders_missing = 1              # orders in the store that the agent has not processed
+price_change_pct = 20           # against the last snapshot, without a logged change_price
+stock_cover_days = 3            # below this, pause the product's ads
+refund_rate = 0.10              # of the last 30 days of orders, per product, at least 10 orders
+dispute_rate = 0.005            # of prepaid orders; Visa acts at 1.5%: F:visa.vamp.ratio.2026
+payout_late_days = 2            # business days
+data_age_hours = 6              # older data may not drive a decision

@@ -1,0 +1,106 @@
+"""Small Shopify Admin GraphQL client: token renewal, cost throttling, version check, read-back helpers.
+
+Facts: version support and fall-forward F:shopify.api.version.fall_forward; token life F:shopify.api.client_credentials.hours;
+cost limits F:shopify.api.graphql.query.max_cost. New custom apps come from the Dev Dashboard, not the store admin.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.request
+
+API_VERSION = "2026-10"     # supported for 12 months from release; the client fails loudly if Shopify serves another one
+
+
+def http(method: str, url: str, headers: dict, body: bytes | None, timeout: float = 30):
+    req = urllib.request.Request(url, data=body, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, {k.lower(): v for k, v in e.headers.items()}, e.read()
+
+
+class ShopifyError(Exception):
+    pass
+
+
+class Shopify:
+    def __init__(self, shop: str, client_id: str, client_secret: str, version: str = API_VERSION, transport=http, sleep=time.sleep, clock=time.time):
+        if not shop.endswith(".myshopify.com"):
+            raise ValueError("use the permanent *.myshopify.com domain")
+        self.shop, self.cid, self.secret, self.version = shop, client_id, client_secret, version
+        self.transport, self.sleep, self.clock = transport, sleep, clock
+        self._token, self._until = "", 0.0
+
+    def token(self) -> str:
+        if self.clock() > self._until - 600:
+            body = json.dumps({"client_id": self.cid, "client_secret": self.secret, "grant_type": "client_credentials"}).encode()
+            status, _, raw = self.transport("POST", f"https://{self.shop}/admin/oauth/access_token", {"Content-Type": "application/json"}, body)
+            if status != 200:
+                raise ShopifyError(f"token request failed with {status}")
+            d = json.loads(raw)
+            self._token, self._until = d["access_token"], self.clock() + float(d.get("expires_in", 86399))
+        return self._token
+
+    def gql(self, query: str, variables: dict | None = None) -> dict:
+        body = json.dumps({"query": query, "variables": variables or {}}).encode()
+        write = query.lstrip().startswith("mutation")
+        for attempt in range(6):
+            status, headers, raw = self.transport("POST", f"https://{self.shop}/admin/api/{self.version}/graphql.json",
+                                                  {"Content-Type": "application/json", "X-Shopify-Access-Token": self.token()}, body)
+            served = headers.get("x-shopify-api-version")
+            if served and served != self.version:
+                raise ShopifyError(f"asked for API {self.version}, Shopify served {served}: update the version and re-test")
+            if status == 429 or (status >= 500 and not write):
+                self.sleep(min(2 ** attempt, 30))
+                continue
+            if status != 200:
+                raise ShopifyError(f"HTTP {status}" + (" on a write: read the target back before trying again" if write else ""))
+            d = json.loads(raw)
+            errors = d.get("errors") or []
+            if any((e.get("extensions") or {}).get("code") == "THROTTLED" for e in errors):    # rejected before running, safe to repeat
+                cost = (d.get("extensions") or {}).get("cost") or {}
+                st = cost.get("throttleStatus") or {}
+                need = cost.get("requestedQueryCost", 100) - st.get("currentlyAvailable", 0)
+                self.sleep(max(1.0, need / max(st.get("restoreRate", 50), 1)))
+                continue
+            if errors:
+                raise ShopifyError(json.dumps(errors)[:500])
+            for payload in (d.get("data") or {}).values():
+                if isinstance(payload, dict) and payload.get("userErrors"):
+                    raise ShopifyError(json.dumps(payload["userErrors"])[:500])
+            return d["data"]
+        raise ShopifyError("gave up after 6 tries")
+
+    def orders_since(self, iso: str):
+        q = """query($after: String, $q: String!) { orders(first: 100, after: $after, query: $q, sortKey: UPDATED_AT) {
+          pageInfo { hasNextPage endCursor }
+          nodes { id name createdAt updatedAt cancelledAt test displayFinancialStatus displayFulfillmentStatus
+            currentTotalPriceSet { shopMoney { amount currencyCode } }
+            totalRefundedSet { shopMoney { amount } }
+            lineItems(first: 50) { nodes { quantity variant { id product { id } } } } } } }"""
+        after = None
+        while True:
+            page = self.gql(q, {"after": after, "q": f"updated_at:>='{iso}'"})["orders"]
+            yield from page["nodes"]
+            if not page["pageInfo"]["hasNextPage"]:
+                return
+            after = page["pageInfo"]["endCursor"]
+
+    def product(self, gid: str) -> dict:
+        return self.gql("""query($id: ID!) { product(id: $id) { id title status
+          variants(first: 100) { nodes { id price inventoryQuantity inventoryItem { unitCost { amount } } } } } }""", {"id": gid})["product"]
+
+    def set_prices(self, product_gid: str, prices: dict[str, str]) -> dict:
+        return self.gql("""mutation($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+          productVariantsBulkUpdate(productId: $productId, variants: $variants) { productVariants { id price } userErrors { field message } } }""",
+                        {"productId": product_gid, "variants": [{"id": k, "price": v} for k, v in prices.items()]})
+
+    def set_status(self, product_gid: str, status: str) -> dict:
+        if status not in ("ACTIVE", "DRAFT", "ARCHIVED"):
+            raise ValueError(status)
+        return self.gql("""mutation($product: ProductUpdateInput!) { productUpdate(product: $product) { product { id status } userErrors { field message } } }""",
+                        {"product": {"id": product_gid, "status": status}})
