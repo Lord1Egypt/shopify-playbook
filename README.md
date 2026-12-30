@@ -14,6 +14,7 @@ An operating base for a model that plans, starts and runs online stores: Shopify
 | Product and supplier search | [docs/product.md](docs/product.md) |
 | Who sells to you, terms and price level (48 cards) | `python3 -m playbook suppliers`, `data/suppliers.toml` |
 | Channel tables | [docs/marketing.md](docs/marketing.md) |
+| Courier terms by country | [docs/couriers.md](docs/couriers.md) |
 | Step by step operation | [docs/runbooks.md](docs/runbooks.md) |
 | Simulation tables | [docs/results.md](docs/results.md) (generated) |
 | Failure chains and daily checks | [docs/failures.md](docs/failures.md) |

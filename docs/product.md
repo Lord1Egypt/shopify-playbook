@@ -5,12 +5,12 @@ Records: `data/sources.toml` (where to look, what is allowed), `data/product_sco
 Facts are cited as [F:id]; print one with `python3 -m playbook show <id>`.
 
 ## 0. Before looking for products
-1. `python3 -m playbook choose state/intake.toml` gives market, model and money. No option there: stop, a product can't fix it.
+1. `python3 -m playbook choose state/intake.toml` gives market, model and money. No option there: stop.
 2. `python3 -m playbook find <word> --kind candidate` and `--kind rejected`: products already looked at, section 1b.
 3. `python3 -m playbook unit <MARKET> <model> --set model.base_price=.. model.goods=..`: learn the price band that can pay for ads before you meet a product you like.
 
 ## 1. Ideas (target 30, one afternoon, 0 USD)
-Take ideas from complaints and searches, not from "winning product" lists: those are what 1,000 others test the same week.
+Take ideas from complaints and searches, not from "winning product" lists.
 | Order | Source | Query | Keep if |
 |---|---|---|---|
 | 1 | `src.marketplace-pages`, by hand | Best-seller list of 3 categories in the target country, then reviews of 3 stars or less | One complaint repeats and a factory can fix it |

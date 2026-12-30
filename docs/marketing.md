@@ -5,12 +5,12 @@ For a model choosing and running marketing. Cards with set-up, kill and scale ru
 ## 0. Gate: is paid traffic allowed at all?
 | Check | Go | Otherwise |
 |---|---|---|
-| `unit`: share of stores that beat BE | >= 30%: test. 10% to 30%: bounded test, total cap = 3 x BE per product | < 10%: no ads. Raise price, bundle, change goods, or use the zero-money rows |
+| `unit`: share of stores that beat BE | >= 30%: test. 10% to 30%: bounded test, planned at 3 x BE per product and stopped at 5 x (`rb.adtest` step 2) | < 10%: no ads. Raise price, bundle, change goods, or use the zero-money rows |
 | Cash (not ad money) after the test | 35 days of cost left (tactic.finance.runway-35-days) | Zero-money rows only |
 | Order event = real order, server and browser agree | within 0.6 to 1.2 (failure ads.tracking_broken) | Fix first |
 | Page shows total price, delivery date, returns, real address | yes | Fix first: it is also the ad-account rule |
 
-Share of stores that beat BE, per market and model: `docs/coverage.md`. 100 of ad money a month buys an answer about one product, not a business.
+Share of stores that beat BE, per market and model: `docs/coverage.md`. 100 of ad money a month buys an answer about one product.
 
 ## 1. First channel by market, product and ad money
 
@@ -146,7 +146,7 @@ Under 24 orders a month: no holdout, use one channel at a time and look at total
 | Ship on the promised day, tracking uploaded, refunds inside a day; ads stop when stock covers under 3 days | failure customers.late_silence |
 | Second channel spending before peak season; own list or channel as a third | exp.honey-gifts-ad-ban-error |
 | Agent: read, pause, lower alone; activate, raise, send, publish with approval | `data/ops/policy.toml` |
-| Restricted? Stop edits, one appeal with papers, move money to the other channel | never a new account |
+| Restricted: `rb.ad-ban` | never a new account |
 
 ## 7. Never
 | Never | Record |
