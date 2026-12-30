@@ -126,7 +126,7 @@ def _write_text(self, data, *a, **k):
 
 TROUBLES = ("meta_token tiktok_token google_token shopify_token runaway wrong_price stockout refunds disputes payout_late untagged bad_day fraud "
             "damage damage lose killed killed killed two_at_once two_at_once skip clock partial full_refund cancelled edited two_products two_products outside_budget "
-            "stop pause_all dry").split()
+            "stop pause_all dry mandate torn ledger hand_stop twice").split()
 FILES = ("products.toml processed.txt ops/last.json ops/blind ops/ledger.head handoff/held.json desk/promises.csv tracking_sent.csv desk.toml handoff/*.csv handoff/*.cost handoff/*.marks "
          "ops/requests/*.json ops/approvals/*.json").split()
 
@@ -259,7 +259,13 @@ class Soak:
         out = self.ops(*words_)
         if "page: " in out:
             self.sign(out.split("page: ")[1].split()[0])
+            World.kill = {"what": self.r.choice(("http", "file")), "at": self.r.randint(1, 8), "after": self.r.random() < 0.5} if self.r.random() < 0.06 * (self.trouble > 0) else None
             out = self.ops(*words_)
+            World.kill = None
+            if "KILLED" in out:
+                self.look_up(self.ops("resolve"))
+                out = self.ops(*words_)
+                self.code = self.code or -1
         return out
 
     # --- what the platforms did against what was signed
@@ -269,12 +275,20 @@ class Soak:
         now = self.p.clock()
 
         def use(kind: str, target: str, fits) -> bool:
-            for s in self.signed:
+            for s in reversed(self.signed):
                 if s.get("type") == "action" and s["kind"] == kind and s["target"] == target and not s["used"] and fits(s["params"]):
                     if abs((now - s["on"]).total_seconds()) > 86400 + 7200 and not World.skew:
                         self.wrong(f"`{cmd}` used a signature of {s['on']:%m-%d} on {now:%m-%d}: {kind} {target}")
                     s["used"] = True
                     return True
+            if kind == "raise_budget":
+                x = float(b["ads"][target[3:]]["budget"]) - float(a["ads"][target[3:]]["budget"])
+                for s in self.signed:
+                    if s.get("type") == "mandate" and s["stop"] == self.count["stops"] and s["on"] <= now <= s["on"] + dt.timedelta(days=s["days"]):
+                        was = s.setdefault("by_day", {})
+                        was[now.date()] = was.get(now.date(), 0) + x
+                        s["total"] = s.get("total", 0) + x * max(1, s["days"] - (now - s["on"]).days)
+                        return was[now.date()] <= s["per_day_usd"] + 0.05 and s["total"] <= s["total_usd"] + 0.1
             return False
         for i, x in b["ads"].items():
             y = a["ads"].get(i)
@@ -353,7 +367,7 @@ class Soak:
         return self.bad
 
     def one_day(self, n: int):
-        r, World.skew = self.r, 0.0
+        r, World.skew, self.loop_ = self.r, 0.0, n
         today = {t for t, until in self.mend_on.items() if until >= n}
         what = r.choice(TROUBLES) if n > 4 and r.random() < self.trouble and not today else ""
         if os.environ.get("SOAK_ONLY") and what:
@@ -421,6 +435,26 @@ class Soak:
                 self.say(f"   {k}: {how}")
         elif what == "clock":
             World.skew = r.choice((-30, -3, 5, 26, 80))
+        elif what == "mandate":
+            out = self.ops("mandate", "raise_budget,4,60,7")
+            if "page: " in out and "approved" not in self.stop_text():
+                self.sign(out.split("page: ")[1].split()[0])
+        elif what in ("torn", "ledger") and (f := self.dir / "ops" / "ledger.jsonl").exists():
+            raw = f.read_bytes()
+            if what == "torn":      # the power went while a line was written
+                f.write_bytes(raw + b'{"at": "2027-01-1')
+            else:
+                self.ledger = raw
+                n = raw.count(b"\n") // 2
+                f.write_bytes(b"\n".join(x if i != n else x.replace(b'"', b"'", 3) for i, x in enumerate(raw.split(b"\n"))))
+                self.mend_on["ledger"] = self.loop_ + r.randint(0, 2)
+        elif what == "hand_stop":
+            (self.dir / "ops").mkdir(exist_ok=True)
+            (self.dir / "ops" / "STOP").write_bytes(r.choice((b"", "\ufeffwait".encode("utf-16"), "وقف كل الإعلانات".encode(), b"\xff\x00\x81")))
+        elif what == "twice":       # the same refund asked for again, whole or in part
+            if done := [o for o in w["orders"] if o["refunded"]]:
+                o = r.choice(done)
+                self.ops("refund", f"{o['id']},{r.choice(('all', '5.00'))}", "again")
         elif what == "stop":
             self.ops("stop", "owner says wait")
         elif what == "pause_all":
@@ -436,6 +470,11 @@ class Soak:
     def mend(self, t: str):
         del self.mend_on[t]
         self.say(f"## mended: {t}")
+        if t == "ledger":
+            f = self.dir / "ops" / "ledger.jsonl"
+            if f.read_bytes().count(b"\n") != self.ledger.count(b"\n"):
+                self.wrong("a broken log was written to")
+            return f.write_bytes(self.ledger) and None
         with self.world() as p:
             if t.endswith("_token"):
                 p.w["broken"] = [x for x in p.w["broken"] if x != t.removesuffix("_token")]
@@ -710,7 +749,7 @@ class Soak:
                             a["budget"] = float(e["to"])
                             self.say(f"## a person sets {e['target']} to {e['to']}")
                 for s in self.signed:
-                    if s.get("kind") == "raise_budget" and s["target"] == e["target"] and s["params"]["to"] == e["to"]:
+                    if s.get("type") == "action" and s["kind"] == "raise_budget" and s["target"] == e["target"] and s["params"]["to"] == e["to"]:
                         s["used"] = True
         self.seen_done = len(es)
 
@@ -845,12 +884,12 @@ class Soak:
         try:
             es = self.guard().entries()
         except guard.Refused as exc:
-            if "ops/ledger.head" not in self.backup:
+            es = None
+            if "ops/ledger.head" not in self.backup and "ledger" not in self.mend_on:
                 self.wrong(f"the log: {exc}")
-            return
         # an ad on after a stop
         if "PAUSE ALL" in self.stop_text() or (self.stop_text() and ("ad spend" in self.stop_text() or "price of" in self.stop_text() or "loss" in self.stop_text() or "dispute rate" in self.stop_text())):
-            if left := [i for i, a in running.items() if a["on"] not in broken]:
+            if left := [i for i, a in running.items() if a["on"] not in broken and (a["product"] or "PAUSE ALL" in self.stop_text())]:
                 self.wrong(f"everything is stopped ({self.stop_text()[:120]}) and {', '.join(left)} still run")
         # the caps
         total = sum(a["budget"] for a in running.values())
@@ -901,7 +940,8 @@ class Soak:
             h = self.hand_end
             if today.isoformat() > h["until"] or self.spend("190001") - h["from"] > h["most"] + 3:
                 self.wrong(f"the Google ad runs past its signed end ({h}, spent {self.spend('190001') - h['from']:.2f})")
-        self.winners(out, blind or bool(broken), es)
+        if es is not None:
+            self.winners(out, blind or bool(broken), es)
         # the way back
         if self.stopped_since is not None and not self.mend_on and day - self.stopped_since > 8 and self.net() > -0.85 * self.caps["total_loss_limit"] and not re.search(r"loss|month|refund rate", self.stop_text()):
             self.wrong(f"stopped for {day - self.stopped_since} days, nothing is broken any more: {self.stop_text()[:200]}")

@@ -70,6 +70,14 @@ class Found(Store):
             p.w["orders"][0]["tags"] = ["again"]
         self.assertIn("1 orders ready", self.ops("handoff"))
 
+    def test_a_stop_with_odd_characters_can_be_lifted(self):
+        self.ops("day", "write")
+        for raw in ("\ufeffwait".encode("utf-16"), b"\xff\x00\x81", "wait\r\n\x07".encode()):
+            (self.dir / "ops" / "STOP").write_bytes(raw)
+            out = self.ops("restart")
+            self.assertIn("page: ", out)
+            self.assertIn("the stop is lifted", self.ops("accept", practice.Practice(self.dir).owner_signs(out.split("page: ")[1].split()[0])))
+
     def test_an_ad_whose_product_lost_its_block(self):
         f = self.dir / "products.toml"
         f.write_text(re.sub(r"(?s)\[product\.8000000001\].*?(?=\[product)", "", f.read_text(encoding="utf-8")), encoding="utf-8")

@@ -51,6 +51,7 @@ SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}   
 OWED = {"upload_tracking", "refund", "change_price"}      # run during a stop too and are logged: people who paid wait, and a wrong price is part of the trouble. Refund and price then need their own signature
 BUDGET = {"activate_ad", "raise_budget", "lower_budget"}        # params must hold "from" and "to", in USD a day
 ONCE = {"place_supplier_order", "refund"}                       # params must hold "order"; one write per order, ever
+UNSEEN = ("Cf", "Cc", "Zl", "Zp", "Cs", "Co")       # kinds of characters nobody sees: tricks hide in them
 EXPOSED = {"start"}                 # logged before the write: from then on the money counts as spent, whatever happens next
 
 
@@ -108,7 +109,7 @@ def plain(d: dict) -> None:
 
     def ok(x, free: bool = False) -> bool:
         if isinstance(x, str):
-            return all(unicodedata.category(c) not in ("Cf", "Cc", "Zl", "Zp", "Cs", "Co") or (free and c in "\n\u200c\u200d") for c in x)
+            return all(unicodedata.category(c) not in UNSEEN or (free and c in "\n\u200c\u200d") for c in x)
         return x is None or isinstance(x, bool) or (isinstance(x, (int, float)) and math.isfinite(x) and abs(x) < 2 ** 53)
     texts, numbers = {"kind", "target", "store", "serial", "after"}, {"cost_usd", "per_day_usd", "total_usd", "days"}
     if (want is None or set(d) != want or not all(isinstance(d[k], str) and ok(d[k]) for k in texts & want)
@@ -239,7 +240,8 @@ class Guard:
             raw = f.read_bytes()
         except OSError as exc:
             return f"STOP exists and cannot be read ({exc.strerror})"
-        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace").strip()
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+        text = "".join(c if unicodedata.category(c) not in UNSEEN or c in "\n\u200c\u200d" else " " for c in text).strip()        # what the owner's page cannot show would make the restart impossible to sign
         return text or "STOP file without a reason"
 
     @property
