@@ -6,7 +6,7 @@ Facts are cited as [F:id]; print one with `python3 -m playbook show <id>`.
 
 ## 0. Before looking for products
 1. `python3 -m playbook choose state/intake.toml` gives market, model and money. No option there: stop, a product can't fix it.
-2. `python3 -m playbook find <word> --kind rejected`: what was already refused and what would reopen it.
+2. `python3 -m playbook find <word> --kind candidate` and `--kind rejected`: products already looked at, section 1b.
 3. `python3 -m playbook unit <MARKET> <model> --set model.base_price=.. model.goods=..`: learn the price band that can pay for ads before you meet a product you like.
 
 ## 1. Ideas (target 30, one afternoon, 0 USD)
@@ -27,6 +27,16 @@ Reading rules. `automated = "no"` in `data/sources.toml` means one page at a tim
 - Google Trends website numbers from two queries can't be joined; only the alpha API is consistently scaled [F:trends.api.scaling] [F:googletrends.api.status].
 - Meta's API shows commercial ads only if they reached the EU [F:meta.adlibrary.non_eu]; for other markets read the website.
 - YouTube: 100 searches a day [F:youtube.api.search_calls]; delete statistics within 30 days [F:youtube.api.storage_days].
+
+## 1b. The shelf: 93 products somebody already looked at
+`python3 -m playbook find <word> --kind candidate`, `show <id>` (computes break-even, ad cost and test money now), `find <word> --kind rejected` for what failed and what would reopen it. File `data/candidates.toml`, prices of 2026-12-30: Egypt, Saudi Arabia, UAE, Turkey, prints and files for the US, UK and Germany.
+What the round taught:
+- An open wholesale price is mostly no wholesale price. Of 88 pairs with a goods cost 69 were over 0.45 of the lowest shop price before tax, 22 at or over it; the middle was 0.63. Boards and web shops "for traders" sell to the public at marketplace level. The price that pays comes from the maker, a full carton or a written quote.
+- A cheap single item cannot pay a parcel. Tablets, sharpeners, brushes passed on goods share (0.23 to 0.41) and lose on every order under about 5 USD. They belong inside a bigger order.
+- 16 passed the share; 9 of them also pay the ads of a typical new listing at the middle shop price (`show` computes it). Eight are sets, pairs or gifts of 11 to 34 USD at the lowest price: `eg.cand.cabinet-locks-20`, `eg.cand.diffuser-pair`, `eg.cand.tailor-scissors-pair` (only at the middle price), `eg.cand.snack-tray-pair`, `tr.cand.journal-quill-box`, `tr.cand.quill-seal-set`, `tr.cand.flower-wall-panels`, `tr.cand.first-home-box`. The ninth, the German file `de.cand.euer-excel-bundle`, only just.
+- Six of those nine prices are the reader's own sum of single pieces (`price_basis = "guess"`): no shop asks them for the set. The first thing to test is whether anybody pays the sum.
+- What passed is not sampled, not checked for rights, and one wholesale board stands behind the Egyptian rows. Before money: read both pages again, ask whether VAT is inside, one sample, `legal <country> --goods`.
+Your own finds go into `state/candidates.toml` (section 2), not here. A row for this shelf: fields and lint in `playbook/records.py` (`CANDIDATE`, `REJECTED`).
 
 ## 2. Cut 30 to 10 (one hour, 0 USD)
 Write one `[product.<id>]` table per idea and market in `state/candidates.toml`, then:

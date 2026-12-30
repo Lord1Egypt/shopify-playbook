@@ -51,7 +51,7 @@ def c_init(a):
 def c_check(a):
     from . import facts, params, quotes, records
     reg = facts.load()
-    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check(a.fix_quotes)
+    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_candidates() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check(a.fix_quotes)
     for e in errs:
         print(e)
     print(f"{len(reg.facts)} facts, {len(reg.gaps)} open gaps, {len(facts.stale(reg))} older than {facts.STALE_DAYS} days, {len(errs)} errors")
@@ -100,6 +100,8 @@ def c_show(a):
     r = search.get(a.id)
     if r and r["kind"] == "country":
         r = {**r, "first_test": search.country_test(r)}
+    if r and r["kind"] == "candidate":
+        r = {**r, "now": search.candidate_now(r)}
     show(r if r else {"error": f"no record {a.id}"})
     return 0 if r else 1
 
@@ -1319,7 +1321,7 @@ def main(argv=None) -> int:
     q.add_argument("--fix-quotes", action="store_true", help="after a study: put moved numbers into the prose, then read those sentences again")
     q = add("find", c_find, "search every record")
     q.add_argument("words", nargs="+")
-    q.add_argument("--kind", help="fact, tactic, avoid, experience, failure, platform, country, route, template, fix, chain")
+    q.add_argument("--kind", help="fact, tactic, avoid, experience, failure, platform, country, route, template, candidate, rejected, fix, chain")
     q.add_argument("--market")
     q.add_argument("--limit", type=int, default=12)
     add("show", c_show, "print one record in full").add_argument("id")

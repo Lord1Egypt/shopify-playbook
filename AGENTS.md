@@ -25,6 +25,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Amount in another currency | `fx 45 EUR EGP` | `data/fx.csv` |
 | How much money for what | `buy`, `stock` | `docs/capital.md` |
 | Find and vet a product or supplier | `product <file>`, `landed <file>`, `suppliers --into DE --max-share 0.65` | `docs/product.md`, `data/suppliers.toml` (48 cards: price level, terms, first step), `data/sources.toml`, `templates/supplier/` |
+| A product to start from, with wholesale and shop prices read on a page | `find <word> --kind candidate`, `show <id>`, `find <word> --kind rejected` | `data/candidates.toml` (16 passed on price, 77 not), `docs/product.md` 1b |
 | Wholesale goods on Trendyol, noon, Jumia, Shopee and the like | `floor TR marketplace_local` | `rb.local-listing`, `docs/coverage.md` (price floors) |
 | Marketing with or without money | `adtest`, `abtest`, `organic`, `etsy` | `docs/marketing.md`, `data/channels.toml`, `data/tactics/` |
 | Sell goods the owner already has | `stock <units> <price> <weekly sales> <elasticity> <weeks> --offer <trader price>` | `docs/capital.md`, `templates/wholesale/` |

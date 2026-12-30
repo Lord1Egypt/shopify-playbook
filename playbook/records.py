@@ -54,6 +54,54 @@ CARDS = {
         "optional": {"seen_in", "facts", "chain", "guard", "notes", "no_fix"},
     }),
 }
+# Products somebody looked at, data/candidates.toml. A pass is a price check and nothing more.
+CANDIDATE = {"id", "market", "name", "offer", "model", "wholesale_local", "wholesale_note", "wholesale_url", "retail_low_local", "retail_mid_local", "retail_urls", "sellers_seen", "price_basis", "currency", "papers", "difference", "kill", "read", "notes"}
+REJECTED = {"id", "market", "name", "wholesale_local", "retail_low_local", "currency", "why", "urls", "read"}
+MAX_SHARE = 0.45        # wholesale over the lowest shop price before tax: above it fees, delivery and ads do not fit
+
+
+def lint_candidates(root: Path = ROOT, today: dt.date | None = None) -> list[str]:
+    from . import facts, scenario
+    path = root / "data" / "candidates.toml"
+    if not path.exists():
+        return []
+    try:
+        doc = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        return [f"{path.name}: invalid TOML: {exc}"]
+    errs, ids, t = [f"{path.name}: unknown table {k}" for k in doc if k not in ("candidate", "rejected")], set(), scenario.tables()
+    for kind, need in (("candidate", CANDIDATE), ("rejected", REJECTED)):
+        for i, r in enumerate(doc.get(kind, [])):
+            w = f"{path.name}:{r.get('id', f'{kind}#{i}')}"
+            if miss := {k for k in need if r.get(k) in (None, "", [])}:
+                errs.append(f"{w}: missing {sorted(miss)}")
+                continue
+            if extra := set(r) - need - {"weight_kg", "notes"}:
+                errs.append(f"{w}: unknown keys {sorted(extra)}")
+            if r["id"] in ids:
+                errs.append(f"{w}: duplicate id")
+            ids.add(r["id"])
+            if not isinstance(r["read"], dt.date) or r["read"] > (today or dt.date.today()):
+                errs.append(f"{w}: read must be a TOML date, not in the future")
+            if not facts.usd_per(str(r["currency"])):
+                errs.append(f"{w}: no rate for currency {r['currency']}")
+            for u in [*r.get("retail_urls", []), *r.get("urls", []), *([r["wholesale_url"]] if "wholesale_url" in r else [])]:
+                if not str(u).startswith("https://"):
+                    errs.append(f"{w}: url must be https: {u}")
+            if r["market"] not in t["markets"]:
+                errs.append(f"{w}: no parameters for market {r['market']}")
+            elif kind == "candidate":
+                if r["market"] not in t["models"].get(r["model"], {}).get("markets", []):
+                    errs.append(f"{w}: model {r['model']} is not offered in {r['market']}")
+                if not r["price_basis"].startswith(("seen", "guess")):
+                    errs.append(f"{w}: price_basis starts with seen or guess")
+                if not 0 < r["retail_low_local"] <= r["retail_mid_local"]:
+                    errs.append(f"{w}: the middle shop price is under the lowest")
+                elif (share := r["wholesale_local"] * (1 + t["markets"][r["market"]]["vat"]) / r["retail_low_local"]) > MAX_SHARE:
+                    errs.append(f"{w}: wholesale is {share:.2f} of the lowest shop price before tax, over {MAX_SHARE}: it belongs under [[rejected]]")
+    return errs
+
+
 KINDS = {"hosted_builder", "self_hosted", "global_marketplace", "local_marketplace", "social_commerce", "pod_marketplace", "wholesale_marketplace", "cod_platform"}
 AREAS = {"product", "supplier", "ads", "payments", "platform_account", "logistics", "cod", "cash", "tax_legal", "customers", "store", "automation", "people", "market"}
 BASIS = {"sourced", "know-how", "hypothetical"}
