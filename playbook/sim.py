@@ -12,6 +12,8 @@ Two layers of uncertainty:
 from __future__ import annotations
 
 import dataclasses
+import functools
+import statistics
 import zlib
 from dataclasses import dataclass, field
 
@@ -22,6 +24,9 @@ from .scenario import Case
 
 SALVAGE = 0.4       # share of landed cost recovered when stock is dumped
 RESERVE_DAYS = 90   # how long a rolling reserve is kept
+RANK_DAYS = 60      # H: how long a listing needs to earn its orders without ads
+LEARN_ORDERS = 30   # H: orders after which the owner knows the real contribution; until then the planned one decides
+PRICE_COST = 0.7    # H: correlation of price and goods cost over the products an owner could pick: dear things cost more
 
 
 @dataclass(frozen=True)
@@ -77,6 +82,14 @@ class Result:
     unfilled: np.ndarray
     crunch_days: np.ndarray
     curve: np.ndarray = field(repr=False, default=None)
+    draws: int = 1          # run i used parameter draw i % draws
+
+    def mean_se(self, p: np.ndarray) -> float:
+        """Runs that share one draw of the unknown parameters are not independent: the error of the mean comes from the draws."""
+        if self.draws < 2:
+            return float(np.std(p) / np.sqrt(len(p)))
+        by_draw = p.reshape(-1, self.draws).mean(0)
+        return float(np.std(by_draw, ddof=1) / np.sqrt(self.draws))
 
     def summary(self) -> dict:
         p = self.final - self.capital
@@ -88,7 +101,8 @@ class Result:
             p_started=float(np.mean(self.tests > 0)), p_winner=float(np.mean(self.winners > 0)),
             profit_p5=float(q[0]), profit_p25=float(q[1]), profit_p50=float(q[2]), profit_p75=float(q[3]),
             profit_p95=float(q[4]), profit_mean=float(np.mean(p)),
-            profit_mean_se=float(np.std(p) / np.sqrt(len(p))),
+            profit_mean_se=self.mean_se(p),
+            profit_mean_without_best_5pct=float(np.mean(np.sort(p)[: max(1, int(len(p) * 0.95))])),
             tests_mean=float(np.mean(self.tests)), ad_spend_p50=float(np.median(self.ad_spend)),
             peak_spend_p95=float(np.percentile(self.peak_spend, 95)),
             crunch_days_mean=float(np.mean(self.crunch_days)),
@@ -105,7 +119,8 @@ def _triangle(u: float, lo: float, v: float, hi: float) -> float:
 def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator | None, override: dict | None = None,
                shared_seed: int | None = None) -> list[Case]:
     """Central case first, then cases with every uncertain parameter redrawn.
-    shared_seed: draw k of a parameter is the same for every store that uses the same market, channel or model table."""
+    Draw k of a parameter depends on its name and the seed alone: stores that share a table share its unknowns, and fixing one input
+    with `--set` leaves every other draw as it was, so two results can be compared."""
     raw = {n: params.load_raw(n) for n in ("markets", "channels", "models")}
     fixed = override or {}
     ch = fixed.get("channel", raw["models"][model]["channel"])
@@ -114,20 +129,37 @@ def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator | N
     cases = [scenario.build(market, model, fixed)]
     owner = {"market": market, "model": model, "channel": ch, "common": ""}
     quant: dict[str, np.ndarray] = {}
+    if shared_seed is None:
+        shared_seed = int(rng.integers(2 ** 31))
+
+    def draw_u(key: str, scope: str) -> np.ndarray:
+        if key not in quant:
+            quant[key] = np.random.default_rng([shared_seed, zlib.crc32(f"{key}/{owner[scope]}".encode())]).random(draws)
+            if key == "model.goods":        # an absolute cost follows the price; goods_share does by itself
+                nd = statistics.NormalDist()
+                p = draw_u("model.base_price", "model")
+                quant[key] = np.array([nd.cdf(PRICE_COST * nd.inv_cdf(min(max(a, 1e-9), 1 - 1e-9)) + (1 - PRICE_COST ** 2) ** 0.5 * nd.inv_cdf(min(max(b, 1e-9), 1 - 1e-9)))
+                                       for a, b in zip(p, quant[key])])
+        return quant[key]
     for d in range(draws - 1):
         ov = dict(fixed)
         for scope, pool in pools.items():
             for name, p in pool.items():
                 key = f"{scope}.{name}"
                 if key not in fixed and params.is_param(p) and p.get("lo", 0) < p.get("hi", 0):
-                    if shared_seed is None:
-                        ov[key] = float(rng.triangular(p["lo"], p["v"], p["hi"]))
-                    else:
-                        if key not in quant:
-                            quant[key] = np.random.default_rng([shared_seed, zlib.crc32(f"{key}/{owner[scope]}".encode())]).random(draws)
-                        ov[key] = _triangle(quant[key][d], p["lo"], p["v"], p["hi"])
+                    ov[key] = _triangle(draw_u(key, scope)[d], p["lo"], p["v"], p["hi"])
         cases.append(scenario.build(market, model, ov))
     return cases
+
+
+def _rule(be: float, median: float, sigma: float, pol: Policy) -> tuple[np.ndarray, np.ndarray]:
+    """rule_table depends on median / be only: rounded to 2% it is computed once per ratio instead of once per draw."""
+    return _rule_cached(round(np.log(median / be) / 0.02) * 0.02, sigma, pol)
+
+
+@functools.lru_cache(4096)
+def _rule_cached(log_ratio: float, sigma: float, pol: Policy):
+    return rule_table(1.0, float(np.exp(log_ratio)), sigma, pol)
 
 
 def rule_table(be: float, median: float, sigma: float, pol: Policy, step: float = 0.1) -> tuple[np.ndarray, np.ndarray]:
@@ -201,11 +233,14 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
 
     cash = np.full(R, float(capital))
     floor_cash = policy.cash_reserve * capital
-    test_total = np.maximum(policy.test_mult * be, policy.min_daily * 2)
+    test_total = np.maximum(policy.test_mult * np.where(cases[0].unit.contribution > 0, max(cases[0].unit.contribution, 0.01), be), policy.min_daily * 2)
     test_daily = np.maximum(test_total / policy.test_days, policy.min_daily)
 
-    if policy.sequential:       # the operator knows the real costs, but only the published median for the ad price
-        tab = [rule_table(max(c.unit.contribution, 0.01), cases[0].median_cpa, cases[0].sigma, policy) for c in cases]
+    organic = col(lambda c: c.organic_share)
+    # Before the first orders are settled the owner judges with the planned contribution, after LEARN_ORDERS with the real one.
+    plan = max(cases[0].unit.contribution, 0.01)
+    if policy.sequential:       # of the ad price only the published median is known
+        tab = [_rule(max(b, 0.01), cases[0].median_cpa, cases[0].sigma, policy) for b in (*(c.unit.contribution for c in cases), plan)]
         drop_at, keep_at = np.array([x[0] for x in tab]), np.array([x[1] for x in tab])
         last = drop_at.shape[1] - 1
 
@@ -217,7 +252,7 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
     ew_s, ew_o = np.zeros((R, S)), np.zeros((R, S))
     age = np.zeros((R, S))
     stock = np.zeros((R, S))
-    stopped = be <= 0
+    stopped = np.full(R, cases[0].unit.contribution <= 0)      # nobody starts a plan that loses on paper
     stop_day = np.where(stopped, 0, days)
     insolvent = np.zeros(R, bool)
     winners, tests, crunch, peak, total_ads, total_orders, unfilled = (np.zeros(R) for _ in range(7))
@@ -294,6 +329,10 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         need = test_total + test_cost + (test_bill if stock_model else 0)
         room = np.floor(np.maximum(cash - floor_cash, 0) / need)
         order_in_line = np.cumsum(free, 1)
+        # and never one whose loss would go past the limit: goods come back at the clearance price
+        risk = test_total + test_cost + (test_bill * (1 - SALVAGE) if stock_model else 0)
+        left = cash + owed_in + held - owed_out + (goods * SALVAGE if stock_model else 0) - capital * (1 - policy.max_loss)
+        room = np.minimum(room, np.floor(np.maximum(left, 0) / risk))
         go = free & (order_in_line <= np.minimum(room, policy.max_tests - tests + 1e6 * ahead)[:, None])
         if go.any():
             cnt = go.sum(1)
@@ -321,7 +360,8 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         tot = want.sum(1)
         want *= np.minimum(1, policy.spend_cap / np.maximum(tot, 1e-9))[:, None]
         cpa = (cpa0 * 2 ** (age / fatigue[:, None]) * m_cpa[:, None]
-               * (np.maximum(want, ref[:, None]) / ref[:, None]) ** beta[:, None])
+               * (np.maximum(want, ref[:, None]) / ref[:, None]) ** beta[:, None]
+               * ((1 - organic[:, None] * np.minimum(age / RANK_DAYS, 1)) / (1 - organic[:, None])))        # until it ranks every order is paid for
         if stock_model:
             can = stock / np.maximum(units_net, 1e-6)[:, None]
             want = np.where(can >= 1, np.minimum(want, can * cpa), 0)    # never advertise an empty shelf
@@ -371,12 +411,17 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         ew_s = ew_s * decay + spend
         ew_o = ew_o * decay + demand
         est = ew_s / np.maximum(ew_o, 0.3)
-        B = be[:, None]
+        known = total_orders >= LEARN_ORDERS
+        B = np.where(known, np.maximum(be, 0.01), plan)[:, None]
+        rule = np.where(known, idx, n)[:, None]
+        ruined = known & (be <= 0) & ~stopped       # the first settled orders show that the product cannot work
+        stopped |= ruined
+        stop_day = np.where(ruined, np.minimum(stop_day, t), stop_day)
 
         if policy.sequential:
             at = np.clip(np.floor(spent / np.maximum(B, 0.01) * 10 + 1e-6).astype(int), 0, last)
-            good = (state == TEST) & (got >= keep_at[idx[:, None], at])
-            bad = (state == TEST) & ~good & ((got <= drop_at[idx[:, None], at]) | (spent >= policy.max_mult * B * 0.999))
+            good = (state == TEST) & (got >= keep_at[rule, at])
+            bad = (state == TEST) & ~good & ((got <= drop_at[rule, at]) | (spent >= policy.max_mult * B * 0.999))
         else:
             judged = (state == TEST) & (spent >= test_total[:, None] * 0.999)
             good = judged & (spent <= policy.keep_below * B * np.maximum(got, 0)) & (got > 0)
@@ -406,6 +451,9 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
             for s in range(S):      # one product at a time, factory minimum or nothing
                 lot_price = landed * m_goods
                 afford = np.floor(0.6 * np.maximum(cash - floor_cash, 0) / lot_price)
+                held_goods = (stock + pend).sum(1) * landed
+                can_lose = cash + owed_in + held - owed_out + held_goods * SALVAGE - capital * (1 - policy.max_loss)
+                afford = np.minimum(afford, np.floor(np.maximum(can_lose, 0) / ((1 - SALVAGE) * lot_price)))      # a lot that sits unsold must not break the limit
                 qty = np.where(low[:, s], np.maximum(short[:, s], moq), 0)
                 qty = np.where(qty > afford, np.where(afford >= moq, afford, 0), qty)
                 cash -= qty * lot_price
@@ -427,14 +475,13 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         # stock of a product that still sells is worth more than a clearance lot
         worth = np.where((state == SCALE) & ~stopped[:, None], 0.8, SALVAGE)
         final += ((stock + pend) * worth).sum(1) * landed
-    return Result(capital, final, insolvent, stop_day, winners, tests, peak, total_ads, total_orders, unfilled, crunch, curve)
+    return Result(capital, final, insolvent, stop_day, winners, tests, peak, total_ads, total_orders, unfilled, crunch, curve, n)
 
 
-def run(market: str, model: str, capital: float, *, policy: Policy | None = None, runs: int = 2000, draws: int = 40,
+def run(market: str, model: str, capital: float, *, policy: Policy | None = None, runs: int = 2000, draws: int = 200,
         seed: int = 7, days: int = 365, shocks: list[Shock] | None = None, override: dict | None = None,
         uncertain: bool = True, **kw) -> Result:
-    rng = np.random.default_rng(seed)
-    cases = draw_cases(market, model, draws if uncertain else 1, rng, override)
+    cases = draw_cases(market, model, draws if uncertain else 1, None, override, shared_seed=seed)
     return simulate(cases, capital, policy or Policy.for_capital(capital), days, runs, seed + 1, shocks, **kw)
 
 

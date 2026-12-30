@@ -48,6 +48,7 @@ class Case:
     fatigue_days: float
     overhead_share: float
     gmv_cap: float          # most one product can sell a day in this market, USD
+    organic_share: float = 0.0      # orders that cost no ad money once the listing ranks: already inside median_cpa
 
     @property
     def beat_share(self) -> float:
@@ -110,7 +111,8 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     local = m["google_click"] if ch_name == "google_shopping" and "google_click" in m else m["cpm"] / ch["cpm_ref"]
     cpa = (ch["cpa_ref"] * local
            * (price / m["price_level"] / ch["aov_ref"]) ** ch.get("elasticity", common["elasticity"])
-           * (1 + m.get("ad_tax", 0.0)) * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
+           * (1 + (m.get("ad_tax", 0.0) if m["vat"] == 0 else 0.0)) * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
+    # ad_tax: a seller registered for VAT gets it back, one under the limit pays it and keeps the VAT of the price. Never both.
     if cod == 0:
         cpa *= m["prepaid_adj"]
     pop = online_population()
@@ -124,7 +126,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
                 b["test_cost"], round(payout), b["stock"], int(b.get("moq", 0)), int(b.get("lead_days", 0)),
                 int(b.get("test_moq", 0)), b.get("test_markup", 1.0), landed,
                 common["scale_beta"], scale_ref, common["fatigue_days"] * b.get("life_mult", 1.0), common["overhead_share"],
-                common["gmv_cap_us"] * size ** 2 * m["price_level"])
+                common["gmv_cap_us"] * size ** 2 * m["price_level"], b.get("organic_share", 0.0))
 
 
 def all_cases(override: dict | None = None):

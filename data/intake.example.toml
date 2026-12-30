@@ -8,6 +8,7 @@ capital_usd = 1000          # money for the business, in US dollars at today's r
 monthly_loss_limit_usd = 300
 # total_loss_limit_usd = 350   # set it when the owner puts in more money than they accept to lose, e.g. 300000 in, 100000 lost at most
 ad_money = true             # false = no paid ads at all
+# ads_per_day_usd = 20      # most the owner will ever spend on ads in a day. Without it a winner may grow to any budget, and the average year leans on those few
 hours_per_week = 15
 languages = ["ar", "en"]    # languages the owner can check customer texts in; `choose` marks markets that need another one
 markets = []                # restrict to these ISO codes; empty = every market the routes reach

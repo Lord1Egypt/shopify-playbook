@@ -96,23 +96,25 @@ def product_bar(market: str, model: str, ratio: float = 0.8, override: dict | No
 def _own_figures(job) -> dict | None:
     """The simulation at the money, stop and currency loss of this very option, not of the nearest row in the table."""
     from . import sim
-    market, model, bet, stop, override, runs = job
-    pol = sim.with_policy(sim.Policy.for_capital(bet), max_loss=max(min(stop / bet, 1.0), 0.02))
-    return sim.run(market, model, bet, policy=pol, override=override, runs=runs, draws=40).summary()
+    market, model, bet, stop, override, runs, cap = job
+    pol = sim.with_policy(sim.Policy.for_capital(bet), max_loss=max(min(stop / bet, 1.0), 0.02), spend_cap=cap)
+    return sim.run(market, model, bet, policy=pol, override=override, runs=runs, draws=120).summary()
 
 
-def _verdicts(rows: list[dict], runs: int) -> bool:
+def _verdicts(rows: list[dict], runs: int, cap: float = float("inf")) -> bool:
     """Replaces table figures by own simulations. False when numpy is not installed."""
     try:
         from . import studies
     except ImportError:
         return False
-    got = studies.pmap(_own_figures, [(x["market"], x["model"], x["money_for_this_bet_usd"], x["stop_this_bet_after_losing_usd"], x["_override"], runs) for x in rows])
+    got = studies.pmap(_own_figures, [(x["market"], x["model"], x["money_for_this_bet_usd"], x["stop_this_bet_after_losing_usd"], x["_override"], runs, cap) for x in rows])
     for x, s in zip(rows, got):
         c = scenario.build(x["market"], x["model"], x["_override"])
         x |= {"verdict": studies.verdict(c, s, x["unsourced_inputs"]), "p_loss_1y": round(s["p_loss"], 3), "profit_p50_1y": round(s["profit_p50"]), "profit_p95_1y": round(s["profit_p95"]),
               "beat_share": round(c.beat_share, 3), "ads_spent_in_the_typical_year_usd": round(s["ad_spend_p50"]), "products_tested_on_average": round(s["tests_mean"], 1),
+              "average_result_without_the_best_twentieth_usd": round(s["profit_mean_without_best_5pct"]), "ads_a_day_in_the_best_twentieth_usd": round(s["peak_spend_p95"]),
               "figures_from": f"{runs} simulated years at this money, this stop and {x['fx_loss_pct']}% lost in currency conversion"
+              + (f", never over {cap:g} USD of ads a day" if cap < float("inf") else "")
               + (f", with the owner's {', '.join(k for k in x['_override'] if k != 'common.fx_loss')}" if len(x["_override"]) > 1 else "")}
     return True
 
@@ -198,7 +200,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     if simulate:
         near = sorted((x for x in sims if ORDER[x["verdict"]] <= 3 and x["first_test"]["products_affordable_now"] >= 1),
                       key=lambda x: (ORDER[x["verdict"]], x["model"] in LAST, x["p_loss_1y"], -x["beat_share"]))[:max(12, top)]
-        if near and _verdicts(near, 1200):
+        if near and _verdicts(near, 1200, float(intake.get("ads_per_day_usd") or "inf")):
             sims = [x for x in sims if x in near or ORDER[x["verdict"]] > 2]       # everything shown was simulated with the owner's own figures
     for x in sims:
         if ORDER[x["verdict"]] > 2:

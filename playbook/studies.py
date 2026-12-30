@@ -1,6 +1,6 @@
 """Batch experiments that write results/. Each is reproducible: fixed seeds, inputs only from data/. Needs numpy.
 
-  python3 -m playbook study policy|feasibility|sensitivity|stress|portfolio|organic
+  python3 -m playbook study policy|feasibility|sensitivity|stress|portfolio|organic|robust
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ RULES = {"daily check, kill under 5%": dict(kill_p=0.05), "daily check, kill und
 def _policy(job):
     (mk, md), (name, kw), loss, mt = job
     pol = replace(sim.Policy.for_capital(5000), max_loss=loss, max_tests=mt, **kw)
-    s = sim.run(mk, md, 5000, policy=pol, runs=3000, draws=40).summary()
+    s = sim.run(mk, md, 5000, policy=pol, runs=3000, draws=200).summary()
     return dict(market=mk, model=md, rule=name, max_loss=loss, max_tests=mt,
                 **{k: s[k] for k in ("p_loss", "p_winner", "profit_p5", "profit_p50", "profit_p95", "profit_mean", "profit_mean_se", "tests_mean")})
 
@@ -67,7 +67,9 @@ def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
         return "no margin"
     if s["p_started"] < 0.5:
         return "too little capital"
-    if s["profit_mean"] <= s["profit_mean_se"] or c.beat_share < 0.10:      # a mean inside its own noise is not a gain
+    if s["p_loss"] >= 0.995:
+        return "do not start"
+    if s["profit_mean"] <= 1.64 * s["profit_mean_se"] or c.beat_share < 0.10:      # a mean inside its own noise is not a gain
         return "do not start"
     if s["p_loss"] >= 0.6:
         return "bounded test only"
@@ -90,12 +92,14 @@ def weak_inputs(mk: str, md: str) -> list[str]:
 def _feas(job):
     mk, md, cap = job
     c = scenario.build(mk, md)
-    s = sim.run(mk, md, cap, runs=1500, draws=50).summary()
+    s = sim.run(mk, md, cap, runs=2000, draws=200).summary()
+    mid = sim.run(mk, md, cap, runs=600, uncertain=False).summary()
     row = dict(market=mk, model=md, capital=cap, verdict=verdict(c, s, weak_inputs(mk, md)), unsourced_inputs=" ".join(weak_inputs(mk, md)), price=c.order.price,
                contribution_per_order=c.unit.contribution, breakeven_roas=(c.order.price / c.unit.contribution) if c.unit.contribution > 0 else "",
                median_cpa=c.median_cpa, beat_share=c.beat_share)
     row.update({k: s[k] for k in ("p_started", "p_loss", "p_lose_half", "p_insolvent", "p_double", "profit_p5", "profit_p50",
-                                  "profit_p95", "profit_mean", "profit_mean_se", "tests_mean", "ad_spend_p50", "peak_spend_p95")})
+                                  "profit_p95", "profit_mean", "profit_mean_se", "profit_mean_without_best_5pct", "tests_mean", "ad_spend_p50", "peak_spend_p95")})
+    row |= {"p_loss_if_every_guess_is_right": mid["p_loss"], "profit_p50_if_every_guess_is_right": mid["profit_p50"]}
     return row
 
 
@@ -146,6 +150,41 @@ def sensitivity():
                          profit_mean_lo=lo[1], profit_mean_hi=hi[1]))
     rows.sort(key=lambda r: (r["market"], r["model"], -r["beat_share_swing"], -abs(r["profit_mean_hi"] - r["profit_mean_lo"])))
     return write("sensitivity", rows)
+
+
+# --- robustness: does the verdict survive when one guess is wrong? ----------------------------------------------------
+
+ROBUST_CASES = [("US", "china_dropship", 5000), ("EG", "cod_dropship", 1000), ("EG", "cod_stock", 5000), ("NL", "dealer_dropship", 5000),
+                ("DE", "print_on_demand", 5000), ("AE", "marketplace_stock", 25000), ("AE", "cod_stock", 5000)]
+GUESSES = ("model.base_price", "market.price_level", "model.cpa_adj", "common.entrant", "model.goods", "model.goods_share", "model.return_rate", "model.test_cost",
+           "market.prepaid_adj", "market.cod_refuse", "model.organic_share", "common.fatigue_days", "common.operator_share", "common.scale_ref_us", "common.sigma")
+
+
+def _robust(job):
+    mk, md, cap, label, ov = job
+    s, c = sim.run(mk, md, cap, runs=1600, draws=160, override=ov).summary(), scenario.build(mk, md, ov)
+    return dict(market=mk, model=md, capital=cap, move=label, verdict=verdict(c, s, weak_inputs(mk, md)), p_loss=s["p_loss"], profit_p50=s["profit_p50"],
+                profit_mean=s["profit_mean"], profit_mean_se=s["profit_mean_se"], breakeven_cpa=c.unit.contribution, expected_cpa=c.median_cpa)
+
+
+def robust():
+    raw, jobs = {n: params.load_raw(n) for n in ("markets", "models", "channels")}, []
+    for mk, md, cap in ROBUST_CASES:
+        base = scenario.build(mk, md)
+        jobs.append((mk, md, cap, "as it is", {}))
+        bad, good = {}, {}
+        for key in GUESSES:
+            scope, name = key.split(".")
+            p = {"model": raw["models"][md], "market": raw["markets"][mk], "common": raw["channels"]["common"]}[scope].get(name)
+            if not params.is_param(p) or not p.get("lo", 0) < p.get("hi", 0) or (name.startswith("cod_") and base.order.cod_share < 0.1):
+                continue
+            jobs += [(mk, md, cap, f"{key} low {p['lo']}", {key: p["lo"]}), (mk, md, cap, f"{key} high {p['hi']}", {key: p["hi"]})]
+            margin = lambda v: (c := scenario.build(mk, md, {key: v})).unit.contribution / c.median_cpa        # noqa: E731
+            better, worse = ("hi", "lo") if margin(p["hi"]) >= margin(p["lo"]) else ("lo", "hi")
+            if abs(margin(p["hi"]) - margin(p["lo"])) > 1e-9:
+                good[key], bad[key] = (p["v"] + p[better]) / 2, (p["v"] + p[worse]) / 2
+        jobs += [(mk, md, cap, "every guess half way to its bad end", bad), (mk, md, cap, "every guess half way to its good end", good)]
+    return write("robust", pmap(_robust, jobs))
 
 
 # --- stress: failure chains against a store that already works --------------------------------------------------------
@@ -200,7 +239,7 @@ def _portfolio(job):
         total = np.zeros(runs)
         for i, (mk, md) in enumerate(legs):
             part = cap / len(legs)
-            cases = sim.draw_cases(mk, md, 40, None, shared_seed=sd)
+            cases = sim.draw_cases(mk, md, 120, None, shared_seed=sd)
             when = np.where(rng.random(runs) < BAN_PER_YEAR, rng.integers(30, 365, runs), 10_000)
             r = sim.simulate(cases, part, sim.Policy.for_capital(part), runs=runs, seed=200 + 50 * sd + i, skill_z=z,
                              shocks=[sim.Shock("ads_off", 0, 45), sim.Shock("hold", 0, 60, 1.0)], trigger_day=when)
@@ -267,4 +306,4 @@ def scaling():
 
 
 STUDIES = {"scaling": scaling, "policy": policy, "feasibility": feasibility, "sensitivity": sensitivity, "stress": stress,
-           "portfolio": portfolio, "organic": organic}
+           "portfolio": portfolio, "organic": organic, "robust": robust}

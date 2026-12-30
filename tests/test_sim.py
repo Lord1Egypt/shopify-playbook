@@ -79,6 +79,52 @@ class Sim(unittest.TestCase):
         r = sim.run("US", "private_label", 300, runs=200, draws=5)
         self.assertLess((r.tests > 0).mean(), 0.05)
 
+    # --- corrections after an outside review: each of these was wrong once
+
+    def test_error_of_the_mean_counts_draws_not_runs(self):
+        """Runs that share a draw are not independent, so more runs per draw must not shrink the stated error towards zero."""
+        few = sim.run("NL", "dealer_dropship", 5000, runs=400, draws=40, seed=3).summary()["profit_mean_se"]
+        many = sim.run("NL", "dealer_dropship", 5000, runs=8000, draws=40, seed=3).summary()["profit_mean_se"]
+        self.assertGreater(many, few * 0.4)         # independent runs would give few / 4.5
+
+    def test_fixing_one_input_leaves_the_other_draws_alone(self):
+        a = sim.draw_cases("EG", "cod_stock", 12, None, None, 7)[1:]
+        b = sim.draw_cases("EG", "cod_stock", 12, None, {"model.base_price": 40}, 7)[1:]
+        for x, y in zip(a, b):
+            self.assertEqual((x.fixed_month, x.sigma, x.fatigue_days, x.operator_share), (y.fixed_month, y.sigma, y.fatigue_days, y.operator_share))
+        self.assertGreater(len({round(x.fatigue_days, 6) for x in a}), 5)
+
+    def test_dear_goods_cost_more(self):
+        c = sim.draw_cases("US", "china_dropship", 300, None, {"market.price_level": 1.0}, 7)[1:]
+        self.assertGreater(np.corrcoef([x.order.price for x in c], [x.unit_landed for x in c])[0, 1], 0.3)
+
+    def test_owner_does_not_know_a_bad_cost_on_day_one(self):
+        """The plan says the product pays; the real parcel loses money on every order. It is found out by orders, not foreseen."""
+        good = dataclasses.replace(self.case, median_cpa=self.case.unit.contribution * 0.4)
+        bad = dataclasses.replace(good, unit=dataclasses.replace(good.unit, contribution=-3.0, inflow=good.unit.inflow))
+        r = sim.simulate([good, bad], 5000, sim.Policy(), runs=400, seed=4)
+        self.assertGreater(r.ad_spend[1::2].mean(), 0)
+        self.assertLess(r.orders[1::2].mean(), r.orders[0::2].mean())
+
+    def test_a_lot_that_cannot_be_afforded_is_not_bought(self):
+        """Dumping the first lots has to stay inside the loss limit, so a stock plan may lose its limit and not half the capital."""
+        s = sim.run("AE", "marketplace_stock", 25000, runs=1500, draws=100).summary()
+        self.assertLess(s["p_lose_half"], 0.05)
+
+    def test_orders_without_ads_come_late(self):
+        c = flat(self.case, median_cpa=self.case.unit.contribution * 0.4, organic_share=0.0)
+        o = dataclasses.replace(c, organic_share=0.5)
+        got = lambda x, d: sim.simulate([x], 20000, sim.Policy(slots=1, spend_cap=50), days=d, runs=4, luck=False).orders.mean()       # noqa: E731
+        early, late = got(o, 20) / got(c, 20), got(o, 300) / got(c, 300)
+        self.assertLess(early, 0.75)        # median_cpa already counts the free orders of a listing that ranks
+        self.assertGreater(late, 0.85)
+
+    def test_egypt_pays_the_ad_tax_once(self):
+        """An unregistered buyer of ads pays Meta's VAT as a cost; a price that already holds VAT means a registered seller, who gets it back."""
+        c = scenario.build("EG", "cod_dropship")
+        raw = scenario.build("EG", "cod_dropship", {"market.ad_tax": 0.0})
+        self.assertEqual(c.median_cpa == raw.median_cpa, c.order.vat > 0)
+
 
 if __name__ == "__main__":
     unittest.main()

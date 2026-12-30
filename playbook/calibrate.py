@@ -113,8 +113,8 @@ def _range(node, key):
     return (p["v"], p.get("lo", p["v"]), p.get("hi", p["v"])) if isinstance(p, dict) else (p, p, p)
 
 
-def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd: float, goods_per_order: float | None = None) -> dict:
-    """fx_to_usd: dollars for one unit of the store currency. Ad and store currency must be the same."""
+def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd: float, goods_per_order: float | None = None, vat_registered: bool = False) -> dict:
+    """vat_registered matters where ads carry a tax the owner may get back (Egypt). fx_to_usd: dollars for one unit of the store currency. Ad and store currency must be the same."""
     raw_model, raw_market = params.load_raw("models")[model], params.load_raw("markets")[market]
     ok = orders["prepaid_orders"] + orders["cod_delivered"]
     ov, notes = {}, []
@@ -146,10 +146,12 @@ def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd:
     if ads and orders["orders"]:
         if ads["currency"] and orders["currency"] and ads["currency"] != orders["currency"]:
             raise ValueError(f"ads are in {ads['currency']}, orders in {orders['currency']}: convert one first")
-        tax = scenario.tables()["markets"][market].get("ad_tax", 0.0)
+        tax = scenario.tables()["markets"][market].get("ad_tax", 0.0) if not vat_registered else 0.0
+        if tax:
+            ov["market.vat"] = 0.0
         cpa = ads["spend"] / orders["orders"] * fx_to_usd * (1 + tax)
         if tax:
-            notes.append(f"{tax:.0%} tax on ads added to the spend, as Ads Manager shows it without; a VAT-registered owner who reclaims it adds --set market.ad_tax=0")
+            notes.append(f"{tax:.0%} tax on ads added to the spend, as Ads Manager shows it without, and no VAT taken out of the price: this is an owner under the VAT limit. A registered one adds --vat-registered")
         model_cpa = scenario.build(market, model, ov).median_cpa
         ov["model.cpa_adj"] = round(scenario.tables()["models"][model]["cpa_adj"] * cpa / model_cpa, 4)
         out["measured_cpa_usd"] = round(cpa, 2)
