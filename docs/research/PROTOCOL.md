@@ -7,7 +7,7 @@ assumption files point to it by id: `[F:id]` in Markdown, `source = "F:id"` in T
 [[fact]]
 id = "shopify.basic.monthly.us"        # lowercase, dots/dashes, unique in the whole repo
 market = "US"                           # ISO country code, EU, GCC, or global
-claim_ar = "سعر خطة Basic بالشهر"        # one short line in Egyptian Arabic
+claim = "Shopify Basic, monthly billing"  # one short English line; older facts carry claim_ar (Egyptian Arabic) instead
 value = 39                              # a number when it is one, else a short string
 unit = "USD/month"                      # USD/month, percent, days, EUR, text ...
 source_url = "https://www.shopify.com/pricing"
@@ -18,7 +18,7 @@ confidence = "high"                     # high: official page read; medium: seco
 # optional
 page_date = "2026-11"                   # when the page says it was written or updated
 derived = "39 USD x 12"                 # only when the value is not literally in the quote
-notes = "نص قصير بالعربي"
+notes = "short caveat"
 
 [[gap]]
 question = "what could not be confirmed"

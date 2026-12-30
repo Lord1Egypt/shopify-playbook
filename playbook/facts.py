@@ -18,8 +18,8 @@ from . import ROOT
 FACTS_DIR = ROOT / "data" / "facts"
 ID_RE = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*$")
 CITE_RE = re.compile(r"\[F:([a-z0-9][a-z0-9._-]*[a-z0-9])\]")
-REQUIRED = ("id", "market", "claim_ar", "value", "unit", "source_url", "source_type", "quote", "accessed", "confidence")
-OPTIONAL = ("page_date", "derived", "notes")
+REQUIRED = ("id", "market", "value", "unit", "source_url", "source_type", "quote", "accessed", "confidence")
+OPTIONAL = ("claim", "claim_ar", "page_date", "derived", "notes")
 SOURCE_TYPES = {"official", "government", "vendor", "benchmark", "secondary", "dataset"}
 CONFIDENCE = {"high", "medium", "low"}
 MAX_QUOTE_WORDS = 40
@@ -76,6 +76,8 @@ def check_fact(f: dict, where: str) -> list[str]:
             e.append(f"{where}: missing {k}")
     if e:
         return e
+    if not (f.get("claim") or f.get("claim_ar")):
+        e.append(f"{where}: needs claim (English) or claim_ar")
     unknown = set(f) - set(REQUIRED) - set(OPTIONAL)
     if unknown:
         e.append(f"{where}: unknown keys {sorted(unknown)}")
