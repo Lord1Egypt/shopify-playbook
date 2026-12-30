@@ -3,7 +3,16 @@
 نص الموافقة يذكر اسم المتجر [F:whatsapp.optin.statement] [F:whatsapp.optin.name]. الرد الحر داخل نافذة [F:whatsapp.service.window] فقط.
 التوقيت: cod_confirm فورا، cod_reminder بعد 3 ساعات، cod_call_script بعد 20 ساعة (tactic.cod.confirm-before-ship)، failed_attempt خلال ساعتين إلى 4 (tactic.cod.rescue-first-failed-attempt).
 تأخير أكثر من [F:sa.delivery.late.days] يعطي العميل حق الإلغاء. تصلح للإمارات أيضا؛ أضف نسخة en لغير الناطقين بالعربية.
+تطبيق WhatsApp Business العادي بدون أزرار: مكان سطر Buttons يُكتب "يكفي الرد برقم: 1 تأكيد الطلب، 2 تعديل، 3 إلغاء" بنفس ترتيب الأزرار. رقم وحده = ذلك الاختيار، وأي رد آخر يقرأه شخص. الأزرار تحتاج WhatsApp Business Platform (API).
+price_reply لمن سأل عن السعر: السعر في أول سطر.
 -->
+## price_reply
+حياك الله 👋 {{product_name}} بـ {{price}}، والتوصيل {{shipping_cost}}.
+{{one_line_summary}}
+الوصول بين {{delivery_from_date}} و{{delivery_to_date}}. الدفع: {{payment_methods}}. الإرجاع خلال {{return_window_days}} يوم من الاستلام.
+{{fit_question}}
+للطلب: الاسم والعنوان الوطني ورقم الجوال.
+
 ## cod_confirm
 حياك الله {{customer_name}} 👋
 معك {{store_name}}. وصلنا طلبك رقم {{order_number}}:

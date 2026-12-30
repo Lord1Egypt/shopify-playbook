@@ -741,7 +741,7 @@ trigger = "Orders arrive faster than they are confirmed"
 signal = "median hours from order to confirmed contact"
 threshold = "over 12 h, or 20% unconfirmed after 24 h (know-how)"
 causes_next = ["cod.refusal_spike"]
-first_response = ["Cap ads at confirmation capacity", "WhatsApp confirm buttons first, calls second", "Newest orders first; old ones are mostly lost", "Cancel after 3 attempts"]
+first_response = ["Cap ads at confirmation capacity", "WhatsApp confirm buttons first, calls second", "Newest orders first; old ones are mostly lost", "Cancel after one reminder and two calls without an answer"]
 recovery = "Clear or cancel within 48 h."
 prevention = "Order cap tied to confirmation staff or bot capacity."
 cost_if_ignored = "Cold buyers refuse; you pay delivery both ways."
@@ -887,7 +887,7 @@ id = "legal.vat_missed"
 area = "tax_legal"
 trigger = "Sales pass a registration line, or a country with no line for foreign sellers is opened"
 signal = "rolling 12-month sales by destination against each country's rule"
-threshold = "70% of the line (know-how): Egypt 500,000 EGP [F:eg.vat.threshold], Saudi 375,000 SAR [F:sa.vat.threshold]; UK has no threshold for overseas sellers [F:uk.vat.overseas_seller]"
+threshold = "70% of the line (know-how): Egypt 500,000 EGP [F:eg.vat.threshold], Saudi 375,000 SAR [F:sa.vat.threshold]; UK 90,000 GBP for UK-based sellers [F:uk.vat.registration_threshold], none for overseas sellers [F:uk.vat.overseas_seller]"
 causes_next = ["cash.gap", "legal.regulator_action"]
 first_response = ["Compute what is owed since the crossing", "Set that cash aside", "Owner contacts an accountant before any filing", "Add tax to prices in that country"]
 recovery = "Voluntary late registration is usually cheaper than being found (know-how)."
@@ -897,7 +897,7 @@ cost_if_ignored = "Tax on past sales comes out of your margin, plus penalties."
 stop_when = "Price including tax does not sell in that country: leave it."
 loss_limit = "0 sales in a country without a tax answer"
 basis = "sourced"
-facts = ["eu.vat.oss_threshold", "eg.vat.threshold", "sa.vat.threshold", "uk.vat.overseas_seller"]
+facts = ["eu.vat.oss_threshold", "eg.vat.threshold", "sa.vat.threshold", "uk.vat.overseas_seller", "uk.vat.registration_threshold"]
 
 [[failure]]
 id = "legal.filing_missed"

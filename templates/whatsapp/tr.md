@@ -3,7 +3,16 @@ Hizmet (utility) mesajları: kampanya veya kod eklemeyin. Ücret [F:whatsapp.uti
 Onay metninde mağaza adı geçmeli [F:whatsapp.optin.statement] [F:whatsapp.optin.name]. Serbest yanıt yalnızca [F:whatsapp.service.window] penceresinde.
 cod_confirm hemen, cod_reminder 3 saat sonra, cod_call_script 20 saat sonra (tactic.cod.confirm-before-ship; Türkiye'de ölçülmedi), failed_attempt 2-4 saat içinde (tactic.cod.rescue-first-failed-attempt).
 Toplam teslim süresi [F:tr.delivery.max_days] günü geçemez.
+Ücretsiz WhatsApp Business uygulamasında düğme yok: Buttons satırı yerine, düğmelerle aynı sırada "Tek rakamla yanıt yeterli: 1 onay, 2 değişiklik, 3 iptal" yazılır. Yalnız rakam = o seçim; başka her yanıtı bir kişi okur. Düğmeler WhatsApp Business Platform (API) ister.
+price_reply fiyat sorana yanıttır: fiyat ilk satırda.
 -->
+## price_reply
+Merhaba 👋 {{product_name}} {{price}}, kargo {{shipping_cost}}.
+{{one_line_summary}}
+Teslimat {{delivery_from_date}} ile {{delivery_to_date}} arasında. Ödeme: {{payment_methods}}. İade teslimden sonra {{return_window_days}} gün içinde.
+{{fit_question}}
+Sipariş için ad soyad, açık adres ve telefon numarası yeterli.
+
 ## cod_confirm
 Merhaba {{customer_name}} 👋
 {{store_name}} olarak {{order_number}} numaralı siparişinizi aldık:

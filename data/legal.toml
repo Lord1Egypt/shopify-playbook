@@ -97,6 +97,39 @@ when = "before_site"
 fine = "warning letter, most often 1,001 to 2,000 EUR"
 facts = ["eu.odr.platform_closed", "de.abmahnung.images", "de.abmahnung.cost_band", "de.abmahnung.over_3000", "de.abmahnung.share", "de.abmahnung.no_cost_info_duties", "de.abmahnung.no_cost_privacy_small"]
 
+[[legal.DE]]
+duty = "Legal guarantee: 2 years on new goods, plan its cost; a defect in the first 12 months counts as there from the start, so the shop repairs, replaces or refunds even when the supplier is abroad. Show the official EU guarantee notice once, clearly visible, not redesigned; the GARAN label only when the maker gives a longer durability guarantee"
+who = "all B2C"
+when = "guarantee: every sale; notice since 2026-09-27, before_site"
+fine = "warning letter from a competitor is likely"
+facts = ["eu.consumer.legal_guarantee", "de.guarantee.burden_reversal", "eu.guarantee_notice.start", "eu.guarantee_notice.no_redesign", "eu.guarantee_notice.placement", "eu.garan_label.when", "de.guarantee_notice.warning_letter"]
+
+[[legal.DE]]
+duty = "No vague green words (sustainable, eco, natural) without the concrete reason next to them; no climate neutral from offsets"
+who = "all: product text, ads and packaging"
+when = "since 2026-09-27, before_site"
+fine = "up to 50,000 EUR for small companies"
+facts = ["eu.green_claims.start", "eu.green_claims.generic", "eu.green_claims.offset", "de.green_claims.old_stock", "de.green_claims.fine.max"]
+
+[[legal.DE]]
+duty = "Dropshipping packaging: a shop whose supplier ships needs no LUCID number of its own; the sender does. Get the sender's LUCID number in writing before the first order; marketplaces ask for it"
+who = "shops that never pack or ship themselves"
+when = "before_order"
+facts = ["de.packaging.dropship.not_producer", "de.packaging.dropship.no_lucid", "de.packaging.dropship.foreign_sender", "de.packaging.dropship.marketplace_proof"]
+
+[[legal.DE]]
+duty = "Reselling a brand's electrical goods: check the maker in the stiftung ear register first and keep a dated copy; give buyers the take-back information. Bringing the goods in from another country makes the shop the producer"
+who = "shops that sell electrical goods of others"
+when = "before_order"
+fine = "the shop counts as the producer: see the WEEE row"
+facts = ["de.weee.dealer.no_sale", "de.weee.dealer.treated_as_producer", "de.weee.importer_is_producer", "de.weee.dealer.inform_customers"]
+
+[[legal.DE]]
+duty = "Machines and power tools: CE mark, German instructions, seller's own check before the offer; new EU machinery rules from 2027-01-20, old stock may still be sold"
+who = "dealers and importers of machinery"
+when = "before_order"
+facts = ["eu.machinery.dealer.check_ce", "eu.machinery.dealer.check_manual", "eu.machinery.apply_date", "eu.machinery.old_stock"]
+
 [[legal.FR]]
 duty = "German items 5, 7, 8, 9, 10 and 12 (EU rules) in French [L]; French VAT via OSS above 10,000 EUR"
 who = "all"
@@ -255,6 +288,20 @@ duty = "Subscriptions: plan for reminders, cooling-off and easy exit"
 who = "only shops that sell subscriptions"
 when = "expected spring 2027"
 facts = ["uk.dmcc.subscriptions.start"]
+
+[[legal.GB]]
+duty = "VAT once the last 12 months pass 90,000 GBP: check at every month end, tell HMRC within 30 days; registered from the 1st of the second month after. Prices are fixed for the buyer, so from that day a sixth of each price is VAT: raise prices or drop products that no longer carry ads. No VAT line on invoices before the number arrives"
+who = "UK-based sellers"
+when = "at_threshold"
+fine = "VAT back to the due date plus 5% to 15% of it"
+facts = ["uk.vat.registration_threshold", "uk.vat.register.notify_days", "uk.vat.register.effective_date", "uk.vat.register.owed_from", "uk.vat.register.next30.deadline", "uk.vat.register.price_rise_before_number", "uk.vat.register.no_vat_line_before_number", "uk.vat.register.reissue_invoices_days", "uk.vat.register.exception", "uk.vat.register.late_backdated", "uk.vat.register.late_penalty.lt9", "uk.vat.register.late_penalty.gt18"]
+
+[[legal.GB]]
+duty = "VAT return and payment every quarter, both within one month and 7 days. Money short: set up Time to Pay before the due date, not after; it can cut or remove the penalties"
+who = "registered sellers"
+when = "after registration"
+fine = "3% of what is owed at day 15, then 10% a year from day 31, and interest"
+facts = ["uk.vat.return.frequency", "uk.vat.return.deadline", "uk.vat.late_return.points", "uk.vat.late_return.penalty", "uk.vat.late_payment.first15days", "uk.vat.late_payment.day16_30", "uk.vat.late_payment.day31", "uk.vat.late_payment.interest", "uk.vat.ttp.online_debt_limit", "uk.vat.ttp.online_months", "uk.vat.ttp.returns_filed", "uk.vat.late_payment.ttp_effect"]
 
 [[legal.US]]
 duty = "Mail Order Rule: ship in the stated time, or within 30 days if none is stated; on delay get consent or refund unasked"
@@ -849,6 +896,12 @@ when = "before the goods ship"
 fine = "not sourced"
 facts = ["kw.import.duty_rate", "kw.vat.status", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
 
+[[legal.KW]]
+duty = "Cosmetics: each product registered with the Food and Drug Authority before sale"
+who = "everyone who sells them"
+when = "before_order"
+facts = ["kw.cosmetics.registration"]
+
 [[legal.QA]]
 duty = "Commercial registration, then the e-commerce licence (500 QAR) for a listed activity; sell only through the licensed site"
 who = "all who sell online in Qatar without premises, home businesses included; foreign founders are named too; sellers abroad are a gap"
@@ -904,6 +957,12 @@ who = "importers"
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["qa.import.duty_rate", "qa.vat.status", "gcc.gmark.toys", "gcc.gmark.low_voltage"]
+
+[[legal.QA]]
+duty = "Cosmetics: each product, imported or local, registered with the Ministry of Public Health"
+who = "everyone who sells them"
+when = "before_order"
+facts = ["qa.cosmetics.registration"]
 
 [[legal.IN]]
 duty = "GST registration before the first sale to another state; inside one state only above 4,000,000 INR a year"

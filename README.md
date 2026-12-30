@@ -1,6 +1,6 @@
 # shopify-playbook
 
-An operating base for a model that plans, starts and runs online stores: Shopify and 47 other platforms, 22 countries, capital from 0 to 100M USD, with or without ad money.
+An operating base for a model that plans, starts and runs online stores: Shopify and 47 other platforms, 28 countries (18 with a legal checklist), capital from 0 to 100M USD, with or without ad money.
 
 - Model: start at [AGENTS.md](AGENTS.md).
 - المالك: [OWNER.ar.md](OWNER.ar.md).
@@ -19,6 +19,7 @@ An operating base for a model that plans, starts and runs online stores: Shopify
 | Facts with source, date and quote; cards; ideas; calendar | `data/` |
 | Unit economics, simulation, guarded automation | `playbook/`, `python3 -m playbook --help` |
 | Simulation output | `results/` |
+| Approvals signed on the owner's phone | `tools/approve.html`, `rb.approvals` in the runbooks |
 | Texts in Arabic, English, German, French, Turkish, Dutch | `templates/` |
 
 Not legal, tax or investment advice. Simulated results are not a track record. Private: no secrets, no customer data.

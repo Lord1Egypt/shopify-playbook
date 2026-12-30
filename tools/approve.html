@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- No network at all: nothing on this page can leave the phone except what the owner copies. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>موافقات المتجر</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f4;--card:#fff;--ink:#1c1c1a;--soft:#66655f;--line:#dcdbd5;--go:#17663f;--warn:#9a3412}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222220;--ink:#eeede8;--soft:#a3a29a;--line:#3a3a36;--go:#3f9f6c;--warn:#f59e6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 4rem;display:grid;gap:1rem}
+h1{font-size:1.3rem;margin:0}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.75rem}
+label{color:var(--soft);font-size:.9rem}textarea{width:100%;min-height:5.5rem;font:14px/1.4 ui-monospace,monospace;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;direction:ltr;text-align:left}
+button{font:inherit;padding:.7rem 1rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;min-height:44px}
+button.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:600}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}.big{font-size:1.5rem;font-weight:600}.warn{color:var(--warn)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>موافقات المتجر</h1>
+<section id="first" hidden>
+<p>أول مرة على الموبايل ده. اضغط الزرار، وابعت الكود اللي هيظهر للي بيشغّل المتجر. مفتاح التوقيع بيفضل هنا ومايطلعش.</p>
+<button class="go" id="make">اعمل مفتاح</button>
+</section>
+<section id="known" hidden><label for="pub">الكود العام بتاعك (تبعته مرة واحدة، مش سر)</label><textarea id="pub" readonly></textarea><button data-copy="pub">انسخ</button></section>
+<section id="ask" hidden>
+<label for="in">الصق الطلب اللي وصلك</label><textarea id="in" spellcheck="false" autocomplete="off"></textarea>
+<button id="open">اقرا الطلب</button><p id="bad" class="warn" hidden></p>
+</section>
+<section id="show" hidden>
+<div class="big" id="title"></div><dl id="rows"></dl>
+<p class="warn" id="note"></p>
+<button class="go" id="yes">موافق على ده بالظبط</button><button id="no">لأ</button>
+</section>
+<section id="done" hidden><label for="out">ابعت ده زي ما هو</label><textarea id="out" readonly></textarea><button data-copy="out">انسخ</button></section>
+</main>
+<script id="core">
+"use strict";
+const enc = new TextEncoder(), dec = new TextDecoder("utf-8", {fatal: true});
+const b64 = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+// A request is "pbq1.<base64url of the exact JSON text>". What gets signed is that text and a stamp, byte for byte.
+function readRequest(code) {
+  const m = /^pbq1\.([A-Za-z0-9_-]+)$/.exec(code.replace(/\s+/g, ""));
+  if (!m) throw new Error("not a request");
+  const text = dec.decode(unb64(m[1])), d = JSON.parse(text);
+  if (!d || typeof d !== "object" || !["action", "mandate", "restart"].includes(d.type)) throw new Error("unknown request");
+  return {part: m[1], d};
+}
+async function signRequest(code, privateKey, hours = 24, nowMs = Date.now()) {
+  const {part, d} = readRequest(code);
+  const days = d.type === "mandate" ? Number(d.days) : hours / 24;
+  const iso = ms => new Date(ms).toISOString().replace("Z", "+00:00");
+  const stamp = b64(enc.encode(JSON.stringify({nonce: b64(crypto.getRandomValues(new Uint8Array(12))), from: iso(nowMs), until: iso(nowMs + days * 864e5)})));
+  const sig = new Uint8Array(await crypto.subtle.sign("Ed25519", privateKey, enc.encode("pba1." + part + "." + stamp)));
+  return "pba1." + part + "." + stamp + "." + b64(sig);
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), show = (id, on) => { $(id).hidden = !on; };
+const KIND = {raise_budget: "زيادة ميزانية إعلان", activate_ad: "تشغيل إعلان", place_supplier_order: "شراء من المورد", refund: "رد فلوس لعميل", publish_product: "نشر منتج",
+  change_price: "تغيير سعر", send_marketing_message: "إرسال رسالة تسويق", change_theme: "تغيير شكل المتجر", start_subscription: "اشتراك مدفوع"};
+let keys = null, code = "";
+const store = (mode, fn) => new Promise((ok, no) => {
+  const o = indexedDB.open("approvals", 1);
+  o.onupgradeneeded = () => o.result.createObjectStore("k");
+  o.onerror = () => no(o.error);
+  o.onsuccess = () => { const r = fn(o.result.transaction("k", mode).objectStore("k")); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); };
+});
+async function ready() {
+  show("first", !keys); show("known", !!keys); show("ask", !!keys);
+  if (keys) $("pub").value = b64(new Uint8Array(await crypto.subtle.exportKey("raw", keys.publicKey)));
+}
+$("make").onclick = async () => {
+  try {
+    keys = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);     // false: the private key can never be read out, not even by this page
+    await store("readwrite", s => s.put(keys, "pair"));
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    ready();
+  } catch (e) { $("first").append("المتصفح ده مايقدرش يوقّع. حدّثه أو جرّب متصفح تاني."); }
+};
+function row(k, v, cls) { const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k; b.textContent = v; b.dir = "auto"; if (cls) b.className = cls; $("rows").append(a, b); }
+$("open").onclick = () => {
+  show("done", false); show("show", false); $("rows").replaceChildren();
+  try {
+    code = $("in").value; const {d} = readRequest(code); show("bad", false);
+    $("note").textContent = "";
+    if (d.type === "action") {
+      $("title").textContent = KIND[d.kind] || d.kind;
+      row("أقصى تكلفة", Number(d.cost_usd).toFixed(2) + " دولار" + (d.kind === "raise_budget" || d.kind === "activate_ad" ? " في اليوم" : ""), "big");
+      row("على إيه", d.target);
+      for (const [k, v] of Object.entries(d.params || {})) row(k, typeof v === "string" ? v : JSON.stringify(v));
+      row("للتراجع", d.undo || "مش مكتوب"); row("السبب", d.reason || "مش مكتوب");
+      $("note").textContent = (KIND[d.kind] ? "" : "نوع طلب مش معروف للصفحة دي. ") + "السبب كاتبه الموديل. الأرقام اللي فوق هي اللي هتتنفذ. الموافقة لمرة واحدة، وصالحة 24 ساعة.";
+    } else if (d.type === "mandate") {
+      $("title").textContent = "تفويض: " + (KIND[d.kind] || d.kind);
+      row("في اليوم", d.per_day_usd + " دولار"); row("في المجموع", d.total_usd + " دولار", "big"); row("المدة", d.days + " يوم");
+      $("note").textContent = "التفويض معناه إنه ينفذ من غير ما يسألك كل مرة، جوا الأرقام دي.";
+    } else {
+      $("title").textContent = "تشغيل بعد الإيقاف"; row("كان واقف عشان", d.stop); $("note").textContent = "بعد الموافقة الإعلانات والصرف ممكن يرجعوا.";
+    }
+    show("show", true);
+  } catch (e) { $("bad").textContent = "الكود ده مش مكتمل أو اتغير وهو بيتنسخ. اطلبه تاني."; show("bad", true); }
+};
+$("yes").onclick = async () => { $("out").value = await signRequest(code, keys.privateKey); show("show", false); show("done", true); };
+$("no").onclick = () => { show("show", false); $("in").value = ""; };
+for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => { const t = $(b.dataset.copy); t.select(); try { await navigator.clipboard.writeText(t.value); b.textContent = "اتنسخ"; } catch (e) { document.execCommand("copy"); } };
+if (location.hash.length > 1) { $("in").value = location.hash.slice(1); history.replaceState(null, "", location.pathname); }
+store("readonly", s => s.get("pair")).then(k => { keys = k || null; ready(); }, () => ready());
+</script>
+</body>
+</html>

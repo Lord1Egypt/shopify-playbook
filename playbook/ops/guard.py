@@ -1,11 +1,16 @@
 """Approval gate, spend caps, idempotency, stop switch and audit log.
 
 Separation of duties: the agent proposes, the executor holds the API tokens and the verification key, the owner signs.
-Run the executor under its own user account. If the agent's own process can read OWNER_KEY, there is no gate.
+Two ways to sign:
+  OWNER_PUBLIC_KEY  the owner signs on a phone with tools/approve.html. This machine holds only the public half, so nobody here,
+                    agent or executor, can make an approval. Preferred.
+  OWNER_KEY         one shared secret, typed approvals at a terminal of the executor's own user account. If the agent's process can
+                    read it, there is no gate.
 """
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import fcntl
 import hashlib
@@ -21,6 +26,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .. import ROOT
+from . import ed25519
 
 SPENDING = {"activate_ad", "raise_budget", "place_supplier_order", "refund", "start_subscription"}
 SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}      # these never wait for the log, a lock or a signature
@@ -60,16 +66,32 @@ def order_key(x) -> str:
 PAUSE_ALL = re.compile(r"pause[\s_-]*all|(?:وقف|اوقف|أوقف|إيقاف|ايقاف)\s+كل", re.I)
 
 
+def b64(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+
+
+def unb64(text: str) -> bytes:
+    text = "".join(str(text).split())
+    try:
+        return base64.b64decode(text + "=" * (-len(text) % 4), altchars=b"-_", validate=True)
+    except ValueError:
+        return b""
+
+
 class Refused(Exception):
     """The action may not run. The message says why and what would allow it."""
 
 
 class Guard:
-    def __init__(self, state: Path, key: bytes | None = None, policy: dict | None = None, clock=now):
+    def __init__(self, state: Path, key: bytes | None = None, policy: dict | None = None, clock=now, public_key: str | None = None):
         self.state = Path(state)
         self.state.mkdir(parents=True, exist_ok=True)
         self.policy = policy or tomllib.loads((ROOT / "data" / "ops" / "policy.toml").read_text(encoding="utf-8"))
         self.key = key if key is not None else os.environ.get("OWNER_KEY", "").encode()
+        pub = public_key if public_key is not None else (os.environ.get("OWNER_PUBLIC_KEY", "") if key is None else "")
+        self.public = unb64(pub) if pub else b""
+        if pub and len(self.public) != 32:
+            raise ValueError("OWNER_PUBLIC_KEY is not the code the approval page shows")
         self.clock = clock
         self.ledger = self.state / "ledger.jsonl"
 
@@ -225,8 +247,73 @@ class Guard:
             raise Refused(f"the reason of request {action_id} is not the one that was logged: refuse it")
         return a
 
+    # --- signatures from the owner's phone
+
+    @staticmethod
+    def _code(d: dict) -> str:
+        return "pbq1." + b64(json.dumps(d, ensure_ascii=False, sort_keys=True).encode())
+
+    def code_for(self, action_id: str) -> str:
+        """What the owner pastes into tools/approve.html. It holds the action itself, so the phone shows what will run."""
+        return self._code({"type": "action", **asdict(self.requested(action_id))})
+
+    def code_for_mandate(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> str:
+        self._mandate_ok(kind, per_day_usd, total_usd, days)
+        return self._code({"type": "mandate", "kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "days": days})
+
+    def code_for_restart(self) -> str:
+        if not self.stopped:
+            raise Refused("nothing is stopped")
+        return self._code({"type": "restart", "stop": self.stopped})
+
+    def _signed(self, token: str, in_time: bool = True) -> tuple[dict, dict]:
+        """(what was signed, stamp) of an answer of the page, or Refused."""
+        parts = "".join(token.split()).split(".")
+        if not self.public:
+            raise Refused("no OWNER_PUBLIC_KEY here: the page's signature cannot be checked")
+        if len(parts) != 4 or parts[0] != "pba1" or not ed25519.verify(self.public, ".".join(parts[:3]).encode(), unb64(parts[3])):
+            raise Refused("this is not signed with the owner's key, or it was changed on the way")
+        try:
+            d, stamp = (json.loads(unb64(x)) for x in parts[1:3])
+            start, until = (dt.datetime.fromisoformat(stamp[k]) for k in ("from", "until"))
+            long = dt.timedelta(days=d["days"]) if d["type"] == "mandate" else dt.timedelta(hours=self.policy["platform"]["approval_hours"])
+        except (ValueError, KeyError, TypeError):
+            raise Refused("the signed text cannot be read") from None
+        if in_time and not start - dt.timedelta(minutes=10) <= self.clock() < until:
+            raise Refused("the signature is not valid at this time: check the phone's clock, or ask again")
+        if until - start > long + dt.timedelta(minutes=1):
+            raise Refused("the signature lasts longer than the rules allow")
+        return d, stamp
+
+    def accept(self, token: str) -> str:
+        """Takes the page's answer. Anyone may hand it in: only the owner could have made it."""
+        d, stamp = self._signed(token)
+        es = self.entries()
+        if any(e.get("nonce") == stamp["nonce"] for e in es):
+            raise Refused("this signature was already used")
+        if d["type"] == "restart":
+            if d["stop"] != self.stopped:
+                raise Refused("the stop has changed since: ask the owner again")
+            self.log("restart", nonce=stamp["nonce"], was=d["stop"])
+            (self.state / "STOP").unlink()
+            return "the stop is lifted. Signatures from before it stay void"
+        if any(e["event"] == "stop" and when(e) >= dt.datetime.fromisoformat(stamp["from"]) for e in es) or self.stopped:
+            raise Refused("everything was stopped after this was signed: ask the owner again")
+        body = {"token": token, "nonce": stamp["nonce"], "from": stamp["from"], "until": stamp["until"]}
+        if d["type"] == "action":
+            a = Action(**{k: v for k, v in d.items() if k != "type"})
+            (self._box("approvals") / f"{a.id}.json").write_text(json.dumps({**body, "id": a.id, "kind": a.kind}), encoding="utf-8")
+            self.log("approve", id=a.id, until=stamp["until"], nonce=stamp["nonce"], by="phone")
+            return f"approved once: {a.kind} {a.target}, up to {a.cost_usd:.2f} USD"
+        self._mandate_ok(d["kind"], d["per_day_usd"], d["total_usd"], d["days"])
+        (self._box("mandates") / f"{d['kind']}.json").write_text(json.dumps({**body, "kind": d["kind"], "per_day_usd": d["per_day_usd"], "total_usd": d["total_usd"]}), encoding="utf-8")
+        self.log("mandate", kind=d["kind"], per_day_usd=d["per_day_usd"], total_usd=d["total_usd"], until=stamp["until"], nonce=stamp["nonce"], by="phone")
+        return f"mandate for {d['kind']}: {d['per_day_usd']} USD a day, {d['total_usd']} USD in total, {d['days']} days"
+
     def approve(self, action_id: str) -> None:
         """Run by the owner, on the owner's device or account, with the owner's key."""
+        if self.public:
+            raise Refused("this store takes approvals from the owner's phone only: `ops requests` prints the code, `ops accept` takes the answer")
         a = self.requested(action_id)
         body = {"id": action_id, "kind": a.kind, "nonce": secrets.token_hex(8), "from": self.clock().isoformat(), "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
         (self._box("approvals") / f"{action_id}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
@@ -234,6 +321,16 @@ class Guard:
 
     def mandate(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> None:
         """The owner signs once. For ads, every raise is charged as extra a day x days left, so total_usd is real money."""
+        if self.public:
+            raise Refused("this store takes mandates from the owner's phone only: `ops mandate` prints the code there")
+        self._mandate_ok(kind, per_day_usd, total_usd, days)
+        start = self.clock()
+        body = {"nonce": secrets.token_hex(8), "kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "from": start.isoformat(),
+                "until": (start + dt.timedelta(days=days)).isoformat()}
+        (self._box("mandates") / f"{kind}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
+        self.log("mandate", **body)
+
+    def _mandate_ok(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> None:
         m = self.policy["mandate"]
         if not all(math.isfinite(x) and x > 0 for x in (per_day_usd, total_usd)):
             raise Refused("a mandate needs positive amounts")
@@ -241,11 +338,6 @@ class Guard:
             raise Refused(f"{kind} cannot be covered by a mandate")
         if not 0 < days <= m["max_days"]:
             raise Refused(f"a mandate lasts at most {m['max_days']} days")
-        start = self.clock()
-        body = {"nonce": secrets.token_hex(8), "kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "from": start.isoformat(),
-                "until": (start + dt.timedelta(days=days)).isoformat()}
-        (self._box("mandates") / f"{kind}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
-        self.log("mandate", **body)
 
     def _valid(self, path: Path, **must) -> dict | None:
         """must: what the signed text has to say, so that a signature for one thing cannot be filed under another."""
@@ -255,11 +347,18 @@ class Guard:
             d = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             raise Refused(f"{path.name}: not readable") from None
-        sig = d.pop("sig", "")
-        if not hmac.compare_digest(sig, self._sign(d)):
-            raise Refused(f"{path.name}: signature does not match the owner key")
+        if self.public:         # the file is only a copy: everything that counts is read out of the signed text again
+            said, stamp = self._signed(str(d.get("token", "")), in_time=False)
+            d = {**stamp, "kind": said.get("kind"), **({"id": Action(**{k: v for k, v in said.items() if k != "type"}).id} if said["type"] == "action" else
+                                                       {"per_day_usd": said.get("per_day_usd"), "total_usd": said.get("total_usd")})}
+        else:
+            sig = d.pop("sig", "")
+            if not hmac.compare_digest(sig, self._sign(d)):
+                raise Refused(f"{path.name}: signature does not match the owner key")
         if any(d.get(k) != v for k, v in must.items()):
             raise Refused(f"{path.name}: signed for something else")
+        if "id" not in must and "per_day_usd" not in d:
+            raise Refused(f"{path.name}: this is not a mandate")
         if dt.datetime.fromisoformat(d["until"]) <= self.clock():
             return None
         es = self.entries()

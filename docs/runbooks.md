@@ -44,7 +44,8 @@ Steps
 
 | Name | Holds |
 |---|---|
-| `OWNER_KEY` | the owner's signing key |
+| `OWNER_PUBLIC_KEY` | the code that `tools/approve.html` shows on the owner's phone. Not a secret. With it, only that phone can approve |
+| `OWNER_KEY` | only without the line above: a shared secret for approvals typed at the executor's terminal |
 | `SHOPIFY_SHOP`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` | *.myshopify.com, app settings page |
 | `STORE_STARTED_AT` | day the loop starts to count orders and ad spend: opening day of a new store, go-live day of a running one. Ads need about 7 days after it before they can be judged |
 | `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN` | leave out when the store has no Meta ads |
@@ -58,7 +59,7 @@ Steps
 
 4. `[store] cash_on_delivery = true` in `state/products.toml` when buyers pay at the door: without it unpaid orders are not counted as sales.
 5. A token that expires shows as "cannot reach a platform". One such run reports, two in a row pause every ad that can still be reached.
-6. The executor runs its own copy of the repo. The agent user must not read `OWNER_KEY`, nor write that copy's code, `data/ops/policy.toml` or `state/ops/`: whoever can edit the code that holds the key has no gate. The owner looks at every change of `state/products.toml`. `ops approve` and `ops mandate` ask for a terminal, but a program can fake one: the separate key is the only real gate.
+6. The executor runs its own copy of the repo. The agent user must not read the platform keys or `OWNER_KEY`, nor change `OWNER_PUBLIC_KEY`, that copy's code, `data/ops/policy.toml` or `state/ops/`: whoever can edit the code that holds the key has no gate. The owner looks at every change of `state/products.toml`. With `OWNER_KEY`, `ops approve` and `ops mandate` ask for a terminal, but a program can fake one, and the executor itself holds the key: use the phone (`rb.approvals`).
 7. `python3 -m playbook ops live read` prints what the platforms say; `live dry` decides and touches nothing; `live write` acts inside the policy. `state/processed.txt` holds one Shopify order id per line (digits or the whole `gid://`), added after the order went to the supplier or courier.
 8. `state/products.toml`, one table per product, retired ones included, numbers of the Shopify id as name. `landed_cost`, `breakeven_cpa`, `median_cpa` in USD; `approved_price` in the store's currency and equal to the cheapest variant:
 ```toml
@@ -69,10 +70,23 @@ median_cpa = 30.0
 approved_price = 39.0
 breakeven_from = [["2026-10-01", 15.0], ["2026-12-20", 14.2]]   # when costs or refusals change: each order keeps the break-even of its day
 ```
-Check: `python3 -m playbook ops live read` prints the store's real orders. As the agent user, `echo $OWNER_KEY` is empty and the file cannot be opened. One budget read by the script equals the one on screen in Ads Manager (a factor of 100 = currency error).
+Check: `python3 -m playbook ops live read` prints the store's real orders. As the agent user, the file cannot be opened. One budget read by the script equals the one on screen in Ads Manager (a factor of 100 = currency error).
 Stop if: a secret appears in a prompt, log or commit: go to `rb.breach`.
 Undo: uninstall the app, delete the system user token.
-Owner does: creates the accounts and app, makes `OWNER_KEY` and puts it in the file, sets the spending limit and card.
+Owner does: creates the accounts and app, makes the key on the phone and sends its public code (`rb.approvals` step 1), sets the spending limit and card.
+## rb.approvals Approvals from the owner's phone
+When: once at the start, then each time `ops requests` lists something.
+Needs: a phone browser with Ed25519 in WebCrypto: Safari 17, Chrome 137, Firefox 129, Samsung Internet 30 or newer (caniuse, read 2026-12-30).
+Steps
+1. Once: get `tools/approve.html` onto the phone as a file or on an https address the owner controls (the file asks nobody for anything; the repo stays private). The owner opens it, presses "اعمل مفتاح", sends the public code shown; it goes into `OWNER_PUBLIC_KEY`. The private key stays in that browser and cannot be exported, by the page or by anyone: clearing the browser's data or losing the phone means a new key. Some browsers forget the data of pages opened as a file: open it a second time and see that the same code shows before relying on it.
+2. The executor refuses an action that needs the owner and writes a request. `python3 -m playbook ops requests` prints it with a `pbq1.` code. Send the owner one line in their language (`templates/approvals`) and the code.
+3. The owner pastes the code, the page shows cost, target, old and new value, undo and reason out of the code itself, and presses yes. It returns a `pba1.` answer, good once and for 24 hours.
+4. `python3 -m playbook ops accept <answer>`, then run the same action again. Anyone may hand the answer in: a changed or invented one is refused.
+5. Weekly allowance instead of single raises: `ops mandate raise_budget,10,100,7` prints the code (USD a day, USD in total, days). Lifting a stop: `ops restart` prints one, and `accept` removes STOP.
+Check: `ops accept` with one letter changed says "not signed with the owner's key". An approval from before a stop does nothing after it.
+Stop if: the owner says they did not press yes on something the ledger shows as approved by phone: `ops stop`, new key, `rb.breach`.
+Undo: `ops stop` voids every approval and mandate signed before it.
+Owner does: step 1, and reads the big number before each yes.
 ## rb.open-store Open a store, up to the first test order
 When: path chosen, product passed `rb.supplier`.
 Needs: product, policies text, domain, a payment method that pays out to the owner's country.
@@ -233,7 +247,7 @@ Steps
 3. One line per cost without an order: ads by platform (invoice, not dashboard), apps, plan, samples, storage, wages, tax adviser.
 4. Match three ways: store sales - refunds - fees = payout net + money still held; payout net = bank line; courier delivered parcels x cash due - fees = courier payment. Explain every difference over 0.5%.
 5. Profit = net sales - goods sold - delivery - fees - returns - ads - fixed costs. Goods bought but unsold are stock, not cost. Platform balance is not cash.
-6. VAT line: total against the limit, warn at 70%: Egypt 500,000 EGP a year [F:eg.vat.threshold], Saudi Arabia 375,000 SAR [F:sa.vat.threshold]; UK none for overseas sellers [F:uk.vat.overseas_seller]. Simplified regime in Egypt files VAT every 3 months [F:eg.sme_tax.vat_filing].
+6. VAT line: total against the limit, warn at 70%: Egypt 500,000 EGP a year [F:eg.vat.threshold], Saudi Arabia 375,000 SAR [F:sa.vat.threshold], UK-based sellers 90,000 GBP over the last 12 months [F:uk.vat.registration_threshold]; UK none for overseas sellers [F:uk.vat.overseas_seller]. Over the UK line: tell HMRC within 30 days of the month end [F:uk.vat.register.notify_days], VAT runs from the 1st of the second month [F:uk.vat.register.effective_date], and `python3 -m playbook reprice` shows which products still carry ads with it. Short of cash at a UK due date: Time to Pay online, up to 50,000 GBP [F:uk.vat.ttp.online_debt_limit], all returns filed first, before day 15. Simplified regime in Egypt files VAT every 3 months [F:eg.sme_tax.vat_filing].
 7. Set aside tax and next month's refunds in cash. Save the files read-only, correct later with a new dated line; card and bank numbers stay out.
 Check: opening cash + receipts - payments = closing bank balance, to the unit.
 Stop if: over 2% cannot be explained: no new spending until it can.
@@ -346,7 +360,7 @@ Owner does: pays the backup, signs the claim.
 When: a secret in a log, chat or repo; an unknown admin, app, payout account or price; mails you did not send.
 Steps
 1. `python3 -m playbook ops stop "breach"`. Pause all ads.
-2. Revoke first, look later: Meta system user token, Shopify app secret (rotate or uninstall), courier and gateway keys, WhatsApp token. New `OWNER_KEY`, then delete `state/ops/approvals/` and `state/ops/mandates/`: a file signed with the old key blocks every action it names.
+2. Revoke first, look later: Meta system user token, Shopify app secret (rotate or uninstall), courier and gateway keys, WhatsApp token. Phone lost or in other hands: new key on a new phone, new `OWNER_PUBLIC_KEY`. Then delete `state/ops/approvals/` and `state/ops/mandates/`: a file signed with the old key blocks every action it names.
 3. Owner, from a clean device: e-mail account first, then domain registrar, store, Meta, bank. New password, second factor, end all sessions.
 4. Compare with the last good copy: payout bank account, staff, apps, domain records, theme code, prices, discount codes, webhooks.
 5. Payout account changed: call the processor and the bank within the hour.

@@ -29,24 +29,54 @@ def rows() -> list[dict]:
     return out
 
 
-def find(query: str, kind: str | None = None, market: str | None = None, limit: int = 12) -> list[dict]:
-    words = [w for w in re.split(r"[\s,]+", query.lower()) if w]
-    scored = []
+# Words people use for the same thing. A query word matches when any word of its group is in the record.
+SAME = [g.split("|") for g in (
+    "refund|money back|استرداد|استرجاع|رد الفلوس", "return|returns|مرتجع|ارجاع", "cod|cash on delivery|cash-on-delivery|الدفع عند الاستلام", "chargeback|dispute|نزاع",
+    "supplier|wholesaler|vendor|مورد|موردين|جملة", "cheap|cheaper|cheapest|low price|ارخص|أرخص|رخيص", "shipping|delivery|freight|postage|شحن|توصيل", "customs|duty|duties|tariff|جمارك|جمرك",
+    "vat|sales tax|ضريبة|ضرايب", "payout|held money|reserve|hold|محجوز|محجوزة|تحويلات", "ads|advert|paid traffic|اعلان|إعلان|اعلانات|إعلانات", "free|organic|without money|no money|بدون فلوس|من غير فلوس|ببلاش",
+    "influencer|creator|ugc|مؤثر", "ban|banned|suspended|suspension|restricted|اتقفل|حظر", "fee|fees|commission|عمولة|رسوم", "warehouse|fulfilment|fulfillment|3pl|مخزن", "refuse|refused|rejection|undelivered|رفض",
+    "company|llc|ltd|register|registration|شركة|سجل", "scale|raise budget|grow|زيادة الميزانية", "kill|stop the product", "price|pricing|سعر|تسعير", "product|منتج|منتجات", "money|cash|فلوس|سيولة")]
+
+
+def _groups(query: str) -> list[list[str]]:
+    """The query as groups of equal words; a phrase of a group counts as one word."""
+    q, out = f" {query.lower()} ", []
+    for phrase in sorted((w for g in SAME for w in g if " " in w), key=len, reverse=True):
+        if f" {phrase} " in q:
+            out.append(next(g for g in SAME if phrase in g))
+            q = q.replace(f" {phrase} ", " ")
+    for w in (w for w in re.split(r"[\s,؟?]+", q) if w):
+        bare = w.removeprefix("ال")
+        g = next((g for g in SAME if w in g or bare in g or w.rstrip("s") in g), None)
+        out.append(g if g else [w])
+    return out
+
+
+def find(query: str, kind: str | None = None, market: str | None = None, limit: int = 12, strict: bool = False) -> list[dict]:
+    names = {str(r["id"]) for r in rows() if r["kind"] == "country"}
+    codes = [w for w in query.split() if w in names]          # "wholesaler DE": a country in capitals is a filter
+    if codes and not market and len(query.split()) > 1:
+        market, query = codes[0], " ".join(w for w in query.split() if w != codes[0])
+    words, scored = _groups(query), []
     for r in rows():
         if kind and r["kind"] != kind:
             continue
+        near = 0
         if market:
             m = r.get("market") or r.get("markets") or []
             m = [m] if isinstance(m, str) else m
             if m and not ({x.upper() for x in m} & {market.upper(), "GLOBAL"}):
                 continue
+            near = 15 * (market.upper() in {x.upper() for x in m})
         text = {k: json.dumps(v, ensure_ascii=False, default=str).lower() for k, v in r.items()}
         whole = " ".join(text.values())
-        hits = [w for w in words if w in whole]
+        hits = [g for g in words if any(w in whole for w in g)]
         if len(hits) < max(1, len(words) - (len(words) > 3)):       # with four or more words, one may miss
             continue
-        score = 10 * len(hits) + sum(WEIGHT.get(k, 1) * sum(w in t for w in words) for k, t in text.items())
+        score = near + (100 if str(r.get("id", "")).lower() == query.lower() else 0) + 10 * len(hits) + sum(WEIGHT.get(k, 1) * sum(1.0 if g[0] in t else 0.9 for g in words if any(w in t for w in g)) for k, t in text.items())
         scored.append((score, r))
+    if not scored and len(words) > 1 and not strict:       # nothing holds every word: show what holds most of them
+        return [r for w in ([g for g in words if g != x] for x in reversed(words)) for r in find(" ".join(g[0] for g in w), kind, market, limit, True)][:limit]
     scored.sort(key=lambda x: (-x[0], str(x[1].get("id"))))
     return [r for _, r in scored[:limit]]
 
@@ -57,7 +87,7 @@ def get(ident: str) -> dict | None:
     if rest:        # `find` prints kind:id
         kind = {"fail": "failure"}.get(kind, kind)
         return next((r for r in rows() if r["kind"] == kind and str(r.get("id")) == rest), None)
-    return next((r for r in rows() if r.get("id") == ident), None)
+    return next((r for r in rows() if r.get("id") == ident), None) or next((r for r in rows() if str(r.get("id")).lower() == ident.lower()), None)
 
 
 def country_test(r: dict) -> dict:

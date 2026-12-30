@@ -256,7 +256,7 @@ def c_calibrate(a):
         if a.other_spend:
             ads = {**(ads or {"currency": None, "impressions": 0, "cpm": None, "spend": 0.0})}
             ads["spend"] = round(ads["spend"] + a.other_spend, 2)
-        show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx, a.goods)})
+        show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx, a.goods, a.vat_registered)})
     except (ValueError, KeyError) as exc:
         raise SystemExit(f"calibrate: {exc}") from None
 
@@ -429,7 +429,17 @@ def c_ops(a):
     if a.what == "requests":
         for f in sorted((g.state / "requests").glob("*.json")):
             print(f.stem, f.read_text(encoding="utf-8").replace("\n", " "))
+            if g.public:
+                print(f"  code for the owner's approval page: {g.code_for(f.stem)}")
         return None
+    if a.what == "accept":
+        return print(g.accept(a.arg or ""))
+    if a.what == "restart":
+        if not g.public:
+            raise SystemExit("the owner deletes state/ops/STOP. A code for the phone needs OWNER_PUBLIC_KEY")
+        return print(f"code for the owner's approval page: {g.code_for_restart()}")
+    if a.what == "approve" and g.public:
+        raise SystemExit("approvals come from the owner's phone here: `ops requests` prints the code, `ops accept <answer>` takes the signature")
     if a.what == "approve":
         if not sys.stdin.isatty():
             raise SystemExit("approve is typed by the owner at a terminal, never by an agent")
@@ -442,6 +452,12 @@ def c_ops(a):
             raise SystemExit("not approved")
         g.approve(a.arg)
         return print("approved once")
+    if a.what == "mandate" and g.public:
+        try:
+            kind, per_day, total, days = a.arg.split(",")
+            return print(f"code for the owner's approval page: {g.code_for_mandate(kind, float(per_day), float(total), int(days))}")
+        except (AttributeError, ValueError):
+            raise SystemExit("ops mandate <kind>,<USD a day>,<USD in total>,<days>, for example raise_budget,10,100,7") from None
     if a.what == "mandate":
         if not sys.stdin.isatty():
             raise SystemExit("mandate is typed by the owner at a terminal, never by an agent")
@@ -575,13 +591,14 @@ def main(argv=None) -> int:
     q.add_argument("--counts", help="no export: placed=40,delivered=22,average=850,ads=3200 in store currency")
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
     q.add_argument("--goods", type=float, help="everything per order until the goods are ready to go out, USD: price, freight, duty; for dropshipping from China also the parcel")
+    q.add_argument("--vat-registered", action="store_true", help="Egypt: the ad tax comes back and VAT leaves the price")
     q.add_argument("--tax-on-top", action="store_true", help="tax is added at checkout (US, Canada), not inside the price")
     q = add("study", c_study, "re-run a study into results/")
-    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
+    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic", "robust"])
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "live", "stop", "pause-all", "requests", "approve", "mandate", "resolve", "log", "total"])
+    q.add_argument("what", choices=["rehearse", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, or kind,per_day,total,days")
     q.add_argument("--days", type=int, default=21)

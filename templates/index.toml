@@ -409,11 +409,8 @@ id = "whatsapp.en"
 file = "whatsapp/en.md"
 language = "en"
 market = ["US", "GB", "AE"]
-use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
-placeholders = [
-  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
-  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
-]
+use = "Answer to a price question, order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = ["agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "delivery_from_date", "delivery_to_date", "deposit_amount", "deposit_method", "deposit_reason", "fit_question", "items", "one_line_summary", "order_number", "order_total", "payment_methods", "price", "product_name", "return_window_days", "shipping_cost", "store_name", "tracking_number", "tracking_url"]
 facts = [
   "us.ftc.shipping_rule.delay_consent", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window",
   "whatsapp.utility.ae.2027", "whatsapp.utility.de.2027", "whatsapp.utility.gb.2027", "whatsapp.utility.us.2027",
@@ -428,11 +425,8 @@ id = "whatsapp.ar-eg"
 file = "whatsapp/ar-EG.md"
 language = "ar-EG"
 market = ["EG"]
-use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
-placeholders = [
-  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
-  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
-]
+use = "Answer to a price question, order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = ["agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "delivery_from_date", "delivery_to_date", "deposit_amount", "deposit_method", "deposit_reason", "fit_question", "items", "one_line_summary", "order_number", "order_total", "payment_methods", "price", "product_name", "return_window_days", "shipping_cost", "store_name", "tracking_number", "tracking_url"]
 facts = ["bosta.refused.shipping.liability.eg", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window", "whatsapp.utility.eg.2027"]
 check_before_use = [
   "Buyer opted in to WhatsApp messages from this shop by name", "Template submitted as utility and approved by Meta; no offer added",
@@ -444,11 +438,8 @@ id = "whatsapp.ar-sa"
 file = "whatsapp/ar-SA.md"
 language = "ar-SA"
 market = ["SA", "AE"]
-use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
-placeholders = [
-  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
-  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
-]
+use = "Answer to a price question, order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = ["agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "delivery_from_date", "delivery_to_date", "deposit_amount", "deposit_method", "deposit_reason", "fit_question", "items", "one_line_summary", "order_number", "order_total", "payment_methods", "price", "product_name", "return_window_days", "shipping_cost", "store_name", "tracking_number", "tracking_url"]
 facts = [
   "sa.delivery.late.days", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window", "whatsapp.utility.ae.2027",
   "whatsapp.utility.sa.2027",
@@ -463,11 +454,8 @@ id = "whatsapp.tr"
 file = "whatsapp/tr.md"
 language = "tr"
 market = ["TR"]
-use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
-placeholders = [
-  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
-  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
-]
+use = "Answer to a price question, order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = ["agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "delivery_from_date", "delivery_to_date", "deposit_amount", "deposit_method", "deposit_reason", "fit_question", "items", "one_line_summary", "order_number", "order_total", "payment_methods", "price", "product_name", "return_window_days", "shipping_cost", "store_name", "tracking_number", "tracking_url"]
 facts = ["tr.delivery.max_days", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window", "whatsapp.utility.tr.2027"]
 check_before_use = [
   "Buyer opted in to WhatsApp messages from this shop by name", "Template submitted as utility and approved by Meta; no offer added",
@@ -1280,6 +1268,8 @@ market_name = "Country name in the owner's language"
 
 # From the product record; measured on your own sample
 [placeholder.product]
+one_line_summary = "What it is and one measured fact (size, material, power); no superlatives"
+fit_question = "The one question that decides whether this product fits the asker (size, model, colour), or empty"
 product_name = "Plain name of the object, no superlatives"
 main_use = "What it is used for, 2 to 5 words"
 lead_fact = "One sentence with the most useful measured fact"
@@ -1416,6 +1406,7 @@ first_payment = "amount paid today, with currency"
 hold_start_date = "first day without a payout"
 invoice_period = "period the invoices cover, such as 60 days"
 merchant_id = "your account number at the gateway"
+open_orders_line = "one true sentence: which open customer orders are already paid to this supplier, and which are not"
 new_payment_date = "date you can keep even if held money never comes"
 order_qty = "units in the whole order"
 parcel_count = "number of delivered parcels not yet paid out"
@@ -1576,12 +1567,39 @@ side_effects = "What was spent or changed; 'nothing' only if checked"
 next_step = "One step"
 
 [[template]]
+id = "approvals.de"
+file = "approvals/de.md"
+language = "de"
+market = ["DE", "AT", "CH"]
+use = "Owner approval requests before spending, publishing or paying, plus result messages"
+placeholders = [
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
+  "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
+  "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
+  "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
+  "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
+  "tool_name", "total_amount", "transfer_fee", "yearly_cost",
+]
+facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
+check_before_use = [
+  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "Expired or changed request is never executed",
+  "Lines that say claims were checked or consents are stored are true, or the request is not sent",
+]
+
+# Placeholder meanings, grouped by where the value comes from. Money always carries its currency, measures their unit.
+
+# Set once per shop
+[[template]]
 id = "cash.en"
 file = "cash/en.md"
 language = "en"
 market = ["global"]
 use = "Money tight or held: split a supplier payment, ask for terms, answer a gateway hold, chase courier cash"
-placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delay_reason", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "open_orders_line", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
 facts = ["shopify.payments.terms.info_hold"]
 check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
 
@@ -1591,7 +1609,7 @@ file = "cash/ar-SA.md"
 language = "ar-SA"
 market = ["SA", "AE", "KW", "QA", "BH", "OM"]
 use = "Same messages in Gulf Arabic"
-placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delay_reason", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "open_orders_line", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
 facts = ["shopify.payments.terms.info_hold"]
 check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
 
@@ -1601,7 +1619,7 @@ file = "cash/ar-EG.md"
 language = "ar-EG"
 market = ["EG"]
 use = "Same messages in Egyptian Arabic"
-placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delay_reason", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "open_orders_line", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
 facts = ["shopify.payments.terms.info_hold"]
 check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
 

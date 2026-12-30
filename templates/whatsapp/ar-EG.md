@@ -4,7 +4,16 @@
 cod_confirm فورا بعد الأوردر، cod_reminder بعد 3 ساعات، cod_call_script بعد 20 ساعة (tactic.cod.confirm-before-ship). failed_attempt خلال ساعتين لـ 4 (tactic.cod.rescue-first-failed-attempt).
 البضاعة المرفوضة شحنها على التاجر [F:bosta.refused.shipping.liability.eg]: ما تطلبش الشحن من العميل إلا لو السياسة كاتبة كده قبل الشراء.
 الصياغة محايدة، ما تخمنش العميل راجل ولا ست من الاسم.
+تطبيق WhatsApp Business العادي مالوش أزرار: بدل سطر Buttons يتكتب "الرد برقم يكفي: 1 تأكيد الأوردر، 2 تعديل، 3 إلغاء"، بنفس ترتيب الأزرار. رقم من غير كلام = الاختيار ده، وأي رد تاني يقراه بني آدم. الأزرار نفسها محتاجة WhatsApp Business Platform (API).
+price_reply رد على اللي سأل "بكام؟": السعر في أول سطر، ومن غير "تعالى خاص".
 -->
+## price_reply
+أهلا 👋 {{product_name}} بـ {{price}}، والشحن {{shipping_cost}}.
+{{one_line_summary}}
+التوصيل من {{delivery_from_date}} لـ {{delivery_to_date}}. الدفع: {{payment_methods}}. الاسترجاع خلال {{return_window_days}} يوم من الاستلام.
+{{fit_question}}
+الأوردر محتاج: الاسم، والعنوان بالتفصيل، ورقم موبايل.
+
 ## cod_confirm
 أهلا {{customer_name}} 👋
 معاك {{store_name}}. وصلنا أوردر رقم {{order_number}}:

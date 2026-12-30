@@ -9,7 +9,7 @@ Hello {{contact_name}}, we want {{order_qty}} pieces of {{product_name}} in two 
 Hello {{contact_name}}, we have paid every order on time since {{first_order_date}}. From this order on we ask for {{credit_days}} days to pay on half of the amount. If that is not possible, what volume or history would you need to see?
 
 ## supplier_late_payment
-Hello {{contact_name}}, our payment of {{amount_due}} will arrive on {{new_payment_date}}, not on {{due_date}}: our card processor is holding payouts. We are telling you today so you can plan. Your open orders for our customers are paid and not affected.
+Hello {{contact_name}}, our payment of {{amount_due}} will arrive on {{new_payment_date}}, not on {{due_date}}: {{delay_reason}}. We are telling you today so you can plan. {{open_orders_line}}
 
 ## gateway_hold_reply
 Merchant account {{merchant_id}}. Payouts have been on hold since {{hold_start_date}}. Attached in one file: company registration, identity of the owner, supplier invoices for the last {{invoice_period}}, refund policy, and tracking numbers for all open orders. Please answer in writing: 1) the reason for the hold, 2) the amount held, 3) the release date, 4) any document still missing.
