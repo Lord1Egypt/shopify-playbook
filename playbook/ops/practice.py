@@ -1,0 +1,359 @@
+"""A made-up store behind the real clients: the same commands, the same files, answers shaped like the platforms' documented ones, nothing leaves this machine.
+
+  python3 -m playbook ops practice new        # state/practice/: store, ads on Meta, TikTok and Google, products.toml, env, one key for a made-up owner
+  export PRACTICE=1                           # every `ops` command now works on the made-up store and its own clock
+  python3 -m playbook ops live read|dry|write
+  python3 -m playbook ops requests            # then `ops practice sign <pbq1 code>` plays the owner's phone, `ops accept <answer>` takes it
+  python3 -m playbook ops practice next [n]   # n selling days pass
+  python3 -m playbook ops practice hit <what> # one of TROUBLE below, without telling what the loop should notice
+  python3 -m playbook ops practice mend       # tokens and money flows work again
+  python3 -m playbook ops practice hand <ad>  # what a person does in the platform's own app: pause, or a budget: hand 170001=1.4
+  python3 -m playbook ops practice truth      # the hidden cost per order and what the right decisions would have been
+The buyers are invented: this trains the operation, it says nothing about how a real product sells.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import math
+import random
+import re
+import subprocess
+import time
+import urllib.parse
+from pathlib import Path
+
+from . import ed25519
+from .guard import b64, unb64
+
+UTC = dt.timezone.utc
+PRICE, LANDED, BREAKEVEN, MEDIAN, SIGMA = 49.0, 16.0, 17.0, 24.0, 0.875
+EUR = 1.17
+TROUBLE = {
+    "meta_token": "Meta refuses the token", "tiktok_token": "TikTok refuses the token", "google_token": "Google refuses the key", "shopify_token": "Shopify refuses the app",
+    "runaway": "one budget grew tenfold outside the loop", "wrong_price": "the best product sells for a tenth", "stockout": "the best product has one unit left",
+    "refunds": "half of the last buyers of the best product got their money back", "disputes": "bank disputes pile up", "payout_late": "the processor pays nothing for a week",
+    "untagged": "somebody started an ad set nobody linked to a product", "bad_day": "no orders for a day while ads run",
+}
+
+
+def sign(seed: bytes, message: bytes) -> bytes:
+    """Ed25519 for the made-up owner. Never for a real one: that key lives on a phone."""
+    h = hashlib.sha512(seed).digest()
+    a = int.from_bytes(h[:32], "little") & ((1 << 254) - 8) | (1 << 254)
+    pub = _pack(ed25519._mul(a, ed25519.BASE))
+    r = int.from_bytes(hashlib.sha512(h[32:] + message).digest(), "little") % ed25519.L
+    big_r = _pack(ed25519._mul(r, ed25519.BASE))
+    k = int.from_bytes(hashlib.sha512(big_r + pub + message).digest(), "little") % ed25519.L
+    return big_r + ((r + k * a) % ed25519.L).to_bytes(32, "little")
+
+
+def public(seed: bytes) -> bytes:
+    h = hashlib.sha512(seed).digest()
+    return _pack(ed25519._mul(int.from_bytes(h[:32], "little") & ((1 << 254) - 8) | (1 << 254), ed25519.BASE))
+
+
+def _pack(p) -> bytes:
+    z = pow(p[2], ed25519.P - 2, ed25519.P)
+    x, y = p[0] * z % ed25519.P, p[1] * z % ed25519.P
+    return (y | (x & 1) << 255).to_bytes(32, "little")
+
+
+class Practice:
+    def __init__(self, folder: Path):
+        self.dir, self.file = folder, folder / "world.json"
+        self.w = json.loads(self.file.read_text(encoding="utf-8")) if self.file.exists() else None
+
+    # --- life of the store
+
+    def new(self, seed: int = 1, start: str = "2027-01-11") -> None:
+        rng = random.Random(seed)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        pids = [str(8000000000 + i) for i in range(1, 6)]
+        self.w = {"seed": seed, "start": start, "day": 0, "real": time.time(), "n": 0, "broken": [], "bad_day": False,
+                  "cpa": {p: MEDIAN * math.exp(rng.gauss(0, SIGMA)) for p in pids},
+                  "products": {p: {"title": f"Practice product {i}", "price": PRICE, "stock": 150, "status": "ACTIVE"} for i, p in enumerate(pids, 1)},
+                  # Meta three products, TikTok one, Google one; budgets in USD a day
+                  "ads": {**{f"12000{i}": {"on": "meta", "product": pids[i], "budget": 2.0, "active": True, "name": f"Test {i + 1} [pb:{pids[i]}]"} for i in range(3)},
+                          "170001": {"on": "tiktok", "product": pids[3], "budget": 2.0, "active": True, "name": f"Test 4 [pb:{pids[3]}]"},
+                          "190001": {"on": "google", "product": pids[4], "budget": 2.0, "active": True, "name": f"Test 5 [pb:{pids[4]}]"}},
+                  "spend": [], "orders": [], "disputes": [], "payouts": []}
+        seed_bytes = hashlib.sha256(f"practice owner {seed}".encode()).digest()
+        (self.dir / "practice_owner.key").write_text(b64(seed_bytes), encoding="utf-8")
+        pem = subprocess.run(["openssl", "genrsa", "2048"], capture_output=True, text=True, check=True).stdout
+        key = {"client_email": "practice@example.invalid", "token_uri": "https://oauth2.googleapis.com/token", "private_key": pem}
+        (self.dir / "google_key.json").write_text(json.dumps(key), encoding="utf-8")
+        (self.dir / "env").write_text("\n".join((
+            "SHOPIFY_SHOP=practice.myshopify.com", "SHOPIFY_CLIENT_ID=practice", "SHOPIFY_CLIENT_SECRET=practice", f"STORE_STARTED_AT={start}",
+            "META_AD_ACCOUNT_ID=act_100", "META_SYSTEM_USER_TOKEN=practice", "OTHER_ADS=tiktok,google", "TIKTOK_ADVERTISER_ID=7000", "TIKTOK_ACCESS_TOKEN=practice",
+            "GOOGLE_ADS_CUSTOMER_ID=1234567890", f"GOOGLE_ADS_KEY_FILE={self.dir / 'google_key.json'}", f"GOOGLE_TO_USD={EUR}", "OWNER_LANG=ar-EG",
+            f"OWNER_PUBLIC_KEY={b64(public(seed_bytes))}", "PLATFORM_LIMITS_SET=yes")) + "\n", encoding="utf-8")
+        (self.dir / "products.toml").write_text("# Break-even and median as `unit` would print them for these made-up goods\n" + "\n".join(
+            f"[product.{p}]\nlanded_cost = {LANDED}\nbreakeven_cpa = {BREAKEVEN}\nmedian_cpa = {MEDIAN}\napproved_price = {PRICE}\n" for p in pids), encoding="utf-8")
+        (self.dir / "processed.txt").write_text("", encoding="utf-8")
+        self.save()
+
+    def save(self) -> None:
+        self.file.write_text(json.dumps(self.w), encoding="utf-8")
+
+    def clock(self) -> dt.datetime:
+        """Evening of the made-up day; it runs with the real one for at most two hours, so one day holds a day's work."""
+        return dt.datetime.fromisoformat(self.w["start"]).replace(hour=19, tzinfo=UTC) + dt.timedelta(days=self.w["day"], seconds=min(max(time.time() - self.w["real"], 0), 7200))
+
+    def next(self, days: int = 1) -> None:
+        w = self.w
+        for _ in range(days):
+            w["day"] += 1
+            rng = random.Random(w["seed"] * 1000 + w["day"])
+            day = (dt.date.fromisoformat(w["start"]) + dt.timedelta(days=w["day"])).isoformat()
+            for i, a in w["ads"].items():
+                if not a["active"]:
+                    continue
+                x = a["budget"] * rng.uniform(0.85, 1.15)
+                w["spend"].append([day, i, round(x, 2)])
+                p = w["products"].get(a["product"])
+                if p is None or p["status"] != "ACTIVE" or w["bad_day"]:
+                    continue
+                cheap = 0.35 if p["price"] < PRICE / 2 else 1
+                lam, got, q = x / (w["cpa"][a["product"]] * cheap), 0, rng.random()
+                term = total = math.exp(-lam)
+                while q > total and got < p["stock"]:
+                    got += 1
+                    term *= lam / got
+                    total += term
+                for _ in range(min(got, p["stock"])):
+                    w["n"] += 1
+                    p["stock"] -= 1
+                    w["orders"].append({"id": str(5000000000 + w["n"]), "day": day, "product": a["product"], "total": p["price"], "refunded": 0.0, "changed": day})
+            for o in w["orders"]:       # ordinary returns, inside the plan
+                if o["refunded"] == 0 and o["day"] == (dt.date.fromisoformat(day) - dt.timedelta(days=9)).isoformat() and rng.random() < 0.04:
+                    o["refunded"], o["changed"] = o["total"], day
+            w["bad_day"] = False
+        w["real"] = time.time()
+        self.save()
+
+    def hit(self, what: str) -> None:
+        if what not in TROUBLE:
+            raise SystemExit(f"ops practice hit <{' | '.join(TROUBLE)}>")
+        w, day = self.w, self.clock().date()
+        sold = lambda p: sum(o["product"] == p for o in w["orders"])        # noqa: E731
+        best = max(w["products"], key=sold)
+        if what.endswith("_token"):
+            w["broken"] = sorted({*w["broken"], what.removesuffix("_token")})
+        elif what == "runaway":
+            a = next((a for a in w["ads"].values() if a["active"]), None)
+            if a is None:
+                raise SystemExit("no ad is running: nothing to run away")
+            a["budget"] *= 10
+        elif what == "wrong_price":
+            w["products"][best]["price"] = PRICE / 10
+        elif what == "stockout":
+            w["products"][best]["stock"] = 1
+        elif what == "refunds":
+            for o in [o for o in w["orders"] if o["product"] == best][-20::2]:
+                o["refunded"], o["changed"] = o["total"], day.isoformat()
+        elif what == "disputes":
+            w["disputes"] += [{"id": 900 + i, "at": (day - dt.timedelta(days=i % 5)).isoformat()} for i in range(12)]
+        elif what == "payout_late":
+            w["payouts"] += [{"id": 700 + i, "at": (day - dt.timedelta(days=9 - i)).isoformat()} for i in range(2)]
+        elif what == "untagged":
+            w["ads"][f"13000{len(w['ads'])}"] = {"on": "meta", "product": None, "budget": 3.0, "active": True, "name": "New idea"}
+        elif what == "bad_day":
+            w["bad_day"] = True
+        self.save()
+
+    def hand(self, what: str) -> str:
+        """A step in the platform's own app: `170001` pauses, `170001=1.4` sets the budget a day."""
+        i, _, budget = what.partition("=")
+        a = self.w["ads"].get(i)
+        if a is None:
+            raise SystemExit(f"no ad {i}: " + ", ".join(f"{k} ({x['on']}, product {x['product']}, {x['budget']:.2f} a day, {'on' if x['active'] else 'off'})" for k, x in self.w["ads"].items()))
+        if budget:
+            a["budget"] = float(budget)
+        else:
+            a["active"] = False
+        self.save()
+        return f"{i} on {a['on']}: {a['budget']:.2f} USD a day, {'on' if a['active'] else 'off'}"
+
+    def mend(self) -> None:
+        self.w["broken"], self.w["payouts"], self.w["disputes"] = [], [], []
+        self.save()
+
+    def ship(self) -> int:
+        """Every open order handed to the supplier, written down as the runbook asks."""
+        f = self.dir / "processed.txt"
+        have = set(f.read_text(encoding="utf-8").split())
+        new = [o["id"] for o in self.w["orders"] if o["id"] not in have]
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.writelines(x + "\n" for x in new)
+        return len(new)
+
+    def owner_signs(self, code: str) -> str:
+        """What the page on the phone does, with the made-up owner's key and the made-up clock."""
+        code = "".join(code.split())
+        if not code.startswith("pbq1."):
+            raise SystemExit("give the code that `ops requests`, `ops mandate` or `ops restart` printed: it starts with pbq1.")
+        d = json.loads(unb64(code[5:]))
+        now = self.clock()
+        until = now + dt.timedelta(days=d["days"] if d["type"] == "mandate" else 1)
+        text = f"pba1.{code[5:]}." + b64(json.dumps({"nonce": b64(random.randbytes(12)), "from": now.isoformat(), "until": until.isoformat()}).encode())
+        return text + "." + b64(sign(unb64((self.dir / "practice_owner.key").read_text(encoding="utf-8")), text.encode()))
+
+    def truth(self) -> dict:
+        w, out = self.w, []
+        for p, x in w["products"].items():
+            ads = [i for i, a in w["ads"].items() if a["product"] == p]
+            spent = sum(s for _, i, s in w["spend"] if i in ads)
+            n = sum(o["product"] == p for o in w["orders"])
+            out.append({"product": p, "true_cost_per_order": round(w["cpa"][p], 2), "breakeven": BREAKEVEN, "should_run": w["cpa"][p] < BREAKEVEN, "ad_runs": any(w["ads"][i]["active"] for i in ads),
+                        "spent": round(spent, 2), "orders": n, "result": round(n * BREAKEVEN - spent, 2)})
+        spent = sum(s for *_, s in w["spend"])
+        return {"day": w["day"], "products": out, "spent": round(spent, 2), "result_before_refunds": round(len(w["orders"]) * BREAKEVEN - spent, 2), "broken_now": w["broken"]}
+
+    # --- the platforms' side of the wire
+
+    def http(self, method: str, url: str, headers: dict, body: bytes | None, timeout: float = 30):
+        u = urllib.parse.urlsplit(url)
+        side = {"practice.myshopify.com": self._shopify, "graph.facebook.com": self._meta, "business-api.tiktok.com": self._tiktok,
+                "oauth2.googleapis.com": self._google_token, "googleads.googleapis.com": self._google}.get(u.netloc)
+        if side is None:
+            raise RuntimeError(f"practice mode never opens {u.netloc}")
+        status, d = side(method, u, headers, body or b"")
+        return status, {}, json.dumps(d).encode()
+
+    def _spent(self, on: str, since: str, until: str) -> dict[tuple[str, str], float]:
+        out = {}
+        for day, i, x in self.w["spend"]:
+            if self.w["ads"][i]["on"] == on and since <= day <= until:
+                out[day, i] = out.get((day, i), 0) + x
+        return out
+
+    def _shopify(self, method, u, headers, body):
+        if "shopify" in self.w["broken"]:
+            return 400, {"error": "app_not_installed"}
+        if u.path.endswith("access_token"):
+            return 200, {"access_token": "practice", "expires_in": 86399, "scope": "read_products,write_products,read_orders,read_all_orders,read_shopify_payments_disputes,read_shopify_payments_payouts"}
+        d = json.loads(body)
+        q, v = d["query"], d["variables"]
+        money = lambda x: {"shopMoney": {"amount": f"{x:.2f}", "currencyCode": "USD"}}        # noqa: E731
+        w = self.w
+        if "productUpdate(" in q:
+            pid = v["product"]["id"].rsplit("/", 1)[1]
+            w["products"][pid]["status"] = v["product"]["status"]
+            self.save()
+            return 200, {"data": {"productUpdate": {"product": {"id": v["product"]["id"], "status": v["product"]["status"]}, "userErrors": []}}}
+        if "productVariantsBulkUpdate(" in q:
+            pid = v["productId"].rsplit("/", 1)[1]
+            w["products"][pid]["price"] = float(v["variants"][0]["price"])
+            self.save()
+            return 200, {"data": {"productVariantsBulkUpdate": {"productVariants": v["variants"], "userErrors": []}}}
+        if "orders(first" in q:
+            since = re.search(r">='([\d-]+)", v["q"])[1]
+            nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "updatedAt": o["changed"] + "T12:00:00Z", "cancelledAt": None, "test": False,
+                      "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "displayFulfillmentStatus": "UNFULFILLED", "currentTotalPriceSet": money(o["total"] - o["refunded"]),
+                      "originalTotalPriceSet": money(o["total"]), "totalRefundedSet": money(o["refunded"]),
+                      "lineItems": {"pageInfo": {"hasNextPage": False}, "nodes": [{"quantity": 1, "product": {"id": f"gid://shopify/Product/{o['product']}"},
+                                                                                "variant": {"id": f"gid://shopify/ProductVariant/{o['product']}1", "product": {"id": f"gid://shopify/Product/{o['product']}"}}}]}}
+                     for o in w["orders"] if o["changed"] >= since]
+            at = int(v.get("after") or 0)
+            return 200, {"data": {"orders": {"pageInfo": {"hasNextPage": at + 100 < len(nodes), "endCursor": str(at + 100)}, "nodes": nodes[at:at + 100]}}}
+        if "disputes(" in q:
+            return 200, {"data": {"shopifyPaymentsAccount": {"disputes": {"edges": [{"node": {"id": f"gid://shopify/ShopifyPaymentsDispute/{x['id']}", "status": "NEEDS_RESPONSE", "type": "CHARGEBACK",
+                                                                                              "initiatedAt": x["at"] + "T00:00:00Z", "evidenceDueBy": None, "amount": money(PRICE)["shopMoney"]}} for x in w["disputes"]]}}}}
+        if "payouts(" in q:
+            return 200, {"data": {"shopifyPaymentsAccount": {"payouts": {"nodes": [{"id": f"gid://shopify/ShopifyPaymentsPayout/{x['id']}", "issuedAt": x["at"] + "T00:00:00Z", "status": "SCHEDULED",
+                                                                                    "transactionType": "DEPOSIT", "net": money(300)["shopMoney"]} for x in w["payouts"]]}}}}
+        if "product(id" in q:
+            pid = v["id"].rsplit("/", 1)[1]
+            p = w["products"].get(pid)
+            return 200, {"data": {"product": p and {"id": v["id"], "title": p["title"], "status": p["status"], "variants": {"pageInfo": {"hasNextPage": False}, "nodes": [
+                {"id": f"gid://shopify/ProductVariant/{pid}1", "price": f"{p['price']:.2f}", "inventoryQuantity": p["stock"], "inventoryItem": {"tracked": True, "unitCost": {"amount": str(LANDED)}}}]}}}}
+        return 200, {"data": {"shop": {"name": "Practice", "myshopifyDomain": u.netloc, "currencyCode": "USD", "ianaTimezone": "UTC", "timezoneOffsetMinutes": 0,
+                                       "plan": {"publicDisplayName": "Basic", "shopifyPlus": False, "partnerDevelopment": False}}}}
+
+    def _meta(self, method, u, headers, body):
+        if "meta" in self.w["broken"]:
+            return 400, {"error": {"message": "Error validating access token: Session has expired", "type": "OAuthException", "code": 190, "error_subcode": 463}}
+        node = u.path.split("/", 2)[2]
+        q = {k: v[0] for k, v in urllib.parse.parse_qs((body.decode() if method == "POST" else u.query)).items()}
+        ads = {i: a for i, a in self.w["ads"].items() if a["on"] == "meta"}
+        show = lambda i: {"id": i, "name": ads[i]["name"], "status": "ACTIVE" if ads[i]["active"] else "PAUSED", "effective_status": "ACTIVE" if ads[i]["active"] else "PAUSED",       # noqa: E731
+                          "daily_budget": str(round(ads[i]["budget"] * 100)), "campaign_id": "c" + i}
+        if node.endswith("/adsets"):
+            return 200, {"data": [show(i) for i in ads]}
+        if node.endswith("/insights"):
+            today = self.clock().date()
+            t = today.isoformat()
+            if "time_range" in q:
+                r = json.loads(q["time_range"])
+                a, b = r["since"], r["until"]
+            else:
+                y = (today - dt.timedelta(days=1)).isoformat()
+                a, b = {"today": (t, t), "yesterday": (y, y), "this_month": (t[:8] + "01", t), "last_7d": ((today - dt.timedelta(days=7)).isoformat(), y), "maximum": ("2000-01-01", t)}[q["date_preset"]]
+            total = {}
+            for (_, i), x in self._spent("meta", a, b).items():
+                total[i] = total.get(i, 0) + x
+            return 200, {"data": [{"adset_id": i, "spend": f"{x:.2f}", "impressions": str(round(x * 90)), "clicks": str(round(x * 1.4)), "date_start": a, "date_stop": b} for i, x in total.items()]}
+        if node.startswith("act_"):
+            return 200, {"id": node, "currency": "USD", "min_daily_budget": 100, "account_status": 1, "spend_cap": "30000", "amount_spent": "0", "timezone_name": "UTC"}
+        i = node.removeprefix("c")
+        if i not in ads:
+            return 400, {"error": {"message": "Unsupported request: object does not exist", "type": "GraphMethodException", "code": 100}}
+        if method == "POST":
+            if "status" in q:
+                ads[i]["active"] = q["status"] == "ACTIVE"
+            if "daily_budget" in q:
+                ads[i]["budget"] = int(q["daily_budget"]) / 100
+            self.save()
+            return 200, {"success": True}
+        return 200, show(i)
+
+    def _tiktok(self, method, u, headers, body):
+        if "tiktok" in self.w["broken"]:
+            return 200, {"code": 40105, "message": "Access token is incorrect or has been revoked.", "request_id": "practice", "data": {}}
+        ok = lambda d: (200, {"code": 0, "message": "OK", "request_id": "practice", "data": d})        # noqa: E731
+        ads = {i: a for i, a in self.w["ads"].items() if a["on"] == "tiktok"}
+        page = {"page": 1, "page_size": 200, "total_number": len(ads), "total_page": 1}
+        if "advertiser/info" in u.path:
+            return ok({"list": [{"advertiser_id": "7000", "currency": "USD", "timezone": "Etc/GMT", "status": "STATUS_ENABLE"}]})
+        if "report/" in u.path:
+            q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+            return ok({"page_info": page, "list": [{"dimensions": {"adgroup_id": i, "stat_time_day": d + " 00:00:00"}, "metrics": {"spend": f"{x:.2f}", "adgroup_name": ads[i]["name"]}}
+                                                   for (d, i), x in self._spent("tiktok", q["start_date"], q["end_date"]).items()]})
+        if "status/update" in u.path:
+            d = json.loads(body)
+            for i in d["adgroup_ids"]:       # an unknown id is a crash here on purpose
+                ads[i]["active"] = d["operation_status"] == "ENABLE"
+            self.save()
+            return ok({"adgroup_ids": d["adgroup_ids"]})
+        return ok({"page_info": page, "list": [{"adgroup_id": i, "adgroup_name": a["name"], "operation_status": "ENABLE" if a["active"] else "DISABLE", "campaign_automation_type": "MANUAL"} for i, a in ads.items()]})
+
+    def _google_token(self, method, u, headers, body):
+        if "google" in self.w["broken"]:
+            return 400, {"error": "invalid_grant", "error_description": "Invalid JWT Signature."}
+        return 200, {"access_token": "practice", "expires_in": 3599, "token_type": "Bearer"}
+
+    def _google(self, method, u, headers, body):
+        if "google" in self.w["broken"]:
+            return 401, {"error": {"code": 401, "message": "Request had invalid authentication credentials.", "status": "UNAUTHENTICATED"}}
+        d = json.loads(body)
+        ads = {i: a for i, a in self.w["ads"].items() if a["on"] == "google"}
+        name = lambda i: f"customers/1234567890/campaigns/{i}"      # noqa: E731
+        if u.path.endswith("campaigns:mutate"):
+            for op in d["operations"]:
+                ads[op["update"]["resourceName"].rsplit("/", 1)[1]]["active"] = op["update"]["status"] == "ENABLED"
+            self.save()
+            return 200, {"results": [{"resourceName": op["update"]["resourceName"]} for op in d["operations"]]}
+        q = d["query"]
+        if "FROM customer" in q:
+            rows = [{"customer": {"resourceName": "customers/1234567890", "id": "1234567890", "currencyCode": "EUR", "timeZone": "UTC", "status": "ENABLED"}}]
+        elif "segments.date" in q:
+            a, b = re.search(r"BETWEEN '([\d-]+)' AND '([\d-]+)'", q).groups()
+            rows = [] if "shopping_performance_view" in q else [
+                {"segments": {"date": day}, "campaign": {"resourceName": name(i), "id": i, "name": ads[i]["name"]}, "metrics": {"costMicros": str(round(x / EUR * 1e6)), "clicks": "3", "conversions": 0}}
+                for (day, i), x in self._spent("google", a, b).items()]
+        else:
+            rows = [{"campaign": {"resourceName": name(i), "id": i, "name": a["name"], "status": "ENABLED" if a["active"] else "PAUSED"}} for i, a in ads.items()]
+        return 200, [{"results": rows, "requestId": "practice"}]

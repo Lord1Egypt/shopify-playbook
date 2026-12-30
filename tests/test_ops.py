@@ -592,7 +592,7 @@ class LiveTest(unittest.TestCase):
         row = lambda name, x: {"dimensions": {"adgroup_id": "9", "stat_time_day": f"{day} 00:00:00"}, "metrics": {"spend": str(x), "adgroup_name": name}}
         ok = lambda rows, pages=1: (200, {}, {"code": 0, "data": {"list": rows, "page_info": {"total_page": pages}}})
         on = lambda *ids: ok([{"adgroup_id": i, "operation_status": "ENABLE"} for i in ids])
-        t = Scripted(ok([{"currency": "EUR", "timezone": "Africa/Cairo"}]), ok([row("mat [pb:77]", 60)], 2), ok([row("no tag", 15)]))
+        t = Scripted(ok([{"currency": "EUR", "timezone": "Africa/Cairo"}]), ok([row("mat [pb:77]", 60)], 2), ok([row("no tag", 15)]), on())
         start = (day - dt.timedelta(days=10)).isoformat()
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), start, platforms=[(TikTok("1", "k", t), 0.5)]).read()
         self.assertEqual((s.spend_yesterday, s.problems, s.ads[0].orders_recent), (4 + 37.5, [], round(2 * 20 / 57.5)))
@@ -604,6 +604,43 @@ class LiveTest(unittest.TestCase):
             TikTok("1", "k", Scripted(on("1"), (200, {}, {"code": 0, "data": {}}), on("1"))).pause_all()
         with self.assertRaisesRegex(TikTokError, "40001"):
             TikTok("1", "k", Scripted((200, {}, {"code": 40001, "message": "bad token"}))).running()
+
+    def test_one_tagged_ad_elsewhere_is_paused_by_the_api(self):
+        """A losing product on TikTok: its own ad group goes off, the one of another product keeps running, no person needed."""
+        class Client:
+            name, rows = "TikTok", {"1": "mat [pb:77]", "2": "other [pb:88]"}
+
+            def daily(self, since, until):
+                return [(until - dt.timedelta(days=d), "mat [pb:77]", 25.0) for d in (1, 2, 3)]
+
+            def running(self):
+                return [{"adgroup_id": i, "adgroup_name": n} for i, n in self.rows.items()]
+
+            def pause(self, rows):
+                for r in rows:
+                    self.rows.pop(r["adgroup_id"])
+        c = Client()
+        shop = FakeShop()
+        shop.orders_since = lambda iso: []
+        w = LiveWorld(shop, NoMeta(), self.eco, set(), "2026-01-01", all_orders_scope=True, platforms=[(c, 1.0)])
+        policy = {**POLICY, "caps_usd": {**POLICY["caps_usd"], "ads_per_day": 100, "ads_per_month": 9999, "total_loss_limit": 9999, "month_loss_limit": 9999}}
+        with tempfile.TemporaryDirectory() as tmp:
+            rep = loop.run(w, Guard(Path(tmp), key=b"x", policy=policy), {}, dry_run=False)
+        self.assertEqual((list(c.rows), rep.by_hand, rep.running), (["2"], [], 0))
+        self.assertIn("pause_ad ad:other:tiktok:77", rep.done[0])
+
+    def test_a_few_disputes_on_few_orders_are_said(self):
+        g = Guard(Path(tempfile.mkdtemp()), key=b"x", policy=POLICY)
+        w = fake.FakeWorld()
+        g.clock, read = w.clock, w.read
+        w.advance()
+
+        def seen():
+            s = read()
+            s.disputes_30d, s.prepaid_orders_30d = 4, 40
+            return s
+        w.read = seen
+        self.assertIn("4 disputes on 40", " ".join(loop.run(w, g, {}, dry_run=True).trips))
 
     def test_stores_together_have_one_limit(self):
         from playbook.ops import total

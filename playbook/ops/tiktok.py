@@ -86,11 +86,14 @@ class TikTok:
         return out
 
     def running(self) -> list[dict]:
-        return [r for r in self.pages("adgroup/get/", {"fields": ["adgroup_id", "operation_status", "campaign_automation_type"]}) if r.get("operation_status") == "ENABLE"]
+        return [r for r in self.pages("adgroup/get/", {"fields": ["adgroup_id", "adgroup_name", "operation_status", "campaign_automation_type"]}) if r.get("operation_status") == "ENABLE"]
 
     def pause_all(self) -> int:
-        """Pauses every ad group that is on and reads back. A refused batch is tried id by id, and never keeps the next batch running."""
-        first, bad = self.running(), []
+        return self.pause(self.running())
+
+    def pause(self, first: list[dict]) -> int:
+        """Pauses these rows of `running` and reads back. A refused batch is tried id by id, and never keeps the next batch running."""
+        bad, mine = [], {r["adgroup_id"] for r in first}
         smart = [r["adgroup_id"] for r in first if "SMART_PLUS" in str(r.get("campaign_automation_type") or "")]
         plain = [r["adgroup_id"] for r in first if r["adgroup_id"] not in smart]
 
@@ -108,6 +111,6 @@ class TikTok:
                             off(path, [one], **extra)
                         except TikTokError as exc:
                             bad.append(f"{one}: {exc!s:.100}")
-        if first and (left := self.running()):
+        if first and (left := [r for r in self.running() if r["adgroup_id"] in mine]):
             raise TikTokError(f"{len(left)} ad groups are still on {[r['adgroup_id'] for r in left][:5]}: {bad[:3]}")
         return len(first)

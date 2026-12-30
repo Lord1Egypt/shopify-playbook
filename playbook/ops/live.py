@@ -26,7 +26,8 @@ Limits, all on purpose loud rather than silent:
 - `costs` (state/costs.csv) holds what break-even does not know: samples, apps, wages, content, stock written off. Goods sold, delivery and the
   planned share of refused parcels are inside breakeven_cpa already: writing them there too counts them twice.
 - ads on other platforms come by API (TikTok, Google) or from state/other_ads.csv. They count in caps, result and cost per order, and each platform and
-  product is judged like an ad set, but single campaigns there are paused by hand: the report says which. When everything stops, the API pauses them all.
+  product is judged like an ad set. TikTok ad groups and Google campaigns whose name carries [pb:PRODUCT_ID] are paused by the API; a Shopping campaign
+  with many products, a platform from the file and every budget change there are a person's: the report says which. When everything stops, the API pauses all.
 - STORE_STARTED_AT is the day this loop starts to count, for orders and for ad spend alike. An older store starts it at go-live: orders and spend
   from before that day are left out of every result, so for the first days few ads can be judged. Only the month's ad cap counts from the 1st.
 - "today", "this month" and an order's day follow the ad account's time zone, as its spend does.
@@ -248,6 +249,14 @@ class LiveWorld:
             ads.append(Ad(i, pid, active, self._usd(s.get("daily_budget") or 0), spend["today"].get(i, 0), spend["yesterday"].get(i, 0),
                           spend["last_7d"].get(i, 0), round(unclaimed(pid, 7) * share("last_7d")), spend["maximum"].get(i, 0), round(unclaimed(pid) * share("maximum")),
                           budget_known=bool(s.get("daily_budget"))))
+        self.tagged = {}
+        for client, _ in self.platforms:        # what can be paused there one by one: the name carries the product
+            try:
+                for r in client.running():
+                    if m := TAG.search(r.get("adgroup_name") or r.get("name") or ""):
+                        self.tagged.setdefault(f"other:{client.name.lower()}:{m[1]}", (client, []))[1].append(r)
+            except Exception as exc:
+                problems.append(f"{client.name} does not list what is running there ({exc!r:.120}): single ads there are paused by hand today")
         for platform, pid in sorted({(r[3], r[1]) for r in others if (today - r[0]).days < 7}):
             mine = [r for r in others if (r[3], r[1]) == (platform, pid)]
             spent = lambda days, mine=mine: sum(r[2] for r in mine if days is None or (today - r[0]).days < days)        # noqa: E731
@@ -261,7 +270,7 @@ class LiveWorld:
             last = max(sum(r[2] for r in mine if (today - r[0]).days == k) for k in (0, 1))
             known = pid if pid in self.eco else ""
             ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, last > 0, last, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
-                          spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, by_hand=True))
+                          spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, by_hand=f"other:{platform}:{pid}" not in self.tagged))
 
         products = []
         for pid, e in self.eco.items():
@@ -308,6 +317,11 @@ class LiveWorld:
         return out
 
     def pause_ad(self, ad_id):
+        if ad_id in self.tagged:
+            client, rows = self.tagged[ad_id]
+            client.pause(rows)      # reads back by itself and raises when something is left
+            del self.tagged[ad_id]
+            return
         self.meta.set_status(ad_id, "PAUSED")
 
     def set_budget(self, ad_id, usd):
@@ -324,6 +338,8 @@ class LiveWorld:
         return pause_reachable(self.meta, *(c for c, _ in self.platforms))
 
     def ad_state(self, ad_id):
+        if ad_id.startswith("other:"):
+            return ad_id in self.tagged, 0.0
         d = self.meta.read(ad_id)
         return d["status"] == "ACTIVE", self._usd(d.get("daily_budget") or 0)
 

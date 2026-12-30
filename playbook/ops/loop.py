@@ -26,7 +26,7 @@ class Ad:
     orders_recent: int      # last 7 days, counted in the store, not by the ad platform
     spend_total: float
     orders_total: int
-    by_hand: bool = False   # on a platform this code cannot control: judged like the rest, paused or cut by a person
+    by_hand: bool = False   # on a platform this code cannot control: judged like the rest, paused by a person
     budget_known: bool = True       # False when the budget sits on the campaign
 
 
@@ -221,7 +221,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"), lambda _: world.unpublish(p.id), lambda: not world.product_active(p.id))
 
     def budget(ad: Ad, kind: str, new: float, why: str) -> bool:
-        if ad.by_hand:
+        if ad.by_hand or ad.id.startswith("other:"):       # budgets there are a person's: TikTok changes them at the next midnight only, so nothing could be read back
             by_hand(ad, kind, why) if kind == "lower_budget" else rep.notes.append(f"{ad.id}: good enough to raise by hand, inside ads_per_day: {why}")
             return True
         try:
@@ -255,6 +255,8 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         stop_all.append(f"dispute rate {disputes:.2%}")
     elif disputes > trips.get("dispute_warn", 0.005):
         s.problems.append(f"dispute rate {disputes:.2%} ({s.disputes_30d} in 30 days): `rb.dispute` today, no budget increases; from 0.9% pause the products that cause them")
+    elif s.prepaid_orders_30d < 100 and s.disputes_30d >= 3:       # too few orders for a rate, and still a bad sign
+        s.problems.append(f"{s.disputes_30d} disputes on {s.prepaid_orders_30d} card orders in 30 days: `rb.dispute` today, no budget increases")
     for p in s.products:
         old = prices.get(p.id)
         if old and abs(p.price / old - 1) * 100 > trips["price_change_pct"]:

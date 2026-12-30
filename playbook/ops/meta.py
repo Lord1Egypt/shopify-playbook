@@ -25,7 +25,8 @@ class MetaError(Exception):
 
 
 class Meta:
-    def __init__(self, account: str, token: str, version: str = VERSION, transport=http, sleep=time.sleep):
+    def __init__(self, account: str, token: str, version: str = VERSION, transport=http, sleep=time.sleep, clock=lambda: dt.datetime.now(dt.timezone.utc)):
+        self.clock = clock
         self.account = account if account.startswith("act_") else f"act_{account}"
         self.token, self.version, self.transport, self.sleep = token, version, transport, sleep
         self.zone = None        # read from the account when first needed
@@ -66,7 +67,7 @@ class Meta:
         """The ad account's day, not the server's: that is the day its spend is booked on."""
         if self.zone is None:
             self.zone = zone(self.account_info().get("timezone_name"))
-        return dt.datetime.now(self.zone).date()
+        return self.clock().astimezone(self.zone).date()
 
     def adsets(self) -> list[dict]:
         return self._all("adsets", {"fields": "id,name,status,effective_status,daily_budget,campaign_id", "limit": 200})

@@ -121,12 +121,14 @@ class GoogleAds:
                                                   "FROM campaign WHERE campaign.status != 'REMOVED'") if r["campaign"].get("status") == "ENABLED"]
 
     def pause_all(self) -> int:
-        """Pauses every campaign that is on and reads back."""
-        first = self.running()
-        why = ""
+        return self.pause(self.running())
+
+    def pause(self, first: list[dict]) -> int:
+        """Pauses these rows of `running` and reads back."""
+        why, mine = "", {c["id"] for c in first}
         if first:
             d = self.call("campaigns:mutate", {"operations": [{"updateMask": "status", "update": {"resourceName": c["resourceName"], "status": "PAUSED"}} for c in first], "partialFailure": True})
             why = str((d.get("partialFailureError") or {}).get("message", ""))[:200]       # 200 although some failed
-            if left := self.running():
+            if left := [c for c in self.running() if c["id"] in mine]:
                 raise GoogleAdsError(f"{len(left)} campaigns are still on {[c['id'] for c in left][:5]} {why}")
         return len(first)

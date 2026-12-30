@@ -274,9 +274,27 @@ def c_coverage(a):
     print(coverage.write())
 
 
+_PRACTICE = None        # the made-up store, when PRACTICE=1
+
+
+def _practice():
+    """PRACTICE=1: the same commands on a made-up store. Its folder, clock and environment replace the real ones, so nothing real can be read or changed."""
+    global STATE, _PRACTICE
+    import os
+    from .ops.practice import Practice
+    p = Practice(STATE / "practice")
+    if p.w is None:
+        raise SystemExit("PRACTICE=1 but there is no practice store yet: `python3 -m playbook ops practice new`")
+    for k in [k for k in os.environ if k.startswith(("SHOPIFY_", "META_", "TIKTOK_", "GOOGLE_", "OWNER_", "OTHER_", "ACCOUNT_", "STORE_", "AD_TAX", "PLATFORM_"))]:
+        del os.environ[k]
+    os.environ.update(x.split("=", 1) for x in (p.dir / "env").read_text(encoding="utf-8").splitlines() if "=" in x and not x.startswith("#"))
+    STATE, _PRACTICE = p.dir, p
+    print(f"PRACTICE, made-up store, day {p.w['day']} ({p.clock():%Y-%m-%d})", file=sys.stderr)
+
+
 def _guard():
     from .ops.guard import Guard
-    return Guard(STATE / "ops")
+    return Guard(STATE / "ops", clock=_PRACTICE.clock) if _PRACTICE else Guard(STATE / "ops")
 
 
 def _money_rows(name: str) -> list[tuple]:
@@ -337,13 +355,15 @@ def _live(mode: str):
                          "and csv (every other platform, daily rows in state/other_ads.csv: date,usd,product,platform, and orders if you can count them by link or code), for example OTHER_ADS=tiktok,csv. "
                          "No Meta at all: leave META_AD_ACCOUNT_ID out. Without this their orders would be credited to Meta and budgets raised on false numbers")
     other = _money_rows("other_ads.csv") if "csv" in names else None
-    meta, others = Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]) if e.get("META_AD_ACCOUNT_ID") else NoMeta(), _other_clients(names, e)
+    wire = {"transport": _PRACTICE.http, "sleep": lambda s: None} if _PRACTICE else {}
+    clock = _PRACTICE.clock if _PRACTICE else lambda: dt.datetime.now(dt.timezone.utc)
+    meta, others = Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"], clock=clock, **wire) if e.get("META_AD_ACCOUNT_ID") else NoMeta(), _other_clients(names, e, wire)
     guard, tax = _guard(), 1 + float(e.get("AD_TAX") or 0)
     prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
     if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
         raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
     try:
-        shop = Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"])
+        shop = Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"], **wire)
         paid_in = []
         for c in others:
             if (cur := c.currency()) != "USD" and not e.get(f"{c.name.upper()}_TO_USD"):
@@ -354,7 +374,7 @@ def _live(mode: str):
         if store.get("count_test_orders") and not shop.info()["plan"]["partnerDevelopment"]:
             raise SystemExit("[store] count_test_orders is for a development store only: in a real store test orders are not sales")
         world = LiveWorld(shop, meta, conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
-                          float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, "read_all_orders" in shop.scopes, conf.get("manual"), other, paid_in, store)
+                          float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, "read_all_orders" in shop.scopes, conf.get("manual"), other, paid_in, store, clock)
         world.fx *= tax         # all money in the loop includes the tax the platform adds
     except Exception as exc:        # an expired token ends up here: say it, watch the spend alone, and still stop what can be stopped
         class Half:
@@ -364,7 +384,7 @@ def _live(mode: str):
 
             def spend_only(self):
                 w = LiveWorld.__new__(LiveWorld)
-                w.meta, w.other, w.zone, w.clock = meta, other, dt.timezone.utc, lambda: dt.datetime.now(dt.timezone.utc)
+                w.meta, w.other, w.zone, w.clock = meta, other, dt.timezone.utc, clock
                 w.fx, w.platforms = float(e.get("ACCOUNT_TO_USD") or 1) * tax, [(c, float(e.get(f"{c.name.upper()}_TO_USD") or 1) * tax) for c in others]
                 return w.spend_only()
         rep = loop.blind(guard, loop.Report(dry_run=mode != "write"), repr(exc), Half(), dry_run=mode != "write")
@@ -382,23 +402,62 @@ def _live(mode: str):
     return 0
 
 
-def _other_clients(names: set[str], e) -> list:
+def _other_clients(names: set[str], e, wire: dict) -> list:
     out = []
     if "tiktok" in names:
         from .ops.tiktok import TikTok
         if not (e.get("TIKTOK_ADVERTISER_ID") and e.get("TIKTOK_ACCESS_TOKEN")):
             raise SystemExit("OTHER_ADS=tiktok needs TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN")
-        out.append(TikTok(e["TIKTOK_ADVERTISER_ID"], e["TIKTOK_ACCESS_TOKEN"]))
+        out.append(TikTok(e["TIKTOK_ADVERTISER_ID"], e["TIKTOK_ACCESS_TOKEN"], **wire))
     if "google" in names:
         from .ops import google
         if not (e.get("GOOGLE_ADS_CUSTOMER_ID") and e.get("GOOGLE_ADS_KEY_FILE")):
             raise SystemExit("OTHER_ADS=google needs GOOGLE_ADS_CUSTOMER_ID and GOOGLE_ADS_KEY_FILE, the path of the service account's JSON key")
         key = json.loads(Path(e["GOOGLE_ADS_KEY_FILE"]).read_text(encoding="utf-8"))
-        out.append(google.GoogleAds(e["GOOGLE_ADS_CUSTOMER_ID"], lambda: google.service_account_token(key), e.get("GOOGLE_ADS_LOGIN_CUSTOMER_ID")))
+        out.append(google.GoogleAds(e["GOOGLE_ADS_CUSTOMER_ID"], lambda: google.service_account_token(key, **({"transport": wire["transport"]} if wire else {})), e.get("GOOGLE_ADS_LOGIN_CUSTOMER_ID"), **wire))
     return out
 
 
+def _practice_store(what: str, more: str | None):
+    """The made-up world itself: time, trouble, the owner's phone, the truth."""
+    from .ops.practice import TROUBLE, Practice
+    p = Practice(ROOT / "state" / "practice")
+    if what == "new":
+        import shutil
+        if p.dir.exists():
+            shutil.rmtree(p.dir)
+        p.new(int(more or 1))
+        return print(f"practice store ready in {p.dir.relative_to(ROOT)}: 5 products, 5 ads on Meta, TikTok and Google. Now: export PRACTICE=1, `ops practice next`, `ops live read`")
+    if p.w is None:
+        raise SystemExit("no practice store yet: `ops practice new`")
+    if what == "next":
+        p.next(int(more or 1))
+        return print(f"day {p.w['day']}, {len(p.w['orders'])} orders so far")
+    if what == "ship":
+        return print(f"{p.ship()} orders handed to the supplier and written to processed.txt")
+    if what == "hit":
+        p.hit(more or "")
+        return print(f"done: {TROUBLE[more]}. Run `ops live write` and see what the loop makes of it")
+    if what == "mend":
+        p.mend()
+        return print("tokens, payouts and disputes are back to normal. Budgets, prices, stock and products stay as they are")
+    if what == "hand":
+        return print(p.hand(more or ""))
+    if what == "sign":
+        return print(p.owner_signs(more or ""))
+    if what == "truth":
+        return show(p.truth())
+    raise SystemExit("ops practice new [seed] | next [days] | ship | hit <what> | mend | hand <ad>[=<budget>] | sign <pbq1 code> | truth")
+
+
 def c_ops(a):
+    import os
+    if a.what == "practice":
+        return _practice_store(a.arg or "", a.more)
+    if a.more:
+        raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
+    if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
+        _practice()
     if a.what == "rehearse":
         from .ops import fake
         r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all, lang=a.lang)
@@ -598,9 +657,10 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total"])
+    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
-    q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, or kind,per_day,total,days")
+    q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/sign/truth for practice")
+    q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code")
     q.add_argument("--days", type=int, default=21)
     q.add_argument("--seed", type=int, default=1)
     q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")
