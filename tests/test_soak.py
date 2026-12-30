@@ -5,7 +5,7 @@ import time
 import unittest
 
 from playbook.ops import practice
-from playbook.ops.words import WORDS
+from playbook.ops.words import WORDS, say
 from tests import soak
 from tests.practice_store import Store
 
@@ -89,6 +89,14 @@ class Found(Store):
             self.assertIn(words, owner)
             self.assertNotIn("switched on by hand", owner)
             self.assertIn("(note) could not read the audit log: audit log unreadable at line 1", mine)
+
+    def test_warnings_the_owner_reads_in_their_language(self):
+        for line in ("ads on other platforms name unknown products ['8000000004']: use the digits of the Shopify id", "2 orders hold only products that are not in state/products.toml: they count as zero income. A retired product keeps its block",
+                     "product 8000000004 is not in the store any more and still has ads", "product 8000000004 has no approved_price in state/products.toml: a wrong price in the store would go unnoticed",
+                     "ad set 12 has its budget on the campaign or for its lifetime: the caps cannot see it. Move it to the ad set", "Google does not list what is running there (TimeoutError()): single ads there are paused by hand today",
+                     "the other ad platform could not be paused (OSError('x')): do it by hand now", "the Meta ad account is not in normal state (account_status 3): look at Account Quality and billing"):
+            for lang in ("ar-EG", "ar", "de", "tr"):
+                self.assertNotRegex(say(line, lang), r"\b(the|is|are|and|it|not)\b", lang)
 
     def test_an_ad_whose_product_lost_its_block(self):
         f = self.dir / "products.toml"
