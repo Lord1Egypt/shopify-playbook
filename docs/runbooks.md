@@ -10,7 +10,7 @@ Unmarked thresholds and times are know-how: replace them with the owner's own nu
 | Built | `playbook/ops/guard.py`: limits, approvals, stop switch, log. `loop.py`: daily decisions. `shopify.py`: read orders and one product, set prices, set status. `meta.py`: read ad sets and spend, create a PAUSED campaign, set ad set budget, pause or activate. `live.py`: joins both into one snapshot. Rehearsal on fake data |
 | Built, never run on a real store | `live.py`. Pass `rb.go-live` first |
 | Not built | ad sets and ads by code, product creation, publishing, refunds, supplier orders, fulfilment, tracking upload, courier files, disputes, payouts, bank, Etsy, Amazon, noon, Trendyol, TikTok, Google. Do these by connector, dashboard or export, and write the action down |
-| Blind spots of the live loop | disputes, late payouts and prepaid order counts come from no API: put them in the `[manual]` table of `state/products.toml` (`prepaid_orders_30d`, `disputes_30d`, `payout_days_late`) or those three trips never fire. Only Meta spend counts against the caps. Ad sets of one product share its orders by spend: run one ad set per product. Untracked stock counts as unlimited, so a stockout at the supplier is not seen. A budget on the campaign instead of the ad set stops the read |
+| Blind spots of the live loop | disputes, late payouts and prepaid order counts come from no API: put them in the `[manual]` table of `state/products.toml` (`prepaid_orders_30d`, `disputes_30d`, `payout_days_late`) or those three trips never fire. Only Meta spend counts against the caps. Ad sets of one product share its orders by spend: run one ad set per product. Untracked stock counts as unlimited, so a stockout at the supplier is not seen. A budget on the campaign is reported but cannot be capped |
 
 **Rules for every runbook**
 1. Order: read, propose, approval, write, read back. A write with no read-back is not done.
@@ -19,7 +19,8 @@ Unmarked thresholds and times are know-how: replace them with the owner's own nu
 4. Ask with `approvals.ar-eg`, one request per message. Send no text that still holds `{{`.
 5. Owner only: identity checks, terms, signatures, passwords, cards, bank details, new accounts, tax filings.
 6. Before each task: `python3 -m playbook ops log --days 5`. If the stop switch is on, only read, pause, lower and unpublish.
-7. Dates: rows of `data/calendar_2027.toml` with `prepare_by` in the next 45 days.
+7. Money the store paid for stock, samples, apps, wages and refused parcels goes in `state/costs.csv` (date,usd,what) the same day: the loss limits count it.
+8. Dates: rows of `data/calendar_2027.toml` with `prepare_by` in the next 45 days.
 ## rb.intake Intake and choice
 When: new owner, changed capital, or new country.
 Needs: the owner's answers. No accounts, no ID numbers.
@@ -42,7 +43,7 @@ Steps
 2. The client asks for tokens itself; each lives 24 hours [F:shopify.api.client_credentials.hours].
 3. Meta: business portfolio, system user with access to this one ad account and page, token with `ads_read` and `ads_management` (know-how). For the Meta MCP the role must be Employee [F:meta.mcp.system_user_token]. Own account only: standard access is enough [F:meta.api.access].
 4. Second limit outside the code: ad account spending limit in Ads Manager = `ads_per_month`; a card with its own limit. How Meta behaves at the limit is an open gap: test it with a small one.
-5. File readable by the executor user alone (mode 600), names only shown here: `OWNER_KEY`, `SHOPIFY_SHOP` (*.myshopify.com), `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN`, `STORE_STARTED_AT` (ISO date), `ACCOUNT_TO_USD` (USD for one unit of the ad account's currency), `FIXED_COST_USD` (so far), `READ_ALL_ORDERS=yes` once that scope is granted (without it a store older than 60 days is refused).
+5. File readable by the executor user alone (mode 600), names only shown here: `OWNER_KEY`, `SHOPIFY_SHOP` (*.myshopify.com), `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN`, `STORE_STARTED_AT` (ISO date), `ACCOUNT_TO_USD` (USD for one unit of the ad account's currency; required when it is not USD), `OWNER_LANG` (ar or en), `PLATFORM_LIMITS_SET=yes` (only after the limits of step 4 exist; `live write` refuses without it), `READ_ALL_ORDERS=yes` once that scope is granted (without it a store older than 60 days is refused).
 6. The executor runs its own copy of the repo. The agent user must not read `OWNER_KEY`, nor write that copy's code, `data/ops/policy.toml` or `state/ops/`: whoever can edit the code that holds the key has no gate. The owner looks at every change of `state/products.toml`. `ops approve` and `ops mandate` ask for a terminal, but a program can fake one: the separate key is the only real gate.
 7. `python3 -m playbook ops live read` prints what the platforms say; `live dry` decides and touches nothing; `live write` acts inside the policy. `state/processed.txt` holds one Shopify order id per line, added after the order went to the supplier or courier.
 8. `state/products.toml`, one table per product, numbers of the Shopify id as name. `landed_cost`, `breakeven_cpa`, `median_cpa` in USD; `approved_price` in the store's currency and equal to the cheapest variant:
@@ -112,15 +113,15 @@ Owner does: pays (`place_supplier_order` needs approval), signs the agreement.
 When: test order passed, product live, tracking correct.
 Needs: break-even CPA per product, free cash, `rb.go-live` stage at least "read". Approval `start_ads`.
 Steps
-1. `python3 -m playbook unit EG cod_stock` with the store's own numbers. Note `breakeven_cpa`, `median_new_store_cpa` and `keep_kill`.
-2. Test budget per product = 3 to 5 x break-even CPA, spread over 5 to 7 days. Example Egypt: break-even 4.84 USD, so 15 to 24 USD. Products at once = `products_affordable_now` from `choose`.
-3. All daily budgets together x 1.25 must stay under `ads_per_day`, because Meta may overspend a day by 25% [F:meta.budget.daily.overspend]. The guard refuses otherwise. With `ads_per_day = 20` that is 16 USD.
+1. `python3 -m playbook unit EG cod_stock` with the store's own numbers. Note `breakeven_cpa`, `product_must` (does this product meet it?) and `keep_kill`. For COD, ads are judged on `breakeven_per.placed`; `state/products.toml` takes `breakeven_per.confirmed`, because cancelled orders are not counted there.
+2. Budget per product: up to 5 x break-even CPA, about 0.6 x a day, judged every day. Stopping losers early costs less and finds as many winners as spending a fixed 3 x first (results/policy_study.csv). The ad platform's minimum daily budget can force a faster pace. Example Egypt: break-even 4.84 USD, so 15 to 24 USD. Products at once = `products_affordable_now` from `choose`.
+3. All daily budgets together x 1.75 must stay under `ads_per_day`: Meta's developer page allows 25% over on a day [F:meta.budget.daily.overspend], its advertiser help is remembered as 75% (know-how). The guard refuses otherwise. With `ads_per_day = 20` that is 11.40 USD.
 4. Creative: 3 to 5 videos per product from `ads.brief_schema`, checked with `ads.claim_checklist`.
-5. Campaign: `Meta.create_paused_campaign(name)` or the Meta MCP, which also creates paused [F:meta.mcp.paused_default]. Ad set and ads: Ads Manager or MCP, not built here. Objective sales, optimise for purchase, one country, broad audience, budget on the ad set, name ending in ` [pb:PRODUCT_ID]`. One ad set per product. An active ad set without the tag stops the live read.
+5. Campaign: `Meta.create_paused_campaign(name)` or the Meta MCP, which also creates paused [F:meta.mcp.paused_default]. Ad set and ads: Ads Manager or MCP, not built here. Objective sales, optimise for purchase, one country, broad audience, budget on the ad set, name ending in ` [pb:PRODUCT_ID]`. One ad set per product. An active ad set without the tag is reported every day and nobody judges it.
 6. Owner approves, then switch on. Review usually ends within 24 hours [F:meta.policy.review.time].
 7. Touch nothing until spend reaches 1 x break-even CPA. Then daily: `python3 -m playbook adtest 60 2 14 30` (spend, orders in the store, break-even, median).
-8. Decision: `kill` = pause, `keep testing` = leave, `scale` = `rb.scale`. Zero orders at 3 x break-even is a kill in most markets; the `keep_kill` table has the exact line.
-9. COD: count confirmed orders for the first look, delivered orders for the decision (`tactic.cod.own-rate-first-100`).
+8. Decision: `kill` = pause, `keep testing` = leave, `scale` = `rb.scale`. Undecided at 5 x break-even = pause. The `keep_kill` table has the exact line per spend.
+9. COD: placed orders for the daily look, delivered orders before any raise over 3 x the test budget (`tactic.cod.own-rate-first-100`).
 Check: Meta purchases / store orders between 0.6 and 1.2; spend in the script = spend in Ads Manager.
 Stop if: ten products failed, the stop loss from `choose` is spent, or the page or price changed while the ad ran.
 Undo: pause. Spent money is gone.
@@ -149,7 +150,7 @@ Steps
 2. `docs/failures.md`, the ten first-hour lines. By hand, because the code does not see them: disputes, payouts due against bank, COD cash with the courier, notices from platforms, test checkout, TikTok and Google spend.
 3. Orders: hand each new paid or confirmed order to the supplier or courier, then append its Shopify id to `state/processed.txt`.
 4. Dry run, read it, then live: `python3 -m playbook ops live dry`, `python3 -m playbook ops live write`.
-5. What the loop does. Stop everything: spend over 110% of the cap, total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or over 10% refunds (from 10 orders on), the latter also unpublishes. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%; from 10 orders on, lower by 30% when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less.
+5. What the loop does. Stop everything: spend over 110% of the daily cap, month cap, month or total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or over 10% refunds (from 10 orders on), the latter also unpublishes. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%, or undecided after 5 x; from 10 orders on, lower by 30% when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less, never while something is wrong. A write that crashed halfway blocks its own repeat: look at the platform, then `python3 -m playbook ops resolve <id>,happened` or `<id>,not-happened`.
 6. Send the owner the printed Arabic text, plus the hand checks. One message a day.
 7. Answer customers with `support.<language>`; refunds are asked with `approvals.ar-eg` key `refund`.
 Check: Ads Manager shows the pauses and budgets; the log has `done` for each and no `start` without an end.
@@ -215,7 +216,7 @@ When: every COD order. Manual or by the store's app; not built here.
 Steps
 1. Minute 0: `whatsapp.<language>` key `cod_confirm`: item, total, address, one tap (`tactic.cod.confirm-message-content`).
 2. Hold for: second order in 24 h from one phone, missing building or landmark, value over 1.5 x average basket (`tactic.cod.address-check`, `tactic.cod.order-velocity-limit`).
-3. No answer after 2 hours: call with `cod_call_script`; then twice more, next morning and evening. Then `cod_cancelled`. Unconfirmed first-time orders do not ship.
+3. No answer: `cod_reminder` after 3 hours, call with `cod_call_script` after about 20 hours, one last call the same evening. Then `cod_cancelled`. Unconfirmed first-time orders do not ship.
 4. Cancel unconfirmed orders in the store: the loop then ignores them.
 5. Label only after confirmation. Hand over with a list: order, area, cash due. Append ids to `state/processed.txt`.
 6. Evening before and morning of delivery: `delivery_day`. Failed attempt: `failed_attempt` the same hour. Third attempt only if the buyer answered.
@@ -348,7 +349,7 @@ Steps
 5. A post at 5 x the account's median: three variants within 48 hours. Paid later only on posts that sold (`tactic.tiktok.spark-authorised`); TikTok asks at least 20 USD a day per ad group [F:tiktok.budget.min.adgroup] and 50 per campaign [F:tiktok.budget.min.campaign], over the default daily cap, and the loop does not count it.
 6. TikTok Shop only where the seller lives in the shop's country [F:tiktokshop.seller.residency].
 Check: orders per 1,000 views by post, from a code or link per post.
-Stop if: 40 posts, no post over 5,000 views and no order: change product or format once, then stop.
+Stop if: 60 posts and under 3 orders, or 40 posts with no post over 5,000 views: change product or format once, then stop.
 Owner does: films, account, approves posts.
 ## rb.marketplace Connect a marketplace
 When: the product sells or has searches there, and contribution survives commission and fulfilment.

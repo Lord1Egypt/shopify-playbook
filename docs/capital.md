@@ -19,7 +19,7 @@ So capital buys (1) enough tests, (2) stock and cash for a winner, (3) above 25,
 ## Plans
 | Capital | First move | Split of the money | Stop | Move up when |
 |---|---|---|---|---|
-| 0 | `rb.organic` or `rb.etsy` with own files or designs; take orders for local goods by chat before buying them | listing fees only | 60 posts or 600 listing visits with under 3 orders: new offer | 20 paid orders from strangers |
+| 0 | `rb.organic` or `rb.etsy` with own files or designs; take orders for local goods by chat before buying them | listing fees only | 60 posts with under 3 orders, or 600 listing visits with under 2: new offer | 20 paid orders from strangers |
 | 100 | same, plus samples. No ads: one clean ad test costs 3 x break-even plus set-up, so 100 cannot give an answer | 60 samples, 20 listings, 20 kept | money gone or 90 days | 20 orders, contribution over 0 |
 | 300 to 500 | Egypt: `cod_dropship` with a supplier network, 3 to 6 product tests at 3 x break-even. Elsewhere: Etsy or organic; paid test only with break-even over 25 | 60% ads, 15% samples, 25% kept | 35% of capital lost | one product at `scale` in `adtest` |
 | 1,000 | one market, one model, one store. 3 products in the US or EU, 8 in Egypt | 45% ads, 15% store and samples, 40% kept for the winner's cash gap | 350 lost, or 10 products failed | 30 delivered orders at CPA under 80% of break-even |

@@ -33,6 +33,29 @@ def best_price(units: float, base_price: float, base_sales: float, elasticity: f
             "advice": "sell one by one" if cash > units * salvage else "sell the lot now"}
 
 
+def compare_offer(units: float, base_price: float, base_sales: float, elasticity: float, weeks: float, *, offer: float = 0.0, later: float = 0.0, **kw) -> dict:
+    """offer: a trader's price per unit for the lot today. later: what a trader would pay per unit for the rest at the end; 0 if nobody promised."""
+    def retail(n: float, end: float) -> dict:
+        return best_price(n, base_price, base_sales, elasticity, weeks, salvage=end, **kw)
+    alone, lot = retail(units, later), round(units * offer, 2)
+    splits = []
+    for share in (0.1, 0.25, 0.5):
+        n = units * share
+        r = retail(n, later)
+        splits.append({"keep_units": round(n), "sell_to_trader": round(units - n), "price": r["price"], "cash_total": round(r["cash_from_retail"] + (units - n) * offer, 2),
+                       "assumes": "the trader pays the same price for a smaller lot: ask"})
+    lo, hi = 0.0, max(units / weeks, base_sales) * 50        # weekly sales at base_price that make selling alone equal to the offer
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if best_price(units, base_price, max(mid, 1e-6), elasticity, weeks, salvage=later, **kw)["cash_from_retail"] >= lot else (mid, hi)
+    best = max([{"plan": "sell all one by one", "cash": alone["cash_from_retail"]}, {"plan": "take the offer for all", "cash": lot},
+                *({"plan": f"keep {s['keep_units']}, sell the rest to the trader", "cash": s["cash_total"]} for s in splits)], key=lambda x: x["cash"])
+    alone.pop("advice"), alone.pop("cash_from_one_lot_now")
+    return {"one_by_one": alone, "offer_today": lot, "split": splits, "best_on_these_inputs": best,
+            "weekly_sales_needed_to_beat_the_offer": round(hi, 1), "test_first": f"list {max(20, math.ceil(4 * hi))} units: they must sell in two weeks at twice the needed pace to be sure, or in four at the pace itself",
+            "warning": "The rest is worth 0 at the end unless a trader promised a price in writing (--later)."}
+
+
 def reprice(units_left: float, price: float, sold_last_weeks: list[int], elasticity: float, weeks_left: float, prior_sales: float, prior_weeks: float = 2.0, **kw) -> dict:
     """Blend the plan with what really sold (gamma-Poisson), then solve again from today's price."""
     rate = (prior_sales * prior_weeks + sum(sold_last_weeks)) / (prior_weeks + len(sold_last_weeks))

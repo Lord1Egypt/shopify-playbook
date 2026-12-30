@@ -26,16 +26,20 @@ RESERVE_DAYS = 90   # how long a rolling reserve is kept
 @dataclass(frozen=True)
 class Policy:
     slots: int = 1              # products worked on at the same time
-    test_mult: float = 3.0      # test budget per product, in break-even CPAs
+    sequential: bool = True     # judge every day with adtest, as the live loop does; False = one look at the end of the test budget
+    kill_p: float = 0.10        # sequential: drop when the chance of a winner is below this
+    scale_p: float = 0.60       # sequential: keep when it is above this, with 3 orders or more
+    max_mult: float = 5.0       # sequential: still undecided after this many break-even CPAs = drop
+    test_mult: float = 3.0      # test budget per product, in break-even CPAs: sets the daily pace, and the end without sequential
     test_days: int = 5
     min_daily: float = 5.0
-    keep_below: float = 0.7     # keep a product when observed CPA <= keep_below * break-even
+    keep_below: float = 0.7     # without sequential: keep a product when observed CPA <= keep_below * break-even
     scale_up: float = 1.3
     scale_down: float = 0.7
     scale_when: float = 0.70    # scale when recent CPA <= this share of break-even
     trim_when: float = 0.80     # cut budget above this share: the last dollar costs more than the average one
     cash_reserve: float = 0.15  # share of capital never put into ads or stock
-    max_loss: float = 0.6       # stop when this share of capital is gone
+    max_loss: float = 0.35      # stop when this share of capital is gone, as `choose` and the runbooks order
     max_tests: int = 10         # stop after this many products if the business is still below its starting money
     stock_evidence: float = 15  # orders a product must have before a factory lot is bought
     spend_cap: float = float("inf")     # USD per day over all products
@@ -110,6 +114,23 @@ def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator, ov
     return cases
 
 
+def rule_table(be: float, median: float, sigma: float, pol: Policy, step: float = 0.1) -> tuple[np.ndarray, np.ndarray]:
+    """For every spend (in steps of `step` break-evens): the most orders that still mean drop, the fewest that mean keep. Same maths as adtest."""
+    z = -4 + 8 * (np.arange(400) + 0.5) / 400
+    cpa, logw = median * np.exp(sigma * z), -z * z / 2
+    m = np.arange(0, int(round(pol.max_mult / step)) + 2) * step * be
+    k = np.arange(0, 41)
+    lam = np.maximum(m[:, None], 1e-9) / cpa[None, :]
+    logs = logw[None, None, :] - lam[:, None, :] + k[None, :, None] * np.log(lam)[:, None, :]
+    p = np.exp(logs - logs.max(2, keepdims=True))
+    win = (p * (cpa <= be)).sum(2) / p.sum(2)
+    drop = np.where(win < pol.kill_p, k, -1).max(1)
+    keep = np.where((win >= pol.scale_p) & (k >= 3), k, 10_000).min(1)
+    drop[m < 0.9 * be] = -1         # nothing is judged before about one break-even is spent
+    keep[m < 0.9 * be] = 10_000
+    return drop, keep
+
+
 def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365, runs: int = 1000, seed: int = 0,
              shocks: list[Shock] | None = None, trigger: tuple[int, int] = (60, 200), keep_curve: bool = False,
              luck: bool = True, skill_z: np.ndarray | None = None, trigger_day: np.ndarray | None = None) -> Result:
@@ -167,6 +188,11 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
     test_total = np.maximum(policy.test_mult * be, policy.min_daily * 2)
     test_daily = np.maximum(test_total / policy.test_days, policy.min_daily)
 
+    if policy.sequential:       # the operator knows the real costs, but only the published median for the ad price
+        tab = [rule_table(max(c.unit.contribution, 0.01), cases[0].median_cpa, cases[0].sigma, policy) for c in cases]
+        drop_at, keep_at = np.array([x[0] for x in tab]), np.array([x[1] for x in tab])
+        last = drop_at.shape[1] - 1
+
     IDLE, TEST, SCALE = 0, 1, 2
     state = np.zeros((R, S), int)
     cpa0 = np.full((R, S), 1e9)
@@ -190,7 +216,7 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
     trig = (rng.integers(trigger[0], trigger[1] + 1, R) if trigger_day is None else trigger_day[:R]) if shocks else None
 
     for t in range(days):
-        m_cpa, m_up, m_in = np.ones(R), np.ones(R), np.ones(R)
+        m_cpa, m_up, m_in, m_goods = np.ones(R), np.ones(R), np.ones(R), np.ones(R)
         ads_on, hold_share, runaway = np.ones(R, bool), np.zeros(R), np.zeros(R)
         ship_ok = np.ones(R, bool)
         for sh in shocks or []:
@@ -206,8 +232,11 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
                 ads_on &= ~on
             elif sh.kind == "hold":
                 hold_share[on] = np.maximum(hold_share[on], sh.size * (1 - policy.second_gateway))
-            elif sh.kind == "goods":
-                m_up[on] *= sh.size
+            elif sh.kind == "goods":        # with stock the next lots cost more, without it every order does
+                if stock_model:
+                    m_goods[on] *= sh.size
+                else:
+                    m_up[on] *= sh.size
             elif sh.kind == "refuse":
                 m_in[on] *= 1 - sh.size
             elif sh.kind == "refund_wave":
@@ -260,7 +289,7 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
                 a[go] = 0
             budget = np.where(go, test_daily[:, None], budget)
             if stock_model:
-                cash -= cnt * test_bill
+                cash -= cnt * test_bill * m_goods
                 quick = np.minimum(lead, 12)        # test lots come by air or from a local wholesaler
                 r, s = np.nonzero(go)
                 ring[r, s, (t + quick[r]) % L] += test_lot[r]
@@ -328,9 +357,14 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
         est = ew_s / np.maximum(ew_o, 0.3)
         B = be[:, None]
 
-        judged = (state == TEST) & (spent >= test_total[:, None] * 0.999)
-        good = judged & (spent <= policy.keep_below * B * np.maximum(got, 0)) & (got > 0)
-        bad = judged & ~good
+        if policy.sequential:
+            at = np.clip(np.floor(spent / np.maximum(B, 0.01) * 10 + 1e-6).astype(int), 0, last)
+            good = (state == TEST) & (got >= keep_at[idx[:, None], at])
+            bad = (state == TEST) & ~good & ((got <= drop_at[idx[:, None], at]) | (spent >= policy.max_mult * B * 0.999))
+        else:
+            judged = (state == TEST) & (spent >= test_total[:, None] * 0.999)
+            good = judged & (spent <= policy.keep_below * B * np.maximum(got, 0)) & (got > 0)
+            bad = judged & ~good
         winners += good.sum(1)
         state[good] = SCALE
         budget = np.where(good, budget * policy.scale_up, budget)
@@ -354,10 +388,11 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
             short = (lead[:, None] + 30) * rate - stock - pend
             low = (stock + pend < (lead[:, None] + 14) * rate) & (short > 0) & (got >= policy.stock_evidence) & (est <= 0.9 * B)
             for s in range(S):      # one product at a time, factory minimum or nothing
-                afford = np.floor(0.6 * np.maximum(cash - floor_cash, 0) / landed)
+                lot_price = landed * m_goods
+                afford = np.floor(0.6 * np.maximum(cash - floor_cash, 0) / lot_price)
                 qty = np.where(low[:, s], np.maximum(short[:, s], moq), 0)
                 qty = np.where(qty > afford, np.where(afford >= moq, afford, 0), qty)
-                cash -= qty * landed
+                cash -= qty * lot_price
                 pend[:, s] += qty
                 ring[rows, s, (t + lead) % L] += qty
 

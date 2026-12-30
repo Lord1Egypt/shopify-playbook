@@ -54,6 +54,7 @@ dispute_fee = { v = 12.78, src = "F:shopify.chargeback.fee.uk", mul = 1.2782 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 
 [DE]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
 cpa_market_adj = { v = 1.02, src = "D", lo = 0.87, hi = 1.22, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.de.2025" }
 prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "costly"
@@ -78,6 +79,7 @@ dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 
 [FR]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
 cpa_market_adj = { v = 1.01, src = "D", lo = 0.86, hi = 1.21, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.fr.2025" }
 prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "costly"
@@ -102,6 +104,7 @@ dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 
 [IT]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
 cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
 prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "costly"
@@ -126,6 +129,7 @@ dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 
 [ES]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
 cpa_market_adj = { v = 1.1, src = "H", lo = 0.83, hi = 1.76, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
 prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "costly"
@@ -150,6 +154,7 @@ dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 
 [NL]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
 cpa_market_adj = { v = 0.85, src = "D", lo = 0.72, hi = 1.02, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.nl.2025" }
 prepaid_adj = { v = 1, src = "K", lo = 1, hi = 2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "costly"
@@ -174,6 +179,7 @@ dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 
 [PL]
+google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
 cpa_market_adj = { v = 1.2, src = "H", lo = 0.9, hi = 1.92, why = "cheap CPM often means weaker purchase intent; no conversion rate is published per country" }
 prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "costly"
@@ -366,6 +372,7 @@ dispute_fee = { v = 5, src = "K", lo = 2, hi = 16, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce or EasyOrders" }
 
 [TR]
+google_click = { v = 0.35, src = "K", lo = 0.2, hi = 0.6, why = "no Google click price found for this country; the Meta ratio (0.2) looks too good to be true" }
 cpa_market_adj = { v = 1.13, src = "D", lo = 0.79, hi = 1.81, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.tr.2025.est" }
 prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 2.2, why = "extra CPA for prepaid-only offers where buyers expect cash or lack a card" }
 china_parcel = "blocked"

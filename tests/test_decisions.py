@@ -32,7 +32,7 @@ class Choose(unittest.TestCase):
 
     def test_company_route_needs_capital(self):
         r = choose.choose({**self.i, "capital_usd": 500})
-        self.assertIn("eg-us-llc-wyoming", [d["route"] for d in r["rejected_routes"]])
+        self.assertIn("opens at", r["blocked"]["eg-us-llc-wyoming"])
         self.assertTrue(all(o["route"] != "eg-us-llc-wyoming" for o in r["options"]))
 
     def test_never_recommends_what_loses(self):
@@ -41,11 +41,29 @@ class Choose(unittest.TestCase):
                 r = choose.choose({**self.i, "capital_usd": cap, "monthly_loss_limit_usd": cap * 0.3, "residence": home}, top=50)
                 for o in r["options"]:
                     self.assertLessEqual(choose.ORDER[o["verdict"]], 2)
-                    self.assertLessEqual(o["first_test"]["stop_loss_usd"], 0.35 * cap + 0.01)
+                    self.assertLessEqual(o["stop_this_bet_after_losing_usd"], 0.35 * cap + 0.01)
 
-    def test_no_ads_removes_simulated_paths(self):
+    def test_no_ads_leaves_listing_tests(self):
         r = choose.choose({**self.i, "ad_money": False}, top=50)
-        self.assertTrue(all(o["evidence"] == "unit" for o in r["options"]))
+        self.assertEqual(r["options"], [])
+        self.assertTrue(r["listing_tests"])
+
+    def test_home_country_is_only_the_home(self):
+        r = choose.choose({**self.i, "residence": "NL", "capital_usd": 50000, "monthly_loss_limit_usd": 8000}, top=50)
+        self.assertFalse({"TR", "IN", "EG"} & {o["market"] for o in r["options"]})
+        self.assertLess(max(o["money_for_this_bet_usd"] for o in r["options"]), 12501)
+
+    def test_product_bar_holds(self):
+        bar = choose.product_bar("EG", "cod_stock")["by_price"]
+        for row in bar:
+            if row["max_goods_usd"]:
+                share = row["max_goods_usd"] / (row["price_usd"] / 1.14)
+                c = choose.scenario.build("EG", "cod_stock", {"model.goods_share": share, "model.base_price": row["price_usd"] / choose.scenario.tables()["markets"]["EG"]["price_level"]})
+                self.assertAlmostEqual(c.unit.contribution / c.median_cpa, 0.8, places=2)
+
+    def test_goods_and_zero_capital_are_said(self):
+        r = choose.choose({**self.i, "residence": "SA", "capital_usd": 0, "ad_money": False, "goods_on_hand_usd": 80000})
+        self.assertIn("already holds goods", r["notes"][0])
 
 
 class Landed(unittest.TestCase):

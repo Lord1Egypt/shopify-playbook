@@ -22,14 +22,15 @@ def etsy_unit(price: float, goods_and_shipping: float, home: str, buyer_currency
     """Money left from one Etsy order. price includes the shipping the buyer pays; Etsy charges its fee on both."""
     reg = load()
     v = lambda k, d=None: reg.facts[k]["value"] / 100 if k in reg.facts else d
-    proc = v(f"etsy.processing.{home.lower()}", 0.065)
+    euro = home.upper() in {"DE", "FR", "IT", "ES", "NL", "PL", "AT", "BE", "IE", "PT", "FI", "GR"}
+    proc = v(f"etsy.processing.{home.lower()}", v("etsy.processing.de") if euro else 0.065)
     pct = v("etsy.transaction.fee") + proc + v(f"etsy.regulatory-fee.{home.lower()}", 0.0)
     pct += v("etsy.currency-conversion.fee") if buyer_currency_differs else 0
     pct += v("etsy.offsite-ads.fee.standard") if offsite_ad else 0
     fixed = 0.30 + reg.facts["etsy.listing.fee"]["value"]       # 0.30 is the USD part of processing: F:etsy.processing.eg
     return {"price": round(price, 2), "fees": round(price * pct + fixed, 2), "fee_pct": round(pct, 4),
             "contribution": round(price * (1 - pct) - fixed - goods_and_shipping, 2),
-            "assumed": [] if f"etsy.processing.{home.lower()}" in reg.facts else [f"processing fee for {home} not in the registry, 6.5% used"]}
+            "assumed": [] if f"etsy.processing.{home.lower()}" in reg.facts else [f"processing fee for {home} not in the registry, {proc:.1%} used"]}
 
 
 def first_test(price: float, goods_and_shipping: float, home: str, money: float, cvr: float | None = None) -> dict:
@@ -37,9 +38,13 @@ def first_test(price: float, goods_and_shipping: float, home: str, money: float,
     u = etsy_unit(price, goods_and_shipping, home)
     n = 30
     need = visits_to_judge(cvr)
-    return {"unit": u, "with_offsite_ad": etsy_unit(price, goods_and_shipping, home, offsite_ad=True)["contribution"],
+    first = 100
+    after = {"payoneer_yearly_usd": load().facts["payoneer.annual.fee"]["value"], "renewals_usd_per_4_months": round(n * 0.20, 2),
+             "etsy_setup_fee": "one-time, amount shown only while opening the shop [F:etsy.setup.fee]"}
+    return {"unit": u, "not_in_unit": {**after, "note": f"spread over the first {first} orders the yearly fee takes {after['payoneer_yearly_usd'] / first:.2f} USD from each; "
+                                       "withdrawal to a bank costs extra, `find payoneer withdraw`. Sellers outside Payoneer countries: leave it out"}, "with_offsite_ad": etsy_unit(price, goods_and_shipping, home, offsite_ad=True)["contribution"],
             "listings": n, "listing_fees_usd": round(n * 0.20, 2), "stop_loss_usd": round(n * 0.20 + min(3 * goods_and_shipping, 0.1 * money), 2), "samples_usd": round(min(3 * goods_and_shipping, 0.1 * money), 2),
-            "max_click_price_usd": round(max(u["contribution"], 0) * cvr, 2),
+            "max_click_price_usd_if_you_buy_etsy_ads": round(max(u["contribution"], 0) * cvr, 2),
             "stop_rule": f"A listing with {need} visits and no order is replaced. A shop with {need * 3} visits and fewer than 2 orders has the wrong offer: "
                          "change the product, not the title. Under that many visits after 60 days the problem is search terms and photos.",
             "note": "Conversion of 1.5% is the store median used as a stand-in (hypothesis). Replace it after the first 500 visits. "

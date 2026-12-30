@@ -38,16 +38,21 @@ def pmap(fn, jobs):
 
 # --- policy: how much to test, how strictly to keep, when to give up -------------------------------------------------
 
+RULES = {"daily check, kill under 5%": dict(kill_p=0.05), "daily check, kill under 10%": dict(kill_p=0.10), "daily check, kill under 15%": dict(kill_p=0.15),
+         "one look at 3 break-evens, keep at 70%": dict(sequential=False, keep_below=0.7), "one look at 3 break-evens, keep at 100%": dict(sequential=False, keep_below=1.0),
+         "one look at 5 break-evens, keep at 70%": dict(sequential=False, test_mult=5.0, keep_below=0.7)}
+
+
 def _policy(job):
-    (mk, md), tm, kb, mt = job
-    pol = replace(sim.Policy.for_capital(5000), test_mult=tm, keep_below=kb, max_tests=mt)
-    s = sim.run(mk, md, 5000, policy=pol, runs=2000, draws=40).summary()
-    return dict(market=mk, model=md, test_mult=tm, keep_below=kb, max_tests=mt,
-                **{k: s[k] for k in ("p_loss", "p_winner", "profit_p5", "profit_p50", "profit_p95", "profit_mean", "tests_mean")})
+    (mk, md), (name, kw), loss, mt = job
+    pol = replace(sim.Policy.for_capital(5000), max_loss=loss, max_tests=mt, **kw)
+    s = sim.run(mk, md, 5000, policy=pol, runs=3000, draws=40).summary()
+    return dict(market=mk, model=md, rule=name, max_loss=loss, max_tests=mt,
+                **{k: s[k] for k in ("p_loss", "p_winner", "profit_p5", "profit_p50", "profit_p95", "profit_mean", "profit_mean_se", "tests_mean")})
 
 
 def policy():
-    jobs = list(itertools.product(KEY_CASES, (1.0, 2.0, 3.0, 5.0, 8.0), (0.6, 0.8, 1.0), (4, 8, 15, 30)))
+    jobs = list(itertools.product(KEY_CASES, RULES.items(), (0.2, 0.35, 0.6), (10, 25)))
     return write("policy_study", pmap(_policy, jobs))
 
 
@@ -66,7 +71,7 @@ def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
         return "do not start"
     if s["p_loss"] >= 0.6:
         return "bounded test only"
-    if "cpm" in weak or "model" in weak:
+    if {"cpm", "google_click", "model"} & set(weak):
         return "measure first"      # looks good only because unsourced numbers say so
     return "start with limits"
 
@@ -75,7 +80,8 @@ def weak_inputs(mk: str, md: str) -> list[str]:
     """Market inputs this cell leans on that nobody has sourced: measure them before believing the verdict."""
     raw = params.load_raw("markets")[mk]
     c = scenario.build(mk, md)
-    use = ["cpm"] + (["cod_refuse"] if c.order.cod_share > 0.1 else []) + (["local_delivery"] if c.order.delivery > 0 else [])
+    google = scenario.tables()["models"][md]["channel"] == "google_shopping" and "google_click" in raw
+    use = (["google_click"] if google else ["cpm"]) + (["cod_refuse"] if c.order.cod_share > 0.1 else []) + (["local_delivery"] if c.order.delivery > 0 else [])
     low = ["model"] if scenario.tables()["models"][md]["confidence"] == "low" else []
     return [k for k in use if raw[k]["src"] in ("K", "H")] + low
 
@@ -204,6 +210,7 @@ SETUPS = {
     "1 store, NL domestic supplier": [("NL", "local_dropship")],
     "5 different models and platforms": [("NL", "local_dropship"), ("EG", "cod_dropship"), ("US", "print_on_demand"),
                                          ("US", "marketplace_stock"), ("US", "digital")],
+    "4 European bets, one company": [("NL", "local_dropship"), ("DE", "local_dropship"), ("NL", "print_on_demand"), ("DE", "private_label")],
     "3 models that share one skill (US, GB, CA print on demand)": [(m, "print_on_demand") for m in ("US", "GB", "CA")],
 }
 

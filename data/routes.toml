@@ -379,7 +379,7 @@ unverified = [
   "Minimum withdrawal, payout cycle, documents, API",
   "Setup days",
 ]
-notes = "Use it to learn ads and find demand, then buy the winner wholesale: owning stock moves the modelled win share in Egypt from 30% to 45%. | Costs: upfront: none found. Yearly: none found. | FX: Paid in EGP for Egypt (know-how); Gulf margins may be converted by the platform (unverified)."
+notes = "Use it to learn ads and find demand, then buy the winner wholesale: owning stock raises the modelled share of stores that beat break-even in Egypt (`show EG`). | Costs: upfront: none found. Yearly: none found. | FX: Paid in EGP for Egypt (know-how); Gulf margins may be converted by the platform (unverified)."
 
 [[route]]
 id = "eg-digital-mor"
@@ -387,7 +387,7 @@ residence = "EG"
 title = "Egypt + digital goods through a merchant of record"
 sells_to = ["US", "GB", "EU", "CA", "AU", "SA", "AE"]
 opens = [
-  "Lemon Squeezy: Egypt on the bank payout list [F:lemonsqueezy.payout.eg]",
+  "Gumroad: Egypt on the bank payout list [F:gumroad.payout.countries], 10% + 0.50 USD a sale [F:gumroad.direct_fee], collects and pays sales tax itself [F:gumroad.merchant_of_record]",
   "Paddle: Egypt not on the unsupported list [F:paddle.seller.countries]",
   "Foreign VAT and sales tax are collected and paid by the merchant of record (know-how)",
 ]
@@ -401,13 +401,13 @@ yearly_cost_usd = 0
 setup_days = 0
 fx_loss_pct = 4
 closed_to = [
-  "Any physical product [F:lemonsqueezy.physical] [F:paddle.physical]",
+  "Any physical product [F:paddle.physical]", "Lemon Squeezy: closed to new stores [F:lemonsqueezy.signups.closed]",
 ]
 risks = [
   "Account review can reject coaching, resale rights and copied content (know-how).",
   "Declare the income: exported services from Egypt still need registration [F:eg.vat.export_register].",
 ]
-facts = ["lemonsqueezy.payout.eg", "paddle.seller.countries", "lemonsqueezy.physical", "paddle.physical", "eg.vat.export_register"]
+facts = ["gumroad.payout.countries", "gumroad.direct_fee", "paddle.seller.countries", "paddle.physical", "eg.vat.export_register"]
 unverified = [
   "Fee per sale",
   "Payout currency and FX rate to Egypt",
@@ -666,7 +666,7 @@ title = "Foreigner living in Saudi Arabia (e.g. Egyptian on a work visa)"
 sells_to = ["AE", "KW", "US", "GB"]
 opens = [
   "No sourced legal route to own a Saudi reselling store",
-  "Digital goods through Lemon Squeezy: Saudi Arabia on the bank payout list [F:lemonsqueezy.payout.eg]",
+  "Digital goods through Gumroad: Saudi Arabia on the bank payout list [F:gumroad.payout.countries]",
   "PayPal: Saudi accounts receive and withdraw [F:paypal.payouts.sa]",
   "Wise holds a balance for Saudi residents [F:wise.hold.eg]",
   "US LLC route as other-us-llc",
@@ -685,7 +685,7 @@ closed_to = [
 risks = [
   "Using a Saudi friend's register or document: up to 5 years prison and SAR 5m [F:sa.tasattur.penalty]. Refuse this route whatever the offer.",
 ]
-facts = ["lemonsqueezy.payout.eg", "paypal.payouts.sa", "wise.hold.eg", "sa.foreign.reselling_is_trading", "sa.foreign.trading_capital", "sa.freelance.nationality", "sa.tasattur.penalty"]
+facts = ["gumroad.payout.countries", "paypal.payouts.sa", "wise.hold.eg", "sa.foreign.reselling_is_trading", "sa.foreign.trading_capital", "sa.freelance.nationality", "sa.tasattur.penalty"]
 unverified = [
   "Any newer MISA e-commerce category without the capital rule",
   "Whether residents may do online side business",
@@ -858,7 +858,7 @@ title = "Any residence: digital goods through a merchant of record"
 sells_to = ["worldwide"]
 opens = [
   "Paddle: anywhere except its unsupported list [F:paddle.seller.countries]",
-  "Lemon Squeezy: check its payout country list [F:lemonsqueezy.payout.eg]",
+  "Gumroad: long payout country list [F:gumroad.payout.countries]",
 ]
 needs = [
   "Digital product with owned rights",
@@ -869,12 +869,12 @@ yearly_cost_usd = 0
 setup_days = 0
 fx_loss_pct = 4
 closed_to = [
-  "Physical goods [F:paddle.physical] [F:lemonsqueezy.physical]",
+  "Physical goods [F:paddle.physical]", "Lemon Squeezy: closed to new stores [F:lemonsqueezy.signups.closed]",
 ]
 risks = [
   "Income is taxable where the seller lives (know-how).",
 ]
-facts = ["paddle.seller.countries", "lemonsqueezy.payout.eg", "paddle.physical", "lemonsqueezy.physical"]
+facts = ["paddle.seller.countries", "gumroad.payout.countries", "paddle.physical"]
 unverified = [
   "Fee per sale",
   "Approval days",

@@ -1049,7 +1049,7 @@ seller_access.TR = "conditional: only by adding the store from an Amazon global 
 seller_access.SA = "yes: KSA national ID plus trade licence, or a statement or bill for an individual [F:amazon.sa.kyc.company]"
 seller_access.AE = "conditional: only by adding the store from an Amazon global account [F:amazon.global-selling.me.stores]; UAE is an accepted home country [F:amazon.seller.countries.sa_ae]"
 seller_access.other = "conditional: cross-border sellers add it from an Amazon global account [F:amazon.global-selling.me.stores]; home-country list not read"
-payout = "not read for SA"
+payout = "Every two weeks [F:amazon.sa.payout.cycle]"
 connect.api = "Selling Partner API (know-how)"
 connect.auth = "as amazon_us"
 connect.approval = "own-company private developer [F:amazon.api.private-developer]"
@@ -1086,7 +1086,7 @@ seller_access.TR = "conditional: only by adding the store from an Amazon global 
 seller_access.SA = "conditional: a GCC national ID is accepted as identity [F:amazon.ae.kyc.id]; a business account needs a trade licence [F:amazon.ae.kyc.company]"
 seller_access.AE = "yes: Emirates ID, trade licence for the owner, recent statement or bill [F:amazon.ae.kyc.company]"
 seller_access.other = "conditional: cross-border sellers add it from an Amazon global account [F:amazon.global-selling.me.stores]; passport accepted as identity [F:amazon.ae.kyc.id]"
-payout = "not read for AE"
+payout = "Every two weeks [F:amazon.ae.payout.cycle]"
 connect.api = "Selling Partner API (know-how)"
 connect.auth = "as amazon_us"
 connect.approval = "own-company private developer [F:amazon.api.private-developer]"
@@ -1473,7 +1473,7 @@ pros = [
 cons = [
   "Clothing in the UAE costs 27% [F:noon.commission.apparel.ae]",
   "Cancelled order costs the full referral fee in Egypt [F:noon.cancellation-fee.eg]: supplier out of stock = fine",
-  "Company bank account only [F:noon.kyc.bank]; UAE needs a trade licence [F:noon.kyc.business.ae]",
+  "Company bank account only in the UAE and KSA [F:noon.kyc.bank] (Egypt takes a personal one [F:noon.bank.personal.eg]); UAE needs a trade licence [F:noon.kyc.business.ae]",
   "Direct-ship parcel in Egypt starts at 45 EGP [F:noon.directship.min.eg]; warehouse stock from 20.5 EGP at 1 kg [F:noon.fbn.outbound.parcel.1kg.eg]; all before VAT",
 ]
 fees = ["noon.commission.apparel.eg", "noon.commission.kitchen.eg", "noon.commission.cosmetics.eg", "noon.commission.other.eg", "noon.commission.jewelry.eg", "noon.commission.apparel.ae", "noon.commission.home.ae", "noon.commission.other.ae", "noon.min-referral-fee.ae", "noon.directship.min.eg", "noon.shipping.reimbursement.max.eg", "noon.cancellation-fee.eg", "noon.fbn.outbound.parcel.1kg.eg"]
@@ -1495,7 +1495,7 @@ connect.cannot = ["contract and KYC (know-how)"]
 connect.connector = "none known"
 connect.rate_limit = "per endpoint in the API reference [F:noon.api.limits]"
 best_when = "Company with local stock in Egypt or UAE, non-clothing in the UAE"
-avoid_when = "Clothing in the UAE, supplier stock you cannot see live, individual without a company"
+avoid_when = "Clothing in the UAE, supplier stock you cannot see live, individual without a company in the UAE or KSA (Egypt accepts one [F:noon.individual.eg])"
 monthly_cost_usd = 0
 unverified = ["written stance on dropshipping", "KSA commission table", "shipping lane, import duty and fees for an international seller from EG or TR"]
 

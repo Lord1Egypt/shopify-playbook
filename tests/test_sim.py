@@ -58,6 +58,23 @@ class Sim(unittest.TestCase):
             hit = sim.simulate([c], 20000, pol, runs=800, seed=5, shocks=[sim.Shock(kind, 0, days, size)]).final.mean()
             self.assertLess(hit, base, kind)
 
+    def test_goods_shock_reaches_stock(self):
+        c = scenario.build("EG", "cod_stock")
+        c = dataclasses.replace(c, median_cpa=c.unit.contribution * 0.5, sigma=0.2)
+        base = sim.simulate([c], 10000, sim.Policy(slots=2), runs=400, seed=5).final.mean()
+        hit = sim.simulate([c], 10000, sim.Policy(slots=2), runs=400, seed=5, shocks=[sim.Shock("goods", 0, 300, 1.5)]).final.mean()
+        self.assertLess(hit, base * 0.97)
+
+    def test_simulated_rule_is_the_operated_rule(self):
+        from playbook import adtest
+        be, med = self.case.unit.contribution, self.case.median_cpa
+        drop, keep = sim.rule_table(be, med, 0.875, sim.Policy())
+        for tenths in (10, 20, 30, 50):
+            for k in range(0, 12):
+                d = adtest.decide(tenths / 10 * be, k, be, med)["decision"]
+                want = "kill" if k <= drop[tenths] else "scale" if k >= keep[tenths] else "keep testing"
+                self.assertEqual(d, want, (tenths, k))
+
     def test_small_capital_cannot_start_stock(self):
         r = sim.run("US", "private_label", 300, runs=200, draws=5)
         self.assertLess((r.tests > 0).mean(), 0.05)

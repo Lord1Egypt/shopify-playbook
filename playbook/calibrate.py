@@ -7,6 +7,7 @@ Output is an override dictionary for `playbook sim` and `playbook unit`. Custome
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import math
 from pathlib import Path
 
@@ -20,27 +21,42 @@ def _num(s: str | None) -> float:
     return float(s) if s else 0.0
 
 
-def read_orders(path: str | Path) -> dict:
-    """Shopify Admin > Orders > Export (CSV for spreadsheets). One order spans several rows; totals sit on its first row."""
+def read_orders(path: str | Path, settle_days: int = 21, tax_included: bool = True) -> dict:
+    """Shopify Admin > Orders > Export (CSV for spreadsheets). One order spans several rows; totals sit on its first row.
+
+    Money is counted without tax added on top, per order and per unit. Refunds count by value, so a small goodwill refund is not a
+    return. COD orders younger than `settle_days` before the newest order are left out: they may still be on the road."""
     first: dict[str, dict] = {}
+    units: dict[str, float] = {}
     with open(path, encoding="utf-8-sig", newline="") as fh:
         rd = csv.DictReader(fh)
-        need = {"Name", "Financial Status", "Total", "Cancelled at", "Refunded Amount", "Payment Method", "Currency"}
+        need = {"Name", "Financial Status", "Total", "Cancelled at", "Refunded Amount", "Payment Method", "Currency", "Created at", "Taxes", "Lineitem quantity"}
         if miss := need - set(rd.fieldnames or []):
             raise ValueError(f"not a Shopify orders export: missing columns {sorted(miss)}")
         for r in rd:
+            units[r["Name"]] = units.get(r["Name"], 0) + _num(r["Lineitem quantity"])
             if r["Financial Status"] or r["Total"]:
                 first.setdefault(r["Name"], r)
-    rows = list(first.values())
+    rows = [{**r, "units": units[n], "at": dt.datetime.fromisoformat(r["Created at"][:10]).date()} for n, r in first.items()]
+    net = lambda r: _num(r["Total"]) - (0 if tax_included else _num(r["Taxes"]))
     if len({r["Currency"] for r in rows}) > 1:
         raise ValueError("more than one currency in the file: export one currency at a time")
-    cod = [r for r in rows if any(w in r["Payment Method"].lower() for w in ("cash on delivery", "cod", "الدفع عند"))]
+    newest = max((r["at"] for r in rows), default=None)
+    is_cod = lambda r: any(w in r["Payment Method"].lower() for w in ("cash on delivery", "cod", "الدفع عند"))
+    done = lambda r: r["Cancelled at"] or r["Financial Status"] in PAID or (newest - r["at"]).days >= settle_days
+    waiting = [r for r in rows if is_cod(r) and not done(r)]
+    rows = [r for r in rows if not (is_cod(r) and not done(r))]
+    cod = [r for r in rows if is_cod(r)]
     pre = [r for r in rows if r not in cod and r["Financial Status"] in PAID]
     delivered_cod = [r for r in cod if not r["Cancelled at"] and r["Financial Status"] in PAID]
     refunds = sum(_num(r["Refunded Amount"]) for r in pre + delivered_cod)
+    sales = sum(_num(r["Total"]) for r in pre + delivered_cod)
+    n = sum(r["units"] for r in rows)
     return {"orders": len(rows), "currency": rows[0]["Currency"] if rows else None, "cod_orders": len(cod), "cod_delivered": len(delivered_cod),
-            "prepaid_orders": len(pre), "average_order": round(sum(_num(r["Total"]) for r in rows) / len(rows), 2) if rows else None,
-            "refunded_orders": sum(_num(r["Refunded Amount"]) > 0 for r in pre + delivered_cod), "sales": round(sum(_num(r["Total"]) for r in pre + delivered_cod), 2),
+            "prepaid_orders": len(pre), "cod_not_settled_left_out": len(waiting),
+            "average_order": round(sum(net(r) for r in rows) / len(rows), 2) if rows else None, "units_per_order": round(n / len(rows), 3) if rows else None,
+            "refunded_orders": sum(_num(r["Refunded Amount"]) > 0 for r in pre + delivered_cod), "refund_share_of_sales": round(refunds / sales, 4) if sales else 0.0,
+            "sales": round(sales, 2),
             "refunds": round(refunds, 2)}
 
 
@@ -76,15 +92,15 @@ def _range(node, key):
     return (p["v"], p.get("lo", p["v"]), p.get("hi", p["v"])) if isinstance(p, dict) else (p, p, p)
 
 
-def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd: float) -> dict:
+def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd: float, goods_per_order: float | None = None) -> dict:
     """fx_to_usd: dollars for one unit of the store currency. Ad and store currency must be the same."""
     raw_model, raw_market = params.load_raw("models")[model], params.load_raw("markets")[market]
     ok = orders["prepaid_orders"] + orders["cod_delivered"]
     ov, notes = {}, []
     if ok:
-        mean, lo, hi = blend_rate(orders["refunded_orders"], ok, *_range(raw_model, "return_rate"))
+        mean, lo, hi = blend_rate(orders["refund_share_of_sales"] * ok, ok, *_range(raw_model, "return_rate"))
         ov["model.return_rate"] = round(mean, 4)
-        notes.append(f"return rate {mean:.1%} (90% band {lo:.1%} to {hi:.1%}) from {ok} delivered orders")
+        notes.append(f"refunds {mean:.1%} of sales (90% band {lo:.1%} to {hi:.1%}) from {ok} delivered orders")
     if orders["cod_orders"]:
         c0, r0 = _range(raw_market, "cod_confirm"), _range(raw_market, "cod_refuse")
         base = c0[0] * (1 - r0[0])
@@ -94,6 +110,12 @@ def override(market: str, model: str, orders: dict, ads: dict | None, fx_to_usd:
     level = scenario.tables()["markets"][market]["price_level"]
     if orders["average_order"]:
         ov["model.base_price"] = round(orders["average_order"] * fx_to_usd / level, 2)
+        if goods_per_order is not None:
+            net_price = orders["average_order"] * fx_to_usd / (1 + scenario.tables()["markets"][market]["vat"])
+            share = scenario.tables()["models"][model]["goods_mode"] != "abs"
+            ov["model.goods_share" if share else "model.goods"] = round(goods_per_order / net_price if share else goods_per_order, 4)
+        else:
+            notes.append(f"goods cost is still the repo's guess for ONE unit, and an order holds {orders['units_per_order']} units: give --goods, the real goods cost per order in USD, before using the break-even")
     out = {"override": ov, "notes": notes}
     if ads and orders["orders"]:
         if ads["currency"] and ads["currency"] != orders["currency"]:

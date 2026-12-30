@@ -107,7 +107,8 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         cod_fee=m["cod_fee"], rto_cost=m["rto_cost"], rto_resale=b.get("rto_resale", 0.0),
         dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"],
     )
-    cpa = (ch["cpa_ref"] * m["cpm"] / ch["cpm_ref"]
+    local = m["google_click"] if ch_name == "google_shopping" and "google_click" in m else m["cpm"] / ch["cpm_ref"]
+    cpa = (ch["cpa_ref"] * local
            * (price / m["price_level"] / ch["aov_ref"]) ** ch.get("elasticity", common["elasticity"])
            * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
     if cod == 0:

@@ -56,11 +56,28 @@ def get(ident: str) -> dict | None:
     return next((r for r in rows() if r.get("id") == ident), None)
 
 
+def country_test(r: dict) -> dict:
+    """The card names the model to try; the numbers are computed now, so they never go stale."""
+    from . import choose, scenario
+    out = {"why": r["first_test"].get("why")}
+    for label, t in (("first", r["first_test"]), ("alternative", r["first_test"].get("alternative") or {})):
+        try:
+            c = scenario.build(r["id"], t.get("model", ""))
+        except (scenario.NotApplicable, KeyError):
+            continue
+        out[label] = {"model": c.model, "price_usd": round(c.order.price, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
+                      **choose.first_test(c, 1e9), "product_must": choose.product_bar(c.market, c.model)}
+        out[label].pop("products_affordable_now")
+    return out
+
+
 def line(r: dict) -> str:
     if r["kind"] == "fact":
         return f"F:{r['id']} = {r['value']} {r['unit']} [{r['market']}] ({r['confidence']}, read {r['accessed']}) {r.get('claim') or r.get('claim_ar')} <{r['source_url']}>"
     head = r.get("title") or r.get("name") or r.get("claim") or r.get("trigger") or r.get("practice") or r.get("lesson") or r.get("what_happened") or r.get("use") or r.get("what") or r.get("idea") or ""
-    return f"{r['kind']}:{r.get('id')} {str(head)[:220]} ({r['file']})"
+    if r["kind"] == "event":
+        head = f"{r.get('date') or r.get('start')} {r.get('end') or ''} prepare by {r.get('prepare_by')}: {head}"
+    return f"{r['kind']}:{r.get('id')} {str(head)[:240]} ({r['file']})"
 
 
 def results(name: str, **where) -> list[dict]:

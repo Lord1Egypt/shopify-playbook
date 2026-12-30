@@ -17,9 +17,9 @@ def show(x) -> None:
     print(json.dumps(x, ensure_ascii=False, indent=1, default=str))
 
 
-def pairs(items: list[str]) -> dict:
+def pairs(items) -> dict:
     out = {}
-    for s in items or []:
+    for s in (x for group in items or [] for x in group):
         k, _, v = s.partition("=")
         if not v:
             raise SystemExit(f"--set wants scope.name=value, got {s}")
@@ -68,6 +68,8 @@ def c_find(a):
 def c_show(a):
     from . import search
     r = search.get(a.id)
+    if r and r["kind"] == "country":
+        r = {**r, "first_test": search.country_test(r)}
     show(r if r else {"error": f"no record {a.id}"})
     return 0 if r else 1
 
@@ -99,6 +101,7 @@ def c_sources(a):
 
 
 def _case(a):
+    """One line instead of a traceback for a wrong market, model or name."""
     from . import scenario
     try:
         return scenario.build(a.market.upper(), a.model, pairs(a.set))
@@ -108,17 +111,22 @@ def _case(a):
 
 
 def c_unit(a):
-    from . import adtest, economics
+    from . import adtest, choose, economics
     c = _case(a)
     show({"market": c.market, "model": c.model, "per_placed_order": economics.as_dict(c.unit), "inputs": vars(c.order),
-          "breakeven_cpa": round(c.unit.contribution, 2), "breakeven_roas": round(economics.breakeven_roas(c.order), 2) if c.unit.contribution > 0 else None,
+          "breakeven_cpa": round(c.unit.contribution, 2),
+          "breakeven_per": {"placed": round(c.unit.contribution, 2), "confirmed": round(c.unit.contribution / max(c.unit.shipped, 1e-9), 2),
+                            "delivered": round(c.unit.contribution / max(c.unit.delivered, 1e-9), 2),
+                            "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order), 2) if c.unit.contribution > 0 else None,
           "median_new_store_cpa": round(c.median_cpa, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
-          "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
+          "product_must": choose.product_bar(c.market, c.model), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
 
 
 def c_sim(a):
     from . import sim
-    r = sim.run(a.market.upper(), a.model, a.capital, override=pairs(a.set) or None, runs=a.runs)
+    _case(a)
+    pol = sim.with_policy(sim.Policy.for_capital(a.capital), max_loss=min(a.stop / a.capital, 1.0)) if a.stop else None
+    r = sim.run(a.market.upper(), a.model, a.capital, policy=pol, override=pairs(a.set) or None, runs=a.runs, days=a.days)
     show({k: round(v, 3) if isinstance(v, float) else v for k, v in r.summary().items()})
 
 
@@ -161,8 +169,8 @@ def c_organic(a):
 
 def c_stock(a):
     from . import stock
-    show(stock.best_price(a.units, a.price, a.weekly, a.elasticity, a.weeks, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads,
-                          holding_week=a.holding, salvage=a.salvage))
+    show(stock.compare_offer(a.units, a.price, a.weekly, a.elasticity, a.weeks, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads,
+                             holding_week=a.holding, offer=a.offer, later=a.later))
 
 
 def c_buy(a):
@@ -173,8 +181,8 @@ def c_buy(a):
 def c_calibrate(a):
     from . import calibrate
     ads = calibrate.read_ads(a.ads) if a.ads else None
-    orders = calibrate.read_orders(a.orders)
-    show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx)})
+    orders = calibrate.read_orders(a.orders, tax_included=not a.tax_on_top)
+    show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx, a.goods)})
 
 
 def c_study(a):
@@ -297,7 +305,7 @@ def main(argv=None) -> int:
     def case(q):
         q.add_argument("market")
         q.add_argument("model", help="id from data/model/models.toml")
-        q.add_argument("--set", action="append", metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
+        q.add_argument("--set", action="append", nargs="+", default=[], metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
         return q
 
     add("init", c_init, "create state/ with intake, log and product files")
@@ -318,6 +326,8 @@ def main(argv=None) -> int:
     q = case(add("sim", c_sim, "first-year cash simulation (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
+    q.add_argument("--stop", type=float, help="stop after losing this many USD; default 35%% of capital")
+    q.add_argument("--days", type=int, default=365)
     add("landed", c_landed, "compare supply routes from a TOML file of [[route]] tables, fields in playbook/landed.py").add_argument("file")
     q = add("adtest", c_adtest, "keep, kill or scale one product")
     for n, t in (("spend", float), ("orders", int), ("breakeven", float), ("median", float)):
@@ -342,7 +352,7 @@ def main(argv=None) -> int:
     q = add("stock", c_stock, "price that clears goods already owned, or sell the lot")
     for n in ("units", "price", "weekly", "elasticity", "weeks"):
         q.add_argument(n, type=float)
-    for n in ("cost-per-sale", "fees", "ads", "holding", "salvage"):
+    for n in ("cost-per-sale", "fees", "ads", "holding", "offer", "later"):
         q.add_argument(f"--{n}", type=float, default=0.0)
     q = add("buy", c_buy, "price check for buying an existing store")
     q.add_argument("price", type=float)
@@ -353,6 +363,8 @@ def main(argv=None) -> int:
     q.add_argument("orders")
     q.add_argument("--ads")
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
+    q.add_argument("--goods", type=float, help="real goods and inbound freight cost per order, USD")
+    q.add_argument("--tax-on-top", action="store_true", help="tax is added at checkout (US, Canada), not inside the price")
     add("study", c_study, "re-run a study into results/").add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
