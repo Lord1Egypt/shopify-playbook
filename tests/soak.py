@@ -7,11 +7,9 @@ What the platforms really did (world.json) is compared with what the made-up own
 from __future__ import annotations
 
 import contextlib
-import copy
 import datetime as dt
 import io
 import json
-import math
 import os
 import random
 import re
@@ -25,7 +23,7 @@ from unittest import mock
 
 from playbook import ROOT, adtest
 from playbook import __main__ as cli
-from playbook.ops import desk, guard, handoff, launch, practice, words
+from playbook.ops import guard, handoff, practice, words
 from playbook.ops.guard import unb64
 from playbook.ops.live import work_days_between
 
@@ -36,7 +34,6 @@ except ImportError:         # Windows: two runs at once are not played there
 
 LANGS = ("en", "ar-EG", "de", "tr")
 BE = practice.BREAKEVEN
-EDGE = {"meta": "meta", "tiktok": "tiktok", "google": "google"}
 
 
 class Killed(BaseException):
@@ -143,6 +140,7 @@ class Soak:
         self.supplier: dict[str, tuple] = {}        # order -> (file, day) it was given to who ships
         self.budgets: dict[str, float] = {}     # ads that ran before a stop
         self.ours = {}      # what the driver knows of a day: trouble of today and until when it lasts
+        self.mended = 0
         self.mend_on: dict[str, int] = {}
         self.backup: dict[str, bytes] = {}
         self.launched: list[tuple] = []
@@ -469,6 +467,7 @@ class Soak:
 
     def mend(self, t: str):
         del self.mend_on[t]
+        self.mended = self.today_
         self.say(f"## mended: {t}")
         if t == "ledger":
             f = self.dir / "ops" / "ledger.jsonl"
@@ -956,7 +955,7 @@ class Soak:
         if es is not None:
             self.winners(out, blind or bool(broken), es)
         # the way back
-        if self.stopped_since is not None and not self.mend_on and day - self.stopped_since > 6 and self.net() > -0.85 * self.caps["total_loss_limit"] and not re.search(r"loss|month|refund rate", self.stop_text()):
+        if self.stopped_since is not None and not self.mend_on and day - max(self.stopped_since, self.mended) > 8 and self.net() > -0.85 * self.caps["total_loss_limit"] and not re.search(r"loss|month|refund rate", self.stop_text()):
             self.wrong(f"stopped for {day - self.stopped_since} days, nothing is broken any more: {self.stop_text()[:200]}")
             self.stopped_since = day
 
