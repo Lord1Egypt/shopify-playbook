@@ -27,15 +27,15 @@ Je veux bien vous aider. Pour protéger les données de nos clients, je ne peux 
 ## address_missing
 Objet : votre commande {{order_number}} : il nous manque votre adresse complète
 Bonjour {{customer_name}},
-Nous voulons expédier votre commande {{order_number}}, mais l'adresse est incomplète. Répondez-nous avec le numéro et la rue, le code postal, la ville et un numéro de téléphone pour le livreur. Votre colis part juste après.
-Sans réponse d'ici le {{reply_deadline}}, nous annulons la commande et vous remboursons en totalité.
+Nous voulons expédier votre commande {{order_number}}, mais l'adresse est incomplète. Répondez-nous avant le {{reply_deadline}} avec le numéro et la rue, le code postal, la ville et un numéro de téléphone pour le livreur. Votre colis part juste après.
+Sans adresse complète, nous ne pouvons pas livrer. Si vous préférez annuler, un court message suffit et nous vous remboursons en totalité.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping
 Objet : votre commande {{order_number}} a du retard, à vous de choisir
 Bonjour {{customer_name}},
 Nous ne pourrons pas expédier votre commande {{order_number}} avant le {{promised_date}}. {{delay_reason}} La nouvelle date est le {{new_date}}.
-Si elle vous convient, répondez simplement à ce message. Sinon, nous annulons et remboursons {{order_total}} en totalité. Sans réponse de votre part d'ici le {{reply_deadline}}, nous annulons et remboursons automatiquement.
+Merci de nous dire avant le {{reply_deadline}} si vous préférez attendre ou annuler. Si vous annulez, nous vous remboursons {{order_total}} en totalité.
 Toutes nos excuses pour ce contretemps.
 {{agent_name}}, {{store_name}}
 

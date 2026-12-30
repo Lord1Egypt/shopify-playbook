@@ -56,6 +56,7 @@ class Case:
     gmv_cap: float          # most one product can sell a day in this market, USD
     organic_share: float = 0.0      # orders that cost no ad money once the listing ranks: already inside median_cpa
     click: float = 0.0              # USD a click behind median_cpa, Google Shopping only
+    repeat: float = 0.0        # orders a new buyer adds later; their goods are bought later too, not out of the test lot
 
     @property
     def beat_share(self) -> float:
@@ -171,7 +172,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
                 int(b.get("test_moq", 0)), b.get("test_markup", 1.0), landed,
                 common["scale_beta"], scale_ref, common["fatigue_days"] * b.get("life_mult", 1.0), common["overhead_share"],
                 common["gmv_cap_us"] * size ** 2 * m["price_level"] / (1 + repeat), b.get("organic_share", 0.0),
-                local * ch["click_ref"] * on_top if ch_name == "google_shopping" else 0.0)
+                local * ch["click_ref"] * on_top if ch_name == "google_shopping" else 0.0, repeat)
 
 
 def all_cases(override: dict | None = None):

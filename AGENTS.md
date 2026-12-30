@@ -9,7 +9,7 @@ You are a model asked to plan, start or run an online selling business for one o
 4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money for the business and how much of it they accept to lose, hours a week, languages, ad money yes or no, companies, goods or a running store they already have, what they want to sell and what they can do for pay. One message, short.
 5. `python3 -m playbook choose state/intake.toml`. Report the loss side first. If it says "do not start", say so.
    A store that already sells: skip `choose` (it puts that store first as well, when `store_sales_month_usd` is in the intake). `calibrate` its exports, `cash state/cash.toml`, `show fail:<problem>`, then `rb.go-live` step 1b.
-6. Open the matching runbook (`grep '^## rb' docs/runbooks.md`) and follow it.
+6. Open the matching runbook (`show rb.<name>` prints one, a wrong name lists all) and follow it.
 
 Talk to the owner in the language and dialect they wrote in: short messages, English technical terms, no reports unless asked. `languages` in the intake says which customer texts they can check. Work in English in the files; some older notes are in Arabic.
 
@@ -19,6 +19,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Job | Command | File |
 |---|---|---|
 | Which country, model, platform | `choose`, `unit`, `sim` | `data/routes.toml`, `data/countries.toml`, `docs/coverage.md` |
+| What has to be true before it pays: goods cost, price, ad cost, second orders | `win <market> <model> <money> --target 0.4` | `docs/results.md`, table of an even chance |
 | Compare or connect a platform | `find <platform> --kind platform`, `show <id>` | `data/platforms.toml` (pros, cons, fees, who may sell, API, what an agent can automate) |
 | Amount in another currency | `fx 45 EUR EGP` | `data/fx.csv` |
 | How much money for what | `buy`, `stock` | `docs/capital.md` |
@@ -26,6 +27,8 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Wholesale goods on Trendyol, noon, Jumia, Shopee and the like | `floor TR marketplace_local` | `rb.local-listing`, `docs/coverage.md` (price floors) |
 | Marketing with or without money | `adtest`, `abtest`, `organic`, `etsy` | `docs/marketing.md`, `data/channels.toml`, `data/tactics/` |
 | Sell goods the owner already has | `stock <units> <price> <weekly sales> <elasticity> <weeks> --offer <trader price>` | `docs/capital.md`, `templates/wholesale/` |
+| Own goods from outside the EU into it | `legal FR --goods "<words>" --seller MA`, `show rb.export` | `rb.export` |
+| A store that sells: raise it, new country, second store, buy one | `show rb.next`, `buy`, `ops total` | `rb.next`, `docs/capital.md` |
 | Owner with no money but a skill | `etsy`, `organic` | `docs/capital.md` plan 0, `templates/service/` |
 | Text for pages, support, policies, ads, approvals | `find <topic> --kind template` | `templates/index.toml` first, then one file |
 | Money runs short, payouts late, supplier wants cash | `cash state/cash.toml` | `data/cash.example.toml`, `rb.payout-hold`, `templates/cash/` |

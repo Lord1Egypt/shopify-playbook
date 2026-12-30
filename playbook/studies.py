@@ -320,5 +320,10 @@ def scaling():
     return write("scaling", pmap(_scaling, jobs))
 
 
+def win():
+    from . import win as w
+    return w.study()
+
+
 STUDIES = {"scaling": scaling, "policy": policy, "feasibility": feasibility, "sensitivity": sensitivity, "stress": stress,
-           "portfolio": portfolio, "organic": organic, "robust": robust, "caps": caps}
+           "portfolio": portfolio, "organic": organic, "robust": robust, "caps": caps, "win": win}

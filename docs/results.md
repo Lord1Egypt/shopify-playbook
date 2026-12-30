@@ -123,6 +123,60 @@ Share of stores that get an order for less than break-even, when one input moves
 | US | marketplace_stock | 57% | base_price 22 to 50: 7% to 80% | price_level 0.75 to 1.2: 15% to 74% | cpa_adj 0.6 to 2: 78% to 27% | organic_share 0.1 to 0.7: 39% to 83% |
 | US | print_on_demand | 18% | price_level 0.75 to 1.2: 3% to 31% | base_price 27 to 45: 7% to 33% | cpa_adj 0.6 to 1.5: 33% to 7% | cpa_market_adj 0.75 to 1.6: 28% to 7% |
 
+## What has to be true for an even chance at 5,000
+
+One lever at a time, solved until half of the simulated years end above zero; the solved figure counts as known (a written quote, a tested price, 100 clicks). USD per order. In brackets: outside every value seen for this model, so do not plan on it. `win <market> <model> <capital> --target 0.4` for your own case with `--set`.
+
+| market | model | loss now | break-even / ad cost now | goods cost, now to needed | price needed, same goods | ad cost needed | repeat orders per buyer in 90 days | goods and ads together |
+|---|---|---|---|---|---|---|---|---|
+| ID | cod_dropship | 54% | 5.10 / 4.85 | 7.49 to 6.97 | 21.04 | 4.61 | 0.11 | 7.28 and 4.72 |
+| TH | cod_stock | 54% | 11.48 / 7.76 | 6.13 to 5.87 | 25.44 | 7.43 | 0.11 | 6.00 and 7.59 |
+| TH | cod_dropship | 56% | 6.93 / 6.67 | 9.54 to 8.40 | 26.20 | 5.92 | 0.14 | 9.14 and 6.39 |
+| VN | cod_stock | 59% | 7.74 / 6.41 | 4.97 to 3.68 | 23.41 | 5.24 | 0.26 | 4.59 and 5.91 |
+| LK | cod_stock | 59% | 8.67 / 4.33 | 5.35 to 4.33 | 22.58 | 3.63 | 0.25 | 5.01 and 4.06 |
+| BD | cod_stock | 60% | 4.80 / 3.30 | 3.59 to 2.78 | 17.93 | 2.72 | 0.23 | 3.31 and 3.05 |
+| IN | cod_stock | 60% | 4.56 / 4.79 | 3.71 to 2.82 | 18.22 | 3.98 | 0.27 | 3.42 and 4.42 |
+| BD | cod_dropship | 62% | 3.31 / 3.18 | 5.59 to (3.98) | 18.17 | 2.42 | (0.36) | 4.96 and 2.82 |
+| BR | digital | 63% | 11.84 / 9.12 | - | 24.96 | 8.09 | 0.30 |  |
+| LK | cod_dropship | 63% | 5.11 / 3.87 | 8.32 to (5.92) | 23.51 | 2.75 | (0.46) | 7.15 and 3.32 |
+| VN | cod_dropship | 65% | 4.57 / 5.82 | 7.73 to (4.90) | 25.31 | 4.14 | (0.48) | 6.48 and 4.88 |
+| MY | cod_stock | 65% | 16.42 / 16.65 | 8.26 to (5.47) | 39.21 | 12.43 | (0.36) | 7.16 and 14.42 |
+| TH | marketplace_local | 65% | 4.59 / 1.79 | 7.07 to 6.02 | 21.26 | 1.30 | (0.41) | 6.57 and 1.66 |
+| FR | digital | 68% | 17.83 / 15.20 | - | 51.38 | 11.99 | (0.50) |  |
+| MY | cod_dropship | 69% | 9.54 / 14.17 | 12.85 to (7.25) | 38.25 | 9.49 | (0.53) | 10.77 and 11.88 |
+| TR | marketplace_local | 71% | 3.89 / 1.50 | 8.28 to 6.59 | 29.51 | (0.67) | (1.08) | 7.12 and 1.29 |
+| DE | digital | 74% | 19.77 / 19.40 | - | 69.62 | 13.54 | (0.67) |  |
+| EG | cod_stock | 74% | 4.84 / 6.63 | 5.01 to (1.31) | 30.73 | (3.88) | (0.76) | 3.81 and 5.05 |
+| LK | marketplace_local | 74% | 3.37 / 1.04 | 6.16 to 4.95 | 18.53 | (0.45) | (1.32) | 5.34 and 0.90 |
+| ZA | digital | 77% | 8.95 / 9.68 | - | (37.41) | 5.87 | (0.86) |  |
+| BD | marketplace_local | 77% | 1.01 / 0.74 | 4.14 to 3.18 | 14.50 | (0.32) | - | 3.53 and 0.63 |
+| DE | high_ticket | 78% | 147.10 / 181.60 | - | - | 112.60 | - | - |
+| MX | digital | 78% | 11.57 / 13.84 | - | (46.98) | (8.20) | (0.90) |  |
+| EG | cod_dropship | 79% | 3.37 / 6.55 | 7.79 to (1.98) | 31.39 | (3.28) | (1.10) | (5.55 and 4.66) |
+| CL | cod_stock | 80% | 9.07 / 7.78 | 6.64 to (1.60) | 44.33 | (3.62) | (1.05) | 4.72 and 5.54 |
+| HU | cod_dropship | 80% | 7.62 / 12.72 | 11.01 to (3.42) | 47.87 | (5.83) | (1.32) | (7.76 and 8.96) |
+| MY | marketplace_local | 82% | 6.59 / 3.80 | 9.52 to (6.57) | 33.84 | (1.50) | (1.10) | 7.58 and 3.02 |
+| HU | cod_stock | 82% | 12.14 / 14.46 | - | (57.75) | (6.63) | (1.11) | 4.79 and 9.79 |
+| EG | marketplace_local | 83% | 1.95 / 1.76 | 5.77 to (4.03) | 21.85 | (0.73) | (1.35) | 4.68 and 1.42 |
+| IN | cod_dropship | 83% | 2.20 / 4.40 | 5.77 to (1.63) | 23.54 | (1.93) | (1.42) | (4.02 and 3.07) |
+| VN | marketplace_local | 86% | 1.52 / 1.56 | 5.73 to (3.79) | 21.66 | (0.45) | - | 4.44 and 1.21 |
+| NL | dealer_dropship | 88% | 6.81 / 13.35 | 42.68 to (31.58) | 101.50 | (4.99) | - | 35.48 and 11.09 |
+| DK | dealer_dropship | 89% | 8.59 / 16.49 | 40.90 to (25.66) | 109.50 | (5.59) | - | (31.98 and 12.89) |
+| CZ | marketplace_local | 90% | 5.64 / 3.86 | 9.49 to (4.82) | 48.88 | (0.58) | - | (6.49 and 2.64) |
+| HU | marketplace_local | 93% | 4.04 / 3.41 | 8.16 to (4.03) | 43.71 | (0.34) | - | (5.46 and 2.28) |
+| DE | dealer_dropship | 94% | 6.00 / 16.02 | 40.74 to (27.28) | 98.97 | (4.75) | - | (31.86 and 12.52) |
+| CZ | dealer_dropship | 94% | 6.43 / 19.63 | 35.71 to (18.14) | 103.50 | (3.48) | - | (25.17 and 13.83) |
+| AT | dealer_dropship | 94% | 6.20 / 17.31 | 40.84 to (23.61) | 108.70 | (4.53) | - | (30.50 and 12.93) |
+| TR | dealer_dropship | 95% | 4.34 / 14.43 | 31.18 to (19.12) | 80.15 | (3.17) | - | (23.73 and 10.98) |
+| PK | marketplace_local | 95% | 0.40 / 1.24 | 3.20 to (1.04) | 15.95 | - | - | (1.83 and 0.71) |
+| FR | dealer_dropship | 97% | 4.11 / 16.33 | 36.89 to (20.81) | 98.17 | (3.13) | - | (26.77 and 11.85) |
+| IE | dealer_dropship | 97% | 5.48 / 19.63 | 40.70 to (19.81) | 118.60 | (3.89) | - | (28.40 and 13.69) |
+| BE | dealer_dropship | 98% | 4.52 / 17.59 | 39.63 to (18.45) | 112.40 | (2.62) | - | (27.37 and 12.14) |
+| NZ | dealer_dropship | 98% | 4.83 / 20.18 | 36.66 to (16.04) | 102.00 | (3.58) | - | (25.32 and 13.94) |
+| GB | dealer_dropship | 98% | 5.72 / 25.10 | 37.33 to (14.49) | 111.80 | (4.45) | - | (24.73 and 16.63) |
+
+The other 94 cases that were tried have no such move inside the values seen, and cases that lose in 98% of years or more were not tried: another market or model, not a better product.
+
 ## What a daily limit on ads does to the average year
 
 Mean result ± error at a limit of so many USD a day. The chance of a loss hardly moves: a limit costs only the winners, and near 20 a day they no longer pay for the losers. Where 300 beats no limit, the budget outran the product: the last dollars cost more than they brought.

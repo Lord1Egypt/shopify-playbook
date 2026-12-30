@@ -27,15 +27,15 @@ Ik help je graag verder. Om de gegevens van onze klanten te beschermen, kan ik a
 ## address_missing
 Onderwerp: Je bestelling {{order_number}}: we missen je volledige adres
 Hallo {{customer_name}},
-We willen je bestelling {{order_number}} versturen, maar het adres is niet compleet. Stuur je ons straat en huisnummer, postcode, plaats en een telefoonnummer voor de bezorger? Daarna gaat je pakket meteen mee.
-Horen we vóór {{reply_deadline}} niets, dan annuleren we de bestelling en krijg je het hele bedrag terug.
+We willen je bestelling {{order_number}} versturen, maar het adres is niet compleet. Stuur je ons uiterlijk {{reply_deadline}} straat en huisnummer, postcode, plaats en een telefoonnummer voor de bezorger? Daarna gaat je pakket meteen mee.
+Zonder volledig adres kunnen we niet leveren. Wil je liever annuleren? Eén kort bericht is genoeg, dan krijg je het hele bedrag terug.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping
 Onderwerp: Je bestelling {{order_number}} is vertraagd, wat heeft je voorkeur?
 Hallo {{customer_name}},
 Het lukt ons niet om bestelling {{order_number}} vóór {{promised_date}} te versturen. {{delay_reason}} De nieuwe verzenddatum is {{new_date}}.
-Is dat goed voor je? Dan is een kort antwoord genoeg. Liever niet? Dan annuleren we en krijg je {{order_total}} volledig terug. Horen we vóór {{reply_deadline}} niets, dan annuleren we en betalen we automatisch terug.
+Laat je ons uiterlijk {{reply_deadline}} weten of je wilt wachten of annuleren? Bij annuleren krijg je {{order_total}} volledig terug.
 Onze excuses voor het ongemak.
 {{agent_name}}, {{store_name}}
 

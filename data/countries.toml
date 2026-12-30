@@ -1312,7 +1312,7 @@ delivery = "Mercado Libre charges a seller ARS 8,590 for a free home delivery of
 channels = [
   "Meta: one unsourced CPM range, 1.40 to 3.60 [F:meta.cpm.range.ar.2026]",
   "TikTok: a business in Argentina opens its own ad account [F:tiktok.ads.selfserve.ar]",
-  "Mercado Libre, the largest shop site: 11.8 to 17.14% [F:ar.marketplace.meli.commission] plus about ARS 2,300 a unit on cheap items [F:ar.marketplace.meli.fixed]",
+  "Mercado Libre, the largest shop site: 11.8 to 17.14% [F:ar.marketplace.meli.commission] plus ARS 1,330 to 3,400 a unit on items under ARS 33,000 [F:ar.marketplace.meli.fixed]",
 ]
 season = "2027 (dates know-how): back to school in late February, Hot Sale in May, Father's Day June 20, Children's Day in August, Mother's Day October 17, CyberMonday early November, bonus pay in June and December. Summer goods sell November to February."
 first_test = { model = "cod_stock", why = "Based there: a small lot bought in pesos from Buenos Aires wholesalers, paid by card with three instalments; the model name says cash, here 90% of orders are prepaid. From about USD 36 (ARS 58,000) 44 of 100 stores beat break-even; capital 2,500 loses its test money in 89% of runs. Count profit in dollars at today's rate and restock at once.", alternative = { model = "marketplace_local", why = "Mercado Libre for goods above ARS 33,000, where the fixed charge ends; below it the margin is gone. The model says do not start at USD 21." } }

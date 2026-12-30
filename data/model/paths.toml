@@ -10,9 +10,9 @@
 AE = { fees = "noon", cards = ["noon", "amazon_ae"] }
 AR = { fees = "Mercado Libre", cards = ["mercadolibre"] }
 AT = { fees = "Kaufland.at", cards = ["kaufland"] }
-BD = { fees = "Daraz", cards = [] }
+BD = { fees = "Daraz", cards = ["daraz"], open_to = "residents" }
 BE = { fees = "bol", cards = ["bol"] }
-BG = { fees = "eMAG", cards = [] }
+BG = { fees = "eMAG", cards = ["emag"], open_to = "EU" }
 BR = { fees = "Shopee and Mercado Livre", cards = ["mercadolibre"] }
 CO = { fees = "Mercado Libre", cards = ["mercadolibre"] }
 CZ = { fees = "Allegro.cz", cards = ["allegro", "kaufland"] }
@@ -20,22 +20,22 @@ DK = { fees = "CDON", cards = [] }
 EG = { fees = "noon", cards = ["noon", "amazon_eg", "jumia"] }
 GH = { fees = "Jumia", cards = [] }
 GR = { fees = "Skroutz", cards = [] }
-HU = { fees = "Allegro.hu", cards = ["allegro"] }
+HU = { fees = "Allegro.hu", cards = ["allegro", "emag"] }
 ID = { fees = "Shopee", cards = [] }
 IE = { fees = "Amazon.ie", cards = [] }
 JP = { fees = "Amazon.co.jp", cards = [] }
 KE = { fees = "Jumia", cards = [] }
-LK = { fees = "Daraz", cards = [] }
+LK = { fees = "Daraz", cards = ["daraz"], open_to = "residents" }
 MX = { fees = "Mercado Libre", cards = ["mercadolibre"] }
 MY = { fees = "Shopee", cards = [] }
 NG = { fees = "Jumia", cards = [] }
 NL = { fees = "bol", cards = ["bol"] }
 NZ = { fees = "Trade Me", cards = [] }
 PE = { fees = "Mercado Libre", cards = ["mercadolibre"] }
-PK = { fees = "Daraz", cards = [] }
+PK = { fees = "Daraz", cards = ["daraz"], open_to = "residents" }
 PL = { fees = "Allegro", cards = ["allegro", "kaufland"] }
 PT = { fees = "Worten", cards = [] }
-RO = { fees = "eMAG", cards = [] }
+RO = { fees = "eMAG", cards = ["emag"], open_to = "EU" }
 SA = { fees = "Amazon.sa", cards = ["noon", "amazon_sa"] }
 SE = { fees = "CDON", cards = [] }
 SG = { fees = "Shopee", cards = [] }
@@ -78,7 +78,7 @@ evidence = "unit"
 route = "eg-digital-mor"
 models = ["digital"]
 without_ads = ["digital"]
-platforms = ["gumroad"]
+platforms = ["gumroad", "polar"]
 evidence = "simulated"
 
 [[path]]
@@ -197,5 +197,5 @@ evidence = "simulated"
 route = "other-digital-mor"
 models = ["digital"]
 without_ads = ["digital"]
-platforms = ["gumroad"]
+platforms = ["gumroad", "polar"]
 evidence = "simulated"

@@ -62,6 +62,7 @@ A store needs money before it earns any; a skill does not. Order: (1) paid custo
 Without ad money: fixed cost must be 0 until the 20th order. Marketplace and Etsy accounts, no paid store.
 
 ## Several stores
+0. Order of moves for a store that sells, with the test and the number that decides: `rb.next`.
 1. Second store only when the first pays its fixed cost and one person can be away for a week. Under 25,000 it does not improve the odds.
 2. Good reasons for a second store: another country with its own currency and law, another buyer, another failure risk (platform, processor, supplier). Bad reason: "more niches".
 3. Same owner, same address, all stores declared. Several stores never serve to get round a ban, a one-account rule or a rating.

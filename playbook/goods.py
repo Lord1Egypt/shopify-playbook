@@ -41,9 +41,9 @@ def from_abroad(market: str, home: str, companies: set[str] = frozenset()) -> li
     """Fixed lines for a seller with no seat in the market's customs union: importer, responsible person, VAT."""
     if market in EU and outside(home, companies):
         return [f"{market}, seller outside the EU: name a responsible person with an EU address on the product page and the pack [F:eu.gpsr.responsible_person] [F:eu.gpsr.listing_info]: a paid service, or the importer",
-                f"{market}, seller outside the EU: somebody is the importer. For stock: an EORI number and a customs declarant with a seat in the EU [K]; goods under a CE rule: the importer holds the declaration of conformity [F:eu.ce.importer_docs]",
-                f"{market}, seller outside the EU: VAT from the first order; the 10,000 EUR limit is only for sellers based in the EU [K]. Parcels up to 150 EUR sent to the buyer: VAT at checkout through IOSS [F:eu.vat.ioss_limit], for most home countries only through an intermediary based in the EU [K]. "
-                f"Stock kept in {market}: a VAT number there before the first unit arrives, in many member states with a fiscal representative [K], and import VAT at the border"]
+                f"{market}, seller outside the EU: somebody is the importer. For stock: an EORI number and a customs declarant with a seat in the EU [F:eu.eori.non_eu_where] [F:eu.import.declarant_in_eu]; goods under a CE rule: the importer holds the declaration of conformity [F:eu.ce.importer_docs]",
+                f"{market}, seller outside the EU: VAT from the first order; the 10,000 EUR limit is only for sellers based in one EU state [F:eu.vat.oss_threshold_eu_only]. Parcels up to 150 EUR sent to the buyer: VAT at checkout through IOSS [F:eu.vat.ioss_limit], through an intermediary based in the EU, 20 to 300 EUR a month [F:eu.vat.ioss_intermediary] [F:eu.vat.ioss_intermediary.price_month]; no trade preference counts there [F:eu.customs.ioss_no_preference]. "
+                f"Stock kept in {market}: a VAT number there before the first unit arrives, in France and other states with a fiscal representative [F:fr.vat.fiscal_rep.non_eu], and import VAT at the border"]
     if market == "GB" and "GB" not in {home} | set(companies):
         return ["GB, seller abroad: VAT from the first sale, no limit [F:uk.vat.overseas_seller]; parcels up to 135 GBP: VAT at checkout [F:uk.vat.135_rule]; stock kept there: VAT number, EORI and an importer first [K]"]
     return []

@@ -199,8 +199,9 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
     landed = np.maximum(col(lambda c: c.unit_landed), 0.01)
     if stock_model:     # goods are paid for in lots, and returned goods come back as units, not as money
         upfront = col(lambda c: c.unit.upfront - c.unit.shipped * c.unit_landed)
-        later = col(lambda c: c.unit.later + c.unit.recovered)
-        units_net = np.maximum(col(lambda c: c.unit.goods_cost), 0) / landed
+        again = col(lambda c: c.repeat / (1 + c.repeat))        # share of the goods that later orders of the same buyer take: paid when the money is in, not from the first lots
+        later = col(lambda c: c.unit.later + c.unit.recovered) + again * np.maximum(col(lambda c: c.unit.goods_cost), 0)
+        units_net = (1 - again) * np.maximum(col(lambda c: c.unit.goods_cost), 0) / landed
         moq = np.maximum(col(lambda c: c.moq), 1)
         test_lot = np.maximum(col(lambda c: c.test_moq), 1)
         test_bill = test_lot * landed * col(lambda c: c.test_markup)

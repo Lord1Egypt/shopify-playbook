@@ -28,8 +28,8 @@ Vă ajut cu plăcere. Pentru a proteja datele clienților noștri, pot vorbi des
 ## address_missing
 Subiect: Comanda {{order_number}}: avem nevoie de adresa completă
 Bună ziua, {{customer_name}},
-Am vrea să expediem comanda {{order_number}}, dar adresa este incompletă. Vă rog să ne răspundeți cu strada și numărul, codul poștal, localitatea, județul și un număr de telefon pentru curier. Imediat ce le avem, coletul pleacă.
-Dacă nu primim un răspuns până pe {{reply_deadline}}, anulăm comanda și vă returnăm toți banii.
+Am vrea să expediem comanda {{order_number}}, dar adresa este incompletă. Vă rog să ne răspundeți până pe {{reply_deadline}} cu strada și numărul, codul poștal, localitatea, județul și un număr de telefon pentru curier. Imediat ce le avem, coletul pleacă.
+Fără adresa completă nu putem livra. Dacă preferați să anulați, un mesaj scurt este de ajuns și vă returnăm toți banii.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping
@@ -38,7 +38,7 @@ Bună ziua, {{customer_name}},
 Nu putem expedia comanda {{order_number}} până pe {{promised_date}}. {{delay_reason}} Noua dată de expediere este {{new_date}}.
 Răspundeți cu 1 dacă păstrați comanda cu data nouă.
 Răspundeți cu 2 dacă o anulați. Vă returnăm integral suma de {{order_total}}.
-Dacă nu primim un răspuns până pe {{reply_deadline}}, anulăm comanda și vă returnăm banii automat.
+Vă rog să ne răspundeți până pe {{reply_deadline}}.
 Îmi cer scuze pentru așteptare.
 {{agent_name}}, {{store_name}}
 

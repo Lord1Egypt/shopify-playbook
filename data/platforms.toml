@@ -1753,3 +1753,150 @@ best_when = "Egyptian or remote seller testing UAE and KSA COD with a Shopify st
 avoid_when = "Items under 80 AED: 20 AED delivery + refusals eat it (know-how)"
 monthly_cost_usd = 0
 unverified = ["payout method for Egyptians", "minimum payout", "who is seller of record for VAT", "Gold is monthly or one-time (vendor pages disagree)"]
+
+[[platform]]
+id = "daraz"
+name = "Daraz (Pakistan, Bangladesh, Sri Lanka)"
+kind = "local_marketplace"
+pros = [
+  "A person can open a shop: ID card and a cheque of their own bank account [F:bd.marketplace.daraz.documents] [F:lk.marketplace.daraz.individual]",
+  "Weekly statement, money five days later [F:pk.marketplace.daraz.payout] [F:bd.marketplace.daraz.payout]",
+  "Buyers pay on delivery and the platform collects (know-how)",
+]
+cons = [
+  "Pakistan: 18.5% on fashion, 16.04% on beauty, 16.65% on home, before 16% tax on the fee [F:pk.marketplace.daraz.commission.fashion] [F:pk.marketplace.daraz.commission.beauty] [F:pk.marketplace.daraz.commission.home]",
+  "Bangladesh: 17.39% on fashion, 14.06% on skin care, before 15% VAT on the fee [F:bd.marketplace.daraz.commission.fashion] [F:bd.marketplace.daraz.commission.beauty]",
+  "On top 2.25 to 3% payment fee and a handling fee per item [F:pk.marketplace.daraz.payment_fee] [F:bd.marketplace.daraz.payment_fee] [F:lk.marketplace.daraz.payment_fee] [F:pk.marketplace.daraz.handling_fee] [F:bd.marketplace.daraz.handling_fee]",
+  "A cancelled order costs the seller up to 30% of the item [F:pk.marketplace.daraz.cancel_penalty]",
+]
+fees = ["pk.marketplace.daraz.commission.fashion", "pk.marketplace.daraz.commission.beauty", "pk.marketplace.daraz.commission.home", "pk.marketplace.daraz.commission.grocery", "pk.marketplace.daraz.payment_fee", "pk.marketplace.daraz.handling_fee", "bd.marketplace.daraz.commission.fashion", "bd.marketplace.daraz.commission.beauty", "bd.marketplace.daraz.payment_fee", "bd.marketplace.daraz.handling_fee", "lk.marketplace.daraz.payment_fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No page read. The penalty for a cancelled order [F:pk.marketplace.daraz.cancel_penalty] makes listing goods you do not hold a losing bet."
+dropshipping.facts = ["pk.marketplace.daraz.cancel_penalty"]
+seller_access.EG = "unknown: only local ID and bank account seen"
+seller_access.TR = "unknown: only local ID and bank account seen"
+seller_access.SA = "unknown: only local ID and bank account seen"
+seller_access.AE = "unknown: only local ID and bank account seen"
+seller_access.other = "yes for residents of PK, BD, LK with local ID and bank account"
+payout = "Weekly, transfer five days after the statement [F:pk.marketplace.daraz.payout]"
+connect.api = "an open platform exists (know-how), not read"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["everything until its API is read: list, price and dispatch by hand in the seller centre"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Resident with goods in hand, price over the floor of `floor BD marketplace_local`, dispatch the same day"
+avoid_when = "Items under about 5 USD: the handling fee and commission leave nothing; goods not in hand"
+monthly_cost_usd = 0
+unverified = ["commission by category in Sri Lanka", "foreign sellers", "API", "dropshipping rule"]
+
+[[platform]]
+id = "emag"
+name = "eMAG (Romania, Hungary, Bulgaria)"
+kind = "local_marketplace"
+pros = [
+  "One account reaches three countries [F:emag.three_countries]",
+  "No subscription; 7 to 25% by category [F:emag.commission.range] [F:emag.bg.commission.range]",
+  "Paid twice a month [F:emag.payout.cycle] [F:emag.payout.days]",
+]
+cons = [
+  "The commission of your category stands only in the contract: ask before signing (note on [F:emag.commission.range])",
+  "2 lei per Genius order [F:emag.seller.genius_fee]",
+  "The buyer pays 1% on every order in Romania [F:emag.customer_order_fee]: compare your price with the web shops after it",
+  "Four company papers [F:emag.seller.documents]; no private person",
+]
+fees = ["emag.commission.range", "emag.bg.commission.range", "emag.seller.genius_fee", "emag.customer_order_fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No page read."
+dropshipping.facts = []
+seller_access.EG = "unknown: no page admits or excludes firms outside the EU [F:emag.seller.documents]"
+seller_access.TR = "unknown: no page admits or excludes firms outside the EU [F:emag.seller.documents]"
+seller_access.SA = "unknown: no page admits or excludes firms outside the EU [F:emag.seller.documents]"
+seller_access.AE = "unknown: no page admits or excludes firms outside the EU [F:emag.seller.documents]"
+seller_access.other = "yes for a Romanian SRL, SA or PFA; other EU firms in practice, with Romanian VAT (note on [F:emag.seller.legal_form])"
+payout = "Orders of days 1 to 15 on the 17th, the rest on the 3rd [F:emag.payout.days]"
+connect.api = "products, offers, orders, version 4.5.1 [F:emag.api.version]"
+connect.auth = "user and allowed IP address (know-how), read the file first"
+connect.approval = "seller account"
+connect.automates = ["offers, stock, prices, orders [F:emag.api.version]"]
+connect.cannot = ["contract and category approval (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "in the file behind the page, not read"
+best_when = "EU firm with stock near Romania or Hungary and a price over the floor of `floor RO marketplace_local`"
+avoid_when = "No company, or a category at 20% and more"
+monthly_cost_usd = 0
+unverified = ["commission by category", "firms outside the EU", "dropshipping rule", "API limits", "terms in Hungary"]
+
+[[platform]]
+id = "ankorstore"
+name = "Ankorstore (wholesale, Europe)"
+kind = "wholesale_marketplace"
+pros = [
+  "Shops order in packs, no ads",
+  "Paid about 2 days after the shop has the goods [F:ankorstore.brand.payout]",
+  "No fixed country list for brands: apply and ask [F:ankorstore.brand.country]",
+]
+cons = [
+  "25% on the first order of a shop it brought, 15% on reorders, from 5 January 2027 [F:ankorstore.brand.commission.first] [F:ankorstore.brand.commission.reorder]",
+  "The brand clears customs, never the shop [F:ankorstore.brand.customs]: stock in the EU or delivery with everything paid",
+  "Trade price is about half of retail (know-how): under 60% gross margin at retail nothing is left",
+]
+fees = ["ankorstore.brand.commission.first", "ankorstore.brand.commission.reorder"]
+dropshipping.allowed = "no"
+dropshipping.rule = "For brands with own goods (know-how); resellers are not what shops look for."
+dropshipping.facts = []
+seller_access.EG = "conditional: no list published, apply [F:ankorstore.brand.country]"
+seller_access.TR = "conditional: no list published, apply [F:ankorstore.brand.country]"
+seller_access.SA = "conditional: no list published, apply [F:ankorstore.brand.country]"
+seller_access.AE = "conditional: no list published, apply [F:ankorstore.brand.country]"
+seller_access.other = "conditional [F:ankorstore.brand.country]"
+payout = "2 days after delivery [F:ankorstore.brand.payout]; to which countries was not read"
+connect.api = "not read"
+connect.auth = "not read"
+connect.approval = "brand admission"
+connect.automates = []
+connect.cannot = ["brand admission"]
+connect.connector = "Shopify app (know-how), check it"
+connect.rate_limit = "not read"
+best_when = "Maker with 10 to 30 items, good packing, stock cleared into the EU: `rb.export`"
+avoid_when = "Bought goods without a brand, one single item, no EU responsible person where the goods need one"
+monthly_cost_usd = 0
+unverified = ["countries it pays out to", "least order value", "API"]
+
+[[platform]]
+id = "polar"
+name = "Polar (merchant of record for files and software)"
+kind = "hosted_builder"
+pros = [
+  "Seller of record: sales taxes of the buyer's country are its work (know-how from its own description)",
+  "5% + 0.50, half of Gumroad's share [F:polar.fee.free]",
+  "Pays Egypt, Morocco, Tunisia, Algeria, Jordan, Turkey and the Gulf states [F:polar.payout.countries]",
+]
+cons = [
+  "1.5% more on cards from outside the US [F:polar.fee.intl_card]",
+  "Keeps its fee on a refund [F:polar.refund.fee_kept]; a dispute costs 15 USD whoever wins [F:polar.dispute.fee]",
+  "Each sale waits 7 days [F:polar.payout.settlement], least payout 10 USD [F:polar.payout.minimum], payout fees on top [F:polar.payout.fee]",
+  "Brings no buyers: visits are your own work",
+]
+fees = ["polar.fee.free", "polar.fee.intl_card", "polar.fee.pro", "polar.dispute.fee", "polar.payout.fee"]
+dropshipping.allowed = "no"
+dropshipping.rule = "Files, licences, subscriptions only; no goods."
+dropshipping.facts = []
+seller_access.EG = "yes, payout listed [F:polar.payout.countries]"
+seller_access.TR = "yes, payout listed [F:polar.payout.countries]"
+seller_access.SA = "yes, payout listed [F:polar.payout.countries]"
+seller_access.AE = "yes, payout listed [F:polar.payout.countries]"
+seller_access.other = "see the list; not Iraq, Libya, Lebanon [F:polar.payout.countries]"
+payout = "Through Stripe Connect Express, 7 days after the sale at the earliest [F:polar.payout.settlement]"
+connect.api = "REST API with webhooks (know-how)"
+connect.auth = "access token (know-how)"
+connect.approval = "account review before the first payout (know-how)"
+connect.automates = ["products, checkout links, licence keys, orders (know-how)"]
+connect.cannot = ["identity check"]
+connect.connector = "none needed"
+connect.rate_limit = "not read"
+best_when = "Developer selling a template, script or small tool at 15 USD or more: `show path.scripts_templates_mor`"
+avoid_when = "Files under 10 USD: the fixed 0.50 is over 5%; bundle them"
+monthly_cost_usd = 0
+unverified = ["review time", "refund rules by country", "API limits"]

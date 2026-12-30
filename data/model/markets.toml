@@ -1428,7 +1428,7 @@ payout_days = { v = 18, src = "K", lo = 0, hi = 35, why = "goes with the fee cho
 dispute_fee = { v = 12, src = "K", lo = 0, hi = 20, why = "gateway dispute fee; no local figure" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
 mkt_commission = { v = 0.145, src = "F:ar.marketplace.meli.commission", lo = 0.118, hi = 0.28, why = "middle of 11.8 to 17.14%; three instalments cost 13.1% more" }
-mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 1.75, why = "ARS 1,115 to 2,810 a unit only on items to ARS 33,000 = 20.6 USD, F:ar.marketplace.meli.fixed" }
+mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 2.1, why = "ARS 1,330 to 3,400 a unit only on items under ARS 33,000 = 20.6 USD, F:ar.marketplace.meli.fixed" }
 mkt_payout = { v = 10, src = "K", lo = 3, hi = 18, why = "after delivery, day not read" }
 
 [LK]

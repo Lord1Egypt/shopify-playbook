@@ -10,13 +10,13 @@ when = "same day the business starts"
 facts = ["de.trade_registration.when"]
 
 [[legal.DE]]
-duty = "Based in Germany: choose the VAT scheme, Kleinunternehmer or normal VAT at 19%; get a VAT ID. VAT 19% on every sale to Germany from abroad. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]"
+duty = "Based in Germany: choose the VAT scheme, Kleinunternehmer or normal VAT at 19%; get a VAT ID. VAT 19% on every sale to Germany from abroad. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]"
 who = "all"
 when = "before_order"
 facts = ["de.vat.small_business.prev_year", "de.vat.standard", "eu.vat.oss_threshold", "eu.vat.ioss_limit"]
 
 [[legal.DE]]
-duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [K]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
+duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [F:eu.vat.reverse_charge_ads] [F:eu.vat.exempt_buys_services]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
 who = "sellers based in the EU who buy ads, apps or marketplace services from a firm in another country"
 when = "before the first ad"
 facts = []
@@ -139,6 +139,36 @@ who = "dealers and importers of machinery"
 when = "before_order"
 facts = ["eu.machinery.dealer.check_ce", "eu.machinery.dealer.check_manual", "eu.machinery.apply_date", "eu.machinery.old_stock"]
 
+[[legal.DE]]
+duty = "Files and downloads: the 14 day withdrawal right ends only when the buyer ticks an empty box asking for supply at once, says that the right is then lost, and the order mail repeats both. Miss one and the buyer may cancel and owes nothing. Texts: templates/policies/digital.de.md"
+who = "sellers of files, courses, licences"
+when = "before_order"
+facts = ["de.digital.withdrawal_consent", "de.digital.withdrawal_confirm"]
+
+[[legal.DE]]
+duty = "After a withdrawal: money back within 14 days of the notice. It may wait for the goods or the proof of posting, never for an inspection. The buyer pays the return parcel only when told so before the order"
+who = "all"
+when = "before_site"
+facts = ["de.withdrawal.refund_from", "de.withdrawal.refund_hold", "de.withdrawal.return_cost"]
+
+[[legal.DE]]
+duty = "A late order stays alive until the buyer cancels or agrees: no automatic cancellation after silence"
+who = "all"
+when = "before_order"
+facts = ["de.delay.seller_no_cancel", "de.delay.silence_default", "de.delay.rescind_is_buyers_right"]
+
+[[legal.DE]]
+duty = "A mail that asks for a review is advertising: only with an unticked consent box and a log of the yes. Switch the automatic review mails of apps off for Germany"
+who = "all who use review apps"
+when = "before_order"
+facts = ["de.review_mail.is_ad", "de.review_mail.consent_law", "de.review_mail.no_existing_customer_exception"]
+
+[[legal.DE]]
+duty = "Product liability insurance: no law forces a trader to have it, but from 9 December 2026 the victim may turn to the EU importer, the representative or the warehouse firm when the maker sits outside the EU, so they ask for the policy. Amazon.de asks above 5,000 EUR a month, three months in a row. Tell the insurer in writing that you import"
+who = "importers, own brands, makers outside the EU"
+when = "before the first import"
+facts = ["eu.product_liability.new_start", "eu.product_liability.who_pays", "de.insurance.product_liability.not_mandatory", "de.insurance.product_liability.price_import", "amazon.de.insurance.threshold"]
+
 [[legal.FR]]
 duty = "Register the business and tell the tax office: micro-entreprise (sole trader, activity purchase and resale) at the online desk of INPI, free, from one month before to 15 days after the start. Do it before the first sale, payment providers ask for the SIRET number [L]. Up to 85,000 EUR of goods a year no VAT: write 'TVA non applicable, art. 293 B du CGI' on invoices [L]; you then cannot take back VAT on stock and ads, so with dear stock choose normal VAT. Send every online buyer an invoice with the order mail. Before 2027-09-01 move to invoicing software that reports sales to private persons"
 who = "sellers based in France"
@@ -147,7 +177,7 @@ fine = "missing invoices: up to 75,000 EUR for a sole trader (state portal)"
 facts = ["fr.register.free", "fr.register.deadline", "fr.vat.exempt_limit.goods", "fr.micro.turnover_limit.goods", "fr.invoice.distance_b2c", "fr.invoice.fine.max", "fr.einvoice.small.start"]
 
 [[legal.FR]]
-duty = "French VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "French VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "fr.vat.standard"]
@@ -186,7 +216,7 @@ when = "before_order; KOR at_threshold (up to 20,000 EUR/year, on request)"
 facts = ["nl.register.when", "kvk.sole-trader.fee.nl", "nl.vat.exempt_limit"]
 
 [[legal.NL]]
-duty = "Dutch VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "Dutch VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "nl.vat.standard"]
@@ -218,7 +248,7 @@ when = "before_order; distance seller register within 3 months of the start"
 facts = ["es.register.social_security.before", "es.autonomo.flat_rate.2027", "es.vat.small_exemption", "es.vat.standard", "es.invoice.simplified_retail", "es.distance_register.months", "es.verifactu.start"]
 
 [[legal.ES]]
-duty = "Spanish VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "Spanish VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "es.vat.standard"]
@@ -245,7 +275,7 @@ fine = "not sourced"
 facts = ["it.scia.online", "it.scia.start", "it.scia.artisan_exempt", "it.forfettario.limit", "it.vies.when", "it.receipt.online_exempt"]
 
 [[legal.IT]]
-duty = "Italian VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "Italian VAT on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "it.vat.standard"]
@@ -337,6 +367,12 @@ when = "after registration"
 fine = "3% of what is owed at day 15, then 10% a year from day 31, and interest"
 facts = ["uk.vat.return.frequency", "uk.vat.return.deadline", "uk.vat.late_return.points", "uk.vat.late_return.penalty", "uk.vat.late_payment.first15days", "uk.vat.late_payment.day16_30", "uk.vat.late_payment.day31", "uk.vat.late_payment.interest", "uk.vat.ttp.online_debt_limit", "uk.vat.ttp.online_months", "uk.vat.ttp.returns_filed", "uk.vat.late_payment.ttp_effect"]
 
+[[legal.GB]]
+duty = "Files and downloads: the 14 day withdrawal right ends only when the buyer ticks an empty box asking for supply at once, says that the right is then lost, and the order mail repeats both. Miss one and the buyer may cancel and owes nothing. Texts: templates/policies/digital.en.md"
+who = "sellers of files, courses, licences"
+when = "before_order"
+facts = ["uk.digital.cancel_lost", "uk.digital.confirm"]
+
 [[legal.US]]
 duty = "Mail Order Rule: ship in the stated time, or within 30 days if none is stated; on delay get consent or refund unasked"
 who = "every seller, dropshippers included"
@@ -368,7 +404,7 @@ fine = "not sourced"
 facts = ["us.fcc.authorization", "us.battery.test_summary", "us.cosmetics.facility_registration", "us.cosmetics.product_listing", "us.food.facility_registration", "us.food.prior_notice", "us.medical.registration", "us.medical.premarket"]
 
 [[legal.US]]
-duty = "GAP, not read yet: state warnings on goods (California Proposition 65 first), fibre, care and origin labels on clothing, product liability insurance. No fact in this repo. Ask the maker for a written answer on Proposition 65, and an insurance broker for a price, before the first lot [K]"
+duty = "Product liability insurance: no state sale needs it, Amazon.com asks for 1 million USD cover once a month passes 10,000 USD of sales [F:amazon.us.insurance.threshold] [F:amazon.us.insurance.limit]; about 46 USD a month [F:us.insurance.general_liability.price]. Take it before the first import under your own brand. GAP, not read yet: state warnings on goods (California Proposition 65 first), fibre, care and origin labels on clothing. Ask the maker for a written answer on Proposition 65, and an insurance broker for a price, before the first lot [K]"
 who = "all who sell goods"
 when = "before_order"
 facts = []
@@ -854,14 +890,14 @@ fine = "not sourced"
 facts = ["pl.unregistered.limit", "pl.unregistered.register_days"]
 
 [[legal.PL]]
-duty = "Polish VAT 23% on every sale to Poland. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]"
+duty = "Polish VAT 23% on every sale to Poland. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]"
 who = "sellers abroad who ship to Poland; the exemption limit for sellers based in Poland is a gap"
 when = "before_order"
 fine = "not sourced"
 facts = ["pl.vat.standard", "eu.vat.oss_threshold", "eu.vat.ioss_limit"]
 
 [[legal.PL]]
-duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [K]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
+duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [F:eu.vat.reverse_charge_ads] [F:eu.vat.exempt_buys_services]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
 who = "sellers based in the EU who buy ads, apps or marketplace services from a firm in another country"
 when = "before the first ad"
 facts = []
@@ -928,6 +964,18 @@ who = "all B2C"
 when = "from 2027-09-27"
 fine = "not sourced"
 facts = ["pl.consumer_law.next_change"]
+
+[[legal.PL]]
+duty = "Files and downloads: the 14 day withdrawal right ends only when the buyer ticks an empty box asking for supply at once, says that the right is then lost, and the order mail repeats both. Miss one and the buyer may cancel and owes nothing. Texts: templates/policies/digital.en.md"
+who = "sellers of files, courses, licences"
+when = "before_order"
+facts = ["eu.digital.withdrawal_lost"]
+
+[[legal.PL]]
+duty = "Product liability insurance: no law forces a trader to have it, but from 9 December 2026 the victim may turn to the EU importer, the representative or the warehouse firm when the maker sits outside the EU, so they ask for the policy. Amazon.de asks above 5,000 EUR a month, three months in a row. Tell the insurer in writing that you import"
+who = "importers, own brands, makers outside the EU"
+when = "before the first import"
+facts = ["eu.product_liability.new_start", "eu.product_liability.who_pays", "de.insurance.product_liability.not_mandatory", "de.insurance.product_liability.price_import", "amazon.de.insurance.threshold"]
 
 [[legal.KW]]
 duty = "Register with the Ministry of Commerce and Industry before selling online (Decree-Law 10/2026). Start date is disputed: treat it as in force"
@@ -1872,7 +1920,7 @@ when = "before_site"
 facts = []
 
 [[legal.EU]]
-duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [K]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
+duty = "VAT on services bought abroad, ads first: Meta and Google bill EU firms from Ireland without VAT, and the buyer owes the home rate on the bill (reverse charge) [F:eu.vat.reverse_charge_ads] [F:eu.vat.exempt_buys_services]. Registered: declared and deducted in the same return, no cost. Under the small-firm exemption: an EU VAT number and a return before the first ad, and the tax stays a cost, 19% on ads in Germany, 27% in Hungary [K]"
 who = "sellers based in the EU who buy ads, apps or marketplace services from a firm in another country"
 when = "before the first ad"
 facts = []
@@ -1938,6 +1986,18 @@ who = "dealers and brands"
 when = "before the dealer contract"
 facts = ["eu.rpm.hardcore", "eu.rpm.recommended_ok", "eu.rpm.recommended_limit"]
 
+[[legal.EU]]
+duty = "Files and downloads: the 14 day withdrawal right ends only when the buyer ticks an empty box asking for supply at once, says that the right is then lost, and the order mail repeats both. Miss one and the buyer may cancel and owes nothing. Texts: templates/policies/digital.en.md"
+who = "sellers of files, courses, licences; a merchant of record such as Gumroad or Polar does it in its own checkout: look at it once"
+when = "before_order"
+facts = ["eu.digital.withdrawal_lost"]
+
+[[legal.EU]]
+duty = "Product liability insurance: no law forces a trader to have it, but from 9 December 2026 the victim may turn to the EU importer, the representative or the warehouse firm when the maker sits outside the EU, so they ask for the policy. Amazon.de asks above 5,000 EUR a month, three months in a row. Tell the insurer in writing that you import"
+who = "importers, own brands, makers outside the EU"
+when = "before the first import"
+facts = ["eu.product_liability.new_start", "eu.product_liability.who_pays", "de.insurance.product_liability.not_mandatory", "de.insurance.product_liability.price_import", "amazon.de.insurance.threshold"]
+
 [[legal.NL]]
 duty = "The shop is the seller also when a supplier ships: it answers for delivery, faults and refunds"
 who = "shops that dropship"
@@ -1952,7 +2012,7 @@ fine = "e-Factura: 1,000 to 2,500 RON per invoice for a sole trade (accounting s
 facts = ["ro.register.form", "ro.pfa.free", "ro.licence.none", "ro.vat.exempt_limit.2027", "ro.invoice.each_delivery", "ro.einvoice.b2c.deadline", "ro.einvoice.pfa", "ro.einvoice.no_cnp", "ro.cod.courier_receipt", "ro.till.not_needed"]
 
 [[legal.RO]]
-duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "ro.vat.standard"]
@@ -1977,7 +2037,7 @@ fine = "not sourced"
 facts = ["gr.register.before_sale", "gr.register.free", "gr.site.gemi", "gr.vat.exempt_limit", "gr.delivery_note.retail_exempt", "gr.einvoice.b2b.small.start", "gr.pos_link.distance_exempt", "gr.timologio.free"]
 
 [[legal.GR]]
-duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "gr.vat.standard"]
@@ -1995,7 +2055,7 @@ when = "before_order; VAT at_threshold (15,000 EUR/year)"
 facts = ["pt.activity.start", "pt.activity.free", "pt.vat.exempt_limit"]
 
 [[legal.PT]]
-duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "pt.vat.standard"]
@@ -2031,7 +2091,7 @@ when = "before_order; VAT at_threshold (26,000 EUR/year)"
 facts = ["be.kbo.fee", "be.vat.exempt_limit.2027", "be.invoice.b2c"]
 
 [[legal.BE]]
-duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "be.vat.standard"]
@@ -2067,7 +2127,7 @@ when = "before_order; VAT at_threshold (120,000 SEK/year)"
 facts = ["se.register.free", "se.register.processing", "se.company_register.fee", "se.vat.exempt_limit", "se.till.distance_exempt", "se.records.each_sale"]
 
 [[legal.SE]]
-duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "se.vat.standard"]
@@ -2085,7 +2145,7 @@ when = "before_order; VAT at_threshold (2,000,000 CZK/year)"
 facts = ["cz.trade_licence.required", "cz.trade_licence.fee", "cz.register.income_tax_osvc", "cz.register.health_insurer_days", "cz.vat.register_limit", "cz.receipt.on_request"]
 
 [[legal.CZ]]
-duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
+duty = "VAT of the country on every sale there. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The EU list below also applies, in the language of the buyer"
 who = "all"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "cz.vat.standard"]
@@ -3182,7 +3242,7 @@ when = "before_order; VAT at_threshold (55,000 EUR/year gross)"
 facts = ["at.register.free", "at.register.start", "at.vat.exempt_limit", "at.till.online_exempt"]
 
 [[legal.AT]]
-duty = "VAT 20% on every sale to Austria. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The parcel tax of 2 EUR does not touch a shop below 100 million EUR"
+duty = "VAT 20% on every sale to Austria. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. The parcel tax of 2 EUR does not touch a shop below 100 million EUR"
 who = "sellers abroad"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "at.vat.standard", "at.parcel_tax.rate", "at.parcel_tax.threshold"]
@@ -3238,7 +3298,7 @@ fine = "not sourced"
 facts = ["ie.name.register", "ie.name.deadline", "ie.name.fee", "ie.vat.exempt_limit"]
 
 [[legal.IE]]
-duty = "VAT 23% on every sale to Ireland. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]."
+duty = "VAT 23% on every sale to Ireland. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]."
 who = "sellers abroad"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "ie.vat.standard", "ie.vat.exempt_limit"]
@@ -3293,7 +3353,7 @@ fine = "not sourced"
 facts = ["dk.register.days_before", "dk.vat.exempt_limit"]
 
 [[legal.DK]]
-duty = "VAT 25% on every sale to Denmark. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]."
+duty = "VAT 25% on every sale to Denmark. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]."
 who = "sellers abroad"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "dk.vat.standard"]
@@ -3341,7 +3401,7 @@ fine = "mail order without the notice: trade stopped for up to 90 days"
 facts = ["hu.register.free", "hu.register.start", "hu.register.notary", "hu.vat.exempt_limit.2027", "hu.invoice.online_report", "hu.receipt.enough_limit", "hu.receipt.report.start"]
 
 [[legal.HU]]
-duty = "VAT 27% on every sale to Hungary. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. Price it in: of 100 HUF only 78.7 are yours"
+duty = "VAT 27% on every sale to Hungary. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. Price it in: of 100 HUF only 78.7 are yours"
 who = "sellers abroad"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "hu.vat.standard"]
@@ -3397,7 +3457,7 @@ fine = "not sourced"
 facts = ["bg.register.et.fee", "bg.vat.exempt_limit.2027", "bg.shop.no_fiscal_payments", "bg.shop.card_only", "bg.shop.declare_nra"]
 
 [[legal.BG]]
-duty = "VAT 20% on every sale to Bulgaria. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit, this VAT from the first order [K]: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. Prices in euro"
+duty = "VAT 20% on every sale to Bulgaria. Seller based in the EU: home VAT until its sales to other member states pass 10,000 EUR a year, then this VAT through OSS. Seller outside the EU: no such limit [F:eu.vat.oss_threshold_eu_only], this VAT from the first order: through IOSS for parcels up to 150 EUR, for most home countries with an intermediary based in the EU [K]; for stock kept here a VAT number before it arrives, an EORI number and import VAT [K]. Prices in euro"
 who = "sellers abroad"
 when = "before_order"
 facts = ["eu.vat.oss_threshold", "eu.vat.ioss_limit", "bg.vat.standard", "bg.currency.euro"]

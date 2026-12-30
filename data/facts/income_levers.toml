@@ -343,15 +343,15 @@ notes = "Terms last revised 1 July 2026. So the same script can be listed there 
 [[fact]]
 id = "polar.payout.countries"
 market = "global"
-claim = "Polar pays people and firms in Egypt, Tunisia, Algeria, Jordan and the Gulf states"
-value = "EG, TN, DZ, JO, SA, AE, KW, QA, BH, OM, TR listed; MA, IQ, LY, LB not"
+claim = "Polar pays people and firms in Egypt, Morocco, Tunisia, Algeria, Jordan and the Gulf states"
+value = "EG, MA, TN, DZ, JO, SA, AE, KW, QA, BH, OM, TR listed; IQ, LY, LB not"
 unit = "text"
 source_url = "https://polar.sh/docs/merchant-of-record/supported-countries.md"
 source_type = "official"
 quote = "Polar pays out through Stripe Connect Express to individuals and businesses in the countries below."
 accessed = 2026-12-30
 confidence = "high"
-notes = "A second merchant of record with an Egypt payout beside Gumroad, although Stripe itself does not open accounts there (stripe.countries.unsupported.eg). Country names checked in the list on the page."
+notes = "A second merchant of record with an Egypt payout beside Gumroad, although Stripe itself does not open accounts there (stripe.countries.unsupported.eg). Country names checked in the list on the page; Morocco stands between Mongolia and Mozambique and was missed at first."
 
 [[fact]]
 id = "polar.payout.why_wider"

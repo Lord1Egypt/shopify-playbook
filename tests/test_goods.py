@@ -71,7 +71,7 @@ class Papers(unittest.TestCase):
 
     def test_command(self):
         out = said("legal", "fr", "--goods", "argan oil cosmetics", "--seller", "MA")
-        for w in ("eu.cosmetics.cpnp", "responsible person", "importer", "IOSS", "VAT from the first order", "10,000 EUR limit is only for sellers based in the EU"):
+        for w in ("eu.cosmetics.cpnp", "responsible person", "importer", "IOSS", "VAT from the first order", "10,000 EUR limit is only for sellers based in one EU state"):
             self.assertIn(w, out)
         self.assertNotIn("IOSS", said("legal", "FR", "--goods", "argan oil cosmetics", "--seller", "HU"))
         self.assertIn("No --seller given", said("legal", "DE", "--goods", "toy"))

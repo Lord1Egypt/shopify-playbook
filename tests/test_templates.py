@@ -163,7 +163,7 @@ class Content(unittest.TestCase):
         for f in (f for f in TEMPLATES if f.startswith("policies/")):
             with self.subTest(f):
                 self.assertIn("DRAFT, HAVE A LOCAL PROFESSIONAL REVIEW", TEXT[f].split("-->")[0])
-                self.assertEqual(list(sections(TEXT[f])), ["terms", "about", "footer"] if "/terms." in f else ["shipping", "returns", "privacy", "contact"])
+                self.assertEqual(list(sections(TEXT[f])), ["terms", "about", "footer"] if "/terms." in f else ["checkout_box", "order_mail", "policy_page"] if "/digital." in f else ["shipping", "returns", "privacy", "contact"])
 
     def test_languages_carry_the_same_messages(self):
         for family, optional in (("whatsapp", set()), ("support", set()), ("flows", set()), ("product_page", {"product_safety"})):

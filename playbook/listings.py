@@ -52,8 +52,8 @@ def no_ads_test(c, platform: str) -> dict:
         # Polar: 5% + 0.50 and 1.5% more on a card from outside the US. Its payout fees (2 USD a month, 0.25% + 0.25, conversion) are in the note
         more = {"left_before_currency_loss_usd": round(o.price * (1 - fee - o.return_rate) - 0.50, 2), "currency_loss_pct": round(100 * o.fx_pct, 1),
                 "same_sale_on_polar_usd": round(home_money(o.price * (1 - 0.05 - 0.015 - o.return_rate) - 0.50), 2),
-                "polar": "5% + 0.50, 1.5% more on cards from outside the US [F:polar.fee.free], before 2 USD a month and small payout fees. Pays Egypt, Tunisia, Algeria, Jordan, Turkey and the Gulf states, not Morocco, Iraq, Libya or Lebanon [F:polar.payout.countries]. "
-                         "No platform card here: `show path.scripts_templates_mor`"}
+                "polar": "5% + 0.50, 1.5% more on cards from outside the US [F:polar.fee.free], before 2 USD a month and small payout fees. Pays Egypt, Morocco, Tunisia, Algeria, Jordan, Turkey and the Gulf states, not Iraq, Libya or Lebanon [F:polar.payout.countries]. "
+                         "`show polar`, `show path.scripts_templates_mor`"}
         left, first, note = home_money(o.price * (1 - fee - o.return_rate) - 0.50), 0.0, "10% + 0.50 a direct sale, 30% when Gumroad's own Discover brings the buyer [F:gumroad.direct_fee] [F:gumroad.discover_fee]. Nobody comes by themselves: visits are your posts and profile"
     else:
         left, first = c.unit.contribution, c.test_moq * c.unit_landed * c.test_markup + c.test_cost

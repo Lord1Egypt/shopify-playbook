@@ -10,6 +10,7 @@ One page of decisions for the model that runs this. Money in USD. [F:id] = sourc
 
 ## What moves profit most (m, `results/sensitivity.csv`)
 1. **Order value.** In 7 of 8 tested cases the price of the basket, or the price level of the country, moves the odds more than anything else. US China dropshipping with the same goods cost: 1% of stores work when the item sells at 29, 33% at 59. This is about finding a product people pay more for, or a real bundle, not about raising the tag: buyers and goods cost both move. Under 40 in the US or EU: bundle, or don't advertise.
+   (m) `results/win.csv`, 5,000 USD: of 45 market and model pairs that can still reach an even chance, 41 reach it by a higher order value within prices seen before, 11 by cheaper goods alone, 18 by cheaper ads alone, 8 by second orders alone; 16 by the price only. The prices, goods costs and ad costs needed per market: `docs/results.md`, or `win <market> <model> <money>`. It assumes that buyers follow the price as in the ad benchmarks: test it, do not believe it.
 2. Cost of the click and quality of the offer (what the ad promises and the page proves).
 3. Goods cost and duty. In COD markets: delivered share (confirmation x acceptance).
 4. Button colours, themes, logos, app count: nothing you can measure (`tactic.test.skip-cosmetic`).

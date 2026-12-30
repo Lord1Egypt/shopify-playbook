@@ -1,28 +1,29 @@
 # Progress
 
-State on 2026-12-30. First usable version.
+State on 2026-12-30, evening. Usable: a model that saw only this repo can take an owner from the intake to a launched product in the practice store.
 
 ## Verified
-- 200+ automated tests: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired and reused approvals, caps, loss limit, broken log), loop incidents, API clients against scripted answers, product scoring, templates against their facts.
-- Every fact has source, date and exact quote, and the linter checks that the number is in the quote.
-- Simulation numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
-- The clients for Shopify, Meta, TikTok and Google Ads answer 61 request and answer pairs taken from the platforms' documentation (`tests/contracts`), and a made-up store runs behind them for weeks (`ops practice`). An independent model tried 30 attacks on the spending guard: 17 got through or misled it, 15 are closed, two are known limits (below).
-- The same model found errors in the simulator, now fixed with a test each: runs that share a draw were counted as independent, changing one input redrew all others, stock lots could go past the loss limit, orders without ads came from day one, Egypt paid the ad tax twice, the owner knew the true cost from day one. Odds moved by up to 11 points, mostly for the worse. `results/robust.csv` now says which guess turns each verdict.
-- Eleven models that saw only this repo ran eleven owner scenarios, and one tried to break the spending guard. High findings are fixed; the largest: comparing several stores had drawn the model's unknowns anew for each store, which made mixes look safer than they are, and TikTok orders were credited to Meta.
-
-- Domestic suppliers were assumed to sell at 0.62 of the shop price. Published terms say 0.80 to 0.95 for open catalogues and about 0.50 to 0.65 for approved dealers, so the model now has two separate routes and all studies were run again: open catalogues cannot pay for ads.
-- 48 supplier cards from published terms; 15 carry a price level read on a page, the rest say what to ask.
+- 377 automated tests in 17 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
+- 5,168 facts, each with source, date and exact quote; the linter checks that the number is in the quote. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
+- Numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
+- The clients for Shopify, Meta, TikTok and Google Ads answer 79 request and answer samples from the platforms' documentation (`tests/contracts`); a made-up store runs behind them for weeks (`ops practice`).
+- Seven rounds with fresh models that saw only this repo: 25 owner or operator runs, 4 attacks on money, approvals and customer data. High findings are closed with a test each. The largest: an order could reach the supplier twice, a changed budget ran under an old signature, the test order counted as a sale and kept a losing ad alive, `--dry` was ignored by commands that write, EU owners were sent to a US company.
+- Errors of the simulator found on the way, all fixed: runs that share a draw counted as independent, stock lots past the loss limit, ad tax paid twice, suppliers assumed at 0.62 of the shop price where open catalogues ask 0.80 to 0.95, goods for repeat orders eaten out of the test lot.
 
 ## Known limits
+- Two samplings of the same case differ by 1 to 2 points of loss: do not choose between options that lie closer.
 - Orders are shared between ads by spend: an order that came without an ad is credited to an ad.
+- `ops by-hand` switches off only Google campaigns that carry the product tag. Every other ad started by hand ends by a warning, not by code.
 - With `OWNER_KEY` instead of the phone key, whoever runs the executor could sign. Use `rb.approvals`.
 - The simulated owner learns nothing from failed tests: with 5 to 10% cheaper orders after each test, the Dutch dealer case would lose in 62 to 70% of years instead of about 88%.
+- Customer texts and approval pages in German, Turkish, French, Dutch, Romanian, Italian and Spanish were not read by a native speaker.
+- VAT inside carrier prices is known for some countries only: list and exceptions at `CARRIER_BEFORE_VAT` in `playbook/scenario.py`.
 
 ## Not verified
 - Nothing here has run on a real store, ad account, courier or bank.
 - Simulated results depend on guesses for conversion spread, scaling and fatigue: `data/model/channels.toml`, labels H and K. They rank options; they do not forecast.
 - Etsy and organic video use the general store conversion or a guess, because no public figure was found.
-- Law and tax rows are quotes of rules, not advice on a case.
+- Law and tax rows are quotes of rules, not advice on a case. Quotes came through a page reader: before one costs money, open the page.
 - Prices change: anything older than 90 days needs a re-read.
 
 ## Where things stand

@@ -85,6 +85,11 @@ def c_find(a):
 
 def c_show(a):
     from . import search
+    if a.id.startswith("rb."):        # a runbook: its own section and nothing else
+        text = (ROOT / "docs" / "runbooks.md").read_text(encoding="utf-8")
+        part = next((x for x in text.split("\n## ") if x.split(None, 1)[0] == a.id), None)
+        print("## " + part if part else f"no runbook {a.id}: " + ", ".join(x.split(None, 1)[0] for x in text.split("\n## ")[1:] if x.startswith("rb.")))
+        return 0 if part else 1
     r = search.get(a.id)
     if r and r["kind"] == "country":
         r = {**r, "first_test": search.country_test(r)}
@@ -154,6 +159,13 @@ def c_floor(a):
     show({"market": c.market, "model": a.model, "lowest_price_usd_by_goods_share": by, "none_means": f"no price up to {top} USD works", **({"click_usd": round(c.click, 2)} if c.click else {}),
           "goods_share": "goods cost / shop price before tax", "fees": {"percent": round(c.order.platform_pct + c.order.pay_pct, 4), "fixed_usd": round(c.order.platform_fixed + c.order.pay_fixed, 2), "delivery_usd": round(c.order.delivery, 2)},
           "weakest_input": "the click price: read it in Keyword Planner and give it as --set market.google_click_usd=<USD>" if c.click else "ad cost per order: replace it with your own through --set model.cpa_adj after 100 clicks"})
+
+
+def c_win(a):
+    """What has to be true before this case stops losing in most years."""
+    from . import win
+    c = _case(a)
+    show(win.conditions(c.market, a.model, a.capital, a.target, pairs(a.set)))
 
 
 def c_sim(a):
@@ -1301,6 +1313,9 @@ def main(argv=None) -> int:
     q.add_argument("--pause", type=float, default=1.0)
     case(add("unit", c_unit, "unit economics, break-even and keep/kill table"))
     case(add("floor", c_floor, "lowest shop price that carries fees, delivery and ads, by goods share"))
+    q = case(add("win", c_win, "what goods cost, price, ad cost or repeat rate stops a case from losing in most years (numpy)"))
+    q.add_argument("capital", type=float)
+    q.add_argument("--target", type=float, default=0.5, help="share of losing years to get down to, 0.5 by default")
     q = case(add("sim", c_sim, "first-year cash simulation (numpy)"))
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
@@ -1371,7 +1386,7 @@ def main(argv=None) -> int:
     q.add_argument("--vat-registered", action="store_true", help="Egypt: the ad tax comes back and VAT leaves the price")
     q.add_argument("--tax-on-top", action="store_true", help="tax is added at checkout (US, Canada), not inside the price")
     q = add("study", c_study, "re-run a study into results/")
-    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic", "robust", "caps"])
+    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic", "robust", "caps", "win"])
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")

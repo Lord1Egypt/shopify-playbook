@@ -1336,6 +1336,10 @@ refund_days = "Days to refund. Legal limit where known: EG eg.refund.deadline.da
 return_address = "Where returns go, never the factory by default"
 return_shipping_cost = "Real price of the return label with currency"
 return_exclusions = "Only categories the law of that market lets you exclude"
+licence_scope = "What the buyer may do with the file, e.g. 'one person, own projects, no resale'"
+download_link = "Link the shop system puts in, one per order"
+link_expiry = "Last day the link works; never earlier than the policy page says"
+repair_days = "Days in which you repair or replace a faulty file before the money goes back"
 return_courier = "Named return carrier (TR)"
 cod_refund_method = "How a cash buyer gets money back, e.g. bank transfer or wallet"
 payment_methods = "Methods live at checkout"
@@ -1806,3 +1810,23 @@ placeholders = [
 ]
 facts = ["gshop.shopify.policies", "gshop.trust.about", "gshop.misrep.fulfilment_source"]
 check_before_use = ["every sentence is true for this shop", "a local professional has read it", "same names and numbers as in the contact policy and the Google and Meta accounts"]
+
+[[template]]
+id = "policies.digital.en"
+file = "policies/digital.en.md"
+language = "en"
+market = ["EU", "GB"]
+use = "Files, courses, licences: checkout box, order mail and policy text that end the right of withdrawal (draft for review)"
+placeholders = ["download_link", "licence_scope", "link_expiry", "product_name", "repair_days"]
+facts = ["eu.digital.withdrawal_lost", "uk.digital.cancel_lost", "uk.digital.confirm"]
+check_before_use = ["A local professional has reviewed the text", "The box starts empty and the order cannot go through without it", "The order mail repeats wish and loss of the right"]
+
+[[template]]
+id = "policies.digital.de"
+file = "policies/digital.de.md"
+language = "de"
+market = ["DE", "AT"]
+use = "Files, courses, licences: checkout box, order mail and policy text that end the right of withdrawal (draft for review)"
+placeholders = ["download_link", "licence_scope", "link_expiry", "product_name", "repair_days"]
+facts = ["de.digital.withdrawal_confirm", "de.digital.withdrawal_consent"]
+check_before_use = ["A local professional has reviewed the text", "The box starts empty and the order cannot go through without it", "The order mail repeats wish and loss of the right"]

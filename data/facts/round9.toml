@@ -1,0 +1,1569 @@
+# Round 9: EU VAT, Germany, maker exports to the EU, Daraz, eMAG, Polar, second store, insurance, digital goods. Read on 2026-12-30.
+# Percent values are percent numbers, as docs/research/PROTOCOL.md says.
+
+[[fact]]
+id = "eu.vat.reverse_charge_ads"
+market = "EU"
+claim = "A business that buys services such as ads from a supplier in another EU state owes the VAT at home, at its own rate"
+value = "owes VAT at home"
+unit = "text"
+source_url = "https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm"
+source_type = "government"
+quote = "must declare and pay VAT on the transaction as if you had sold the services yourself"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Meta and Google bill EU advertisers from Ireland (know-how; read the seller line on your invoice). A VAT-registered shop books the VAT and deducts it in the same return, so the net is zero. The page notes exceptions. Give the ad platform the VAT number, else it may treat you as a private buyer."
+
+[[fact]]
+id = "eu.vat.reverse_charge_ads.google"
+market = "EU"
+claim = "Google Ads adds no VAT to EU business accounts outside Ireland; the advertiser self-assesses it"
+value = "self-assess"
+unit = "text"
+source_url = "https://support.google.com/google-ads/answer/2375370?hl=en"
+source_type = "official"
+quote = "You'll be responsible for self-assessing and paying VAT at your EU member state's local rate."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Google asks for the VAT ID, not the ordinary tax number. An account set as 'Eligible non-business' is charged VAT instead."
+
+[[fact]]
+id = "eu.vat.exempt_buys_services"
+market = "EU"
+claim = "The rule holds for a small VAT-exempt business too: it owes home VAT on foreign services and cannot deduct it"
+value = "owed, not deductible"
+unit = "text"
+source_url = "https://www.service-public.gouv.fr/entreprendre/vosdroits/F37527"
+source_type = "government"
+quote = "l’entreprise française cliente ne bénéficie pas du droit de déduction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "French state page on a buyer under the franchise en base. For an exempt owner the ad VAT is a real cost: 100 of ads cost 120 in France, 119 in Germany. Put it into the ad price in every margin sheet. Germany: see de.vat.small_business.reverse_charge."
+
+[[fact]]
+id = "eu.vat.exempt_buys_services.number"
+market = "FR"
+claim = "An exempt small business in France must itself ask for an EU VAT number before it trades services with other EU states"
+value = "must be requested"
+unit = "text"
+source_url = "https://www.service-public.gouv.fr/entreprendre/vosdroits/F37527"
+source_type = "government"
+quote = "En France, l’administration fiscale n’attribue pas automatiquement ce numéro aux entreprises en franchise en base de TVA"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Ask the business tax office (SIE) before the first ad invoice."
+
+[[fact]]
+id = "fr.vat.exempt.services_any_amount"
+market = "FR"
+claim = "France: for services exchanged with a business in another EU state the VAT number is needed from the first euro"
+value = "any amount"
+unit = "text"
+source_url = "https://www.impots.gouv.fr/professionnel/questions/je-suis-micro-entrepreneur-ou-la-tete-dune-micro-entreprise-ai-je-des"
+source_type = "government"
+quote = "quel qu'en soit le montant"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For goods bought in the EU the duty starts only above 10,000 EUR a year; for services there is no floor."
+
+[[fact]]
+id = "de.vat.small_business.reverse_charge"
+market = "DE"
+claim = "Germany: small exempt businesses (Kleinunternehmer) owe the VAT on services bought from abroad under § 13b UStG"
+value = "Kleinunternehmer included"
+unit = "text"
+source_url = "https://www.ihk.de/heilbronn-franken/produktmarken/recht/steuern/umsatzsteuer-international/dienstleistungen/steuerschuldnerschaft-6573422"
+source_type = "official"
+quote = "Hierunter fallen unter anderem auch Ärzte, Kleinunternehmer, pauschalierende Landwirte, Banken und Versicherungen."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Chamber of commerce page. 19% of the ad bill goes to the tax office and is not deductible for the exempt owner."
+
+[[fact]]
+id = "eu.vat.oss_threshold_eu_only"
+market = "EU"
+claim = "The 10,000 EUR limit for cross-border sales only helps a seller established in one single EU state"
+value = 10000
+unit = "EUR/year"
+source_url = "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+source_type = "government"
+quote = "the total sum of these supplies does not exceed EUR 10 000 (without VAT) in the current and the preceding calendar year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The same page says the rule requires that the supplier be only established in one single Member State. A seller from Egypt, Morocco, Turkey or the UK owes the buyer's VAT from the first sale. It also fails when an EU seller has a second establishment."
+
+[[fact]]
+id = "eu.vat.ioss_intermediary"
+market = "EU"
+claim = "A seller established outside the EU must appoint an EU intermediary to use IOSS"
+value = "required"
+unit = "text"
+source_url = "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+source_type = "government"
+quote = "a taxable person established outside the EU is required to appoint an intermediary to use the import scheme."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sellers in countries with a VAT assistance treaty (Norway; UK by the trade agreement, says vatcalc.com) are the exception. Morocco, Egypt and Turkey need one."
+
+[[fact]]
+id = "eu.vat.ioss_intermediary.liability"
+market = "EU"
+claim = "Seller and IOSS intermediary are both liable for the whole VAT debt"
+value = "joint"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/using-an-intermediary-to-register-and-act-on-your-behalf-for-the-vat-import-one-stop-shop-scheme"
+source_type = "government"
+quote = "You and your intermediary are 'jointly and severally' liable for any IOSS (Import One Stop Shop) VAT debts"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Northern Ireland guidance for the same EU scheme. It explains why intermediaries screen sellers and may ask for a deposit."
+
+[[fact]]
+id = "eu.vat.ioss_intermediary.price_month"
+market = "EU"
+claim = "IOSS intermediary: market range per month in 2026"
+value = "20 to 300"
+unit = "EUR/month"
+source_url = "https://avask.com/blog/ioss-registration-cost/"
+source_type = "vendor"
+quote = "€20 – €300 per month"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Set-up 0 to 400 EUR once. AVASK sells this service. Entry plan named: EAS 19.90 EUR a month for 15 orders."
+
+[[fact]]
+id = "eu.vat.ioss_intermediary.price_order"
+market = "EU"
+claim = "IOSS intermediary: extra charge per order or on declared value"
+value = "0.11 to 1.50"
+unit = "EUR/order"
+source_url = "https://avask.com/blog/ioss-registration-cost/"
+source_type = "vendor"
+quote = "€0.11 – €1.50 per order, or 0.5–1% of declared value"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Ask for the all-in price at your order count and for the minimum term."
+
+[[fact]]
+id = "eu.customs.flat_duty.preferential_out"
+market = "EU"
+claim = "Goods of preferential origin escape the 3 EUR flat duty only when VAT is not collected by IOSS and a full H1 declaration is made"
+value = "not with IOSS, H1 only"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"
+source_type = "government"
+quote = "as long as the VAT has not been collected using IOSS and they are declared in H1."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Matters for Morocco, Egypt, Tunisia, Turkey. A full declaration is normally dearer than 3 EUR, so for single parcels to consumers the preference saves nothing; it pays on freight."
+
+[[fact]]
+id = "eu.customs.ioss_no_preference"
+market = "EU"
+claim = "A parcel under IOSS cannot use a preferential tariff"
+value = "not compatible"
+unit = "text"
+source_url = "https://sede.agenciatributaria.gob.es/Sede/en_gb/aduanas/novedades/2026/abril/30/novedades-comercio-electronico-1-julio.html"
+source_type = "government"
+quote = "IOSS is not compatible with preferential tariffs."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Spanish tax agency, page of 30 April 2026. H7 parcels pay 3 EUR per line even where the normal tariff is zero (cosmetics, for one); the page shows no zero-rate exemption."
+
+[[fact]]
+id = "eu.customs.reform.in_force"
+market = "EU"
+claim = "The EU customs reform was adopted on 16 September 2026 and is in force in stages"
+value = "in force"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en?prefLang=sv"
+source_type = "government"
+quote = "The EU Customs Reform has entered into force."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation (EU) 2026/2108 (number from KPMG). For parcels nothing changes on 1 January 2027: 3 EUR per item plus 2 EUR handling go on."
+
+[[fact]]
+id = "eu.customs.importer_distance_sales.start"
+market = "EU"
+claim = "From this date the seller or the platform counts as importer for distance sales, with the customs duties and penalties that go with it"
+value = "2027-09-21"
+unit = "date"
+source_url = "https://kpmg.com/us/en/taxnewsflash/news/2026/09/kpmg-report-new-union-customs-code-platforms-importer-distance-sales.html"
+source_type = "secondary"
+quote = "September 21, 2027"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "KPMG reading of Regulation 2026/2108. Definition: 'either the person supplying goods in distance sales or the person facilitating distance sales'. A shop outside the EU can meet the establishment rule with an indirect representative in the EU. Plan the contract by summer 2027."
+
+[[fact]]
+id = "eu.vat.special_arrangement.end"
+market = "EU"
+claim = "The VAT special arrangement for low-value parcels without IOSS (buyer pays the carrier) ends"
+value = "2028-07-01"
+unit = "date"
+source_url = "https://kpmg.com/us/en/taxnewsflash/news/2026/09/kpmg-report-new-union-customs-code-platforms-importer-distance-sales.html"
+source_type = "secondary"
+quote = "July 1, 2028"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "KPMG table: the Import Special Arrangement expires on that date. A non-IOSS parcel then needs the standard way."
+
+[[fact]]
+id = "fr.vat.fiscal_rep.non_eu"
+market = "FR"
+claim = "A company outside the EU with taxable sales in France must appoint a fiscal representative in France"
+value = "required"
+unit = "text"
+source_url = "https://www.impots.gouv.fr/international-professionnel/tva-entreprise-hors-ue"
+source_type = "government"
+quote = "doit désigner un représentant fiscal établi en France"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies when stock sits in France, Amazon FBA included. 24 countries are treated like EU ones, Tunisia among them; Morocco, Egypt and Turkey are not on the list read on 2026-12-22."
+
+[[fact]]
+id = "fr.customs.parcel_tax.end"
+market = "FR"
+claim = "The French 2 EUR tax on small parcels of 2026 was repealed"
+value = "2026-07-01"
+unit = "date"
+source_url = "https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne"
+source_type = "government"
+quote = "abrogée le 1er juillet 2026"
+accessed = 2026-12-30
+confidence = "high"
+notes = "From then only the EU charges count. Older pages that add a French tax on top are out of date."
+
+[[fact]]
+id = "fr.customs.parcel_total.example"
+market = "FR"
+claim = "Charges on a parcel of up to 150 EUR with one kind of goods since 1 November 2026, by French customs"
+value = 5
+unit = "EUR/item"
+source_url = "https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne"
+source_type = "government"
+quote = "5 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "3 EUR duty plus 2 EUR handling; two kinds of goods 10 EUR. Above 150 EUR: 2 EUR plus the normal tariff. The online seller or platform owes it, not the buyer. Import VAT and carrier fees come on top. The rule goes on in 2027."
+
+[[fact]]
+id = "de.withdrawal.refund_from"
+market = "DE"
+claim = "Germany: after a withdrawal the money is due back within 14 days"
+value = 14
+unit = "days"
+source_url = "https://www.gesetze-im-internet.de/bgb/__357.html"
+source_type = "government"
+quote = "Die empfangenen Leistungen sind spätestens nach 14 Tagen zurückzugewähren."
+accessed = 2026-12-30
+confidence = "high"
+notes = "§ 357 (1) BGB. The clock starts with the buyer's withdrawal notice (§ 355 (3) BGB, know-how), not with the arrival of the parcel. Send the refund even when the box is still under way, unless you use the hold-back right below."
+
+[[fact]]
+id = "de.withdrawal.refund_hold"
+market = "DE"
+claim = "Germany: the shop may hold the refund until it has the goods or the buyer shows proof of posting"
+value = "goods or proof of posting"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__357.html"
+source_type = "government"
+quote = "der Verbraucher den Nachweis erbracht hat, dass er die Waren abgesandt hat."
+accessed = 2026-12-30
+confidence = "high"
+notes = "§ 357 (4) BGB. A posting receipt is enough, so 'refund after inspection' is unlawful. No hold-back when the shop offered to collect the goods."
+
+[[fact]]
+id = "de.withdrawal.return_cost"
+market = "DE"
+claim = "Germany: the buyer pays return postage only when the shop told them so before the order"
+value = "only if told"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__357.html"
+source_type = "government"
+quote = "Der Verbraucher trägt die unmittelbaren Kosten der Rücksendung der Waren, wenn der Unternehmer den Verbraucher"
+accessed = 2026-12-30
+confidence = "high"
+notes = "§ 357 (5) BGB. The rest of the sentence points to the notice under article 246a EGBGB."
+
+[[fact]]
+id = "de.delay.rescind_is_buyers_right"
+market = "DE"
+claim = "Germany: when delivery is late, the right to rescind belongs to the party still waiting, after a reasonable extra deadline"
+value = "creditor's right"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__323.html"
+source_type = "government"
+quote = "wenn er dem Schuldner erfolglos eine angemessene Frist zur Leistung oder Nacherfüllung bestimmt hat."
+accessed = 2026-12-30
+confidence = "high"
+notes = "§ 323 (1) BGB. For delivery the waiting party is the buyer. The late shop gains no right from its own delay."
+
+[[fact]]
+id = "de.delay.seller_no_cancel"
+market = "DE"
+claim = "Germany: a shop has no legal right to cancel an accepted order"
+value = "no right to cancel"
+unit = "text"
+source_url = "https://www.it-recht-kanzlei.de/bestellte-ware-nicht-lieferbar-moeglichkeiten-haendler.html"
+source_type = "secondary"
+quote = "Ein „Recht auf Stornierung“ sieht das Gesetz für den Händler nicht vor."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm guide, state 2025-04-29. Ways out: a valid supply reservation in the terms, true impossibility (§ 275), unpaid prepayment after a deadline, or an agreement. An agreement needs the buyer's co-operation, so silence to a delay mail is no yes."
+
+[[fact]]
+id = "de.delay.silence_default"
+market = "DE"
+claim = "Germany: when a buyer does not answer a delay mail, the order stays alive; mutual cancellation needs their yes"
+value = "needs consent"
+unit = "text"
+source_url = "https://www.it-recht-kanzlei.de/bestellte-ware-nicht-lieferbar-moeglichkeiten-haendler.html"
+source_type = "secondary"
+quote = "setzt freilich Einvernehmlichkeit und somit die Kooperationsbereitschaft des Kunden voraus"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Safe default for a bot: keep the order, ship when stock is there, offer a free exit and refund in every mail. Never word a mail as 'no answer means cancelled'. An unasked refund is no lawful exit; the buyer may still claim a dearer purchase elsewhere."
+
+[[fact]]
+id = "de.review_mail.is_ad"
+market = "DE"
+claim = "Germany: a mail that asks for a review counts as advertising, even inside the invoice mail, and needs prior consent"
+value = "advertising"
+unit = "text"
+source_url = "https://www.lto.de/recht/nachrichten/n/bgh-vizr225-17-online-shop-rechnung-email-kundenzufriedenheitsumfrage-verbotene-werbung"
+source_type = "secondary"
+quote = "sieht darin aber eine verbotene Zusendung von Werbung, wenn der Kunde nicht zuvor gefragt wurde"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Federal Court of Justice, 10 July 2018, VI ZR 225/17. Covers Trustpilot, Judge.me and Shopify Flow review mails to German buyers."
+
+[[fact]]
+id = "de.review_mail.consent_law"
+market = "DE"
+claim = "Germany: e-mail advertising is always an unacceptable nuisance without prior express consent"
+value = "express consent"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
+source_type = "government"
+quote = "ohne dass eine vorherige ausdrückliche Einwilligung des Adressaten vorliegt, oder"
+accessed = 2026-12-30
+confidence = "high"
+notes = "§ 7 (2) no. 2 UWG. Exception § 7 (3): own similar goods, address got at a sale, no objection, opt-out told at collection and in each mail."
+
+[[fact]]
+id = "de.review_mail.no_existing_customer_exception"
+market = "DE"
+claim = "Germany: do not rely on the existing-customer exception for review mails"
+value = "consent only"
+unit = "text"
+source_url = "https://www.it-recht-kanzlei.de/anforderungen-bewertungsanfrage-mail.html"
+source_type = "secondary"
+quote = "erst recht nicht über § 7 Abs. 3 UWG"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law firm view, updated 2025-05-02: a review request offers no similar goods. Practice: an unticked box at checkout ('You may ask me once by e-mail for a review'), logged; or a card in the parcel, or a line on the order page."
+
+[[fact]]
+id = "ma.export.eu.origin_declaration_limit"
+market = "MA"
+claim = "Any Moroccan exporter may write the origin declaration on the invoice for a consignment up to this value; above it an EUR.1 from customs is needed"
+value = 6000
+unit = "EUR"
+source_url = "https://www.douane.gouv.fr/fiche/liste-des-accords-et-preferences-unilaterales-de-lunion-europeenne"
+source_type = "government"
+quote = "valeur de l'envoi < 6000 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Above the limit: EUR.1, or approved exporter status, then no limit. Commission page: 'if the total value of the products does not exceed €6,000'."
+
+[[fact]]
+id = "ma.export.eu.origin_declaration_limit.mad"
+market = "MA"
+claim = "The same limit in Moroccan dirhams for 2026"
+value = 70100
+unit = "MAD"
+source_url = "https://carina.gov.hr/UserDocsImages/dokumenti/CTVP/Vrijednosni%20iznosi%20primjenjivi%20za%202026.%20godinu_PEM%20zona.pdf"
+source_type = "government"
+quote = "70 100"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Croatian customs table of the yearly amounts: Egypt 328 080 EGP, Turkey 294 000 TRY. The 2027 table was not found; use the lower of the two when it appears."
+
+[[fact]]
+id = "ma.export.eu.origin_revised_rules"
+market = "MA"
+claim = "Proofs of origin from Morocco for the EU must carry the words REVISED RULES"
+value = "REVISED RULES"
+unit = "text"
+source_url = "https://www.douane.gouv.fr/fiche/liste-des-accords-et-preferences-unilaterales-de-lunion-europeenne"
+source_type = "government"
+quote = "Intégrer la mention «REVISED RULES» sur la DOF ou en case 7 de l’EUR.1 pour les échanges avec l'UE."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Since 2 October 2025; usable between the two sides until 31 December 2027. Egypt writes TRANSITIONAL RULES instead."
+
+[[fact]]
+id = "ma.export.eu.origin_validity"
+market = "MA"
+claim = "A proof of origin under the Pan-Euro-Mediterranean rules is valid for this time"
+value = 4
+unit = "months"
+source_url = "https://trade.ec.europa.eu/access-to-markets/en/content/rules-origin-pan-euro-mediterranean-convention"
+source_type = "government"
+quote = "is valid for a period of 4 months from the date of issue."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "That page describes the older convention text; revised rules may give more. Plan with four months."
+
+[[fact]]
+id = "eu.cosmetics.duty"
+market = "EU"
+claim = "Cosmetics of heading 3304 enter the EU free of duty from any country"
+value = 0
+unit = "percent"
+source_url = "https://celna24.pl/customs-tariff/3304"
+source_type = "dataset"
+quote = "All CN subheadings within heading 3304 carry a 0% duty rate."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So a Moroccan cream in freight needs no EUR.1 to be duty free. The official tariff annex of 2011 prints 'Free' for 3304 99 00 too. Check the code in TARIC before the first shipment. Import VAT is still due."
+
+[[fact]]
+id = "eu.argan_oil.code_cosmetic"
+market = "EU"
+claim = "Argan oil bottled as skin care is classed as 3304 99, not as an oil"
+value = "3304990000"
+unit = "text"
+source_url = "https://www.tax.service.gov.uk/search-for-advance-tariff-rulings/ruling/600009221"
+source_type = "government"
+quote = "GIR 6 Has been used to classify this product by the terms of heading 330499"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "UK binding ruling for 30 and 50 ml bottles; the first six digits are the same worldwide, an EU ruling would be needed for certainty."
+
+[[fact]]
+id = "eu.argan_oil.code_culinary"
+market = "EU"
+claim = "Culinary argan oil is classed under 1515 90, a tariff line with duty"
+value = "1515905900"
+unit = "text"
+source_url = "https://www.tax.service.gov.uk/search-for-advance-tariff-rulings/ruling/600009321"
+source_type = "government"
+quote = "GIR 6 has been used to classify the goods to subheading level - 151590"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "UK ruling for a 250 ml bottle. Food rules apply to it, not cosmetics rules."
+
+[[fact]]
+id = "eu.argan_oil.duty_refined"
+market = "EU"
+claim = "Normal EU duty on refined other vegetable oils, fluid (1515 90 99), without proof of origin"
+value = 9.6
+unit = "percent"
+source_url = "https://legislation.gov.uk/eur/2010/861/annex/I/chapter/15"
+source_type = "government"
+quote = "9.6"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "EU tariff annex of 2011, printed copy; crude fluid oil is 6.4, crude for industry 3.2. A 2026 vendor table (celna24.pl) shows 0 for the same lines and contradicts itself, so look the line up in TARIC. Here the Moroccan proof of origin can save real money."
+
+[[fact]]
+id = "eu.cosmetics.rp.importer_default"
+market = "EU"
+claim = "For an imported cosmetic the EU importer is the responsible person unless it hands the role over in writing"
+value = "importer"
+unit = "text"
+source_url = "https://legislation.gov.uk/eur/2009/1223/article/4/2017-07-27"
+source_type = "government"
+quote = "For an imported cosmetic product, each importer shall be the responsible person"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 1223/2009 article 4 (5). A Moroccan maker cannot be its own responsible person without an EU establishment."
+
+[[fact]]
+id = "eu.cosmetics.rp.mandate"
+market = "EU"
+claim = "Maker or importer can appoint a person based in the EU as responsible person by written mandate"
+value = "written mandate"
+unit = "text"
+source_url = "https://santesecu.public.lu/en/espace-professionnel/departement-sante/pharmacies-et-medicaments/produits-cosmetiques/personne-responsable.html"
+source_type = "government"
+quote = "The appointment must be in the form of a written mandate"
+accessed = 2026-12-30
+confidence = "high"
+notes = "It must be accepted in writing. The name and address of that person go on the label."
+
+[[fact]]
+id = "eu.cosmetics.rp.own_name"
+market = "EU"
+claim = "A shop that sells the cosmetic under its own name becomes the responsible person itself"
+value = "distributor becomes RP"
+unit = "text"
+source_url = "https://legislation.gov.uk/eur/2009/1223/article/4/2017-07-27"
+source_type = "government"
+quote = "The distributor shall be the responsible person where he places a cosmetic product on the market"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 4 (6): under its own name or trademark, or after a change that touches compliance. So private-label buyers in the EU take the file over; good for the maker, and a selling point to wholesalers."
+
+[[fact]]
+id = "eu.cosmetics.rp.price_year"
+market = "EU"
+claim = "Responsible person service for cosmetics: published entry price a year"
+value = 490
+unit = "GBP/year"
+source_url = "https://euverify.com/resource/choosing-a-cosmetics-responsible-person/"
+source_type = "vendor"
+quote = "from £490 a year for up to 5 product families"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Euverify; plus 100 GBP per product a year from year two. One provider's price, not a market range."
+
+[[fact]]
+id = "eu.cosmetics.rp.price_low"
+market = "EU"
+claim = "Cheapest published responsible person offer read"
+value = 19.95
+unit = "GBP/month"
+source_url = "https://cosmetics.eldris.ai/pricing"
+source_type = "vendor"
+quote = "from £195 one-off, then from £19.95 a month."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Eldris, Estonia; 99 GBP per filing on top. Check that a real person signs, answers authorities and keeps the file."
+
+[[fact]]
+id = "eu.cosmetics.cpsr.price_simple"
+market = "EU"
+claim = "Cosmetic safety report for a simple formula of 1 to 9 ingredients, published price"
+value = 250
+unit = "GBP"
+source_url = "https://euverify.com/cpsr/"
+source_type = "vendor"
+quote = "£250 + VAT for 1–9 ingredients."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Pure argan oil falls here. Lab tests (stability, challenge test) are extra."
+
+[[fact]]
+id = "eu.cosmetics.cpsr.price_standard"
+market = "EU"
+claim = "Cosmetic safety report for a cream of 10 to 29 ingredients, published price"
+value = 370
+unit = "GBP"
+source_url = "https://euverify.com/cpsr/"
+source_type = "vendor"
+quote = "£370 + VAT for 10–29 ingredients."
+accessed = 2026-12-30
+confidence = "low"
+notes = "30 and more ingredients: 465. Another provider asks 195 per formula and 39.95 per variant (cosmetics.eldris.ai). Every formula needs its own report."
+
+[[fact]]
+id = "eu.cosmetics.cpnp.free"
+market = "EU"
+claim = "The EU cosmetics notification portal costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en?prefLang=nl"
+source_type = "government"
+quote = "a free of charge online notification system"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One filing covers all EU states: 'there is no need for any further notification at national level within the EU'. The responsible person files it; services charge for the work, not for the portal."
+
+[[fact]]
+id = "eu.eori.non_eu_where"
+market = "EU"
+claim = "A business outside the EU gets its EORI from the EU state where it makes its first customs step"
+value = "first state of entry"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operations/economic-operators-registration-and-identification-number-eori_en"
+source_type = "government"
+quote = "the EU country in which they intend to carry out their first customs operation"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Needed only if the maker itself is importer or declares. When the EU wholesaler imports, the wholesaler's EORI is used."
+
+[[fact]]
+id = "fr.eori.free"
+market = "FR"
+claim = "The EORI number is free in France and comes only from the customs site"
+value = "free"
+unit = "text"
+source_url = "https://www.douane.gouv.fr/en/demarche/register-your-business-customs-eori-number"
+source_type = "government"
+quote = "the EORI number is FREE and is granted directly in SOPRANO EORI via douane.gouv.fr ONLY."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Active 24 hours after issue. Sites that sell EORI numbers sell only paperwork."
+
+[[fact]]
+id = "eu.import.declarant_in_eu"
+market = "EU"
+claim = "The person who declares goods for import must be established in the EU, so a seller outside needs an indirect representative"
+value = "established in the EU"
+unit = "text"
+source_url = "https://sede.agenciatributaria.gob.es/Sede/en_gb/aduanas/novedades/2025/noviembre/24/declaracion-importacion-cau-declarante-vs-u_e_.html"
+source_type = "government"
+quote = "The declarant must be established in the EU in cases of direct representation"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page says the same for indirect representation. An indirect representative becomes liable for the duty, so forwarders charge for it or refuse small foreign makers. Ask the forwarder before you price delivered duty paid."
+
+[[fact]]
+id = "eu.cosmetics.organic.no_eu_logo"
+market = "EU"
+claim = "A cosmetic can neither be certified organic under the EU organic regulation nor carry the EU leaf logo"
+value = "not allowed"
+unit = "text"
+source_url = "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/899794e3-da05-4404-9d04-965d0371c0b5/download"
+source_type = "government"
+quote = "Therefore, cosmetics can be neither certified as organic under Regulation (EU) No 2018/848"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Commission questions and answers; shea cream is the example. Raw argan oil sold as food can be certified under that regulation."
+
+[[fact]]
+id = "eu.cosmetics.organic.no_eu_rule"
+market = "EU"
+claim = "There is no EU rule on what an organic cosmetic is; the claim must be proven some other way"
+value = "not regulated"
+unit = "text"
+source_url = "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/899794e3-da05-4404-9d04-965d0371c0b5/download"
+source_type = "government"
+quote = "The production and labelling of organic cosmetics is not regulated at EU level."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The common claim rules (Regulation 655/2013) and the ban on vague green claims [eu.green_claims.generic] still apply. Use a private standard such as COSMOS or drop the word."
+
+[[fact]]
+id = "cosmos.organic.min_share"
+market = "EU"
+claim = "COSMOS ORGANIC: least share of organic ingredients in the total formula"
+value = 20
+unit = "percent"
+source_url = "https://www.ecocert.com/en/certification-detail/natural-and-organic-cosmetics-cosmos"
+source_type = "official"
+quote = "At least 20% of organic ingredients are present in the total formula (10% for rinse-off products)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Also 95% of the plants must be organic. Water does not count."
+
+[[fact]]
+id = "cosmos.fee.first_year"
+market = "GB"
+claim = "COSMOS by Soil Association: application fee for the smallest turnover band, first year"
+value = 867
+unit = "GBP"
+source_url = "https://www.soilassociation.org/media/28900/fees-for-certification-of-health-beauty-products-to-cosmos-and-sa-standards-2026-27.pdf"
+source_type = "official"
+quote = "Application Fee £867"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus inspection 656 GBP (international inspection costs on top), 61 per product and 28 per ingredient reviewed. Fees 2026-27. Reckon about 1,600 GBP and travel for a first product line. French bodies quote on request."
+
+[[fact]]
+id = "amazon.seller.countries.ma"
+market = "MA"
+claim = "Morocco is on the list of countries whose sellers Amazon accepts, by a payment firm that read it"
+value = "accepted"
+unit = "text"
+source_url = "https://www.worldfirst.com/af/blog/online-sellers/selling-on-amazon-ecommerce-sellers-morocco/"
+source_type = "vendor"
+quote = "most African markets, including Morocco and Nigeria, currently appear on the list"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Updated 2026-07-20; a third-party copy of the list names Morocco, Egypt and Turkey too, not Tunisia. Amazon's own page sits behind the seller login. Payouts may need a USD, GBP or EUR account."
+
+[[fact]]
+id = "amazon.fr.referral.beauty.over10"
+market = "FR"
+claim = "Amazon.fr referral fee on beauty above 10 EUR"
+value = 15
+unit = "percent"
+source_url = "https://sell.amazon.fr/tarifs?lang=en-GB"
+source_type = "official"
+quote = "15 % pour les produits dont le prix total est supérieur à 10,00 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Least fee 0.30 EUR."
+
+[[fact]]
+id = "amazon.fr.referral.beauty.upto10"
+market = "FR"
+claim = "Amazon.fr referral fee on beauty up to 10 EUR"
+value = 8
+unit = "percent"
+source_url = "https://sell.amazon.fr/tarifs?lang=en-GB"
+source_type = "official"
+quote = "8 % pour les produits dont le prix total n'excède pas 10,00 €"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.fr.plan.professional"
+market = "FR"
+claim = "Amazon.fr professional selling plan"
+value = 39
+unit = "EUR/month"
+source_url = "https://sell.amazon.fr/vendre-sur-internet/producteur"
+source_type = "official"
+quote = "39 € (hors TVA) par mois + frais de vente"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Individual plan 0.99 per item sold."
+
+[[fact]]
+id = "amazon.fr.fba.low_price.envelope_210g"
+market = "FR"
+claim = "Low-price FBA fee in France for a standard envelope up to 210 g"
+value = 2.81
+unit = "EUR/unit"
+source_url = "https://sell.amazon.fr/tarifs-fba-a-bas-prix?lang=en-GB"
+source_type = "official"
+quote = "Enveloppe standard ≤33 X 23 X2.5 cm ≤ 210g 2.81"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Germany 2.12. Small parcel up to 400 g: France 4.71, Germany 3.25. For items at 20 EUR or less. Add 2% fuel surcharge from 2 November 2026 and about 0.10 EUR from 15 January 2027."
+
+[[fact]]
+id = "amazon.eu.fba.low_price.beauty_start"
+market = "EU"
+claim = "Beauty items at 20 EUR or less get the reduced FBA rates in Europe from this date"
+value = "2027-01-15"
+unit = "date"
+source_url = "https://ppc.land/amazon-cuts-uk-fulfillment-fees-for-2027-as-eu-small-parcel-fees-rise/"
+source_type = "secondary"
+quote = "Products priced at or below £20/€20 in all previously excluded categories will get our reduced FBA rates."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Same day low-price FBA rises by 0.10, envelopes by 0.11 and small parcels by 0.05 EUR on average. Before that date beauty pays the standard rate."
+
+[[fact]]
+id = "amazon.eu.epr.de_lucid"
+market = "DE"
+claim = "Amazon.de asks sellers for the packaging register number LUCID"
+value = "LUCID number"
+unit = "text"
+source_url = "https://sell.amazon.fr/conformite-a-la-responsabilite-elargie-des-producteurs?lang=en-GB"
+source_type = "official"
+quote = "you can prove your compliance to Amazon through a 13-digit registration number called a LUCID number"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Without it Amazon may deactivate the listing."
+
+[[fact]]
+id = "amazon.eu.epr.fr_uin"
+market = "FR"
+claim = "Amazon.fr asks sellers for a unique identification number (UIN) per product stream"
+value = "UIN"
+unit = "text"
+source_url = "https://sell.amazon.fr/conformite-a-la-responsabilite-elargie-des-producteurs?lang=en-GB"
+source_type = "official"
+quote = "Amazon may need to deactivate any non-compliant listings you have — or comply on your behalf."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For a cosmetics maker: household packaging. Amazon may comply on the seller's behalf and bill it."
+
+[[fact]]
+id = "ma.wholesale.faire.not_listed"
+market = "MA"
+claim = "Faire takes brands from 34 countries only; Morocco, Egypt, Tunisia and Turkey are not among them"
+value = "not listed"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/360018466032"
+source_type = "official"
+quote = "Faire is currently available for both brands and retailers in the following countries:"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The list runs from Australia to the United States. Way in: a company in one of the listed countries, not a borrowed address."
+
+[[fact]]
+id = "ankorstore.brand.commission.first"
+market = "EU"
+claim = "Ankorstore commission on the first order of a retailer that Ankorstore brought, from 5 January 2027"
+value = 25
+unit = "percent"
+source_url = "https://support.ankorstore.com/articles/6190500476-ankorstore-pricing-model-update-january-5-2027"
+source_type = "official"
+quote = "25% on first orders"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Orders from your own retailers: 0%. On the amount without VAT and shipping."
+
+[[fact]]
+id = "ankorstore.brand.commission.reorder"
+market = "EU"
+claim = "Ankorstore commission on reorders from retailers it brought, from 5 January 2027"
+value = 15
+unit = "percent"
+source_url = "https://support.ankorstore.com/articles/6190500476-ankorstore-pricing-model-update-january-5-2027"
+source_type = "official"
+quote = "reorders from all retailers brought by Ankorstore will be subject to a 15% commission."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Replaces the 49 EUR fee per new retailer and the 3% payment fee of the 2025-26 model, which end that day. Older blogs still quote 20 or 24 and 10."
+
+[[fact]]
+id = "ankorstore.brand.payout"
+market = "EU"
+claim = "Ankorstore pays the brand this long after the retailer has the goods"
+value = 2
+unit = "days"
+source_url = "https://support.ankorstore.com/articles/4318772279-what-is-ankorstore-s-pricing-model-for-brands"
+source_type = "official"
+quote = "you are paid D+2 after delivery, whatever payment method your customer uses"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The change of January 2027 leaves payment terms as they are."
+
+[[fact]]
+id = "ankorstore.brand.country"
+market = "EU"
+claim = "Ankorstore's brand terms name no required country; it sets the conditions itself and financing varies by country"
+value = "no published list"
+unit = "text"
+source_url = "https://support.ankorstore.com/articles/6289347257-general-terms-of-use-brands"
+source_type = "official"
+quote = "Ankorstore is free to set eligibility conditions applicable to both Brands and Products"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The sign-up form has a country list we could not see. A Moroccan or Turkish maker can apply; answer within 48 hours."
+
+[[fact]]
+id = "ankorstore.brand.customs"
+market = "EU"
+claim = "On Ankorstore the brand clears its goods through customs, not the retailer"
+value = "brand clears"
+unit = "text"
+source_url = "https://support.ankorstore.com/articles/6289347257-general-terms-of-use-brands"
+source_type = "official"
+quote = "the Brand is solely responsible for customs clearance operations and the related declarations"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So a maker outside the EU needs stock inside the EU or delivered-duty-paid freight, an EORI and an importer."
+
+[[fact]]
+id = "creoate.brand.commission.first"
+market = "GB"
+claim = "CREOATE commission on a retailer's first order"
+value = 20
+unit = "percent"
+source_url = "https://helpcenter.creoate.com/im-thinking-about-signing-up-to-creoate.-what-do-i-need-to-know"
+source_type = "official"
+quote = "20% on first-time orders (so the first time a retailer places an order with you)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "15% on reorders, 0% for retailers you bring. Paid within 30 days of fulfilment. At least five distinct products. Brands listed by country: US, UK, EU."
+
+[[fact]]
+id = "orderchamp.brand.subscription"
+market = "EU"
+claim = "Orderchamp charges brands a monthly subscription as well as commission"
+value = "subscription plus commission"
+unit = "text"
+source_url = "https://orderchamp.zendesk.com/hc/en-150/articles/360016984018-Understanding-the-Commission-Model-on-Orderchamp"
+source_type = "official"
+quote = "This subscription is separate from the commission and is charged regardless of sales volume."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Amounts show only inside an account. Payout weekly or monthly."
+
+[[fact]]
+id = "tr.export.eu.atr"
+market = "TR"
+claim = "Turkish industrial goods enter the EU free of duty with an A.TR certificate"
+value = "A.TR"
+unit = "text"
+source_url = "https://trade.ec.europa.eu/access-to-markets/en/content/eu-turkiye-customs-union"
+source_type = "government"
+quote = "zero customs duties and zero quotas for goods covered by the customs union"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Clothing and home textiles are industrial goods (know-how; the page names no goods). Not for farm goods, coal and steel. A.TR proves status, not origin. In parcels under IOSS the 3 EUR flat duty still applies, see eu.customs.flat_duty.preferential_out."
+
+[[fact]]
+id = "eg.export.eu.industrial_free"
+market = "EG"
+claim = "Egyptian industrial goods enter the EU without tariff under the association agreement"
+value = "tariffs removed"
+unit = "text"
+source_url = "https://trade.ec.europa.eu/access-to-markets/en/content/eu-egypt-association-agreement"
+source_type = "government"
+quote = "creates a free-trade area between the EU and Egypt by removing tariffs on industrial products"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cotton textiles are industrial goods (know-how). Needs origin: EUR.1 or invoice declaration under 6,000 EUR (328 080 EGP in 2026), with the words TRANSITIONAL RULES. For clothing the fabric rule decides; check the product rule in the ROSA tool."
+
+[[fact]]
+id = "eg.export.eu.origin_words"
+market = "EG"
+claim = "Proofs of origin from Egypt for the EU carry the words TRANSITIONAL RULES"
+value = "TRANSITIONAL RULES"
+unit = "text"
+source_url = "https://www.douane.gouv.fr/fiche/liste-des-accords-et-preferences-unilaterales-de-lunion-europeenne"
+source_type = "government"
+quote = "TRANSITIONAL RULES"
+accessed = 2026-12-30
+confidence = "high"
+notes = "French customs table, Egypt row; rules in use since 11 March 2025."
+
+[[fact]]
+id = "eg.export.cotton.mark"
+market = "EG"
+claim = "The Egyptian Cotton mark needs a licence and tested samples"
+value = "licence and DNA test"
+unit = "text"
+source_url = "https://egyptiancottonassociation.com/"
+source_type = "official"
+quote = "samples are DNA tested"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Companies along the whole supply chain can apply. The fee is not published."
+
+[[fact]]
+id = "eu.food.dates.certificate"
+market = "EU"
+claim = "Food safety certificates for dates are not required by EU law, but buyers ask for them"
+value = "not required by law"
+unit = "text"
+source_url = "https://www.cbi.eu/node/3159"
+source_type = "government"
+quote = "Food safety certification is not an EU requirement by law."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Dutch import promotion centre. The food must be safe under EU limits."
+
+[[fact]]
+id = "pk.marketplace.daraz.commission.fashion"
+market = "PK"
+claim = "Daraz Pakistan commission on clothing and shoes since 1 June 2026, before 16% tax"
+value = 18.5
+unit = "percent"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "vendor"
+quote = "18.50%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor copy of Daraz's 'PK Commission Rates, May 2026'. Jewellery and watches 20.00, phone cases 13.00. Check the listing path in the seller centre."
+
+[[fact]]
+id = "pk.marketplace.daraz.commission.beauty"
+market = "PK"
+claim = "Daraz Pakistan commission on make-up, skin care and hair care since 1 June 2026, before 16% tax"
+value = 16.04
+unit = "percent"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "vendor"
+quote = "16.04%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor copy of Daraz's 'PK Commission Rates, May 2026'. Jewellery and watches 20.00, phone cases 13.00. Check the listing path in the seller centre."
+
+[[fact]]
+id = "pk.marketplace.daraz.commission.home"
+market = "PK"
+claim = "Daraz Pakistan commission on kitchen, bedding and bath since 1 June 2026, before 16% tax"
+value = 16.65
+unit = "percent"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "vendor"
+quote = "16.65%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor copy of Daraz's 'PK Commission Rates, May 2026'. Jewellery and watches 20.00, phone cases 13.00. Check the listing path in the seller centre."
+
+[[fact]]
+id = "pk.marketplace.daraz.commission.grocery"
+market = "PK"
+claim = "Daraz Pakistan commission on groceries since 1 June 2026, before 16% tax"
+value = 8.54
+unit = "percent"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "vendor"
+quote = "8.54%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor copy of Daraz's 'PK Commission Rates, May 2026'. Jewellery and watches 20.00, phone cases 13.00. Check the listing path in the seller centre."
+
+[[fact]]
+id = "pk.marketplace.daraz.handling_fee"
+market = "PK"
+claim = "Daraz Pakistan handling fee per item, by price"
+value = "10 to 60"
+unit = "PKR/item"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "vendor"
+quote = "Rs 60 for Rs 2,001 and above"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Rs 10 up to 500, 15 to 1,000, 20 to 2,000. If Daraz collects the parcel, a pick-up fee of Rs 30 to 200 replaces it."
+
+[[fact]]
+id = "pk.marketplace.daraz.cancel_penalty"
+market = "PK"
+claim = "Daraz Pakistan penalty for a cancelled order or a return that is the seller's fault, share of item value"
+value = 30
+unit = "percent"
+source_url = "https://www.storelala.com/daraz-commission-list/"
+source_type = "vendor"
+quote = "30% of item value, up to Rs 500"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Free of penalty under 1% cancellations in 90 days. Total penalties capped at 30% of the payout. Dropshippers without stock run into this first."
+
+[[fact]]
+id = "bd.marketplace.daraz.commission.beauty"
+market = "BD"
+claim = "Daraz Bangladesh commission on face and skin care, before 15% VAT"
+value = 14.06
+unit = "percent"
+source_url = "https://jaduz.com/en/blog/daraz-seller-account-fees-bangladesh"
+source_type = "vendor"
+quote = "14.06% (16.2%)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From 1 June 2026. Phone covers 15.65, power banks 13.04, honey 10.43. No public list for all categories. JADUZ competes with Daraz."
+
+[[fact]]
+id = "bd.marketplace.daraz.handling_fee"
+market = "BD"
+claim = "Daraz Bangladesh handling fee per item with VAT, by price"
+value = "5.75 to 23"
+unit = "BDT/item"
+source_url = "https://jaduz.com/en/blog/daraz-seller-account-fees-bangladesh"
+source_type = "vendor"
+quote = "৳5.75 for items under ৳500"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "9.20 to 1,000 taka, 23 above. After 48 hours without handover 1% of the price."
+
+[[fact]]
+id = "bd.marketplace.daraz.documents"
+market = "BD"
+claim = "Daraz Bangladesh opens an account for a person with an ID card and a cheque of their own bank account"
+value = "NID and cheque"
+unit = "text"
+source_url = "https://jaduz.com/en/blog/daraz-seller-account-fees-bangladesh"
+source_type = "vendor"
+quote = "National ID card (NID)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A firm: trade licence and business cheque, from 1 July 2026 also a VAT or turnover-tax number. No route for foreign sellers on the page."
+
+[[fact]]
+id = "emag.customer_order_fee"
+market = "RO"
+claim = "eMAG charges the buyer a service fee of 1% of every order in Romania since 17 April 2026"
+value = 1
+unit = "percent"
+source_url = "https://startupcafe.ro/emag-noua-taxa-fiecare-comanda-platforma-explicatie-oficiala-98005"
+source_type = "secondary"
+quote = "1% din valoarea produselor comandate"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Between 1.49 and 3.99 lei. Marketplace orders included; the seller does nothing, but the buyer's total rises."
+
+[[fact]]
+id = "emag.seller.genius_fee"
+market = "RO"
+claim = "eMAG fee per Genius order handed to the courier, before VAT"
+value = 2
+unit = "RON/order"
+source_url = "https://o1.eu/news-insights/how-to-sell-on-emag-romania-hungary-bulgaria-2026-operator-guide"
+source_type = "vendor"
+quote = "2 RON + VAT per completed Genius order handed to the courier"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Not charged on returns. Commission is also taken on the delivery fee of home deliveries."
+
+[[fact]]
+id = "emag.payout.days"
+market = "RO"
+claim = "eMAG pays orders of days 1 to 15 on the 17th and the rest on the 3rd of the next month"
+value = "17th and 3rd"
+unit = "text"
+source_url = "https://o1.eu/news-insights/how-to-sell-on-emag-romania-hungary-bulgaria-2026-operator-guide"
+source_type = "vendor"
+quote = "eMAG deducts its commission automatically from your sales before payout."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Money is out two to four weeks; plan stock cash for it."
+
+[[fact]]
+id = "emag.three_countries"
+market = "RO"
+claim = "One eMAG seller account reaches Romania, Hungary and Bulgaria"
+value = "three"
+unit = "text"
+source_url = "https://marketplace.emag.ro/infocenter/start-selling/?lang=en"
+source_type = "official"
+quote = "From a single platform, you have access to three countries."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Contracts are signed per country; the commission is 'the same regardless of the country'. Paid in local currency."
+
+[[fact]]
+id = "emag.seller.documents"
+market = "RO"
+claim = "eMAG asks every seller for four papers: registration certificate, ID of the director, articles, bank letter"
+value = "four papers"
+unit = "text"
+source_url = "https://marketplace.emag.ro/infocenter/emag-academy/83270-2/documents-required-for-enrolling-on-the-emag-marketplace-platform/?lang=en"
+source_type = "official"
+quote = "This document may be replaced by a copy of bank statement."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page counts four papers in its list; no line admits or excludes a firm outside the EU. A guide says foreign firms are taken in practice."
+
+[[fact]]
+id = "emag.api.version"
+market = "RO"
+claim = "eMAG gives sellers an API for products, offers and orders"
+value = "v4.5.1"
+unit = "text"
+source_url = "https://marketplace.emag.ro/infocenter/emag-academy/how-to-add-a-product/product-import-through-api-or-feeds/api-documentation/?lang=en"
+source_type = "official"
+quote = "The latest version of the eMAG Marketplace API documentation is v4.5.1 valid from 02.03.2026."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Rate limits stand in the file behind the page, not read."
+
+[[fact]]
+id = "polar.fee.intl_card"
+market = "global"
+claim = "Polar adds this for cards issued outside the US"
+value = 1.5
+unit = "percent"
+source_url = "https://polar.sh/docs/merchant-of-record/fees.md"
+source_type = "official"
+quote = "+1.5%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "So most sales outside America cost 6.5% + 0.50 USD on the free plan."
+
+[[fact]]
+id = "polar.fee.pro"
+market = "global"
+claim = "Polar Pro plan at 20 USD a month: fee per sale"
+value = "3.8% + 40¢"
+unit = "text"
+source_url = "https://polar.sh/docs/merchant-of-record/fees.md"
+source_type = "official"
+quote = "3.8% + 40¢"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Saves 1.2% + 0.10 a sale against the free plan; at a 20 USD price it pays from about 59 sales a month (own sum: 20 / 0.34). Growth 100 USD: 3.6% + 35¢; Scale 400 USD: 3.4% + 30¢."
+
+[[fact]]
+id = "polar.refund.fee_kept"
+market = "global"
+claim = "Polar keeps its fee when you refund a sale"
+value = "not returned"
+unit = "text"
+source_url = "https://polar.sh/docs/merchant-of-record/fees.md"
+source_type = "official"
+quote = "The original transaction fees aren't returned to you"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A refund on a 10 USD sale costs 1.00 USD on the free plan, 1.15 with a foreign card."
+
+[[fact]]
+id = "polar.payout.settlement"
+market = "global"
+claim = "Polar holds each sale this long before it can be paid out"
+value = 7
+unit = "days"
+source_url = "https://polar.sh/docs/features/finance/payouts.md"
+source_type = "official"
+quote = "Transactions are subject to a 7-day settlement delay from the date they occur."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For accounts made since 12 May 2026. Payouts are started by hand and take 4 to 7 business days more: first money after about two to three weeks."
+
+[[fact]]
+id = "polar.payout.minimum"
+market = "global"
+claim = "Polar: least balance for a payout in US dollars"
+value = 10
+unit = "USD"
+source_url = "https://polar.sh/docs/features/finance/payouts.md"
+source_type = "official"
+quote = "USD | $10.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "EUR 13, GBP 15 (all in the table's dollars). Batch payouts."
+
+[[fact]]
+id = "polar.payout.fee"
+market = "global"
+claim = "Stripe payout fees that Polar passes on"
+value = "2 USD a month + 0.25% + 0.25 USD per payout"
+unit = "text"
+source_url = "https://dodopayments.com/blogs/polar-sh-review"
+source_type = "vendor"
+quote = "0.25% + $0.25 per payout"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Plus 0.25% (EU) to 1% for currency exchange. A competitor's page; Polar confirms only that Stripe's fees are passed on without a markup. Pay out once a month."
+
+[[fact]]
+id = "shopify.expansion.same_brand"
+market = "global"
+claim = "Shopify expansion stores (Plus) must carry the same brand as the main store"
+value = "same brand"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/organization-settings/expansion-stores"
+source_type = "official"
+quote = "Be identical to the main brand with respect to store name and other branding."
+accessed = 2026-12-30
+confidence = "high"
+notes = "They also 'Carry the same types of goods and services as the main brand'. A second brand is a separate store with its own plan, on Plus as well."
+
+[[fact]]
+id = "shopify.markets.regional_free"
+market = "global"
+claim = "Shopify: selling to a new country from the same store through Markets costs nothing extra on any plan"
+value = "free"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/markets/getting-started/requirements-and-considerations"
+source_type = "official"
+quote = "Creating Regional markets to help you to sell internationally is free for all Shopify plans."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Own prices, domains and duties on every plan; an own theme per market from the Grow plan."
+
+[[fact]]
+id = "shopify.markets.entities_plus"
+market = "global"
+claim = "Different companies for different markets in one Shopify store need the Plus plan"
+value = "Plus only"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/markets/getting-started/requirements-and-considerations"
+source_type = "official"
+quote = "Customize business entities in different markets"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Below Plus a second legal entity means a second store. That is the clean reason for a second store."
+
+[[fact]]
+id = "google.ads.one_ad_per_business"
+market = "global"
+claim = "Google Ads forbids more than one ad for the same business, app or site in a single ad place"
+value = "one ad per place"
+unit = "text"
+source_url = "https://support.google.com/adspolicy/answer/15936768?hl=en"
+source_type = "official"
+quote = "Trying to show more than one ad for your business, app, or site in a single ad location"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Unfair advantage policy. Two stores with the same goods bidding on the same words are the risk; 'Each website or app that you promote should offer distinct value to users'. Warning at least 7 days before suspension."
+
+[[fact]]
+id = "google.merchant.duplicate_listings"
+market = "global"
+claim = "Google Merchant Center names duplicate listings as an unfair advantage"
+value = "duplicate listings"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150118?"
+source_type = "official"
+quote = "Duplicate listings"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Also forbidden: spreading violations over two or more accounts, and a new account after a suspension. Second store: other goods or another country, never the same feed for the same country."
+
+[[fact]]
+id = "google.merchant.multi_account"
+market = "global"
+claim = "Google allows one firm several Merchant Center accounts under one manager account"
+value = "allowed"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/14089347?hl=en"
+source_type = "official"
+quote = "manage one or more Merchant Center accounts"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For multi-brand firms and international retailers. One account per domain, all claimed openly."
+
+[[fact]]
+id = "google.search.same_language_copies"
+market = "global"
+claim = "Same-language copies of pages for several countries: name one preferred version and use hreflang"
+value = "canonical and hreflang"
+unit = "text"
+source_url = "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites?authuser=6"
+source_type = "official"
+quote = "pick a preferred version and use the rel=\"canonical\" element and hreflang tags"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Two stores with the same product text in one language compete with each other in search. Rewrite the texts or keep one store."
+
+[[fact]]
+id = "meta.assets.linked_restrictions"
+market = "global"
+claim = "Meta can restrict an advertiser whose accounts are connected to other abusive accounts"
+value = "linked assets fall together"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/business-assets/violating-networks-or-associations"
+source_type = "official"
+quote = "connected to other abusive business assets"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A second store in the same business portfolio is no insurance against a ban of the first. Keep both clean; a new account after a restriction is itself a breach."
+
+[[fact]]
+id = "meta.assets.no_new_after_restriction"
+market = "global"
+claim = "Meta forbids new business assets after a restriction, and the same violating ads across several assets"
+value = "forbidden"
+unit = "text"
+source_url = "https://transparency.meta.com/policies/ad-standards/business-assets/evading-enforcement"
+source_type = "official"
+quote = "Attempt to create new business assets after we've restricted business assets previously for policy violations"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Several accounts for several real brands are fine; every person uses their own real profile."
+
+[[fact]]
+id = "amazon.us.insurance.threshold"
+market = "US"
+claim = "Amazon.com: liability insurance is due within 30 days after a month with sales over this sum"
+value = 10000
+unit = "USD/month"
+source_url = "https://www.thehartford.com/business-insurance/amazon-insurance-requirements"
+source_type = "vendor"
+quote = "more than $10,000 in gross sales in a month on Amazon.com"
+accessed = 2026-12-30
+confidence = "high"
+notes = "An Amazon staff post states the same with 'USD 10,000 in gross proceeds'."
+
+[[fact]]
+id = "amazon.us.insurance.limit"
+market = "US"
+claim = "Amazon.com: least cover per event and in total"
+value = "1 million USD"
+unit = "text"
+source_url = "https://www.thehartford.com/business-insurance/amazon-insurance-requirements"
+source_type = "vendor"
+quote = "Has a limit of at least $1 million per occurrence and in aggregate."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Deductible under 10,000 USD, Amazon named as additional insured."
+
+[[fact]]
+id = "amazon.de.insurance.threshold"
+market = "DE"
+claim = "Amazon.de: liability insurance is asked above this turnover, three months in a row"
+value = 5000
+unit = "EUR/month"
+source_url = "https://www.compliancegate.com/amazon-product-liability-insurance/"
+source_type = "vendor"
+quote = "Amazon Germany: EUR 5,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Amazon UK: 4,000 GBP. Read in a vendor guide; the contract itself is behind the login."
+
+[[fact]]
+id = "de.insurance.product_liability.not_mandatory"
+market = "DE"
+claim = "Germany: no law forces a trader to have product liability insurance"
+value = "not mandatory"
+unit = "text"
+source_url = "https://www.fuer-gruender.de/wissen/unternehmen-gruenden/versicherung/gewerbliche-haftpflichtversicherung/produkthaftpflichtversicherung/"
+source_type = "secondary"
+quote = "Eine allgemeine gesetzliche Pflicht zum Abschluss einer Produkthaftpflichtversicherung besteht in Deutschland nicht."
+accessed = 2026-12-30
+confidence = "high"
+notes = "State 2026-12-18. Platforms and wholesalers ask for it by contract."
+
+[[fact]]
+id = "de.insurance.product_liability.price_import"
+market = "DE"
+claim = "Germany: guide price for an online shop with own brand or imports under 500,000 EUR turnover"
+value = "40 to 120"
+unit = "EUR/month"
+source_url = "https://gruenderplattform.de/unternehmensfuehrung/produkthaftpflichtversicherung"
+source_type = "secondary"
+quote = "ca. 40–120 EUR pro Monat"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cosmetics or food start-up 30 to 50, small handmade label 10 to 30. Tell the insurer 'own imports from outside the EU' in writing, else the main risk is not covered."
+
+[[fact]]
+id = "us.insurance.general_liability.price"
+market = "US"
+claim = "US online shop: general liability insurance, middle price a month"
+value = 46
+unit = "USD/month"
+source_url = "https://www.insureon.com/retail-business-insurance/e-commerce-online-retailers/cost"
+source_type = "vendor"
+quote = "$46 per month, or $550 annually"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "US firms. Foreign sellers pay more; ask for worldwide cover with US jurisdiction."
+
+[[fact]]
+id = "eu.product_liability.new_start"
+market = "EU"
+claim = "The new EU product liability directive covers products placed on the market from 9 December 2026"
+value = "2026-12-09"
+unit = "date"
+source_url = "https://eur-lex.europa.eu/EN/legal-content/summary/defective-products-liability.html"
+source_type = "government"
+quote = "It applies to products placed on the market or put into service as of 9 December 2026."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Directive 2024/2853. States had to put it into law by 9 December 2026; some may be late."
+
+[[fact]]
+id = "eu.product_liability.who_pays"
+market = "EU"
+claim = "When the maker sits outside the EU, the victim can claim from the EU importer, its representative or, failing both, the fulfilment firm"
+value = "importer first"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/EN/legal-content/summary/defective-products-liability.html"
+source_type = "government"
+quote = "importers and authorised representatives can be held liable for damages caused by the defective product;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A dropshipper who sells under its own brand counts as maker. The seller who cannot name its EU supplier within one month is liable too. That is the group that needs the insurance first."
+
+[[fact]]
+id = "eu.digital.withdrawal_lost"
+market = "EU"
+claim = "EU: the 14-day right to withdraw ends for a download when supply starts with express consent and the buyer's word that the right is lost"
+value = "consent and acknowledgement"
+unit = "text"
+source_url = "https://www.legislation.gov.uk/eudr/2011/83/article/16/data.htm?view=plain"
+source_type = "government"
+quote = "if the performance has begun with the consumer’s prior express consent and his acknowledgment"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Directive 2011/83, article 16 (m). For paid files the trader must also confirm it, see the German fact. Without all of it the buyer may withdraw and owes nothing for the file."
+
+[[fact]]
+id = "de.digital.withdrawal_consent"
+market = "DE"
+claim = "Germany: the buyer must expressly agree that supply starts before the withdrawal period ends"
+value = "express consent"
+unit = "text"
+source_url = "https://www.gesetze-im-internet.de/bgb/__356.html"
+source_type = "government"
+quote = "der Verbraucher ausdrücklich zugestimmt hat, dass der Unternehmer"
+accessed = 2026-12-30
+confidence = "high"
+notes = "§ 356 (6) no. 2 b BGB; c: the buyer confirms knowing that the right ends; then a confirmation under § 312f. Box not pre-ticked, download only after the tick."
+
+[[fact]]
+id = "de.digital.withdrawal_confirm"
+market = "DE"
+claim = "Germany: the shop must confirm the loss of the right on a durable medium such as e-mail"
+value = "confirm by e-mail"
+unit = "text"
+source_url = "https://www.ihk.de/bodensee-oberschwaben/recht/vertraege-schließen/e-commerce-recht-widerrufsbelehrung-5562984"
+source_type = "official"
+quote = "die Bestätigung des Erlöschens des Widerrufsrechts auf dauerhaftem Datenträger"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Put the line into the order mail that carries the download link: consent given, right ended."
+
+[[fact]]
+id = "at.digital.consent_text"
+market = "AT"
+claim = "Austria: the chamber of commerce gives a checkbox text for downloads"
+value = "sample text"
+unit = "text"
+source_url = "https://www.wko.at/internetrecht/lieferung-digitaler-inhalte-in-5-klicks-zum-download"
+source_type = "official"
+quote = "Ich stimme hiermit ausdrücklich zu, dass noch vor Ablauf der sonst bestehenden Rücktrittsfrist"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Copy the full text from the page. Order: tick, pay button, receipt, confirmation, download."
+
+[[fact]]
+id = "uk.digital.cancel_lost"
+market = "GB"
+claim = "UK: the right to cancel a download is lost only when the buyer asked for supply at once and acknowledged the loss"
+value = "request and acknowledgement"
+unit = "text"
+source_url = "https://www.businesscompanion.info/en/quick-guides/distance-sales/consumer-contracts-distance-sales?region=england"
+source_type = "government"
+quote = "acknowledged that their right to cancel would be lost"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation 37 of the Consumer Contracts Regulations 2013. Government-backed trading standards guide."
+
+[[fact]]
+id = "uk.digital.confirm"
+market = "GB"
+claim = "UK: the trader must confirm that request and acknowledgement in the contract confirmation"
+value = "in the order mail"
+unit = "text"
+source_url = "https://www.businesscompanion.info/en/quick-guides/distance-sales/consumer-contracts-distance-sales?region=england"
+source_type = "government"
+quote = "You must have confirmed their express request and acknowledgement of the loss of their cancellation right."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Missing one step: the buyer can cancel within 14 days and owes nothing for what was supplied."
+
+[[gap]]
+question = "Price ranges of IOSS intermediaries from an independent source"
+tried = "Only sellers of the service publish prices; range taken from AVASK."
+
+[[gap]]
+question = "Country list of Ankorstore for brands: is Morocco, Egypt or Turkey in the sign-up form"
+tried = "Terms, onboarding page and apply page read; the list shows only inside the sign-up form."
+
+[[gap]]
+question = "Does Amazon pay out to a bank in Morocco, and its own current country list for sellers"
+tried = "The Seller Central help pages open only as a promotional page without login; two third parties name Morocco as accepted."
+
+[[gap]]
+question = "Full Amazon FBA rate card for France and Germany from 15 January 2027"
+tried = "The public rate card file found is from 2018; the 2027 card is on a Seller Central page."
+
+[[gap]]
+question = "EU duty on 1515 90 lines in the 2026 and 2027 tariff and the Moroccan preference for culinary argan oil"
+tried = "The UK-run EU tariff site refuses robots; EUR-Lex annex pages came back empty; a vendor table contradicts the official 2011 annex."
+
+[[gap]]
+question = "Cost of an indirect customs representative or fiscal representative for a small foreign maker"
+tried = "No price page opened within the fetch budget."
+
+[[gap]]
+question = "EU duty, seasonal limits and organic control papers for Egyptian dates"
+tried = "The two pages of the Dutch promotion centre give no tariff and do not treat Egypt; the agreement page has no product table."
+
+[[gap]]
+question = "Fee for the Egyptian Cotton licence"
+tried = "The association's page offers only an application form."
+
+[[gap]]
+question = "Daraz Sri Lanka commission by category"
+tried = "Two guides send the reader to the list in the seller centre."
+
+[[gap]]
+question = "Daraz: may a foreign company sell from abroad, and the official API terms"
+tried = "No Daraz page in the open names either; vendor pages cover local accounts only."
+
+[[gap]]
+question = "eMAG: written rule for firms outside the EU, commission grid by category, and commission in Hungary"
+tried = "The grid stands in the contract and the VAT guide for non-residents is behind the seller login; the Hungarian guide found did not open."
+
+[[gap]]
+question = "eMAG API rate limits"
+tried = "They stand in the API file, not on the page."
+
+[[gap]]
+question = "Meta: published number of ad accounts and pages one business may run"
+tried = "The developer page names only 25 ad accounts per user in a question; the help centre page was not found by search."
+
+[[gap]]
+question = "Independent price range for a cosmetics responsible person and for a safety report in euros"
+tried = "Prices found are published by two providers in pounds; the third price page could not be read."
+
+[[gap]]
+question = "Whether the loss of the right to cancel for downloads needs a fixed text in France and other states"
+tried = "Only the EU, German, Austrian and UK texts were read."

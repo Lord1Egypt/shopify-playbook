@@ -258,7 +258,7 @@ def running_store(intake: dict) -> dict | None:
                      "`calibrate` its order and ad exports: its own cost per order and refusals beat every number in this repo from about 100 orders on",
                      "`cash state/cash.toml`: 90 days of bank balance before one more dollar goes into ads",
                      "Raise what works there: ads by 30% steps while the last 7 days cost 70% of break-even or less (`adtest`), then a second product, then a second country of the same store",
-                     "A second store only when the first pays its fixed cost and runs a week without the owner (docs/capital.md, Several stores), or buy one: `buy <price> <monthly profit>`"]}
+                     "Then `show rb.next`: new country, marketplace, second store or purchase, each with its test and the number that decides"]}
     if profit:
         worth = buy.deal(24 * profit, profit)["most_to_pay_for_24_month_payback"]
         out["compare"] = f"it earns about {profit * 12:,.0f} USD a year. An option below has to beat what the same money and hours add there. Measure for a purchase: a store with this profit is worth at most {worth:,.0f} USD, paid back in 24 months (`buy`)"
@@ -298,7 +298,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     markup = ad_markup(home)
     limit = allowance(home, home in company) if ads else None
     per_day = float(intake.get("ads_per_day_usd") or 0)
-    # An EU trader under the VAT limit owes the home VAT on ads billed from another member state and never gets it back [K]
+    # An EU trader under the VAT limit owes the home VAT on ads billed from another member state and never gets it back, F:eu.vat.exempt_buys_services
     vat_on_ads = known[home]["vat"] if intake.get("vat_registered") is False and home in goods.EU and home in known else 0.0
     refused = listings.load().facts.get(f"{home.lower()}.ads.card_refused")
     if refuse:
@@ -373,6 +373,9 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                         if market != base:
                             blocked.setdefault(f"marketplace_local: no platform card for {place['fees']}, so nobody here can say whether a seller from {base} may list there. Missing work, not a verdict", []).append(market)
                             continue
+                    if market != base and (place.get("open_to") == "residents" or place.get("open_to") == "EU" and base not in goods.EU):       # as far as anybody read
+                        blocked.setdefault(f"marketplace_local: {place['fees']} is read as open to {'local residents' if place['open_to'] == 'residents' else 'firms from the EU'} only, nothing found for a seller from {base}. Ask it in writing first", []).append(market)
+                        continue
                 row = {"route": r["id"], "model": model, "market": market, "platforms": shops_there, **({"platform_missing": gap} if gap else {}), "money_for_this_bet_usd": round(bet, 2),
                        "stop_this_bet_after_losing_usd": round(stop, 2), "model_confidence": scenario.tables()["models"][model]["confidence"]}
                 if simulated:
@@ -465,7 +468,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         if lang:
             x["languages_the_owner_cannot_check"] = lang
         digital = scenario.tables()["models"][x["model"]]["supply"] == "none"
-        record = digital and set(x["platforms"]) <= {"gumroad", "lemonsqueezy"}
+        record = digital and set(x["platforms"]) <= {"gumroad", "lemonsqueezy", "polar"}
         seats = company | {home}
         abroad = [] if home in markets else [f"{home}, where the owner lives: {b}" for b in blockers(cards.get(home, {}), True, digital, duties_first=False) if ABOUT_MONEY.search(b)]
         x["before_the_first_order"] = ([x["platform_missing"]] if "platform_missing" in x else []) + abroad + r["risks"][:3] + [f"{m}: {b}" for m in markets[:2] for b in blockers(cards.get(m, {}), m in seats, digital, record)]
@@ -483,7 +486,8 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         shown = sorted({x["model"] for x in carry})
         own_goods = {"goods": words, "read_as": goods.classes(words), "papers": [line for m in sorted(want | {home}) for line in goods.papers(words, m) + goods.from_abroad(m, home, company)],
                      "options_that_sell_them": shown or "none: every option here sells somebody else's goods or files",
-                     "why_not": {k: v for k, v in blocked.items() if k.split()[0].strip(":") in goods.OWN}}
+                     "why_not": {k: v for k, v in blocked.items() if k.split()[0].strip(":") in goods.OWN},
+                     **({"road": "own goods from outside the EU into it: `show rb.export`, trade buyers before papers, papers before ads"} if goods.outside(home, company) and want & goods.EU else {})}
     if good and good[0]["verdict"] == "start with limits":
         answer = "start, with the stop on each option"
     elif good and good[0]["verdict"] == "measure first":
@@ -503,7 +507,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     if good and "inside the possible range" in good[0].get("refusals_assumed", ""):
         answer += ". Before stock or ads get the refusal rate from two couriers in writing: `refusals_assumed` of the first option says from which rate on it loses"
     if own_goods and not isinstance(own_goods["options_that_sell_them"], list):
-        answer = f"no option below sells the owner's own goods ({words}): see `own_goods` for what closed those models and the papers to get first. For the rest: " + answer
+        answer = f"no option below sells the owner's own goods ({words}): see `own_goods` for what closed those models and the papers to get first" + (", and `show rb.export` for the road into the EU" if "road" in own_goods else "") + ". For the rest: " + answer
     if weak := [x for x in good if CORE & set(x["unsourced_inputs"]) and ORDER[x["verdict"]] < ORDER[good[0]["verdict"]]]:
         answer += f". {len(weak)} option(s) further down look better only on figures nobody has sourced ({weak[0]['model']} in {weak[0]['market']}): measure those before you believe them"
     if (income := income_paths(intake)) and (not good or intake.get("goal") == "income"):
@@ -521,6 +525,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         answer = "not yet: settle `gate` first. Then: " + answer
     notes = ["A stop is a trigger, not a floor: bills already under way usually take the loss 10 to 40% past it. The stops printed here already sit that far inside the limits the owner gave.",
              "Doing nothing keeps the capital. Every option has to beat that after tax and the owner's hours; neither is in the simulation.",
+             "What would make the first option pay in most years, in goods cost, price and ad cost: `win <market> <model> <money_for_this_bet_usd>`. Take that goods cost to three suppliers before money moves.",
              "Read the route card and the country card of the option (`show <id>`), then rerun `sim` with the owner's own numbers."]
     if income:
         notes.append("`income_paths` holds the first 3 of 12: `find developer --kind path` for all. Counts of app and plugin stores say most products there never sell, so paid jobs come first")
@@ -565,7 +570,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         notes.append(f"VAT was taken out of every price as if the owner were registered. If the owner is under the limit in {home}, set vat_registered = false: the break-even rises, but by less than the VAT, because VAT on goods, parcels and couriers then stays a cost")
     if intake.get("vat_registered") is False and known.get(home, {}).get("vat"):
         notes.append("vat_registered = false: VAT stays in the price, and VAT on goods, imports and couriers counts as a cost"
-                     + (f". Ads bought from Meta, Google or TikTok carry {vat_on_ads:.0%} on top: the bill comes without VAT from another country, the buyer owes the home rate on it and gets nothing back (reverse charge) [K]. It needs a VAT number and a return before the first ad: ask the accountant" if vat_on_ads else "")
+                     + (f". Ads bought from Meta, Google or TikTok carry {vat_on_ads:.0%} on top: the bill comes without VAT from another country, the buyer owes the home rate on it and gets nothing back (reverse charge) [F:eu.vat.reverse_charge_ads] [F:eu.vat.exempt_buys_services]. It needs a VAT number and a return before the first ad: ask the accountant" if vat_on_ads else "")
                      + ". Not added: VAT on commissions, payment fees and apps. The same rule can hold for them: ask the platform and the accountant")
     if limit and limit["kind"] == "law" and per_day > limit["usd_a_day"]:
         notes.append(f"ads_per_day_usd = {per_day:g} is over the yearly card allowance of {home}, {limit['usd_a_day']:.2f} a day. It holds only with the lawful way past it in `ad_allowance`, in writing")

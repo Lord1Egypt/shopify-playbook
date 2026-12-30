@@ -177,6 +177,22 @@ def results() -> str:
     out.append("## What decides whether a store can work\n\nShare of stores that get an order for less than break-even, when one input moves over its range and the rest stay. "
                "`base_price` moves the price with goods cost fixed: that is a better product, not a higher tag on the same one.\n\n" + _md(["market", "model", "now", "1st", "2nd", "3rd", "4th"], rows))
 
+    rows, shut = [], 0
+    for r in search.results("win"):
+        ok = set(r["reachable"].split())
+        if r["already"] or not ok:
+            shut += not r["already"]
+            continue
+        cell = lambda lever, text: text if lever in ok else f"({text})" if text else "-"      # noqa: E731,B023
+        num = lambda x: f"{float(x):.2f}" if x else ""      # noqa: E731
+        rows.append([r["market"], r["model"], _p(r["p_loss"]), f"{num(r['break_even'])} / {num(r['ad_cost'])}", f"{num(r['goods_now'])} to {cell('goods', num(r['goods_needed']))}" if r["goods_needed"] else "-",
+                     cell("price", num(r["price_needed"])), cell("ads", num(r["ad_cost_needed"])), cell("repeat", num(r["repeat_needed"])),
+                     cell("goods_and_ads", f"{num(r['both_goods'])} and {num(r['both_ad_cost'])}" if r["both_goods"] and float(r["both_goods"]) else "")])
+    out.append("## What has to be true for an even chance at 5,000\n\nOne lever at a time, solved until half of the simulated years end above zero; the solved figure counts as known (a written quote, a tested price, 100 clicks). USD per order. "
+               "In brackets: outside every value seen for this model, so do not plan on it. `win <market> <model> <capital> --target 0.4` for your own case with `--set`.\n\n"
+               + _md(["market", "model", "loss now", "break-even / ad cost now", "goods cost, now to needed", "price needed, same goods", "ad cost needed", "repeat orders per buyer in 90 days", "goods and ads together"], rows)
+               + f"\n\nThe other {shut} cases that were tried have no such move inside the values seen, and cases that lose in 98% of years or more were not tried: another market or model, not a better product.")
+
     table = search.results("caps")
     rows = []
     for r in table:

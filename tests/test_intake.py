@@ -130,7 +130,7 @@ class Reach(unittest.TestCase):
     def test_no_ad_money_still_opens_the_free_places(self):
         r = pick("EG", 0, ad_money=False)
         shop = r["listing_tests"][0]
-        self.assertEqual((shop["route"], shop["platforms"]), ("eg-digital-mor", ["gumroad"]))
+        self.assertEqual((shop["route"], shop["platforms"]), ("eg-digital-mor", ["gumroad", "polar"]))
         t = shop["first_test"]
         self.assertEqual((t["left_before_currency_loss_usd"], t["left_per_order_before_your_time_usd"]), (23.86, 22.91))         # 29 - 10% - 6% refunds - 0.50, then 4% lost in currency
         self.assertEqual(t["same_sale_on_polar_usd"], 23.88)        # (29 - 5% - 1.5% - 6% - 0.50) x 0.96
@@ -283,7 +283,7 @@ class Places(unittest.TestCase):
         for m, x in table.items():
             for c in x["cards"]:
                 self.assertIn("marketplace", cards[c]["kind"], (m, c))
-        for home, there in (("BD", []), ("PL", ["allegro", "kaufland"]), ("ID", []), ("CZ", ["allegro", "kaufland"])):
+        for home, there in (("BD", ["daraz"]), ("PL", ["allegro", "kaufland"]), ("ID", []), ("CZ", ["allegro", "kaufland"])):
             for o in pick(home, 25_000, markets=[home])["options"]:
                 if o["model"] == "marketplace_local":
                     self.assertEqual(o["platforms"], there, home)
@@ -296,7 +296,7 @@ class Places(unittest.TestCase):
 
     def test_a_foreign_seller_is_not_sent_to_a_marketplace_nobody_read(self):
         r = pick("US", 1_000_000, 200_000)
-        self.assertTrue(any("no platform card for eMAG" in k and set(v) == {"RO", "BG"} for k, v in r["blocked"].items()))
+        self.assertTrue(any("eMAG is read as open to firms from the EU only" in k and set(v) == {"RO", "BG"} for k, v in r["blocked"].items()))
         self.assertFalse(any(o["model"] == "marketplace_local" and not o["platforms"] for o in r["options"]))
 
     def test_a_seller_from_outside_the_eu_sees_every_duty(self):
