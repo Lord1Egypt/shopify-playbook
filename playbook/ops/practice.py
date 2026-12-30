@@ -412,7 +412,13 @@ class Practice:
             return 200, {"data": {"productUpdate": {"product": {"id": v["product"]["id"], "status": v["product"]["status"]}, "userErrors": []}}}
         if "productVariantsBulkUpdate(" in q:
             pid = v["productId"].rsplit("/", 1)[1]
-            w["products"][pid]["price"] = w["products"][pid]["list"] = float(v["variants"][0]["price"])
+            p = w["products"][pid]
+            for x in v["variants"]:
+                n = int(x["id"].rsplit("/", 1)[1].removeprefix(pid)) - 1
+                if n:
+                    p["more"][n - 1] = float(x["price"])
+                else:
+                    p["price"] = p["list"] = float(x["price"])
             self.save()
             return 200, {"data": {"productVariantsBulkUpdate": {"productVariants": v["variants"], "userErrors": []}}}
         if "orders(first" in q:

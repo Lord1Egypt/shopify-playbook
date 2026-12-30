@@ -415,7 +415,8 @@ class Guard:
             a = action_of(d)
             (self._box("approvals") / f"{a.id}.json").write_text(json.dumps({**body, "id": a.id, "kind": a.kind}), encoding="utf-8")
             self.log("approve", id=a.id, until=stamp["until"], **used)
-            return f"approved once: {a.kind} {a.target}, up to {a.cost_usd:.2f} USD"
+            m = a.params.get("most_total")
+            return f"approved once: {a.kind} {a.target}, up to " + (f"{m:.2f} USD in all, {a.cost_usd:.2f} USD a day" if isinstance(m, (int, float)) else f"{a.cost_usd:.2f} USD" + " a day" * (a.kind in ("activate_ad", "raise_budget")))
         self._mandate_ok(d["kind"], d["per_day_usd"], d["total_usd"], d["days"])
         (self._box("mandates") / f"{d['kind']}.json").write_text(json.dumps({**body, "kind": d["kind"], "per_day_usd": d["per_day_usd"], "total_usd": d["total_usd"]}), encoding="utf-8")
         self.log("mandate", kind=d["kind"], per_day_usd=d["per_day_usd"], total_usd=d["total_usd"], until=stamp["until"], **used)
@@ -619,18 +620,19 @@ class Guard:
         if a.kind in SPENDING or (a.kind == "send_marketing_message" and a.cost_usd > 0):
             if a.cost_usd <= 0:
                 raise Refused("a spending action must state what it can cost")
-            if a.cost_usd > caps["per_action"]:
+            if a.cost_usd > caps["per_action"] and a.kind != "refund":      # a refund over it is owed all the same: it waits for a signature of its own, below
                 raise Refused(f"{a.cost_usd:.2f} USD is over the per-action cap of {caps['per_action']}")
-            if live is None:
+            if live is None and a.kind not in OWED:
                 raise Refused("spending needs live numbers from the platforms")
+        if (a.kind in SPENDING and a.kind not in OWED) or (a.kind == "send_marketing_message" and a.cost_usd > 0):        # money that is owed does not hang on the ads
             if not all(math.isfinite(live[k]) for k in ("ads_daily_budget_total", "ads_spent_today", "ads_spent_month", "net_result_total")):
                 raise Refused("live numbers are not complete")
             age = (self.clock() - live["read_at"]).total_seconds() / 3600
             if not -0.1 <= age <= 1:
                 raise Refused(f"live numbers are {age:.1f} hours old")
-            if a.kind not in OWED and live.get("net_result_month", 0) <= -caps.get("month_loss_limit", math.inf):
+            if live.get("net_result_month", 0) <= -caps.get("month_loss_limit", math.inf):
                 raise Refused("this month's loss limit is reached: no new spending until next month")
-            if a.kind not in OWED and live["net_result_total"] <= -caps["total_loss_limit"]:
+            if live["net_result_total"] <= -caps["total_loss_limit"]:
                 raise Refused("total loss limit reached: close down, do not spend")
         if a.kind in ("activate_ad", "raise_budget"):
             # raises made after the numbers were read are not in them yet
@@ -660,7 +662,7 @@ class Guard:
                 return "auto"
         if level == "approve":
             by = self._approved(a)
-            if not by:
+            if not by or (by == "mandate" and a.cost_usd > caps["per_action"]):
                 raise Refused(f"needs the owner: request {a.id if dry_run else self.request(a)}")
             return by
         return "auto"

@@ -121,7 +121,7 @@ class Shopify:
             currentTotalPriceSet { shopMoney { amount currencyCode } }
             originalTotalPriceSet { shopMoney { amount } }
             totalRefundedSet { shopMoney { amount } }
-            lineItems(first: 50) { pageInfo { hasNextPage } nodes { quantity product { id } variant { id product { id } } } } } } }"""
+            lineItems(first: 50) { pageInfo { hasNextPage } nodes { quantity product { id } variant { id title product { id } } } } } } }"""
         after = None
         while True:
             page = self.gql(q, {"after": after, "q": f"updated_at:>='{iso}'"})["orders"]

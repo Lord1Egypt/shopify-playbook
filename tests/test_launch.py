@@ -216,14 +216,14 @@ class InTheStore(unittest.TestCase):
         pid = self.made()["product"]
         self.assertNotIn(f"product:{pid}", rep.quiet)
         self.assertEqual([w["kind"] for w in rep.waiting], ["publish_product"])
-        self.assertIn("1 قرار مستني موافقتك", loop.owner_text(rep))
+        self.assertIn("قرار واحد مستني موافقتك", loop.owner_text(rep))
         self.p.next(2)
         self.assertEqual(cli._guard().waiting()[0], [])
 
-    def test_the_cheapest_variant_is_the_approved_price(self):
+    def test_each_variant_has_its_approved_price(self):
         self.file.write_text(filled(daily_usd="5.0", price_usd="45.0").replace("# variant_price = { \"Schwarz\" = 47.00 }", "variant_price = { \"Schwarz\" = 40.00 }"), encoding="utf-8")
         self.go("draft")
-        self.assertEqual(tomllib.loads((self.state / "products.toml").read_text())["product"][self.made()["product"]]["approved_price"], 40.0)
+        self.assertEqual(tomllib.loads((self.state / "products.toml").read_text())["product"][self.made()["product"]]["approved_prices"], {"Grau": 45.0, "Schwarz": 40.0})
 
     def test_the_wrong_currency_and_the_same_goods_twice(self):
         self.p.w["currency"] = "EUR"

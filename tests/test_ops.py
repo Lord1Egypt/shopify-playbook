@@ -411,7 +411,7 @@ class LoopTest(unittest.TestCase):
             text = loop.owner_text(loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock), {}, dry_run=False))
         self.assertIn("اعملها بإيدك دلوقتي", text)
         self.assertIn("أنا واقف", text)
-        self.assertIn("4 إعلان لسه شغالين", text)        # stopped is not the same as nothing is spending
+        self.assertIn("4 إعلانات لسه شغالة", text)        # stopped is not the same as nothing is spending
 
     def test_month_cap_stops(self):
         w = fake.FakeWorld(3)
@@ -854,7 +854,7 @@ class LiveTest(unittest.TestCase):
 
     def test_owner_reads_their_language_and_money(self):
         rep = loop.Report(asks=[{"kind": "raise_budget", "target": "ad:1", "cost_usd": 10.0, "reason": "x", "undo": "y", "id": "z"}])
-        self.assertIn("10.00 USD (38 SAR)", loop.owner_text(rep, "ar", currency=("SAR", 3.75)))
+        self.assertIn("10.00 دولار (38 SAR)", loop.owner_text(rep, "ar", currency=("SAR", 3.75)))
         for lang in ("de", "tr", "en", "ar", "ar-EG", "ar-SA", "xx"):
             self.assertIn("z", loop.owner_text(rep, lang))
         self.assertEqual({frozenset(v) for v in loop.WORDS.values()}.__len__(), 1)

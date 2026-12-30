@@ -12,6 +12,7 @@ Product economics come from state/products.toml, written by the owner or the age
   breakeven_cpa = 14.2      # per order that is not cancelled (`unit`: breakeven_per.confirmed), on the store's own numbers
   median_cpa = 30.0
   approved_price = 39.0
+  approved_prices = { "Grey" = 39.0, "Black" = 49.0 }       # instead, when variants differ: each one is watched
   planned_refunds = 0.05    # share of sales the break-even already allows for
   breakeven_from = [["2026-10-01", 15.0], ["2026-12-20", 12.7]]     # optional: old orders keep the break-even of their day
 A product that is no longer sold keeps its block, or its old orders count as zero.
@@ -38,6 +39,7 @@ Limits, all on purpose loud rather than silent:
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
 import re
 
@@ -87,6 +89,17 @@ def pause_reachable(meta, *others) -> tuple[list[str], list[str]]:
         except Exception as exc:
             failed.append(f"{name} could not be paused ({exc!r:.160}): pause it by hand in its own app now")
     return done, failed
+
+
+def variant(title) -> str:
+    """"Grau / L" and "Grau/L" are one variant; a product without options has "Default Title" or none."""
+    return re.sub(r"\s*/\s*", "/", str(title or "Default Title")).strip()
+
+
+def approved(e: dict, title=None) -> float:
+    """The signed price of one variant: `approved_prices` by its title, else the one `approved_price`. A title nobody approved gets the lowest one."""
+    many = {variant(k): float(v) for k, v in (e.get("approved_prices") or {}).items()}
+    return many.get(variant(title), min(many.values())) if many else float(e.get("approved_price") or 0)
 
 
 HELD_FOR = 2        # days: a hand-off older than this no longer explains why an order waits
@@ -188,7 +201,11 @@ class LiveWorld:
         remarks: list[str] = []
         unpaid = nobody = cancelled = 0
         lost_goods: dict[str, float] = {}
+
+        def pieces(o: dict, pid: str) -> float:
+            return sum(float(li.get("quantity") or 1) for li in o["lineItems"]["nodes"] if (p := (li.get("variant") or {}).get("product") or li.get("product")) and p["id"].rsplit("/", 1)[1] == pid)
         cheap, missing, stop_there = [], {}, []
+        early, undone, money_back, coin = {}, 0.0, {}, ""     # refunded before it left: no loss of goods, and still a buyer who did not want it
         for i, o in seen.items():
             pids = {p["id"].rsplit("/", 1)[1] for li in o["lineItems"]["nodes"] if (p := (li.get("variant") or {}).get("product") or li.get("product"))}
             if (o["lineItems"].get("pageInfo") or {}).get("hasNextPage"):
@@ -197,7 +214,7 @@ class LiveWorld:
             status = o.get("displayFinancialStatus") or ""
             if o["cancelledAt"] or status in NEVER_PAID:
                 if i in self.processed and known:       # the supplier was paid, the buyer was not charged
-                    lost_goods[i] = max(float(self.eco[p]["landed_cost"]) for p in known)
+                    lost_goods[i] = sum(float(self.eco[p]["landed_cost"]) * pieces(o, p) for p in known)
                     cancelled += 1
                 when[i] = day(o)
                 continue
@@ -210,13 +227,19 @@ class LiveWorld:
             back[i] = min(max(gone / total, 0.0), 1.0) if total > 0 else 1.0
             if 0 < total <= float(o["totalRefundedSet"]["shopMoney"]["amount"]) and o.get("displayFulfillmentStatus") == "UNFULFILLED":
                 if i not in self.processed:     # never left and never paid for: as if it had not been there
+                    for p in known if (today - when[i]).days < 30 else ():
+                        early[p], money_back[p] = early.get(p, 0) + 1, money_back.get(p, 0.0) + total
+                    undone += max((self._breakeven(self.eco[p], when[i]) for p in known), default=0.0)
                     continue
                 if (today - when[i]).days <= 30:
                     stop_there.append(str(o.get("name") or i))
             nobody += not known
+            coin = o["currentTotalPriceSet"]["shopMoney"].get("currencyCode") or coin
+            for p in known if (today - when[i]).days < 30 else ():
+                money_back[p] = money_back.get(p, 0.0) + float(o["totalRefundedSet"]["shopMoney"]["amount"])
             # Paid far under the approved price: every unit sold like that loses the missing part. Price and shipping are in the store's currency, so the
             # share that is missing is put on what the full price had to cover: goods, delivery and break-even. That errs on the low side.
-            full = min((float(self.eco[p].get("approved_price") or 0) for p in known), default=0.0)
+            full = min((approved(self.eco[p], (li.get("variant") or {}).get("title")) for li in o["lineItems"]["nodes"] if (x := (li.get("variant") or {}).get("product") or li.get("product")) and (p := x["id"].rsplit("/", 1)[1]) in self.eco), default=0.0)
             short = max(0.0, 1 - total / full) if full else 0.0
             if short > 0.2:
                 cheap.append(str(o.get("name") or i))
@@ -247,8 +270,10 @@ class LiveWorld:
             out = 0.0
             for pid, e in self.eco.items():
                 mine = [i for i in ids if i in by_product.get(pid, ())]
-                over = sum(back[i] for i in mine) - float(e.get("planned_refunds", 0.05)) * len(mine)
-                out += max(over, 0.0) * (float(e["breakeven_cpa"]) + float(e["landed_cost"]))
+                all_ = sum(back[i] for i in mine)
+                over = max(all_ - float(e.get("planned_refunds", 0.05)) * len(mine), 0.0)
+                if over:
+                    out += over * float(e["breakeven_cpa"]) + over / all_ * sum(back[i] * pieces(seen[i], pid) for i in mine) * float(e["landed_cost"])
             return out
 
         week = max(began, today - dt.timedelta(days=6))         # spend and orders over the same days, or a winner looks like a loser
@@ -348,6 +373,7 @@ class LiveWorld:
             ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, (last > 0 and not off) or (platform, pid) in there, last if plan is None else plan, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
                           spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, budget_guess=plan is None, by_hand=f"other:{platform}:{pid}" not in self.tagged))
 
+        self.last_ads = ads
         products = []
         names = {f"ad:{s['id']}": TAG.sub("", s["name"]).strip() for s in sets if s.get("name")}
         for pid, e in self.eco.items():
@@ -364,19 +390,27 @@ class LiveWorld:
             if (p["variants"].get("pageInfo") or {}).get("hasNextPage"):
                 problems.append(f"product {pid} has more than 100 variants: price and stock of the rest were not read")
             tracked = [x for x in v if (x.get("inventoryItem") or {}).get("tracked", True)]
-            if "approved_price" not in e:
+            if "approved_price" not in e and not e.get("approved_prices"):
                 problems.append(f"product {pid} has no approved_price in state/products.toml: a wrong price in the store would go unnoticed")
+            shown, many = {variant(x.get("title")): float(x["price"]) for x in v}, {variant(k): float(x) for k, x in (e.get("approved_prices") or {}).items()}
+            if many and (new := [t for t in shown if t not in many]):
+                problems.append(f"product {pid} has variants without an approved price: {', '.join(new)[:120]}. Add them to approved_prices in state/products.toml")
+            elif not many and len(set(shown.values())) > 1:
+                remarks.append(f"product {pid} has variants at different prices and one approved_price: only the lowest is watched. Write approved_prices = {{ {', '.join(f'{json.dumps(t, ensure_ascii=False)} = {x}' for t, x in list(shown.items())[:4])} }} as the owner approved them")
             products.append(Product(pid, min((float(x["price"]) for x in v), default=0.0), e["landed_cost"], e["breakeven_cpa"], e["median_cpa"],
                                     sum(max(x["inventoryQuantity"] or 0, 0) for x in tracked) if tracked else float("inf"), count(pid, 7) / min((today - began).days + 1, 7),
                                     p["status"] in ON_SALE, len(recent), sum(back[i] for i in recent), float(e.get("planned_refunds", 0.05)),
+                                    early_refunds=early.get(pid, 0), refunded=f"{money_back.get(pid, 0.0):.2f} {coin}".strip(),
+                                    prices={t: (x, many[t] if t in many else max(x, min(many.values()))) for t, x in shown.items()} if many else {},
                                     draft=p["status"] == "DRAFT" and pid not in by_product and not any(a.product == pid and (a.active or a.spend_total) for a in ads)))
 
         day_of = lambda d: sum(r[2] for r in others if r[0] == d)        # noqa: E731
         in_month = [i for i in alive if when[i] >= month]
         month_spend = sum(spend["this_month"].values()) + sum(r[2] for r in listed if r[0] >= month)        # the cap: from the 1st, whenever the loop began
         counted_month = month_spend if began <= month else sum(spend["maximum"].values()) + elsewhere(None)
-        early = sum(c for d, c in self.costs if d < began)
-        result = sum(earned.values()) - refund_loss(alive) - sum(lost_goods.values()) - sum(spend["maximum"].values()) - elsewhere(None) - sum(c for d, c in self.costs if d >= began)
+        old_costs = sum(c for d, c in self.costs if d < began)
+        parts = {"orders": sum(earned.values()) + undone, "refunds": -refund_loss(alive) - sum(lost_goods.values()) - undone, "ads": -sum(spend["maximum"].values()) - elsewhere(None), "costs": -sum(c for d, c in self.costs if d >= began)}
+        result = sum(parts.values())
         result_month = (sum(earned[i] for i in in_month) - refund_loss(in_month) - sum(x for i, x in lost_goods.items() if when[i] >= month)
                         - counted_month - sum(c for d, c in self.costs if d >= max(month, began)))
         spent_by = {} if isinstance(self.meta, NoMeta) else {f"Meta|{getattr(self.meta, 'account', '')}|{began}": sum(spend["maximum"].values()), f"Meta|{getattr(self.meta, 'account', '')}|{month}": sum(spend["this_month"].values())}
@@ -390,8 +424,8 @@ class LiveWorld:
         fine = self.processed | {i for i in alive if work_days_between(when[i], today) <= 1 or self.waits & {i.rsplit("/", 1)[-1], str(seen[i].get("name"))}}
         return Snapshot(now, ads, products, len(alive), len(fine & set(alive)), month_spend, result, **{**till, **self.manual},
                         net_result_month=result_month, spend_today=sum(spend["today"].values()) + day_of(today),
-                        spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems, names=names, disputed_usd=money_at_risk, seen=read,
-                        remarks=remarks + ([f"costs of {early:.2f} USD from before {began} are in state/costs.csv and not in the result"] if early else []))
+                        spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems, names=names, disputed_usd=money_at_risk, seen=read, parts={k: round(x, 2) for k, x in parts.items()},
+                        remarks=remarks + ([f"costs of {old_costs:.2f} USD from before {began} are in state/costs.csv and not in the result"] if old_costs else []))
 
     def _processor(self, today: dt.date, seen: dict, when: dict) -> dict:
         """Disputes and payouts from Shopify Payments, when the store uses it and the scopes are there. Nothing = unknown, and the trips stay off."""

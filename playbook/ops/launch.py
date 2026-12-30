@@ -204,7 +204,8 @@ class Launch:
         elif stock != "untracked" and not whole(stock):
             bad.append('product.stock: a whole number, "untracked", or one number per variant')
         elif stock != "untracked" and len(keys) > 1:
-            bad.append(f"product.stock = {stock} for {len(keys)} variants does not say how many of each: write {{ {', '.join(f'\"{k}\" = 0' for k in list(keys)[:3])} }}")
+            each = ", ".join(f'"{k}" = 0' for k in list(keys)[:3])
+            bad.append(f"product.stock = {stock} for {len(keys)} variants does not say how many of each: write {{ {each} }}")
         if "compare_at" in p and not (above(p["compare_at"]) and p["compare_at"] > max(self.prices().values()) and p.get("compare_at_proof")):
             bad.append("product.compare_at: only a price that was really charged, above today's, with compare_at_proof = where and when. EU, UK and Turkey fine invented ones")
         return bad
@@ -428,13 +429,14 @@ class Launch:
         return f"draft {self.made['product']} is in the store. Look at its preview on a phone, then `publish`"
 
     def register(self, products: Path) -> None:
-        """The daily loop judges only products it finds here, and compares the store's lowest price with approved_price."""
+        """The daily loop judges only products it finds here, and compares the price of each variant with the approved one."""
         pid, m = self.made["product"], self.d["money"]
         text = products.read_text(encoding="utf-8") if products.exists() else ""
         if pid in tomllib.loads(text).get("product", {}):
             return
         new = (f"\n[product.{pid}]        # launch {self.id}\nlanded_cost = {float(m['landed_cost'])}\nbreakeven_cpa = {float(m['breakeven_cpa'])}\nmedian_cpa = {float(m['median_cpa'])}\n"
-               f"approved_price = {min(self.prices().values())}\n")
+               + (f"approved_price = {min(self.prices().values())}\n" if len(set(self.prices().values())) == 1 else
+                  f"approved_prices = {{ {', '.join(f'{json.dumps(k, ensure_ascii=False)} = {float(x)}' for k, x in self.prices().items())} }}\n"))
         tomllib.loads(text + new)
         with open(products, "a", encoding="utf-8") as fh:
             fh.write(new)

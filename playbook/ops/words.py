@@ -10,35 +10,35 @@ from __future__ import annotations
 import re
 
 WORDS = {
-    "en": {"change_price": "Set the price of", "off": "Off sale:", "refund": "Give back the money of order", "a_day": " a day", "paid_back": "Money that went back: {what}.", "by_hand": "Do this by hand, I have no access to these ads:", "pause_ad": "Pause ad", "lower_budget": "Lower the budget of", "raise_budget": "Raise the budget of", "unpublish_product": "Take off sale", "publish_product": "Put on sale:", "activate_ad": "Start the ad for",
+    "en": {"moved": "That is {by} since the last message, mostly {cause}: {usd}.", "cause_orders": "orders", "cause_refunds": "money that went back to buyers", "cause_ads": "ad spend", "cause_costs": "other costs", "change_price": "Set the price of", "off": "Off sale:", "refund": "Give back the money of order", "a_day": " a day", "paid_back": "Money that went back: {what}.", "by_hand": "Do this by hand, I have no access to these ads:", "pause_ad": "Pause ad", "lower_budget": "Lower the budget of", "raise_budget": "Raise the budget of", "unpublish_product": "Take off sale", "publish_product": "Put on sale:", "activate_ad": "Start the ad for",
            "pause_ad_done": "Paused ad", "lower_budget_done": "Lowered the budget of", "raise_budget_done": "Raised the budget of", "unpublish_product_done": "Took off sale",
            "trouble": "Something is wrong:", "asks": "{n} [decision needs|decisions need] you:", "ask": "{i}. {verb} {target}: up to {cost} more a day. Why: {why}. Undo: {undo}. Request {id}",
            "done": "Done without asking:", "approved": "Done with your approval:", "would": "Dry run, this is what would be done:", "stopped": "The agent is stopped until you lift the stop. The reason was: {why}.", "lift": "Once the cause is repaired you get a code to lift it.", "ahead": "Coming up:", "in_all": "{x} in all", "last_day": "last day {d}",
            "running": "Careful: {n} [ad still runs|ads still run] and may spend up to {usd} on one day. Pause [it|them] in the ad account if you want no spending.", "blocked": "Increases held back by your limits:",
            "restock": "{ad} has been off since {since} because the goods ran out. In stock now: {n}. When new goods are in, tell me to start it again.", "waiting": "Still waiting for your signature:", "fine": "Nothing needs you today.", "idle": "No ad is running, so no new orders are to be expected from ads.", "quiet": "Out of stock or nearly: {what}. Restock or replace.",
            "status": "Ads today {today}. Result since the start {net}. Used of your loss limit: {used} of {limit}. Ads running: {n}.", "disputed": "Not in the result: {usd} in open bank disputes."},
-    "ar-EG": {"change_price": "تعديل سعر", "off": "متشال من البيع:", "refund": "رجوع فلوس أوردر", "a_day": " في اليوم", "paid_back": "فلوس رجعت لعملاء: {what}.", "by_hand": "دي اعملها بإيدك، مليش وصول للإعلانات دي:", "pause_ad": "وقّف إعلان", "lower_budget": "قلل ميزانية", "raise_budget": "زوّد ميزانية", "unpublish_product": "شيل من البيع", "publish_product": "عرض للبيع:", "activate_ad": "تشغيل إعلان",
+    "ar-EG": {"moved": "الفرق من آخر رسالة {by}، وأكبر سبب {cause}: {usd}.", "cause_orders": "الأوردرات", "cause_refunds": "فلوس رجعت لعملاء", "cause_ads": "صرف الإعلانات", "cause_costs": "مصاريف تانية", "change_price": "تعديل سعر", "off": "متشال من البيع:", "refund": "رجوع فلوس أوردر", "a_day": " في اليوم", "paid_back": "فلوس رجعت لعملاء: {what}.", "by_hand": "دي اعملها بإيدك، مليش وصول للإعلانات دي:", "pause_ad": "وقّف إعلان", "lower_budget": "قلل ميزانية", "raise_budget": "زوّد ميزانية", "unpublish_product": "شيل من البيع", "publish_product": "عرض للبيع:", "activate_ad": "تشغيل إعلان",
               "pause_ad_done": "وقفت إعلان", "lower_budget_done": "قللت ميزانية", "raise_budget_done": "زوّدت ميزانية", "unpublish_product_done": "شلت من البيع",
-              "trouble": "فيه مشكلة:", "asks": "{n} قرار مستني موافقتك:", "ask": "{i}. {verb} {target}: لحد {cost} زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الطلب {id}",
+              "trouble": "فيه مشكلة:", "asks": "[قرار واحد مستني|قرارين مستنيين|{n} قرارات مستنية|{n} قرار مستني] موافقتك:", "ask": "{i}. {verb} {target}: لحد {cost} زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الموافقة {id}",
               "done": "اللي اتعمل من غير ما أسألك:", "approved": "اللي اتعمل بموافقتك:", "would": "تجربة من غير تنفيذ، ده اللي كان هيتعمل:", "stopped": "أنا واقف لحد ما ترفع الإيقاف. السبب كان: {why}.", "lift": "أول ما السبب يتحل هبعتلك كود رفع الإيقاف.", "ahead": "اللي جاي قريب:", "in_all": "{x} في المجموع", "last_day": "آخر يوم {d}",
-              "running": "خد بالك: {n} إعلان لسه شغالين وممكن يصرفوا لحد {usd} في يوم واحد. وقفهم من حساب الإعلانات لو مش عايز أي صرف.", "blocked": "زيادات اتوقفت عند الحدود اللي حطيتها:",
+              "running": "خد بالك: [إعلان واحد لسه شغال وممكن يصرف|إعلانين لسه شغالين وممكن يصرفوا|{n} إعلانات لسه شغالة وممكن تصرف|{n} إعلان لسه شغالين وممكن يصرفوا] لحد {usd} في يوم واحد. وقفهم من حساب الإعلانات لو مش عايز أي صرف.", "blocked": "زيادات اتوقفت عند الحدود اللي حطيتها:",
               "restock": "{ad} متوقف من {since} عشان البضاعة خلصت أو قربت. في المخزن دلوقتي {n}. لما توصل بضاعة قولي أشغله تاني.", "waiting": "لسه مستني توقيعك:", "fine": "مفيش حاجة محتاجة منك النهارده.", "idle": "مفيش ولا إعلان شغال، فماتستناش أوردرات جديدة من الإعلانات.", "quiet": "مخزونه خلص أو قرب يخلص: {what}. محتاج بضاعة أو بديل.",
               "status": "إعلانات النهارده {today}. النتيجة من البداية {net}. راح من حد الخسارة {used} من {limit}. إعلانات شغالة: {n}.", "disputed": "مش محسوب في النتيجة: {usd} في نزاعات مفتوحة عند البنوك."},
-    "ar": {"change_price": "تعديل سعر", "off": "خارج البيع:", "refund": "إعادة مبلغ الطلب", "a_day": " في اليوم", "paid_back": "مبالغ أعيدت إلى عملاء: {what}.", "publish_product": "عرض للبيع:", "activate_ad": "تشغيل إعلان", "by_hand": "نفّذ هذا بنفسك، لا أملك وصولًا إلى هذه الإعلانات:", "pause_ad": "إيقاف إعلان", "lower_budget": "خفض ميزانية", "raise_budget": "رفع ميزانية", "unpublish_product": "إزالة من البيع",
+    "ar": {"moved": "الفرق منذ آخر رسالة {by}، وأكبر سبب {cause}: {usd}.", "cause_orders": "الطلبات", "cause_refunds": "مبالغ أعيدت إلى عملاء", "cause_ads": "صرف الإعلانات", "cause_costs": "مصاريف أخرى", "change_price": "تعديل سعر", "off": "خارج البيع:", "refund": "إعادة مبلغ الطلب", "a_day": " في اليوم", "paid_back": "مبالغ أعيدت إلى عملاء: {what}.", "publish_product": "عرض للبيع:", "activate_ad": "تشغيل إعلان", "by_hand": "نفّذ هذا بنفسك، لا أملك وصولًا إلى هذه الإعلانات:", "pause_ad": "إيقاف إعلان", "lower_budget": "خفض ميزانية", "raise_budget": "رفع ميزانية", "unpublish_product": "إزالة من البيع",
            "pause_ad_done": "أوقفت إعلان", "lower_budget_done": "خفضت ميزانية", "raise_budget_done": "رفعت ميزانية", "unpublish_product_done": "أزلت من البيع",
-           "trouble": "توجد مشكلة:", "asks": "{n} قرار ينتظر موافقتك:", "ask": "{i}. {verb} {target}: حتى {cost} زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الطلب {id}",
+           "trouble": "توجد مشكلة:", "asks": "[قرار واحد ينتظر|قراران ينتظران|{n} قرارات تنتظر|{n} قرارًا ينتظر] موافقتك:", "ask": "{i}. {verb} {target}: حتى {cost} زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الموافقة {id}",
            "done": "تم دون سؤالك:", "approved": "تم بموافقتك:", "would": "تجربة دون تنفيذ، وهذا ما كان سيتم:", "stopped": "أنا متوقف إلى أن ترفع الإيقاف. السبب كان: {why}.", "lift": "بعد إصلاح السبب أرسل لك رمز رفع الإيقاف.", "ahead": "قريبًا:", "in_all": "{x} في المجموع", "last_day": "آخر يوم {d}",
-           "running": "انتبه: {n} إعلان ما زال يعمل وقد يصرف حتى {usd} في يوم واحد. أوقفها من حساب الإعلانات إن أردت وقف الصرف.", "blocked": "زيادات أوقفتها الحدود التي وضعتها:",
+           "running": "انتبه: [إعلان واحد ما زال يعمل وقد يصرف|إعلانان ما زالا يعملان وقد يصرفان|{n} إعلانات ما زالت تعمل وقد تصرف|{n} إعلانًا ما زال يعمل وقد يصرف] حتى {usd} في يوم واحد. أوقفها من حساب الإعلانات إن أردت وقف الصرف.", "blocked": "زيادات أوقفتها الحدود التي وضعتها:",
            "restock": "{ad} متوقف منذ {since} لأن البضاعة نفدت أو كادت. المتوفر الآن {n}. عندما تصل بضاعة جديدة أخبرني لأشغله من جديد.", "waiting": "ما زال ينتظر توقيعك:", "fine": "لا شيء يحتاجك اليوم.", "idle": "لا يوجد أي إعلان يعمل، فلا تنتظر طلبات جديدة من الإعلانات.", "quiet": "نفد مخزونه أو يكاد: {what}. يحتاج بضاعة أو بديلًا.",
            "status": "إعلانات اليوم {today}. النتيجة منذ البداية {net}. المستهلك من حد الخسارة {used} من {limit}. إعلانات تعمل: {n}.", "disputed": "غير محسوب في النتيجة: {usd} في نزاعات مفتوحة لدى البنوك."},
-    "de": {"change_price": "Preis ändern:", "off": "Nicht im Verkauf:", "refund": "Geld zurück für Bestellung", "a_day": " am Tag", "paid_back": "Erstattet: {what}.", "publish_product": "In den Verkauf stellen:", "activate_ad": "Anzeige starten für", "by_hand": "Bitte selbst erledigen, auf diese Anzeigen habe ich keinen Zugriff:", "pause_ad": "Anzeige pausieren:", "lower_budget": "Budget senken:", "raise_budget": "Budget erhöhen:", "unpublish_product": "Aus dem Verkauf nehmen:",
+    "de": {"moved": "Das sind {by} seit der letzten Nachricht, vor allem {cause}: {usd}.", "cause_orders": "Bestellungen", "cause_refunds": "Erstattungen an Käufer", "cause_ads": "Werbekosten", "cause_costs": "andere Kosten", "change_price": "Preis ändern:", "off": "Nicht im Verkauf:", "refund": "Geld zurück für Bestellung", "a_day": " am Tag", "paid_back": "Erstattet: {what}.", "publish_product": "In den Verkauf stellen:", "activate_ad": "Anzeige starten für", "by_hand": "Bitte selbst erledigen, auf diese Anzeigen habe ich keinen Zugriff:", "pause_ad": "Anzeige pausieren:", "lower_budget": "Budget senken:", "raise_budget": "Budget erhöhen:", "unpublish_product": "Aus dem Verkauf nehmen:",
            "pause_ad_done": "Anzeige pausiert:", "lower_budget_done": "Budget gesenkt:", "raise_budget_done": "Budget erhöht:", "unpublish_product_done": "Aus dem Verkauf genommen:",
            "trouble": "Es gibt ein Problem:", "asks": "{n} [Entscheidung|Entscheidungen] für Sie:", "ask": "{i}. {verb} {target}: bis zu {cost} mehr am Tag. Grund: {why}. Zurück: {undo}. Anfrage {id}",
            "done": "Ohne Rückfrage erledigt:", "approved": "Mit Ihrer Freigabe erledigt:", "would": "Probelauf, das wäre passiert:", "stopped": "Der Agent steht still, bis Sie den Stopp aufheben. Grund war: {why}.", "lift": "Sobald die Ursache behoben ist, schicke ich Ihnen den Code zum Aufheben.", "ahead": "Demnächst:", "in_all": "insgesamt {x}", "last_day": "letzter Tag {d}",
            "running": "Achtung: {n} [Anzeige läuft noch und kann|Anzeigen laufen noch und können] an einem Tag bis zu {usd} ausgeben. Bitte im Werbekonto pausieren, wenn nichts mehr ausgegeben werden soll.", "blocked": "Erhöhungen, die Ihre Limits aufgehalten haben:",
            "restock": "{ad} ist seit {since} aus, weil die Ware ausging. Bestand jetzt: {n}. Sobald Nachschub da ist, sagen Sie mir Bescheid.", "waiting": "Wartet noch auf Ihre Unterschrift:", "fine": "Heute ist nichts zu tun.", "idle": "Es läuft keine Anzeige, neue Bestellungen aus Werbung sind also nicht zu erwarten.", "quiet": "Ohne Bestand oder fast leer: {what}. Nachbestellen oder ersetzen.",
            "status": "Werbung heute {today}. Ergebnis seit Beginn {net}. Vom Verlustlimit verbraucht: {used} von {limit}. Laufende Anzeigen: {n}.", "disputed": "Nicht im Ergebnis: {usd} in offenen Rückbuchungen."},
-    "tr": {"change_price": "Fiyat değişikliği:", "off": "Satış dışı:", "refund": "Sipariş iadesi:", "a_day": " (günlük)", "paid_back": "İade edilen: {what}.", "publish_product": "Satışa açılacak:", "activate_ad": "Reklam başlatılacak:", "by_hand": "Bunları siz yapın, bu reklamlara erişimim yok:", "pause_ad": "Reklamı durdurun:", "lower_budget": "Bütçeyi düşürün:", "raise_budget": "Bütçeyi artırın:", "unpublish_product": "Satıştan kaldırın:",
+    "tr": {"moved": "Son mesajdan bu yana {by}, en büyük neden {cause}: {usd}.", "cause_orders": "siparişler", "cause_refunds": "alıcılara yapılan iadeler", "cause_ads": "reklam harcaması", "cause_costs": "diğer giderler", "change_price": "Fiyat değişikliği:", "off": "Satış dışı:", "refund": "Sipariş iadesi:", "a_day": " (günlük)", "paid_back": "İade edilen: {what}.", "publish_product": "Satışa açılacak:", "activate_ad": "Reklam başlatılacak:", "by_hand": "Bunları siz yapın, bu reklamlara erişimim yok:", "pause_ad": "Reklamı durdurun:", "lower_budget": "Bütçeyi düşürün:", "raise_budget": "Bütçeyi artırın:", "unpublish_product": "Satıştan kaldırın:",
            "pause_ad_done": "Reklam durduruldu:", "lower_budget_done": "Bütçe düşürüldü:", "raise_budget_done": "Bütçe artırıldı:", "unpublish_product_done": "Satıştan kaldırıldı:",
            "trouble": "Bir sorun var:", "asks": "Onayınızı bekleyen {n} karar:", "ask": "{i}. {verb} {target}: günde en fazla {cost} ek harcama. Neden: {why}. Geri alma: {undo}. Talep {id}",
            "done": "Sormadan yapılanlar:", "approved": "Onayınızla yapılanlar:", "would": "Deneme, yapılacak olanlar:", "stopped": "Siz durdurmayı kaldırana kadar işlem yapmıyorum. Nedeni şuydu: {why}.", "lift": "Neden giderilince kaldırma kodunu size göndereceğim.", "ahead": "Yaklaşanlar:", "in_all": "toplam {x}", "last_day": "son gün {d}",
@@ -53,8 +53,13 @@ def many(n, one: str, two: str, few: str, lots: str) -> str:
     return one if n == 1 else two if n == 2 else f"{n} {few}" if n <= 10 else f"{n} {lots}"
 
 
-def orders(n) -> str:
-    return many(n, "طلب واحد", "طلبين", "طلبات", "طلب")
+def orders(n, word: str = "طلب") -> str:
+    return many(n, f"{word} واحد", f"{word}ين", f"{word}ات", word)
+
+
+def sales(n) -> str:
+    """For texts that are written in Egyptian from the start."""
+    return orders(n, "أوردر")
 
 
 def one(n, single: str, more: str) -> str:
@@ -68,16 +73,16 @@ def best(n) -> str:
 
 # (pattern of the English reason, Arabic, German, Turkish). Groups are kept as they are. None = this line is not needed in that language.
 REASONS = [(re.compile(a), {"ar": b, "de": c, "tr": d}) for a, b, c, d in (
-    (r"(\d+) orders for ([\d.]+) USD; chance of a winner (\S+)", r"جاب \1 طلب بصرف \2 دولار، واحتمال إنه يكسب \3",
+    (r"(\d+) orders for ([\d.]+) USD; chance of a winner (\S+)", lambda m: (f"جاب {orders(m[1])}" if m[1] != "0" else "ماجابش ولا طلب") + f" بصرف {m[2]} دولار، واحتمال إنه يكسب {m[3]}",
      lambda m: f"{best(m[1])} bei {m[2]} USD Werbung, Aussicht auf Gewinn {m[3]}",
      r"\2 USD reklamla \1 sipariş, kazandırma olasılığı \3"),
-    (r"still undecided after (\d+) break-evens \((\d+) orders for ([\d.]+) USD\)", r"أخد فرصته كاملة ولسه مش باين إنه بيكسب (\2 طلب بصرف \3 دولار)",
+    (r"still undecided after (\d+) break-evens \((\d+) orders for ([\d.]+) USD\)", lambda m: f"أخد فرصته كاملة ولسه مش باين إنه بيكسب ({orders(m[2]) if m[2] != '0' else 'ولا طلب'} بصرف {m[3]} دولار)",
      lambda m: f"nach dem ganzen Testgeld ist immer noch nicht klar, ob sie sich lohnt ({best(m[2])} bei {m[3]} USD)",
      r"test bütçesinin tamamı harcandı, kazandırdığı hâlâ belli değil (\3 USD ile \2 sipariş)"),
     (r"last 7 days cost ([\d.]+|inf) an order, break-even is ([\d.]+)", r"الطلب كلّف \1 دولار آخر 7 أيام، والتعادل عند \2",
      lambda m: f"in den letzten 7 Tagen {m[1]} USD je Bestellung, tragbar sind {m[2]}" if m[1] != "inf" else f"in den letzten 7 Tagen keine Bestellung, tragbar sind {m[2]} USD je Bestellung",
      lambda m: f"son 7 günde sipariş başına {m[1]} USD, başa baş noktası {m[2]}" if m[1] != "inf" else f"son 7 günde sipariş yok, başa baş noktası sipariş başına {m[2]} USD"),
-    (r"(\d+) orders in 7 days at ([\d.]+), break-even ([\d.]+)", r"\1 طلب في 7 أيام بتكلفة \2 دولار للطلب، والتعادل عند \3",
+    (r"(\d+) orders in 7 days at ([\d.]+), break-even ([\d.]+)", lambda m: f"{orders(m[1])} في 7 أيام بتكلفة {m[2]} دولار للطلب، والتعادل عند {m[3]} دولار",
      lambda m: f"{best(m[1])} in 7 Tagen zu je {m[2]} USD, tragbar sind {m[3]}",
      r"7 günde \1 sipariş, tanesi \2 USD, başa baş noktası \3"),
     (r"order cost ([\d.]+|inf) is over 80% of break-even ([\d.]+)", r"تكلفة الطلب \1 دولار قربت من التعادل \2",
@@ -108,6 +113,13 @@ REASONS = [(re.compile(a), {"ar": b, "de": c, "tr": d}) for a, b, c, d in (
      r"المنتج \1: \2 من \3 مشترين آخر 30 يوم رجعت لهم فلوسهم. ممكن تكون دفعة بضاعة فيها عيب: مفيش قطعة تتشحن قبل ما نفحص",
      r"product:\1: \2 von \3 Käufern der letzten 30 Tage haben ihr Geld zurückbekommen. Vielleicht eine fehlerhafte Lieferung: Es geht nichts mehr raus, bevor sie geprüft ist",
      r"product:\1: son 30 günde \3 alıcının \2 kadarına para iade edildi. Parti kusurlu olabilir: kontrol edilmeden hiçbir ürün gönderilmez"),
+    (r"product:(\S+): (\d+) of (\d+) buyers of 30 days got their money back(?: \(([^)]*)\))?\. No budget increase for it until the reason is known",
+     lambda m: f"المنتج product:{m[1]}: {m[2]} من {m[3]} مشترين آخر 30 يوم رجعت لهم فلوسهم" + (f" ({m[4]})" if m[4] else "") + ". مفيش زيادة ميزانية ليه لحد ما نعرف السبب",
+     lambda m: f"product:{m[1]}: {m[2]} von {m[3]} Käufern der letzten 30 Tage haben ihr Geld zurückbekommen" + (f" ({m[4]})" if m[4] else "") + ". Keine Budgeterhöhung dafür, bis der Grund klar ist",
+     lambda m: f"product:{m[1]}: son 30 günde {m[3]} alıcının {m[2]} kadarına para iade edildi" + (f" ({m[4]})" if m[4] else "") + ". Nedeni anlaşılana kadar bütçesi artırılmıyor"),
+    (r"product (\d+) has variants without an approved price: (.*?)\. Add them to approved_prices in state/products\.toml", r"المنتج \1 فيه اختيارات من غير سعر متفق عليه: \2. محتاج تأكيد السعر",
+     r"\1 hat Varianten ohne freigegebenen Preis: \2. Bitte den Preis bestätigen",
+     r"\1 için onaylı fiyatı olmayan seçenekler var: \2. Fiyatı onaylayın"),
     (r"its product is not on sale", "المنتج مش معروض للبيع",
      "ihr Produkt ist nicht im Verkauf",
      "ürünü satışta değil"),
@@ -120,9 +132,9 @@ REASONS = [(re.compile(a), {"ar": b, "de": c, "tr": d}) for a, b, c, d in (
     (r"selling at a price nobody approved", "بيتباع بسعر محدش وافق عليه",
      "es wurde zu einem Preis verkauft, den niemand freigegeben hat",
      "kimsenin onaylamadığı bir fiyattan satılıyordu"),
-    (r"price of (\S+) is ([\d.]+) but the approved price is ([\d.]+)", r"سعر المنتج \1 في المتجر \2، والسعر المتفق عليه \3",
-     r"der Preis von \1 stand auf \2, freigegeben sind \3",
-     r"\1 fiyatı \2 görünüyordu, onaylanan fiyat \3"),
+    (r"price of (\S+)( \([^()]*\))? is ([\d.]+) but the approved price is ([\d.]+)", lambda m: f"سعر المنتج {m[1]}{m[2] or ''} في المتجر {m[3]}، والسعر المتفق عليه {m[4]}",
+     lambda m: f"der Preis von {m[1]}{m[2] or ''} stand auf {m[3]}, freigegeben sind {m[4]}",
+     lambda m: f"{m[1]}{m[2] or ''} fiyatı {m[3]} görünüyordu, onaylanan fiyat {m[4]}"),
     (r"ad spend this month ([\d.]+) USD reached the cap of ([\d.]+)", r"صرف الإعلانات الشهر ده وصل \1 دولار، والسقف \2",
      r"die Werbung dieses Monats hat mit \1 USD das Limit von \2 erreicht",
      r"bu ayki reklam harcaması \1 USD ile \2 sınırına ulaştı"),
@@ -206,7 +218,7 @@ REASONS = [(re.compile(a), {"ar": b, "de": c, "tr": d}) for a, b, c, d in (
     (r"(\S+) could not be paused \((.*?)\): pause it by hand in its own app now", r"\1 ماعرفتش أوقفها (\2): وقفها بإيدك من التطبيق بتاعها دلوقتي",
      r"\1 ließ sich nicht pausieren (\2): Bitte jetzt selbst in der App pausieren",
      r"\1 durdurulamadı (\2): lütfen şimdi kendi uygulamasından siz durdurun"),
-    (r"back to ([\d.]+)", r"ترجع \1",
+    (r"back to ([\d.]+)", r"ترجع لـ \1 دولار في اليوم",
      r"zurück auf \1",
      r"\1 değerine döner"),
     (r"in a row\b", "ورا بعض",
@@ -262,8 +274,11 @@ def comma(text: str, lang: str) -> str:
 
 
 def count(text: str, n: int) -> str:
-    """[one|many] by the number."""
-    return re.sub(r"\[([^|\]]*)\|([^\]]*)\]", lambda m: m[1] if n == 1 else m[2], text)
+    """[one|many] by the number; Arabic has four: [one|two|3 to 10|more]."""
+    def pick(m) -> str:
+        forms = m[1].split("|")
+        return forms[(n != 1) if len(forms) == 2 else 0 if n == 1 else 1 if n == 2 else 2 if n <= 10 else 3]
+    return re.sub(r"\[([^\[\]]*\|[^\[\]]*)\]", pick, text)
 
 
 def for_owner(lang: str, *, ar: str, en: str, de: str, tr: str) -> str:
@@ -279,4 +294,6 @@ def say(text: str, lang: str) -> str:
         for pattern, by in REASONS:
             if by[short] is not None:
                 text = pattern.sub(by[short], text)
+        if lang == "ar-EG":     # what buyers place is an "order" there, and a request for a signature has a number of its own
+            text = re.sub(r"(?<![\u0600-\u06ff])(ال|لل)?طلب(ات|ين)?(?![\u0600-\u06ff])", lambda m: {"ال": "الأ", "لل": "للأ", None: "أ"}[m[1]] + "وردر" + (m[2] or ""), text)
     return comma(text, lang)
