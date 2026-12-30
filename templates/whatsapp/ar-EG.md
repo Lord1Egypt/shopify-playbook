@@ -1,7 +1,7 @@
 <!--
 رسائل utility مش marketing: مفيهاش عروض ولا أكواد خصم. تكلفة الرسالة [F:whatsapp.utility.eg.2027].
 نص الموافقة على الاستلام يذكر اسم المتجر [F:whatsapp.optin.statement] [F:whatsapp.optin.name]. الرد الحر جوه نافذة [F:whatsapp.service.window] بس.
-cod_confirm فورا بعد الأوردر، cod_reminder بعد 3 ساعات، cod_call_script بعد 20 ساعة (tactic.cod.confirm-before-ship). failed_attempt خلال ساعتين لـ 4 (tactic.cod.rescue-first-failed-attempt).
+المواعيد في rb.cod خطوة 3 (tactic.cod.confirm-before-ship). cod_cancelled لو العميل هو اللي لغى، cod_no_answer لو محدش رد. failed_attempt خلال ساعتين لـ 4 (tactic.cod.rescue-first-failed-attempt).
 البضاعة المرفوضة شحنها على التاجر [F:bosta.refused.shipping.liability.eg]: ما تطلبش الشحن من العميل إلا لو السياسة كاتبة كده قبل الشراء.
 الصياغة محايدة، ما تخمنش العميل راجل ولا ست من الاسم.
 تطبيق WhatsApp Business العادي مالوش أزرار: بدل سطر Buttons يتكتب "الرد برقم يكفي: 1 تأكيد الأوردر، 2 تعديل، 3 إلغاء"، بنفس ترتيب الأزرار. رقم من غير كلام = الاختيار ده، وأي رد تاني يقراه بني آدم. الأزرار نفسها محتاجة WhatsApp Business Platform (API).
@@ -41,6 +41,9 @@ Buttons: تأكيد الأوردر | تعديل | إلغاء
 
 ## cod_cancelled
 اتلغى أوردر {{order_number}} زي ما طلبت، ومفيش أي مبلغ عليك. لو السبب حاجة نقدر نصلحها، رسالة هنا كفاية وهنرد عليها.
+
+## cod_no_answer
+ما وصلناش تأكيد منك، فأوردر {{order_number}} اتلغى ومفيش أي مبلغ عليك. لو لسه عايزه، رد هنا ونجهزه.
 
 ## cod_deposit_request
 أهلا {{customer_name}}. أوردر {{order_number}} محتاج دفع الشحن مقدما ({{deposit_amount}}) قبل ما نبعته، والمبلغ ده بيتخصم من الإجمالي. السبب: {{deposit_reason}}.

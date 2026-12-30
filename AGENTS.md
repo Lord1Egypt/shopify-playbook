@@ -36,9 +36,9 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Practise without a store or account | `ops practice new`, `next`, `ship`, `buy <product>`, `hit <trouble>`, `mend`, `hand`, `sign` | `rb.go-live` |
 | Put a price or a product back after trouble, take one off sale | `ops price <product>`, `ops publish <product>` (signed); `ops unpublish <product>` (alone) | `rb.bad-price`, `rb.restart`, `rb.kill` |
-| A platform refuses the token | the reason in `(note) unread:` | `rb.token` |
-| Send new orders to who ships, answer a customer, give money back | `ops handoff`, `ops handed <file>`; `ops answer <order>,<sender> [macro]`, `ops answer due`; `ops refund <id>,<all or amount> "<why>"` | `rb.daily`, `rb.support` |
-| Put a product on sale and start its ads | `ops launch <file> check`, `draft`, `publish`, `ads`, `start`; `ops track`; an ad a person starts, with its signed end: `ops by-hand` | `rb.launch`, `data/launch.example.toml` |
+| A platform refuses the token, or a file or number here cannot be used | the reason in `(note) unread:` | `rb.token`, `rb.secrets` step 5 |
+| Send new orders to who ships, answer a customer, give money back | `ops day write` or `ops handoff`, then `ops handed <file>`; `ops answer <order>,<sender> [macro]`, `ops answer due`; `ops refund <id>,<all or amount> "<why>"` | `rb.daily`, `rb.support` |
+| Put a product on sale and start its ads | `ops launch <file> check`, `draft`, `publish`, `ads`, `start`; `ops track`; an ad a person starts, with its signed end: `ops by-hand`, closed by `ops by-hand done "<name>"` | `rb.launch`, `data/launch.example.toml` |
 | Run it day by day | `ops practice new` (made-up store, same commands), `ops live read`, then `ops day dry` and `ops day write` | `rb.go-live`, `rb.daily`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |
 | New angle nobody uses | `find <topic> --kind idea` | `data/ideas.toml` (hypotheses with a cheap test each) |

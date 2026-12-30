@@ -31,7 +31,7 @@ def add_up(folders: list[str], limit_usd: float, clock=now, max_age_hours: float
             continue
         if age > max_age_hours:
             silent.append(f"{f}: last report {age:.0f} hours ago")
-        rows.append({"store": str(f), "stopped": (f / "STOP").exists(), **d})
+        rows.append({"store": str(f), "stopped": (f / "STOP").exists(), **{k: x for k, x in d.items() if k not in ("seen", "parts")}})
     total = round(sum(r["net_result_total"] for r in rows), 2)
     out = {"total_result_usd": total, "limit_usd": -abs(limit_usd), "room_left_usd": round(total + abs(limit_usd), 2), "stores": rows, "silent": silent, "stopped_now": []}
     if total <= -abs(limit_usd):

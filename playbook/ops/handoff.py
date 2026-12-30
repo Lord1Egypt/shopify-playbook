@@ -287,7 +287,12 @@ def gone(shop, ids: set[str], now: Sorted | None = None) -> dict[str, str]:
             if now.open[i]:
                 out[i] = "; ".join(now.open[i])
             continue
-        o = shop.to_ship(f"gid://shopify/Order/{i}")
+        try:
+            o = shop.to_ship(f"gid://shopify/Order/{i}")
+        except Exception:
+            if now is None:
+                raise
+            continue        # this app may not read parcels: `ops handed` says so for the whole file
         if not o:
             out[i] = "the store does not know it"
         elif o["cancelledAt"]:

@@ -8,6 +8,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -146,7 +147,7 @@ def c_unit(a):
           "breakeven_cpa": round(c.unit.contribution, 2),
           "breakeven_per": {"placed": round(c.unit.contribution, 2), "confirmed": round(c.unit.contribution / max(c.unit.shipped, 1e-9), 2),
                             "delivered": round(c.unit.contribution / max(c.unit.delivered, 1e-9), 2),
-                            "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order), 2) if c.unit.contribution > 0 else None,
+                            "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order, c.unit), 2) if c.unit.contribution > 0 else None,
           "median_new_store_cpa": round(c.median_cpa, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
           "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
 
@@ -251,6 +252,9 @@ def c_legal(a):
     if not cc:
         return print(f"Lists, one per country the store sells into: {', '.join(c for c in lists if c != 'EU')}. EU = what holds in every member state.\n"
                      "`legal DE` prints one; `legal DE --goods \"face cream\" --seller MA` the papers for these goods and for a seller from there.")
+    seller = (a.seller or "").upper()
+    if seller and (not re.fullmatch("[A-Z]{2}", seller) or seller in ("EU", "UK")):      # any other word would count as "sits abroad"
+        raise SystemExit(f"--seller {a.seller}: the two-letter code of the country the seller sits in, as DE, MA or GB")
     if a.goods:
         kinds = goods.classes(a.goods)
         print(f"Papers for \"{a.goods}\" in {cc}" + (f", read as: {', '.join(kinds).replace('_', ' ')}" if kinds else "") + ". They come on top of the general list: `legal " + cc + "`.\n")

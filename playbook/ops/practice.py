@@ -39,7 +39,7 @@ TROUBLE = {
     "meta_token": "Meta refuses the token", "tiktok_token": "TikTok refuses the token", "google_token": "Google refuses the key", "shopify_token": "Shopify refuses the app",
     "runaway": "one budget grew tenfold outside the loop", "wrong_price": "the best product sells for a tenth", "stockout": "the best product has one unit left",
     "refunds": "half of the last buyers of the best product got their money back", "disputes": "bank disputes pile up", "payout_late": "the processor pays nothing for a week",
-    "untagged": "somebody started an ad set nobody linked to a product", "bad_day": "no orders for a day while ads run",
+    "fraud": "the fraud check flags the newest order", "untagged": "somebody started an ad set nobody linked to a product", "bad_day": "no orders for a day while ads run",
 }
 
 
@@ -53,7 +53,7 @@ def buyer(i: str) -> str:
 
 
 def risk(o: dict) -> dict:
-    return {"recommendation": "INVESTIGATE" if int(o["id"]) % 17 == 0 else "ACCEPT"}
+    return {"recommendation": "INVESTIGATE" if o.get("fraud") or int(o["id"]) % 17 == 0 else "ACCEPT"}
 
 
 def address(o: dict) -> dict:
@@ -195,6 +195,11 @@ class Practice:
             w["payouts"] += [{"id": 700 + i, "at": max(day - dt.timedelta(days=9 - i), first).isoformat()} for i in range(2)]      # never owed before the first sale
         elif what == "untagged":
             w["ads"][f"13000{len(w['ads'])}"] = {"on": "meta", "product": None, "budget": 3.0, "active": True, "name": "New idea"}
+        elif what == "fraud":
+            new = next((o for o in reversed(w["orders"]) if not o.get("tracking") and not o["refunded"]), None)
+            if new is None:
+                raise SystemExit("no open order to flag: `ops practice next`")
+            new["fraud"] = True
         elif what == "bad_day":
             w["bad_day"] = True
         self.save()
@@ -223,7 +228,9 @@ class Practice:
                 o["tags"] = [*o.get("tags", []), m[2]]
             self.save()
             return f"#{o['id'][-4:]}: {m[2]}"
-        i, _, budget = what.partition("=")
+        i, _, budget = what.removeprefix("ad:").partition("=")
+        if m := re.fullmatch(r"other:(\w+):(\d+)", i):       # as the messages name it
+            i = next((k for k, x in self.w["ads"].items() if x["on"] == m[1] and x["product"] == m[2]), i)
         a = self.w["ads"].get(i)
         if a is None:
             raise SystemExit(f"no ad {i}: " + ", ".join(f"{k} ({x['on']}, product {x['product']}, {x['budget']:.2f} a day, {'on' if x['active'] else 'off'})" for k, x in self.w["ads"].items()))
@@ -259,7 +266,7 @@ class Practice:
 
     def held(self, o: dict) -> bool:
         i = int(o["id"])
-        return (i % 13 == 0 and not o.get("address_fixed")) or (i % 17 == 0 and not {"ok", "checked"} & set(o.get("tags", []))) or o["refunded"] >= o["total"]
+        return (i % 13 == 0 and not o.get("address_fixed")) or ((o.get("fraud") or i % 17 == 0) and not {"ok", "checked"} & set(o.get("tags", []))) or o["refunded"] >= o["total"]
 
     def _delivered(self, o: dict) -> str | None:
         """Three to six days on the road; one parcel in nine gets lost, so that `late_in_transit` can be practised too."""

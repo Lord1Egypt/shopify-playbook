@@ -1,7 +1,7 @@
 <!--
 Utility messages: no offers, no codes. Price per message by market, for example [F:whatsapp.utility.ae.2027] [F:whatsapp.utility.gb.2027] [F:whatsapp.utility.us.2027] [F:whatsapp.utility.de.2027].
 Opt-in text must name the store [F:whatsapp.optin.statement] [F:whatsapp.optin.name]. Free-form replies only inside [F:whatsapp.service.window].
-Timing: cod_confirm at once, cod_reminder at 3 h, cod_call_script at 20 h (tactic.cod.confirm-before-ship), failed_attempt within 2 to 4 h (tactic.cod.rescue-first-failed-attempt).
+Timing: rb.cod step 3 (tactic.cod.confirm-before-ship). cod_cancelled when the buyer cancelled, cod_no_answer when nobody answered. failed_attempt within 2 to 4 h (tactic.cod.rescue-first-failed-attempt).
 US: a slipped shipping date needs consent, use support/en.md late_before_shipping, not a WhatsApp notice alone [F:us.ftc.shipping_rule.delay_consent].
 The free WhatsApp Business app has no buttons: replace the Buttons line with "Just reply with a number: 1 confirm, 2 change, 3 cancel", in the order of the buttons. A number alone = that choice; a person reads anything else. Buttons need the WhatsApp Business Platform (API).
 price_reply answers a buyer who asked the price: price in the first line.
@@ -40,6 +40,9 @@ Thanks {{customer_name}}, order {{order_number}} is confirmed. You pay {{order_t
 
 ## cod_cancelled
 Order {{order_number}} is cancelled as you asked, and you owe nothing. If the reason is something we can fix, just reply here.
+
+## cod_no_answer
+We could not reach you to confirm order {{order_number}}, so it is cancelled and you owe nothing. Still want it? Just reply here and we will get it ready.
 
 ## cod_deposit_request
 Hi {{customer_name}}. Before we send order {{order_number}} we need the delivery fee ({{deposit_amount}}) in advance. It comes off your total. The reason: {{deposit_reason}}.

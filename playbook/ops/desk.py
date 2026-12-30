@@ -14,9 +14,10 @@ from pathlib import Path
 
 from .. import ROOT
 from .guard import Refused
-from .handoff import CASH, lacks
+from .handoff import CASH, advice, lacks
 from .live import zone
 from .parcels import table
+from .words import many
 
 MONTHS = {
     "en": "January February March April May June July August September October November December", "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
@@ -99,12 +100,11 @@ def same_person(o: dict, sender: str) -> bool:
 
 def _held(o: dict, last: dict[str, str]) -> str | None:
     """Why this order waits: the store's fraud check as it is now, or what the last hand-off said, unless that was the address, which is read anew."""
-    if {"ok", "checked"} & {t.lower() for t in o.get("tags") or []}:
-        return None
-    if (risk := (o.get("risk") or {}).get("recommendation")) in ("CANCEL", "INVESTIGATE"):
+    looked = bool({"ok", "checked"} & {t.lower() for t in o.get("tags") or []})
+    if not looked and (risk := (o.get("risk") or {}).get("recommendation")) in ("CANCEL", "INVESTIGATE"):
         return f"Shopify's fraud check says {risk.lower()}"
-    why = last.get(o["name"])
-    return None if why and re.match(r"the address lacks|no address|no postcode|no phone|Shopify's fraud|no money", why) else why
+    left = [x for x in (last.get(o["name"]) or "").split("; ") if x and not re.match(r"the address lacks|no address|no postcode|no phone|Shopify's fraud|no money", x) and not (looked and "`checked`" in advice(x))]
+    return "; ".join(left) or None
 
 
 def facts(o: dict, desk: dict, today: dt.date, processed: set[str] = frozenset(), held: dict[str, str] | None = None) -> dict:
@@ -228,6 +228,8 @@ def fill(key: str, o: dict, f: dict, desk: dict, lang: str, given: dict) -> tupl
     missing += [f"{k} (state/desk.toml, as published)" for k in sorted(unsaid)]
     said = [code if k == "customer_name" and code else k for k in missing]
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: m[0] if m[1] in missing else " ".join(str(v[m[1]]).split()), text)      # one pass: a name with braces in it opens nothing
+    if l == "ar":
+        text = re.sub(r"(?<![\d.,])(\d+) (?:يوما|يوم|أيام)( عمل)?(?![\u0600-\u06ff])", lambda m: many(m[1], "يوم واحد" if not m[2] else "يوم", "يومين", "أيام", "يوم") + (m[2] or ""), text)      # 2 days, 3 to 10 and 11 have forms of their own
     keep = [KEEPS[key], *PROMISES[key][1:]] if key in KEEPS and l in SILENCE_IS_NO_CANCEL else PROMISES.get(key, [])
     return text, said, [(dates[slot], what) for slot, what in keep if dates.get(slot)]
 

@@ -416,9 +416,10 @@ placeholders = [
   "ad_platforms", "cod_fee", "cod_refund_method", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated",
   "legal_address", "legal_name", "order_retention", "payment_providers", "privacy_email", "registration_number", "reply_hours",
   "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
-  "support_hours", "support_whatsapp", "transfer_countries", "vat_id",
+  "support_hours", "support_whatsapp", "tax_line", "transfer_countries", "vat_id",
 ]
 facts = [
+  "eg.vat.threshold", "eg.penalty.misleading_ads.max",
   "eg.commercial_register.required", "eg.delivery.late.days", "eg.invoice.required", "eg.pdpl.consent_log", "eg.pdpl.marketing_consent",
   "eg.pdpl.marketing_licence", "eg.penalty.late_delivery.max", "eg.penalty.return.max", "eg.refund.deadline.days", "eg.return.defect.days",
   "eg.return.distance.days", "eg.return.shipping.who_pays",

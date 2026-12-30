@@ -112,6 +112,64 @@ class ByHand(Store):
         self.assertEqual(cli._by_hand_signed(g, zoneinfo.ZoneInfo("America/Los_Angeles"))["google: x"]["day"].isoformat(), "2027-01-17")
 
 
+class Words(Store):
+    days = 6
+
+    def test_no_answer_is_no_cancellation(self):
+        from playbook import ROOT
+        for f in (ROOT / "templates/whatsapp").glob("*.md"):
+            body = f.read_text(encoding="utf-8").split("-->")[1]
+            text = body.split("## cod_no_answer\n")[1].split("\n")[0]
+            self.assertIn("{{order_number}}", text)
+            self.assertNotRegex(text, "as you asked|زي ما طلبت|حسب رغبتك|İsteğiniz üzerine")
+
+    def test_no_arabic_page_claims_a_tax_the_seller_may_not_take(self):
+        from playbook import ROOT
+        for f in ("policies/eg.ar.md", "policies/terms.ar.md"):
+            body = (ROOT / "templates" / f).read_text(encoding="utf-8").split("-->")[1]
+            self.assertNotRegex(body, "شامل[ةا]?ً? ?الضريبة|شاملًا الضريبة")
+
+    def test_arabic_days(self):
+        import datetime as dt
+
+        from playbook.ops import desk
+        from tests.test_desk import CONF, order
+        o = order(delivered="2026-12-24")
+        for n, form in ((2, "خلال يومين من وصول"), (7, "خلال 7 أيام من وصول"), (14, "خلال 14 يوم من وصول")):
+            conf = CONF | {"refund_days": n}
+            self.assertIn(form, desk.fill("return_change_of_mind", o, desk.facts(o, conf, dt.date(2026, 12, 30)), conf, "ar-EG", {})[0])
+        conf = CONF | {"dispatch_days": 2}
+        self.assertIn("خلال يومين عمل", desk.fill("damaged_item", o, desk.facts(o, conf, dt.date(2026, 12, 30)), conf, "ar-EG", {})[0])
+
+    def test_a_checked_order_that_still_waits_gets_no_day(self):
+        import datetime as dt
+
+        from playbook.ops import desk
+        from tests.test_desk import CONF, order
+        o = order(shipped=None, tags=["checked"])
+        for why, held in (("possible bad batch: x", True), ("Shopify's fraud check says investigate; possible bad batch: x", True), ("US is not in ships_to", False)):
+            self.assertEqual(bool(desk.facts(o, CONF, dt.date(2026, 12, 21), held={o["name"]: why})["held"]), held, why)
+
+    def test_practice_takes_the_names_of_the_messages(self):
+        with self.world() as p:
+            self.assertIn("off", p.hand("other:google:8000000005"))
+            p.hit("fraud")
+        self.assertIn("fraud check says investigate", self.ops("handoff", "--dry"))
+
+    def test_the_seller_is_a_country_code(self):
+        import contextlib
+        import io
+
+        from playbook import __main__ as cli
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            for x in ("germany", "UK"):
+                with self.assertRaisesRegex(SystemExit, "two-letter code"):
+                    cli.main(["legal", "FR", "--goods", "mug", "--seller", x])
+            cli.main(["unit", "TR", "cod_stock", "--set", "model.repeat_orders_90d=0.5"])
+        d = json.loads(out.getvalue())
+        self.assertAlmostEqual(d["breakeven_roas"], d["inputs"]["price"] / d["breakeven_cpa"], places=1)
+
+
 class Refunds(Store):
     days = 10
 

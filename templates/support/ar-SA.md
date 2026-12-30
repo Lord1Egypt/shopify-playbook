@@ -51,7 +51,7 @@
 معك {{agent_name}} من {{store_name}}.
 
 ## return_change_of_mind
-مرحبا {{customer_name}}، ولا يهمك. يرسل المنتج إلى {{return_address}} قبل {{return_deadline}} مع رقم الطلب، بشرط أن يكون غير مستخدم. تكلفة الإرجاع عليك عند تغيير الرأي، ونرجع المبلغ خلال {{refund_days}} أيام من وصول المنتج.
+مرحبا {{customer_name}}، ولا يهمك. يرسل المنتج إلى {{return_address}} حتى {{return_deadline}} مع رقم الطلب، بشرط أن يكون غير مستخدم. تكلفة الإرجاع عليك عند تغيير الرأي، ونرجع المبلغ خلال {{refund_days}} أيام من وصول المنتج.
 معك {{agent_name}} من {{store_name}}.
 
 ## outside_policy
