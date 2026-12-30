@@ -421,8 +421,8 @@ List prices of one courier each, mostly before tax: a start for asking, not your
 | BG | 3.62 EUR door [F:bg.delivery.sameday.home.1kg], 2.70 EUR locker [F:bg.delivery.sameday.locker.1kg] | 1.2%, at least 0.31 EUR [F:bg.cod.fee.sameday.pct]; 2.4%, at least 0.61 EUR at Speedy [F:bg.cod.fee.speedy.min] | ask | 100% of the way out [F:bg.return.fee.sameday.pct] | ask |
 | CZ | 189 CZK door [F:cz.delivery.ppl.home.2kg], 68 CZK pickup [F:cz.delivery.ppl.pickup.2kg] | 46 CZK [F:cz.cod.fee.ppl] | 7.5% [F:cz.cod.refused.dpd.2023], 20% in one shop [F:cz.cod.uncollected.vif.2026] | ask | ask |
 | TR | ask | at least 8 to 12 TRY at Aras [F:tr.cod.fee.aras.minimum] | ask | one more way out [F:tr.cod.return.two_ways] | ask |
-| MA | ask | mostly none printed, 12 MAD at one [F:ma.cod.fee.amana] | 20 to 35% [F:ma.cod.rto.egrow] | free at two [F:ma.cod.return.sendit] [F:ma.cod.return.forcelog], 7.5 MAD at one [F:ma.cod.return.coliaty] | ask |
-| NG | 3 to 5 USD Lagos, cash fee inside [F:ng.delivery.lagos.easysell] | inside | 15 to 20% fail [F:ng.cod.failure.easysell] | ask | ask |
+| MA | ask | mostly none printed, 12 MAD at one [F:ma.cod.fee.amana] | 20 to 35% [F:ma.cod.rto.egrow] | free at two [F:ma.cod.return.sendit] [F:ma.cod.return.forcelog], 5 to 10 MAD at one [F:ma.cod.return.coliaty] | ask |
+| NG | 3 to 5 USD Lagos, cash fee inside [F:ng.delivery.lagos.easysell] | in the parcel price [F:ng.delivery.lagos.easysell] | 15 to 20% fail [F:ng.cod.failure.easysell] | ask | ask |
 | IN | ask | 35 INR [F:in.cod.fee.delhivery] | 37.51% [F:cod.rto.rate.in] | 32 to 90 INR to the courier [F:in.cod.return_fee.2026], 350 INR in all [F:rto.cost.per.order.in] | ask |
 | PK | 260 PKR post [F:pk.ship.pakpost.1kg] | 50 PKR at Markaz [F:markaz.cod.fee] | 18 to 20% [F:pk.cod.rto] | free at Leopards retail [F:pk.cod.return.leopards_retail] | ask |
 | BD | 70 BDT city, 130 country [F:bd.ship.paperfly.city] [F:bd.ship.paperfly.national] | 1% [F:bd.cod.fee.steadfast] | 20 to 30% [F:bd.cod.rto.easysell] | free at Steadfast [F:bd.cod.return_fee.steadfast] | 2 to 3 in Dhaka, 7 to 10 rural [F:bd.cod.payout] |

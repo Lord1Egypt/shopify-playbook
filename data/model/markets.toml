@@ -417,7 +417,7 @@ local_delivery = { v = 1.69, src = "F:ikas.contract.start.tr", mul = 0.019399, l
 cod_share = { v = 0.05, src = "F:tr.payment.cash.2025", mul = 0.01 }
 cod_confirm = { v = 0.9, src = "K", lo = 0.7, hi = 0.95, why = "confirmation" }
 cod_refuse = { v = 0.12, src = "H", lo = 0.05, hi = 0.25, why = "no source" }
-cod_fee = { v = 0.56, src = "D", lo = 0.23, hi = 0.8, why = "1.75% of 31.95 USD, middle of 1.0 to 2.5%; least fee TRY 12, F:tr.cod.fee.aras.minimum" }
+cod_fee = { v = 0.56, src = "D", lo = 0.23, hi = 0.8, why = "1.75% of 31.95 USD, middle of 1.0 to 2.5%; least fee TRY 8 to 12, F:tr.cod.fee.aras.minimum" }
 rto_cost = { v = 1.69, src = "D", lo = 0.7, hi = 3, why = "the way back costs one more way out, F:tr.cod.return.two_ways, so the same as local_delivery" }
 pay_pct = { v = 0.0429, src = "F:iyzico.card.fee.tr", mul = 0.01 }
 pay_fixed = { v = 0.01, src = "K", lo = 0, hi = 0.05, why = "small fixed fee" }

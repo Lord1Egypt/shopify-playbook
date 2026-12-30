@@ -76,9 +76,9 @@ Each store also has a 15% yearly chance of a 45-day ad ban with a 60-day payout 
 | 5 Shopify stores, US dropship | 25,000 | 90% | 0% | -6,041 | 125,100 | 34,010 |
 | 5 Shopify stores, US dropship | 100,000 | 90% | 0% | -6,031 | 211,000 | 58,480 |
 | 5 Shopify stores, 5 countries | 1,000 | 100% | 68% | -569 | -379 | -592 |
-| 5 Shopify stores, 5 countries | 5,000 | 95% | 1% | -2,034 | 226 | 1,063 |
-| 5 Shopify stores, 5 countries | 25,000 | 87% | 0% | -5,771 | 83,880 | 12,210 |
-| 5 Shopify stores, 5 countries | 100,000 | 86% | 0% | -5,686 | 129,900 | 23,090 |
+| 5 Shopify stores, 5 countries | 5,000 | 94% | 1% | -2,033 | 3,595 | 1,174 |
+| 5 Shopify stores, 5 countries | 25,000 | 86% | 0% | -5,666 | 91,160 | 13,330 |
+| 5 Shopify stores, 5 countries | 100,000 | 85% | 0% | -5,610 | 141,400 | 23,690 |
 | 1 store, EG cash on delivery | 1,000 | 85% | 0% | -363 | 7,913 | 1,158 |
 | 1 store, EG cash on delivery | 5,000 | 82% | 0% | -421 | 29,410 | 4,521 |
 | 1 store, EG cash on delivery | 25,000 | 81% | 0% | -419 | 50,530 | 7,486 |
@@ -114,7 +114,7 @@ Share of stores that get an order for less than break-even, when one input moves
 
 | market | model | now | 1st | 2nd | 3rd | 4th |
 |---|---|---|---|---|---|---|
-| AE | china_dropship | 16% | base_price 29 to 59: 4% to 37% | price_level 0.73 to 1.2: 3% to 30% | cpa_market_adj 0.92 to 2.1: 28% to 6% | entrant 1 to 2: 23% to 6% |
+| AE | china_dropship | 15% | base_price 29 to 59: 3% to 36% | price_level 0.73 to 1.2: 2% to 29% | cpa_market_adj 0.92 to 2.1: 26% to 6% | entrant 1 to 2: 21% to 6% |
 | DE | private_label | 41% | base_price 35 to 80: 15% to 67% | price_level 0.69 to 1.15: 16% to 59% | cpa_adj 0.65 to 1.3: 55% to 25% | entrant 1 to 2: 51% to 22% |
 | EG | cod_dropship | 22% | base_price 30 to 70: 8% to 40% | cpa_adj 0.65 to 1.5: 39% to 11% | price_level 0.35 to 0.59: 9% to 36% | cpa_market_adj 1.25 to 2.86: 36% to 10% |
 | EG | cod_stock | 36% | base_price 30 to 70: 18% to 54% | cpa_adj 0.65 to 1.5: 55% to 21% | cpa_market_adj 1.25 to 2.86: 52% to 19% | price_level 0.35 to 0.59: 19% to 50% |
@@ -125,57 +125,58 @@ Share of stores that get an order for less than break-even, when one input moves
 
 ## What has to be true for an even chance at 5,000
 
-One lever at a time, solved until half of the simulated years end above zero; the solved figure counts as known (a written quote, a tested price, 100 clicks). USD per order. In brackets: outside every value seen for this model, so do not plan on it. `win <market> <model> <capital> --target 0.4` for your own case with `--set`.
+One lever at a time, solved until half of the simulated years end above zero; the solved figure counts as known (a written quote, a tested price, 100 clicks). USD per order. In brackets: outside the range this repo holds for the parameter, mostly its own guess, so do not plan on it. Tests: products of that price that fit under a stop of 1,750. `win <market> <model> <capital>` for your own case with `--stop` and `--set`.
 
-| market | model | loss now | break-even / ad cost now | goods cost, now to needed | price needed, same goods | ad cost needed | repeat orders per buyer in 90 days | goods and ads together |
-|---|---|---|---|---|---|---|---|---|
-| ID | cod_dropship | 54% | 5.10 / 4.85 | 7.49 to 6.97 | 21.04 | 4.61 | 0.11 | 7.28 and 4.72 |
-| TH | cod_stock | 54% | 11.48 / 7.76 | 6.13 to 5.87 | 25.44 | 7.43 | 0.11 | 6.00 and 7.59 |
-| TH | cod_dropship | 56% | 6.93 / 6.67 | 9.54 to 8.40 | 26.20 | 5.92 | 0.14 | 9.14 and 6.39 |
-| VN | cod_stock | 59% | 7.74 / 6.41 | 4.97 to 3.68 | 23.41 | 5.24 | 0.26 | 4.59 and 5.91 |
-| LK | cod_stock | 59% | 8.67 / 4.33 | 5.35 to 4.33 | 22.58 | 3.63 | 0.25 | 5.01 and 4.06 |
-| BD | cod_stock | 60% | 4.80 / 3.30 | 3.59 to 2.78 | 17.93 | 2.72 | 0.23 | 3.31 and 3.05 |
-| IN | cod_stock | 60% | 4.56 / 4.79 | 3.71 to 2.82 | 18.22 | 3.98 | 0.27 | 3.42 and 4.42 |
-| BD | cod_dropship | 62% | 3.31 / 3.18 | 5.59 to (3.98) | 18.17 | 2.42 | (0.36) | 4.96 and 2.82 |
-| BR | digital | 63% | 11.84 / 9.12 | - | 24.96 | 8.09 | 0.30 |  |
-| LK | cod_dropship | 63% | 5.11 / 3.87 | 8.32 to (5.92) | 23.51 | 2.75 | (0.46) | 7.15 and 3.32 |
-| VN | cod_dropship | 65% | 4.57 / 5.82 | 7.73 to (4.90) | 25.31 | 4.14 | (0.48) | 6.48 and 4.88 |
-| MY | cod_stock | 65% | 16.42 / 16.65 | 8.26 to (5.47) | 39.21 | 12.43 | (0.36) | 7.16 and 14.42 |
-| TH | marketplace_local | 65% | 4.59 / 1.79 | 7.07 to 6.02 | 21.26 | 1.30 | (0.41) | 6.57 and 1.66 |
-| FR | digital | 68% | 17.83 / 15.20 | - | 51.38 | 11.99 | (0.50) |  |
-| MY | cod_dropship | 69% | 9.54 / 14.17 | 12.85 to (7.25) | 38.25 | 9.49 | (0.53) | 10.77 and 11.88 |
-| TR | marketplace_local | 71% | 3.89 / 1.50 | 8.28 to 6.59 | 29.51 | (0.67) | (1.08) | 7.12 and 1.29 |
-| DE | digital | 74% | 19.77 / 19.40 | - | 69.62 | 13.54 | (0.67) |  |
-| EG | cod_stock | 74% | 4.84 / 6.63 | 5.01 to (1.31) | 30.73 | (3.88) | (0.76) | 3.81 and 5.05 |
-| LK | marketplace_local | 74% | 3.37 / 1.04 | 6.16 to 4.95 | 18.53 | (0.45) | (1.32) | 5.34 and 0.90 |
-| ZA | digital | 77% | 8.95 / 9.68 | - | (37.41) | 5.87 | (0.86) |  |
-| BD | marketplace_local | 77% | 1.01 / 0.74 | 4.14 to 3.18 | 14.50 | (0.32) | - | 3.53 and 0.63 |
-| DE | high_ticket | 78% | 147.10 / 181.60 | - | - | 112.60 | - | - |
-| MX | digital | 78% | 11.57 / 13.84 | - | (46.98) | (8.20) | (0.90) |  |
-| EG | cod_dropship | 79% | 3.37 / 6.55 | 7.79 to (1.98) | 31.39 | (3.28) | (1.10) | (5.55 and 4.66) |
-| CL | cod_stock | 80% | 9.07 / 7.78 | 6.64 to (1.60) | 44.33 | (3.62) | (1.05) | 4.72 and 5.54 |
-| HU | cod_dropship | 80% | 7.62 / 12.72 | 11.01 to (3.42) | 47.87 | (5.83) | (1.32) | (7.76 and 8.96) |
-| MY | marketplace_local | 82% | 6.59 / 3.80 | 9.52 to (6.57) | 33.84 | (1.50) | (1.10) | 7.58 and 3.02 |
-| HU | cod_stock | 82% | 12.14 / 14.46 | - | (57.75) | (6.63) | (1.11) | 4.79 and 9.79 |
-| EG | marketplace_local | 83% | 1.95 / 1.76 | 5.77 to (4.03) | 21.85 | (0.73) | (1.35) | 4.68 and 1.42 |
-| IN | cod_dropship | 83% | 2.20 / 4.40 | 5.77 to (1.63) | 23.54 | (1.93) | (1.42) | (4.02 and 3.07) |
-| VN | marketplace_local | 86% | 1.52 / 1.56 | 5.73 to (3.79) | 21.66 | (0.45) | - | 4.44 and 1.21 |
-| NL | dealer_dropship | 88% | 6.81 / 13.35 | 42.68 to (31.58) | 101.50 | (4.99) | - | 35.48 and 11.09 |
-| DK | dealer_dropship | 89% | 8.59 / 16.49 | 40.90 to (25.66) | 109.50 | (5.59) | - | (31.98 and 12.89) |
-| CZ | marketplace_local | 90% | 5.64 / 3.86 | 9.49 to (4.82) | 48.88 | (0.58) | - | (6.49 and 2.64) |
-| HU | marketplace_local | 93% | 4.04 / 3.41 | 8.16 to (4.03) | 43.71 | (0.34) | - | (5.46 and 2.28) |
-| DE | dealer_dropship | 94% | 6.00 / 16.02 | 40.74 to (27.28) | 98.97 | (4.75) | - | (31.86 and 12.52) |
-| CZ | dealer_dropship | 94% | 6.43 / 19.63 | 35.71 to (18.14) | 103.50 | (3.48) | - | (25.17 and 13.83) |
-| AT | dealer_dropship | 94% | 6.20 / 17.31 | 40.84 to (23.61) | 108.70 | (4.53) | - | (30.50 and 12.93) |
-| TR | dealer_dropship | 95% | 4.34 / 14.43 | 31.18 to (19.12) | 80.15 | (3.17) | - | (23.73 and 10.98) |
-| PK | marketplace_local | 95% | 0.40 / 1.24 | 3.20 to (1.04) | 15.95 | - | - | (1.83 and 0.71) |
-| FR | dealer_dropship | 97% | 4.11 / 16.33 | 36.89 to (20.81) | 98.17 | (3.13) | - | (26.77 and 11.85) |
-| IE | dealer_dropship | 97% | 5.48 / 19.63 | 40.70 to (19.81) | 118.60 | (3.89) | - | (28.40 and 13.69) |
-| BE | dealer_dropship | 98% | 4.52 / 17.59 | 39.63 to (18.45) | 112.40 | (2.62) | - | (27.37 and 12.14) |
-| NZ | dealer_dropship | 98% | 4.83 / 20.18 | 36.66 to (16.04) | 102.00 | (3.58) | - | (25.32 and 13.94) |
-| GB | dealer_dropship | 98% | 5.72 / 25.10 | 37.33 to (14.49) | 111.80 | (4.45) | - | (24.73 and 16.63) |
+| market | model | loss now | break-even / ad cost now | goods cost, now to needed | price needed, same goods | tests at that price | ad cost needed | repeat orders per buyer in 90 days | goods and ads together |
+|---|---|---|---|---|---|---|---|---|---|
+| ID | cod_stock | 52% | 8.11 / 6.34 | 4.82 to 4.65 | 20.73 | 9 | 6.12 | 0.05 | 4.78 and 6.29 |
+| TH | cod_stock | 54% | 11.48 / 7.76 | 6.13 to 5.87 | 25.44 | 7 | 7.43 | 0.11 | 6.00 and 7.59 |
+| TH | cod_dropship | 56% | 6.93 / 6.67 | 9.54 to 8.40 | 26.20 | 10 | 5.92 | 0.14 | 9.14 and 6.39 |
+| ID | cod_dropship | 58% | 5.11 / 5.76 | 7.49 to 6.33 | 21.97 | 10 | 4.99 | 0.19 | 7.02 and 5.40 |
+| LK | cod_stock | 59% | 8.67 / 4.33 | 5.35 to 4.33 | 22.58 | 8 | 3.63 | 0.25 | 5.01 and 4.06 |
+| VN | cod_stock | 59% | 7.74 / 6.41 | 4.97 to 3.82 | 23.73 | 9 | 5.33 | 0.25 | 4.69 and 6.05 |
+| BD | cod_stock | 60% | 4.80 / 3.30 | 3.59 to 2.78 | 17.93 | 10 | 2.72 | 0.23 | 3.31 and 3.05 |
+| IN | cod_stock | 61% | 4.63 / 4.79 | 3.71 to 2.95 | 18.22 | 10 | 3.94 | 0.25 | 3.42 and 4.42 |
+| BD | cod_dropship | 62% | 3.31 / 3.18 | 5.59 to (3.98) | 18.17 | 10 | 2.42 | (0.36) | 4.96 and 2.82 |
+| BR | digital | 63% | 11.84 / 9.12 | - | 24.96 | 7 | 8.09 | 0.30 |  |
+| LK | cod_dropship | 63% | 5.11 / 3.87 | 8.32 to (5.92) | 23.51 | 10 | 2.75 | (0.46) | 7.15 and 3.32 |
+| VN | cod_dropship | 65% | 4.57 / 5.82 | 7.73 to (4.96) | 25.00 | 10 | 4.31 | (0.42) | 6.70 and 5.05 |
+| MY | cod_stock | 65% | 16.42 / 16.65 | 8.26 to (5.47) | 39.21 | 5 | 12.43 | (0.36) | 7.16 and 14.42 |
+| TH | marketplace_local | 67% | 4.02 / 1.79 | 7.07 to 5.87 | 21.85 | 7 | 1.18 | (0.54) | 6.32 and 1.60 |
+| FR | digital | 68% | 17.83 / 15.20 | - | 51.38 | 6 | 11.99 | (0.50) |  |
+| MY | cod_dropship | 69% | 9.54 / 14.17 | 12.85 to (7.25) | 38.25 | 10 | 9.49 | (0.53) | 10.77 and 11.88 |
+| TR | marketplace_local | 74% | 3.89 / 1.50 | 8.28 to 6.59 | 29.90 | 6 | (0.64) | (1.02) | 7.18 and 1.30 |
+| DE | digital | 74% | 19.77 / 19.40 | - | 69.62 | 5 | 13.54 | (0.67) |  |
+| EG | cod_stock | 74% | 4.84 / 6.63 | 5.01 to (1.31) | 30.73 | 9 | (3.88) | (0.76) | 3.81 and 5.05 |
+| LK | marketplace_local | 74% | 3.37 / 1.04 | 6.16 to 4.95 | 18.53 | 8 | (0.45) | (1.32) | 5.34 and 0.90 |
+| ZA | digital | 77% | 8.95 / 9.68 | - | (37.41) | 6 | 5.87 | (0.86) |  |
+| BD | marketplace_local | 77% | 1.01 / 0.74 | 4.14 to 3.18 | 14.50 | 10 | (0.32) | - | 3.53 and 0.63 |
+| DE | high_ticket | 78% | 147.10 / 181.60 | - | - | - | 112.60 | - | (411.70 and 149.20) |
+| MX | digital | 78% | 11.57 / 13.84 | - | (46.98) | 6 | (8.20) | (0.90) |  |
+| EG | cod_dropship | 79% | 3.37 / 6.55 | 7.79 to (1.98) | 31.39 | 10 | (3.28) | (1.10) | (5.55 and 4.66) |
+| CL | cod_stock | 80% | 9.07 / 7.78 | 6.64 to (1.60) | 44.33 | 6 | (3.62) | (1.05) | 4.72 and 5.54 |
+| HU | cod_dropship | 80% | 7.62 / 12.72 | 11.01 to (3.42) | 47.87 | 10 | (5.83) | (1.32) | (7.76 and 8.96) |
+| IN | cod_dropship | 81% | 2.31 / 4.40 | 5.77 to (1.83) | 22.78 | 10 | (2.11) | (1.23) | 4.18 and 3.19 |
+| MY | marketplace_local | 82% | 6.59 / 3.80 | 9.52 to (6.57) | 33.84 | 5 | (1.50) | (1.10) | 7.58 and 3.02 |
+| HU | cod_stock | 82% | 12.14 / 14.46 | - | (57.75) | 5 | (6.63) | (1.11) | 4.79 and 9.79 |
+| EG | marketplace_local | 83% | 1.95 / 1.76 | 5.77 to (4.03) | 21.85 | 8 | (0.73) | (1.35) | 4.68 and 1.42 |
+| NL | dealer_dropship | 88% | 6.81 / 13.35 | 42.68 to (31.58) | 101.50 | 10 | (4.99) | - | 35.48 and 11.09 |
+| DK | dealer_dropship | 89% | 8.59 / 16.49 | 40.90 to (25.66) | 109.50 | 10 | (5.59) | - | (31.98 and 12.89) |
+| CZ | marketplace_local | 90% | 5.64 / 3.86 | 9.49 to (4.82) | 48.88 | 5 | (0.58) | - | (6.49 and 2.64) |
+| HU | marketplace_local | 93% | 4.04 / 3.41 | 8.16 to (4.03) | 43.71 | 5 | (0.34) | - | (5.46 and 2.28) |
+| VN | marketplace_local | 93% | 0.98 / 1.56 | 5.73 to (3.47) | 22.89 | 8 | (0.27) | - | (4.28 and 1.17) |
+| DE | dealer_dropship | 94% | 6.00 / 16.02 | 40.74 to (27.28) | 98.97 | 10 | (4.75) | - | (31.86 and 12.52) |
+| CZ | dealer_dropship | 94% | 6.43 / 19.63 | 35.71 to (18.14) | 103.50 | 10 | (3.48) | - | (25.17 and 13.83) |
+| AT | dealer_dropship | 94% | 6.20 / 17.31 | 40.84 to (23.61) | 108.70 | 10 | (4.53) | - | (30.50 and 12.93) |
+| TR | dealer_dropship | 95% | 4.34 / 14.43 | 31.18 to (19.78) | 81.10 | 10 | (3.17) | - | (23.73 and 10.98) |
+| PK | marketplace_local | 95% | 0.40 / 1.24 | 3.20 to (1.20) | 15.21 | 10 | - | - | (1.94 and 0.75) |
+| FR | dealer_dropship | 97% | 4.11 / 16.33 | 36.89 to (20.81) | 98.17 | 10 | (3.13) | - | (26.77 and 11.85) |
+| IE | dealer_dropship | 97% | 5.48 / 19.63 | 40.70 to (19.81) | 118.60 | 10 | (3.89) | - | (28.40 and 13.69) |
+| BE | dealer_dropship | 98% | 4.52 / 17.59 | 39.63 to (18.45) | 112.40 | 10 | (2.62) | - | (27.37 and 12.14) |
+| NZ | dealer_dropship | 98% | 4.83 / 20.18 | 36.66 to (16.04) | 102.00 | 10 | (3.58) | - | (25.32 and 13.94) |
+| GB | dealer_dropship | 98% | 5.72 / 25.10 | 37.33 to (14.49) | 111.80 | 10 | (4.45) | - | (24.73 and 16.63) |
 
-The other 94 cases that were tried have no such move inside the values seen, and cases that lose in 98% of years or more were not tried: another market or model, not a better product.
+The other 92 cases that were tried have no such move inside the ranges, and cases that lose in 98% of years or more were not tried: another market or model, not a better product.
 
 ## What a daily limit on ads does to the average year
 
@@ -188,10 +189,10 @@ Mean result ± error at a limit of so many USD a day. The chance of a loss hardl
 | EG | cod_stock | 5,000 | -104 ± 193 | 1,472 ± 383 | 2,951 ± 597 | 6,154 ± 1,128 | 5,779 ± 1,206 |
 | NL | dealer_dropship | 5,000 | 526 ± 272 | 2,130 ± 588 | 3,398 ± 895 | 4,196 ± 1,195 | 2,785 ± 734 |
 | DE | print_on_demand | 5,000 | -255 ± 84 | 380 ± 205 | 1,073 ± 363 | 2,606 ± 763 | 4,380 ± 1,490 |
-| AE | marketplace_stock | 25,000 | -5,362 ± 470 | -2,300 ± 935 | 710 ± 1,477 | 3,223 ± 2,138 | -3,216 ± 1,104 |
-| AE | cod_stock | 5,000 | -1,133 ± 106 | -208 ± 237 | 641 ± 416 | 2,282 ± 719 | 1,553 ± 607 |
-| TR | cod_stock | 5,000 | 3,013 ± 403 | 7,839 ± 822 | 11,750 ± 1,261 | 15,720 ± 1,994 | 8,745 ± 1,128 |
-| TR | marketplace_local | 5,000 | 1,524 ± 467 | 1,902 ± 652 | 2,023 ± 817 | 2,078 ± 1,085 | 854 ± 451 |
+| AE | marketplace_stock | 25,000 | -5,550 ± 470 | -2,528 ± 919 | 245 ± 1,405 | 2,880 ± 2,122 | -3,281 ± 1,049 |
+| AE | cod_stock | 5,000 | -1,194 ± 103 | -205 ± 255 | 691 ± 400 | 2,319 ± 732 | 1,528 ± 592 |
+| TR | cod_stock | 5,000 | 2,997 ± 399 | 7,587 ± 807 | 11,630 ± 1,205 | 15,310 ± 1,929 | 9,540 ± 1,406 |
+| TR | marketplace_local | 5,000 | 1,524 ± 468 | 1,884 ± 631 | 1,968 ± 782 | 2,018 ± 1,075 | 863 ± 459 |
 | EG | marketplace_local | 5,000 | 757 ± 410 | 2,275 ± 739 | 3,577 ± 1,020 | 5,113 ± 1,520 | 1,134 ± 560 |
 
 ## Does the verdict survive a wrong guess?
@@ -200,49 +201,49 @@ Each guess alone moved to the end of its range, then all of them half way. Cell:
 
 | guess | US china_dropship 5,000 | EG cod_dropship 1,000 | EG cod_stock 5,000 | NL dealer_dropship 5,000 | DE print_on_demand 5,000 | AE marketplace_stock 25,000 | AE cod_stock 5,000 | TR cod_stock 5,000 | TR marketplace_local 5,000 | EG marketplace_local 5,000 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| as it is | 97% test | 84% test | 75% test | 88% test | 92% test | 85% no | 89% test | 46% measure | 72% test | 84% test |
-| market.cpa_market_adj low | 90% test | 71% test | **56% measure** | 83% test | 88% test | **70% test** | 77% test | 28% measure | **60% measure** | 69% test |
-| market.cpa_market_adj high | **99% no** | **94% no** | 89% test | 92% test | 94% test | 93% no | **96% no** | **65% test** | **84% no** | **94% no** |
-| model.base_price low | **100% no** | **96% no** | 90% test | **100% loss** | **100% no** | 99% no | **95% no** | **60% test** | **82% no** | **95% no** |
-| model.base_price high | 82% test | 71% test | 64% test | **49% measure** | 73% test | **62% test** | 85% test | 39% measure | 72% test | 77% test |
-| market.price_level low | **100% no** | **96% no** | 88% test | **100% no** | **100% no** | 99% no | **94% no** | 60% measure | **81% no** | **96% no** |
-| market.price_level high | 87% test | 73% test | 64% test | 69% test | 71% test | **65% test** | 84% test | 37% measure | 68% test | 75% test |
-| model.cpa_adj low | 92% test | 69% test | **54% measure** | 74% test | 80% test | **62% test** | 74% test | 28% measure | **49% measure** | **56% measure** |
-| model.cpa_adj high | **98% no** | 94% test | 88% test | **96% no** | **97% no** | 96% no | **96% no** | **62% test** | **88% no** | **96% no** |
-| common.entrant low | 90% test | 74% test | 60% test | 78% test | 84% test | **74% test** | 80% test | 33% measure | 63% test | 72% test |
-| common.entrant high | **99% no** | **94% no** | 88% test | **95% no** | **97% no** | 93% no | **96% no** | **62% test** | **83% no** | **93% no** |
+| as it is | 97% test | 84% test | 75% test | 88% test | 92% test | 86% no | 90% test | 46% measure | 73% test | 84% test |
+| market.cpa_market_adj low | 90% test | 71% test | **56% measure** | 83% test | 88% test | **73% test** | 77% test | 28% measure | **60% measure** | 69% test |
+| market.cpa_market_adj high | **99% no** | **94% no** | 89% test | 92% test | 94% test | 94% no | **96% no** | **63% test** | **84% no** | **94% no** |
+| model.base_price low | **100% no** | **96% no** | 90% test | **100% loss** | **100% no** | 99% no | **95% no** | **61% test** | **83% no** | **95% no** |
+| model.base_price high | 82% test | 71% test | 64% test | **49% measure** | 73% test | **63% test** | 85% test | 38% measure | 73% test | 77% test |
+| market.price_level low | **100% no** | **96% no** | 88% test | **100% no** | **100% no** | 99% no | **95% no** | 59% measure | **81% no** | **96% no** |
+| market.price_level high | 87% test | 73% test | 64% test | 69% test | 71% test | **66% test** | 83% test | 37% measure | 68% test | 75% test |
+| model.cpa_adj low | 92% test | 69% test | **54% measure** | 74% test | 80% test | **63% test** | 75% test | 28% measure | **49% measure** | **56% measure** |
+| model.cpa_adj high | **98% no** | 94% test | 88% test | **96% no** | **97% no** | 96% no | **95% no** | **62% test** | **89% no** | **96% no** |
+| common.entrant low | 90% test | 74% test | 60% test | 78% test | 84% test | 76% no | 80% test | 32% measure | 63% test | 72% test |
+| common.entrant high | **99% no** | **94% no** | 88% test | **95% no** | **97% no** | 93% no | **96% no** | **63% test** | **83% no** | **93% no** |
 | model.goods low | 92% test | - | - | - | - | **65% test** | - | - | - | - |
 | model.goods high | **99% no** | - | - | - | - | 98% no | - | - | - | - |
-| model.return_rate low | 95% test | 82% test | 72% test | 77% test | 90% test | 80% no | 88% test | 43% measure | 63% test | 76% test |
-| model.return_rate high | **98% no** | 88% test | 79% test | **100% no** | 95% test | 91% no | 91% test | 50% measure | **88% no** | **93% no** |
-| model.test_cost low | 95% test | 78% test | 72% test | 87% test | 91% test | 78% no | 88% test | 44% measure | 68% test | 81% test |
-| model.test_cost high | 98% test | 91% test | 78% test | 90% test | 93% test | 92% no | 91% test | 50% measure | 77% test | **89% no** |
-| market.prepaid_adj low | 93% test | 84% test | 75% test | 81% test | 86% test | 85% no | 89% test | 46% measure | 72% test | 84% test |
-| market.prepaid_adj high | **99% no** | 84% test | 75% test | **96% no** | **98% no** | 85% no | 89% test | 46% measure | 72% test | 84% test |
-| market.local_delivery low | 97% test | 81% test | 71% test | 80% test | 92% test | - | - | 44% measure | 72% test | 84% test |
-| market.local_delivery high | 97% test | 90% test | 79% test | **97% no** | 92% test | - | - | 53% measure | 72% test | 84% test |
-| common.fatigue_days low | **98% no** | 90% test | 87% test | 89% test | 95% test | 87% no | **94% no** | 60% measure | 75% test | 87% test |
-| common.fatigue_days high | 96% test | 82% test | 69% test | 88% test | 91% test | 85% no | 88% test | 41% measure | 72% test | 84% test |
-| common.operator_share low | 96% test | 82% test | 69% test | 85% test | 90% test | 86% no | 89% test | 38% measure | 72% test | 84% test |
-| common.operator_share high | 97% test | 87% test | 80% test | 90% test | 94% test | 84% no | 90% test | 54% measure | 74% test | 85% test |
-| common.scale_ref_us low | 97% test | 89% test | 82% test | 90% test | 93% test | 88% no | **93% no** | 57% measure | 76% test | **87% no** |
-| common.scale_ref_us high | 96% test | 83% test | 71% test | 88% test | 92% test | 84% no | 88% test | 43% measure | 72% test | 84% test |
-| common.sigma low | **100% no** | **94% no** | 88% test | **97% no** | **99% no** | 90% no | **97% no** | 55% measure | **77% no** | **90% no** |
-| common.sigma high | 88% test | 75% test | 63% test | 78% test | 81% test | 80% no | 80% test | 42% measure | 70% test | 78% test |
+| model.return_rate low | 95% test | 82% test | 72% test | 77% test | 90% test | 80% no | 88% test | 44% measure | 63% test | 76% test |
+| model.return_rate high | **98% no** | 88% test | 79% test | **100% no** | 95% test | 92% no | 91% test | 50% measure | **88% no** | **93% no** |
+| model.test_cost low | 95% test | 78% test | 72% test | 87% test | 91% test | 78% no | 88% test | 44% measure | 69% test | 81% test |
+| model.test_cost high | 98% test | 91% test | 78% test | 90% test | 93% test | 92% no | 91% test | 49% measure | 78% test | **89% no** |
+| market.prepaid_adj low | 93% test | 84% test | 75% test | 81% test | 86% test | 86% no | 90% test | 46% measure | 73% test | 84% test |
+| market.prepaid_adj high | **99% no** | 84% test | 75% test | **96% no** | **98% no** | 86% no | 90% test | 46% measure | 73% test | 84% test |
+| market.local_delivery low | 97% test | 81% test | 71% test | 80% test | 92% test | - | - | 42% measure | 73% test | 84% test |
+| market.local_delivery high | 97% test | 90% test | 79% test | **97% no** | 92% test | - | - | 53% measure | 73% test | 84% test |
+| common.fatigue_days low | **98% no** | 90% test | 87% test | 89% test | 95% test | 88% no | **94% no** | 59% measure | 74% test | 87% test |
+| common.fatigue_days high | 96% test | 82% test | 69% test | 88% test | 91% test | 85% no | 88% test | 42% measure | 73% test | 84% test |
+| common.operator_share low | 96% test | 82% test | 69% test | 85% test | 90% test | 87% no | 90% test | 38% measure | 72% test | 84% test |
+| common.operator_share high | 97% test | 87% test | 80% test | 90% test | 94% test | 85% no | 91% test | 55% measure | 74% test | 85% test |
+| common.scale_ref_us low | 97% test | 89% test | 82% test | 90% test | 93% test | 89% no | **94% no** | 57% measure | 76% test | **87% no** |
+| common.scale_ref_us high | 96% test | 83% test | 71% test | 88% test | 92% test | 84% no | 89% test | 42% measure | 71% test | 84% test |
+| common.sigma low | **100% no** | **94% no** | 88% test | **97% no** | **99% no** | 91% no | **97% no** | 55% measure | 76% test | **90% no** |
+| common.sigma high | 88% test | 75% test | 63% test | 78% test | 81% test | 81% no | 81% test | 40% measure | 70% test | 78% test |
 | every guess half way to its bad end | **100% no** | **100% no** | **100% no** | **100% loss** | **100% no** | 100% no | **100% no** | **94% no** | **100% no** | **100% loss** |
-| every guess half way to its good end | **32% START** | **16% measure** | **11% measure** | **4% measure** | **25% START** | **8% START** | **39% measure** | 11% measure | **27% measure** | **19% measure** |
-| model.goods_share low | - | 74% test | 62% test | **59% measure** | - | - | 78% test | 32% measure | **41% measure** | **57% measure** |
+| every guess half way to its good end | **32% START** | **16% measure** | **11% measure** | **4% measure** | **25% START** | **8% START** | **40% measure** | 12% measure | **26% measure** | **19% measure** |
+| model.goods_share low | - | 74% test | 62% test | **59% measure** | - | - | 78% test | 33% measure | **40% measure** | **57% measure** |
 | model.goods_share high | - | **95% no** | **89% no** | **99% no** | - | - | **97% no** | **67% test** | **96% no** | **99% no** |
-| market.cod_refuse low | - | 75% test | 66% test | - | - | 84% no | 89% test | - | - | 71% test |
+| market.cod_refuse low | - | 75% test | 66% test | - | - | 85% no | 90% test | - | - | 71% test |
 | market.cod_refuse high | - | 92% test | 84% test | - | - | 86% no | 90% test | - | - | **92% no** |
-| model.cod_lead_adj low | - | 76% test | 65% test | - | - | - | 87% test | - | - | - |
-| model.cod_lead_adj high | - | 91% test | 82% test | - | - | - | 91% test | - | - | - |
-| market.mkt_commission low | - | 84% test | 75% test | 88% test | - | 85% no | 89% test | 46% measure | 65% test | 78% test |
-| market.mkt_commission high | - | 84% test | 75% test | 88% test | - | 85% no | 89% test | 46% measure | **78% no** | **89% no** |
-| model.organic_share low | - | - | - | - | - | 88% no | - | - | 76% test | **88% no** |
-| model.organic_share high | - | - | - | - | - | 82% no | - | - | 69% test | 82% test |
-| market.cpm low | - | - | - | - | - | - | - | 27% measure | **58% measure** | - |
-| market.cpm high | - | - | - | - | - | - | - | **65% test** | **85% no** | - |
+| model.cod_lead_adj low | - | 76% test | 65% test | - | - | - | 88% test | - | - | - |
+| model.cod_lead_adj high | - | 91% test | 82% test | - | - | - | 90% test | - | - | - |
+| market.mkt_commission low | - | 84% test | 75% test | 88% test | - | 86% no | 90% test | 46% measure | 65% test | 78% test |
+| market.mkt_commission high | - | 84% test | 75% test | 88% test | - | 86% no | 90% test | 46% measure | **78% no** | **89% no** |
+| model.organic_share low | - | - | - | - | - | 89% no | - | - | 76% test | **88% no** |
+| model.organic_share high | - | - | - | - | - | 81% no | - | - | 69% test | 82% test |
+| market.cpm low | - | - | - | - | - | - | - | 28% measure | **58% measure** | - |
+| market.cpm high | - | - | - | - | - | - | - | **66% test** | **86% no** | - |
 
 ## Rules for ending a product test, 5,000 USD
 
@@ -320,10 +321,10 @@ Views per post are sourced; new-account level, buyers per view and in-country sh
 | EG | cod_dropship | 7 | 121,000 | 2 | 10 | 24% | -233 | 40 |
 | EG | cod_dropship | 21 | 373,000 | 6 | 29 | 9% | 20 | 0 |
 | EG | cod_dropship | 21 | 373,000 | 6 | 29 | 9% | -220 | 40 |
-| AE | cod_dropship | 7 | 121,000 | 3 | 14 | 17% | 32 | 0 |
-| AE | cod_dropship | 7 | 121,000 | 3 | 14 | 17% | -208 | 40 |
-| AE | cod_dropship | 21 | 373,000 | 8 | 39 | 6% | 84 | 0 |
-| AE | cod_dropship | 21 | 373,000 | 8 | 39 | 6% | -156 | 40 |
+| AE | cod_dropship | 7 | 121,000 | 3 | 14 | 17% | 29 | 0 |
+| AE | cod_dropship | 7 | 121,000 | 3 | 14 | 17% | -211 | 40 |
+| AE | cod_dropship | 21 | 373,000 | 8 | 39 | 6% | 77 | 0 |
+| AE | cod_dropship | 21 | 373,000 | 8 | 39 | 6% | -163 | 40 |
 | GB | dealer_dropship | 7 | 121,000 | 3 | 15 | 18% | 17 | 0 |
 | GB | dealer_dropship | 7 | 121,000 | 3 | 15 | 18% | -793 | 135 |
 | GB | dealer_dropship | 21 | 373,000 | 9 | 43 | 4% | 51 | 0 |
