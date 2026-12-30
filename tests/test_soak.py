@@ -1,0 +1,68 @@
+"""Weeks of the practice store with random trouble (tests/soak.py), and one small case for each thing such a run has found."""
+import os
+import re
+import time
+import unittest
+
+from playbook.ops import practice
+from playbook.ops.words import WORDS
+from tests import soak
+from tests.practice_store import Store
+
+
+class Soak(unittest.TestCase):
+    """SOAK=40 python3 -m unittest tests.test_soak: 40 seeds of 60 days. Without it a few short ones, about 20 seconds."""
+    def test_weeks_with_trouble(self):
+        n, bad, a = int(os.environ.get("SOAK", 0)), [], time.time()
+        for seed in range(1, n + 1) if n else (3, 8, 21, 26, 37, 50):
+            if n or time.time() - a < 25:
+                bad += soak.play(seed, 60 if n else 32, trouble=0.35 if n else 0.5)[0]
+        self.assertEqual(bad, [], "\n".join(bad))
+
+
+class Found(Store):
+    def test_no_quiet_day_while_a_promise_is_due(self):
+        with self.world() as p:
+            p.ship()
+            for o in p.w["orders"]:
+                o["tracking"], o["sent"] = {"company": "DHL", "number": "PRAC123456"}, o["day"]
+        self.assertIn(WORDS["en"]["fine"], self.day()[0])
+        (self.dir / "desk").mkdir(exist_ok=True)
+        (self.dir / "desk" / "promises.csv").write_text("due,order,what,done\n2027-01-15,#0001,money must have arrived,\n", encoding="utf-8")
+        owner, mine = self.day()
+        self.assertIn("promised, due 2027-01-15 #0001", mine)
+        self.assertNotIn(WORDS["en"]["fine"], owner)
+        (self.dir / "desk" / "promises.csv").write_bytes(b"\x89PNG\xff\xfe")
+        self.assertNotIn(WORDS["en"]["fine"], self.day()[0])
+
+    def test_a_pause_ends_an_older_signed_budget(self):
+        with self.world() as p:
+            p.w["ads"]["190001"]["budget"] = 2.0
+        from playbook.ops.guard import Action, Guard
+        g = Guard(self.dir / "ops", clock=self.p.clock, key=b"x", public_key="", store=practice.SHOP)
+        ad = "ad:other:google:8000000005"
+        g.log("done", id="1", kind="raise_budget", target=ad, to=17.24, reason="")
+        self.assertEqual(g.signed_budgets(), {ad: 17.24})
+        g.execute(Action("pause_ad", ad, {}, 0, "x"), lambda _: None, None, dry_run=False)
+        self.assertEqual(g.signed_budgets(), {})         # it said for a week: raise the ad you have just started at 2 to 17.24, approved
+
+    def test_damaged_files_are_named(self):
+        (self.dir / "desk.toml").write_text("agent_name", encoding="utf-8")
+        self.assertIn("state/desk.toml cannot be used", self.ops("answer", "due"))
+        (self.dir / "desk.toml").unlink()
+        (self.dir / "processed.txt").write_bytes(b"\x89PNG\xff\xfe")
+        self.assertIn("state/processed.txt cannot be used", self.ops("answer", "0001,buyer0001@example.com"))
+        (self.dir / "processed.txt").write_bytes(b"")
+        (self.dir / "tracking.csv").write_text("order,company,number\n5000000001,DHL,PRAC1234567\n", encoding="utf-8")
+        (self.dir / "tracking_sent.csv").write_bytes(b"\x89PNG\xff\xfe\nPRAC7654321,5000000002\nPRAC76")
+        self.assertIn("1 orders got", self.ops("track"))
+        self.assertIn("\nPRAC1234567,5000000001\n", "\n" + (self.dir / "tracking_sent.csv").read_text(encoding="utf-8", errors="replace"))
+
+    def test_an_ad_whose_product_lost_its_block(self):
+        f = self.dir / "products.toml"
+        f.write_text(re.sub(r"(?s)\[product\.8000000001\].*?(?=\[product)", "", f.read_text(encoding="utf-8")), encoding="utf-8")
+        self.assertIn("belongs to product 8000000001, which has no block in state/products.toml", self.day()[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

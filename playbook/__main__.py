@@ -764,7 +764,8 @@ def _text(rep, world, more: list[str] = ()) -> tuple[str, list[str]]:
         notes.append("(note) META_TOKEN_ENDS: write the day as 2027-03-01")
     if rep.dry_run and rep.asks:
         notes.append("(note) dry run: nothing was written, so there is no request to sign yet. `ops live write` makes it")
-    return loop.owner_text(rep, lang, None, money, more), notes
+    todo = any(x.startswith("(customer) promised") or "cannot be read, repair it" in x for x in notes)       # the model's, and still no day on which nothing waits
+    return loop.owner_text(rep, lang, None, money, more, todo), notes
 
 
 def _plain(exc: Exception) -> str:
@@ -995,8 +996,11 @@ def _refund(what: str | None, why: str | None, dry: bool):
 def _answer(a):
     """One customer question. Prints the facts and the macros that are true today, or one macro filled in. Sends nothing."""
     from .ops import desk, handoff
-    f, book = STATE / "desk.toml", STATE / "processed.txt"
-    conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    f = STATE / "desk.toml"
+    try:
+        conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"state/desk.toml cannot be used: {exc}. Repair it before you answer: every date and address in a text comes from it") from None
     folder, today = STATE / "desk", _guard().clock().astimezone(desk.zone(conf.get("time_zone", "UTC"))).date()
     if a.sent and a.sent != "today":
         today = dt.date.fromisoformat(a.sent)       # the dates in the text were counted from that day
@@ -1016,7 +1020,7 @@ def _answer(a):
         print(("STOP: this order was placed from another address. " if o else "STOP: no such order. ") + "Tell the writer nothing about an order, not even that it exists. Answer in their language (--lang en, de, fr, nl, ro, tr, ar-EG or ar-SA):\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
         return 1
     given = dict(x.partition("=")[::2] for x in a.set or [])
-    facts, lang = desk.facts(o, conf, today, set(book.read_text(encoding="utf-8").split()) if book.exists() else set(), handoff.held_now(STATE / "handoff", today)), desk.language(o, a.lang)
+    facts, lang = desk.facts(o, conf, today, _processed(), handoff.held_now(STATE / "handoff", today)), desk.language(o, a.lang)
     facts["supplier_said"] = given.pop("supplier", None) == "not-sent"
     if not a.more:
         fits = {k: desk.why_not(k, facts) for k in desk.keys(lang)}
@@ -1082,7 +1086,7 @@ def _on_sale(what: str, arg: str | None, dry: bool = False):
         if p["variants"]["pageInfo"]["hasNextPage"]:
             raise SystemExit("it has more than 100 variants: a person does this in the admin")
         if many and not e.get("approved_prices") and len(set(now.values())) > 1:
-            block = ", ".join(f"{json.dumps(v['title'], ensure_ascii=False)} = {now[v['id']]}" for v in nodes)
+            block = ", ".join(f"{json.dumps(v['title'], ensure_ascii=False)} = {max(now[v['id']], want[v['id']])}" for v in nodes)      # a price under the approved one is the trouble, never the proposal
             raise SystemExit(f"its variants stand at {shown(now)} and state/products.toml holds one price for all. Write approved_prices = {{ {block} }} with the prices the owner approved, then run this again")
         if what == "price":
             if right:

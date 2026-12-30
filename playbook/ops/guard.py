@@ -498,8 +498,14 @@ class Guard:
         return None if any(e["event"] == "start" and e.get("nonce") == d["nonce"] and "id" in must for e in es) else {**d, "_logged": es[at]["hash"]}       # one approval, one write
 
     def signed_budgets(self) -> dict[str, float]:
-        """target -> the daily budget it got from here last, by signature or by lowering it."""
-        return {e["target"]: float(e["to"]) for e in self.entries() if e["event"] == "done" and "to" in e}
+        """target -> the daily budget it got from here last, by signature or by lowering it. A pause ends it: whoever starts the ad again starts with a number of that day."""
+        out = {}
+        for e in self.entries():
+            if e["event"] == "done" and "to" in e:
+                out[e["target"]] = float(e["to"])
+            elif e["event"] == "done" and e["kind"] == "pause_ad":
+                out.pop(e["target"], None)
+        return out
 
     def off_for_stock(self) -> dict[str, dt.datetime]:
         """target -> when the loop paused it because the goods ran out, unless it was switched on from here since."""

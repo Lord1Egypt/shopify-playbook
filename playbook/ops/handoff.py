@@ -21,7 +21,7 @@ from pathlib import Path
 from ..facts import usd_per
 from .guard import Action, Guard, Refused, order_key, when
 from .live import HELD_FOR, approved, work_days_between
-from .parcels import table
+from .parcels import ids, table
 from .words import for_owner
 
 COLUMNS = ("order", "name", "address1", "address2", "zip", "city", "province", "country", "phone", "product", "variant", "sku", "quantity", "note")
@@ -349,7 +349,7 @@ def handed(file: Path, processed: Path, guard: Guard, dry_run: bool = False, bac
     if stop := {i: why for i, why in back.items() if i in orders}:
         raise Refused(f"{file.name}: " + "; ".join(f"{i}: {why}" for i, why in stop.items()) + ". Nothing was noted. The supplier does not have the file yet: take these rows out and run this again. It has it: cancel them there in writing, take the rows out once that is confirmed, "
                       "or, when the goods have left already, run this with --sent-anyway")
-    have = set(processed.read_text(encoding="utf-8").split()) if processed.exists() else set()
+    have = ids(processed)
     new = [x for x in orders if x not in have]
     if dry_run:
         return len(new)

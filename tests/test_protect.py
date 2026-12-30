@@ -49,7 +49,7 @@ class Variants(Store):
         self.assertIn("Grau 5.00, Schwarz 7.00 -> Grau 45.00, Schwarz 90.00", json.loads(unb64(out.split("page: ")[1].split()[0][5:]))["params"]["price"])
         f = self.dir / "products.toml"
         f.write_text(re.sub(r"approved_prices = .*", "approved_price = 45.0", f.read_text(encoding="utf-8")), encoding="utf-8")
-        self.assertIn('approved_prices = { "Grau" = 5.0, "Schwarz" = 7.0 }', self.ops("price", self.PID))
+        self.assertIn('approved_prices = { "Grau" = 45.0, "Schwarz" = 45.0 }', self.ops("price", self.PID))
 
 
 class ByHand(Store):

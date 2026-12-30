@@ -518,9 +518,9 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
     return end()
 
 
-def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = None, currency: tuple[str, float] | None = None, more: list[str] = ()) -> str:
+def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = None, currency: tuple[str, float] | None = None, more: list[str] = (), todo: bool = False) -> str:
     """The daily message: how the store stands, trouble, stop state, decisions, what was done. Ready to send in the languages of words.py. names: {"ad:123": "travel mat, UAE"}, on top of what the platforms call things. currency: ("SAR", 3.75), units per USD.
-    more: lines of other steps that need the owner, in their language already."""
+    more: lines of other steps that need the owner, in their language already. todo: something else is still open today, like a promise to a customer: then it does not say that nothing is."""
     w, names, x = WORDS.get(lang) or WORDS.get(lang.split("-")[0], WORDS["en"]), {**rep.names, **(names or {})}, rep.numbers
 
     def money(usd: float) -> str:
@@ -581,6 +581,6 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         out.append(w["off"] + "\n" + "\n".join(f"- {name(t)}" + (f": {tell(why)}" if why else "") for t, why in rep.off))
     if rep.quiet:
         out.append(w["quiet"].format(what="، ".join(name(q) for q in rep.quiet) if lang.startswith("ar") else ", ".join(name(q) for q in rep.quiet)))
-    if not (more or rep.trips or rep.ahead or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet or rep.off) and (rep.running or "loss_limit" not in x):
+    if not (todo or more or rep.trips or rep.ahead or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet or rep.off) and (rep.running or "loss_limit" not in x):
         out.append(w["fine"])
     return "\n\n".join(out)

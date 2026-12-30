@@ -322,7 +322,8 @@ class LiveWorld:
             m = TAG.search(s["name"])
             pid = m[1] if m and m[1] in self.eco else ""
             if active and not pid:
-                problems.append(f"active ad set {i} has no known product tag: it spends and nobody judges it. Tag it or pause it")
+                problems.append(f"active ad set {i} belongs to product {m[1]}, which has no block in state/products.toml: it spends and nobody judges it. Put the block back or pause the ad" if m else
+                                f"active ad set {i} has no known product tag: it spends and nobody judges it. Tag it or pause it")
             if active and not s.get("daily_budget"):
                 problems.append(f"ad set {i} has its budget on the campaign or for its lifetime: the caps cannot see it. Move it to the ad set")
             mates = [x["id"] for x in sets if (y := TAG.search(x["name"])) and y[1] == pid]
