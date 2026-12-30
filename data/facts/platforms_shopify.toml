@@ -1,0 +1,12 @@
+# Shopify plans read on the US pricing page.
+[[fact]]
+id = "shopify.basic.monthly.us"
+market = "US"
+claim_ar = "سعر خطة Basic بالشهر، دفع شهري"
+value = 39
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$39 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
