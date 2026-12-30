@@ -58,7 +58,7 @@ def policy():
 
 # --- feasibility: every market x model x budget ----------------------------------------------------------------------
 
-BUDGETS = (100, 300, 500, 1000, 2500, 5000, 10000, 50000, 100000, 1_000_000)
+BUDGETS = (100, 300, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 1_000_000)
 
 
 def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
@@ -71,7 +71,7 @@ def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
         return "do not start"
     if s["p_loss"] >= 0.6:
         return "bounded test only"
-    if {"cpm", "google_click", "model"} & set(weak):
+    if {"cpm", "google_click", "model", "goods_share"} & set(weak):
         return "measure first"      # looks good only because unsourced numbers say so
     return "start with limits"
 
@@ -83,7 +83,8 @@ def weak_inputs(mk: str, md: str) -> list[str]:
     google = scenario.tables()["models"][md]["channel"] == "google_shopping" and "google_click" in raw
     use = (["google_click"] if google else ["cpm"]) + (["cod_refuse"] if c.order.cod_share > 0.1 else []) + (["local_delivery"] if c.order.delivery > 0 else [])
     low = ["model"] if scenario.tables()["models"][md]["confidence"] == "low" else []
-    return [k for k in use if raw[k]["src"] in ("K", "H")] + low
+    margin = ["goods_share"] if md == "local_dropship" else []       # the whole case hangs on a dealer price nobody has published
+    return [k for k in use if raw[k]["src"] in ("K", "H")] + low + margin
 
 
 def _feas(job):
@@ -182,23 +183,28 @@ BAN_PER_YEAR = 0.15     # H: chance a store loses its ad account or processor in
 
 
 def _portfolio(job):
-    name, legs, cap, shared_skill = job
-    rng = np.random.default_rng(5)
-    runs = 1200
-    z = rng.normal(0, 1, runs)
-    total = np.zeros(runs)
-    for i, (mk, md) in enumerate(legs):
-        part = cap / len(legs)
-        cases = sim.draw_cases(mk, md, 30, np.random.default_rng(100 + i))
-        when = np.where(rng.random(runs) < BAN_PER_YEAR, rng.integers(30, 365, runs), 10_000)
-        r = sim.simulate(cases, part, sim.Policy.for_capital(part), runs=runs, seed=200 + i,
-                         skill_z=z if shared_skill else rng.normal(0, 1, runs),
-                         shocks=[sim.Shock("ads_off", 0, 45), sim.Shock("hold", 0, 60, 1.0)], trigger_day=when)
-        total += r.final - part
+    """Stores share what is unknown: the same market, channel and model numbers are drawn once and used by every store.
+    Drawing them per store would make copies look diversified against the model's own guesses."""
+    name, legs, cap, seeds = job
+    runs, pool, mids = 1200, [], []
+    for sd in seeds:
+        rng = np.random.default_rng(1000 + sd)
+        z = rng.normal(0, 1, runs)
+        total = np.zeros(runs)
+        for i, (mk, md) in enumerate(legs):
+            part = cap / len(legs)
+            cases = sim.draw_cases(mk, md, 40, None, shared_seed=sd)
+            when = np.where(rng.random(runs) < BAN_PER_YEAR, rng.integers(30, 365, runs), 10_000)
+            r = sim.simulate(cases, part, sim.Policy.for_capital(part), runs=runs, seed=200 + 50 * sd + i, skill_z=z,
+                             shocks=[sim.Shock("ads_off", 0, 45), sim.Shock("hold", 0, 60, 1.0)], trigger_day=when)
+            total += r.final - part
+        pool.append(total)
+        mids.append(float(np.median(total)))
+    total = np.concatenate(pool)
     q = np.percentile(total, [5, 50, 95])
-    return dict(setup=name, stores=len(legs), capital=cap, same_operator=shared_skill, p_loss=float(np.mean(total < 0)),
+    return dict(setup=name, stores=len(legs), capital=cap, p_loss=float(np.mean(total < 0)),
                 p_lose_half=float(np.mean(total < -cap / 2)), profit_p5=float(q[0]), profit_p50=float(q[1]), profit_p95=float(q[2]),
-                profit_mean=float(total.mean()))
+                profit_mean=float(total.mean()), p50_lowest_seed=min(mids), p50_highest_seed=max(mids))
 
 
 SETUPS = {
@@ -208,6 +214,7 @@ SETUPS = {
     "1 store, EG cash on delivery": [("EG", "cod_dropship")],
     "5 stores, EG cash on delivery": [("EG", "cod_dropship")] * 5,
     "1 store, NL domestic supplier": [("NL", "local_dropship")],
+    "4 stores, NL domestic supplier": [("NL", "local_dropship")] * 4,
     "5 different models and platforms": [("NL", "local_dropship"), ("EG", "cod_dropship"), ("US", "print_on_demand"),
                                          ("US", "marketplace_stock"), ("US", "digital")],
     "4 European bets, one company": [("NL", "local_dropship"), ("DE", "local_dropship"), ("NL", "print_on_demand"), ("DE", "private_label")],
@@ -216,7 +223,7 @@ SETUPS = {
 
 
 def portfolio():
-    jobs = [(n, legs, cap, True) for n, legs in SETUPS.items() for cap in (1000, 5000, 25000, 100000, 1_000_000)]
+    jobs = [(n, legs, cap, tuple(range(5))) for n, legs in SETUPS.items() for cap in (1000, 5000, 25000, 100000, 1_000_000)]
     return write("portfolio", pmap(_portfolio, jobs))
 
 

@@ -1,0 +1,27 @@
+# Cash forecast of a running store: copy to state/cash.toml, one currency, the owner's own numbers.
+#   python3 -m playbook cash state/cash.toml
+# Only the first four are required. Delete what does not apply.
+bank = 52000                # in the account today
+orders_per_day = 45
+order_value = 189           # what the buyer pays, average
+ads_per_day = 2100          # all platforms
+start = 2026-12-30
+days = 40
+cod_share = 0.6
+cod_refused = 0.31          # share of shipped cash orders refused, last two weeks
+delivery_cost = 24          # per shipped order
+refused_cost = 0            # extra for the way back
+stock_units = 270           # leave out when the supplier ships each order; then goods_per_order is paid per order
+goods_per_order = 58        # used only without stock_units
+fee_pct = 0.03              # gateway
+refund_share = 0.03
+prepaid_payout_days = 5
+cod_payout_days = 5
+held_now = 22500            # stuck at the gateway today
+hold_until = 2027-01-13     # date they gave in writing; leave out if none: the money then never arrives in the forecast
+fixed_per_month = 9000      # rent, wages, apps
+fixed_day = 1
+minimum_bank = 10000        # refunds and wages must always be payable
+bills = [[2026-12-30, 20000], [2027-01-14, 20000]]      # supplier, tax, loans: day, amount
+arriving = [[2027-01-02, 345], [2027-01-17, 345]]       # stock that lands: day, units
+income = [[2026-12-31, 3500], [2027-01-01, 3500], [2027-01-02, 3500], [2027-01-03, 3500]]     # payouts already on their way: day, amount. Forgetting them makes the first days look worse than they are

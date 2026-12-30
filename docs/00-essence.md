@@ -59,7 +59,7 @@ One page of decisions for the model that runs this. Money in USD. [F:id] = sourc
 | Company in a Stripe or Shopify Payments country | domestic supplier dropshipping in NL, FR, DE, IT before US parcels from China |
 | No ad money anywhere | Etsy, marketplaces, organic video, with fixed cost near zero |
 | Goods already in a warehouse | price the lot first: `docs/capital.md` |
-| 250,000 and more | buy proof, build little: `docs/capital.md` |
+| 250,000 and more that the owner accepts to risk | buy proof, build little: `docs/capital.md`. Money owned is not money to lose: set `total_loss_limit_usd` and read the row of that amount |
 `choose` decides with the owner's numbers and may answer "do not start". Believe it unless you have better inputs than the repo.
 
 ## If you only do five things

@@ -11,6 +11,7 @@ scale_beta = { v = 0.18, src = "H", lo = 0.08, hi = 0.35, why = "CPA grows with 
 scale_ref_us = { v = 200, src = "H", lo = 60, hi = 600, why = "USD a day per product the US absorbs before CPA rises; scaled by sqrt(online population)" }
 fatigue_days = { v = 150, src = "H", lo = 60, hi = 400, why = "selling days for a product's CPA to double with ordinary creative refresh" }
 gmv_cap_us = { v = 40000, src = "H", lo = 10000, hi = 150000, why = "ceiling on one product's daily sales in the US; scaled by online population and price level. Without it lognormal luck produces absurd fortunes" }
+fx_loss = { v = 0, src = "K", lo = 0, hi = 0, why = "share lost turning payouts into the owner's currency; `choose` fills it from the route (fx_loss_pct)" }
 overhead_share = { v = 0.06, src = "K", lo = 0.03, hi = 0.12, why = "people and tools once spend passes 300 USD a day, as a share of ad spend" }
 
 [meta]

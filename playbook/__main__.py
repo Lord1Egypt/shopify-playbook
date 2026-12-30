@@ -36,7 +36,7 @@ def c_init(a):
     today = __import__("datetime").date.today().isoformat()
     for name, text in (("intake.toml", (ROOT / "data" / "intake.example.toml").read_text(encoding="utf-8")),
                        ("log.md", f"# Log\n\nOne line per decision, test or incident: date, what, numbers, why, next.\n\n- {today}: files created.\n"),
-                       ("costs.csv", "date,usd,what\n"),
+                       ("costs.csv", "date,usd,what\n"), ("other_ads.csv", "date,usd,product,platform\n"),
                        ("products.toml", "# One table per live product, read by `ops live`. Fields: docs/runbooks.md rb.secrets\n")):
         f = STATE / name
         if f.exists():
@@ -119,15 +119,32 @@ def c_unit(a):
                             "delivered": round(c.unit.contribution / max(c.unit.delivered, 1e-9), 2),
                             "use": "placed for ad platforms, confirmed for state/products.toml, delivered for the monthly check"}, "breakeven_roas": round(economics.breakeven_roas(c.order), 2) if c.unit.contribution > 0 else None,
           "median_new_store_cpa": round(c.median_cpa, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
-          "product_must": choose.product_bar(c.market, c.model), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
+          "product_must": choose.product_bar(c.market, c.model, override=pairs(a.set)), "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
 
 
 def c_sim(a):
     from . import sim
     _case(a)
     pol = sim.with_policy(sim.Policy.for_capital(a.capital), max_loss=min(a.stop / a.capital, 1.0)) if a.stop else None
-    r = sim.run(a.market.upper(), a.model, a.capital, policy=pol, override=pairs(a.set) or None, runs=a.runs, days=a.days)
+    r = sim.run(a.market.upper(), a.model, a.capital, policy=pol, override=pairs(a.set) or None, runs=a.runs, days=a.days, seed=a.seed)
     show({k: round(v, 3) if isinstance(v, float) else v for k, v in r.summary().items()})
+
+
+def c_bets(a):
+    from . import scenario, studies
+    legs = []
+    for b in a.bet:
+        market, _, model = b.partition(":")
+        try:
+            scenario.build(market.upper(), model)
+        except (KeyError, scenario.NotApplicable) as exc:
+            raise SystemExit(f"{b}: {exc}") from None
+        legs.append((market.upper(), model))
+    r = studies.pmap(studies._portfolio, [("bets", legs, a.capital, (s,)) for s in range(5)])
+    mids = [x["profit_p50"] for x in r]
+    show({"stores": len(legs), "money_each": round(a.capital / len(legs), 2), "p_loss": round(sum(x["p_loss"] for x in r) / 5, 3), "profit_mean": round(sum(x["profit_mean"] for x in r) / 5),
+          "median_result": round(sorted(mids)[2]), "median_result_by_seed": [round(x) for x in mids], "worst_5_percent": round(sum(x["profit_p5"] for x in r) / 5),
+          "note": "Stops at 35% of each store's money. If the seeds disagree about the sign of the median, the simulation cannot tell these plans apart."})
 
 
 def c_landed(a):
@@ -147,9 +164,33 @@ def c_abtest(a):
     show({"per_arm": n, "total": 2 * n, "days": round(2 * n / a.per_day, 1) if a.per_day else None})
 
 
+def c_cash(a):
+    from . import cash
+    try:
+        show(cash.compare(tomllib.loads(Path(a.file).read_text(encoding="utf-8"))))
+    except ValueError as exc:
+        raise SystemExit(f"{a.file}: {exc}. Example: data/cash.example.toml") from None
+
+
+def c_legal(a):
+    """Duties before the first order, each with the facts behind it."""
+    from . import facts
+    lists = tomllib.loads((ROOT / "data" / "legal.toml").read_text(encoding="utf-8"))["legal"]
+    cc = a.country.upper()
+    if cc not in lists:
+        raise SystemExit(f"no list for {cc}. Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
+    reg = facts.load().facts
+    for i, d in enumerate(lists[cc], 1):
+        print(f"{i}. {d['duty']}\n   who: {d['who']}\n   when: {d['when']}" + (f"\n   fine: {d['fine']}" if d.get("fine") else ""))
+        for f in d["facts"]:
+            r = reg[f]
+            print(f"   - {f} = {r['value']} {r.get('unit', '')} ({r['confidence']}, read {r['accessed']})")
+    print("\n[L] = know-how without a source. This is a work list, not legal advice.")
+
+
 def c_choose(a):
     from . import choose
-    show(choose.choose(choose.load_intake(a.intake), a.top))
+    show(choose.choose(choose.load_intake(a.intake), a.top, not a.table))
 
 
 def c_product(a):
@@ -159,7 +200,7 @@ def c_product(a):
 
 def c_etsy(a):
     from . import listings
-    show(listings.first_test(a.price, a.cost, a.home, a.money, a.cvr))
+    show(listings.first_test(a.price, a.cost, a.home, a.money, a.cvr, a.vat))
 
 
 def c_organic(a):
@@ -175,7 +216,8 @@ def c_stock(a):
 
 def c_buy(a):
     from . import buy
-    show(buy.deal(a.price, a.monthly_profit, yearly_change=a.trend, haircut=a.haircut, stock_to_buy=a.stock, one_off=a.one_off, owner_hours_month=a.hours, hour_value=a.hour_value))
+    show(buy.deal(a.price, a.monthly_profit, yearly_change=a.trend, haircut=a.haircut, stock_to_buy=a.stock, one_off=a.one_off, owner_hours_month=a.hours, hour_value=a.hour_value,
+                  months=a.months, resale_multiple_monthly=a.resale, stock_resale=a.stock_resale))
 
 
 def c_calibrate(a):
@@ -200,6 +242,25 @@ def _guard():
     return Guard(STATE / "ops")
 
 
+def _money_rows(name: str) -> list[tuple]:
+    """state/<name> with date,usd and maybe product: (day, product, USD). Stops with one clear line on anything unclear."""
+    import csv
+    import datetime as dt
+    path, out = STATE / name, []
+    if not path.exists():
+        return out
+    with open(path, encoding="utf-8-sig") as fh:
+        rows = csv.DictReader(fh)
+        if not {"date", "usd"} <= set(rows.fieldnames or []):
+            raise SystemExit(f"state/{name} needs the columns date,usd: amounts in US dollars, converted before you write them")
+        for n, r in enumerate(rows, 2):
+            try:
+                out.append((dt.date.fromisoformat(r["date"].strip()), (r.get("product") or "").strip(), float(r["usd"])))
+            except (ValueError, AttributeError):
+                raise SystemExit(f"state/{name} line {n}: date as 2026-12-30, usd as 1234.50 without a thousands comma or a currency sign") from None
+    return out
+
+
 def _live(mode: str):
     """read: print what the platforms say. dry: decide, touch nothing. write: act inside data/ops/policy.toml."""
     import os
@@ -218,29 +279,29 @@ def _live(mode: str):
     e = os.environ
     conf = tomllib.loads((STATE / "products.toml").read_text(encoding="utf-8"))
     done = STATE / "processed.txt"
-    costs = []
-    if (STATE / "costs.csv").exists():      # date,usd,what: stock, samples, apps, wages, refused parcels
-        import csv
-        import datetime as dt
-        with open(STATE / "costs.csv", encoding="utf-8") as fh:
-            costs = [(dt.date.fromisoformat(r["date"]), float(r["usd"])) for r in csv.DictReader(fh)]
+    costs = [(d, x) for d, _, x in _money_rows("costs.csv")]
+    if e.get("OTHER_ADS") not in ("none", "csv"):
+        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform, OTHER_ADS=csv if TikTok, Google or Snapchat also spend (daily rows in state/other_ads.csv: date,usd,product,platform). "
+                         "Without it their orders would be credited to Meta and budgets raised on false numbers")
+    other = _money_rows("other_ads.csv") if e["OTHER_ADS"] == "csv" else None
     world = LiveWorld(Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"]), Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]),
                       conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
-                      float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"))
+                      float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"), other)
     if mode == "read":
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
     prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
     if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
         raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
     rep = loop.run(world, _guard(), prices, dry_run=mode != "write")
-    print(loop.owner_text(rep, e.get("OWNER_LANG", "ar"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
+    cur, _, rate = e.get("OWNER_CURRENCY", "").partition(":")
+    print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}, (cur, float(rate)) if rate else None), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
     return 0
 
 
 def c_ops(a):
     if a.what == "rehearse":
         from .ops import fake
-        r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all)
+        r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all, lang=a.lang)
         for d in r.pop("days"):
             if d["trips"] or d["asks"] or d["done"] or d["refused"]:
                 print(f"--- day {d['day']}, daily budget {d['budget']:.2f} USD\n{d['text']}" + "".join(f"\n(refused) {x}" for x in d["refused"]))
@@ -270,7 +331,11 @@ def c_ops(a):
     if a.what == "mandate":
         if not sys.stdin.isatty():
             raise SystemExit("mandate is typed by the owner at a terminal, never by an agent")
-        kind, per_day, total, days = a.arg.split(",")
+        try:
+            kind, per_day, total, days = a.arg.split(",")
+            float(per_day), float(total), int(days)
+        except (AttributeError, ValueError):
+            raise SystemExit("ops mandate <kind>,<USD a day>,<USD in total>,<days>, for example raise_budget,10,100,7") from None
         print(f"The agent may do {kind} without asking for {days} days: up to {per_day} USD " + ("of extra daily budget each day" if kind in ("raise_budget", "activate_ad") else "a day")
               + f", and {total} USD of real money in total." + (" After that the last budget keeps running until it is lowered." if kind in ("raise_budget", "activate_ad") else ""))
         if input("Type YES to sign: ") != "YES":
@@ -328,6 +393,7 @@ def main(argv=None) -> int:
     q.add_argument("--runs", type=int, default=2000)
     q.add_argument("--stop", type=float, help="stop after losing this many USD; default 35%% of capital")
     q.add_argument("--days", type=int, default=365)
+    q.add_argument("--seed", type=int, default=7)
     add("landed", c_landed, "compare supply routes from a TOML file of [[route]] tables, fields in playbook/landed.py").add_argument("file")
     q = add("adtest", c_adtest, "keep, kill or scale one product")
     for n, t in (("spend", float), ("orders", int), ("breakeven", float), ("median", float)):
@@ -336,14 +402,19 @@ def main(argv=None) -> int:
     q.add_argument("base", type=float)
     q.add_argument("lift", type=float, help="relative: 0.2 = +20%%")
     q.add_argument("--per-day", type=float)
+    add("cash", c_cash, "bank balance day by day of a running store, format in data/cash.example.toml").add_argument("file")
+    q = add("legal", c_legal, "duties before the first order in a country, with sources")
+    q.add_argument("country")
     q = add("choose", c_choose, "owner intake file -> ranked paths or 'do not start'")
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)
+    q.add_argument("--table", action="store_true", help="fast: use the table in results/ instead of simulating each option at the owner's own money and stop")
     add("product", c_product, "score product candidates from a TOML file, format in data/product.example.toml").add_argument("file")
     q = add("etsy", c_etsy, "Etsy order economics and listing test")
     q.add_argument("price", type=float)
     q.add_argument("cost", type=float, help="goods plus shipping per order")
     q.add_argument("--home", default="EG")
+    q.add_argument("--vat", action="store_true", help="the shop is registered for VAT in the EU and sells to private buyers there")
     q.add_argument("--money", type=float, default=300)
     q.add_argument("--cvr", type=float)
     q = case(add("organic", c_organic, "zero ad budget: short video posts (numpy)"))
@@ -357,8 +428,12 @@ def main(argv=None) -> int:
     q = add("buy", c_buy, "price check for buying an existing store")
     q.add_argument("price", type=float)
     q.add_argument("monthly_profit", type=float)
-    for n, d in (("trend", -0.3), ("haircut", 0.2), ("stock", 0.0), ("one-off", 0.0), ("hours", 40.0), ("hour-value", 15.0)):
+    for n, d in (("trend", -0.3), ("haircut", 0.2), ("stock", 0.0), ("one-off", 0.0), ("hours", 40.0), ("hour-value", 15.0), ("resale", 0.0), ("stock-resale", 0.4)):
         q.add_argument(f"--{n}", type=float, default=d)
+    q.add_argument("--months", type=int, default=36)
+    q = add("bets", c_bets, "several stores under one owner: total loss and result (numpy)")
+    q.add_argument("capital", type=float)
+    q.add_argument("bet", nargs="+", help="MARKET:model, one per store, equal money each")
     q = case(add("calibrate", c_calibrate, "replace assumptions with the owner's Shopify and Meta exports"))
     q.add_argument("orders")
     q.add_argument("--ads")
@@ -374,6 +449,7 @@ def main(argv=None) -> int:
     q.add_argument("--seed", type=int, default=1)
     q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")
     q.add_argument("--sign-all", action="store_true", help="play an owner who approves everything")
+    q.add_argument("--lang", default="ar-EG", help="language of the owner message: ar-EG, ar, en, de, tr")
     a = p.parse_args(argv)
     return a.fn(a) or 0
 

@@ -35,7 +35,7 @@ Section 0 overrides every cell. Read `A > B` as: run A, open B only when A's ble
 | Niche design | OV + CM | CR | ME > SN | ME + SN, gifts before Eid | + CR | + pop-up shops |
 | High ticket | CM + orders by chat | hold | TX + WA | TX + WA + instalments | TX + GS + WA | + YT + showroom |
 | Consumable | OV + LO | CR samples | WA > SN | SN + WO | ME + SN + AZ + WO | + retail |
-| Local COD | OV + orders by chat | AE: WA on 1 item; SA: hold | AE, KW: WA + SN; SA only with own stock and BE over 15 | SN + ME, prepaid test beside COD | SN + ME + TT, own confirmation team | same, courier per lane |
+| Local COD | OV + orders by chat | AE: WA on 1 item; SA: hold | AE, KW: ME with the page plus WA for orders (the loop and `adtest` can judge it), SN second; SA only with own stock and BE over 15 | SN + ME, prepaid test beside COD | SN + ME + TT, own confirmation team | same, courier per lane |
 
 ### Egypt
 | Product | 0 | 100 | 500 | 2k | 10k | 100k+ |

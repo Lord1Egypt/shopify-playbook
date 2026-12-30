@@ -17,6 +17,7 @@ total_loss_limit = 300      # result since the start, costs included; reaching i
 overspend_factor = 1.75     # Meta may spend 75% over a daily budget on one day (F:meta.budget.daily.overspend.flex, secondary source);
                             # its developer page still says 25% (F:meta.budget.daily.overspend): the safer number is used
 budget_changes_per_hour = 4 # per ad set: F:meta.api.budget_changes_hour
+days_between_raises = 3     # per ad set: a raise needs new days of data before the next one
 approval_hours = 24         # an approval expires after this
 
 # level: auto = the agent does it and logs it; approve = needs a signed owner approval or an unexpired mandate; never = refused

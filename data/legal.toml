@@ -1,0 +1,318 @@
+# Before the first order, per country the store sells into. `python3 -m playbook legal DE` prints it with the facts.
+# [L] = know-how with no fact behind it: check it. Not legal advice: a local adviser signs off the texts.
+# when: before_site = before the site is public; before_order; at_threshold = only once a limit is met.
+
+[[legal.DE]]
+duty = "File the trade registration (Gewerbeanmeldung). GmbH: notary deed and commercial register entry first [L]"
+who = "GmbH and sole trader based in Germany"
+when = "same day the business starts"
+facts = ["de.trade_registration.when"]
+
+[[legal.DE]]
+duty = "Choose the VAT scheme: Kleinunternehmer or normal VAT at 19%; get a VAT ID. Above the EU-wide distance-sales limit use OSS"
+who = "all sellers based in Germany; a foreign seller holding stock in Germany registers for VAT there [L]"
+when = "before_order; OSS at_threshold (10,000 EUR/year)"
+facts = ["de.vat.small_business.prev_year", "de.vat.standard", "eu.vat.oss_threshold"]
+
+[[legal.DE]]
+duty = "Register in LUCID and sign a dual-system contract for shipping and product packaging"
+who = "everyone shipping packaged goods to German consumers; a seller outside Germany also needs an authorised representative (check the EU pause)"
+when = "before_order"
+fine = "up to 100,000 EUR (no registration), up to 200,000 EUR (no system), plus sales ban"
+facts = ["de.packaging.lucid.required", "de.packaging.system_participation", "de.packaging.authorised_rep", "eu.packaging.authorised_rep.suspension", "de.packaging.fine.no_registration", "de.packaging.fine.no_system", "de.packaging.sales_ban", "de.packaging.platform_block"]
+
+[[legal.DE]]
+duty = "Electrical goods: stiftung ear registration. Batteries, also built in: battery registration"
+who = "only sellers of electronics or batteries who count as producer; seller outside Germany needs an authorised representative"
+when = "before_order"
+fine = "up to 100,000 EUR each"
+facts = ["de.weee.registration", "de.weee.authorised_rep", "de.weee.fine", "de.battery.registration", "de.battery.resale_ban", "de.battery.authorised_rep", "de.battery.fine"]
+
+[[legal.DE]]
+duty = "GPSR: an EU responsible person for each product; name, postal and electronic address, product image, type and warnings on the listing"
+who = "all consumer goods"
+when = "before_site"
+facts = ["eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+
+[[legal.DE]]
+duty = "Impressum: name, address, e-mail, VAT ID if held. GmbH adds legal form, managing directors, register court and HRB number"
+who = "all; sole trader without register entry skips the register line"
+when = "before_site"
+fine = "up to 50,000 EUR"
+facts = ["de.impressum.address", "de.impressum.email", "de.impressum.register", "de.impressum.vat_id", "de.impressum.fine"]
+
+[[legal.DE]]
+duty = "Privacy notice under GDPR"
+who = "all"
+when = "before_site"
+fine = "up to 20 million EUR or 4% of world turnover"
+facts = ["eu.gdpr.notice_in_top_band", "eu.gdpr.fine_max.fixed", "eu.gdpr.fine_max.pct"]
+
+[[legal.DE]]
+duty = "Cookie banner: no ad or analytics cookie or pixel before an opt-in; reject as easy as accept [L]"
+who = "all shops with non-essential cookies"
+when = "before_site"
+fine = "up to 300,000 EUR (TDDDG), GDPR on top"
+facts = ["de.cookies.offence", "de.cookies.fine"]
+
+[[legal.DE]]
+duty = "Withdrawal notice and model form; 14 days. If the notice is missing the right lasts up to 12 months and 14 days"
+who = "all B2C"
+when = "before_order"
+fine = "no fixed fine sourced; long return exposure"
+facts = ["eu.consumer.withdrawal_days", "de.withdrawal.not_told_start", "de.withdrawal.max_if_not_told"]
+
+[[legal.DE]]
+duty = "Withdrawal button 'Vertrag widerrufen', then 'Widerruf bestätigen', always reachable, automatic e-mail receipt"
+who = "every B2C online shop of any size; pure B2B is out"
+when = "since 2026-06-19, before_order"
+fine = "possible, amount not sourced"
+facts = ["eu.consumer.withdrawal_button", "de.withdrawal_button.start", "de.withdrawal_button.who", "de.withdrawal_button.label", "de.withdrawal_button.confirm_label", "de.withdrawal_button.availability", "de.withdrawal_button.receipt"]
+
+[[legal.DE]]
+duty = "Order button 'zahlungspflichtig bestellen'; delivery limits and payment methods shown when ordering starts"
+who = "all B2C"
+when = "before_order"
+fine = "no contract is formed: the customer owes nothing"
+facts = ["de.order_button.wording", "de.order_button.no_contract", "de.checkout.delivery_payment_info"]
+
+[[legal.DE]]
+duty = "Prices with VAT; unit price per kg, l, m or m2; crossed-out price = lowest of the last 30 days"
+who = "all; unit price only for goods sold by measure, not packs under 10 g or 10 ml"
+when = "before_site"
+fine = "not sourced; unit price errors are 23% of competition-law warnings"
+facts = ["eu.pricing.total_price", "de.unit_price.required", "de.unit_price.small_pack_exempt", "de.discount.lowest_30_days", "de.abmahnung.unit_price"]
+
+[[legal.DE]]
+duty = "Accessible shop and accessibility statement (BFSG)"
+who = "shops with 10 or more staff or over 2 million EUR turnover; smaller service providers are exempt"
+when = "at_threshold"
+fine = "up to 100,000 EUR"
+facts = ["de.bfsg.shop_in_scope", "de.bfsg.micro_exempt", "de.bfsg.micro_definition", "de.bfsg.fine"]
+
+[[legal.DE]]
+duty = "Remove the old ODR platform link; use only images you hold a licence for"
+who = "all"
+when = "before_site"
+fine = "warning letter, most often 1,001 to 2,000 EUR"
+facts = ["eu.odr.platform_closed", "de.abmahnung.images", "de.abmahnung.cost_band", "de.abmahnung.over_3000", "de.abmahnung.share", "de.abmahnung.no_cost_info_duties", "de.abmahnung.no_cost_privacy_small"]
+
+[[legal.FR]]
+duty = "German items 5, 7, 8, 9, 10 and 12 (EU rules) in French [L]; French VAT via OSS above 10,000 EUR"
+who = "all"
+when = "before_order"
+fine = "see DE; French amounts differ"
+facts = ["eu.gpsr.responsible_person", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.pricing.discount_30_days", "eu.vat.oss_threshold", "fr.vat.standard"]
+
+[[legal.FR]]
+duty = "Join an eco-organisation for each product stream (packaging at least), get the unique identifier (IDU), show it in the terms and on the site"
+who = "every producer, importer or distance seller placing goods in France"
+when = "before_order"
+fine = "up to 30,000 EUR, plus up to 20,000 EUR per day"
+facts = ["fr.epr.uin_display.fine", "fr.epr.uin_website", "fr.epr.daily_penalty"]
+
+[[legal.FR]]
+duty = "Triman logo with sorting info on household packaging"
+who = "all who place household packaging on the French market"
+when = "before_order; still required in December 2026, contested at the EU Court"
+fine = "15,000 EUR company, 3,000 EUR sole trader"
+facts = ["fr.triman.fine.company", "fr.triman.fine.person", "fr.triman.still_required", "fr.triman.eu_label_earliest"]
+
+[[legal.FR]]
+duty = "Legal notice (mentions légales) and consumer terms of sale (CGV), with a consumer mediator named"
+who = "all"
+when = "before_site"
+fine = "legal notice up to 75,000 EUR sole trader (375,000 EUR company) and 1 year prison; terms 3,000 or 15,000 EUR"
+facts = ["fr.legal_notice.fine.person", "fr.terms.fine.person"]
+
+[[legal.FR]]
+duty = "Order button 'commande avec obligation de paiement' or equally clear"
+who = "all B2C"
+when = "before_order"
+facts = ["fr.order_button.wording"]
+
+[[legal.NL]]
+duty = "German items 5, 7, 8, 9, 10 and 12 (EU rules) in Dutch [L]; Dutch VAT via OSS above 10,000 EUR"
+who = "all"
+when = "before_order"
+facts = ["eu.gpsr.responsible_person", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.vat.oss_threshold", "nl.vat.standard"]
+
+[[legal.NL]]
+duty = "Show KvK number, VAT ID (btw-id), address, e-mail and phone, best in the footer of every page"
+who = "shops registered in the Netherlands; sole trader never shows the omzetbelastingnummer"
+when = "before_site"
+fine = "not sourced"
+facts = ["nl.site.company_details", "nl.site.vat_id"]
+
+[[legal.NL]]
+duty = "No fake 'was' price: base the discount on the lowest price of the last 30 days"
+who = "all"
+when = "before any sale"
+fine = "105,500 to 163,000 EUR per shop in the 2024 cases, 621,000 EUR in total"
+facts = ["nl.discount.lowest_30_days", "nl.fake_discount.fines_total", "nl.fake_discount.fine_small_shop"]
+
+[[legal.NL]]
+duty = "Packaging: declare and pay only above the yearly weight limit; single-use plastic and deposit packaging have no limit"
+who = "producers and importers; keep a calculation that proves you are under the limit"
+when = "at_threshold (50,000 kg/year)"
+facts = ["nl.packaging.threshold", "nl.packaging.threshold.end", "nl.packaging.sup.no_threshold"]
+
+[[legal.ES]]
+duty = "German items 5, 7, 8, 9, 10 and 12 (EU rules) in Spanish [L]; Spanish VAT via OSS above 10,000 EUR"
+who = "all"
+when = "before_order"
+facts = ["eu.gpsr.responsible_person", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.vat.oss_threshold", "es.vat.standard"]
+
+[[legal.ES]]
+duty = "Register packaging in the producer register (RPP), join a collective scheme [L], put the number on invoices, report every year by 31 March"
+who = "packaging producers; a foreign seller shipping direct to consumers needs an authorised representative"
+when = "before_order"
+fine = "serious-breach band 2,001 to 100,000 EUR; whether a missing registration falls in it is not confirmed"
+facts = ["es.packaging.registration", "es.packaging.authorised_rep", "es.packaging.invoice_number", "es.packaging.annual_report", "es.packaging.platform_check", "es.packaging.fine_band"]
+
+[[legal.ES]]
+duty = "Legal notice (aviso legal) with name, address, NIF and register data under LSSI article 10 [L]"
+who = "shops established in Spain [L]"
+when = "before_site"
+fine = "not sourced"
+facts = []
+
+[[legal.IT]]
+duty = "German items 5, 7, 8, 9, 10 and 12 (EU rules) in Italian [L]; Italian VAT via OSS above 10,000 EUR"
+who = "all"
+when = "before_order"
+facts = ["eu.gpsr.responsible_person", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.vat.oss_threshold", "it.vat.standard"]
+
+[[legal.IT]]
+duty = "VAT number (partita IVA) on the home page"
+who = "every Italian VAT taxpayer with a site"
+when = "before_site"
+fine = "not sourced"
+facts = ["it.site.vat_number_home"]
+
+[[legal.IT]]
+duty = "SCIA start notice for online retail to the municipality (SUAP) [L]"
+who = "sellers based in Italy [L]"
+when = "before_order; trading may start on filing [L]"
+fine = "not sourced"
+facts = []
+
+[[legal.IT]]
+duty = "Join CONAI or run an own system; environmental label on packaging"
+who = "producers and importers of packaging"
+when = "before_order"
+fine = "15,500 to 46,500 EUR (no scheme); label fine 5,200 to 40,000 EUR per a private portal, not checked officially"
+facts = ["it.packaging.no_consortium.fine", "it.packaging.label.offence"]
+
+[[legal.GB]]
+duty = "VAT: overseas seller registers from the first sale; on consignments up to 135 GBP the seller charges VAT at checkout; marketplaces do it for their own sales"
+who = "overseas sellers; UK-based sellers only above 90,000 GBP/year"
+when = "before_order (overseas), at_threshold (UK)"
+facts = ["uk.vat.overseas_seller", "uk.vat.135_rule", "uk.vat.marketplace", "uk.vat.registration_threshold", "uk.vat.standard"]
+
+[[legal.GB]]
+duty = "Trader identity, address and contact details on the site; company number for a UK limited company [L]"
+who = "all"
+when = "before_site"
+facts = []
+
+[[legal.GB]]
+duty = "14-day cancellation notice, 14 days to return, 14 days to refund; clear pay button"
+who = "all B2C"
+when = "before_order"
+fine = "no notice: 12 months longer; wrong button: customer not bound"
+facts = ["uk.consumer.cancel_days", "uk.consumer.return_days", "uk.consumer.refund_days", "uk.consumer.cancel_extended", "uk.order_button.not_bound"]
+
+[[legal.GB]]
+duty = "First price shown includes every unavoidable charge; no fake reviews; no false countdowns"
+who = "all"
+when = "before_site"
+fine = "up to 10% of turnover or 300,000 GBP, whichever is greater"
+facts = ["uk.dmcc.drip_pricing.total", "uk.dmcc.drip_pricing.delivery", "uk.dmcc.fake_reviews", "uk.dmcc.false_urgency", "uk.dmcc.max_penalty_pct", "uk.dmcc.max_penalty_fixed", "uk.dmcc.first_fine"]
+
+[[legal.GB]]
+duty = "Cookie consent for ad pixels (statistics cookies need only an opt-out); privacy notice; complaints route with a 30-day acknowledgement"
+who = "all"
+when = "before_site"
+fine = "up to 17.5 million GBP or 4% of turnover"
+facts = ["uk.pecr.fine_level", "uk.pecr.statistics_exempt", "uk.privacy.complaints_duty"]
+
+[[legal.GB]]
+duty = "Pay the ICO data protection fee"
+who = "UK-established shops that process customer data [L: scope]"
+when = "before_order"
+fine = "400 GBP for a micro-organisation, up to 4,350 GBP"
+facts = ["uk.ico.fee_min", "uk.ico.penalty_max"]
+
+[[legal.GB]]
+duty = "CE or UKCA mark where the product law asks for one, importer name and address on the goods; Northern Ireland follows EU GPSR"
+who = "importers"
+when = "before_order"
+facts = ["uk.ce.accepted", "uk.ni.gpsr.start", "uk.ni.gpsr.reo"]
+
+[[legal.GB]]
+duty = "Subscriptions: plan for reminders, cooling-off and easy exit"
+who = "only shops that sell subscriptions"
+when = "expected spring 2027"
+facts = ["uk.dmcc.subscriptions.start"]
+
+[[legal.US]]
+duty = "Mail Order Rule: ship in the stated time, or within 30 days if none is stated; on delay get consent or refund unasked"
+who = "every seller, dropshippers included"
+when = "before_order"
+fine = "up to 53,088 USD per violation"
+facts = ["us.ftc.shipping_rule.default_days", "us.ftc.shipping_rule.delay_consent", "us.ftc.shipping_rule.refund", "us.ftc.shipping_rule.refund_days", "us.ftc.shipping_rule.dropshipper_liable", "us.ftc.shipping_rule.penalty"]
+
+[[legal.US]]
+duty = "Reviews: none fake or bought, no reward tied to a positive rating, negatives not hidden; disclose gifted products"
+who = "all"
+when = "before_site"
+fine = "up to 53,088 USD per knowing violation"
+facts = ["us.ftc.fake_reviews.penalty", "us.ftc.reviews.sentiment_incentive", "us.ftc.reviews.hide_negative", "us.ftc.reviews.knowing_only", "us.ftc.endorsement.free-product", "us.ftc.endorsement.monitor"]
+
+[[legal.US]]
+duty = "Marketing e-mail: postal address, working opt-out handled in 10 business days"
+who = "all who send marketing e-mail"
+when = "before the first campaign"
+fine = "up to 53,088 USD per e-mail"
+facts = ["us.canspam.address", "us.canspam.optout_days", "us.canspam.penalty"]
+
+[[legal.US]]
+duty = "SMS marketing only after written opt-in [L: written]; honour STOP [L]"
+who = "all who send SMS"
+when = "before the first SMS"
+fine = "500 USD per message, up to 3 times that if wilful, claimed by recipients"
+facts = ["us.tcpa.damages", "us.tcpa.willful_multiplier"]
+
+[[legal.US]]
+duty = "Accessible theme: contrast, alt text, labels, keyboard use [L: list]. An overlay widget is no shield"
+who = "all; small e-commerce is the main target"
+when = "before_site"
+fine = "private lawsuits; cost not sourced"
+facts = ["us.ada.web_lawsuits.2025", "us.ada.web_lawsuits.ecommerce_share", "us.ada.web_lawsuits.small_share", "us.ada.widgets_no_help"]
+
+[[legal.US]]
+duty = "Sales tax: register in the home or stock state [L]; elsewhere once the state limit is passed; marketplaces collect on their own sales"
+who = "own-store sellers"
+when = "at_threshold (often 100,000 USD per state; CA, TX and NY 500,000 USD)"
+facts = ["us.sales_tax.nexus_typical", "us.sales_tax.states_count", "us.sales_tax.marketplace_collects", "us.ca.nexus_threshold", "us.tx.nexus_threshold", "us.ny.nexus_revenue", "us.ny.nexus_transactions", "us.fl.nexus_threshold", "us.tx.nexus_marketplace_counts"]
+
+[[legal.US]]
+duty = "California privacy: notice and 'Do Not Sell or Share' link"
+who = "shops over 28,488,750 USD revenue, or with data of 100,000 or more Californians bought, sold or shared (ad pixels count)"
+when = "at_threshold (new amounts from 2027-01-01)"
+fine = "2,849 USD per violation, 8,547 USD if intentional"
+facts = ["us.ca.ccpa.revenue_threshold.2027", "us.ca.ccpa.records_threshold", "us.ca.ccpa.sharing_is_ads", "us.ca.ccpa.fine.2027", "us.ca.ccpa.fine_intentional.2027"]
+
+[[legal.US]]
+duty = "Marketplace identity checks (INFORM Act): the marketplace collects bank, tax and contact data within 10 days; have it ready"
+who = "marketplace sellers with 200 or more sales and 5,000 USD or more; public disclosure from 20,000 USD/year"
+when = "at_threshold"
+facts = ["us.inform.threshold_sales", "us.inform.threshold_revenue", "us.inform.collect_days", "us.inform.disclosure_threshold"]
+
+[[legal.US]]
+duty = "Subscriptions: clear terms, consent, simple cancel (ROSCA and state laws). The FTC click-to-cancel rule is vacated and being redone"
+who = "only shops that sell subscriptions"
+when = "before the first subscription"
+fine = "not sourced"
+facts = ["us.click_to_cancel.status", "us.click_to_cancel.current_rule", "us.click_to_cancel.new_rulemaking"]

@@ -7,7 +7,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from playbook import ROOT, calibrate, search, sources, stock
+from playbook import ROOT, calibrate, cash, search, sources, stock
 
 
 class Stock(unittest.TestCase):
@@ -138,10 +138,34 @@ class Calibrate(unittest.TestCase):
         self.assertGreater(many, 0.4)
 
 
+class Cash(unittest.TestCase):
+    base = {"bank": 1000, "orders_per_day": 10, "order_value": 100, "ads_per_day": 200, "start": "2027-01-01", "days": 10, "fee_pct": 0.0, "refund_share": 0.0,
+            "goods_per_order": 30, "delivery_cost": 10, "prepaid_payout_days": 3}
+
+    def test_hand_worked(self):         # out 200 + 300 + 100 a day; in 1000 a day from day 4
+        r = cash.forecast(self.base)
+        self.assertEqual([x["bank"] for x in r["rows"][:4]], [400, -200, -800, -400])
+        self.assertEqual((r["lowest_bank"], r["first_day_under_minimum"]), (-800, "2027-01-02"))
+
+    def test_hold_moves_money_and_never_loses_it(self):
+        free, hold = cash.forecast(self.base), cash.forecast({**self.base, "hold_until": "2027-01-08"})
+        self.assertEqual(hold["rows"][6]["held"], 4000)
+        self.assertEqual((hold["end_bank"], hold["still_held"]), (free["end_bank"], 0))
+        self.assertEqual(cash.forecast({**self.base, "hold_until": "2027-01-08"}, never_released=True)["still_held"], 10000)
+
+    def test_shelf_and_refusals(self):
+        d = {**self.base, "stock_units": 25, "cod_share": 1.0, "cod_refused": 0.5, "cod_payout_days": 1}
+        r = cash.forecast(d)
+        self.assertEqual([x["stock"] for x in r["rows"][:3]], [20, 15, 10])      # half of what ships comes back
+        self.assertGreater(r["orders_lost_to_empty_shelf"], 0)
+        with self.assertRaisesRegex(ValueError, "missing"):
+            cash.forecast({"bank": 1})
+
+
 class Cli(unittest.TestCase):
     def test_commands_run(self):
         runs = ("check", "find paymob --limit 2", "show etsy.listing.fee", "gaps china", "stale", "unit US china_dropship --set model.base_price=59", "adtest 60 2 14 20",
-                "abtest 0.015 0.2 --per-day 500", "etsy 40 16", "stock 1000 30 40 2 12 --offer 4", "ops rehearse --days 5", "sim US digital 1000 --runs 60")
+                "abtest 0.015 0.2 --per-day 500", "etsy 40 16", "stock 1000 30 40 2 12 --offer 4", "ops rehearse --days 5", "cash data/cash.example.toml", "legal de", "sim US digital 1000 --runs 60")
         jobs = [(r, subprocess.Popen([sys.executable, "-m", "playbook", *r.split()], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)) for r in runs]
         for r, j in jobs:
             out, err = j.communicate(timeout=120)

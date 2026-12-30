@@ -41,6 +41,10 @@ def decide(spend: float, orders: int, breakeven: float, median_cpa: float, sigma
     p = r["p_profitable"]
     r["decision"] = "kill" if p < kill_below else "scale" if p >= scale_above and orders >= 3 else "keep testing"
     r["observed_cpa"] = spend / orders if orders else None
+    if orders >= 10:        # enough orders: the price of the next one decides, not the chance of being a winner
+        ratio = r["observed_cpa"] / breakeven
+        r["decision"] = "scale" if ratio <= 0.7 else "hold" if ratio <= 0.8 else "cut budget by 30%" if ratio <= 1.3 else "kill"
+        r["share_of_breakeven"] = round(ratio, 2)
     return r
 
 

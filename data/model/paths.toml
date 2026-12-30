@@ -107,7 +107,7 @@ evidence = "simulated"
 [[path]]
 route = "sa-resident-foreigner"
 models = ["cod_dropship"]
-platforms = ["zambeel"]
+platforms = ["zambeel", "shopify"]
 evidence = "simulated"
 
 [[path]]
@@ -129,6 +129,12 @@ platforms = ["shopify", "woocommerce", "etsy", "ebay", "amazon_us"]
 evidence = "simulated"
 
 [[path]]
+route = "other-local-cash"
+models = ["cod_stock", "cod_dropship", "marketplace_stock", "private_label"]
+platforms = ["shopify", "woocommerce"]
+evidence = "simulated"
+
+[[path]]
 route = "other-us-llc"
 models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
 platforms = ["shopify", "woocommerce"]
@@ -137,7 +143,7 @@ evidence = "simulated"
 [[path]]
 route = "other-gulf-cod-platform"
 models = ["cod_dropship"]
-platforms = ["zambeel"]
+platforms = ["zambeel", "shopify"]
 evidence = "simulated"
 
 [[path]]

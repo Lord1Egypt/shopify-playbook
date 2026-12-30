@@ -6,8 +6,9 @@ You are a model asked to plan, start or run an online selling business for one o
 1. `python3 -m playbook check` must end with 0 errors. Python 3.11+. Only `sim`, `organic` and `study` need numpy (`python3 -m pip install numpy`).
 2. Read `docs/00-essence.md` (one page).
 3. Look for `state/intake.toml` and `state/log.md`: they hold the owner's situation and what earlier sessions did. `state/` is not in git, so keep a copy where the owner says.
-4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money they can lose completely, hours a week, languages, ad money yes or no, companies or goods they already have. One message, short.
+4. No intake: `python3 -m playbook init`, then fill `state/intake.toml`. The values in it are an example, not this owner's. Ask the owner **only** for: country of residence, money for the business and how much of it they accept to lose, hours a week, languages, ad money yes or no, companies or goods they already have. One message, short.
 5. `python3 -m playbook choose state/intake.toml`. Report the loss side first. If it says "do not start", say so.
+   A store that already sells: skip `choose`. `calibrate` its exports, `cash state/cash.toml`, `show fail:<problem>`, then `rb.go-live` step 1b.
 6. Open the matching runbook (`grep '^## rb' docs/runbooks.md`) and follow it.
 
 Talk to the owner in the language and dialect they wrote in: short messages, English technical terms, no reports unless asked. `languages` in the intake says which customer texts they can check. Work in English in the files; some older notes are in Arabic.
@@ -25,6 +26,8 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Sell goods the owner already has | `stock <units> <price> <weekly sales> <elasticity> <weeks> --offer <trader price>` | `docs/capital.md`, `templates/wholesale/` |
 | Owner with no money but a skill | `etsy`, `organic` | `docs/capital.md` plan 0, `templates/service/` |
 | Text for pages, support, policies, ads, approvals | `find <topic> --kind template` | `templates/index.toml` first, then one file |
+| Money runs short, payouts late, supplier wants cash | `cash state/cash.toml` | `data/cash.example.toml`, `rb.payout-hold` |
+| Duties before the first order | `legal DE` (DE, FR, NL, ES, IT, GB, US), `show <country>` | `data/legal.toml` |
 | Something went wrong | `find <symptom> --kind failure` | `docs/failures.md`, `data/failures.toml` |
 | Run it day by day | `ops rehearse`, `ops live read` | `docs/runbooks.md`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |

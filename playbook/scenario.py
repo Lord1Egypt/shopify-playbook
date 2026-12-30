@@ -105,7 +105,7 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         return_rate=b["return_rate"], return_cost=b["return_cost"], resale=b["resale"],
         cod_share=cod, cod_confirm=m["cod_confirm"] if cod else 1.0, cod_refuse=m["cod_refuse"] if cod else 0.0,
         cod_fee=m["cod_fee"], rto_cost=m["rto_cost"], rto_resale=b.get("rto_resale", 0.0),
-        dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"],
+        dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"], fx_pct=common["fx_loss"],
     )
     local = m["google_click"] if ch_name == "google_shopping" and "google_click" in m else m["cpm"] / ch["cpm_ref"]
     cpa = (ch["cpa_ref"] * local

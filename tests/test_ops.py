@@ -41,7 +41,24 @@ class GuardTest(unittest.TestCase):
         self.refused(self.raise_, "already ran today")
         self.t += dt.timedelta(days=1)
         self.live["read_at"] = self.t
-        self.refused(self.raise_, "needs the owner")            # yesterday's approval is used up
+        self.refused(self.raise_, "waits 3 days")               # the same seven days of data may not raise twice
+        self.t += dt.timedelta(days=2)
+        self.live["read_at"] = self.t
+        self.refused(self.raise_, "needs the owner")            # the first approval is used up
+
+    def test_a_stop_ends_every_signature_before_it(self):
+        self.refused(self.raise_, "needs the owner")
+        self.g.approve(self.raise_.id)
+        self.g.mandate("raise_budget", 10, 100, 7)
+        self.t += dt.timedelta(minutes=5)
+        self.live["read_at"] = self.t
+        self.g.stop("owner")
+        (Path(self.tmp.name) / "STOP").unlink()
+        self.refused(self.raise_, "needs the owner")
+        self.t += dt.timedelta(minutes=5)
+        self.live["read_at"] = self.t
+        self.g.approve(self.raise_.id)
+        self.g.execute(self.raise_, lambda p: None, lambda: True, self.live, dry_run=False)
 
     def test_changed_action_needs_a_new_signature(self):
         self.refused(self.raise_, "needs the owner")
@@ -251,7 +268,8 @@ class LoopTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             text = loop.owner_text(loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock), {}, dry_run=False))
         self.assertIn("by hand now", text)
-        self.assertIn("كل حاجة واقفة", text)
+        self.assertIn("أنا واقف", text)
+        self.assertIn("4 إعلان لسه شغالين", text)        # stopped is not the same as nothing is spending
 
     def test_month_cap_stops(self):
         w = fake.FakeWorld(3)
@@ -366,7 +384,7 @@ class FakeMeta(Meta):
     def adsets(self):
         return [{"id": "s1", "name": self.name, "effective_status": "ACTIVE", "daily_budget": "400"}]
 
-    def insights(self, preset="last_3d", level="adset"):
+    def insights(self, preset="last_3d", level="adset", since=None):
         return [{"adset_id": "s1", "spend": {"today": "1", "yesterday": "4", "last_7d": "20", "this_month": "25", "maximum": "60"}[preset]}]
 
 
@@ -394,7 +412,7 @@ class LiveTest(unittest.TestCase):
         s = w.read()
         self.assertEqual((s.ads[0].product, s.ads[0].active, s.spend_yesterday), ("", True, 4.0))
         self.assertIn("no known product tag", s.problems[0])
-        w.meta.insights = lambda preset="x", level="adset": [{"adset_id": "s1", "spend": "500"}]
+        w.meta.insights = lambda preset="x", level="adset", since=None: [{"adset_id": "s1", "spend": "500"}]
         paused = []
         w.pause_ad = lambda i: paused.append(i)
         w.ad_state = lambda i: (i not in paused, 4.0)
@@ -417,6 +435,31 @@ class LiveTest(unittest.TestCase):
         now = dt.datetime.now(dt.timezone.utc).date()
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", costs=[(now, 100.0)], all_orders_scope=True).read()
         self.assertAlmostEqual(s.net_result, 2.9 * 14 - 60 - 100)
+
+    def test_orders_of_another_ad_platform_are_not_credited_to_meta(self):
+        today = dt.datetime.now(dt.timezone.utc).date()
+        kw = dict(all_orders_scope=True)
+        rows = [(today - dt.timedelta(days=d), "77", 20.0) for d in (1, 2, 3)]
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=rows, **kw).read()
+        self.assertEqual((s.ads[0].orders_recent, s.spend_yesterday, s.problems), (round(2 * 20 / 80), 24.0, []))
+        self.assertAlmostEqual(s.net_result, 2.9 * 14 - 60 - 60)
+        loose = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=[(d, "", x) for d, _, x in rows], **kw).read()
+        self.assertEqual(loose.ads[0].orders_recent, s.ads[0].orders_recent)
+        late = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=[(today - dt.timedelta(days=5), "77", 9.0)], **kw).read()
+        self.assertIn("no row for yesterday", late.problems[0])
+
+    def test_a_new_break_even_does_not_rewrite_old_orders(self):
+        week = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=7)).isoformat()
+        eco = {"77": {**self.eco["77"], "breakeven_cpa": 10.0, "breakeven_from": [["2025-01-01", 14.0], [week, 10.0]]}}
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), eco, set(), "2026-01-01", all_orders_scope=True).read()
+        self.assertAlmostEqual(s.net_result, 1.9 * 10 + 14 - 60)
+
+    def test_owner_reads_their_language_and_money(self):
+        rep = loop.Report(asks=[{"kind": "raise_budget", "target": "ad:1", "cost_usd": 10.0, "reason": "x", "undo": "y", "id": "z"}])
+        self.assertIn("10.00 USD (38 SAR)", loop.owner_text(rep, "ar", currency=("SAR", 3.75)))
+        for lang in ("de", "tr", "en", "ar", "ar-EG", "ar-SA", "xx"):
+            self.assertIn("z", loop.owner_text(rep, lang))
+        self.assertEqual({frozenset(v) for v in loop.WORDS.values()}.__len__(), 1)
 
 
 if __name__ == "__main__":

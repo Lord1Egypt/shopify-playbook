@@ -36,6 +36,7 @@ class Order:
     dispute_rate: float = 0.0       # chargebacks as a share of prepaid orders, assumed lost
     dispute_fee: float = 0.0
     handling: float = 0.0           # support, confirmation calls, packaging per placed order
+    fx_pct: float = 0.0             # lost when payouts are converted to the owner's currency; supplier bills are assumed paid before converting
 
 
 @dataclass(frozen=True)
@@ -80,12 +81,13 @@ def unit(o: Order) -> Unit:
     cod_fees = cod_delivered * (o.cod_fee + o.cod_fee_pct * o.price)
     platform = delivered * (o.platform_pct * o.price + o.platform_fixed)
     fees = pay_fees + cod_fees + platform
+    upfront = shipped * landed + delivery_cost + o.handling
+    fees += o.fx_pct * max(delivered * o.price - fees - upfront, 0.0)
     losses = refused * o.rto_cost + returned * o.return_cost + disputed * (o.price + o.dispute_fee)
     net_sales = delivered * net_price - returned * net_price
     # VAT on refunded sales is reclaimed, so returns cancel net price and VAT alike.
     contribution = net_sales - goods_cost - delivery_cost - fees - losses - o.handling
 
-    upfront = shipped * landed + delivery_cost + o.handling
     inflow = delivered * o.price - fees
     later = contribution - inflow + upfront      # negative number: VAT due, refunds, losses, minus goods recovered
     assert math.isclose(inflow - upfront + later, contribution, abs_tol=1e-9)

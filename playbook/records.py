@@ -42,7 +42,7 @@ CARDS = {
     }),
     "routes": ("route", {
         "required": {"id", "residence", "title", "sells_to", "opens", "needs", "yearly_cost_usd", "setup_days", "fx_loss_pct", "closed_to", "risks", "facts", "unverified"},
-        "optional": {"notes", "upfront_cost_usd", "company_in"},
+        "optional": {"notes", "upfront_cost_usd", "company_in", "home_in"},
     }),
     "failures": ("failure", {
         "required": {"id", "area", "trigger", "signal", "threshold", "causes_next", "first_response", "recovery", "prevention", "cost_if_ignored", "stop_when", "basis", "loss_limit"},

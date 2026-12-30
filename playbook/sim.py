@@ -12,6 +12,7 @@ Two layers of uncertainty:
 from __future__ import annotations
 
 import dataclasses
+import zlib
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -95,21 +96,36 @@ class Result:
         )
 
 
-def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator, override: dict | None = None) -> list[Case]:
-    """Central case first, then cases with every uncertain parameter redrawn."""
+def _triangle(u: float, lo: float, v: float, hi: float) -> float:
+    """Inverse of the triangular distribution, so the same u gives the same quantile."""
+    c = (v - lo) / (hi - lo)
+    return lo + ((hi - lo) * (v - lo) * u) ** 0.5 if u < c else hi - ((hi - lo) * (hi - v) * (1 - u)) ** 0.5
+
+
+def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator | None, override: dict | None = None,
+               shared_seed: int | None = None) -> list[Case]:
+    """Central case first, then cases with every uncertain parameter redrawn.
+    shared_seed: draw k of a parameter is the same for every store that uses the same market, channel or model table."""
     raw = {n: params.load_raw(n) for n in ("markets", "channels", "models")}
     fixed = override or {}
     ch = fixed.get("channel", raw["models"][model]["channel"])
     pools = {"market": raw["markets"][market], "model": raw["models"][model],
              "channel": raw["channels"][ch], "common": raw["channels"]["common"]}
     cases = [scenario.build(market, model, fixed)]
-    for _ in range(draws - 1):
+    owner = {"market": market, "model": model, "channel": ch, "common": ""}
+    quant: dict[str, np.ndarray] = {}
+    for d in range(draws - 1):
         ov = dict(fixed)
         for scope, pool in pools.items():
             for name, p in pool.items():
                 key = f"{scope}.{name}"
                 if key not in fixed and params.is_param(p) and p.get("lo", 0) < p.get("hi", 0):
-                    ov[key] = float(rng.triangular(p["lo"], p["v"], p["hi"]))
+                    if shared_seed is None:
+                        ov[key] = float(rng.triangular(p["lo"], p["v"], p["hi"]))
+                    else:
+                        if key not in quant:
+                            quant[key] = np.random.default_rng([shared_seed, zlib.crc32(f"{key}/{owner[scope]}".encode())]).random(draws)
+                        ov[key] = _triangle(quant[key][d], p["lo"], p["v"], p["hi"])
         cases.append(scenario.build(market, model, ov))
     return cases
 

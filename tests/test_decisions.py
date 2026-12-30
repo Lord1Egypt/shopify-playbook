@@ -1,6 +1,6 @@
 import unittest
 
-from playbook import adtest, choose, landed
+from playbook import scenario, adtest, choose, landed
 
 
 class AdTest(unittest.TestCase):
@@ -27,31 +27,60 @@ class AdTest(unittest.TestCase):
 
 
 class Choose(unittest.TestCase):
-    def setUp(self):
+    def setUp(self):         # the table is enough to test the rules; one test below runs the owner's own simulation
         self.i = choose.load_intake(choose.ROOT / "data" / "intake.example.toml")
 
     def test_company_route_needs_capital(self):
-        r = choose.choose({**self.i, "capital_usd": 500})
+        r = choose.choose({**self.i, "capital_usd": 500}, simulate=False)
         self.assertIn("opens at", r["blocked"]["eg-us-llc-wyoming"])
         self.assertTrue(all(o["route"] != "eg-us-llc-wyoming" for o in r["options"]))
 
     def test_never_recommends_what_loses(self):
         for cap in (100, 500, 1000, 5000, 50000):
             for home in ("EG", "TR", "SA", "AE", "DE"):
-                r = choose.choose({**self.i, "capital_usd": cap, "monthly_loss_limit_usd": cap * 0.3, "residence": home}, top=50)
+                r = choose.choose({**self.i, "capital_usd": cap, "monthly_loss_limit_usd": cap * 0.3, "residence": home}, top=50, simulate=False)
                 for o in r["options"]:
                     self.assertLessEqual(choose.ORDER[o["verdict"]], 2)
                     self.assertLessEqual(o["stop_this_bet_after_losing_usd"], 0.35 * cap + 0.01)
 
     def test_no_ads_leaves_listing_tests(self):
-        r = choose.choose({**self.i, "ad_money": False}, top=50)
+        r = choose.choose({**self.i, "ad_money": False}, top=50, simulate=False)
         self.assertEqual(r["options"], [])
         self.assertTrue(r["listing_tests"])
 
     def test_home_country_is_only_the_home(self):
-        r = choose.choose({**self.i, "residence": "NL", "capital_usd": 50000, "monthly_loss_limit_usd": 8000}, top=50)
+        r = choose.choose({**self.i, "residence": "NL", "capital_usd": 50000, "monthly_loss_limit_usd": 8000}, top=50, simulate=False)
         self.assertFalse({"TR", "IN", "EG"} & {o["market"] for o in r["options"]})
         self.assertLess(max(o["money_for_this_bet_usd"] for o in r["options"]), 12501)
+
+    def test_shown_figures_belong_to_the_shown_stop(self):
+        r = choose.choose({**self.i, "residence": "AE", "capital_usd": 3000, "monthly_loss_limit_usd": 500, "markets": ["AE"]}, top=2)
+        for o in r["options"]:
+            self.assertIn("simulated years at this money", o["figures_from"])
+            self.assertGreater(o["profit_p50_1y"], -1.4 * o["stop_this_bet_after_losing_usd"])
+
+    def test_missing_market_is_not_a_verdict(self):
+        with self.assertRaisesRegex(ValueError, "unknown country code"):
+            choose.choose({**self.i, "markets": ["XX"]}, simulate=False)
+
+    def test_total_loss_limit_and_currency_loss(self):
+        r = choose.choose({**self.i, "residence": "DE", "capital_usd": 300000, "monthly_loss_limit_usd": 100000, "total_loss_limit_usd": 40000}, top=50, simulate=False)
+        self.assertEqual({o["stop_this_bet_after_losing_usd"] for o in r["options"]}, {10000.0})
+        self.assertEqual(r["total_stop_usd"], 40000)
+        a, b = (scenario.build("AE", "cod_dropship", {"common.fx_loss": x}).unit.contribution for x in (0.0, 0.04))
+        self.assertGreater(a, b)
+
+    def test_a_home_without_stripe_gets_its_own_route(self):
+        for home, yes, no in (("JO", "other-local-cash", "other-supported-country-sole-trader"), ("NL", "other-supported-country-sole-trader", "other-local-cash")):
+            r = choose.choose({**self.i, "residence": home, "capital_usd": 3000, "monthly_loss_limit_usd": 900}, top=50, simulate=False)
+            got = {o["route"] for o in r["options"]} | {o["route"] for o in r["listing_tests"]}
+            self.assertNotIn(no, got)
+            if home == "NL":
+                self.assertIn(yes, got)
+
+    def test_product_bar_follows_the_owners_numbers(self):
+        cheap, dear = (choose.product_bar("KW", "cod_dropship", override={"market.local_delivery": x})["by_price"][-1]["max_goods_usd"] for x in (3.0, 9.0))
+        self.assertTrue(6.0 < cheap - dear < 8.0)         # delivery is also paid on refused parcels
 
     def test_product_bar_holds(self):
         bar = choose.product_bar("EG", "cod_stock")["by_price"]
@@ -62,7 +91,7 @@ class Choose(unittest.TestCase):
                 self.assertAlmostEqual(c.unit.contribution / c.median_cpa, 0.8, places=2)
 
     def test_goods_and_zero_capital_are_said(self):
-        r = choose.choose({**self.i, "residence": "SA", "capital_usd": 0, "ad_money": False, "goods_on_hand_usd": 80000})
+        r = choose.choose({**self.i, "residence": "SA", "capital_usd": 0, "ad_money": False, "goods_on_hand_usd": 80000}, simulate=False)
         self.assertIn("already holds goods", r["notes"][0])
 
 

@@ -335,12 +335,13 @@ closed_to = [
   "Salla and Zid stores: need Saudi papers [F:salla.kyc.saudi-accounts.sa]",
 ]
 risks = [
+  "GATE: the platform asks no registration, the country may (UAE licence [F:ae.ecom.licence.required], Saudi register or freelance document [F:sa.store.commercial_register], Kuwait registration [F:kw.digital_commerce.registration]). Before the first ad get in writing from the platform who the seller of record is.",
   "AED 20 or SAR 26 delivery and AED 5 or SAR 7.5 per return [F:zambeel.delivery-fee.ae] [F:zambeel.delivery-fee.sa] [F:zambeel.return-fee.sa].",
   "USD 1 per lead when weekly confirmation is under 50% [F:zambeel.low-confirmation.charge]: weak traffic is billed twice.",
   "The platform's waiver is not the law: a KSA store is meant to be registered [F:sa.store.commercial_register], and Kuwait will require registration [F:kw.digital_commerce.registration]. Using a Saudi friend's papers is a crime [F:sa.tasattur.penalty].",
   "The platform holds the cash for a week or more [F:zambeel.payout.weekly]: cap unpaid balance at what can be lost.",
 ]
-facts = ["zambeel.countries", "zambeel.seller.anywhere", "zambeel.shopify.app", "zambeel.gold.monthly", "payoneer.withdraw.fx", "salla.kyc.saudi-accounts.sa", "zambeel.delivery-fee.ae", "zambeel.delivery-fee.sa", "zambeel.return-fee.sa", "zambeel.low-confirmation.charge", "sa.store.commercial_register", "kw.digital_commerce.registration", "sa.tasattur.penalty", "zambeel.payout.weekly"]
+facts = ["ae.ecom.licence.required", "sa.store.commercial_register", "kw.digital_commerce.registration", "zambeel.countries", "zambeel.seller.anywhere", "zambeel.shopify.app", "zambeel.gold.monthly", "payoneer.withdraw.fx", "salla.kyc.saudi-accounts.sa", "zambeel.delivery-fee.ae", "zambeel.delivery-fee.sa", "zambeel.return-fee.sa", "zambeel.low-confirmation.charge", "sa.store.commercial_register", "kw.digital_commerce.registration", "sa.tasattur.penalty", "zambeel.payout.weekly"]
 unverified = [
   "Payout method and minimum for Egypt",
   "Who is the legal seller on the invoice, and who pays VAT",
@@ -764,6 +765,7 @@ notes = "The only Gulf residence in the registry with Shopify Payments: no 2% ou
 [[route]]
 id = "other-supported-country-sole-trader"
 residence = "other"
+home_in = ["AU", "AT", "BG", "BE", "CA", "CN", "HR", "CY", "CZ", "EE", "DK", "FI", "FR", "DE", "GI", "GR", "HK", "HU", "IE", "IT", "JP", "LV", "LI", "LT", "LU", "MT", "MX", "NL", "NZ", "NO", "PL", "PT", "RO", "SG", "SI", "ES", "SE", "CH", "GB", "US"]     # list read with F:shopify.payments.countries.count
 title = "Resident of a Stripe / Shopify Payments country: sell as a local sole trader"
 sells_to = ["home country", "EU", "US", "GB"]
 opens = [
@@ -790,6 +792,39 @@ unverified = [
   "Setup days",
 ]
 notes = "Always check this route before any company abroad. | Costs: upfront: country-specific. Yearly: country-specific. | FX: Sell in the home currency."
+
+[[route]]
+id = "other-local-cash"
+residence = "other"
+home_in = ["JO", "KW", "QA", "BH", "OM", "MA", "IN", "PK", "ID", "PH", "NG", "ZA", "MX", "BR"]
+title = "Sell at home: local wholesaler, local courier, cash or local payment"
+sells_to = ["home country"]
+opens = [
+  "Goods bought in the owner's city, sold by one page and chat, delivered by a courier who collects the cash",
+  "Shopify adds no fee on cash on delivery [F:shopify.third_party_fee.manual_payments]; a local gateway for cards where one takes small sellers",
+]
+needs = [
+  "A written price from two wholesalers and one courier: fee per area, refused parcel, days to pay the cash",
+  "The registration the country card names; where it names none, ask the tax office before the first ad",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 14
+fx_loss_pct = 0
+closed_to = [
+  "Buyers abroad, until a payment route exists",
+]
+risks = [
+  "Registration cost and tax are not in the numbers: `show <country>` says what is known and what is not.",
+  "Where the ad price is a guess (`unsourced_inputs` holds cpm), 30 USD of ads to read the real price comes before everything else.",
+]
+facts = ["shopify.third_party_fee.manual_payments"]
+unverified = [
+  "Registration cost and time",
+  "Wholesale price level",
+  "Setup days",
+]
+notes = "The first route to compare for anyone who lives where Stripe and Shopify Payments do not reach. | Costs: local registration not included. | FX: sells and buys in the home currency."
 
 [[route]]
 id = "other-us-llc"
@@ -842,9 +877,10 @@ closed_to = [
   "Building a sellable local brand (know-how)",
 ]
 risks = [
+  "GATE: the platform asks no registration, the country may. The UAE wants an e-commerce licence [F:ae.ecom.licence.required], Saudi Arabia a register entry or freelance document [F:sa.store.commercial_register], Kuwait a registration [F:kw.digital_commerce.registration], Bahrain a commercial registration [F:bh.ecom.registration], Oman a licence [F:om.ecom.licence]. Before the first ad get in writing from the platform who the seller of record is.",
   "Same as eg-gulf-cod-zambeel: platform risk, confirmation penalty [F:zambeel.low-confirmation.charge], and local registration law still exists.",
 ]
-facts = ["zambeel.seller.anywhere", "payoneer.withdraw.fx", "zambeel.low-confirmation.charge"]
+facts = ["ae.ecom.licence.required", "sa.store.commercial_register", "kw.digital_commerce.registration", "bh.ecom.registration", "om.ecom.licence", "zambeel.seller.anywhere", "payoneer.withdraw.fx", "zambeel.low-confirmation.charge"]
 unverified = [
   "Payout methods by country",
   "Setup days",

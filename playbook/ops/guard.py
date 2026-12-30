@@ -173,7 +173,7 @@ class Guard:
     def approve(self, action_id: str) -> None:
         """Run by the owner, on the owner's device or account, with the owner's key."""
         self.requested(action_id)
-        body = {"id": action_id, "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
+        body = {"id": action_id, "from": self.clock().isoformat(), "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
         (self._box("approvals") / f"{action_id}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
         self.log("approve", id=action_id, until=body["until"])
 
@@ -199,7 +199,13 @@ class Guard:
         sig = d.pop("sig", "")
         if not hmac.compare_digest(sig, self._sign(d)):
             raise Refused(f"{path.name}: signature does not match the owner key")
-        return d if dt.datetime.fromisoformat(d["until"]) > self.clock() else None
+        if dt.datetime.fromisoformat(d["until"]) <= self.clock():
+            return None
+        signed = dt.datetime.fromisoformat(d["from"])
+        return None if any(e["event"] == "stop" and when(e) >= signed for e in self.entries()) else d       # a stop ends every signature given before it
+
+    def last_raise(self, target: str) -> dt.datetime | None:
+        return max((when(e) for e in self._exposed() if e["kind"] in ("raise_budget", "activate_ad") and e["target"] == target), default=None)
 
     def _approved(self, a: Action) -> str | None:
         if self._valid(self._box("approvals") / f"{a.id}.json"):
@@ -315,6 +321,9 @@ class Guard:
                 n = sum(e["target"] == a.target and e["kind"] in ("raise_budget", "lower_budget") and when(e) > hour for e in exposed)
                 if n >= self.policy["platform"]["budget_changes_per_hour"]:
                     raise Refused("too many budget changes on this ad set in the last hour")
+                wait, last = self.policy["platform"].get("days_between_raises", 3), self.last_raise(a.target)
+                if last and self.clock() - last < dt.timedelta(days=wait) - dt.timedelta(hours=2):
+                    raise Refused(f"raised on {last.date()}: the next raise waits {wait} days, the numbers it rests on are still the old ones")
         if a.kind == "place_supplier_order":
             done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and when(e).date() == self._today())
             if done + a.cost_usd > caps["supplier_per_day"]:

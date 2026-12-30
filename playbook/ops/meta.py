@@ -63,9 +63,11 @@ class Meta:
                 return out
             params = {**params, "after": after}
 
-    def insights(self, preset: str = "last_3d", level: str = "adset") -> list[dict]:
+    def insights(self, preset: str = "last_3d", level: str = "adset", since: str | None = None) -> list[dict]:
+        """since: ISO date; replaces the preset with everything from that day to today."""
+        span = {"time_range": {"since": since, "until": time.strftime("%Y-%m-%d")}} if since else {"date_preset": preset}
         return self.call("GET", f"{self.account}/insights",
-                         {"level": level, "date_preset": preset, "fields": "adset_id,spend,impressions,clicks,actions", "limit": 500}).get("data", [])
+                         {"level": level, **span, "fields": "adset_id,spend,impressions,clicks,actions", "limit": 500}).get("data", [])
 
     def create_paused_campaign(self, name: str, objective: str = "OUTCOME_SALES") -> str:
         d = self.call("POST", f"{self.account}/campaigns", {"name": name, "objective": objective, "status": "PAUSED",

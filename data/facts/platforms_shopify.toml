@@ -1016,7 +1016,7 @@ quote = "if your business is located in one of the supported countries listed on
 accessed = 2026-12-30
 confidence = "medium"
 derived = "counted from the list on the page, 2026-12-30"
-notes = "منها أغلب الاتحاد الأوروبي وUK وUS وكندا وأستراليا والإمارات"
+notes = "AU AT BG BE CA CN HR CY CZ EE DK FI FR DE GI GR HK HU IE IT JP LV LI LT LU MT MX NL NZ NO PL PT RO SG SI ES SE CH AE GB US. منها أغلب الاتحاد الأوروبي وUK وUS وكندا وأستراليا والإمارات"
 
 [[fact]]
 id = "shopify.payments.ae.advanced_plan"

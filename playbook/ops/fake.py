@@ -103,7 +103,7 @@ class FakeWorld:
         return self.products[product_id].active
 
 
-def rehearse(days: int = 21, seed: int = 1, incidents: dict[int, str] | None = None, state=None, auto_approve: bool = False, policy: dict | None = None) -> dict:
+def rehearse(days: int = 21, seed: int = 1, incidents: dict[int, str] | None = None, state=None, auto_approve: bool = False, policy: dict | None = None, lang: str = "ar-EG") -> dict:
     """Runs the whole loop on fake data in a throwaway folder. auto_approve plays an owner who signs everything."""
     import tempfile
     from pathlib import Path
@@ -125,9 +125,11 @@ def rehearse(days: int = 21, seed: int = 1, incidents: dict[int, str] | None = N
                     g.approve(a["id"])
                 again = run(w, g, prices, dry_run=False)
                 rep.done += again.done
+                rep.approved += again.approved
                 rep.refused += again.refused
-            log.append({"day": w.day, "trips": rep.trips, "asks": rep.asks, "done": rep.done, "refused": rep.refused, "text": owner_text(rep),
+            log.append({"day": w.day, "trips": rep.trips, "asks": rep.asks, "done": rep.done + rep.approved, "refused": rep.refused, "text": owner_text(rep, lang),
                         "stopped": bool(g.stopped), "budget": sum(a.daily_budget for a in w.ads.values() if a.active)})
         made = sum(a.orders_total * w.products[a.product].breakeven_cpa for a in w.ads.values())
-        return {"days": log, "spend": round(w.spend, 2), "orders": w.orders, "result_before_fixed_costs": round(made - w.spend, 2),
+        silent = [f"day {d} {what}" for d, what in (incidents or {}).items() if d <= days and not (log[d - 1]["trips"] or log[d - 1]["done"])]
+        return {"incidents_with_nothing_to_hit": silent and f"{silent}: the ads were already off or had no orders; try another --seed", "days": log, "spend": round(w.spend, 2), "orders": w.orders, "result_before_fixed_costs": round(made - w.spend, 2),
                 "ledger_lines": len(g.entries()), "stopped": g.stopped}

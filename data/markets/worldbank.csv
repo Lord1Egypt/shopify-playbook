@@ -287,3 +287,12 @@ AE,United Arab Emirates,IT.CEL.SETS.P2,2025,214.00383395029,https://api.worldban
 EG,Egypt,IT.CEL.SETS.P2,2025,103.968180219327,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
 TR,Turkiye,IT.CEL.SETS.P2,2025,113.692052998636,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
 IQ,Iraq,IT.CEL.SETS.P2,2025,99.8826603747526,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+PK,Pakistan,NY.GDP.PCAP.PP.CD,2025,6577.42788125692,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+PK,Pakistan,SP.POP.TOTL,2025,255219554,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+PK,Pakistan,IT.NET.USER.ZS,2024,57.25275059,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+ID,Indonesia,NY.GDP.PCAP.PP.CD,2025,17659.7921291587,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+ID,Indonesia,SP.POP.TOTL,2025,285721236,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+ID,Indonesia,IT.NET.USER.ZS,2025,77.63236222,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+PH,Philippines,NY.GDP.PCAP.PP.CD,2025,12576.9866831146,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+PH,Philippines,SP.POP.TOTL,2025,116786962,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+PH,Philippines,IT.NET.USER.ZS,2024,67.26300914,https://api.worldbank.org/v2/country/PK;ID;PH/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30

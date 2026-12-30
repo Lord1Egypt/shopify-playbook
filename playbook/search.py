@@ -53,6 +53,10 @@ def find(query: str, kind: str | None = None, market: str | None = None, limit: 
 
 def get(ident: str) -> dict | None:
     ident = ident.removeprefix("F:")
+    kind, _, rest = ident.partition(":")
+    if rest:        # `find` prints kind:id
+        kind = {"fail": "failure"}.get(kind, kind)
+        return next((r for r in rows() if r["kind"] == kind and str(r.get("id")) == rest), None)
     return next((r for r in rows() if r.get("id") == ident), None)
 
 

@@ -10,7 +10,7 @@ channel = "meta"
 supply = "china"
 goods_mode = "abs"
 stock = false
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","BH","OM","BR","MX","NG","ZA","PH"]
 base_price = { v = 39, src = "K", lo = 29, hi = 59, why = "usual impulse price band" }
 goods = { v = 8, src = "K", lo = 5, hi = 13, why = "supplier price; CJ blog ranges top out at 3 to 15, F:cj.cogs.posture-corrector.high" }
 return_rate = { v = 0.08, src = "K", lo = 0.04, hi = 0.15, why = "refunds for late, damaged or not-as-described, usually without return" }
@@ -29,7 +29,7 @@ channel = "meta"
 supply = "domestic"
 goods_mode = "share"
 stock = false
-markets = ["EG","SA","AE","KW","QA","MA","IN"]
+markets = ["EG","SA","AE","KW","QA","MA","IN","BH","OM","JO","PK","MX","ID","PH","NG"]
 base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
 goods_share = { v = 0.42, src = "K", lo = 0.3, hi = 0.55, why = "platform price to the seller as a share of the selling price" }
 force_cod = true
@@ -50,7 +50,7 @@ channel = "meta"
 supply = "domestic"
 goods_mode = "share"
 stock = true
-markets = ["EG","SA","AE","KW","QA","MA","IN","TR"]
+markets = ["EG","SA","AE","KW","QA","MA","IN","TR","BH","OM","JO","PK","ID","PH","NG"]
 base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
 goods_share = { v = 0.27, src = "K", lo = 0.18, hi = 0.4, why = "wholesale or light import as a share of price" }
 moq = { v = 50, src = "K", lo = 20, hi = 200, why = "wholesale lot after the test" }
@@ -114,7 +114,7 @@ channel = "meta"
 supply = "stock"
 goods_mode = "abs"
 stock = true
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR","MX","BR","ZA"]
 base_price = { v = 49, src = "K", lo = 35, hi = 80, why = "branded version of an impulse product" }
 goods = { v = 6, src = "K", lo = 2.5, hi = 12, why = "factory price with packaging; plain items list at 1.2 to 6.2, F:price.yoga-mat-tpe.made-in-china.moq100, F:price.water-bottle-steel-logo.made-in-china.moq500" }
 freight = { v = 2.0, src = "K", lo = 1, hi = 4, why = "0.35 kg by sea or air; air quote 7.5 USD/kg, F:cj.stocking.us.air.per-kg" }
@@ -140,7 +140,7 @@ channel = "marketplace_ads"
 supply = "stock"
 goods_mode = "abs"
 stock = true
-markets = ["US","GB","DE","FR","IT","ES","SA","AE","EG","TR"]
+markets = ["US","GB","DE","FR","IT","ES","SA","AE","EG","TR","MX","BR","ZA"]
 base_price = { v = 32, src = "K", lo = 22, hi = 50, why = "usual private label band" }
 goods = { v = 6, src = "K", lo = 3.5, hi = 10, why = "factory price" }
 freight = { v = 1.5, src = "K", lo = 0.8, hi = 3, why = "sea freight share" }
@@ -189,7 +189,7 @@ channel = "meta"
 supply = "none"
 goods_mode = "abs"
 stock = false
-markets = ["US","GB","DE","FR","CA","AU","SA","AE","EG"]
+markets = ["US","GB","DE","FR","CA","AU","SA","AE","EG","BR","MX","ZA"]
 base_price = { v = 29, src = "K", lo = 9, hi = 79, why = "template, course, tool" }
 goods = { v = 0, src = "K", lo = 0, hi = 0.5, why = "nothing to ship" }
 return_rate = { v = 0.06, src = "K", lo = 0.02, hi = 0.15, why = "refund requests" }

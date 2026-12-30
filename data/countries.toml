@@ -1,6 +1,6 @@
 # Country cards: where to SELL INTO. Where the seller lives and gets paid is data/routes.toml.
 # [F:id] = sourced fact. (know-how) = author model knowledge, check before money depends on it. (model) = playbook/scenario.py output, an estimate.
-# first_test names the model to try first and why. `python3 -m playbook show <country>` computes its numbers live. BH, OM, JO and BR have no market model yet: their numbers are proxies.
+# first_test names the model to try first and why. `python3 -m playbook show <country>` computes its numbers live.
 # Rule behind every test: spend in steps of the break-even CPA. Stop when the chance that the product is profitable falls below 10%, scale when it passes 60%.
 # Plan cash for 5 or more product tests before the first winner. Orders = orders PLACED: the break-even CPA already includes the assumed
 # confirmation, refusal and return rates of the market. In COD markets, replace those rates with measured ones after 30 parcels and recompute the stop numbers.
@@ -288,7 +288,7 @@ channels = [
   "Influencers need a permit [F:ae.ads.permit.scope]",
 ]
 season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start], 2026 spend +24% [F:ae.season.ramadan_growth.2026]; 11.11; White Friday (12 days on Amazon in 2026) [F:season.white_friday.amazon_ae.2026]; National Day Dec 2 (know-how)."
-first_test = { model = "cod_dropship", why = "No stock, no company, local delivery in 1-2 days: the cheapest honest Gulf test for a seller living elsewhere.", alternative = { model = "cod_stock", why = "" } }
+first_test = { model = "cod_dropship", why = "No stock and local delivery in 1-2 days: the cheapest Gulf test for a seller living elsewhere, once the platform has said in writing who the licensed seller of record is (gate on the route card).", alternative = { model = "cod_stock", why = "" } }
 blockers = [
   "Selling from the mainland needs an e-commerce licence [F:ae.ecom.licence.required].",
   "English and Arabic creatives need separate ad sets (know-how).",
@@ -338,46 +338,6 @@ blockers = [
 ]
 facts = ["qa.vat.status", "qa.online.cancel_days", "qa.online.late_delivery_days", "qa.import.duty_rate", "zambeel.countries", "meta.cpm.ecom.qa.2026", "season.ramadan.2027.start", "season.eid_adha.2027"]
 unverified = ["Zambeel fee for Qatar", "Official page for the QAR 1,000 limit"]
-
-[[country]]
-id = "BH"
-name = "Bahrain"
-role = "sell_into"
-payments = "BenefitPay, cards, COD (know-how)."
-tax = "VAT 10% [F:bh.vat.rate]."
-consumer_law = "15 days to return or replace a defective or non-conforming item from a licensed Bahraini store [F:bh.return.defect_days]. No change-of-mind period found."
-import = "Below BHD 100: free; at or above it duty plus VAT [F:bh.import.deminimis]."
-delivery = "Zambeel serves Bahrain [F:zambeel.countries]; price not in the registry."
-channels = [
-  "Meta and Instagram, added to a Gulf campaign, not alone (know-how)",
-]
-season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; National Day Dec 16 (know-how)."
-first_test = { model = "cod_dropship", price_usd = 36, breakeven_cpa_usd = 7.0, median_new_store_cpa_usd = 18.0, share_of_stores_beating_breakeven_pct = 14, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 56, total_budget_usd = 81, stop_at_3x = "after $21 ads: stop if orders < 2", stop_at_5x = "after $35 ads: stop if orders < 4", decide_at_8x = "after $56 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate with KW parameters standing in for Bahrain; no local CPM or fee data", why = "Extension market: add it to a passing Gulf campaign." }
-blockers = [
-  "Too small to test alone.",
-]
-facts = ["bh.vat.rate", "bh.return.defect_days", "bh.import.deminimis", "zambeel.countries", "season.ramadan.2027.start"]
-unverified = ["Meta CPM in Bahrain", "Zambeel fee", "Change-of-mind right"]
-
-[[country]]
-id = "OM"
-name = "Oman"
-role = "sell_into"
-payments = "Cards, bank apps, COD (know-how)."
-tax = "VAT 5% [F:om.vat.rate]."
-consumer_law = "Suppliers must take back faulty goods; number of days not confirmed."
-import = "Personal parcel up to OMR 100 can enter duty-free [F:om.import.deminimis]."
-delivery = "Zambeel serves Oman [F:zambeel.countries]; price not in the registry."
-channels = [
-  "Meta and Instagram, added to a Gulf campaign (know-how)",
-]
-season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; Eid al-Adha May 16-17 [F:season.eid_adha.2027]; National Day in November (know-how)."
-first_test = { model = "cod_dropship", price_usd = 36, breakeven_cpa_usd = 7.0, median_new_store_cpa_usd = 18.0, share_of_stores_beating_breakeven_pct = 14, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 56, total_budget_usd = 81, stop_at_3x = "after $21 ads: stop if orders < 2", stop_at_5x = "after $35 ads: stop if orders < 4", decide_at_8x = "after $56 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate with KW parameters standing in for Oman; no local CPM or fee data", why = "Extension market: add it to a passing Gulf campaign." }
-blockers = [
-  "Lower income and wider geography than the other Gulf states (know-how): watch refusals per region.",
-]
-facts = ["om.vat.rate", "om.import.deminimis", "zambeel.countries", "season.ramadan.2027.start", "season.eid_adha.2027"]
-unverified = ["Meta CPM in Oman", "Return days", "Zambeel fee"]
 
 [[country]]
 id = "EG"
@@ -454,26 +414,6 @@ facts = ["ma.vat.import_rate", "ma.return.days", "ma.refund.days", "ma.import.de
 unverified = ["Meta CPM", "COD refusal rate", "Current Finance Law import rules", "Domestic VAT threshold"]
 
 [[country]]
-id = "JO"
-name = "Jordan"
-role = "sell_into"
-payments = "COD, CliQ transfers, cards (know-how)."
-tax = "Parcel sales tax 16% up to JOD 200 [F:jo.import.parcel_tax]. General sales tax for a local seller not checked."
-consumer_law = "Suppliers must accept returns of faulty goods; no day count found."
-import = "Every postal parcel pays at least JOD 5 [F:jo.import.parcel_tax.minimum]: cheap China parcels are dead."
-delivery = "No price in the registry, and Zambeel does not list Jordan [F:zambeel.countries]."
-channels = [
-  "Meta and Instagram; no CPM found",
-]
-season = "Ramadan from about 2027-02-08; Eid al-Adha May 16-17 [F:season.eid_adha.2027] (dates as the Gulf, give or take a day)."
-first_test = { model = "none yet", ads_budget = "8 x break-even CPA of the offer", stop_at_3x = "stop if orders < 2", stop_at_5x = "stop if orders < 4", decide_at_8x = "stop if orders < 6; scale if orders >= 11", basis = "generic rule from playbook.adtest; no local parameters", why = "Do not spend on ads until a Jordan wholesaler and a COD courier have quoted in writing. Then compute break-even CPA with playbook/economics.py and apply the rule." }
-blockers = [
-  "No supply or fulfilment path in the registry.",
-]
-facts = ["jo.import.parcel_tax", "jo.import.parcel_tax.minimum", "zambeel.countries", "season.eid_adha.2027"]
-unverified = ["Meta CPM", "COD courier price", "Return days", "Tax registration threshold"]
-
-[[country]]
 id = "IN"
 name = "India"
 role = "sell_into"
@@ -496,24 +436,216 @@ facts = ["cod.share.meesho.in", "in.import.personal.duty_total", "in.import.pers
 unverified = ["GST registration rule for a foreign seller", "Legal return days"]
 
 [[country]]
+id = "BH"
+name = "Bahrain"
+role = "sell_into"
+payments = "BenefitPay, cards, COD (know-how)."
+tax = "VAT 10% [F:bh.vat.rate]; resident business registers above BHD 37,500 a year [F:bh.vat.threshold], a non-resident usually from the first sale [F:bh.vat.nonresident]."
+consumer_law = "15 days for a defective or wrong item [F:bh.return.defect_days]. Return, exchange, usage and privacy policies must be on every store [F:bh.estore.policies]. No change-of-mind period found."
+import = "Below BHD 100 free; at or above it duty plus VAT [F:bh.import.deminimis]."
+delivery = "Zambeel serves Bahrain [F:zambeel.countries]. UBEX card of 2020: BHD 1.3 a parcel, 1.2 back, no COD fee [F:bh.courier.ubex.5kg] [F:bh.courier.ubex.return] [F:bh.courier.ubex.cod_fee]: ask for the 2027 card."
+channels = [
+  "Meta and Instagram, added to a Gulf campaign, not alone (know-how); no CPM found",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; National Day Dec 16 (know-how)."
+first_test = { model = "cod_dropship", why = "Extension market: add it to a Gulf campaign that already pays." }
+blockers = [
+  "An online seller needs a commercial registration [F:bh.ecom.registration]; a company may be 100% foreign-owned [F:bh.ecom.foreign_ownership].",
+  "Too small to test alone.",
+]
+facts = ["bh.vat.rate", "bh.vat.threshold", "bh.vat.nonresident", "bh.return.defect_days", "bh.estore.policies", "bh.import.deminimis", "zambeel.countries", "bh.courier.ubex.5kg", "bh.courier.ubex.return", "bh.courier.ubex.cod_fee", "season.ramadan.2027.start", "bh.ecom.registration", "bh.ecom.foreign_ownership"]
+unverified = ["Meta CPM in Bahrain", "Zambeel fee", "COD share", "Card gateway for small sellers"]
+
+[[country]]
+id = "OM"
+name = "Oman"
+role = "sell_into"
+payments = "Cards are about 44% of online transactions [F:om.cards.share]; COD."
+tax = "VAT 5% [F:om.vat.rate]; registration above OMR 38,500 a year [F:om.vat.threshold]."
+consumer_law = "15 days to ask for replacement or refund of a faulty item [F:om.return.defect_days]."
+import = "Parcels up to OMR 100 enter free for private use only [F:om.import.deminimis] [F:om.import.trader_excluded]; 5% common tariff otherwise [F:gcc.customs.common_tariff]."
+delivery = "Zambeel serves Oman [F:zambeel.countries]. COD cash comes weekly or every two weeks [F:om.cod.remit]."
+channels = [
+  "Meta and Instagram; no CPM found",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; National Day in November (know-how)."
+first_test = { model = "cod_dropship", why = "Extension market: add it to a Gulf campaign that already pays." }
+blockers = [
+  "Selling online needs an e-commerce licence, individuals included [F:om.ecom.licence].",
+]
+facts = ["om.cards.share", "om.vat.rate", "om.vat.threshold", "om.return.defect_days", "om.import.deminimis", "om.import.trader_excluded", "gcc.customs.common_tariff", "zambeel.countries", "om.cod.remit", "season.ramadan.2027.start", "om.ecom.licence"]
+unverified = ["Meta CPM in Oman", "Courier price", "COD share", "Whether a foreign seller can get the licence"]
+
+[[country]]
+id = "JO"
+name = "Jordan"
+role = "sell_into"
+payments = "COD, CliQ transfers with a fixed fee set by each bank [F:jo.cliq.merchant_fee], cards (know-how)."
+tax = "Sales tax 16% [F:jo.gst.rate]; a local business registers above JOD 30,000 a year [F:jo.gst.threshold]."
+consumer_law = "Supplier takes back and refunds faulty goods, online included [F:jo.return.defect]; no day count."
+import = "Parcels up to JOD 200: no customs duty, 16% tax, at least JOD 5 each [F:jo.import.duty.parcel] [F:jo.import.parcel_tax] [F:jo.import.parcel_tax.minimum], and the buyer gives a national number [F:jo.import.parcel_id]. Cheap China parcels are dead."
+delivery = "Wakilni: JOD 2 in Amman, 3 outside, second try and return free, cash weekly [F:jo.courier.wakilni.amman] [F:jo.courier.wakilni.outside_amman] [F:jo.courier.wakilni.failed] [F:jo.courier.wakilni.remit]."
+channels = [
+  "Meta and Instagram; no CPM found: read the forecast in the ad account first",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; Eid al-Adha May 16-17 [F:season.eid_adha.2027]."
+first_test = { model = "cod_stock", why = "Buy 5 to 20 pieces from an Amman wholesaler, sell by chat and one page, deliver with a courier. The model has a guessed ad price here: it ranks nothing until you replace it.", alternative = { model = "cod_dropship", why = "Only with a wholesaler who ships per order; no platform covers Jordan in the registry." } }
+blockers = [
+  "A draft bylaw would license online stores [F:jo.ecom.bylaw.draft]: check its state before opening.",
+]
+facts = ["jo.cliq.merchant_fee", "jo.gst.rate", "jo.gst.threshold", "jo.return.defect", "jo.import.duty.parcel", "jo.import.parcel_tax", "jo.import.parcel_tax.minimum", "jo.import.parcel_id", "jo.courier.wakilni.amman", "jo.courier.wakilni.outside_amman", "jo.courier.wakilni.failed", "jo.courier.wakilni.remit", "season.ramadan.2027.start", "season.eid_adha.2027", "jo.ecom.bylaw.draft"]
+unverified = ["Meta CPM", "COD share", "Return days", "Card gateway fee and who may open it"]
+
+[[country]]
 id = "BR"
 name = "Brazil"
 role = "sell_into"
-payments = "Pix and cards in instalments; boleto shrinking (know-how). Needs a Brazil-capable gateway (know-how)."
-tax = "Imported parcels: state ICMS 17-20% [F:br.icms.parcel] plus, from 2027, the federal CBS at full rate [F:br.cbs.parcel.2027], first estimated at 8.8% [F:br.cbs.estimate]."
-consumer_law = "7 days from receipt to withdraw, return at the store's cost [F:br.return.days]."
-import = "Law 15.502/2026 lets the minister cut import tax to 0% up to USD 50 and to 30% up to USD 3,000 [F:br.import.law15502]; before it was 20% and 60% [F:br.import.old_rates]. The rate in force above USD 50 is not confirmed: price on 60%."
-delivery = "No parcel or domestic rate in the registry."
+payments = "Pix is 49% of orders in small stores [F:br.pix.share.nuvemshop]; cards in instalments (know-how). Asaas: BRL 1.99 a Pix, 2.99% + 0.49 a card [F:br.gateway.asaas.pix] [F:br.gateway.asaas.card] [F:br.gateway.asaas.card.fixed]."
+tax = "Micro-entrepreneur regime up to BRL 81,000 a year [F:br.mei.limit]. Imported parcels: state ICMS 17-20% [F:br.icms.parcel] and from 2027 the CBS [F:br.cbs.parcel.2027], first estimated at 8.8% [F:br.cbs.estimate]."
+consumer_law = "7 days from receipt to withdraw, return at the store's cost [F:br.return.days]. The page must show legal name, CPF or CNPJ and address [F:br.store.seller_details]."
+import = "USD 50.01 to 3,000: 60% less USD 30 [F:br.import.rate.50_3000] [F:br.import.deduction.50_3000]. 0% up to USD 50 only for stores certified in Remessa Conforme [F:br.import.zero.condition]: a small store prices on 60%."
+delivery = "No domestic parcel tariff in the registry."
 channels = [
-  "Meta: CPM 2.63 for ecommerce [F:meta.cpm.ecom.br.2026], 3.46 all industries [F:meta.cpm.allindustries.br.2026]",
-  "Mercado Livre and Shopee: local entity or cross-border programme (know-how)",
+  "Meta: CPM 2.63 for ecommerce [F:meta.cpm.ecom.br.2026]",
+  "Shopee: 20% + BRL 4.50 under BRL 80 [F:br.shopee.commission.under80] [F:br.shopee.fixed.under80]; Mercado Livre 11 to 18% [F:br.mercadolivre.commission.classico] [F:br.mercadolivre.commission.premium]",
 ]
-season = "2027 (dates know-how): Mother's Day May 9; Valentine's (Dia dos Namorados) Jun 12; Father's Day Aug 8; Black Friday Nov 26. Average order BRL 536.6 [F:br.ecom.aov.2025]."
-first_test = { model = "none yet", ads_budget = "8 x break-even CPA of the offer", stop_at_3x = "stop if orders < 2", stop_at_5x = "stop if orders < 4", decide_at_8x = "stop if orders < 6; scale if orders >= 11", basis = "generic rule from playbook.adtest; no local parameters", why = "Cheapest valid test is digital goods in Portuguese through a merchant of record with Pix. Physical goods: only after a parcel line quote with tax prepaid. Compute break-even CPA, then apply the rule." }
+season = "2027 (know-how): Mother's Day May 9; Dia dos Namorados Jun 12; Father's Day Aug 8; Black Friday Nov 26. Average order BRL 536.6 [F:br.ecom.aov.2025]."
+first_test = { model = "digital", why = "Portuguese digital goods through a merchant of record that takes Pix: no parcel, no import.", alternative = { model = "private_label", why = "Only with a local company and stock." } }
 blockers = [
-  "Buyer tax ID (CPF) is needed on every parcel (know-how).",
+  "Buyer tax ID (CPF) on every parcel (know-how).",
   "Portuguese support and Pix are not optional (know-how).",
-  "The 0% window under USD 50 closes with CBS in 2027.",
+  "China parcels from a small store lose money at the default price: `unit BR china_dropship`.",
 ]
-facts = ["br.icms.parcel", "br.cbs.parcel.2027", "br.cbs.estimate", "br.return.days", "br.import.law15502", "br.import.old_rates", "meta.cpm.ecom.br.2026", "meta.cpm.allindustries.br.2026", "br.ecom.aov.2025"]
-unverified = ["Rate in force for USD 50 to 3,000", "Whether the 0% needs Remessa Conforme membership", "Final CBS rate", "Parcel line price"]
+facts = ["br.pix.share.nuvemshop", "br.gateway.asaas.pix", "br.gateway.asaas.card", "br.gateway.asaas.card.fixed", "br.mei.limit", "br.icms.parcel", "br.cbs.parcel.2027", "br.cbs.estimate", "br.return.days", "br.store.seller_details", "br.import.rate.50_3000", "br.import.deduction.50_3000", "br.import.zero.condition", "meta.cpm.ecom.br.2026", "br.shopee.commission.under80", "br.shopee.fixed.under80", "br.mercadolivre.commission.classico", "br.mercadolivre.commission.premium", "br.ecom.aov.2025"]
+unverified = ["Domestic parcel price", "Whether a foreign seller can open a gateway", "Final CBS rate", "Settlement days"]
+
+[[country]]
+id = "MX"
+name = "Mexico"
+role = "sell_into"
+payments = "Debit cards lead, 23% of buyers pay cash at shop chains [F:mx.cash_store.buyers.share], COD 14% [F:mx.cod.buyers.share]. Shopify Payments is available [F:shopify.payments.mx.supported]. Stripe: 3.6% + MXN 3 on cards, 4% on OXXO [F:mx.stripe.card] [F:mx.stripe.oxxo]."
+tax = "A marketplace withholds all of the VAT when the seller has no RFC or is paid abroad [F:mx.platform.iva.withholding], and 2.5% income tax from individuals [F:mx.platform.isr.withholding]."
+consumer_law = "5 working days to cancel a distance purchase [F:mx.return.days]; the buyer pays the way back [F:mx.return.freight]. Renewals need consent and 5 days of notice [F:mx.subscriptions.rule]."
+import = "China parcels: 33.5% [F:mx.import.global_rate.china], kept in the 2026 rules [F:mx.import.global_rate.2026]. Parcels from the US or Canada are free up to USD 50 [F:mx.import.us_ca.free_limit]."
+delivery = "Correos MXN 56, slow [F:mx.courier.correos.1kg]; Estafeta MXN 120 to 180 [F:mx.courier.estafeta.1kg]."
+channels = [
+  "Meta: CPM 3.92 [F:meta.cpm.ecom.mx.2026], low confidence",
+  "Mercado Libre 8 to 21.5% [F:mx.mercadolibre.commission.clasica] [F:mx.mercadolibre.commission.premium]",
+]
+season = "Buen Fin in November, Hot Sale around the end of May, Mother's Day May 10 (know-how)."
+first_test = { model = "marketplace_stock", why = "Demand is on Mercado Libre; small stock, listing before ads.", alternative = { model = "cod_dropship", why = "A COD platform with local stock, 70 to 85% delivered in confirmed cities [F:mx.cod.delivery_rate]." } }
+blockers = [
+  "Spanish support.",
+  "China parcels lose money at the default price: `unit MX china_dropship`.",
+]
+facts = ["mx.cash_store.buyers.share", "mx.cod.buyers.share", "shopify.payments.mx.supported", "mx.stripe.card", "mx.stripe.oxxo", "mx.platform.iva.withholding", "mx.platform.isr.withholding", "mx.return.days", "mx.return.freight", "mx.subscriptions.rule", "mx.import.global_rate.china", "mx.import.global_rate.2026", "mx.import.us_ca.free_limit", "mx.courier.correos.1kg", "mx.courier.estafeta.1kg", "meta.cpm.ecom.mx.2026", "mx.mercadolibre.commission.clasica", "mx.mercadolibre.commission.premium"]
+unverified = ["VAT registration threshold", "Dropshipping rule of Mercado Libre", "Settlement days"]
+
+[[country]]
+id = "PK"
+name = "Pakistan"
+role = "sell_into"
+payments = "About 70% prefer cash on delivery [F:pk.cod.preference]. Safepay 2.5% on cards, tax included [F:pk.gateway.safepay.fee]."
+tax = "Sales tax 18% [F:pk.vat.rate]. Every online seller registers, whatever the turnover [F:pk.tax.ecom.register]. Couriers hold 2% income tax and 2% sales tax from each COD sale [F:pk.tax.ecom.cod_withholding] [F:pk.tax.ecom.sales_tax_withholding]."
+consumer_law = "Consumer courts hear online cases [F:pk.consumer.court]; return days not found."
+import = "An AliExpress order of 36.96 USD carried 25.87 of tax [F:pk.import.aliexpress_tax.2025]: no parcels from China."
+delivery = "Pakistan Post PKR 260 up to 1 kg [F:pk.ship.pakpost.1kg]; 18 to 20% of COD parcels come back [F:pk.cod.rto]. Zambeel lists Pakistan [F:zambeel.countries]."
+channels = [
+  "Meta; no CPM found",
+  "Daraz: 6.7 to 20% plus 2.25% [F:pk.marketplace.daraz.commission] [F:pk.marketplace.daraz.payment_fee]",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start] (one day later in Pakistan is common, know-how); Eid al-Adha about May 17 [F:season.eid_adha.2027]."
+first_test = { model = "cod_stock", why = "Local wholesale goods, confirmed by phone.", alternative = { model = "cod_dropship", why = "Through a platform that holds local stock." } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.pk.supported].",
+]
+facts = ["pk.cod.preference", "pk.gateway.safepay.fee", "pk.vat.rate", "pk.tax.ecom.register", "pk.tax.ecom.cod_withholding", "pk.tax.ecom.sales_tax_withholding", "pk.consumer.court", "pk.import.aliexpress_tax.2025", "pk.ship.pakpost.1kg", "pk.cod.rto", "zambeel.countries", "pk.marketplace.daraz.commission", "pk.marketplace.daraz.payment_fee", "season.ramadan.2027.start", "season.eid_adha.2027", "shopify.payments.pk.supported"]
+unverified = ["Meta CPM", "Private courier price and COD fee", "Return days", "Who may open a gateway account"]
+
+[[country]]
+id = "ID"
+name = "Indonesia"
+role = "sell_into"
+payments = "68% of buyers use COD [F:id.cod.share.2026]; QRIS costs 0.7% [F:id.gateway.qris]."
+tax = "VAT 11% [F:id.vat.rate]. Marketplaces hold 0.5% income tax [F:id.tax.marketplace_withholding]."
+consumer_law = "Not found."
+import = "Duty-free only up to USD 3 [F:id.import.free_limit]. Goods shipped from abroad through a marketplace must cost USD 100 or more a unit [F:id.marketplace.crossborder_minimum]: cheap China dropshipping is closed."
+delivery = "JNE about IDR 15,000 a kg on a main lane, 2025 [F:id.ship.jne.sub_jkt.1kg]; COD fee 4 to 6% [F:id.cod.fee.biteship]; 8 to 9% returned at one aggregator [F:id.cod.rts.kiriminaja]."
+channels = [
+  "Shopee: 2.5 to 11.7% plus IDR 1,250 an order [F:id.marketplace.shopee.admin] [F:id.marketplace.shopee.order_fee]",
+  "TikTok Shop / Tokopedia: 2.5 to 10% plus logistics [F:id.marketplace.tiktok.commission] [F:id.marketplace.tiktok.logistics_fee]",
+  "Meta; no CPM found",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; double-digit sale days 9.9 to 12.12 (know-how)."
+first_test = { model = "cod_stock", why = "Local stock and a local partner. The good result in the model rests on a guessed ad price: measure it with 30 USD first.", alternative = { model = "cod_dropship", why = "Local supplier who ships per order." } }
+blockers = [
+  "A foreign marketplace seller files identity, home licence and product standards [F:id.marketplace.foreign_seller].",
+  "Bahasa Indonesia support.",
+]
+facts = ["id.cod.share.2026", "id.gateway.qris", "id.vat.rate", "id.tax.marketplace_withholding", "id.import.free_limit", "id.marketplace.crossborder_minimum", "id.ship.jne.sub_jkt.1kg", "id.cod.fee.biteship", "id.cod.rts.kiriminaja", "id.marketplace.shopee.admin", "id.marketplace.shopee.order_fee", "id.marketplace.tiktok.commission", "id.marketplace.tiktok.logistics_fee", "season.ramadan.2027.start", "id.marketplace.foreign_seller"]
+unverified = ["Meta CPM", "Return days", "VAT threshold", "Current courier tariff"]
+
+[[country]]
+id = "NG"
+name = "Nigeria"
+role = "sell_into"
+payments = "Bank transfer and cards; Paystack 1.5% + NGN 100, at most NGN 2,000, paid next working day [F:ng.gateway.paystack.local] [F:ng.gateway.paystack.cap] [F:ng.gateway.paystack.settlement]; transfers 1%, at most NGN 300 [F:ng.gateway.paystack.transfer]."
+tax = "VAT 7.5% [F:ng.vat.rate]; companies under NGN 100m turnover count as small [F:ng.tax.small_company]."
+consumer_law = "Refund right in set cases [F:ng.consumer.return]."
+import = "Parcels up to USD 300 free, four a year per importer [F:ng.import.free_limit] [F:ng.import.free_limit.count]: fine for buyers, not a base for a parcel business until the count is clear."
+delivery = "GIG Logistics about NGN 3,000 to 5,000 in Lagos, 6,000 to 8,000 to Abuja [F:ng.ship.gigl.lagos.1kg] [F:ng.ship.gigl.lagos_abuja.1kg]."
+channels = [
+  "Meta; no CPM found",
+  "Jumia about 12 to 20% on fashion, estimate [F:ng.marketplace.jumia.commission.fashion]",
+]
+season = "December and Black Friday (know-how); Eid al-Adha about May 16-17 [F:season.eid_adha.2027]."
+first_test = { model = "cod_stock", why = "Lagos only, prepaid by transfer at a discount, cash as the second choice.", alternative = { model = "cod_dropship", why = "" } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.ng.supported].",
+]
+facts = ["ng.gateway.paystack.local", "ng.gateway.paystack.cap", "ng.gateway.paystack.settlement", "ng.gateway.paystack.transfer", "ng.vat.rate", "ng.tax.small_company", "ng.consumer.return", "ng.import.free_limit", "ng.import.free_limit.count", "ng.ship.gigl.lagos.1kg", "ng.ship.gigl.lagos_abuja.1kg", "ng.marketplace.jumia.commission.fashion", "season.eid_adha.2027", "shopify.payments.ng.supported"]
+unverified = ["Meta CPM", "COD share and refusals", "COD fee and remittance", "Foreign sellers"]
+
+[[country]]
+id = "ZA"
+name = "South Africa"
+role = "sell_into"
+payments = "Cards first, instant EFT next [F:za.payment.card_base]. Payfast 3.2% + ZAR 2, EFT 2%, before VAT [F:za.gateway.payfast.card] [F:za.gateway.payfast.eft]."
+tax = "VAT 15% [F:za.vat.rate], compulsory above ZAR 2.3m a year [F:za.vat.threshold]."
+consumer_law = "7 working days to cancel, refund within 30 days [F:za.consumer.cooling_off] [F:za.consumer.refund]; delivery within 30 days unless agreed [F:za.consumer.delivery]."
+import = "The shortcut for parcels under ZAR 500 has ended [F:za.import.relief_ended]; clothes 45% duty [F:za.import.clothing]."
+delivery = "Courier Guy from ZAR 130 up to 2 kg [F:za.ship.courierguy.2kg]; cheap door to door ZAR 89 [F:za.ship.d2d]."
+channels = [
+  "Meta: CPM 2.99 [F:meta.cpm.ecom.za.2026], low confidence",
+  "Takealot ZAR 400 a month [F:za.marketplace.takealot.subscription]; Amazon.co.za promotion until 2027-03-31 [F:za.marketplace.amazon.promo]",
+]
+season = "Black Friday in November; summer holidays in December and January (know-how)."
+first_test = { model = "marketplace_stock", why = "Local stock on Takealot or Amazon.co.za.", alternative = { model = "private_label", why = "" } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.za.supported].",
+  "China parcels lose money at the default price: `unit ZA china_dropship`.",
+]
+facts = ["za.payment.card_base", "za.gateway.payfast.card", "za.gateway.payfast.eft", "za.vat.rate", "za.vat.threshold", "za.consumer.cooling_off", "za.consumer.refund", "za.consumer.delivery", "za.import.relief_ended", "za.import.clothing", "za.ship.courierguy.2kg", "za.ship.d2d", "meta.cpm.ecom.za.2026", "za.marketplace.takealot.subscription", "za.marketplace.amazon.promo", "shopify.payments.za.supported"]
+unverified = ["Takealot success fee", "Payout days", "COD share", "Whether a foreign company may join Takealot"]
+
+[[country]]
+id = "PH"
+name = "Philippines"
+role = "sell_into"
+payments = "Wallets and QR: GCash 2.23%, QR Ph 1.34%, cards 3.125% + PHP 13.39, before VAT [F:ph.gateway.paymongo.gcash] [F:ph.gateway.paymongo.qrph] [F:ph.gateway.paymongo.card]. COD 23% of transactions by a payment company [F:ph.cod.share.2026], more in small shops (know-how)."
+tax = "VAT 12% [F:ph.vat.rate]; marketplaces hold 0.5% [F:ph.tax.marketplace_withholding]."
+consumer_law = "Repair, replacement or refund for faulty goods [F:ph.consumer.remedies]; the law reaches foreign sellers [F:ph.consumer.foreign]; first deceptive practice PHP 20,000 to 100,000 [F:ph.consumer.fine]."
+import = "Free up to PHP 10,000 [F:ph.import.free_limit]; press says it is under review: check before every quarter."
+delivery = "J&T PHP 115 in Manila, 195 to Mindanao, 2025 [F:ph.ship.jt.manila.1kg] [F:ph.ship.jt.mindanao.1kg]; island COD returns 30 to 40% by sellers' words [F:ph.cod.rto.islands]."
+channels = [
+  "Meta: CPM 3.40 [F:meta.cpm.ecom.ph.2026] against 0.62 from another source [F:meta.cpm.all.ph.2026]: read your own forecast",
+  "Shopee transaction fee 2.24% plus commission [F:ph.marketplace.shopee.transaction_fee]",
+]
+season = "Christmas season from September; 9.9 to 12.12 sale days (know-how)."
+first_test = { model = "cod_stock", why = "Metro Manila and Luzon first; islands prepaid only.", alternative = { model = "cod_dropship", why = "" } }
+blockers = [
+  "No Shopify Payments [F:shopify.payments.ph.supported].",
+  "At local prices China parcels lose money: `unit PH china_dropship`.",
+]
+facts = ["ph.gateway.paymongo.gcash", "ph.gateway.paymongo.qrph", "ph.gateway.paymongo.card", "ph.cod.share.2026", "ph.vat.rate", "ph.tax.marketplace_withholding", "ph.consumer.remedies", "ph.consumer.foreign", "ph.consumer.fine", "ph.import.free_limit", "ph.ship.jt.manila.1kg", "ph.ship.jt.mindanao.1kg", "ph.cod.rto.islands", "meta.cpm.ecom.ph.2026", "meta.cpm.all.ph.2026", "ph.marketplace.shopee.transaction_fee", "shopify.payments.ph.supported"]
+unverified = ["Return rate measured", "Commission by category", "COD fee", "Who may open a gateway"]
