@@ -17,7 +17,8 @@ ORDER = {"start with limits": 0, "measure first": 1, "bounded test only": 2, "do
          "too little capital": 4, "no margin": 5}
 LAST = {"digital", "high_ticket"}      # ranked after the rest: their inputs are the weakest in the repo
 LANGUAGE = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "NG": "en", "ZA": "en", "PH": "en", "IN": "en", "DE": "de", "FR": "fr", "IT": "it", "ES": "es", "MX": "es", "BR": "pt",
-            "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id", "VN": "vi", "TH": "th", "MY": "ms", "CO": "es", "CL": "es", "KE": "en", "BD": "bn", "RO": "ro", "GR": "el", "PT": "pt", "BE": "nl", "SE": "sv", "CZ": "cs"}         # the rest of the markets: ar
+            "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id", "VN": "vi", "TH": "th", "MY": "ms", "CO": "es", "CL": "es", "KE": "en", "BD": "bn", "RO": "ro", "GR": "el", "PT": "pt", "BE": "nl", "SE": "sv", "CZ": "cs",
+            "AT": "de", "IE": "en", "DK": "da", "HU": "hu", "BG": "bg", "SG": "en", "PE": "es", "AR": "es", "LK": "si", "GH": "en", "NZ": "en", "JP": "ja"}         # the rest of the markets: ar
 MEASURE = {"cpm": "the price of 1,000 ad views (20 USD of ads to a page that sells nothing yet, or Meta's own estimate in the ad set)",
            "google_click": "the click price in USD (Keyword Planner, or 20 USD of clicks), as `market.google_click_usd`",
            "cod_refuse": "the share of cash parcels refused (ask the carrier for its rate in this category, in writing)",

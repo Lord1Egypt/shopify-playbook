@@ -6,7 +6,7 @@ Yorum isteği tüm alıcılara aynı metinle, teslimden 5-7 gün sonra (tactic.p
 NOT IN FACTS: Türkiye yorum yönetmeliği ve ticari ileti onayı (İYS); kullanmadan önce kontrol edin (know-how).
 -->
 ## being_prepared
-Merhaba {{customer_name}}, {{order_number}} numaralı siparişiniz hazırlanıyor ve en geç {{promised_date}} tarihinde kargoya veriliyor. Yola çıkınca takip numarasını hemen göndereceğiz. Değiştirmek istediğiniz bir şey varsa kargoya vermeden önce, bugün yazmanız yeterli.
+Merhaba {{customer_name}}, {{order_number}} numaralı siparişiniz hazırlanıyor ve en geç {{promised_date}} tarihinde kargoya veriliyor. Yola çıkınca takip numarasını hemen göndereceğiz.
 {{agent_name}}, {{store_name}}
 
 ## on_the_way
@@ -16,6 +16,11 @@ O güne kadar ulaşmazsa yazın, firmayla ben ilgileneyim.
 
 ## other_address
 Merhaba, yardımcı olmak isterim. Müşterilerimizin bilgilerini korumak için bir sipariş hakkında yalnızca siparişin verildiği adresle yazışabiliyoruz. Bize o adresten, sipariş numaranızla birlikte tekrar yazar mısınız?
+{{agent_name}}, {{store_name}}
+
+## address_missing
+Merhaba {{customer_name}}, {{order_number}} numaralı siparişinizi göndermek istiyoruz ama adres eksik. Mahalle, cadde veya sokak, bina ve daire numarası, ilçe, il ve kargo için telefon numaranızı yazar mısınız? Adres gelince paketiniz hemen yola çıkar.
+{{reply_deadline}} tarihine kadar yanıt alamazsak siparişi iptal edip tutarın tamamını iade ederiz.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping

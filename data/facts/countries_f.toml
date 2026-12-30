@@ -1,0 +1,1647 @@
+# Facts for new countries, part F: Austria, Ireland, Denmark, Hungary, Bulgaria, Singapore (read 2026-12-30)
+# Pages were read through a page reader that returns quotes; table rows are written with | between cells.
+
+[[fact]]
+id = "meta.cpm.ecom.at.2026"
+market = "AT"
+claim = "Facebook CPM for online stores in Austria"
+value = 8.63
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Austria | $8.63 | High"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12. The page description names 9.24 USD for Austria, the table 8.63: the table is used. Add the 5% location fee, meta.location.fee.at."
+
+[[fact]]
+id = "meta.cpm.ecom.ie.2026"
+market = "IE"
+claim = "Facebook CPM for online stores in Ireland"
+value = 8.26
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Ireland | $8.26 | High"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.dk.2026"
+market = "DK"
+claim = "Facebook CPM for online stores in Denmark"
+value = 8.74
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Denmark | $8.74 | High"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.hu.2026"
+market = "HU"
+claim = "Facebook CPM for online stores in Hungary"
+value = 5.24
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Hungary | $5.24 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.bg.2026"
+market = "BG"
+claim = "Facebook CPM for online stores in Bulgaria"
+value = 4.21
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Bulgaria | $4.21 | Low"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.cpm.ecom.sg.2026"
+market = "SG"
+claim = "Facebook CPM for online stores in Singapore"
+value = 7.21
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Singapore | $7.21 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Page modified 2026-10-12."
+
+[[fact]]
+id = "meta.location.fee.at"
+market = "AT"
+claim = "Fee Meta adds to ads shown in Austria"
+value = 5
+unit = "percent"
+source_url = "https://finance.yahoo.com/news/meta-charge-advertisers-fee-offset-182506077.html"
+source_type = "secondary"
+quote = "and 5% in Austria and Turkey"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Reuters text: six countries, from 1 July 2026, on picture and video ads. Google adds the same rate, google.ads.surcharge.at. Dearest ad fee in the EU: France, Italy and Spain have 3%. Put it into the break-even."
+
+[[fact]]
+id = "at.vat.standard"
+market = "AT"
+claim = "Standard VAT rate in Austria"
+value = 20
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "AT | Austria | 20"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. 10 / 13 reduced. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "dk.vat.standard"
+market = "DK"
+claim = "Standard VAT rate in Denmark"
+value = 25
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "DK | Denmark | 25"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. No reduced rate for goods. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "hu.vat.standard"
+market = "HU"
+claim = "Standard VAT rate in Hungary"
+value = 27
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "HU | Hungary | 27"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. 5 / 18 reduced. Highest rate in the EU. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "bg.vat.standard"
+market = "BG"
+claim = "Standard VAT rate in Bulgaria"
+value = 20
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "BG | Bulgaria | 20"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "Row of the page table, last checked by the EU on 2026-07-13. 9 reduced. No change for 2027-01-01 was seen on the page; the page does not list future changes."
+
+[[fact]]
+id = "fx.eurdkk.ref"
+market = "EU"
+claim = "ECB reference rate, Danish krone per euro, 29 December 2026"
+value = 7.4758
+unit = "DKK per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "official"
+quote = "DKK | Danish krone | 7.4758"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Use with fx.eurusd.ref (1.0662) to reach USD: 1 DKK = 0.14262, 1 HUF = 0.0029183, 1 SGD = 0.76904. Bulgaria uses the euro since 2026-01-01, bg.currency.euro."
+
+[[fact]]
+id = "fx.eurhuf.ref"
+market = "EU"
+claim = "ECB reference rate, Hungarian forint per euro, 29 December 2026"
+value = 365.35
+unit = "HUF per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "official"
+quote = "HUF | Hungarian forint | 365.35"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Use with fx.eurusd.ref (1.0662) to reach USD: 1 DKK = 0.14262, 1 HUF = 0.0029183, 1 SGD = 0.76904. Bulgaria uses the euro since 2026-01-01, bg.currency.euro."
+
+[[fact]]
+id = "fx.eursgd.ref"
+market = "EU"
+claim = "ECB reference rate, Singapore dollar per euro, 29 December 2026"
+value = 1.3864
+unit = "SGD per EUR"
+source_url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+source_type = "official"
+quote = "SGD | Singapore dollar | 1.3864"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "Use with fx.eurusd.ref (1.0662) to reach USD: 1 DKK = 0.14262, 1 HUF = 0.0029183, 1 SGD = 0.76904. Bulgaria uses the euro since 2026-01-01, bg.currency.euro."
+
+[[fact]]
+id = "market.cvr.at.2025.est"
+market = "AT"
+claim = "Conversion rate estimate, Austrian online market as a whole (our arithmetic, not published)"
+value = 3.25
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/at/all"
+source_type = "benchmark"
+quote = "the add-to-cart rate for the Austrian E-Commerce Market was 10.0-10.5% | the cart abandonment rate was 68.0-68.5%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "10.25% add-to-cart midpoint x (100 - 68.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.ie.2025.est"
+market = "IE"
+claim = "Conversion rate estimate, Irish online market as a whole (our arithmetic, not published)"
+value = 2.71
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/ie/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Irish E-Commerce Market was 9.5-10.0%, while the cart abandonment rate was 72.0-72.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.75% add-to-cart midpoint x (100 - 72.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.dk.2025.est"
+market = "DK"
+claim = "Conversion rate estimate, Danish online market as a whole (our arithmetic, not published)"
+value = 3.24
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/dk/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Danish E-Commerce Market was 9.5-10.0%, while the cart abandonment rate was 66.5-67.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.75% add-to-cart midpoint x (100 - 66.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.hu.2025.est"
+market = "HU"
+claim = "Conversion rate estimate, Hungarian online market as a whole (our arithmetic, not published)"
+value = 2.84
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/hu/all"
+source_type = "benchmark"
+quote = "the add-to-cart rate for the Hungarian E-Commerce Market was 11.0-11.5% | 74.5-75.0%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "11.25% add-to-cart midpoint x (100 - 74.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "market.cvr.bg.2025.est"
+market = "BG"
+claim = "Conversion rate estimate, Bulgarian online market as a whole (our arithmetic, not published)"
+value = 1.6
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/bg/all"
+source_type = "benchmark"
+quote = "the add-to-cart rate for the Bulgarian E-Commerce Market was 8.5-9.0% | while the cart abandonment rate was 81.5-82.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "8.75% add-to-cart midpoint x (100 - 81.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store. The weakest of all countries estimated here."
+
+[[fact]]
+id = "market.cvr.sg.2025.est"
+market = "SG"
+claim = "Conversion rate estimate, Singapore online market as a whole (our arithmetic, not published)"
+value = 1.64
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/sg/all"
+source_type = "benchmark"
+quote = "the add-to-cart rate for the Singapore E-Commerce Market was 9.0-9.5% | the cart abandonment rate was 82.0-82.5%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.25% add-to-cart midpoint x (100 - 82.25)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store. Tmall is the largest shop in this data, so browsing on foreign marketplaces pulls the figure down."
+
+[[fact]]
+id = "at.parcel_tax.rate"
+market = "AT"
+claim = "Austrian parcel tax on goods delivered to consumers"
+value = 2
+unit = "EUR/parcel"
+source_url = "https://www.bmf.gv.at/themen/steuern/fuer-unternehmen/paketsteuer_kurzdarstellung_und_faqs.html"
+source_type = "government"
+quote = "einer Paketsteuer in Höhe von EUR (EURO)2 je Paket"
+accessed = 2026-12-30
+confidence = "high"
+notes = "In force since 2026-10-01, on top of the EU parcel charges and also on parcels from inside Austria. May be paid per order instead. Owed only above the turnover limit, at.parcel_tax.threshold."
+
+[[fact]]
+id = "at.parcel_tax.threshold"
+market = "AT"
+claim = "Turnover from distance sales in Austria in the year before, above which the parcel tax is owed"
+value = 100000000
+unit = "EUR/year"
+source_url = "https://www.bmf.gv.at/themen/steuern/fuer-unternehmen/paketsteuer_kurzdarstellung_und_faqs.html"
+source_type = "government"
+quote = "100 Mio. (Millionen) Euro überschritten haben"
+accessed = 2026-12-30
+confidence = "high"
+derived = "100 Mio. in the quote = 100,000,000"
+notes = "Small shops pay nothing. A marketplace above the limit owes it for the sales made through it, so expect Amazon and the like to pass it on to sellers or buyers: read the fee notice of the marketplace. Seat of the seller plays no part."
+
+[[fact]]
+id = "at.delivery.post.1kg"
+market = "AT"
+claim = "Austrian Post price list for business customers, parcel inside Austria to 1 kg"
+value = 6.38
+unit = "EUR"
+source_url = "https://www.wko.at/oe/information-consulting/druck/tariffolder-geschaeftskunden.pdf"
+source_type = "official"
+quote = "Bis 1 kg Quader, kleiner/gleich L 100 × B 60 × H 60 cm 6,38"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01"
+notes = "Folder of Austrian Post on the chamber's site, valid from 2026-01-01. Free of VAT up to 10 kg (universal service). Contracts are cheaper. A newer sheet of 2026-07-01 exists, its base price could not be read."
+
+[[fact]]
+id = "at.delivery.post.2kg"
+market = "AT"
+claim = "Austrian Post price list for business customers, parcel inside Austria to 2 kg"
+value = 7.66
+unit = "EUR"
+source_url = "https://www.wko.at/oe/information-consulting/druck/tariffolder-geschaeftskunden.pdf"
+source_type = "official"
+quote = "Bis 2 kg Quader, kleiner/gleich L 100 × B 60 × H 60 cm 7,66"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01"
+notes = "As at.delivery.post.1kg. Delivery to a chosen post office or pick-up station costs the same: the sheet of 2026-07-01 lists that choice as free of extra charge."
+
+[[fact]]
+id = "at.cod.fee.post"
+market = "AT"
+claim = "Austrian Post cash on delivery fee, parcel to 10 kg"
+value = 4.5
+unit = "EUR"
+source_url = "https://assets.post.at/-/media/Dokumente/De/Produktblaetter-Folder-Infoblaetter/Folder-Paket-Tarifblatt-01072026.pdf"
+source_type = "official"
+quote = "Nachnahme/Kontoüberweisung | 4,50 | 5,40"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-01"
+notes = "Second figure: above 10 kg, with VAT. Valid from 2026-07-01."
+
+[[fact]]
+id = "at.return.fee.post"
+market = "AT"
+claim = "Austrian Post return parcel to 10 kg"
+value = 6.62
+unit = "EUR"
+source_url = "https://assets.post.at/-/media/Dokumente/De/Produktblaetter-Folder-Infoblaetter/Folder-Paket-Tarifblatt-01072026.pdf"
+source_type = "official"
+quote = "Paket Rücksendung | 6,62 | 7,94"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-01"
+notes = "Second figure: above 10 kg. Valid from 2026-07-01. On withdrawal the buyer pays the way back if you say so before the order."
+
+[[fact]]
+id = "at.payment.card.online.2025"
+market = "AT"
+claim = "Online payments of Austrian consumers made by card"
+value = 35
+unit = "percent"
+source_url = "https://www.oenb.at/dam/jcr:6258e7e4-c4ac-46f2-bc53-ef4b6a971471/report-2026-14-zahlungsmittelstudie-2025.pdf"
+source_type = "official"
+quote = "Die meistgenutzten Zahlungsmittel dafür sind Karten (35 %)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Austrian central bank, payment diary study 2025, share of online payments. All online payments, bills included, not shops alone."
+
+[[fact]]
+id = "at.payment.wallet.online.2025"
+market = "AT"
+claim = "Online payments of Austrian consumers made by wallet or internet payment method such as PayPal and Klarna"
+value = 30
+unit = "percent"
+source_url = "https://www.oenb.at/dam/jcr:6258e7e4-c4ac-46f2-bc53-ef4b6a971471/report-2026-14-zahlungsmittelstudie-2025.pdf"
+source_type = "official"
+quote = "digitale Geldbörsen (Wallets) oder Internetbezahlverfahren (30 %)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Same study. Bank transfers are about a quarter of the payments and 62% of the money. Cash on delivery is not named."
+
+[[fact]]
+id = "at.market.top10_share.2025"
+market = "AT"
+claim = "Share of the ten largest shops in Austrian online retail"
+value = 58.1
+unit = "percent"
+source_url = "https://www.wko.at/oe/news/e-commerce-studie-onlinehandel-erreicht-rekordniveau"
+source_type = "official"
+quote = "Die zehn größten Anbieter im Internethandel (B2C) vereinen 58,1% Marktanteil."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Study for the Austrian Economic Chamber, 2025: Temu is second with 5.6%, Zalando third with 5.5%; online retail 11.5 billion EUR, up 9.5%."
+
+[[fact]]
+id = "at.packaging.representative"
+market = "AT"
+claim = "Foreign distance sellers must appoint an authorised representative for packaging in Austria"
+value = "representative in Austria"
+unit = "text"
+source_url = "https://www.wko.at/oe/handel/neue-verpackungsverordnung"
+source_type = "official"
+quote = "Ausländische Versandhändler müssen ab 1. Januar 2023 einen Bevollmächtigten bestellen"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-15"
+notes = "The mandate must be certified by a notary, no small quantity limit. The EU law of December 2026 frees EU firms under one tonne a year (eu.packaging.authorised_rep.suspension); whether Austria's older national duty yields is not confirmed: ask a collection system before the first parcel. German sellers know this as the reason many shops do not ship to Austria."
+
+[[fact]]
+id = "anshey.dropship.discount"
+market = "AT"
+claim = "Discount for dropshippers at Anshey, Austria"
+value = 15
+unit = "percent"
+source_url = "https://anshey.at/dropshiping"
+source_type = "vendor"
+quote = "15 % Rabatt auf unser gesamtes Sortiment"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Goods share 0.85: too thin for paid ads. Free delivery from 49 EUR does not count for dropship orders."
+
+[[fact]]
+id = "anshey.dropship.entry"
+market = "AT"
+claim = "First order needed to open a dropship account at Anshey"
+value = 100
+unit = "EUR"
+source_url = "https://anshey.at/dropshiping"
+source_type = "vendor"
+quote = "Für die Freischaltung Ihres Dropshipping-Kontos ist eine erste Bestellung ab 100 € erforderlich."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Also a link to a shop or a social account as proof of sales activity."
+
+[[fact]]
+id = "ie.delivery.anpost.2kg"
+market = "IE"
+claim = "An Post standard parcel inside Ireland to 2 kg, public price"
+value = 9.0
+unit = "EUR"
+source_url = "https://www.anpost.com/getmedia/dd03f3ab-3027-442a-900a-86cd2f802612/10010982-Guide-Postal-Rates-A4-Feb-2026-P-CVE-02.pdf"
+source_type = "official"
+quote = "2kg: * * €9.00 €9.00 €13.00 €13.00 €12.00 €12.00"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02-03"
+notes = "Same price for 1 kg and 2 kg, Northern Ireland included (Zone 1). From 2026-02-03. Columns: standard, registered, express. 5 kg costs 11.00."
+
+[[fact]]
+id = "ie.delivery.anpost.prepaid"
+market = "IE"
+claim = "An Post prepaid packaging for small businesses, delivery anywhere in the Republic, lowest price"
+value = 6.95
+unit = "EUR"
+source_url = "https://www.anpost.com/Commerce/SME"
+source_type = "official"
+quote = "anywhere in the Republic of Ireland from €6.95"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Packaging and postage in one. The free Advantage Card gives lower label prices that the page does not list."
+
+[[fact]]
+id = "ie.payment.card_share.2025"
+market = "IE"
+claim = "Cards in Irish e-commerce payments"
+value = 54.2
+unit = "percent"
+source_url = "https://ecommercegermany.com/blog/european-ecommerce-overview-ireland/"
+source_type = "secondary"
+quote = "Credit and debit cards held a 54.2% share of Irish e-commerce payments in 2025."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Trade blog, source of the figure not named. The rest is wallets and PayPal; cash on delivery is not named."
+
+[[fact]]
+id = "ie.buyers.clothes_share.2025"
+market = "IE"
+claim = "Irish internet users who bought clothes, shoes or accessories online"
+value = 70
+unit = "percent"
+source_url = "https://www.cso.ie/en/releasesandpublications/ep/p-isshdcb/householddigitalconsumerbehaviour2025/internetpurchasesandsubscriptions"
+source_type = "government"
+quote = "clothes (includes sports clothing), shoes, or accessories (includes bags, jewellery, etc.) at 70%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Central Statistics Office, 2025; 77% the year before."
+
+[[fact]]
+id = "ie.marketing.paid_search_share"
+market = "IE"
+claim = "Share of ecommerce revenue from paid search at Irish shops"
+value = 36
+unit = "percent"
+source_url = "https://www.irishtimes.com/advertising-feature/2026/03/03/online-retailers-see-19-growth-year-on-year-says-wolfgang-digital-report/"
+source_type = "vendor"
+quote = "paid search now contributes 36 per cent of ecommerce revenue"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-03-03"
+notes = "Agency report in a paid article, its own clients. Organic brings 23%, email 6.4%. Points to Google before Meta in Ireland."
+
+[[fact]]
+id = "amazon.ie.plan.professional"
+market = "IE"
+claim = "Amazon.ie professional seller plan"
+value = 39
+unit = "EUR/month"
+source_url = "https://saltmarketing.ie/amazon-ireland-seller-fees-and-step-by-step-setup/"
+source_type = "vendor"
+quote = "€39 per month (excluding VAT), regardless of the number of items sold"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Irish agency; one European account covers the other EU stores of Amazon."
+
+[[fact]]
+id = "amazon.ie.referral.range"
+market = "IE"
+claim = "Amazon.ie referral fee, usual range over the categories"
+value = "8-15"
+unit = "percent"
+source_url = "https://saltmarketing.ie/amazon-ireland-seller-fees-and-step-by-step-setup/"
+source_type = "vendor"
+quote = "Expect to pay a fee of 8% to 15%, though it varies per category."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Read your category in the fee table of Seller Central."
+
+[[fact]]
+id = "amazon.eu.referral.home.upto20"
+market = "EU"
+claim = "Amazon referral fee on home products up to 20 EUR in all European stores since January 2026, was 15%"
+value = 8
+unit = "percent"
+source_url = "https://www.aboutamazon.eu/news/empowering-small-business/update-to-european-referral-and-fulfilment-by-amazon-fees-for-2026"
+source_type = "official"
+quote = "We will reduce referral fees for Home Products (new category) from 15% to 8% for items priced at and up to £20/€20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12-02"
+notes = "From 2026-01-05, for products at and up to 20 EUR or GBP. Above that price 15% stays. Covers amazon.ie, .de, .se, .nl, .be."
+
+[[fact]]
+id = "ie.packaging.threshold"
+market = "IE"
+claim = "Irish packaging limits for the paid membership at Repak: both must be passed"
+value = "above 1 million EUR turnover and 10 tonnes a year"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-irland"
+source_type = "official"
+quote = "Unternehmen, die beide der folgenden Schwellenwerte überschreiten: Jahresumsatz von 1 Mio. Euro | Verpackungsmenge von 10 Tonnen pro Kalenderjahr"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "Austrian Economic Chamber, 2026-12-28. The limits are 1 million EUR turnover and 10 tonnes a year and still apply in practice; the page warns that staying below does not free you for sure under the EU packaging law, and no national producer register exists yet. A Dutch consultant writes the limit is to go: read again before the first parcel."
+
+[[fact]]
+id = "ie.packaging.representative"
+market = "IE"
+claim = "Firms without an Irish seat that ship to Irish consumers need an authorised representative for packaging"
+value = "since 2026-08-12, EU small sellers freed from 2026-12-26"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-irland"
+source_type = "official"
+quote = "mit 26. Dezember 2026 in Kraft getretenen Aussetzung der Bevollmächtigtenpflicht"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "Regulation (EU) 2026/2859 by the same page. Repak itself offers no representative service."
+
+[[fact]]
+id = "jester.dropship.margin"
+market = "IE"
+claim = "Possible margin named by Jester Wholesale, Irish wholesaler of toys, costumes and party goods"
+value = 30
+unit = "percent"
+source_url = "https://funstuff.ie/wholesale-reseller-dropshipping-account-enquiries/"
+source_type = "vendor"
+quote = "Potential profit margins of 30% or more, depending on products, pricing and operating costs."
+accessed = 2026-12-30
+confidence = "low"
+notes = "A promise, not a price list. Ask for the trade list and the dropship charge."
+
+[[fact]]
+id = "jester.dropship.who"
+market = "IE"
+claim = "Who may dropship with Jester Wholesale"
+value = "registered business in Ireland or the UK"
+unit = "text"
+source_url = "https://funstuff.ie/wholesale-reseller-dropshipping-account-enquiries/"
+source_type = "vendor"
+quote = "Flexible solutions for established businesses across Ireland and the UK only."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Wants a registered business with a running shop; private persons are refused."
+
+[[fact]]
+id = "dk.delivery.postnord.home.1kg"
+market = "DK"
+claim = "PostNord Denmark, business price to a private address, 1 kg"
+value = 44
+unit = "DKK"
+source_url = "https://www.postnord.dk/siteassets/pdf/priser/eng/2026/en-business_i.pdf"
+source_type = "official"
+quote = "PostNord Home | 1 kg | 44,00"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-01"
+notes = "Without VAT, customer agreement needed, energy surcharge on top. 2 kg: 52. From 2026-07-01."
+
+[[fact]]
+id = "dk.delivery.postnord.locker.1kg"
+market = "DK"
+claim = "PostNord Denmark, business price to a parcel locker, 1 kg"
+value = 33
+unit = "DKK"
+source_url = "https://www.postnord.dk/siteassets/pdf/priser/eng/2026/en-business_i.pdf"
+source_type = "official"
+quote = "PostNord Parcel Locker | 1 kg | 33,00"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-01"
+notes = "Without VAT, energy surcharge on top. 2 kg: 41. From 2026-07-01."
+
+[[fact]]
+id = "dk.delivery.bring.home.2kg"
+market = "DK"
+claim = "Bring Denmark list price, home delivery to 2 kg"
+value = 218
+unit = "DKK"
+source_url = "https://www.bring.dk/priser/_/attachment/inline/edf0d20d-73bd-4b03-b8e5-e2af204a1074:8c8a9097507c2c2082d3d6b643beb6822a52af34/Prisliste-pakker-til-private-modtagere_01012026.pdf"
+source_type = "official"
+quote = "Home Delivery Parcel | Danmark | 2 kg | 218"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-01"
+notes = "List price before contract discount, without VAT and fuel; 150 to a pick-up point and for a return. Nobody pays this: use it only as a ceiling."
+
+[[fact]]
+id = "dk.payment.mobile_share.2025"
+market = "DK"
+claim = "Online payments in Denmark made with a mobile solution such as MobilePay"
+value = 44
+unit = "percent"
+source_url = "https://www.danskerhverv.dk/presse-og-nyheder/nyheder/2026/april/hvordan-betaler-forbrugerne-online-fa-svarene-her/"
+source_type = "official"
+quote = "Mobilbetalinger har overhalet betalingskort som den mest udbredte løsning og står for 44 % af alle online betalinger."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-04"
+notes = "Danish Chamber of Commerce, 2025. PostNord's survey still sees the card first: offer both."
+
+[[fact]]
+id = "dk.payment.card_share.2025"
+market = "DK"
+claim = "Online payments in Denmark made by card"
+value = 40
+unit = "percent"
+source_url = "https://www.danskerhverv.dk/presse-og-nyheder/nyheder/2026/april/hvordan-betaler-forbrugerne-online-fa-svarene-her/"
+source_type = "official"
+quote = "er andelen i 2025 faldet til 40 %"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-04"
+notes = "71% in 2019."
+
+[[fact]]
+id = "dk.payment.mobilepay.fee.stripe"
+market = "DK"
+claim = "MobilePay at Stripe Denmark, percent of the payment, plus 2.80 DKK"
+value = 1.5
+unit = "percent"
+source_url = "https://quasa.io/da/media/stripe-eller-quickpay-ordrestoerrelsen-vender-gebyrregnestykket"
+source_type = "secondary"
+quote = "1,5 % plus 2,80 kr. pr. betaling og 35 kr. om måneden for danske virksomheder"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-01"
+notes = "Blog of 2026-10-01 citing the Stripe price page. Cards from the EEA: 1.5% plus 1.80 DKK."
+
+[[fact]]
+id = "dk.payment.dankort.fee"
+market = "DK"
+claim = "Dankort online fee"
+value = 0.36
+unit = "percent"
+source_url = "https://quasa.io/da/media/stripe-eller-quickpay-ordrestoerrelsen-vender-gebyrregnestykket"
+source_type = "secondary"
+quote = "0,36 % af Dankort-omsætningen med en mindstebetaling på 50 kr. om måneden"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-01"
+notes = "Needs a Danish acquirer agreement and a gateway such as QuickPay: 99 DKK a month and 0.25 DKK a payment. On Shopify an outside gateway adds the Shopify surcharge."
+
+[[fact]]
+id = "fyndiq.dk.fee.per_item"
+market = "DK"
+claim = "Fyndiq fee per item sold in Denmark, beside 12.5% commission"
+value = 8
+unit = "DKK"
+source_url = "https://www.waredock.com/magazine/marketplaces-in-denmark/"
+source_type = "vendor"
+quote = "a DKK 8 category fee per item sold in Denmark"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "Logistics vendor, checked November 2026. Monthly fee SEK 449 since 2026-08-01. New sellers were paused in December, fyndiq.new_sellers.pause."
+
+[[fact]]
+id = "elgiganten.marketplace.who"
+market = "DK"
+claim = "Who may sell on the Elgiganten marketplace"
+value = "Nordic company and VAT number"
+unit = "text"
+source_url = "https://www.waredock.com/magazine/marketplaces-in-denmark/"
+source_type = "vendor"
+quote = "By application; Nordic company and VAT number required"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "Elgiganten is the largest online shop of Denmark. Commission is told only after the application by e-mail."
+
+[[fact]]
+id = "cdon.dk.area"
+market = "DK"
+claim = "CDON serves Denmark too"
+value = "Denmark, Finland, Norway, Sweden"
+unit = "text"
+source_url = "https://support.channelengine.com/hc/en-us/articles/4409503489181"
+source_type = "vendor"
+quote = "Denmark, Finland, Norway, Sweden"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "One account for the four countries, cdon.commission.default and cdon.subscription. Integration vendor names 39 EUR a month and a service fee of 2 EUR."
+
+[[fact]]
+id = "dk.packaging.representative"
+market = "DK"
+claim = "A firm without a seat in Denmark may have to appoint an authorised representative for packaging"
+value = "representative in Denmark"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-daenemark"
+source_type = "official"
+quote = "können verpflichtet sein, einen bevollmächtigten Vertreter (Authorised Representative) zu bestellen"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Austrian Economic Chamber, December 2026. The page adds that without a Danish seat registration works only through a representative. Register: Dansk Producentansvar. No small quantity limit named. EU firms under one tonne are freed, eu.packaging.authorised_rep.suspension."
+
+[[fact]]
+id = "dk.return.who_pays"
+market = "DK"
+claim = "Who pays the way back on withdrawal in Denmark"
+value = "buyer"
+unit = "text"
+source_url = "https://lifeindenmark.borger.dk/rights/product-warranties/fourteen-day-cooling-off-period"
+source_type = "government"
+quote = "you yourself must pay for the transportation of the product back to the webshop"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Unless the shop offers free returns. Say it before the order, else you pay."
+
+[[fact]]
+id = "dropshippingdanmark.margin"
+market = "DK"
+claim = "Margin a shop can reach with DropShippingDanmark, by its own words"
+value = "20-40"
+unit = "percent"
+source_url = "https://dropshippingdanmark.dk/"
+source_type = "vendor"
+quote = "kan du opnå mellem 20-40% i dækgningsbidrag og fortjeneste"
+accessed = 2026-12-30
+confidence = "low"
+notes = "No price list in the open. Free to join, ships with GLS from Denmark."
+
+[[fact]]
+id = "dropshippingdanmark.who"
+market = "DK"
+claim = "Who may join DropShippingDanmark"
+value = "Danish CVR number and VAT registration"
+unit = "text"
+source_url = "https://dropshippingdanmark.dk/"
+source_type = "vendor"
+quote = "kræves at man er momsregistreret og har et CVR-nummer"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Closed to a foreign shop without a Danish registration."
+
+[[fact]]
+id = "hu.delivery.mpl.home.2kg"
+market = "HU"
+claim = "Magyar Posta business parcel (MPL) to a home, to 2 kg"
+value = 3140
+unit = "HUF"
+source_url = "https://www.posta.hu/static/internet/download/Lapdijszabas_20260515-Hun_ONLINE.pdf"
+source_type = "official"
+quote = "Háznál történő kézbesítés | 2 kg-ig | 3 140"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-15"
+notes = "With VAT, price list without contract, from 2026-05-15. A list of 2026-08-03 exists; its page of business parcels was not read."
+
+[[fact]]
+id = "hu.delivery.mpl.locker.2kg"
+market = "HU"
+claim = "Magyar Posta business parcel (MPL) to a parcel locker or post point, to 2 kg"
+value = 1570
+unit = "HUF"
+source_url = "https://www.posta.hu/static/internet/download/Lapdijszabas_20260515-Hun_ONLINE.pdf"
+source_type = "official"
+quote = "Csomagautomatára történő címzés | 2 kg-ig | 1 570"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-15"
+notes = "With VAT. Half the home price."
+
+[[fact]]
+id = "hu.cod.fee.mpl"
+market = "HU"
+claim = "Magyar Posta cash on delivery fee to 50,000 HUF, paid to your bank account"
+value = 590
+unit = "HUF"
+source_url = "https://www.posta.hu/static/internet/download/Lapdijszabas_20260515-Hun_ONLINE.pdf"
+source_type = "official"
+quote = "50 000 Ft-ig | 590 | 970"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-15"
+notes = "Second figure: paid out in cash. 1,060 to 100,000 HUF."
+
+[[fact]]
+id = "hu.delivery.foxpost.locker.2kg"
+market = "HU"
+claim = "Foxpost point to locker, 2 kg, through the parcel broker Csomagnet, with VAT"
+value = 1293
+unit = "HUF"
+source_url = "https://csomagnet.hu/arak"
+source_type = "vendor"
+quote = "Foxpost | Automata csomagpont / automata | 1 293 | 1 018"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-30"
+notes = "Second figure without VAT. Open to anybody without contract, cash on delivery and insurance not included. Prices update daily. Foxpost's own list could not be read."
+
+[[fact]]
+id = "hu.delivery.foxpost.home.2kg"
+market = "HU"
+claim = "Foxpost locker to home, 2 kg, through the parcel broker Csomagnet, with VAT"
+value = 3075
+unit = "HUF"
+source_url = "https://csomagnet.hu/arak"
+source_type = "vendor"
+quote = "Foxpost | Automatából házhoz | 3 075 | 2 421"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-30"
+notes = "Second figure without VAT."
+
+[[fact]]
+id = "hu.payment.cod.cash.2026"
+market = "HU"
+claim = "Hungarian online buyers who name cash at the door as a favourite payment"
+value = 30
+unit = "percent"
+source_url = "https://www.pwc.com/hu/hu/sajtoszoba/2026/digitalis_kereskedelmi_korkep.html"
+source_type = "secondary"
+quote = "a bankkártyás utánvét népszerűbb a készpénzesnél (35% vs 30%)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "PwC survey 2026, several answers allowed: 35% like paying the courier by card. So payment at the door is a must, real cash is not: give the courier a card terminal option."
+
+[[fact]]
+id = "hu.payment.prepaid.2026"
+market = "HU"
+claim = "Hungarian online buyers who pay electronically in advance when they can"
+value = 56
+unit = "percent"
+source_url = "https://www.pwc.com/hu/hu/sajtoszoba/2026/digitalis_kereskedelmi_korkep.html"
+source_type = "secondary"
+quote = "az online vásárlók 56%-a, ha teheti, már így fizet"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "PwC survey 2026. 76% of online purchases ended without cash."
+
+[[fact]]
+id = "hu.payment.cod_share.2024"
+market = "HU"
+claim = "Share of parcels ordered with payment on delivery in Hungary"
+value = 60
+unit = "percent"
+source_url = "https://www.penzcentrum.hu/vasarlas/20240311/bekemenyitenek-a-hazai-webaruhazak-legy-ovatos-ez-minden-megrendelot-erint-1148054"
+source_type = "secondary"
+quote = "a csomagok mintegy 60 százalékát utánvétellel rendelik meg a vevők"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-03-11"
+notes = "Press, March 2024. Newer surveys (hu.payment.prepaid.2026) point to about 40 to 45% for 2027. ECDB still names cash on delivery as the number one method for 2025."
+
+[[fact]]
+id = "hu.parcel.uncollected.2024"
+market = "HU"
+claim = "Share of all orders whose cash on delivery parcel is never collected"
+value = "1-5"
+unit = "percent"
+source_url = "https://www.penzcentrum.hu/vasarlas/20240311/bekemenyitenek-a-hazai-webaruhazak-legy-ovatos-ez-minden-megrendelot-erint-1148054"
+source_type = "secondary"
+quote = "Az összes megrendelés mintegy 1-5 százalékában a vevők"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-03-11"
+notes = "Of all orders. On cash orders alone, at a 60% share, that is 2 to 8%."
+
+[[fact]]
+id = "hu.payment.barion.fee"
+market = "HU"
+claim = "Barion card fee under 5 million HUF a month, plan Starter Fix"
+value = 1.49
+unit = "percent"
+source_url = "https://quasa.io/hu/media/barion-vagy-simplepay-a-kosarertek-a-hirdetett-dijnal-fontosabb"
+source_type = "secondary"
+quote = "az 5 millió forint alatti havi átlagos forgalmi sávban a Starter Fix 1,49%, az Advanced Fix 1,19%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-05"
+notes = "Blog of 2026-10-05 citing the Barion list. Payout 0.10%, at least 70 HUF. SimplePay tells its price only in an offer. On Shopify an outside gateway adds the Shopify surcharge."
+
+[[fact]]
+id = "allegro.hu.commission.home.max"
+market = "HU"
+claim = "Allegro.hu commission for home and garden, top of the range"
+value = 11
+unit = "percent"
+source_url = "https://help.allegro.com/fees/hu?marketplaceId=allegro-hu"
+source_type = "official"
+quote = "Otthon és kert | 4,5% - 11%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Without VAT. Beauty 8 to 10%, fashion up to 11.5%, other goods 13 to 17%. No date on the page."
+
+[[fact]]
+id = "allegro.hu.subscription.basic"
+market = "HU"
+claim = "Allegro.hu basic subscription"
+value = 4500
+unit = "HUF/month"
+source_url = "https://help.allegro.com/fees/hu?marketplaceId=allegro-hu"
+source_type = "official"
+quote = "bruttó 4 500 Ft / 30 nap"
+accessed = 2026-12-30
+confidence = "high"
+notes = "With VAT. One Allegro account sells in Poland, Czechia, Slovakia and Hungary; see allegro.non_eea.open."
+
+[[fact]]
+id = "hu.locker.growth.2025"
+market = "HU"
+claim = "Growth of parcels sent to lockers in Hungary, 2025"
+value = 50.2
+unit = "percent"
+source_url = "https://www.pwc.com/hu/hu/sajtoszoba/2026/csomagolaslogisztikai_riport.html"
+source_type = "secondary"
+quote = "2025-ben a csomagautomaták használata kiemelkedő ütemben, 50,2%-kal nőtt"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Home delivery grew 0.9%. The locker is now the favourite way of delivery."
+
+[[fact]]
+id = "hu.packaging.registration"
+market = "HU"
+claim = "Packaging put on the Hungarian market must be registered with the EPR system of MOHU"
+value = "MOHU registration"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-ungarn"
+source_type = "official"
+quote = "derzeit im EPR-System der MOHU registrieren"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Austrian Economic Chamber, December 2026. Reports also go through OKIR, fee from the first piece, no small quantity limit named."
+
+[[fact]]
+id = "hu.packaging.representative"
+market = "HU"
+claim = "A foreign web shop meets its Hungarian EPR duty only through a representative with a Hungarian tax number"
+value = "representative in Hungary"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-ungarn"
+source_type = "official"
+quote = "nur durch einen in Ungarn ansässigen Bevollmächtigten, der über eine ungarische Steuernummer verfügt"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "The strictest of these six. Whether the EU relief for small EU firms (eu.packaging.authorised_rep.suspension) is applied is not stated: ask before the first parcel."
+
+[[fact]]
+id = "dropcat.monthly"
+market = "HU"
+claim = "Dropcat, Hungarian dropship wholesaler: monthly fee before VAT"
+value = 6990
+unit = "HUF/month"
+source_url = "https://www.dropcat.hu/"
+source_type = "vendor"
+quote = "nettó 6.990 Ft + ÁFA"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Another line of the page says 7,000. Demo account is free. Wholesale prices show only after joining."
+
+[[fact]]
+id = "dropcat.shipping"
+market = "HU"
+claim = "Dropcat fee per parcel sent to your buyer, before VAT"
+value = 1750
+unit = "HUF"
+source_url = "https://www.dropcat.hu/"
+source_type = "vendor"
+quote = "Ennek díja nt. 1750 Ft/csomag."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Home delivery with Magyar Posta only, no lockers. Cash collected is paid out once a week."
+
+[[fact]]
+id = "dropcat.who"
+market = "HU"
+claim = "Who may join Dropcat"
+value = "sole trader or company"
+unit = "text"
+source_url = "https://www.dropcat.hu/"
+source_type = "vendor"
+quote = "Egyéni vállalkozás, Kata vagy cég szükséges hozzá"
+accessed = 2026-12-30
+confidence = "low"
+notes = "KATA is a Hungarian tax form; whether a foreign firm is taken is not stated."
+
+[[fact]]
+id = "bg.currency.euro"
+market = "BG"
+claim = "Bulgaria uses the euro since 1 January 2026"
+value = "2026-01-01"
+unit = "date"
+source_url = "https://trade.ec.europa.eu/access-to-markets/en/news/bulgaria-adopts-euro-1-january-2026"
+source_type = "government"
+quote = "As of 1 January 2026, Bulgaria has officially adopted euro as its national currency"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Fixed rate EUR 1 = BGN 1.95583. Older price lists in leva: divide by it. Shop, ads and payouts in EUR."
+
+[[fact]]
+id = "bg.payment.cod_share.2025"
+market = "BG"
+claim = "Share of Bulgarian online orders paid on delivery"
+value = 42.39
+unit = "percent"
+source_url = "https://quasa.io/bg/media/kartovite-plashtaniya-za-parvi-pat-izprevariha-nalozheniya-platezh-v-balgariya"
+source_type = "secondary"
+quote = "с дебитна или кредитна карта (42,81%), отколкото с наложен платеж (42,39%)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "Bulgarian E-commerce Association, retold by a blog on 2026-12-27. Cards passed it for the first time. 60% in 2023, 50.3% in 2024: about 35 to 40% is likely in 2027. A large sports shop still sees about 70%."
+
+[[fact]]
+id = "bg.payment.mypos.fee"
+market = "BG"
+claim = "myPOS online card fee, consumer cards of the EEA, plus 0.10 EUR"
+value = 1.3
+unit = "percent"
+source_url = "https://www.mypos.com/bg-bg/pricing-and-fees"
+source_type = "official"
+quote = "1.30% + 0,10 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On Shopify an outside gateway adds the Shopify surcharge."
+
+[[fact]]
+id = "bg.delivery.sameday.home.1kg"
+market = "BG"
+claim = "Sameday Bulgaria, next day to an address, to 1 kg, with VAT"
+value = 3.62
+unit = "EUR"
+source_url = "https://sameday.bg/app/uploads/2024/10/%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%B0-sameday.bg15.pdf"
+source_type = "official"
+quote = "Next Day 24 часа (стандарт) 0-1 кг 3.62 EUR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Each further kilogram 0.30, so 3.92 for 2 kg. Without VAT 3.02. The sheet has no date, it is already in euro."
+
+[[fact]]
+id = "bg.delivery.sameday.locker.1kg"
+market = "BG"
+claim = "Sameday Bulgaria, delivery to an easybox locker, to 1 kg, with VAT"
+value = 2.7
+unit = "EUR"
+source_url = "https://sameday.bg/app/uploads/2024/10/%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%B0-sameday.bg15.pdf"
+source_type = "official"
+quote = "Easybox 0-1 кг (доставка до автомат) 2.70 EUR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cheapest published locker price of the five EU countries in this file."
+
+[[fact]]
+id = "bg.cod.fee.sameday.pct"
+market = "BG"
+claim = "Sameday Bulgaria cash on delivery fee, percent of the sum, at least 0.31 EUR"
+value = 1.2
+unit = "percent"
+source_url = "https://sameday.bg/app/uploads/2024/10/%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%B0-sameday.bg15.pdf"
+source_type = "official"
+quote = "1.2% от сумата, не помалко от 0.31 EUR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Speedy asked 2.4% in November 2024, bg.cod.fee.speedy.pct."
+
+[[fact]]
+id = "bg.return.fee.sameday.pct"
+market = "BG"
+claim = "Sameday Bulgaria price for bringing back an undelivered parcel, share of the way out"
+value = 100
+unit = "percent"
+source_url = "https://sameday.bg/app/uploads/2024/10/%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%B0-sameday.bg15.pdf"
+source_type = "official"
+quote = "Връщане на недоставен пакет 100%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A refused parcel costs you two trips."
+
+[[fact]]
+id = "bg.cod.fee.speedy.pct"
+market = "BG"
+claim = "Speedy cash on delivery fee, percent of the sum"
+value = 2.4
+unit = "percent"
+source_url = "https://www.speedy.bg/en/post/Change-in-the-tariff-for-Cash-on-Delivery-20241024"
+source_type = "official"
+quote = "2.4% of the COD amount, no less than BGN 1.20"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-10-24"
+notes = "From 2024-11-04; at least 1.80 leva when paid in cash at an address. All Speedy prices rose 5.7% on 2026-07-01."
+
+[[fact]]
+id = "bg.delivery.speedy.locker.promo"
+market = "BG"
+claim = "Speedy offer, office to locker to 3 kg, all fees and VAT included"
+value = 1.52
+unit = "EUR"
+source_url = "https://www.speedy.bg/en/post/Tariff-Update-Notice-July-2026"
+source_type = "official"
+quote = "remains unchanged at EUR 1.52 / BGN 2.97 (including all fees and VAT)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+notes = "Valid until 2027-01-01: ask for the price after it."
+
+[[fact]]
+id = "bg.delivery.pickup_preference"
+market = "BG"
+claim = "Bulgarian buyers who prefer a courier office or a locker"
+value = 70.1
+unit = "percent"
+source_url = "https://www.bta.bg/en/news/1190687-online-shoppers-increasingly-turn-to-parcel-lockers-and-courier-offices"
+source_type = "secondary"
+quote = "while 70.1% prefer delivery to an office or locker."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "National news agency on a survey for the locker firm BOX NOW."
+
+[[fact]]
+id = "emag.bg.commission.range"
+market = "BG"
+claim = "eMAG.bg marketplace commission by category"
+value = "7-25"
+unit = "percent"
+source_url = "https://cloudcart.com/blog/emag-marketplace-sellers"
+source_type = "vendor"
+quote = "Комисионната на eMAG Marketplace е между 7% и 25% от продажбата и зависи от категорията на продукта."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Shop builder. The table by category stands in the contract. No monthly fee."
+
+[[fact]]
+id = "emag.bg.payout.cycle"
+market = "BG"
+claim = "eMAG.bg payout to sellers"
+value = "twice a month"
+unit = "text"
+source_url = "https://cloudcart.com/blog/emag-marketplace-sellers"
+source_type = "vendor"
+quote = "eMAG изплаща два пъти месечно."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Sales of the 1st to 15th on the 17th, the rest on the 3rd."
+
+[[fact]]
+id = "bg.packaging.registration"
+market = "BG"
+claim = "Packaging register in Bulgaria for sellers to Bulgarian buyers"
+value = "NISO registration"
+unit = "text"
+source_url = "https://www.wko.at/abfall/ppwr-bulgarien"
+source_type = "official"
+quote = "Die bestehenden bulgarischen Registrierungspflichten werden über das Nationale Abfallinformationssystem (NISO) abgewickelt"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "Austrian Economic Chamber, December 2026: the national waste information system NISO. A representative is optional by Bulgarian law and asked by the EU packaging law; EU firms under one tonne are freed (eu.packaging.authorised_rep.suspension). The fee goes to a collection organisation."
+
+[[fact]]
+id = "dreskod.wholesale.discount"
+market = "BG"
+claim = "Discount for resellers at Dreskod, Bulgarian maker of underwear and clothing, from the second order"
+value = 20
+unit = "percent"
+source_url = "https://dreskod.bg/pages/partniorska-programa-wholesale"
+source_type = "vendor"
+quote = "-20% отстъпка за всяка следваща поръчка на едро"
+accessed = 2026-12-30
+confidence = "low"
+notes = "15% on the first order. Whole packs of 6 or 12, delivery free for resellers, prices with VAT."
+
+[[fact]]
+id = "dreskod.dropship"
+market = "BG"
+claim = "Dreskod sends single orders straight to the buyer of a partner shop"
+value = "dropshipping with XML or CSV feed"
+unit = "text"
+source_url = "https://dreskod.bg/pages/partniorska-programa-wholesale"
+source_type = "vendor"
+quote = "дропшипинг (dropshipping) услуга, ако искате даден продукт да се достави директно от нас на вашия клиент"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Seat of the partner in Bulgaria is not asked. Discount for single orders not stated: ask."
+
+[[fact]]
+id = "bg.season.black_friday_lockers"
+market = "BG"
+claim = "Share of deliveries that go to lockers in Bulgaria"
+value = "one in five"
+unit = "text"
+source_url = "https://www.economic.bg/en/a/view/home-delivery-is-becoming-a-luxury-lockers-and-the-new-logic-of-the-courier-market"
+source_type = "secondary"
+quote = "one in five deliveries goes to a locker"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "25 to 30% expected around Black Friday and Christmas. BOX NOW handles six of ten locker parcels."
+
+[[fact]]
+id = "sg.gst.standard"
+market = "SG"
+claim = "GST rate in Singapore"
+value = 9
+unit = "percent"
+source_url = "https://www.china-briefing.com/china-outbound-news/gst-in-singapore-when-overseas-vendors-must-register-and-collect-tax"
+source_type = "secondary"
+quote = "Singapore's GST is a consumption tax of 9 percent applied to most goods and services consumed domestically."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consultancy text; the pages of the tax office IRAS did not show their text to the reader."
+
+[[fact]]
+id = "sg.import.lvg_limit"
+market = "SG"
+claim = "Goods sent by air or post up to this value are low-value goods: no GST at the border"
+value = 400
+unit = "SGD"
+source_url = "https://www.customs.gov.sg/businesses/customs-schemes-licences-framework/iras-schemes/overseas-vendor-registration-regime/"
+source_type = "government"
+quote = "have a value not exceeding the GST import relief threshold of S$400"
+accessed = 2026-12-30
+confidence = "high"
+notes = "GST is due only when the seller or the marketplace is registered, sg.gst.ovr.global. Customs duty is waived on these parcels. Above 400 SGD GST is paid at import."
+
+[[fact]]
+id = "sg.gst.ovr.global"
+market = "SG"
+claim = "Overseas sellers register for GST above this worldwide turnover in 12 months, and only if the Singapore limit is passed too"
+value = 1000000
+unit = "SGD/year"
+source_url = "https://www.china-briefing.com/china-outbound-news/gst-in-singapore-when-overseas-vendors-must-register-and-collect-tax"
+source_type = "secondary"
+quote = "above S$1,000,000 (US$730,000)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Both limits must be passed. A small foreign shop sells to 400 SGD without GST; Shopee and Lazada collect it themselves."
+
+[[fact]]
+id = "sg.gst.ovr.local"
+market = "SG"
+claim = "Sales to Singapore consumers above which, with the worldwide limit, GST registration is due"
+value = 100000
+unit = "SGD/year"
+source_url = "https://www.china-briefing.com/china-outbound-news/gst-in-singapore-when-overseas-vendors-must-register-and-collect-tax"
+source_type = "secondary"
+quote = "exceeding S$100,000 (US$73,000)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "As sg.gst.ovr.global."
+
+[[fact]]
+id = "sg.payment.wallet_share.2024"
+market = "SG"
+claim = "Digital wallets in Singapore e-commerce payments"
+value = 39
+unit = "percent"
+source_url = "https://fintechnews.sg/112214/payments/digital-wallets-overtake-credit-cards-as-top-e-commerce-payment-method-in-singapore/"
+source_type = "secondary"
+quote = "accounting for 39% of e-commerce transactions"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "Worldpay report retold by the press; credit cards 37%. Cash is expected at 1% by 2030: no cash on delivery market."
+
+[[fact]]
+id = "sg.payment.paynow.users.2025"
+market = "SG"
+claim = "Residents of Singapore who use the bank method PayNow"
+value = 83
+unit = "percent"
+source_url = "https://stripe.com/en-be/resources/more/payment-methods-in-singapore"
+source_type = "vendor"
+quote = "At the end of 2025, 83% of residents reported using PayNow."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Shopify Payments does not carry it, sg.shopify.payments.paynow."
+
+[[fact]]
+id = "sg.shopify.payments.card.basic"
+market = "SG"
+claim = "Shopify Payments Singapore, online card rate on Basic, plus 0.50 SGD"
+value = 3.2
+unit = "percent"
+source_url = "https://www.airwallex.com/en-sg/blog/shopify-payments-guide"
+source_type = "vendor"
+quote = "Basic | 3.2% + S$0.50 | 3.0% + S$0.50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-30"
+notes = "Competitor's guide of 2026-03-30: read the price page of Shopify before you count. Needs a full SGD account at a Singapore bank."
+
+[[fact]]
+id = "sg.shopify.payments.paynow"
+market = "SG"
+claim = "PayNow inside Shopify Payments"
+value = "not available"
+unit = "text"
+source_url = "https://www.airwallex.com/en-sg/blog/shopify-payments-guide"
+source_type = "vendor"
+quote = "PayNow is not currently available as a local payment method through Shopify Payments in Singapore."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-30"
+notes = "Add it through HitPay, sg.payment.hitpay.paynow; Shopify Basic then takes 2% more on those orders."
+
+[[fact]]
+id = "sg.payment.hitpay.paynow"
+market = "SG"
+claim = "HitPay PayNow fee online under 100 SGD, at least 0.20 SGD"
+value = 0.9
+unit = "percent"
+source_url = "https://hitpayapp.com/pricing/sg"
+source_type = "official"
+quote = "0.9% with a minimum fee of S$0.20"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "From 100 SGD: 0.65% + 0.30 SGD. On Shopify HitPay adds 0.5%."
+
+[[fact]]
+id = "sg.payment.hitpay.card"
+market = "SG"
+claim = "HitPay card fee, Singapore cards, plus 0.50 SGD"
+value = 2.8
+unit = "percent"
+source_url = "https://hitpayapp.com/pricing/sg"
+source_type = "official"
+quote = "2.8% + S$0.50"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Foreign cards 3.65% + 0.50 SGD."
+
+[[fact]]
+id = "sg.delivery.ninjavan.door"
+market = "SG"
+claim = "Ninja Van door to door inside Singapore through EasyParcel, lowest price"
+value = 3.55
+unit = "SGD"
+source_url = "https://blog.easyparcel.com/sg/delivery-charges-in-singapore/"
+source_type = "vendor"
+quote = "Ninja Van | Standard (Door to Door) | 3.55"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-19"
+notes = "Broker list, prices from, weight not stated; open to anybody. J&T 3.15, SingPost economy 2.95, SPX 2.85."
+
+[[fact]]
+id = "sg.delivery.point_to_point"
+market = "SG"
+claim = "Cheapest pick-up point service inside Singapore (Park N Parcel, point to point)"
+value = 2.45
+unit = "SGD"
+source_url = "https://blog.easyparcel.com/sg/delivery-charges-in-singapore/"
+source_type = "vendor"
+quote = "Park N Parcel | Point to Point | 2.45"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-19"
+notes = "Price from, weight not stated."
+
+[[fact]]
+id = "shopee.sg.commission.general"
+market = "SG"
+claim = "Shopee Singapore commission for general goods outside the paid programme, with GST"
+value = 14.17
+unit = "percent"
+source_url = "https://aspireapp.com/en-sg/blog/shopee-seller-fees-singapore-what-you-keep-per-sale"
+source_type = "vendor"
+quote = "Off PXP: 14.17%, no cap"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Since 2026-08-28. 10.90% inside the programme PXP, which adds 5.45%. New sellers pay none for 120 days."
+
+[[fact]]
+id = "shopee.sg.transaction_fee"
+market = "SG"
+claim = "Shopee Singapore transaction fee, with GST"
+value = 3.27
+unit = "percent"
+source_url = "https://aspireapp.com/en-sg/blog/shopee-seller-fees-singapore-what-you-keep-per-sale"
+source_type = "vendor"
+quote = "The transaction fee is 3.27% including GST, or 3% before GST, of the gross settlement on every completed order."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Also on delivery paid by the buyer. With commission 17.4% of the price."
+
+[[fact]]
+id = "sg.consumer.withdrawal"
+market = "SG"
+claim = "No general right to return an online purchase in Singapore"
+value = "no statutory right"
+unit = "text"
+source_url = "https://www.recordinglaw.com/singapore/consumer/online-shopping-disputes/"
+source_type = "secondary"
+quote = "There is no general statutory cooling-off period for ordinary online purchases in Singapore."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Faulty goods: repair or new item first, then price cut or refund (lemon law). Your own returns policy binds you, so write one that you can pay for."
+
+[[fact]]
+id = "sg.packaging.reporting_threshold"
+market = "SG"
+claim = "Turnover above which a firm must report its packaging in Singapore"
+value = 10000000
+unit = "SGD/year"
+source_url = "https://www.nea.gov.sg/our-services/waste-management/mandatory-packaging-reporting"
+source_type = "government"
+quote = "Has an annual turnover of more than $10 million"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A small shop has no packaging duty."
+
+[[fact]]
+id = "kaufland.at.commission.kitchen"
+market = "AT"
+claim = "Kaufland.at commission on kitchen and household goods, clothes, shoes, pet supplies"
+value = 14
+unit = "percent"
+source_url = "https://www.kauflandglobalmarketplace.com/en/conditions/"
+source_type = "official"
+quote = "DE, AT, CZ, SK, FR, IT, ES, NL | Mattresses, Kitchen & Household, Clothing, Bags & Accessories, Footwear, Pet Supplies, Camping, Fitness, SUP | 14%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On the gross price with delivery, plus VAT. Same table as Germany and Czechia. One basic fee covers all Kaufland marketplaces, kaufland.basic.monthly, so Austria is a free add-on to a German account."
+
+[[fact]]
+id = "sg.cod.fee.ninjavan"
+market = "SG"
+claim = "Ninja Van Singapore cash on delivery fee: the higher of 1 SGD and this share of the sum"
+value = 3
+unit = "percent"
+source_url = "https://ninjavan.co/en-sg/support/shipper-support/services-and-rates/how-does-the-cash-on-delivery-service-work"
+source_type = "official"
+quote = "Ninja COD charges a handling fee of $1 or 3% of invoice value, whichever is higher."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The service exists, the demand is small."
+
+[[fact]]
+id = "sgship.air.per_kg"
+market = "SG"
+claim = "SGShip, buying agent for Singapore sellers: air parcel from China to a Singapore door, per kg, taxes paid"
+value = 11.63
+unit = "SGD/kg"
+source_url = "https://www.sgshipdropshipping.com/"
+source_type = "vendor"
+quote = "S$11.63/kg + S$4.84 per shipment"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "For 0.1 to 3 kg, customs clearance and import tax included, 5 to 6 working days. Ships single orders straight to your buyer from 1688 and Taobao; buying fee shown only in the quote."
+
+[[fact]]
+id = "sgship.air.per_shipment"
+market = "SG"
+claim = "SGShip handling fee per air shipment, beside the price per kg"
+value = 4.84
+unit = "SGD"
+source_url = "https://www.sgshipdropshipping.com/"
+source_type = "vendor"
+quote = "S$11.63/kg + S$4.84 per shipment"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "0.4 kg to a door costs 9.49 SGD = 7.30 USD."
+
+[[fact]]
+id = "sg.season.cny.2027"
+market = "SG"
+claim = "Chinese New Year 2027 in Singapore, first day"
+value = "2027-02-06"
+unit = "date"
+source_url = "https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027"
+source_type = "government"
+quote = "Chinese New Year | 6 February 2027 | Saturday"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-18"
+notes = "Also 7 February, Monday 8 February is off. Couriers and Chinese factories stop: last orders from China by mid January."
+
+[[fact]]
+id = "sg.season.national_day.2027"
+market = "SG"
+claim = "National Day of Singapore 2027"
+value = "2027-08-09"
+unit = "date"
+source_url = "https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027"
+source_type = "government"
+quote = "National Day | 9 August 2027 | Monday"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-18"
+notes = "Sales with 9.8 and 8.8 around it (know-how)."
+
+[[fact]]
+id = "sg.season.deepavali.2027"
+market = "SG"
+claim = "Deepavali 2027 in Singapore"
+value = "2027-10-28"
+unit = "date"
+source_url = "https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027"
+source_type = "government"
+quote = "Deepavali | 28 October 2027 | Thursday"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-18"
+notes = "Hari Raya Puasa is 10 March, Christmas a Saturday."
+
+[[gap]]
+question = "Austria: refusal rate and share of orders with cash on delivery (Nachnahme)"
+tried = "Central bank payment study 2025 does not name it, Austrian Post publishes none. Taken as marginal."
+
+[[gap]]
+question = "Austria: Post price sheet of 2026-07-01, base price to 2 kg, and contract price"
+tried = "The PDF text gave only extra services; the price used is the business folder of January 2026. The 2027 list was not found."
+
+[[gap]]
+question = "Austria: whether the national notary-certified representative for packaging still binds EU sellers under one tonne after the EU suspension of December 2026"
+tried = "WKO and the state portal USP pages do not say; ask a collection system such as ARA."
+
+[[gap]]
+question = "Ireland: price of a parcel locker and a courier contract for a small shop"
+tried = "An Post shows only post office prices and prepaid packs; its Advantage Card price and DPD, Fastway prices are not open."
+
+[[gap]]
+question = "Ireland: Amazon.ie referral fee table by category, and whether a seller without an EU VAT number is taken"
+tried = "Seller Central pages were not opened; an agency gives 8 to 15% and Amazon the home rule only."
+
+[[gap]]
+question = "Denmark: commission of Elgiganten, Zalando, Miinto"
+tried = "Told only in the contract."
+
+[[gap]]
+question = "Denmark: a wholesaler with an open dropship price list"
+tried = "DropShippingDanmark names a margin of 20 to 40% but no list, and wants a Danish CVR number."
+
+[[gap]]
+question = "Hungary: eMAG.hu commission"
+tried = "The vendor guide refused the reader; the eMAG page read for Romania shows 7 to 25% without a country split."
+
+[[gap]]
+question = "Hungary: refusal rate of cash orders alone"
+tried = "Only 1 to 5% of all orders in 2024 (hu.parcel.uncollected.2024). PwC, NMHH counts and couriers publish none."
+
+[[gap]]
+question = "Hungary: length of the mandatory guarantee on durable goods by price in 2027"
+tried = "Decree 151/2003 was found but not read; the general 2 years of the EU are used. Read it before you sell appliances."
+
+[[gap]]
+question = "Bulgaria: refusal rate of cash orders"
+tried = "E-commerce association numbers name payment shares only; one blog uses 3% to an office and 8% to an address as a made-up example. The guess 10% stands between Greece and Romania."
+
+[[gap]]
+question = "Bulgaria: Econt and BOX NOW prices for shops in 2027"
+tried = "Speedy's price list is an interactive page, Econt's was not found open, BOX NOW shows none."
+
+[[gap]]
+question = "Singapore: wholesaler with stock in Singapore and an open dropship price list"
+tried = "Four lists of suppliers name none; found only the buying agent SGShip that ships from China."
+
+[[gap]]
+question = "Singapore: Lazada commission from its own page"
+tried = "Not opened, the reading budget ran out; Shopee is used."
+
+[[gap]]
+question = "Singapore: whether Shopee takes a seller without a Singapore firm or residence"
+tried = "Guides describe local sellers only."
+
+[[gap]]
+question = "World Bank rows for AT, IE, DK, HU, BG in data/markets/worldbank.csv (population, internet users, income per head at PPP)"
+tried = "api.worldbank.org was refused by the network settings of the session. Without the rows the model takes 0.3 for market size, about twice the right figure for these five."
+
+[[gap]]
+question = "Google Shopping click price for each of the six countries"
+tried = "smec publishes one European median (google.shopping.cpc.eu.2026); used for the five EU countries, none for Singapore."
+
+[[gap]]
+question = "Published store conversion rate for the six countries"
+tried = "The ECDB report names none of them; the country pages lock the figure, so the estimates come from add-to-cart and abandonment."

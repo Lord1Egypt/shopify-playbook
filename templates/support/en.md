@@ -9,7 +9,7 @@ Unhappy buyers can end an ad account [F:tiktok.suspension.complaints]; answer in
 ## being_prepared
 Subject: Your order {{order_number}}
 Hi {{customer_name}},
-Your order {{order_number}} is being prepared and leaves by {{promised_date}}. You'll get a mail with the tracking number the moment it's on its way. Need to change something? Reply today, before it ships.
+Your order {{order_number}} is being prepared and leaves by {{promised_date}}. You'll get a mail with the tracking number the moment it's on its way.
 {{agent_name}}, {{store_name}}
 
 ## on_the_way
@@ -23,6 +23,13 @@ If it isn't there by then, write to me and I'll chase it.
 Subject: Your message
 Hi,
 I'd like to help. To protect our customers' details, I can only talk about an order with the address it was placed with. Please write to us again from that address, with your order number.
+{{agent_name}}, {{store_name}}
+
+## address_missing
+Subject: Your order {{order_number}}: we need your full address
+Hi {{customer_name}},
+We'd like to send your order {{order_number}}, but the address isn't complete. Please reply with street and number, postcode, city and a phone number for the courier. Once we have it, your parcel goes out next.
+If we don't hear from you by {{reply_deadline}}, we'll cancel the order and refund you in full.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping

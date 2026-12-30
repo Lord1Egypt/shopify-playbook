@@ -8,7 +8,7 @@ NOT IN FACTS: in Germany a review request by email counts as advertising and nor
 ## being_prepared
 Betreff: Ihre Bestellung {{order_number}}
 Guten Tag {{customer_name}},
-Ihre Bestellung {{order_number}} wird gerade vorbereitet und geht spätestens am {{promised_date}} auf den Weg. Die Sendungsnummer bekommen Sie dann sofort per E-Mail. Möchten Sie noch etwas ändern? Dann antworten Sie bitte heute, vor dem Versand.
+Ihre Bestellung {{order_number}} wird gerade vorbereitet und geht spätestens am {{promised_date}} auf den Weg. Die Sendungsnummer bekommen Sie dann sofort per E-Mail.
 {{agent_name}}, {{store_name}}
 
 ## on_the_way
@@ -22,6 +22,13 @@ Ist sie dann noch nicht da, schreiben Sie mir bitte, und ich kümmere mich darum
 Betreff: Ihre Nachricht
 Guten Tag,
 ich helfe Ihnen gern weiter. Zum Schutz der Daten unserer Kunden kann ich über eine Bestellung nur mit der Adresse sprechen, mit der sie aufgegeben wurde. Bitte schreiben Sie uns noch einmal von dieser Adresse aus und nennen Sie die Bestellnummer.
+{{agent_name}}, {{store_name}}
+
+## address_missing
+Betreff: Ihre Bestellung {{order_number}}: Uns fehlt noch Ihre vollständige Adresse
+Guten Tag {{customer_name}},
+wir möchten Ihre Bestellung {{order_number}} verschicken, die Adresse ist aber unvollständig. Bitte antworten Sie mit Straße und Hausnummer, Postleitzahl, Ort und einer Telefonnummer für den Paketdienst. Dann geht Ihr Paket als Nächstes raus.
+Hören wir bis {{reply_deadline}} nichts von Ihnen, stornieren wir die Bestellung und erstatten den vollen Betrag.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping

@@ -212,7 +212,7 @@ class InTheStore(unittest.TestCase):
         pid = self.made()["product"]
         self.assertNotIn(f"product:{pid}", rep.quiet)
         self.assertEqual([w["kind"] for w in rep.waiting], ["publish_product"])
-        self.assertIn("لسه مستني توقيعك", loop.owner_text(rep))
+        self.assertIn("1 قرار مستني موافقتك", loop.owner_text(rep))
         self.p.next(2)
         self.assertEqual(cli._guard().waiting()[0], [])
 

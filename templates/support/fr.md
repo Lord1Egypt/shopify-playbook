@@ -8,7 +8,7 @@ NOT IN FACTS: French rules on publishing online reviews and on consent for revie
 ## being_prepared
 Objet : votre commande {{order_number}}
 Bonjour {{customer_name}},
-Votre commande {{order_number}} est en préparation et partira au plus tard le {{promised_date}}. Vous recevrez le numéro de suivi par e-mail dès son départ. Une modification ? Répondez-moi aujourd'hui, avant l'expédition.
+Votre commande {{order_number}} est en préparation et partira au plus tard le {{promised_date}}. Vous recevrez le numéro de suivi par e-mail dès son départ.
 {{agent_name}}, {{store_name}}
 
 ## on_the_way
@@ -22,6 +22,13 @@ Si elle n'est pas là à cette date, écrivez-moi et je relance le transporteur.
 Objet : votre message
 Bonjour,
 Je veux bien vous aider. Pour protéger les données de nos clients, je ne peux parler d'une commande qu'avec l'adresse qui a servi à la passer. Merci de nous réécrire depuis cette adresse, avec le numéro de commande.
+{{agent_name}}, {{store_name}}
+
+## address_missing
+Objet : votre commande {{order_number}} : il nous manque votre adresse complète
+Bonjour {{customer_name}},
+Nous voulons expédier votre commande {{order_number}}, mais l'adresse est incomplète. Répondez-nous avec le numéro et la rue, le code postal, la ville et un numéro de téléphone pour le livreur. Votre colis part juste après.
+Sans réponse d'ici le {{reply_deadline}}, nous annulons la commande et vous remboursons en totalité.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping

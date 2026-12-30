@@ -1,0 +1,2271 @@
+# Round 7: duties before the first order in Iraq, Algeria, Tunisia, Libya and Bangladesh, and national extras for Romania, Greece, Portugal, Belgium, Sweden and Czechia. Facts and gaps for legal_add7.toml.
+
+[[fact]]
+id = "iq.law.ecommerce.in_force"
+market = "IQ"
+claim = "Iraq: Regulation 4 of 2025 on e-commerce took effect 30 days after its publication in the gazette of 10 March 2025"
+value = 30
+unit = "days"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "ينفذ هذا النظام بعد (ثلاثين يوماً من تأريخ نشره في الجريدة الرسمية"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes thirty in words (ثلاثين)"
+notes = "Article 28; the gazette is a scan, so letters in our Arabic quotes from it can differ slightly. Official Gazette 4818 of 10 March 2025, so in force from about 9 April 2025. The licence unit and platform come from articles 3 and 4; whether they run today is open (iq.law.ecommerce.practice)."
+
+[[fact]]
+id = "iq.law.ecommerce.decision_days"
+market = "IQ"
+claim = "Iraq: the ministry decides on an e-commerce licence within ten days of a complete file"
+value = 10
+unit = "days"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "تصدر الوزارة الاجازة خلال (١٠) عشرة أيام من تأريخ استيفاء جميع المتطلبات"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 8. No answer in that time counts as a refusal; the applicant may go to the minister within 30 days (article 9)."
+
+[[fact]]
+id = "iq.law.ecommerce.silence"
+market = "IQ"
+claim = "Iraq: silence of the ministry after the ten days counts as a refusal of the licence"
+value = "refusal"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "وبمضي المدة المذكورة يعُد ذلك رفضاً للطلب"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 8. Ask for a written answer, silence is not a permit."
+
+[[fact]]
+id = "iq.law.ecommerce.validity"
+market = "IQ"
+claim = "Iraq: an e-commerce licence is valid for three years and can be renewed"
+value = "3 years"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "تكون الإجازة صالحة لمدة ثلاث سنوات قابلة للتجديد"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 10; ask for renewal at least one month before it ends."
+
+[[fact]]
+id = "iq.site.licence_number"
+market = "IQ"
+claim = "Iraq: the store shows its e-commerce licence number"
+value = "required"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "رقم إجازة ممارسة التجارة الإلكترونية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 7 list: name and address, licence number, contact, privacy policy, complaint steps, account and data options, payment methods, FAQ, return and exchange policy, delivery times."
+
+[[fact]]
+id = "iq.offer.total_price"
+market = "IQ"
+claim = "Iraq: before the contract the buyer sees the total price with all charges, taxes and extra costs"
+value = "all-in price"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "إجمالي السعر الذي يشمل جميع الأجور والضرائب والتكاليف الإضافية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 13. Add the delivery fee before the order button."
+
+[[fact]]
+id = "iq.offer.delivery_max"
+market = "IQ"
+claim = "Iraq: before the contract the buyer sees the longest delivery time"
+value = "required"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "أقصى مدة للتسليم"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 13. The regulation leaves the number of days to the shop."
+
+[[fact]]
+id = "iq.order.confirm_message"
+market = "IQ"
+claim = "Iraq: the contract is made only when the buyer confirms the order summary the shop sends"
+value = "buyer confirms"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "ولا يُعد العقد مبرماً إلا في حالة تأكيد الزبون موافقته على ما ذكر في الرسالة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 13. A WhatsApp or SMS summary with a yes from the buyer fits this and lowers refusals at the door."
+
+[[fact]]
+id = "iq.ads.consent"
+market = "IQ"
+claim = "Iraq: the shop needs the customer's explicit consent before sending adverts"
+value = "explicit consent"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "على التاجر الإلكتروني الحصول على موافقة الزبون بشكل صريح وواضح"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 20. The customer may opt out."
+
+[[fact]]
+id = "iq.ads.content"
+market = "IQ"
+claim = "Iraq: an electronic advert names the product, the merchant and how to reach the merchant"
+value = "required"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "وسائل الاتصال بالتاجر الإلكتروني"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 20 also: the advert is recognisable as an advert, is not misleading and becomes part of the contract."
+
+[[fact]]
+id = "iq.data.no_sharing"
+market = "IQ"
+claim = "Iraq: customer data may not go to a third party without explicit consent"
+value = "explicit consent"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "لا يجوز استخدام بيانات الزبون ونقلها إلى طرف ثالث دون الحصول على موافقة صريحة منه"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 16. Name the courier and the ad platforms in the consent text."
+
+[[fact]]
+id = "iq.data.breach_notice"
+market = "IQ"
+claim = "Iraq: after a data breach the shop tells the customer, the ministry and the authorities at once"
+value = "at once"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "يجب على التاجر الإلكتروني إخطار الزبون المتضرر والوزارة والجهات المختصة فورًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 17."
+
+[[fact]]
+id = "iq.consumer.cancel_exceptions"
+market = "IQ"
+claim = "Iraq: goods made to the buyer's order and downloads cannot be cancelled"
+value = "excluded"
+unit = "text"
+source_url = "https://moj.gov.iq/upload/pdf/4818_compressed_323.pdf"
+source_type = "government"
+quote = "منتجات مصنعة بناءً على طلب الزبون أو وفقاً لمواصفات تم صنعها خصيصاً له"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Article 14, unless faulty or not as agreed. Media, software, papers, books, transport and food are on the list too."
+
+[[fact]]
+id = "iq.consumer.no_refund_right"
+market = "IQ"
+claim = "Iraq: the consumer law of 2010 itself holds no right to a swap or a refund"
+value = "not covered"
+unit = "text"
+source_url = "https://unescwa.org/sites/default/files/inline-files/ABLF-2023-consumer-CP-Iraq-english.pdf"
+source_type = "secondary"
+quote = "the right of substitution and refund are not covered by the law"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "UN ESCWA profile of 2023 on Law 1 of 2010; written before the e-commerce regulation of 2025, which makes the shop publish its return policy."
+
+[[fact]]
+id = "iq.consumer.product_data"
+market = "IQ"
+claim = "Iraq: the supplier makes sure the full data, specification and contents are fixed on the product"
+value = "required"
+unit = "text"
+source_url = "https://alp.unescwa.org/sites/default/files/2021-09/Iraq_Law1_y2010_Consumer_Protection_AR.pdf"
+source_type = "government"
+quote = "التأكد من تثبيت البيانات والمواصفات والمكونات الكاملة للمنتج"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 1 of 2010, article 7. Expiry dates and country of origin too. The text read names no label language."
+
+[[fact]]
+id = "iq.import.e_verification"
+market = "IQ"
+claim = "Iraq: certificates of origin and commercial invoices must be verified electronically since 10 July 2026"
+value = "2026-07-10"
+unit = "date"
+source_url = "https://www.deloitte.com/middle-east/en/services/tax/perspectives/iraq-customs-activates-electronic-verification-of-import.html"
+source_type = "secondary"
+quote = "Mandatory electronic verification of Certificates of Origin and Commercial Invoices as of 10 July 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Deloitte. Customs may hold the declaration when a paper is not verified."
+
+[[fact]]
+id = "iq.import.inspection_min"
+market = "IQ"
+claim = "Iraq: the inspection scheme for imported goods has no minimum shipment value"
+value = "no minimum"
+unit = "text"
+source_url = "https://verigates.bureauveritas.com/sites/verigates/files/2023-11/IRAQ%20%28IQB%20scheme%29%20Rev%206.8.pdf"
+source_type = "official"
+quote = "Minimum value subject to the programme: No"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Bureau Veritas data sheet of November 2023 for goods outside the conformity (VOC) list. Ask the inspection firm for the list valid now."
+
+[[fact]]
+id = "iq.tax.tin_online"
+market = "IQ"
+claim = "Iraq: the tax authority opened online registration for a unified tax number on 9 August 2026, new companies first"
+value = "2026-08-09"
+unit = "date"
+source_url = "https://www.deloitte.com/middle-east/en/services/tax/perspectives/the-general-commission-for-taxes-federal-iraq-announced-the-launch-of-their-online-tax-registration-platform.html"
+source_type = "secondary"
+quote = "The initial phase was launched on 9 August 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Deloitte, 12 August 2026: later phases are to cover all taxpayers; deadlines were not published. Others register by hand."
+
+[[fact]]
+id = "iq.creator.fee.max"
+market = "IQ"
+claim = "Iraq: yearly fee the media regulator set for creators with over 5 million followers"
+value = "1 million IQD"
+unit = "text"
+source_url = "https://aawsat.com/node/5125356"
+source_type = "secondary"
+quote = "مليون دينار عراقي (نحو 650 دولاراً) سنوياً"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Asharq Al-Awsat, 24 March 2025: 350,000 IQD a year under 500,000 followers, bands in between. An advertising tax is separate. Ask the creator for proof of registration."
+
+[[fact]]
+id = "iq.import.voc_cosmetics"
+market = "IQ"
+claim = "Iraq: cosmetics are on the list of goods that need a certificate of conformity"
+value = "listed"
+unit = "text"
+source_url = "https://cdn3-verigates.bureauveritas.com/sites/verigates/files/2024-07/VOC%20Iraq%20-%20List%20of%20products%20and%20standards_Ed%2024.5_Verigates.pdf"
+source_type = "official"
+quote = "Cosmetics (all kinds)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Bureau Veritas list, edition 24.5 of July 2024. Ask for the edition valid now."
+
+[[fact]]
+id = "iq.import.voc_toys"
+market = "IQ"
+claim = "Iraq: children's toys are on the list of goods that need a certificate of conformity"
+value = "listed"
+unit = "text"
+source_url = "https://cdn3-verigates.bureauveritas.com/sites/verigates/files/2024-07/VOC%20Iraq%20-%20List%20of%20products%20and%20standards_Ed%2024.5_Verigates.pdf"
+source_type = "official"
+quote = "Children toys"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As iq.import.voc_cosmetics. Battery chargers, electric kitchen machines and plastic kitchenware are listed too; clothes and shoes were not seen in the part read."
+
+[[fact]]
+id = "dz.law.ecommerce.register"
+market = "DZ"
+claim = "Algeria: online selling needs an entry in the trade register or the craft register"
+value = "required"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "L’activité de commerce électronique est soumise à inscription"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 8."
+
+[[fact]]
+id = "dz.law.ecommerce.domain_deposit"
+market = "DZ"
+claim = "Algeria: online selling may start only after the domain name is filed with the trade register centre CNRC"
+value = "required"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "L’exercice de l’activité du e-commerce est subordonné au dépôt du nom de domaine"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 9. The CNRC keeps the national file of online sellers."
+
+[[fact]]
+id = "dz.law.ecommerce.domain_suspended"
+market = "DZ"
+claim = "Algeria: the domain of a seller without a trade register entry is suspended"
+value = "domain suspended"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "procède, sur décision du ministère du commerce, systématiquement à la suspension de l’enregistrement"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 42, until the seller is in order."
+
+[[fact]]
+id = "dz.activity_code.ecommerce"
+market = "DZ"
+claim = "Algeria: trade register activity code for e-commerce"
+value = 607074
+unit = "text"
+source_url = "https://www.upgrowth.dz/code-activite/commerce-electronique-607074"
+source_type = "vendor"
+quote = "Non, commerce electronique (e-commerce) (code CNRC 607074) est classée LIBRE."
+accessed = 2026-12-30
+confidence = "low"
+notes = "A formation service's page, code 607074: free activity, no prior approval, auto-entrepreneur regime possible. Confirm with the CNRC, above all for plain resale."
+
+[[fact]]
+id = "dz.offer.identity"
+market = "DZ"
+claim = "Algeria: the online offer shows the tax number, the physical and electronic address and the phone"
+value = "required"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "le numéro d’identification fiscale, les adresses physique et électronique"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 11, with the trade register or craft card number."
+
+[[fact]]
+id = "dz.offer.price_ttc"
+market = "DZ"
+claim = "Algeria: the offer shows the price with all taxes"
+value = "all taxes in"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "la nature, les caractéristiques et le prix des biens ou services proposés en toutes taxes comprises."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 11. Also stock state, delivery terms and cost, guarantee, returns, payment ways, validity of the offer."
+
+[[fact]]
+id = "dz.offer.fine.max"
+market = "DZ"
+claim = "Algeria: highest fine for an offer with missing data or a wrong order flow"
+value = 500000
+unit = "DZD"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "Est puni d’une amende de 50.000 DA à 500.000 DA, tout e-fournisseur qui enfreint"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 39, for articles 11 and 12; payment access can be cut for up to six months. Doubled on repeat within twelve months (article 48)."
+
+[[fact]]
+id = "dz.order.steps"
+market = "DZ"
+claim = "Algeria: an online order passes through three compulsory steps"
+value = 3
+unit = "steps"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "La commande d’un produit ou d’un service passe par trois étapes obligatoires"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes three in words (trois)"
+notes = "Law 18-05, article 12: contract terms shown, buyer checks and corrects, buyer confirms. The buyer's choice must be explicit, so no ticked boxes."
+
+[[fact]]
+id = "dz.preorder.no_payment"
+market = "DZ"
+claim = "Algeria: a pre-order may be paid only when the product is in stock"
+value = "only in stock"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "La précommande ne peut faire l’objet d’un paiement que lorsque le produit sera disponible en stock."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 15. Money taken earlier must be paid back. Orders for goods out of stock may not be confirmed (article 24)."
+
+[[fact]]
+id = "dz.delivery.receipt"
+market = "DZ"
+claim = "Algeria: the seller makes the buyer sign for the delivery"
+value = "required"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "le e-fournisseur doit exiger du e-consommateur d’en accuser réception."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 17; the buyer gets a copy."
+
+[[fact]]
+id = "dz.invoice.each_sale"
+market = "DZ"
+claim = "Algeria: each online sale needs an invoice handed to the buyer"
+value = "required"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "donne lieu à l’établissement, par le e-fournisseur, d’une facture, remise au e-consommateur."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 20; on paper if the buyer asks. Fines come from Law 04-02 (article 44)."
+
+[[fact]]
+id = "dz.refund.days"
+market = "DZ"
+claim = "Algeria: refund time after a late, wrong or faulty delivery comes back"
+value = 15
+unit = "days"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "dans un délai de quinze (15) jours, à compter de la date de réception du produit."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, articles 22 and 23. The seller pays the return of wrong or faulty goods."
+
+[[fact]]
+id = "dz.records.fine.max"
+market = "DZ"
+claim = "Algeria: highest fine for an online seller that keeps no register of its sales"
+value = 200000
+unit = "DZD"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "Est puni d’une amende de 20.000 DA à 200.000 DA tout e-fournisseur qui ne respecte pas"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, articles 25 and 41: keep the record of each sale and send it to the CNRC electronically."
+
+[[fact]]
+id = "dz.marketing.optin"
+market = "DZ"
+claim = "Algeria: marketing messages to people who did not agree first are banned"
+value = "opt-in"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "Est interdite la prospection directe par envoi de message par voie de communications électroniques"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 31; the seller proves the consent (article 33). Applies to SMS, e-mail and chat apps."
+
+[[fact]]
+id = "dz.marketing.optout_hours"
+market = "DZ"
+claim = "Algeria: an opt-out takes effect within 24 hours"
+value = 24
+unit = "hours"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "de prendre les mesures nécessaires pour respecter sa volonté et ce dans un délai de 24 heures."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 32."
+
+[[fact]]
+id = "dz.marketing.fine.max"
+market = "DZ"
+claim = "Algeria: highest fine for breaking the advertising and marketing message rules"
+value = 500000
+unit = "DZD"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "est punie d’une amende de 50.000 DA à 500.000 DA toute infraction aux dispositions des articles 30,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 40, for articles 30, 31, 32 and 34."
+
+[[fact]]
+id = "dz.data.consent"
+market = "DZ"
+claim = "Algeria: the shop gets the buyer's agreement before it collects data"
+value = "consent first"
+unit = "text"
+source_url = "https://www.arpce.dz/fr/file/l7w4c3"
+source_type = "government"
+quote = "recueillir l'accord des e-consommateurs préalablement à la collecte des données"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 18-05, article 26: only data the sale needs."
+
+[[fact]]
+id = "dz.data.anpdp_notice"
+market = "DZ"
+claim = "Algeria: every processing of personal data is declared to the data authority ANPDP first"
+value = "required"
+unit = "text"
+source_url = "https://www.gide.com/en/news-insights/protection-of-personal-data-focus-on-algerian-regulations/"
+source_type = "secondary"
+quote = "any processing of personal data is subject to a prior notification to the ANPDP."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Gide law firm, 1 July 2026, on Law 18-07 as changed by Law 25-11. Penalties up to 5 years and 500,000 DZD depending on the breach."
+
+[[fact]]
+id = "dz.data.transfer"
+market = "DZ"
+claim = "Algeria: sending customer data abroad needs the ANPDP's authorisation"
+value = "authorisation"
+unit = "text"
+source_url = "https://zoomalgerie.com/loi-18-07-protection-donnees-algerie/"
+source_type = "secondary"
+quote = "ne peut transférer des données à caractère personnel vers un État étranger que sur autorisation de l’ANPDP"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 18-07, article 44, as told by a business guide of August 2026. A foreign shop platform or a Meta pixel falls under this."
+
+[[fact]]
+id = "dz.label.arabic"
+market = "DZ"
+claim = "Algeria: compulsory product information is written in Arabic, other languages may be added"
+value = "Arabic"
+unit = "text"
+source_url = "https://extranet.who.int/nutrition/gina/sites/default/filesstore/DZA%20Etiquetage%202013.pdf"
+source_type = "government"
+quote = "doivent être rédigées essentiellement en langue arabe"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Executive decree 13-378 of 2013, article 7."
+
+[[fact]]
+id = "dz.label.before_purchase"
+market = "DZ"
+claim = "Algeria: in distance selling the compulsory label data is given before the purchase"
+value = "before purchase"
+unit = "text"
+source_url = "https://extranet.who.int/nutrition/gina/sites/default/filesstore/DZA%20Etiquetage%202013.pdf"
+source_type = "government"
+quote = "sont fournies avant la conclusion de l'achat"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Executive decree 13-378, article 5, except the shelf life. Put the label data on the product page."
+
+[[fact]]
+id = "dz.sales.decree"
+market = "DZ"
+claim = "Algeria: sales, promotions and clearances follow decree 06-215"
+value = "decree 06-215"
+unit = "text"
+source_url = "https://www.algerie360.com/soldes-dete-2026-en-algerie-voici-les-dates-officielles/"
+source_type = "secondary"
+quote = "définit les règles applicables aux différentes formes de vente à prix réduits."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Press on the summer sales of 26 July to 6 September 2026. The ministry's own pages on the declaration did not open; ask the provincial trade office before a sale campaign."
+
+[[fact]]
+id = "dz.sales.real_discount"
+market = "DZ"
+claim = "Algeria: the ministry asks sellers for real discounts with both prices shown"
+value = "both prices"
+unit = "text"
+source_url = "https://www.algerie360.com/soldes-dete-2026-en-algerie-voici-les-dates-officielles/"
+source_type = "secondary"
+quote = "remises réelles et transparentes"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As dz.sales.decree."
+
+[[fact]]
+id = "dz.register.update_month"
+market = "DZ"
+claim = "Algeria: a law voted in April 2026 has traders update their register entry within a month"
+value = "one month"
+unit = "text"
+source_url = "https://fr.apanews.net/society/algerie-nouvelle-loi-commerciale-entre-ambitions-et-doutes/"
+source_type = "secondary"
+quote = "dans un délai d’un mois"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vote of the lower house on 28 to 30 April 2026, a change of Law 04-08. The final text in the gazette was not read."
+
+[[fact]]
+id = "dz.import.cosmetics_auth"
+market = "DZ"
+claim = "Algeria: importing cosmetics and body care needs a prior authorisation of the trade ministry"
+value = "authorisation"
+unit = "text"
+source_url = "https://www.tsa-algerie.com/importations-de-nouveaux-produits-soumis-a-une-autorisation-prealable-document/"
+source_type = "secondary"
+quote = "produits cosmétiques et d’hygiène corporelle"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Press on a bank association note of 27 February 2018. The ministry's page on the file exists but did not open; ask it for the present list."
+
+[[fact]]
+id = "dz.import.toys_auth"
+market = "DZ"
+claim = "Algeria: products for children's teaching and play stand on the list of special-risk goods with prior authorisation"
+value = "listed"
+unit = "text"
+source_url = "https://www.tsa-algerie.com/importations-de-nouveaux-produits-soumis-a-une-autorisation-prealable-document/"
+source_type = "secondary"
+quote = "produits destinés à l’éducation et à la récréation des enfants"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As dz.import.cosmetics_auth. Cleaning agents are on the list too."
+
+[[fact]]
+id = "tn.offer.identity"
+market = "TN"
+claim = "Tunisia: before the contract the seller gives identity, address and phone"
+value = "required"
+unit = "text"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "L'identité, l'adresse et le téléphone du vendeur"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 25. The list goes on: order steps, product and price, delivery cost, guarantee, payment, delivery time, withdrawal, order confirmation."
+
+[[fact]]
+id = "tn.offer.tax_id"
+market = "TN"
+claim = "Tunisia: the trade ministry wants the trade name, the unique company number, address and contact on the offer"
+value = "required"
+unit = "text"
+source_url = "https://www.tunisienumerique.com/protection-du-consommateur-et-commerce-electronique-rappel-des-regles-par-le-ministere-du-commerce-et-du-developpement-des-exportations/"
+source_type = "secondary"
+quote = "L'identité du vendeur : nom commercial, identifiant unique de l'entreprise, adresse et moyens de contact"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Ministry notice of June 2025 as told by the press: it covers sites, apps and social media pages. Laws named: 92-117, 98-40, 2000-83."
+
+[[fact]]
+id = "tn.offer.costs"
+market = "TN"
+claim = "Tunisia: price, guarantee terms and delivery cost stand on the offer"
+value = "required"
+unit = "text"
+source_url = "https://www.tunisienumerique.com/protection-du-consommateur-et-commerce-electronique-rappel-des-regles-par-le-ministere-du-commerce-et-du-developpement-des-exportations/"
+source_type = "secondary"
+quote = "La description précise du produit ou du service, le prix, les conditions de garantie, les frais de livraison"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As tn.offer.tax_id. Delivery time, payment ways and return rules are on the same list."
+
+[[fact]]
+id = "tn.order.recap"
+market = "TN"
+claim = "Tunisia: the buyer can review the whole order before the contract"
+value = "required"
+unit = "text"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "Avant la conclusion du contrat, le vendeur doit permettre au consommateur de récapituler définitivement"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 27: confirm or change the order."
+
+[[fact]]
+id = "tn.order.document_days"
+market = "TN"
+claim = "Tunisia: on request the buyer gets a document of the sale within 10 days"
+value = 10
+unit = "days"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "Le vendeur doit fournir au consommateur, à sa demande, et dans les 10 jours suivant la conclusion du contrat"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 29. Send it with every order."
+
+[[fact]]
+id = "tn.refund.days"
+market = "TN"
+claim = "Tunisia: refund time after a withdrawal, in working days"
+value = 10
+unit = "days"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "le vendeur est tenu de rembourser le montant payé au consommateur dans les 10 jours ouvrables"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 30, from the return of the goods. The buyer pays the return cost."
+
+[[fact]]
+id = "tn.unsolicited"
+market = "TN"
+claim = "Tunisia: goods nobody ordered may not be delivered against payment"
+value = "banned"
+unit = "text"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "Il est interdit au vendeur de délivrer un produit non commandé par le consommateur"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 26. Confirm each cash order before it ships."
+
+[[fact]]
+id = "tn.stockout.notice_hours"
+market = "TN"
+claim = "Tunisia: a stock-out is told to the buyer at least 24 hours before the delivery date, with full refund"
+value = 24
+unit = "hours"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "dans un délai maximum de 24 heures avant la date de livraison prévue au contrat"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 35."
+
+[[fact]]
+id = "tn.offer.fine.max"
+market = "TN"
+claim = "Tunisia: highest fine for missing offer data, no order review or no sale document"
+value = 5000
+unit = "TND"
+source_url = "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+source_type = "government"
+quote = "est puni d'une amende de 500 à 5000 dinars."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2000-83, article 49, for articles 25, 27, 29, 31, 34 and 35. The seller carries the proof (article 36)."
+
+[[fact]]
+id = "tn.sales.winter.2027"
+market = "TN"
+claim = "Tunisia: winter sales start on 15 January 2027 for six weeks"
+value = "2027-01-15"
+unit = "date"
+source_url = "https://managers-tn.com/2026/12/23/soldes-en-tunisie-ce-que-les-commercants-doivent-faire-avant-le-jour-j"
+source_type = "secondary"
+quote = "Les soldes d’hiver feront leur retour le vendredi 15 janvier 2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Business press, 23 December 2026; two more weeks possible."
+
+[[fact]]
+id = "tn.sales.min_cut"
+market = "TN"
+claim = "Tunisia: lowest price cut allowed in the official sales"
+value = 0.2
+unit = "share"
+source_url = "https://managers-tn.com/2026/12/23/soldes-en-tunisie-ce-que-les-commercants-doivent-faire-avant-le-jour-j"
+source_type = "secondary"
+quote = "une réduction d’au moins 20 %."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "20 % in the quote"
+notes = "As tn.sales.winter.2027. Both prices are shown, the old one struck through."
+
+[[fact]]
+id = "tn.sales.declare_days"
+market = "TN"
+claim = "Tunisia: shops that join the sales declare it at least 15 days before"
+value = 15
+unit = "days"
+source_url = "https://managers-tn.com/2026/12/23/soldes-en-tunisie-ce-que-les-commercants-doivent-faire-avant-le-jour-j"
+source_type = "secondary"
+quote = "Toute enseigne souhaitant y prendre part doit effectuer une déclaration préalable, au minimum 15 jours avant le lancement."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "On the ministry's online platform. For the winter sales of 2027 the date is 31 December 2026. The article does not name online shops, ask the regional trade office."
+
+[[fact]]
+id = "tn.data.inpdp_declaration"
+market = "TN"
+claim = "Tunisia: processing personal data needs a prior declaration to the data authority INPDP"
+value = "required"
+unit = "text"
+source_url = "https://www.dpo-consulting.com/fr-fr/blog/loi-tunisienne-sur-la-protection-des-donnees"
+source_type = "secondary"
+quote = "déposer une déclaration préalable auprès de l'INPDP pour toute activité de traitement de données."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consultant's guide to Law 2004-63, article 7. Not doing it can bring one year of prison and 5,000 dinars."
+
+[[fact]]
+id = "tn.data.fine.max"
+market = "TN"
+claim = "Tunisia: highest fine for processing data without the declaration or authorisation"
+value = 5000
+unit = "TND"
+source_url = "https://www.dpo-consulting.com/fr-fr/blog/loi-tunisienne-sur-la-protection-des-donnees"
+source_type = "secondary"
+quote = "jusqu'à un an d'emprisonnement et 5 000 dinars d'amende"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As tn.data.inpdp_declaration. Transfers abroad need written consent and an authorisation too. A new data law was still in parliament in 2026."
+
+[[fact]]
+id = "tn.social_selling.bill"
+market = "TN"
+claim = "Tunisia: a bill on marketing over websites and social networks was in committee in June 2026"
+value = "bill"
+unit = "text"
+source_url = "https://fr.allafrica.com/stories/202606020673.html"
+source_type = "secondary"
+quote = "encadrer l'exercice des activités de marketing et de promotion sur les sites internet et les réseaux sociaux."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "No law yet in what was read. Check again before paying creators in 2027."
+
+[[fact]]
+id = "tn.import.prior_control"
+market = "TN"
+claim = "Tunisia: cosmetics, perfumes, office goods and underwear fall under prior import control"
+value = "prior control"
+unit = "text"
+source_url = "https://www.webdo.tn/fr/actualite/national/tunisie-les-produits-concernes-par-le-controle-prealable-de-limportation/189197/"
+source_type = "secondary"
+quote = "les produits cosmétiques, les parfums, les produits bureautiques ainsi que les sous-vêtements pour homme et femme."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Trade union voice in the press of 17 October 2022, some electrical goods too. Whether the list is the same in 2027 was not read."
+
+[[fact]]
+id = "tn.import.factory_direct"
+market = "TN"
+claim = "Tunisia: goods under prior control must be bought straight from the factory abroad"
+value = "factory only"
+unit = "text"
+source_url = "https://www.webdo.tn/fr/actualite/national/tunisie-les-produits-concernes-par-le-controle-prealable-de-limportation/189197/"
+source_type = "secondary"
+quote = "l’importation de ces produits directement de l’usine qui les produit dans le pays exportateur."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As tn.import.prior_control. An invoice from a wholesaler or a marketplace does not meet it."
+
+[[fact]]
+id = "tn.einvoice.services_2026"
+market = "TN"
+claim = "Tunisia: electronic invoicing covers service trades since 1 January 2026"
+value = "2026-01-01"
+unit = "date"
+source_url = "https://businessnews.com.tn/2025/12/30/facture-electronique-ce-qui-va-reellement-changer-a-partir-du-1er-janvier-2026/1380856/"
+source_type = "secondary"
+quote = "les professions de services entrent désormais pleinement dans le champ du dispositif à compter du 1er janvier 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Business press. The article says all operators are to be covered in the end and does not speak of small shops selling to consumers: ask the tax office."
+
+[[fact]]
+id = "ly.offer.identity"
+market = "LY"
+claim = "Libya: before the contract the seller gives name, address, phone and e-mail"
+value = "required"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "Name, address, phone number, and email of the seller or service provider."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 48, in the law society's English version. In force from its issue (article 87)."
+
+[[fact]]
+id = "ly.offer.price"
+market = "LY"
+claim = "Libya: the buyer sees nature, specification and price of the product before the contract"
+value = "required"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "Nature, specifications, and price of the product or service."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 48."
+
+[[fact]]
+id = "ly.offer.costs"
+market = "LY"
+claim = "Libya: delivery, insurance and other costs are shown before the contract"
+value = "required"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "Delivery expenses, insurance amount, and any other expenses."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 48. The list also has guarantee, payment ways, delivery time, how to withdraw, return and refund deadlines."
+
+[[fact]]
+id = "ly.order.review"
+market = "LY"
+claim = "Libya: the buyer can review and change all choices before the contract is final"
+value = "required"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "The seller must enable the consumer—before finalizing the contract—to review all of his choices"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 50."
+
+[[fact]]
+id = "ly.order.no_unsolicited"
+market = "LY"
+claim = "Libya: goods may not be delivered against payment without a contract"
+value = "banned"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "It is prohibited for the seller to deliver a product conditioned upon payment"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 49. Confirm each cash order before it ships."
+
+[[fact]]
+id = "ly.order.document_days"
+market = "LY"
+claim = "Libya: on request the buyer gets the data of the sale within ten days"
+value = "ten days"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "The seller must provide the consumer—upon request—within ten days following the conclusion of the contract"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 51."
+
+[[fact]]
+id = "ly.stockout.notice_hours"
+market = "LY"
+claim = "Libya: a stock-out is told to the buyer at least 24 hours before the delivery date"
+value = 24
+unit = "hours"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "the seller must inform the consumer within a maximum period of 24 hours before the delivery date"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 56."
+
+[[fact]]
+id = "ly.offer.proof"
+market = "LY"
+claim = "Libya: in a dispute the seller proves that all duties were met"
+value = "seller proves"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/"
+source_type = "secondary"
+quote = "In the event of a dispute, the seller is required to prove that he has fulfilled his obligations"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law 6 of 2022, article 57. Keep screenshots of the offer and the buyer's confirmation."
+
+[[fact]]
+id = "ly.law.ecommerce.permit"
+market = "LY"
+claim = "Libya: the economy ministry gives an e-commerce permit to a store that already exists"
+value = "existing store"
+unit = "text"
+source_url = "https://spos.ly/blog/ecommerce-license-libya-guide"
+source_type = "vendor"
+quote = "الإذن يُمنح لمتجر قائم لا لفكرة على ورق"
+accessed = 2026-12-30
+confidence = "low"
+notes = "A store software vendor's guide of 15 October 2026 on decision 7 of 2023: file online with the store's link, activity and contact data. Fee, duration and nationality are not given."
+
+[[fact]]
+id = "ly.label.arabic"
+market = "LY"
+claim = "Libya: importer data on the pack and the product is in Arabic"
+value = "Arabic"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/decision-no-398-of-2023-regarding-the-regulation-of-the-import-of-goods-and-a-ruling-report/?print=1"
+source_type = "secondary"
+quote = "in the Arabic language"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decision 398 of 2023, article 2, from 1 October 2023. The pack also shows the importer's commercial register number and the production and expiry dates."
+
+[[fact]]
+id = "ly.label.confiscation"
+market = "LY"
+claim = "Libya: goods without the compulsory pack data do not enter the country"
+value = "refused entry"
+unit = "text"
+source_url = "https://lawsociety.ly/en/legislation/decision-no-398-of-2023-regarding-the-regulation-of-the-import-of-goods-and-a-ruling-report/?print=1"
+source_type = "secondary"
+quote = "shall be prevented from entering Libyan territory"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decision 398 of 2023, articles 3 and 4; goods already inside can be confiscated."
+
+[[fact]]
+id = "ly.import.inspection"
+market = "LY"
+claim = "Libya: the certificate of conformity programme covers all products"
+value = "all products"
+unit = "text"
+source_url = "https://cdn3-verigates.bureauveritas.com/sites/verigates/files/2022-11/LIBYA%20%28VOC%29%20Datasheet%20Rev%201.5_0.pdf"
+source_type = "official"
+quote = "Subjected goods: All products."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Bureau Veritas data sheet of November 2022, no minimum value. Toys, food, medical goods and batteries carry extra Libyan rules with Arabic markings. Ask the inspection firm for the version valid now."
+
+[[fact]]
+id = "ly.law.ecommerce.live_store"
+market = "LY"
+claim = "Libya: the e-commerce permit asks for a live store on its own domain"
+value = "live store"
+unit = "text"
+source_url = "https://spos.ly/blog/online-store-libya-step-by-step"
+source_type = "vendor"
+quote = "متجراً حياً على نطاقه"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Store software vendor, 15 October 2026. So build the store first, file on the ministry's portal next, sell after the permit."
+
+[[fact]]
+id = "bd.prepay.cap"
+market = "BD"
+claim = "Bangladesh: highest advance payment when the goods cannot be handed to the courier within 48 hours"
+value = 0.1
+unit = "share"
+source_url = "https://bdnews24.com/business/bangladesh-orders-e-commerce-firms-to-release-products-in-48-hours"
+source_type = "secondary"
+quote = "The e-commerce firms cannot charge more than 10 percent in advance."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "10 percent in the quote"
+notes = "Digital Commerce Operation Guidelines 2021. The full price is allowed only for goods ready to ship, or through an escrow service that Bangladesh Bank allows."
+
+[[fact]]
+id = "bd.prepay.ready"
+market = "BD"
+claim = "Bangladesh: full advance payment is allowed only for goods that are ready to ship"
+value = "ready to ship"
+unit = "text"
+source_url = "https://mahbub-law.com/ministry-of-commerce-issues-detailed-guidelines-on-e-commerce-business"
+source_type = "secondary"
+quote = "100% advance payments can be taken only for goods that are 'ready to ship'."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021, told by a Dhaka law firm. Dropshipping from abroad cannot meet it."
+
+[[fact]]
+id = "bd.delivery.handover_hours"
+market = "BD"
+claim = "Bangladesh: a prepaid parcel goes to the courier within 48 hours"
+value = 48
+unit = "hours"
+source_url = "https://mahbub-law.com/ministry-of-commerce-issues-detailed-guidelines-on-e-commerce-business"
+source_type = "secondary"
+quote = "The product has to be handed over to the delivery-man within 48 hours"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021."
+
+[[fact]]
+id = "bd.delivery.other_city_days"
+market = "BD"
+claim = "Bangladesh: longest delivery time of a prepaid order to another city or village"
+value = 10
+unit = "days"
+source_url = "https://www.thedailystar.net/law-our-rights/news/overview-the-digital-commerce-operation-guidelines-2021-2128871"
+source_type = "secondary"
+quote = "if delivered in a different city, it shall be delivered within 10 days."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021. Same city: bd.consumer.delivery_days."
+
+[[fact]]
+id = "bd.refund.hours"
+market = "BD"
+claim = "Bangladesh: refund time when a fully paid order cannot be delivered"
+value = 72
+unit = "hours"
+source_url = "https://www.thedailystar.net/node/3171656"
+source_type = "secondary"
+quote = "full refund must be made within the next 72 hours"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "After a notice to the buyer within 48 hours. Late delivery after an advance: full refund within 10 days by the same payment way (bdnews24, Mahbub & Company)."
+
+[[fact]]
+id = "bd.offer.bangla"
+market = "BD"
+claim = "Bangladesh: the shop's terms are in Bangla, another language may be added"
+value = "Bangla"
+unit = "text"
+source_url = "https://mahbub-law.com/ministry-of-commerce-issues-detailed-guidelines-on-e-commerce-business"
+source_type = "secondary"
+quote = "must be listed in Bangla and presented in a clear manner"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021. Sales, refund, exchange, delivery way and time."
+
+[[fact]]
+id = "bd.offer.licence_shown"
+market = "BD"
+claim = "Bangladesh: the seller shows its trade licence and business ID on the page"
+value = "required"
+unit = "text"
+source_url = "https://www.thedailystar.net/node/3171656"
+source_type = "secondary"
+quote = "The sellers must obtain and present their trade licence, Unique Business Authentication Number (UBID) etc."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Whichever papers apply to the seller. The ID is today called DBID, see bd.law.ecommerce.dbid."
+
+[[fact]]
+id = "bd.offer.product_data"
+market = "BD"
+claim = "Bangladesh: the product page tells brand, model, country of origin and delivery time"
+value = "required"
+unit = "text"
+source_url = "https://www.thedailystar.net/node/3171656"
+source_type = "secondary"
+quote = "clarify details like brand, model, country of origin and delivery time"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Also measures, colour, material, price with delivery, dates of making and expiry."
+
+[[fact]]
+id = "bd.complaints.hours"
+market = "BD"
+claim = "Bangladesh: complaints are recorded and answered within 72 hours"
+value = 72
+unit = "hours"
+source_url = "https://www.thedailystar.net/node/3171656"
+source_type = "secondary"
+quote = "Such complaints must be recorded and addressed within 72 hours."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021. Bad reviews may not be deleted."
+
+[[fact]]
+id = "bd.records.years"
+market = "BD"
+claim = "Bangladesh: sale records are kept for six years"
+value = "six years"
+unit = "text"
+source_url = "https://vdb-loi.com/wp-content/uploads/2021/10/Bangladesh-New-Rules-for-E-Commerce-Marketplaces-Need-to-Register-Deliver-within-5-or-10-days.pdf"
+source_type = "secondary"
+quote = "all details of transactions conducted via e-commerce sites need to be preserved for at least six years"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021."
+
+[[fact]]
+id = "bd.law.foreign_registered"
+market = "BD"
+claim = "Bangladesh: a foreign online business must be registered in Bangladesh before it starts"
+value = "registration first"
+unit = "text"
+source_url = "https://mahbub-law.com/ministry-of-commerce-issues-detailed-guidelines-on-e-commerce-business"
+source_type = "secondary"
+quote = "Foreign DCBs have to be registered in Bangladesh before they can commence business in Bangladesh"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021."
+
+[[fact]]
+id = "bd.law.guideline_sanction"
+market = "BD"
+claim = "Bangladesh: breaking the guidelines can cost the trade licence, the company or the VAT registration"
+value = "licence loss"
+unit = "text"
+source_url = "https://vdb-loi.com/wp-content/uploads/2021/10/Bangladesh-New-Rules-for-E-Commerce-Marketplaces-Need-to-Register-Deliver-within-5-or-10-days.pdf"
+source_type = "secondary"
+quote = "cancelling of a trade license, company registration or the VAT registration"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The guidelines hold no fine of their own; the consumer law does (bd.consumer.delivery_fine)."
+
+[[fact]]
+id = "bd.consumer.delivery_fine"
+market = "BD"
+claim = "Bangladesh: highest fine for not delivering as promised"
+value = 50000
+unit = "BDT"
+source_url = "https://www.lawyersnjurists.com/article/the-consumers-right-protection-act-2009-part-4"
+source_type = "secondary"
+quote = "or with fine not exceeding Taka 50 (fifty) thousands, or with both."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "50 (fifty) thousands is 50,000"
+notes = "Consumers' Right Protection Act 2009, up to one year of prison or 50,000 taka or both. The page is an unofficial English text; section numbers differ from the official Bengali one (there section 45)."
+
+[[fact]]
+id = "bd.consumer.false_ad_fine"
+market = "BD"
+claim = "Bangladesh: highest fine for a false advertisement"
+value = 200000
+unit = "BDT"
+source_url = "https://www.lawyersnjurists.com/article/the-consumers-right-protection-act-2009-part-4"
+source_type = "secondary"
+quote = "or with fine not exceeding Taka 2 (two) lacs, or with both."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "2 lacs is 200,000"
+notes = "Consumers' Right Protection Act 2009, up to one year of prison or 200,000 taka or both."
+
+[[fact]]
+id = "bd.lottery.ban"
+market = "BD"
+claim = "Bangladesh: no lottery or raffle in an online shop against the existing law"
+value = "banned"
+unit = "text"
+source_url = "https://www.thedailystar.net/law-our-rights/news/overview-the-digital-commerce-operation-guidelines-2021-2128871"
+source_type = "secondary"
+quote = "no lottery or raffle-draw may be made in contravention to the existing provisions."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Digital Commerce Operation Guidelines 2021. A giveaway by draw is a risk; gift cards and wallets need the central bank's approval."
+
+[[fact]]
+id = "bd.law.authority_plan"
+market = "BD"
+claim = "Bangladesh: in August 2026 the government was still only considering an e-commerce authority"
+value = "considered"
+unit = "text"
+source_url = "https://www.bssnews.net/js-session/419482/Govt-to-form-e-commerce-authority-to-regulate-online-business:-Muktadir-tells-JS"
+source_type = "secondary"
+quote = "the government is actively considering the formation of e-commerce authority to properly regulate the online business."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "BSS, 30 August 2026. About 1,902 online businesses held a digital registration, so the ID also sets a shop apart."
+
+[[fact]]
+id = "bd.ads.foreign_platform_draft"
+market = "BD"
+claim = "Bangladesh: a draft policy of July 2026 makes foreign ad platforms get a DBID"
+value = "draft"
+unit = "text"
+source_url = "https://www.dhakatribune.com/amp/business/416168/govt-drafts-policy-for-mandatory-registration-of"
+source_type = "secondary"
+quote = "Foreign platforms must obtain DBID certification before running commercial ad campaigns."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cross-Border Digital Trade Policy 2026, comments until 6 August 2026. Not in force in what was read."
+
+[[fact]]
+id = "bd.data.act"
+market = "BD"
+claim = "Bangladesh: the Personal Data Protection Act exists since April 2026"
+value = "2026-04-15"
+unit = "date"
+source_url = "https://www.thedailystar.net/slow-reads/big-picture/news/why-bangladeshs-new-data-protection-law-may-fail-protect-your-data-4217396"
+source_type = "secondary"
+quote = "became the Personal Data Protection Act on April 15, 2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Another page says 10 April 2026. Consent before collection is the rule."
+
+[[fact]]
+id = "bd.data.start_delay"
+market = "BD"
+claim = "Bangladesh: parts of the data law start 18 months after the gazette"
+value = 18
+unit = "months"
+source_url = "https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401"
+source_type = "secondary"
+quote = "will take effect 18 months after its official publication in the government gazette."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The ordinance was gazetted in November 2025, so about May 2027."
+
+[[fact]]
+id = "bd.data.consent"
+market = "BD"
+claim = "Bangladesh: informed and explicit consent before personal data is collected"
+value = "explicit consent"
+unit = "text"
+source_url = "https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401"
+source_type = "secondary"
+quote = "Individuals must provide informed and explicit consent before their personal data is collected or processed."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Written on the ordinance of 2025, which became the act. No targeted ads to minors."
+
+[[fact]]
+id = "bd.product.bsti_toys"
+market = "BD"
+claim = "Bangladesh: toys and plastic feeding bottles need the BSTI mark under orders of 2026"
+value = "BSTI mark"
+unit = "text"
+source_url = "https://www.sgs.com/en-dj/news/2026/08/safeguards-11226-bangladesh-mandates-national-standards-and-certification-for-toys-and-other-consumer-goods"
+source_type = "secondary"
+quote = "mandates the use of the Bangladesh Standards and Testing Institution (BSTI) mark for compliant products mentioned above."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "SGS, August 2026, on orders 232 and 233 of 2026; feeding bottles from 23 August 2026, the toy date is not on the page. LED lamps, synthetic saris and women's dress fabrics are listed too."
+
+[[fact]]
+id = "bd.label.origin"
+market = "BD"
+claim = "Bangladesh: goods show the country of origin in large lasting letters on the label or container"
+value = "required"
+unit = "text"
+source_url = "https://trade.gov/country-commercial-guides/bangladesh-labelingmarking-requirements"
+source_type = "government"
+quote = "All goods must show the country of origin in large indelible letters, preferably in English, on the label or container."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "US commercial guide, 19 March 2026, for imported goods."
+
+[[fact]]
+id = "bd.label.fine"
+market = "BD"
+claim = "Bangladesh: highest fine for selling packed goods without the compulsory pack data"
+value = 50000
+unit = "BDT"
+source_url = "https://www.lawyersnjurists.com/article/the-consumers-right-protection-act-2009-part-4"
+source_type = "secondary"
+quote = "or with fine not exceeding Taka 50 (fifty) thousands, or with both."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "50 (fifty) thousands is 50,000"
+notes = "Consumers' Right Protection Act 2009, section 32 of the unofficial English text (section 37 in the Bengali one), or up to one year of prison."
+
+[[fact]]
+id = "bd.cosmetics.licence"
+market = "BD"
+claim = "Bangladesh: nobody may make, distribute or import cosmetics without a licence of the drug administration DGDA"
+value = "licence"
+unit = "text"
+source_url = "https://resource.ogrlegal.com/posts/2023-09-25-bangladesh-first-regulations-cosmetics/"
+source_type = "secondary"
+quote = "No one can manufacture, distribute, import, or export cosmetics without a license"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Drugs and Cosmetics Act 2023 told by a law firm in September 2023; products are registered too. The detailed rules were still to come then."
+
+[[fact]]
+id = "ro.withdrawal_button.start"
+market = "RO"
+claim = "Romania: the withdrawal button is in force under emergency ordinance OUG 18/2026"
+value = "2026-06-19"
+unit = "date"
+source_url = "https://newsweek.ro/tehnologie/vinzi-produse-sau-servicii-online-pune-buton-de-retragere-nu-ai-amenda-ajunge-pana-la-100000-lei"
+source_type = "secondary"
+quote = "Pe 19 iunie 2026, a intrat în vigoare OUG 18/2026."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It changes OUG 34/2014 and Law 363/2007."
+
+[[fact]]
+id = "ro.withdrawal_button.fine"
+market = "RO"
+claim = "Romania: highest fine named for a shop without the withdrawal button"
+value = 100000
+unit = "RON"
+source_url = "https://newsweek.ro/tehnologie/vinzi-produse-sau-servicii-online-pune-buton-de-retragere-nu-ai-amenda-ajunge-pana-la-100000-lei"
+source_type = "secondary"
+quote = "amenzi de până la 100.000 lei per abatere constatată"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Press figure; another paper names 15,000 lei for a shop that only offers a form to download. The ordinance text was not read."
+
+[[fact]]
+id = "ro.reviews.fake_ban"
+market = "RO"
+claim = "Romania: publishing or allowing fake, bought or manipulated reviews is banned"
+value = "banned"
+unit = "text"
+source_url = "https://www.capital.ro/noi-reguli-pentru-magazinele-online-si-marketplace-uri-ce-obligatii-introduce-oug-18-2026.html"
+source_type = "secondary"
+quote = "Publicarea sau permiterea unor recenzii false, cumpărate ori manipulate este interzisă."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "OUG 18/2026. The shop also says whether and how it checks reviews."
+
+[[fact]]
+id = "ro.order_button.warning"
+market = "RO"
+claim = "Romania: the order button warns that the order brings a duty to pay"
+value = "required"
+unit = "text"
+source_url = "https://www.avocatnet.ro/articol_72997/Ghid-ANPC-Ce-informa%C8%9Bii-trebuie-s%C4%83-prime%C8%99ti-inainte-s%C4%83-ape%C8%99i-butonul-%E2%80%9EComand%C4%83.html"
+source_type = "secondary"
+quote = "acesta trebuie să conțină o atenționare că finalizarea comenzii atrage obligația de a plăti"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Press of 9 November 2026 on the consumer authority's guide of July 2026."
+
+[[fact]]
+id = "ro.language.romanian"
+market = "RO"
+claim = "Romania: product information for consumers must also be in Romanian"
+value = "Romanian"
+unit = "text"
+source_url = "https://cms.law/en/int/expert-guides/ecommerce-in-CEE/romania"
+source_type = "secondary"
+quote = "all information concerning the products provided to consumers in Romania must (also) be provided in Romanian."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "CMS law firm guide."
+
+[[fact]]
+id = "ro.marketing.optin"
+market = "RO"
+claim = "Romania: marketing e-mails need the receiver's prior express consent"
+value = "opt-in"
+unit = "text"
+source_url = "https://cms.law/en/int/expert-guides/ecommerce-in-CEE/romania"
+source_type = "secondary"
+quote = "Commercial emails require prior express consent from recipients."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Exception for own similar products to a customer, with an easy opt-out."
+
+[[fact]]
+id = "ro.licence.none"
+market = "RO"
+claim = "Romania: distance sales as a rule need no special licence"
+value = "no licence"
+unit = "text"
+source_url = "https://cms.law/en/int/expert-guides/ecommerce-in-CEE/romania"
+source_type = "secondary"
+quote = "As a rule, distance sales of products and services are allowed without a dedicated licence, authorisation or permit."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Food, medicines and similar goods have their own approvals."
+
+[[fact]]
+id = "ro.register.form"
+market = "RO"
+claim = "Romania: whoever sells regularly registers a sole trade (PFA) or a company (SRL)"
+value = "PFA or SRL"
+unit = "text"
+source_url = "https://startco.ro/blog/cum-sa-vinzi-haine-pe-retelele-sociale-in-mod-legal/"
+source_type = "secondary"
+quote = "trebuie să înregistrezi o formă legală – fie un PFA, fie un SRL"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Registration service's guide, January 2026. It names activity code CAEN 4791 for online sales."
+
+[[fact]]
+id = "ro.vat.exempt_limit"
+market = "RO"
+claim = "Romania: yearly turnover up to which a small seller stays outside VAT"
+value = 395000
+unit = "RON"
+source_url = "https://alfasign.ro/plafon-tva-2026/"
+source_type = "secondary"
+quote = "Plafonul TVA în 2026 este de 395000 lei."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax code article 310. The request is due at the latest on the day the limit is passed. The 2027 figure was not read."
+
+[[fact]]
+id = "ro.einvoice.b2c.start"
+market = "RO"
+claim = "Romania: sales to private persons go through the RO e-Factura system"
+value = "2025-01-01"
+unit = "date"
+source_url = "https://www.fiscalitatea.ro/e-factura-obligatorie-din-1-ianuarie-2025-pentru-relatia-b2c-ce-trebuie-sa-stie-firmele-23870/"
+source_type = "secondary"
+quote = "Asadar, in relatia B2C sistemul devine obligatoriu incepand cu 01.01.2025."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "For sellers taxable in Romania. Ask the accountant about the deadline and about sales with a till receipt."
+
+[[fact]]
+id = "ro.einvoice.fine.max"
+market = "RO"
+claim = "Romania: highest fine for invoices not sent to e-Factura"
+value = 10000
+unit = "RON"
+source_url = "https://www.fiscalitatea.ro/e-factura-obligatorie-din-1-ianuarie-2025-pentru-relatia-b2c-ce-trebuie-sa-stie-firmele-23870/"
+source_type = "secondary"
+quote = "amenzi cuprinse intre 1.000 si 10.000 lei"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "By size of the taxpayer: the small ones at the low end."
+
+[[fact]]
+id = "ro.invoice.each_delivery"
+market = "RO"
+claim = "Romania: an online shop invoices every delivery"
+value = "each delivery"
+unit = "text"
+source_url = "https://www.fiscalitatea.ro/comert-online-contabilitate-tva-casa-de-marcat-declaratia-394-24910/"
+source_type = "secondary"
+quote = "Facturarea – este obligatorie pentru fiecare livrare"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax press, 2 July 2026."
+
+[[fact]]
+id = "ro.till.not_needed"
+market = "RO"
+claim = "Romania: an online shop without its own store needs no fiscal till"
+value = "no till"
+unit = "text"
+source_url = "https://www.fiscalitatea.ro/comert-online-contabilitate-tva-casa-de-marcat-declaratia-394-24910/"
+source_type = "secondary"
+quote = "societatea nu este obligata sa se doteze cu casa de marcat daca nu are magazin propriu"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax press, 2 July 2026, on OUG 28/1999. The courier writes the receipt for cash on delivery."
+
+[[fact]]
+id = "ro.sal.pictogram"
+market = "RO"
+claim = "Romania: the site shows the consumer authority's pictogram linked to its dispute platform SAL"
+value = "SAL link"
+unit = "text"
+source_url = "https://financialintelligence.ro/anpc-actualizeaza-sistemul-de-solutionare-alternativa-a-litigiilor-in-linie-cu-noile-reguli-europene/"
+source_type = "secondary"
+quote = "va fi asociată cu un link extern către platforma SAL"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Order 449/2022; a draft of April 2026 takes out the old EU link (SOL) and keeps a pictogram of 250 x 50 pixels. Whether the new text is final was not read."
+
+[[fact]]
+id = "ro.delivery.agreed_term"
+market = "RO"
+claim = "Romania: delivery is due in the agreed time"
+value = "agreed time"
+unit = "text"
+source_url = "https://www.wall-street.ro/articol/ecommerce/ghidul-anpc-pentru-magazinele-online-cele-mai-importante-clarificari-pe-qa.html"
+source_type = "secondary"
+quote = "Livrarea trebuie făcută în termenul agreat"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consumer authority guide of July 2026: 30 days when nothing was agreed; the time promised on the site or in an advert binds the shop; money back within 7 days when the buyer cancels for lateness."
+
+[[fact]]
+id = "gr.withdrawal_button.law"
+market = "GR"
+claim = "Greece: the withdrawal button is national law since the law published on 10 July 2026"
+value = "2026-07-10"
+unit = "date"
+source_url = "https://www.ey.com/en_gr/technical/tax/tax-alerts/new-requirement-to-implement-an-online-withdrawal-button-on-distance-selling-contracts"
+source_type = "secondary"
+quote = "On 10 July 2026, the Act no. 5317/2026 was published in the Government Gazette."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "It changes consumer law 2251/1994. The fine was not on the pages read."
+
+[[fact]]
+id = "gr.withdrawal_button.label"
+market = "GR"
+claim = "Greece: wording of the withdrawal button"
+value = "Πατήστε εδώ για υπαναχώρηση"
+unit = "text"
+source_url = "https://www.lawspot.gr/nomika-blogs/koumpi-upanakhoreses-sta-elektronika-katastemata/"
+source_type = "secondary"
+quote = "Πατήστε εδώ για υπαναχώρηση"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Or wording just as clear. Second step: 'Επιβεβαίωση υπαναχώρησης', then a receipt with date and time."
+
+[[fact]]
+id = "gr.discount.code"
+market = "GR"
+claim = "Greece: a code of conduct on price cuts applies since 12 March 2025"
+value = "2025-03-12"
+unit = "date"
+source_url = "https://chambers.com/articles/new-code-of-conduct-for-price-reduction-announcements-key-changes"
+source_type = "secondary"
+quote = "came into effect on March 12, 2025."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Decision 19138 of 6 March 2025. No crossed-out recommended price next to the shop price; a discount that runs for over a year is unfair; multi-packs at most 60 days unless single pieces stay on sale."
+
+[[fact]]
+id = "gr.site.gemi"
+market = "GR"
+claim = "Greece: the online shop shows company name, seat, VAT number and GEMI register number"
+value = "required"
+unit = "text"
+source_url = "https://nakas.gr/en/chrisimes-plirofories/code-of-conduct/"
+source_type = "secondary"
+quote = "Full company name, registered office, postal address, VAT number, contact telephones / email address"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consumer code of conduct for e-commerce as printed by a Greek shop; the GEMI number is the next item."
+
+[[fact]]
+id = "gr.site.greek"
+market = "GR"
+claim = "Greece: the shop's information is in Greek, another language may be added"
+value = "Greek"
+unit = "text"
+source_url = "https://nakas.gr/en/chrisimes-plirofories/code-of-conduct/"
+source_type = "secondary"
+quote = "must be in Greek and optionally in another language."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As gr.site.gemi. This answers the open question on the language duty for a shop in Greece."
+
+[[fact]]
+id = "gr.marketing.optin"
+market = "GR"
+claim = "Greece: marketing by e-mail or SMS needs express consent first"
+value = "opt-in"
+unit = "text"
+source_url = "https://www.dpa.gr/sites/default/files/2023-06/20_2023%20anonym.pdf"
+source_type = "government"
+quote = "Σύμφωνα με το άρθρο αυτό, μία τέτοια επικοινωνία επιτρέπεται μόνο εφόσον ο συνδρομητής συγκατατεθεί εκ των προτέρων ρητώς."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 3471/2006, article 11, in decision 20/2023: a phone company paid 60,000 EUR for five messages after an objection. Exception for own similar products with a free opt-out."
+
+[[fact]]
+id = "gr.register.business"
+market = "GR"
+claim = "Greece: the company registers in the Greek business registry"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/greece-ecommerce"
+source_type = "government"
+quote = "the company needs to register at the Greek Business Registry"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "US commercial guide, September 2025. No licence for a business set up in the EU; a business outside the EU needs one according to the same page."
+
+[[fact]]
+id = "gr.vat.exempt_limit"
+market = "GR"
+claim = "Greece: yearly turnover up to which a small seller stays outside VAT"
+value = 10000
+unit = "EUR"
+source_url = "https://aade.gr/en/international-issues/vat-scheme-small-businesses-article-39-vat-code-law-28592000"
+source_type = "government"
+quote = "Greece currently has a limit of 10,000 euros."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tax authority page on the small business scheme."
+
+[[fact]]
+id = "pt.complaints_book.link"
+market = "PT"
+claim = "Portugal: the shop's site shows the link to the electronic complaints book in a visible, highlighted place"
+value = "required"
+unit = "text"
+source_url = "https://pgdlisboa.pt/leis/lei_print_articulado.php?nid=737&tabela=leis"
+source_type = "government"
+quote = "em local visível e de forma destacada"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree-law 156/2005, article 5-B(2), livroreclamacoes.pt. A missing link is a serious economic offence; a warning with 90 days to put it right comes first (article 9-A)."
+
+[[fact]]
+id = "pt.complaints_book.days"
+market = "PT"
+claim = "Portugal: working days to answer a complaint in the book"
+value = 15
+unit = "days"
+source_url = "https://pgdlisboa.pt/leis/lei_print_articulado.php?nid=737&tabela=leis"
+source_type = "government"
+quote = "deve responder ao consumidor ou utente no prazo máximo de 15 dias úteis"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Decree-law 156/2005, article 5-B(4)."
+
+[[fact]]
+id = "pt.adr.info"
+market = "PT"
+claim = "Portugal: suppliers based in Portugal tell buyers which dispute bodies (RAL) are open to them"
+value = "required"
+unit = "text"
+source_url = "https://amt-autoridade.pt/media/2283/lei-n%C2%BA-144_2015-de-8-de-setembro.pdf"
+source_type = "government"
+quote = "devem informar os consumidores relativamente às entidades de RAL disponíveis"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 144/2015, article 18: on the site and in the contract, with the web address of the body."
+
+[[fact]]
+id = "pt.adr.fine.max"
+market = "PT"
+claim = "Portugal: highest fine for a company that hides the dispute bodies"
+value = 25000
+unit = "EUR"
+source_url = "https://amt-autoridade.pt/media/2283/lei-n%C2%BA-144_2015-de-8-de-setembro.pdf"
+source_type = "government"
+quote = "Coima entre € 5000 e € 25 000, quando cometidas por uma pessoa coletiva"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 144/2015, article 23 as first published; 500 to 5,000 EUR for a person. A later law on economic offences may have changed the bands."
+
+[[fact]]
+id = "pt.sales.notice_days"
+market = "PT"
+claim = "Portugal: working days before a saldos period in which the shop files a notice with ASAE"
+value = 5
+unit = "days"
+source_url = "https://www.gov.pt/servicos/realizacao-de-saldos-comunicacao"
+source_type = "government"
+quote = "Até 5 dias úteis antes de iniciar um período de saldos."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Free, online. Promotions outside saldos have no day limit."
+
+[[fact]]
+id = "pt.discount.fine_class"
+market = "PT"
+claim = "Portugal: a false discount is a serious economic offence"
+value = "serious offence"
+unit = "text"
+source_url = "https://www.deco.proteste.pt/eletrodomesticos/equipamentos-cozinha/dicas/saldos-e-promocoes-conheca-as-regras"
+source_type = "secondary"
+quote = "contraordenação económica grave"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Consumer body DECO, 4 November 2026. Reference is the lowest price of the last 30 days, 15 days for fresh goods."
+
+[[fact]]
+id = "pt.invoice.at_once"
+market = "PT"
+claim = "Portugal: the invoice is issued right after an online payment, for private buyers too"
+value = "at once"
+unit = "text"
+source_url = "https://invoicexpress.com/blog/legislacao-para-lojas-online-guia-completo/"
+source_type = "vendor"
+quote = "após o pagamento de uma compra online, a fatura deve ser emitida de forma imediata."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Invoice software vendor's guide."
+
+[[fact]]
+id = "pt.invoice.certified"
+market = "PT"
+claim = "Portugal: sellers with organised accounts use invoicing software certified by the tax office"
+value = "certified software"
+unit = "text"
+source_url = "https://www.sage.com/pt-pt/blog/alteracoes-obrigatoriedade-emissoes-faturas/"
+source_type = "vendor"
+quote = "a todos os sujeitos passivos de IVA com contabilidade organizada (ou que tenham optado por ela)"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Software vendor's page. Small sellers under the simplified scheme can invoice in the tax portal."
+
+[[fact]]
+id = "pt.activity.start"
+market = "PT"
+claim = "Portugal: the start of activity is declared before the first sale"
+value = "before start"
+unit = "text"
+source_url = "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/Inicio_atividade.pdf"
+source_type = "government"
+quote = "antes de começar a trabalhar por conta própria"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tax authority leaflet, online in Portal das Finanças. For a company the register entry comes first."
+
+[[fact]]
+id = "pt.vat.exempt_limit"
+market = "PT"
+claim = "Portugal: yearly turnover up to which a small seller stays outside VAT"
+value = 15000
+unit = "EUR"
+source_url = "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/artigo-53-o-do-civa.aspx"
+source_type = "government"
+quote = "não tenham atingido, no ano civil anterior, um volume de negócios anual em território nacional superior a 15 000 €"
+accessed = 2026-12-30
+confidence = "high"
+notes = "VAT code, article 53."
+
+[[fact]]
+id = "be.withdrawal_button.start"
+market = "BE"
+claim = "Belgium: the withdrawal button is national law from 14 August 2026"
+value = "2026-08-14"
+unit = "date"
+source_url = "https://cms.law/en/bel/legal-updates/belgian-consumer-law-reform-new-rules-on-online-sales-subscription-renewals-sustainability-claims-and-consumer-complaints"
+source_type = "secondary"
+quote = "applicable as from 14 August 2026"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Label 'withdraw from the contract here' in the buyer's language, then 'confirm withdrawal'."
+
+[[fact]]
+id = "be.ombudsman.reform"
+market = "BE"
+claim = "Belgium: from 1 January 2027 firms must work with the consumer ombudsman and pay a fee for each admitted complaint"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://cms.law/en/bel/legal-updates/belgian-consumer-law-reform-new-rules-on-online-sales-subscription-renewals-sustainability-claims-and-consumer-complaints"
+source_type = "secondary"
+quote = "is expected to enter into force on 1 January 2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "CMS law firm; expected date. Answer complaints before they get there."
+
+[[fact]]
+id = "be.site.identity"
+market = "BE"
+claim = "Belgium: identity data on the site and on social media pages are easy, direct and permanent to reach"
+value = "required"
+unit = "text"
+source_url = "https://blog.forumforthefuture.be/fr/article/site-dentreprise-et-comptes-sur-les-reseaux-sociaux-quelles-donnees-didentification-sont-obligatoires-/19595"
+source_type = "secondary"
+quote = "doivent être accessibles facilement, directement et de manière permanente."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Economy ministry news of July 2023: name, address, at least two ways of contact, enterprise number."
+
+[[fact]]
+id = "be.webshop.breach_share"
+market = "BE"
+claim = "Belgium: share of webshops checked in 2024 that broke the rules"
+value = 0.96
+unit = "share"
+source_url = "https://www.lalibre.be/economie/entreprises-startup/2025/06/16/un-chiffre-interpellant-presque-100-des-boutiques-en-ligne-belges-en-infraction-D6LWUCBPGREJJPXMO2TNCL7VDE/"
+source_type = "secondary"
+quote = "96 % des boutiques en ligne belges contrôlées en 2024 n'étaient pas en règle."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "96 % as a share"
+notes = "Economy ministry, 242 of 252 sites. Most got a warning and 96.7% repaired the site."
+
+[[fact]]
+id = "be.webshop.withdrawal_breach"
+market = "BE"
+claim = "Belgium: share of checked webshops whose withdrawal text was missing or wrong"
+value = 0.83
+unit = "share"
+source_url = "https://www.lalibre.be/economie/entreprises-startup/2025/06/16/un-chiffre-interpellant-presque-100-des-boutiques-en-ligne-belges-en-infraction-D6LWUCBPGREJJPXMO2TNCL7VDE/"
+source_type = "secondary"
+quote = "absent ou erroné dans 83 % des cas."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "83 % as a share"
+notes = "As be.webshop.breach_share. The guarantee was missing in over half."
+
+[[fact]]
+id = "be.creator.liability"
+market = "BE"
+claim = "Belgium: the brand can be held liable for a creator's hidden advert"
+value = "brand liable"
+unit = "text"
+source_url = "https://be.andersen.com/en/news/influencers-the-rules-applicable-to-your-social-media-marketing"
+source_type = "secondary"
+quote = "the company may be held liable for a breach by the influencer."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax and law firm page. Words like collaboration, sponsored or partner are not clear enough."
+
+[[fact]]
+id = "be.creator.fine.address"
+market = "BE"
+claim = "Belgium: fine that threatens creators who refuse to show a business address"
+value = 80000
+unit = "EUR"
+source_url = "https://www.rtbf.be/article/influenceurs-si-vous-ne-declarez-pas-d-adresse-professionnelle-vous-risquez-une-amende-de-80-000-euros-11290189"
+source_type = "secondary"
+quote = "risquent une amende de 80.000 euros."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "RTBF, 21 November 2023. Creators count as businesses and need an enterprise number."
+
+[[fact]]
+id = "be.vat.exempt_limit.2027"
+market = "BE"
+claim = "Belgium: yearly turnover up to which a small seller stays outside VAT in 2027"
+value = 26000
+unit = "EUR"
+source_url = "https://blog.forumforthefuture.be/fr/article/regime-de-la-franchise-de-taxe-pour-les-petites-entreprises-augmentation-du-seuil-de-chiffre-daffaires-a-partir-de-2027/33330"
+source_type = "secondary"
+quote = "passera à 26.000 euros en 2027"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Accountants' news page; 25,000 EUR until the end of 2026, then 1,000 more each year up to 30,000 in 2031. Request for 2027 until 22 January 2027."
+
+[[fact]]
+id = "se.withdrawal_button.start"
+market = "SE"
+claim = "Sweden: the withdrawal button is national law from 19 June 2026"
+value = "2026-06-19"
+unit = "date"
+source_url = "https://cms.law/en/swe/legal-updates/new-withdrawal-button-required-on-swedish-e-commerce-platforms-from-19-june-2026"
+source_type = "secondary"
+quote = "19 June 2026"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The source gives the label in English, 'withdraw from the agreement here'; an express confirmation, then a receipt with the time. It may sit behind a login."
+
+[[fact]]
+id = "se.withdrawal_button.sanction"
+market = "SE"
+claim = "Sweden: a missing withdrawal button is unfair marketing with injunctions and market disruption fees"
+value = "fees"
+unit = "text"
+source_url = "https://cms.law/en/swe/legal-updates/new-withdrawal-button-required-on-swedish-e-commerce-platforms-from-19-june-2026"
+source_type = "secondary"
+quote = "injunctions, penalty payments, and market disruption fees."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As se.withdrawal_button.start."
+
+[[fact]]
+id = "se.precontract.info"
+market = "SE"
+claim = "Sweden: before the contract the shop gives clear information and says where the withdrawal form is"
+value = "required"
+unit = "text"
+source_url = "https://www.konsumentverket.se/en/articles/information-about-distance-contracts-rules-for-companies/"
+source_type = "government"
+quote = "Before entering into a distance contract, your company must provide clear and comprehensible information"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Swedish Consumer Agency."
+
+[[fact]]
+id = "se.checkout.no_credit_first"
+market = "SE"
+claim = "Sweden: a payment way without credit is shown first in the online checkout"
+value = "no credit first"
+unit = "text"
+source_url = "https://xn--svenskfrfattningssamling-roc.se/sites/default/files/sfs/2020-04/SFS2020-176.pdf"
+source_type = "government"
+quote = "ska betaltjänstleverantören se till att ett sådant betalningssätt visas först."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payment Services Act, chapter 7 a, since 1 July 2020. The duty is the payment firm's, but the shop orders the checkout: card or Swish above Klarna invoice."
+
+[[fact]]
+id = "se.checkout.no_preselect"
+market = "SE"
+claim = "Sweden: a payment way with credit may not be preselected"
+value = "not preselected"
+unit = "text"
+source_url = "https://xn--svenskfrfattningssamling-roc.se/sites/default/files/sfs/2020-04/SFS2020-176.pdf"
+source_type = "government"
+quote = "får inte heller vara förvalt om det finns andra betalningssätt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "As se.checkout.no_credit_first. A breach counts as unfair marketing."
+
+[[fact]]
+id = "se.chemtax.threshold"
+market = "SE"
+claim = "Sweden: distance sellers owe the chemicals tax on electronics above this yearly value of taxed goods sold to Sweden"
+value = 100000
+unit = "SEK"
+source_url = "https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/kemikalieskatt/ovrigasomskabetalaskatt.4.5c1163881590be297b51764d.html"
+source_type = "government"
+quote = "överstiger 100 000 kronor"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tax authority; for sellers who are not a registered warehouse or EU trader. Computers, phones and white goods are taxed."
+
+[[fact]]
+id = "se.chemtax.base_rate"
+market = "SE"
+claim = "Sweden: base rate of the chemicals tax on computers, phones and similar"
+value = 160
+unit = "SEK"
+source_url = "https://www.riksdagen.se/sv/dokument-lagar/dokument/_sfs-2016-1067"
+source_type = "government"
+quote = "med 160,00 kronor per kilogram av den skattepliktiga varans nettovikt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Law 2016:1067, section 3, base figure; cap 489 SEK per item in the same text. The figures rise with an index each year, the 2027 ones were not read."
+
+[[fact]]
+id = "se.vat.exempt_limit"
+market = "SE"
+claim = "Sweden: yearly turnover above which a business registers for VAT"
+value = 120000
+unit = "SEK"
+source_url = "https://skatteverket.se/foretag/moms/momsregistrering/registreradigformoms.4.deeebd105a602bfe38000256.html"
+source_type = "government"
+quote = "Ditt företag har en årsomsättning på mer än 120 000 kronor under det aktuella kalenderåret."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Foreign businesses register through a separate service."
+
+[[fact]]
+id = "se.records.each_sale"
+market = "SE"
+claim = "Sweden: the books show every online sale on its own"
+value = "each sale"
+unit = "text"
+source_url = "https://skatteverket.se/foretag/drivaforetag/branscher/ehandel.4.96cca41179bad4b1aa8b90.html"
+source_type = "government"
+quote = "I din bokföring måste du redovisa varje försäljning för sig"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Tax authority page on e-commerce."
+
+[[fact]]
+id = "se.creator.both_liable"
+market = "SE"
+claim = "Sweden: both the advertiser and the creator's firm risk legal steps for unmarked adverts"
+value = "both liable"
+unit = "text"
+source_url = "https://via.tt.se/pressmeddelande/4354877/influerare-och-annonsorer-fortsatter-bryta-mot-lagen?publisherId=3236711"
+source_type = "government"
+quote = "Både annonsörer och influerarnas egna företag riskerar rättsliga åtgärder."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Swedish Consumer Agency, 28 April 2026: letters to about 40 creators and advertisers. Mark each post clearly."
+
+[[fact]]
+id = "se.withdrawal_button.audit"
+market = "SE"
+claim = "Sweden: firms with failings among 75 whose withdrawal function the consumer agency checked"
+value = 69
+unit = "firms"
+source_url = "https://www.foretagarna.se/nyheter/riks/2026/december/manga-brister-i-foretagens-angerfunktioner/"
+source_type = "secondary"
+quote = "69 av 75 företag hade brister."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Business association news, 21 December 2026. The agency first asks for a voluntary repair."
+
+[[fact]]
+id = "cz.withdrawal_button.start"
+market = "CZ"
+claim = "Czechia: the withdrawal button becomes national law on 1 January 2027"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/od-ledna-2027-zacnou-platit-nova-pravidla-na-ochra-65128"
+source_type = "government"
+quote = "od 1. ledna 2027 přinese novela zákona"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finance ministry: published in the collection of laws at the start of September 2026. An article of 23 September still called it pending."
+
+[[fact]]
+id = "cz.withdrawal_button.scope"
+market = "CZ"
+claim = "Czechia: the button rule covers all consumer contracts made over the internet"
+value = "all online contracts"
+unit = "text"
+source_url = "https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/od-ledna-2027-zacnou-platit-nova-pravidla-na-ochra-65128"
+source_type = "government"
+quote = "Toto pravidlo se nebude týkat pouze finančních služeb, ale všech spotřebitelských smluv uzavřených přes internet"
+accessed = 2026-12-30
+confidence = "high"
+notes = "As cz.withdrawal_button.start."
+
+[[fact]]
+id = "cz.withdrawal_button.label"
+market = "CZ"
+claim = "Czechia: wording of the withdrawal button"
+value = "zde odstoupit od smlouvy"
+unit = "text"
+source_url = "https://www.blesk.cz/clanek/847006"
+source_type = "secondary"
+quote = "zde odstoupit od smlouvy"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Or wording just as clear; second step 'potvrdit odstoupení od smlouvy' (epravo.cz). Text, not an icon."
+
+[[fact]]
+id = "cz.withdrawal_button.fine"
+market = "CZ"
+claim = "Czechia: highest fine for a shop without the button"
+value = "5 million CZK"
+unit = "text"
+source_url = "https://www.epravo.cz/top/clanky/tlacitkovy-zakon-2026-novinky-pro-eshopy-a-online-podnikatele-121632.html"
+source_type = "secondary"
+quote = "pokuta až 5 milionů korun"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law portal, 23 September 2026."
+
+[[fact]]
+id = "cz.eet.start"
+market = "CZ"
+claim = "Czechia: electronic sales records EET 2.0 start on 1 January 2027"
+value = "2027-01-01"
+unit = "date"
+source_url = "https://mf.gov.cz/assets/attachments/2026-09-09_Brozura-EET-2-0-jednoduse-moderne-a-prehledne.pdf"
+source_type = "government"
+quote = "EET 2.0 STARTUJE 1. LEDNA 2027"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finance ministry brochure; Act 180/2026. An accounting guide says live operation starts on 1 February 2027."
+
+[[fact]]
+id = "cz.eet.remote_payment"
+market = "CZ"
+claim = "Czechia: payments made only at a distance stay outside EET 2.0"
+value = "not recorded"
+unit = "text"
+source_url = "https://mf.gov.cz/assets/attachments/2026-09-09_Brozura-EET-2-0-jednoduse-moderne-a-prehledne.pdf"
+source_type = "government"
+quote = "bezhotovostní platba uskutečněná pouze na dálku bez osobního kontaktu"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Finance ministry brochure. Card, transfer and gateway payments in the online shop need no record."
+
+[[fact]]
+id = "cz.eet.cod"
+market = "CZ"
+claim = "Czechia: cash on delivery that the carrier collects is not recorded by the shop"
+value = "not recorded"
+unit = "text"
+source_url = "https://www.fakturoid.cz/almanach/legislativa/eet"
+source_type = "secondary"
+quote = "Hotovost převezme přepravce, vám přijde na účet"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Accounting software guide on Act 180/2026. Payment in person at your own pick-up point is recorded."
+
+[[fact]]
+id = "cz.eet.fine.max"
+market = "CZ"
+claim = "Czechia: highest fine under the sales records act"
+value = 500000
+unit = "CZK"
+source_url = "https://www.fakturoid.cz/almanach/legislativa/eet"
+source_type = "secondary"
+quote = "s pokutou až 500 000 Kč."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "As cz.eet.cod."
+
+[[fact]]
+id = "cz.trade_licence.required"
+market = "CZ"
+claim = "Czechia: a trade may be run only with a trade licence"
+value = "required"
+unit = "text"
+source_url = "https://portal.gov.cz/sluzby-vs/establishing-a-trade-licence-S757"
+source_type = "government"
+quote = "lze provozovat pouze na základě živnostenského oprávnění"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Government portal; a notified trade takes about 2 to 3 working days."
+
+[[fact]]
+id = "cz.trade_licence.fee"
+market = "CZ"
+claim = "Czechia: fee for the first trade notice filed in person"
+value = 1000
+unit = "CZK"
+source_url = "https://portal.gov.cz/sluzby-vs/establishing-a-trade-licence-S757"
+source_type = "government"
+quote = "Ohlášení živnosti při vstupu do živnostenského podnikání 1000,- Kč."
+accessed = 2026-12-30
+confidence = "high"
+notes = "800 CZK when filed electronically."
+
+[[fact]]
+id = "cz.site.identity"
+market = "CZ"
+claim = "Czechia: the shop shows its register entry on the site itself, a link is not enough"
+value = "on the site"
+unit = "text"
+source_url = "https://muj-pravnik.cz/povinne-informace-o-obchodnikovi/"
+source_type = "secondary"
+quote = "nestačí tedy uvést odkaz na patřičné údaje přímo do živnostenského rejstříku"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law service page: name, company number, tax number, postal address, phone, e-mail, register entry with file number. A small breach can cost up to 10,000 CZK on the spot."
+
+[[fact]]
+id = "cz.adr.missing"
+market = "CZ"
+claim = "Czechia: shops often fail to name the out-of-court dispute body"
+value = "name the body"
+unit = "text"
+source_url = "https://muj-pravnik.cz/povinne-informace-o-obchodnikovi/"
+source_type = "secondary"
+quote = "neinformují spotřebitele o subjektu mimosoudního řešení spotřebitelských sporů."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "What inspectors of the trade inspectorate ČOI find. For goods the body is ČOI itself (know-how)."
+
+[[fact]]
+id = "cz.marketing.fine.max"
+market = "CZ"
+claim = "Czechia: highest fine for breaking the rules on electronic marketing"
+value = "10 million CZK"
+unit = "text"
+source_url = "https://pravniprostor.cz/clanky/pravo-it/za-spam-padaji-milionove-pokuty-znate-vsechna-pravidla"
+source_type = "secondary"
+quote = "Za porušení pravidel pro elektronický marketing hrozí pokuta až 10 milionů korun."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Law portal, November 2024. Consent first; own customers may get offers for similar own products; the message is marked 'obchodní sdělení'."
+
+[[fact]]
+id = "cz.vat.register_limit"
+market = "CZ"
+claim = "Czechia: yearly turnover above which a seller based there registers for VAT"
+value = 2000000
+unit = "CZK"
+source_url = "https://www.businessinfo.cz/informace/registrace-k-dph/"
+source_type = "government"
+quote = "ve kterém jeho obrat v tuzemsku překročil částku 2 000 000 Kč"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the quote writes 2 000 000 with spaces"
+notes = "State business portal: from 1 January of the next year. Above 2,536,500 CZK in the same year from the next day. The form is due within 10 working days."
+
+[[gap]]
+question = "Iraq: is the e-commerce licence platform open, what is the fee, what papers are asked"
+tried = "Gazette 4818 read (articles 3 to 10). The ministry's merchant guide of July 2026 (cac.gov.iq) could not be read, its robots file does not answer; web searches in Arabic found no notice of an opening."
+
+[[gap]]
+question = "Iraq: label language for clothes, cosmetics and electronics"
+tried = "Law 1 of 2010 as read asks for full data on the product and names no language; the US labelling page of 2021 speaks only of pesticides, medicine and food. Use Arabic as know-how."
+
+[[gap]]
+question = "Algeria: do the periods and the prior declaration of decree 06-215 bind online shops"
+tried = "The trade ministry's pages on sales (commerce.gov.dz) could not be read; press names the decree and the summer dates only."
+
+[[gap]]
+question = "Algeria: final text of the 2026 change of law 04-08 on commercial activities"
+tried = "The vote of April 2026 is in the press (APS, APA); the gazette text was not found."
+
+[[gap]]
+question = "Algeria: list of goods that need an import authorisation or type approval in 2027 (cosmetics, toys, radio devices)"
+tried = "Press list of 2018 read; the ministry's file page did not open."
+
+[[gap]]
+question = "Algeria: rule for paid posts by creators"
+tried = "Press of 2025 and 2026 speaks of plans for a frame; no law in force was found."
+
+[[gap]]
+question = "Tunisia: must an online shop be declared to the trade ministry or file a cahier des charges before selling"
+tried = "Law 2000-83 read: it asks for none. The ministry notice of June 2025 asks for the company number on the offer. No page of the ministry on a site declaration was found."
+
+[[gap]]
+question = "Tunisia: highest fine under the laws 92-117 and 98-40 for wrong prices and adverts, and sales outside the official periods"
+tried = "Named in the ministry notice without amounts; the texts were not opened."
+
+[[gap]]
+question = "Libya: articles of decision 7 of 2023 on online stores: fee, nationality, duration, fines"
+tried = "lawsociety.ly refuses all four addresses of the decision; a store software vendor describes only the steps."
+
+[[gap]]
+question = "Libya: tax registration of a small online seller and the price display rule"
+tried = "No tax office or ministry page found in the time given; law 23 of 2010 on commercial activity was not opened."
+
+[[gap]]
+question = "Bangladesh: official Bengali text of the Digital Commerce Operation Guidelines 2021 and of the consumer law sections 37 to 45"
+tried = "bdlaws.minlaw.gov.bd shows the table of contents only, section pages could not be read. Two newspapers and two law firms agree on the figures, except the refund time: 72 hours in one case, 10 days in the other."
+
+[[gap]]
+question = "Bangladesh: gazette text of the Personal Data Protection Act 2026: commencement by section and fines"
+tried = "The law's page could not be read; press gives 10 and 15 April 2026 and a delay of 18 months for parts."
+
+[[gap]]
+question = "Romania: fine for the withdrawal button and the SAL pictogram in the law text"
+tried = "Press names 100,000 and 15,000 lei; the consolidated OUG 34/2014 was not opened."
+
+[[gap]]
+question = "Romania: does the order of 2024 on showing the whole label next to the product picture apply"
+tried = "The consumer authority's PDF and the press of February 2024 show a draft; no adoption was found. Showing label photos is good practice."
+
+[[gap]]
+question = "Greece: start date and fine of the withdrawal button in law 5317/2026"
+tried = "EY and Lawspot name neither; the law page at taxheaven.gr is behind a paywall."
+
+[[gap]]
+question = "Greece: does the food supplement notice to EOF apply to a dealer, and in what language"
+tried = "The EOF document could not be read as text."
+
+[[gap]]
+question = "Portugal: has the withdrawal button been turned into Portuguese law"
+tried = "A paywalled notice of January 2026 and the Cuatrecasas review of 2026 name no decree. The EU rule applies since 19 June 2026 as to its content: build the button."
+
+[[gap]]
+question = "Belgium: economy ministry's own pages on webshop information, prices and creators"
+tried = "economie.fgov.be answers with a check for humans, which was left alone; press, CMS and Andersen used."
+
+[[gap]]
+question = "Sweden: chemicals tax rates of 2027"
+tried = "The act shows base figures only; the yearly figures sit in a government order that was not found."

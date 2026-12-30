@@ -10,7 +10,7 @@ channel = "meta"
 supply = "china"
 goods_mode = "abs"
 stock = false
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","BH","OM","BR","MX","NG","ZA","PH","VN","TH","MY","CO","CL","KE","RO","GR","PT","BE","SE","CZ"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","BH","OM","BR","MX","NG","ZA","PH","VN","TH","MY","CO","CL","KE","RO","GR","PT","BE","SE","CZ","AT","IE","DK","HU","BG","SG","PE","AR","NZ","JP"]
 base_price = { v = 39, src = "K", lo = 29, hi = 59, why = "usual impulse price band" }
 goods = { v = 8, src = "K", lo = 5, hi = 13, why = "supplier price; CJ blog ranges top out at 3 to 15, F:cj.cogs.posture-corrector.high" }
 return_rate = { v = 0.08, src = "K", lo = 0.04, hi = 0.15, why = "refunds for late, damaged or not-as-described, usually without return" }
@@ -29,7 +29,7 @@ channel = "meta"
 supply = "domestic"
 goods_mode = "share"
 stock = false
-markets = ["EG","SA","AE","KW","QA","MA","IN","BH","OM","JO","PK","MX","ID","PH","NG","VN","TH","MY","CO","CL","KE","IQ","DZ","TN","LY","BD","RO","GR"]
+markets = ["EG","SA","AE","KW","QA","MA","IN","BH","OM","JO","PK","MX","ID","PH","NG","VN","TH","MY","CO","CL","KE","IQ","DZ","TN","LY","BD","RO","GR","HU","BG","PE","AR","LK","GH"]
 base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
 goods_share = { v = 0.42, src = "K", lo = 0.3, hi = 0.55, why = "platform price to the seller as a share of the selling price" }
 force_cod = true
@@ -51,7 +51,7 @@ channel = "meta"
 supply = "domestic"
 goods_mode = "share"
 stock = true
-markets = ["EG","SA","AE","KW","QA","MA","IN","TR","BH","OM","JO","PK","ID","PH","NG","VN","TH","MY","CO","CL","KE","IQ","DZ","TN","LY","BD","RO","GR"]
+markets = ["EG","SA","AE","KW","QA","MA","IN","TR","BH","OM","JO","PK","ID","PH","NG","VN","TH","MY","CO","CL","KE","IQ","DZ","TN","LY","BD","RO","GR","HU","BG","PE","AR","LK","GH"]
 base_price = { v = 45, src = "K", lo = 30, hi = 70, why = "COD offers are often bundles" }
 goods_share = { v = 0.27, src = "K", lo = 0.18, hi = 0.4, why = "wholesale or light import as a share of price" }
 moq = { v = 50, src = "K", lo = 20, hi = 200, why = "wholesale lot after the test" }
@@ -76,7 +76,7 @@ channel = "google_shopping"
 supply = "domestic"
 goods_mode = "share"
 stock = false
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR","RO","GR","PT","BE","SE","CZ"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR","RO","GR","PT","BE","SE","CZ","AT","IE","DK","HU","BG","NZ","JP"]
 base_price = { v = 85, src = "K", lo = 50, hi = 150, why = "domestic catalogues skew to home, pet, hobby" }
 goods_share = { v = 0.8, src = "D", lo = 0.7, hi = 0.9, why = "open programmes give 5 to 22% off the shop price: F:costway.dropship.discount.l1, F:dropxl.discount.typical, F:robapinzas.dropship.discount, F:hurtprzem.dropship.discount, F:hatoch.reseller.discount" }
 return_rate = { v = 0.09, src = "K", lo = 0.05, hi = 0.18, why = "between furniture and apparel; US online average is 19.3% with apparel, F:returns.online.rate.us" }
@@ -96,7 +96,7 @@ channel = "google_shopping"
 supply = "domestic"
 goods_mode = "share"
 stock = false
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR","RO","GR","PT","BE","SE","CZ"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","TR","RO","GR","PT","BE","SE","CZ","AT","IE","DK","HU","BG","NZ"]
 base_price = { v = 85, src = "K", lo = 50, hi = 150, why = "domestic catalogues skew to home, pet, hobby" }
 goods_share = { v = 0.62, src = "D", lo = 0.5, hi = 0.68, why = "approved dealers get 35 to 50% off: F:shadusa.dropship.discount, F:whitelotus.dropship.margin, F:pair.dropshipperspl.99, F:pair.maptools.acreage, F:bcw.dropship.discount" }
 return_rate = { v = 0.09, src = "K", lo = 0.05, hi = 0.18, why = "between furniture and apparel; US online average is 19.3% with apparel, F:returns.online.rate.us" }
@@ -116,7 +116,7 @@ channel = "meta"
 supply = "pod"
 goods_mode = "abs"
 stock = false
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","RO","GR","PT","BE","SE","CZ"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","RO","GR","PT","BE","SE","CZ","AT","IE","DK","HU","BG","NZ","JP"]
 base_price = { v = 34, src = "K", lo = 27, hi = 45, why = "shirt plus shipping charged to the buyer" }
 goods = { v = 11.29, src = "F:printify.tshirt.bc3001.base" }
 pod_ship = { v = 4.95, src = "F:printify.shipping.tshirt.us" }
@@ -136,7 +136,7 @@ channel = "meta"
 supply = "stock"
 goods_mode = "abs"
 stock = true
-markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR","MX","BR","ZA","TH","MY","CL","RO","GR","PT","BE","SE","CZ"]
+markets = ["US","GB","DE","FR","IT","ES","NL","PL","CA","AU","SA","AE","KW","QA","TR","MX","BR","ZA","TH","MY","CL","RO","GR","PT","BE","SE","CZ","AT","IE","DK","HU","BG","SG","PE","AR","NZ","JP"]
 base_price = { v = 49, src = "K", lo = 35, hi = 80, why = "branded version of an impulse product" }
 goods = { v = 6, src = "K", lo = 2.5, hi = 12, why = "factory price with packaging; plain items list at 1.2 to 6.2, F:price.yoga-mat-tpe.made-in-china.moq100, F:price.water-bottle-steel-logo.made-in-china.moq500" }
 freight = { v = 2.0, src = "K", lo = 1, hi = 4, why = "0.35 kg by sea or air; air quote 7.5 USD/kg, F:cj.stocking.us.air.per-kg" }
@@ -162,7 +162,7 @@ channel = "marketplace_ads"
 supply = "stock"
 goods_mode = "abs"
 stock = true
-markets = ["US","GB","DE","FR","IT","ES","SA","AE","EG","TR","MX","BR","ZA"]
+markets = ["US","GB","DE","FR","IT","ES","SA","AE","EG","TR","MX","BR","ZA","JP"]
 base_price = { v = 32, src = "K", lo = 22, hi = 50, why = "usual private label band" }
 goods = { v = 6, src = "K", lo = 3.5, hi = 10, why = "factory price" }
 freight = { v = 1.5, src = "K", lo = 0.8, hi = 3, why = "sea freight share" }
@@ -192,7 +192,7 @@ supply = "domestic"
 goods_mode = "share"
 stock = true
 listed = true
-markets = ["TR","EG","AE","SA","BR","MX","PK","ID","NG","PL","NL","VN","TH","MY","CO","KE","RO","GR","PT","BE","SE","CZ","BD"]
+markets = ["TR","EG","AE","SA","BR","MX","PK","ID","NG","PL","NL","VN","TH","MY","CO","KE","RO","GR","PT","BE","SE","CZ","BD","AT","IE","DK","HU","BG","SG","PE","AR","LK","GH","NZ","JP"]
 base_price = { v = 35, src = "K", lo = 22, hi = 60, why = "a chosen floor, not the market: everyday goods in the price pairs sold for 4 to 5 USD, where delivery and fees eat the margin" }
 goods_share = { v = 0.4, src = "F:tr.wholesale.share.middle", lo = 0.3, hi = 0.5, why = "wholesale against the middle offer: Turkey 0.40 (10 pairs), Egypt 0.39 (11 pairs), F:eg.wholesale.share.middle. The pairs ran from 0.07 to 0.77 and against the LOWEST offer 0.61 and 0.45: the range here is what is left after rb.local-listing step 3 has thrown out the rest" }
 moq = { v = 60, src = "K", lo = 12, hi = 500, why = "cartons of 12 to 500, usually 100 for cheap items, in the Turkish pairs, F:tr.wholesale.importer.order.min" }
@@ -238,7 +238,7 @@ channel = "meta"
 supply = "none"
 goods_mode = "abs"
 stock = false
-markets = ["US","GB","DE","FR","CA","AU","SA","AE","EG","BR","MX","ZA"]
+markets = ["US","GB","DE","FR","CA","AU","SA","AE","EG","BR","MX","ZA","NZ"]
 base_price = { v = 29, src = "K", lo = 9, hi = 79, why = "template, course, tool" }
 goods = { v = 0, src = "K", lo = 0, hi = 0.5, why = "nothing to ship" }
 return_rate = { v = 0.06, src = "K", lo = 0.02, hi = 0.15, why = "refund requests" }

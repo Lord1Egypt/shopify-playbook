@@ -86,6 +86,10 @@ def pause_reachable(meta, *others) -> tuple[list[str], list[str]]:
     return done, failed
 
 
+def work_days_between(a: dt.date, b: dt.date) -> int:
+    return sum((a + dt.timedelta(days=n)).weekday() < 5 for n in range(1, (b - a).days + 1))
+
+
 class LiveWorld:
     def __init__(self, shop: Shopify, meta: Meta, economics: dict, processed: set[str], started: str, fx_to_usd: float | None = None,
                  costs: list[tuple[dt.date, float]] = (), all_orders_scope: bool = False, manual: dict | None = None,
@@ -201,6 +205,10 @@ class LiveWorld:
             for pid in pids:
                 by_product.setdefault(pid, set()).add(i)
         alive = [i for i in when if i in earned]
+        wait = int(self.store.get("dispatch_days", 2)) + 2
+        slow = sorted((when[i], str(seen[i].get("name") or i)) for i in alive if i in self.processed and seen[i].get("displayFulfillmentStatus") == "UNFULFILLED" and back.get(i, 0) < 1 and work_days_between(when[i], today) > wait)
+        if slow:
+            problems.append(f"{len(slow)} orders went to the supplier and have no parcel number after more than {wait} working days (oldest {slow[0][0]}: {', '.join(n for _, n in slow[:8])}): ask the supplier today, then write to the buyers")
         if unpaid:
             problems.append(f"{unpaid} orders are not paid and not counted as sales. If the store sells cash on delivery, say so in state/products.toml: [store] cash_on_delivery = true")
         if open_cheap := [n for n in cheap if n]:
@@ -309,7 +317,7 @@ class LiveWorld:
             off = platform in seen_there and pid and f"other:{platform}:{pid}" not in self.tagged and not self._others_spend(platform, pid)
             plan = there.get((platform, pid))       # an ad that has not spent yet counts with its budget, or the cap would find room that is not there
             ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, (last > 0 and not off) or (platform, pid) in there, last if plan is None else plan, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
-                          spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, by_hand=f"other:{platform}:{pid}" not in self.tagged))
+                          spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, budget_guess=plan is None, by_hand=f"other:{platform}:{pid}" not in self.tagged))
 
         products = []
         names = {f"ad:{s['id']}": TAG.sub("", s["name"]).strip() for s in sets if s.get("name")}

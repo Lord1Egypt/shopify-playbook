@@ -8,7 +8,7 @@ NOT IN FACTS: whether a review request by email counts as advertising in the Net
 ## being_prepared
 Onderwerp: Je bestelling {{order_number}}
 Hallo {{customer_name}},
-We maken je bestelling {{order_number}} klaar en versturen die uiterlijk op {{promised_date}}. Zodra het pakket onderweg is, krijg je het volgnummer per mail. Wil je nog iets wijzigen? Antwoord dan vandaag, voordat we versturen.
+We maken je bestelling {{order_number}} klaar en versturen die uiterlijk op {{promised_date}}. Zodra het pakket onderweg is, krijg je het volgnummer per mail.
 {{agent_name}}, {{store_name}}
 
 ## on_the_way
@@ -22,6 +22,13 @@ Is het er dan nog niet, laat het me weten. Dan ga ik erachteraan.
 Onderwerp: Je bericht
 Hallo,
 Ik help je graag verder. Om de gegevens van onze klanten te beschermen, kan ik alleen over een bestelling praten met het adres waarmee die is geplaatst. Stuur je ons vanaf dat adres nog een bericht, met je bestelnummer?
+{{agent_name}}, {{store_name}}
+
+## address_missing
+Onderwerp: Je bestelling {{order_number}}: we missen je volledige adres
+Hallo {{customer_name}},
+We willen je bestelling {{order_number}} versturen, maar het adres is niet compleet. Stuur je ons straat en huisnummer, postcode, plaats en een telefoonnummer voor de bezorger? Daarna gaat je pakket meteen mee.
+Horen we vóór {{reply_deadline}} niets, dan annuleren we de bestelling en krijg je het hele bedrag terug.
 {{agent_name}}, {{store_name}}
 
 ## late_before_shipping

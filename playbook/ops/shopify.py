@@ -186,10 +186,10 @@ class Shopify:
         """Every open order that is not shipped, with its address: needs protected customer data level 2 (rb.connect)."""
         q = """query($after: String, $q: String!) { orders(first: 50, after: $after, query: $q, sortKey: CREATED_AT) {
           pageInfo { hasNextPage endCursor }
-          nodes { id name createdAt cancelledAt test note tags phone displayFinancialStatus paymentGatewayNames risk { recommendation }
+          nodes { id name createdAt cancelledAt test displayFulfillmentStatus note tags phone displayFinancialStatus paymentGatewayNames risk { recommendation }
             currentTotalPriceSet { shopMoney { amount currencyCode } } totalRefundedSet { shopMoney { amount } }
             shippingAddress { name address1 address2 zip city province provinceCode countryCodeV2 phone }
-            lineItems(first: 50) { pageInfo { hasNextPage } nodes { title variantTitle sku quantity product { id } variant { id } } } } } }"""
+            lineItems(first: 50) { pageInfo { hasNextPage } nodes { title variantTitle sku quantity currentQuantity product { id } variant { id } } } } } }"""
         after, out = None, []
         while True:
             page = self.gql(q, {"after": after, "q": "status:open fulfillment_status:unfulfilled"})["orders"]
@@ -198,15 +198,17 @@ class Shopify:
                 return out
             after = page["pageInfo"]["endCursor"]
 
-    def find_order(self, number: str) -> dict | None:
+    def find_order(self, number: str, whose=None) -> dict | None:
         """One order by the number the buyer sees (#1007) or by its long id, with what a reply needs. None when it is not exactly one."""
-        n = number.strip().lstrip("#")
+        n = "".join(str(int(c)) if c.isdecimal() else c for c in number.strip().lstrip("#"))       # Arabic digits too
         q = f"id:{n}" if n.isdigit() and len(n) >= 9 else "name:" + re.sub(r"[^\w-]", "", n)
-        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus customer { firstName }
+        found = self.gql("""query($q: String!) { orders(first: 10, query: $q) { nodes { id name createdAt cancelledAt email phone customerLocale displayFinancialStatus displayFulfillmentStatus paymentGatewayNames customer { firstName }
           currentTotalPriceSet { presentmentMoney { amount currencyCode } } totalRefundedSet { presentmentMoney { amount } } shippingAddress { name countryCodeV2 phone }
           lineItems(first: 50) { nodes { title quantity } } refunds(first: 20) { id createdAt totalRefundedSet { presentmentMoney { amount currencyCode } } }
           fulfillments(first: 10) { status createdAt deliveredAt estimatedDeliveryAt trackingInfo(first: 10) { company number url } } } } }""", {"q": q})["orders"]["nodes"]
         same = [o for o in found if q.startswith("id:") or re.sub(r"[^\w-]", "", o["name"]).lower() == q[5:].lower()]
+        if whose and len(same) > 1:        # two stores or a changed prefix: the sender says which
+            same = [o for o in same if whose(o)]
         return same[0] if len(same) == 1 else None
 
     def refund_quote(self, order_gid: str) -> dict | None:

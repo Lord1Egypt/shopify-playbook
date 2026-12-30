@@ -1087,3 +1087,333 @@ blockers = [
 ]
 facts = ["cz.payment.cod_share.2026", "cz.cod.refused.alza.2023", "cz.cod.refused.dpd.2023", "cz.cod.uncollected.vif.2026", "cz.payment.gopay.fee", "cz.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "cz.language.duty", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "cz.delivery.box_share.2026", "cz.delivery.ppl.pickup.2kg", "cz.delivery.ppl.home.2kg", "cz.cod.fee.ppl", "allegro.cz.commission.home.max", "allegro.non_eea.open", "kaufland.cz.commission.kitchen", "kaufland.cz.basic.monthly", "kaufland.non_eu.vat", "meta.cpm.ecom.cz.2026", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "cz.packaging.representative", "eu.packaging.authorised_rep.suspension", "diamondi.dropship.margin", "diamondi.stock.discount", "cz.delivery.fuel_surcharge.packeta.2026-12", "cz.delivery.packeta.c2c.pickup", "market.cvr.cz.2025.est"]
 unverified = ["Packeta price for shops", "Whether the 300 kg and CZK 25 million packaging limit still holds", "Whether Allegro accepts your company country in practice", "Current share of orders, not buyers, paid on delivery"]
+
+# Country cards for AT, IE, DK, HU, BG, SG, in the form of data/countries.toml. first_test comes from a trial run of playbook/scenario.py with markets_f.toml.
+
+[[country]]
+id = "AT"
+name = "Austria"
+role = "sell_into"
+payments = "Cards 35% [F:at.payment.card.online.2025], wallets and methods such as PayPal and Klarna 30% [F:at.payment.wallet.online.2025], bank transfer about a quarter of online payments. Offer cards, PayPal, Klarna invoice and EPS (know-how). Cash on delivery is marginal (know-how); the Post collects for EUR 4.50 [F:at.cod.fee.post]. Based here: Stripe and Shopify Payments open in your own name, route other-supported-country-sole-trader in data/routes.toml [F:shopify.payments.countries.count]."
+tax = "VAT 20% [F:at.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]. The Austrian parcel tax of EUR 2 [F:at.parcel_tax.rate] hits only sellers and marketplaces above EUR 100 million of distance sales in Austria [F:at.parcel_tax.threshold]: a small shop pays nothing, which is an edge over Amazon, Temu and Zalando."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule [F:eu.pricing.discount_30_days]. Late delivery default is 30 days (know-how). German shop text; an imprint (Impressum) and an order button that says you pay are musts (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "Austrian Post business folder: EUR 6.38 to 1 kg [F:at.delivery.post.1kg], 7.66 to 2 kg [F:at.delivery.post.2kg]; choosing a pick-up station costs nothing more. Return parcel EUR 6.62 [F:at.return.fee.post]. A contract with Post, GLS or DPD is lower: ask."
+channels = [
+  "Meta: CPM 8.63 [F:meta.cpm.ecom.at.2026] plus 5% location fee [F:meta.location.fee.at]",
+  "Google Shopping plus 5% [F:google.ads.surcharge.at]",
+  "Kaufland.at: 14% on kitchen goods, clothes and pets [F:kaufland.at.commission.kitchen], one basic fee of EUR 39.95 covers all Kaufland countries [F:kaufland.basic.monthly]; non-EU sellers need an Austrian VAT number [F:kaufland.non_eu.vat]",
+  "Amazon.de serves Austria (know-how); the ten largest shops hold 58% of the market [F:at.market.top10_share.2025]",
+  "Geizhals and willhaben: price comparison and classifieds that Austrians use (know-how)",
+]
+season = "2027 (dates know-how): Valentine Feb 14; Mother's Day May 9; Father's Day Jun 13; back to school early September; Black Friday Nov 26; St Nicholas Dec 6; Dec 8 is a holiday with open shops; gifts open on Dec 24, so last delivery about Dec 21. No legal sales periods."
+first_test = { model = "private_label", why = "Best share of stores above break-even in the simulation, but most runs with 5,000 USD still end in a loss (model). Run it as an add-on to a German shop: same language, same stock, same ads with an own delivery price.", alternative = { model = "marketplace_local", why = "Kaufland.at costs no extra monthly fee beside Kaufland.de." } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "Packaging: a foreign distance seller must appoint a representative in Austria by a notary-certified mandate [F:at.packaging.representative]; EU firms under one tonne a year are freed by EU law [F:eu.packaging.authorised_rep.suspension], ask a collection system whether Austria follows.",
+  "Ads carry 5% that nobody gives back: put it into the break-even CPA.",
+  "Local dropship margins are thin: Anshey gives 15% off [F:anshey.dropship.discount] after a first order of EUR 100 [F:anshey.dropship.entry]. Too little for paid ads.",
+]
+facts = ["at.payment.card.online.2025", "at.payment.wallet.online.2025", "at.cod.fee.post", "shopify.payments.countries.count", "at.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "at.parcel_tax.rate", "at.parcel_tax.threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.pricing.discount_30_days", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "at.delivery.post.1kg", "at.delivery.post.2kg", "at.return.fee.post", "meta.cpm.ecom.at.2026", "meta.location.fee.at", "google.ads.surcharge.at", "kaufland.at.commission.kitchen", "kaufland.basic.monthly", "kaufland.non_eu.vat", "at.market.top10_share.2025", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "at.packaging.representative", "eu.packaging.authorised_rep.suspension", "anshey.dropship.discount", "anshey.dropship.entry", "market.cvr.at.2025.est"]
+unverified = ["Contract price of Austrian Post and its 2027 list", "Whether marketplaces pass the parcel tax on to small sellers", "Whether the national representative duty still binds small EU sellers", "Share of orders paid on delivery"]
+
+
+[[country]]
+id = "IE"
+name = "Ireland"
+role = "sell_into"
+payments = "Cards take 54% of online payments [F:ie.payment.card_share.2025], the rest is Apple Pay, Google Pay, PayPal and Revolut (know-how). No cash on delivery (know-how). Shopify Payments: 2% + EUR 0.25 on Basic [F:shopify.payments.card.basic.ie]. Based here: Stripe and Shopify Payments open in your own name, route other-supported-country-sole-trader in data/routes.toml [F:shopify.payments.countries.count]."
+tax = "VAT 23% [F:ie.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule [F:eu.pricing.discount_30_days]. Late delivery default is 30 days (know-how). Buyers can claim for faulty goods for up to 6 years (know-how). English shop text: the one EU country where a UK or US shop works without translation."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "An Post counter price EUR 9.00 to 2 kg [F:ie.delivery.anpost.2kg]; prepaid packs for small firms from 6.95 [F:ie.delivery.anpost.prepaid]. Dearest open parcel price of the five EU countries here. Stock in Great Britain crosses a customs border, stock in Northern Ireland does not (know-how)."
+channels = [
+  "Google Shopping and search first: paid search brings 36% of the revenue of Irish shops by an agency [F:ie.marketing.paid_search_share]",
+  "Meta: CPM 8.26 [F:meta.cpm.ecom.ie.2026]",
+  "Amazon.ie: 8 to 15% [F:amazon.ie.referral.range], 8% on home products to EUR 20 [F:amazon.eu.referral.home.upto20], EUR 39 a month for all EU stores [F:amazon.ie.plan.professional]",
+  "DoneDeal and Adverts.ie classifieds for a price check (know-how)",
+]
+season = "2027 (dates know-how): Valentine Feb 14; Mother's Day Mar 7, not May; St Patrick Mar 17; Father's Day Jun 20; back to school in August with uniforms; Black Friday Nov 26; toys sell after the Late Late Toy Show around the first week of December; last delivery about Dec 21."
+first_test = { model = "private_label", why = "Best share of stores above break-even in the simulation, but most runs with 5,000 USD still end in a loss (model). Test the English shop here for ad response, but count EUR 7 to 9 for each parcel: only offers from about EUR 45.", alternative = { model = "marketplace_local", why = "Amazon.ie from about EUR 30: home goods to EUR 20 pay only 8%, but the parcel eats the rest (model)." } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "Parcel cost: small cheap goods die on delivery alone.",
+  "Packaging: paid Repak membership only above both EUR 1 million turnover and 10 tonnes a year [F:ie.packaging.threshold]; firms without an Irish seat need a representative, small EU sellers are freed since 2026-12-26 [F:ie.packaging.representative].",
+  "Local dropship: Jester Wholesale takes registered firms in Ireland and the UK only [F:jester.dropship.who] and names margins from 30% [F:jester.dropship.margin]. Ask for the list before you build a shop on it.",
+  "Small market of about 5.4 million people (know-how): plan it as an add-on or as a test bed, not as the only country.",
+]
+facts = ["ie.payment.card_share.2025", "shopify.payments.card.basic.ie", "shopify.payments.countries.count", "ie.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.pricing.discount_30_days", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "ie.delivery.anpost.2kg", "ie.delivery.anpost.prepaid", "ie.marketing.paid_search_share", "meta.cpm.ecom.ie.2026", "amazon.ie.referral.range", "amazon.eu.referral.home.upto20", "amazon.ie.plan.professional", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "ie.packaging.threshold", "ie.packaging.representative", "jester.dropship.who", "jester.dropship.margin", "ie.buyers.clothes_share.2025", "market.cvr.ie.2025.est", "ie.buyers.share.2025"]
+unverified = ["Courier contract and parcel locker price", "Amazon.ie fee of your category and its rule for sellers outside the EU", "Payment split beside cards", "Whether the packaging limits hold through 2027"]
+
+
+[[country]]
+id = "DK"
+name = "Denmark"
+role = "sell_into"
+payments = "Mobile payment, above all MobilePay, takes 44% of online payments [F:dk.payment.mobile_share.2025], cards 40% [F:dk.payment.card_share.2025]. MobilePay at Stripe 1.5% + DKK 2.80 [F:dk.payment.mobilepay.fee.stripe]; Dankort 0.36% through a Danish acquirer [F:dk.payment.dankort.fee]. No cash on delivery (know-how). Prices in DKK. Based here: Stripe and Shopify Payments open in your own name, route other-supported-country-sole-trader in data/routes.toml [F:shopify.payments.countries.count]."
+tax = "VAT 25% [F:dk.vat.standard], no reduced rate for goods. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule [F:eu.pricing.discount_30_days]. Late delivery default is 30 days (know-how). The buyer pays the way back unless you offer it free [F:dk.return.who_pays]; say so before the order. Danish shop text, manuals and safety texts (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "PostNord business price without VAT: DKK 33 to a locker [F:dk.delivery.postnord.locker.1kg], 44 to a home [F:dk.delivery.postnord.home.1kg], 1 kg, energy surcharge on top. Bring lists 218 to a home before discount [F:dk.delivery.bring.home.2kg]. Danes expect a parcel shop or locker at checkout: GLS, DAO, PostNord (know-how)."
+channels = [
+  "Meta: CPM 8.74 [F:meta.cpm.ecom.dk.2026], the dearest of these six",
+  "Google Shopping and PriceRunner price comparison (know-how)",
+  "CDON: one account for four Nordic countries [F:cdon.dk.area], 12% [F:cdon.commission.default] and SEK 449 a month [F:cdon.subscription], EU firm and EU warehouse only [F:cdon.seller.eu_stock]",
+  "Fyndiq: 12.5% [F:fyndiq.commission] + DKK 8 an item [F:fyndiq.dk.fee.per_item]; new sellers were paused in December 2026 [F:fyndiq.new_sellers.pause]",
+  "Elgiganten marketplace: only Nordic firms with a VAT number, by application [F:elgiganten.marketplace.who]",
+  "Trustpilot is Danish and shoppers read it before a first order (know-how)",
+]
+season = "2027 (dates know-how): Mother's Day May 9; Father's Day Jun 5; July is slow; back to school in August; Singles' Day Nov 11 and Black Friday Nov 26 are big; gifts open on Dec 24, so last delivery about Dec 21. No legal sales periods."
+first_test = { model = "private_label", why = "Cheap lockers and a high income leave the best margin of the five EU countries for an own product, but most runs with 5,000 USD still end in a loss (model). Serve it together with Sweden: same product, own language, own payment method.", alternative = { model = "marketplace_local", why = "CDON for an EU firm with EU stock: same share of winners in the simulation, fewer buyers." } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "No MobilePay at checkout loses the largest group of buyers.",
+  "Packaging: a firm without a Danish seat may need a representative to register with Dansk Producentansvar [F:dk.packaging.representative]; EU firms under one tonne are freed [F:eu.packaging.authorised_rep.suspension].",
+  "Dropship wholesalers want a Danish CVR number [F:dropshippingdanmark.who] and speak of 20 to 40% margin without an open list [F:dropshippingdanmark.margin].",
+]
+facts = ["dk.payment.mobile_share.2025", "dk.payment.card_share.2025", "dk.payment.mobilepay.fee.stripe", "dk.payment.dankort.fee", "shopify.payments.countries.count", "dk.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.pricing.discount_30_days", "dk.return.who_pays", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "dk.delivery.postnord.locker.1kg", "dk.delivery.postnord.home.1kg", "dk.delivery.bring.home.2kg", "meta.cpm.ecom.dk.2026", "cdon.dk.area", "cdon.commission.default", "cdon.subscription", "cdon.seller.eu_stock", "fyndiq.commission", "fyndiq.dk.fee.per_item", "fyndiq.new_sellers.pause", "elgiganten.marketplace.who", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "dk.packaging.representative", "eu.packaging.authorised_rep.suspension", "dropshippingdanmark.who", "dropshippingdanmark.margin", "market.cvr.dk.2025.est", "dk.buyers.share.2025"]
+unverified = ["Commission of Elgiganten, Zalando and Miinto", "GLS and DAO contract price", "CDON turnover in Denmark alone", "The energy surcharge of PostNord in 2027"]
+
+
+[[country]]
+id = "HU"
+name = "Hungary"
+role = "sell_into"
+payments = "Payment at the door is a must: about 60% of parcels in 2024 [F:hu.payment.cod_share.2024]. In 2026 56% prefer to pay in advance [F:hu.payment.prepaid.2026] and at the door the card beats cash, 35 to 30% [F:hu.payment.cod.cash.2026]. 1 to 5% of all orders are never collected [F:hu.parcel.uncollected.2024]. Barion 1.49% [F:hu.payment.barion.fee]. Prices in HUF. Based here: Stripe and Shopify Payments open in your own name, route other-supported-country-sole-trader in data/routes.toml [F:shopify.payments.countries.count]."
+tax = "VAT 27% [F:hu.vat.standard], the highest in the EU: a price of 100 leaves 78.7 before anything else. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule [F:eu.pricing.discount_30_days]. Late delivery default is 30 days (know-how). Durable goods carry a mandatory guarantee by price class under decree 151/2003: read it before you sell appliances (know-how). Hungarian shop text, manual and label (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "Magyar Posta with VAT: HUF 1,570 to a locker [F:hu.delivery.mpl.locker.2kg], 3,140 to a home [F:hu.delivery.mpl.home.2kg], both to 2 kg; cash collection 590 to HUF 50,000 [F:hu.cod.fee.mpl]. Foxpost locker 1,293 without contract through a broker [F:hu.delivery.foxpost.locker.2kg], home 3,075 [F:hu.delivery.foxpost.home.2kg]. Lockers grew 50% in 2025 [F:hu.locker.growth.2025] and are the favourite."
+channels = [
+  "Allegro.hu: home goods 4.5 to 11% [F:allegro.hu.commission.home.max], basic plan HUF 4,500 a month [F:allegro.hu.subscription.basic]; businesses with a tax number outside the EEA may register [F:allegro.non_eea.open]",
+  "eMAG.hu, second behind Temu: commission not read, 7 to 25% in Romania [F:emag.commission.range]",
+  "Meta: CPM 5.24 [F:meta.cpm.ecom.hu.2026]",
+  "Arukereso price comparison brings shop buyers (know-how)",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): Women's Day Mar 8; Easter Mar 28; Mother's Day May 2; back to school late August; Black Friday Nov 26, shops start weeks before; St Nicholas Dec 6; gifts open on Dec 24, so last delivery about Dec 21."
+first_test = { model = "cod_stock", why = "Lowest chance of a loss of all models for the six countries in the simulation, though most runs still lose (model). Stock in Hungary, payment at the door by card or cash, lockers as the first choice: with home delivery only, the marketplace margin is gone.", alternative = { model = "marketplace_local", why = "Allegro.hu with locker delivery: highest share of winners here, and the same account sells in Poland, Czechia and Slovakia." } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "Packaging: from the first parcel you register with MOHU [F:hu.packaging.registration], and a foreign web shop can do that only through a representative with a Hungarian tax number [F:hu.packaging.representative]. Get the price of that before the test.",
+  "27% VAT and home delivery together kill offers under about HUF 8,000 (model).",
+  "Dropcat, a dropship wholesaler, costs HUF 6,990 a month [F:dropcat.monthly] and 1,750 a parcel [F:dropcat.shipping], sole traders and companies only [F:dropcat.who]; home delivery only, prices after joining.",
+]
+facts = ["hu.payment.cod_share.2024", "hu.payment.prepaid.2026", "hu.payment.cod.cash.2026", "hu.parcel.uncollected.2024", "hu.payment.barion.fee", "shopify.payments.countries.count", "hu.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.pricing.discount_30_days", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "hu.delivery.mpl.locker.2kg", "hu.delivery.mpl.home.2kg", "hu.cod.fee.mpl", "hu.delivery.foxpost.locker.2kg", "hu.delivery.foxpost.home.2kg", "hu.locker.growth.2025", "allegro.hu.commission.home.max", "allegro.hu.subscription.basic", "allegro.non_eea.open", "emag.commission.range", "meta.cpm.ecom.hu.2026", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "hu.packaging.registration", "hu.packaging.representative", "dropcat.monthly", "dropcat.shipping", "dropcat.who", "market.cvr.hu.2025.est"]
+unverified = ["eMAG.hu commission and its rule for foreign firms", "Share of orders, not parcels, paid at the door in 2026", "Refusal rate of cash orders alone", "The guarantee classes of decree 151/2003 in 2027", "Whether the EU packaging relief for small EU firms works in Hungary"]
+
+
+[[country]]
+id = "BG"
+name = "Bulgaria"
+role = "sell_into"
+payments = "42.4% of orders were paid on delivery in 2025 [F:bg.payment.cod_share.2025], for the first time less than by card; it was 60% in 2023. Offer both. myPOS 1.3% + EUR 0.10 [F:bg.payment.mypos.fee]. Euro since 2026-01-01 [F:bg.currency.euro]: no exchange cost, prices in EUR. Based here: Stripe and Shopify Payments open in your own name, route other-supported-country-sole-trader in data/routes.toml [F:shopify.payments.countries.count]."
+tax = "VAT 20% [F:bg.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule [F:eu.pricing.discount_30_days]. Late delivery default is 30 days (know-how). Bulgarian shop text, manual and label (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "Cheapest delivery of the five EU countries: Sameday with VAT EUR 3.62 to an address [F:bg.delivery.sameday.home.1kg], 2.70 to an easybox [F:bg.delivery.sameday.locker.1kg], both to 1 kg; cash collection 1.2% [F:bg.cod.fee.sameday.pct], at Speedy 2.4% [F:bg.cod.fee.speedy.pct]; a refused parcel costs the full way back [F:bg.return.fee.sameday.pct]. Speedy office to locker EUR 1.52 as an offer to 2027-01-01 [F:bg.delivery.speedy.locker.promo]. 70% prefer an office or a locker [F:bg.delivery.pickup_preference]."
+channels = [
+  "Meta: CPM 4.21 [F:meta.cpm.ecom.bg.2026], the cheapest EU country in this repo, but the weakest estimated market conversion, 1.6% [F:market.cvr.bg.2025.est]",
+  "eMAG.bg, the largest shop: 7 to 25% by category [F:emag.bg.commission.range], no monthly fee, paid twice a month [F:emag.bg.payout.cycle]",
+  "Pazaruvaj price comparison and OLX (know-how)",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): Mar 1 martenitsa and Mar 8 gifts; Orthodox Easter May 2; back to school Sep 15; Black Friday Nov 26, eMAG starts earlier in November; St Nicholas Dec 6. Lockers fill up around Black Friday: one parcel in five goes there already [F:bg.season.black_friday_lockers]."
+first_test = { model = "cod_stock", why = "Stock in Bulgaria with payment at the door is the best of the store models here, but most runs still lose (model). Cheap reach does not make up for the weak conversion: measure your own shop's rate with 500 visitors before you buy stock. Same courier (Sameday) and marketplace (eMAG) as Romania: do both or none.", alternative = { model = "cod_dropship", why = "About the same chance of a loss without buying stock, thinner margin: needs a Bulgarian supplier that ships with payment at the door (model)." } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "Packaging: register in the system NISO and pay a collection organisation [F:bg.packaging.registration]; EU firms under one tonne need no representative [F:eu.packaging.authorised_rep.suspension].",
+  "A Bulgarian courier contract and a way to receive the collected cash are needed before the first order.",
+  "Low prices: an average offer lands near EUR 29, so percentage fees matter less than the parcel and the refusals (model).",
+  "Local supply: Dreskod gives resellers 20% off [F:dreskod.wholesale.discount] and ships single orders for partner shops [F:dreskod.dropship]. Too thin for paid ads.",
+]
+facts = ["bg.payment.cod_share.2025", "bg.payment.mypos.fee", "bg.currency.euro", "shopify.payments.countries.count", "bg.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.pricing.discount_30_days", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "bg.delivery.sameday.home.1kg", "bg.delivery.sameday.locker.1kg", "bg.cod.fee.sameday.pct", "bg.cod.fee.speedy.pct", "bg.return.fee.sameday.pct", "bg.delivery.speedy.locker.promo", "bg.delivery.pickup_preference", "meta.cpm.ecom.bg.2026", "market.cvr.bg.2025.est", "emag.bg.commission.range", "emag.bg.payout.cycle", "bg.season.black_friday_lockers", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "bg.packaging.registration", "eu.packaging.authorised_rep.suspension", "dreskod.wholesale.discount", "dreskod.dropship"]
+unverified = ["Refusal rate of cash parcels", "Econt, Speedy and BOX NOW contract price in 2027", "eMAG.bg commission of your category and whether it takes a foreign firm", "The conversion estimate, which decides everything here"]
+
+
+[[country]]
+id = "SG"
+name = "Singapore"
+role = "sell_into"
+payments = "Digital wallets 39% of online payments [F:sg.payment.wallet_share.2024], credit cards 37%; 83% of residents use PayNow [F:sg.payment.paynow.users.2025]. Shopify Payments 3.2% + SGD 0.50 on Basic [F:sg.shopify.payments.card.basic] and has no PayNow [F:sg.shopify.payments.paynow]: add HitPay, PayNow 0.9% [F:sg.payment.hitpay.paynow], cards 2.8% + 0.50 [F:sg.payment.hitpay.card]. Cash on delivery exists (Ninja Van, 3% [F:sg.cod.fee.ninjavan]) and is not needed. Based here: Shopify Payments opens [F:shopify.payments.countries.count] with an SGD account at a Singapore bank, route other-supported-country-sole-trader in data/routes.toml."
+tax = "GST 9% [F:sg.gst.standard]. A seller abroad registers only above SGD 1 million worldwide [F:sg.gst.ovr.global] and SGD 100,000 of sales here [F:sg.gst.ovr.local], both together: a small shop charges no GST. Marketplaces above the limits collect it on imports themselves (know-how)."
+consumer_law = "No general right to send back an online purchase [F:sg.consumer.withdrawal]; faulty goods must be repaired, replaced or refunded. Your own returns page binds you: 14 days for unused goods is the usual promise (know-how). Many electrical goods need the Safety Mark before sale (know-how). Messages to phone numbers need consent under the Do Not Call rules (know-how)."
+import = "Parcels by air or post to SGD 400 pass without GST and duty at the border [F:sg.import.lvg_limit]: together with Malaysia the easiest entry for a China parcel. Bulk stock pays 9% GST at import, lost if you are not registered."
+delivery = "Door to door inside Singapore from SGD 3.55 at Ninja Van [F:sg.delivery.ninjavan.door], point to point from 2.45 [F:sg.delivery.point_to_point], broker prices, one zone for the whole country. China to a door: SGShip SGD 11.63 a kg [F:sgship.air.per_kg] + 4.84 a parcel [F:sgship.air.per_shipment], 5 to 6 working days, taxes paid."
+channels = [
+  "Shopee, ahead of Lazada: 14.17% commission [F:shopee.sg.commission.general] + 3.27% transaction fee [F:shopee.sg.transaction_fee], GST inside; no commission for new sellers in the first 120 days",
+  "Meta: CPM 7.21 [F:meta.cpm.ecom.sg.2026]; weak estimated market conversion, 1.64% [F:market.cvr.sg.2025.est]",
+  "TikTok Shop and Carousell (know-how)",
+  "Google Shopping (know-how)",
+]
+season = "2027: Chinese New Year Feb 6 and 7 [F:sg.season.cny.2027], buy stock before mid January, factories stop; Hari Raya Puasa Mar 10; Mother's Day May 9 (know-how); National Day Aug 9 [F:sg.season.national_day.2027]; Deepavali Oct 28 [F:sg.season.deepavali.2027]; 9.9, 10.10, 11.11 and 12.12 are the largest sale days (know-how); Christmas."
+first_test = { model = "marketplace_local", why = "The free 120 days on Shopee and cheap delivery give the highest share of winners of the six countries together with Hungary, though most runs still lose (model). Needs stock in Singapore and, as far as read, a local seller account.", alternative = { model = "china_dropship", why = "The way in without a local firm: prepaid parcels free of duty and GST to SGD 400, own shop, no stock. English shop, offers from about USD 40." } }
+blockers = [
+  "Shopee and Taobao show the price of every generic item: a product that is there for a third of your price will not sell from ads.",
+  "Fees on Shopee take a sixth of the price after the free months, more with programmes and ads.",
+  "No wholesaler with stock in Singapore and an open dropship list was found: supply means China or your own stock.",
+  "Small market of 6 million people: ads tire quickly, plan Malaysia as the second step with its own prices.",
+  "Packaging duty starts only above SGD 10 million turnover [F:sg.packaging.reporting_threshold]: nothing to do.",
+]
+facts = ["sg.payment.wallet_share.2024", "sg.payment.paynow.users.2025", "sg.shopify.payments.card.basic", "sg.shopify.payments.paynow", "sg.payment.hitpay.paynow", "sg.payment.hitpay.card", "sg.cod.fee.ninjavan", "shopify.payments.countries.count", "sg.gst.standard", "sg.gst.ovr.global", "sg.gst.ovr.local", "sg.consumer.withdrawal", "sg.import.lvg_limit", "sg.delivery.ninjavan.door", "sg.delivery.point_to_point", "sgship.air.per_kg", "sgship.air.per_shipment", "shopee.sg.commission.general", "shopee.sg.transaction_fee", "meta.cpm.ecom.sg.2026", "market.cvr.sg.2025.est", "sg.season.cny.2027", "sg.season.national_day.2027", "sg.season.deepavali.2027", "sg.packaging.reporting_threshold"]
+unverified = ["Whether Shopee takes a seller without a Singapore firm", "Lazada fees", "Shopify Payments rate from Shopify's own page", "Return rate and refusal of parcels", "The conversion estimate, pulled down by visits to foreign marketplaces"]
+
+# Country cards, part G: Peru, Argentina, Sri Lanka, Ghana, New Zealand, Japan. Append to data/countries.toml.
+# "Based there" lines say what changes for an owner who lives in the country.
+# "Capital 2,500" lines are simulation runs of 2026-12-30 with the price named; every one of them loses its test money in at least 78% of runs.
+
+[[country]]
+id = "PE"
+name = "Peru"
+role = "both"
+payments = "Debit cards carry 49% of the market [F:pe.payment.debit_share.2024]; cash at the door 10% of all transactions [F:pe.cod.share.capece.2024], far more in small shops: 60% of buyers prefer it by a coach [F:pe.cod.preference.vendor]. Culqi 3.44% + USD 0.20 for cards and Yape, paid in 2 working days [F:pe.gateway.culqi.pct]."
+tax = "IGV 18% [F:pe.vat.standard]. A tax number (RUC) stands in every offer [F:pe.law.ruc_in_offers]."
+consumer_law = "No general right to return for a change of mind [F:pe.consumer.no_withdrawal]; faulty goods are repaired, replaced or refunded at the seller's cost. Every web shop runs a complaint channel, foreign sellers included [F:pe.law.ecommerce.complaints]. Fines to 450 tax units [F:pe.consumer.fine.max_uit]."
+import = "Parcels to USD 200 are free of duty and IGV [F:pe.import.parcel.free_limit], above it 4% duty and 18% IGV [F:pe.import.parcel.duty_over200]. The government weighs USD 50 or a higher rate [F:pe.import.parcel.change_plan]: check before any China test."
+delivery = "PEN 10 to 18 in Lima through Dropi [F:pe.ship.dropi.lima], PEN 15 to 30 to the provinces; vendor ranges. Cash fee 2 to 5% [F:pe.cod.fee.range], a return costs 50 to 100% of the freight [F:pe.cod.return_fee.range], cash in 3 to 7 working days [F:pe.cod.payout]. Returns 30 to 40% by a coach [F:pe.cod.return.2026]; 60 to 75% delivered when confirmed [F:pe.cod.delivered.confirmed]."
+channels = [
+  "Meta: one unsourced CPM range, 1.40 to 3.40 [F:meta.cpm.range.pe.2026]",
+  "TikTok: a business in Peru opens its own ad account [F:tiktok.ads.selfserve.pe]",
+  "Mercado Libre: 8 to 19% on Clasica, persons too [F:pe.marketplace.meli.commission.clasica]",
+  "Falabella: 8 to 25%, clothing dearest, needs a RUC 10 or 20 [F:pe.marketplace.falabella.commission.max]",
+]
+season = "2027: school start March 8 [F:pe.season.school_start.2027]; Mother's Day May 9, Father's Day June 20, holidays July 28 and 29 with a legal bonus in most pay packets, Black Friday November 26. Cyber Wow runs in April, July and November (know-how); 2027 dates not set yet."
+first_test = { model = "cod_stock", why = "Lima only, every order confirmed, goods from Lima wholesalers. At the usual price of USD 21 the model says do not start; from about USD 37 (PEN 129) 39 of 100 stores beat break-even, capital 2,500 still loses its test money in 91% of runs. Go on only with refusals below 20%.", alternative = { model = "cod_dropship", why = "Aliclik or Dropi ship per order and collect the cash [F:pe.supply.aliclik] [F:pe.supply.dropi]: no stock at risk, but almost no margin below USD 40 in the model. Use it to test demand." } }
+blockers = [
+  "No Shopify Payments or Stripe [F:shopify.payments.pe.supported] [F:stripe.countries.unsupported.pe]; PayPal can receive and withdraw [F:paypal.payouts.pe.supported].",
+  "China parcels: free of tax today, yet no margin in the model at USD 18 and 2 of 100 stores above break-even at 32, and the rule may change [F:pe.import.parcel.change_plan].",
+  "From abroad: cash collection needs a RUC and a local bank account; work with a partner in Lima.",
+]
+facts = ["pe.payment.debit_share.2024", "pe.cod.share.capece.2024", "pe.cod.preference.vendor", "pe.gateway.culqi.pct", "pe.vat.standard", "pe.law.ruc_in_offers", "pe.consumer.no_withdrawal", "pe.law.ecommerce.complaints", "pe.consumer.fine.max_uit", "pe.import.parcel.free_limit", "pe.import.parcel.duty_over200", "pe.import.parcel.change_plan", "pe.ship.dropi.lima", "pe.cod.fee.range", "pe.cod.return_fee.range", "pe.cod.payout", "pe.cod.return.2026", "pe.cod.delivered.confirmed", "meta.cpm.range.pe.2026", "tiktok.ads.selfserve.pe", "pe.marketplace.meli.commission.clasica", "pe.marketplace.falabella.commission.max", "pe.season.school_start.2027", "pe.supply.aliclik", "pe.supply.dropi", "shopify.payments.pe.supported", "stripe.countries.unsupported.pe", "paypal.payouts.pe.supported", "market.cvr.pe.2025.est", "pe.gdp_ppp.2025", "fx.usdpen.ref"]
+unverified = ["Meta CPM with a sample", "Courier price list from a courier", "Refusal rate measured", "Whether the USD 200 limit falls in 2027", "Duty by tariff line"]
+
+[[country]]
+id = "AR"
+name = "Argentina"
+role = "both"
+payments = "Prepaid market: credit cards 67% of sales [F:ar.payment.credit_share.2025] and 81% of buyers look at instalments [F:ar.payment.installments.2025]; cash at the door 4% [F:ar.cod.share.capece.2024]. Mercado Pago 3.39% + VAT for money after 18 days [F:ar.gateway.mercadopago.18days], 6.29% + VAT at once [F:ar.gateway.mercadopago.instant]."
+tax = "VAT 21% [F:ar.vat.standard]. A monotributo seller charges none, up to ARS 126.6m a year in the January 2027 table [F:ar.tax.monotributo.cap], but pays 21% on ads for good [F:ar.ads.vat]."
+consumer_law = "10 calendar days to cancel without a reason [F:ar.consumer.withdrawal_days], the seller pays the return [F:ar.consumer.return_cost], and a cancellation button on the home page is compulsory [F:ar.consumer.withdrawal_button]. Tax QR code on the site [F:ar.law.seller_registration]."
+import = "Personal parcels: no duty to USD 400 [F:ar.import.parcel.free_limit] but 21% VAT from the first dollar, five a year per buyer [F:ar.import.parcel.count], own use only [F:ar.import.parcel.personal_only]. Stock: clothing 20% duty [F:ar.import.duty.clothing] plus VAT; the bank sends the money once the goods clear customs [F:ar.fx.import_payment], advance payment stays restricted [F:ar.fx.advance_payment]."
+delivery = "Mercado Libre charges a seller ARS 8,590 for a free home delivery of 1 to 1.5 kg, about USD 5.36 [F:ar.marketplace.meli.free_ship.1500g]; twice that with a bad reputation. Dropi couriers USD 2 to 5 around Buenos Aires, 4 to 10 beyond, vendor claim [F:ar.ship.freight.range]. Cash orders: 35 to 45% come back by a coach [F:ar.cod.return.2026]: do not build on cash."
+channels = [
+  "Meta: one unsourced CPM range, 1.40 to 3.60 [F:meta.cpm.range.ar.2026]",
+  "TikTok: a business in Argentina opens its own ad account [F:tiktok.ads.selfserve.ar]",
+  "Mercado Libre, the largest shop site: 11.8 to 17.14% [F:ar.marketplace.meli.commission] plus about ARS 2,300 a unit on cheap items [F:ar.marketplace.meli.fixed]",
+]
+season = "2027 (dates know-how): back to school in late February, Hot Sale in May, Father's Day June 20, Children's Day in August, Mother's Day October 17, CyberMonday early November, bonus pay in June and December. Summer goods sell November to February."
+first_test = { model = "cod_stock", why = "Based there: a small lot bought in pesos from Buenos Aires wholesalers, paid by card with three instalments; the model name says cash, here 90% of orders are prepaid. From about USD 36 (ARS 58,000) 44 of 100 stores beat break-even; capital 2,500 loses its test money in 89% of runs. Count profit in dollars at today's rate and restock at once.", alternative = { model = "marketplace_local", why = "Mercado Libre for goods above ARS 33,000, where the fixed charge ends; below it the margin is gone. The model says do not start at USD 21." } }
+blockers = [
+  "From abroad: a China parcel store leaves nothing at USD 23, and each buyer has five parcels a year for own use [F:ar.import.parcel.count]; it is no base for repeat sales.",
+  "Dollar rules: advance payment to a factory is restricted [F:ar.fx.advance_payment]; an Argentine card pays 30% more on dollar ads until the tax refund [F:ar.ads.card.perception]. Read the rules again before each order.",
+  "No Shopify Payments or Stripe [F:shopify.payments.ar.supported] [F:stripe.countries.unsupported.ar]; PayPal can receive and withdraw [F:paypal.payouts.ar.supported].",
+  "Dropship catalogues with 'AAA' goods [F:ar.supply.unidrop] often mean copies of brands: ask for a licence or leave them.",
+]
+facts = ["ar.payment.credit_share.2025", "ar.payment.installments.2025", "ar.cod.share.capece.2024", "ar.gateway.mercadopago.18days", "ar.gateway.mercadopago.instant", "ar.vat.standard", "ar.tax.monotributo.cap", "ar.ads.vat", "ar.consumer.withdrawal_days", "ar.consumer.return_cost", "ar.consumer.withdrawal_button", "ar.law.seller_registration", "ar.import.parcel.free_limit", "ar.import.parcel.count", "ar.import.parcel.personal_only", "ar.import.parcel.units_max", "ar.import.parcel.max", "ar.import.duty.clothing", "ar.fx.import_payment", "ar.fx.advance_payment", "ar.marketplace.meli.free_ship.1500g", "ar.ship.freight.range", "ar.cod.return.2026", "meta.cpm.range.ar.2026", "tiktok.ads.selfserve.ar", "ar.marketplace.meli.commission", "ar.marketplace.meli.fixed", "ar.ads.card.perception", "shopify.payments.ar.supported", "stripe.countries.unsupported.ar", "paypal.payouts.ar.supported", "ar.supply.dropi", "ar.supply.unidrop", "ar.order.value.2025", "market.cvr.ar.2025.est", "ar.gdp_ppp.2025", "fx.usdars.ref"]
+unverified = ["Meta CPM with a sample", "Courier price list", "Hot Sale and CyberMonday 2027 dates", "Disposition 3/2026 on cancellations", "A wholesaler with public dropship terms", "What a foreign seller without a tax number may do"]
+
+[[country]]
+id = "LK"
+name = "Sri Lanka"
+role = "both"
+payments = "52% of online shoppers prefer cash on delivery [F:lk.cod.share.2025]. PayHere 3.30% without a monthly fee [F:lk.gateway.payhere.lite]."
+tax = "VAT 18% [F:lk.vat.standard], registration from LKR 36m a year since July 2026 [F:lk.vat.threshold]. VAT on foreign digital services for buyers without VAT registration [F:lk.ads.vat.digital]: plan ads at 118%."
+consumer_law = "Return, exchange, refund and warranty terms, delivery price and an order summary must stand before the order [F:lk.law.online_seller.disclosure]. No fixed number of return days."
+import = "Duty tiers 0, 10 and 15% in the US guide, under change [F:lk.import.duty.bands]; 10% port levy [F:lk.import.pal], 2.5% SSCL [F:lk.import.sscl], 18% VAT on top: about half the value. CESS falls on 795 lines from April 2027 [F:lk.import.cess.cut]. Parcels for own use are free of duty only to LKR 15,000 [F:lk.import.parcel.personal_free]; importers for trade register with customs [F:lk.import.commercial_registration]."
+delivery = "Shops charge LKR 450 [F:lk.ship.exclusivelines] to LKR 600 to 900 for 1 kg [F:lk.ship.lakpura.1kg] island-wide; no courier publishes its tariff. Refusals 15 to 25% without confirmation, vendor claim [F:lk.cod.rto.vendor]."
+channels = [
+  "Meta: no price with a source; read the forecast in the ad account",
+  "Daraz: a person with a national ID may sell [F:lk.marketplace.daraz.individual]; about 3% payment fee [F:lk.marketplace.daraz.payment_fee] plus a commission by category shown only in the seller centre",
+  "TikTok: no self-serve ad account for Sri Lanka [F:tiktok.ads.selfserve.lk]",
+]
+season = "Sinhala and Tamil New Year April 14, 2027 [F:lk.season.new_year.2027]: finish buying by mid March. Eid March 10, Vesak May 19, Deepavali October 28, 11.11 on Daraz, December (know-how)."
+first_test = { model = "cod_dropship", why = "Local firms pack, deliver, collect the cash and pay the margin [F:lk.supply.dropex]; nobody has checked them here, so start with 20 orders and the payment day in writing. At LKR 5,000 (USD 15) half of the stores beat break-even; capital 2,500 loses in 82% of runs. The CPM behind this is a guess: at 2.0 instead of 0.9 only 18 of 100 do.", alternative = { model = "cod_stock", why = "Based there: a small lot from Pettah wholesalers earns more per order (6.1 against 3.4 USD at LKR 5,000 in the model)." } }
+blockers = [
+  "From abroad: a retail company with foreign shareholders needs USD 5 million [F:lk.law.foreign_retail_capital]. Only a local owner or a local supplier's stock works.",
+  "No Shopify Payments, Stripe or PayPal payouts [F:shopify.payments.lk.supported] [F:stripe.countries.unsupported.lk] [F:paypal.payouts.lk.supported].",
+  "Cheap baskets: LKR 1,500 to 5,000 sells best by a vendor [F:lk.cod.rto.vendor]; a sample reseller margin is LKR 900 [F:lk.supply.doit.margin_example], gone at LKR 650 of ads per order.",
+  "Sinhala and Tamil ads, chat and calls.",
+]
+facts = ["lk.cod.share.2025", "lk.gateway.payhere.lite", "lk.vat.standard", "lk.vat.threshold", "lk.ads.vat.digital", "lk.law.online_seller.disclosure", "lk.import.duty.bands", "lk.import.pal", "lk.import.sscl", "lk.import.cess.cut", "lk.import.parcel.personal_free", "lk.import.commercial_registration", "lk.ship.exclusivelines", "lk.ship.lakpura.1kg", "lk.cod.rto.vendor", "lk.marketplace.daraz.individual", "lk.marketplace.daraz.payment_fee", "tiktok.ads.selfserve.lk", "lk.season.new_year.2027", "lk.supply.dropex", "lk.supply.doit.margin_example", "lk.law.foreign_retail_capital", "shopify.payments.lk.supported", "stripe.countries.unsupported.lk", "paypal.payouts.lk.supported", "lk.gdp_ppp.2025", "fx.usdlkr.ref"]
+unverified = ["Meta CPM", "Courier tariff, cash fee and return fee", "Daraz commission by category", "Customs duty tiers in force in 2027", "Terms of Dropex, Doit and Dropco"]
+
+[[country]]
+id = "GH"
+name = "Ghana"
+role = "both"
+payments = "Mobile money first: Paystack 1.95% for wallets and cards, money the next working day [F:gh.gateway.paystack]. Pay on delivery is common, share not published; asking for all of it first costs 5 to 10% of checkouts, a small deposit less, agency estimate [F:gh.deposit.conversion.2026]."
+tax = "VAT 15% [F:gh.vat.standard] plus 5% levies [F:gh.vat.levies] from GHS 750,000 of goods a year [F:gh.vat.threshold.goods]. Meta adds VAT and levies to ads of Ghanaian accounts [F:gh.ads.meta_tax], about 20%."
+consumer_law = "14 days to cancel after receipt [F:gh.consumer.withdrawal_days]; the buyer pays only the direct return cost [F:gh.consumer.return_cost]. Orders ship within 14 days unless agreed otherwise."
+import = "20% duty on finished goods [F:gh.import.duty.finished], VAT and levies on top: about 47% of the value. An importer without VAT registration owes 20% of the customs value more [F:gh.import.upfront_vat]. No free limit for parcels found."
+delivery = "Riders inside Accra GHS 15 to 30 [F:gh.ship.rider.accra], Accra to Kumasi 60 to 120 [F:gh.ship.intercity]. 20 to 30% of cash orders fail, agency estimate [F:gh.cod.failure.2026]; one shop fell from 18% to 7% by calling first and lost GHS 20 a failed run [F:gh.cod.failed_run.fee]."
+channels = [
+  "Meta: no price with a source; read the forecast in the ad account",
+  "Jumia: 20% in the fashion example of its fee page plus GHS 8 an item [F:gh.marketplace.jumia.commission.example], paid weekly",
+  "TikTok: no self-serve ad account for Ghana [F:tiktok.ads.selfserve.gh]",
+]
+season = "2027 (know-how): Eid about March 10 and May 17, Easter March 28, back to school in September, Black Friday month on Jumia, December with home-comers is the peak."
+first_test = { model = "cod_stock", why = "Accra only, goods bought from importers in Accra, a mobile money deposit before the rider leaves. At the usual price of USD 14 the model says do not start; from about USD 25 (GHS 295) 53 of 100 stores beat break-even, capital 2,500 loses in 87% of runs.", alternative = { model = "cod_dropship", why = "Only with a wholesaler who puts the price and 48 hours to dispatch in writing [F:gh.supply.dropship.standard]; no open catalogue with public terms was found." } }
+blockers = [
+  "From abroad: a foreign trading company needs USD 500,000 and mostly Ghanaian staff [F:gh.law.foreign_trading_capital]. Sell through a Ghanaian partner or not at all.",
+  "Never outside Accra on cash: the trip alone costs USD 5 to 10 [F:gh.ship.intercity].",
+  "No Shopify Payments [F:shopify.payments.gh.supported]; Stripe leads to Paystack [F:stripe.countries.supported.gh]; no PayPal payouts [F:paypal.payouts.gh.supported].",
+  "Income per head is a tenth of the US [F:gh.gdp_ppp.2025]: few buyers above USD 25.",
+]
+facts = ["gh.gateway.paystack", "gh.deposit.conversion.2026", "gh.vat.standard", "gh.vat.levies", "gh.vat.threshold.goods", "gh.ads.meta_tax", "gh.consumer.withdrawal_days", "gh.consumer.return_cost", "gh.import.duty.finished", "gh.import.levy.special", "gh.import.upfront_vat", "gh.ship.rider.accra", "gh.ship.intercity", "gh.cod.failure.2026", "gh.cod.failed_run.fee", "gh.marketplace.jumia.commission.example", "tiktok.ads.selfserve.gh", "gh.supply.dropship.standard", "gh.law.foreign_trading_capital", "shopify.payments.gh.supported", "stripe.countries.supported.gh", "paypal.payouts.gh.supported", "gh.gdp_ppp.2025", "fx.usdghs.ref"]
+unverified = ["Meta CPM", "Share of orders paid on delivery", "A wholesaler or dropship supplier with public terms", "Jumia commission by category", "Free limit for parcels"]
+
+[[country]]
+id = "NZ"
+name = "New Zealand"
+role = "sell_into"
+payments = "Wallets 29% of value, credit 25%, debit 20%, buy now pay later 13% [F:nz.payment.wallet_share.2025]: offer Apple Pay, Google Pay and Afterpay. Shopify Payments 2.65% + NZD 0.30 on Basic [F:shopify.basic.card.online.pct.nz]. No cash on delivery."
+tax = "GST 15% [F:nz.gst.rate], collected by the seller on goods to NZD 1,000 [F:nz.gst.low_value_limit] and only after NZD 60,000 of sales in 12 months [F:nz.gst.threshold]. Below that no GST: a price edge for a new store."
+consumer_law = "No legal right to return for a change of mind [F:nz.consumer.change_of_mind]; the Consumer Guarantees Act covers faulty goods whatever the policy says. Name the ship-from country and the true delivery days (know-how)."
+import = "No duty on ordinary parcels to NZD 1,000 (know-how). Since April 2026 a customs levy of NZD 2.21 + GST per air parcel [F:nz.import.low_value_levy], which the carrier may pass on."
+delivery = "NZ Post courier to the door NZD 10.90 in size M [F:nz.ship.nzpost.courier.m], economy to the letterbox 2.00 less, rural address 6.00 more [F:nz.ship.nzpost.rural]. Open prices; accounts pay less."
+channels = [
+  "Meta: CPM 9.01 [F:meta.cpm.ecom.nz.2026], a fifth cheaper than Australia",
+  "Trade Me: 9.9% on most home goods [F:nz.marketplace.trademe.fee.home], to 11.9% [F:nz.marketplace.trademe.fee.max], plus 2.19% [F:nz.marketplace.trademe.ping]; no dropshipping without approval [F:nz.marketplace.trademe.dropship]",
+  "TikTok: own ad account open [F:tiktok.ads.selfserve.nz]",
+  "Google Shopping (know-how)",
+]
+season = "Reversed seasons: summer goods sell November to February, heaters and bedding May to July. 2027: Good Friday March 26, Matariki June 25 [F:nz.season.matariki.2027], Mother's Day May 9, Father's Day September 5, Black Friday November 26, Boxing Day sales (know-how)."
+first_test = { model = "china_dropship", why = "As a second country of an Australian store, same ads and language. Without GST and at about USD 44 (NZD 80) 43 of 100 stores beat break-even; with GST at USD 31 the model says do not start. Capital 2,500 loses its test money in 83% of runs. Alone the country is too small: 5.3 million people.", alternative = { model = "digital", why = "Nothing to ship and no customs; the only model here that passes at the usual price, if the product is wanted." } }
+blockers = [
+  "Dropshipping from New Zealand stock: one supplier with a discount in the open, to 30% by a blog [F:nz.supply.techexpress], and no margin in the model at that rate. Trade Aid sells wholesale from NZD 500 a year but not to resellers [F:nz.supply.tradeaid.min_year].",
+  "Trade Me closes accounts that dropship without approval (know-how); the ban is written down [F:nz.marketplace.trademe.dropship].",
+  "Based there: Shopify Payments and Stripe open in your own name [F:shopify.payments.nz.supported] [F:stripe.countries.supported.nz], PayPal withdraws in local currency [F:paypal.payouts.nz.supported].",
+]
+facts = ["nz.payment.wallet_share.2025", "shopify.basic.card.online.pct.nz", "nz.gst.rate", "nz.gst.low_value_limit", "nz.gst.threshold", "nz.consumer.change_of_mind", "nz.import.low_value_levy", "nz.ship.nzpost.courier.m", "nz.ship.nzpost.rural", "meta.cpm.ecom.nz.2026", "meta.cpm.range.nz.2026", "nz.marketplace.trademe.fee.home", "nz.marketplace.trademe.fee.max", "nz.marketplace.trademe.ping", "nz.marketplace.trademe.dropship", "tiktok.ads.selfserve.nz", "nz.season.matariki.2027", "nz.supply.techexpress", "nz.supply.tradeaid.min_year", "shopify.payments.nz.supported", "stripe.countries.supported.nz", "paypal.payouts.nz.supported", "market.cvr.nz.2025.est", "nz.gdp_ppp.2025", "fx.usdnzd.ref"]
+unverified = ["Parcel line price from China", "NZ Post contract price", "Duty rule text", "Techexpress discount from the firm itself"]
+
+[[country]]
+id = "JP"
+name = "Japan"
+role = "sell_into"
+payments = "Credit card 79.7% of buyers [F:jp.payment.credit_card.2025], convenience store 35.2% [F:jp.payment.konbini.2025], cash on delivery 15.2% and falling [F:jp.cod.share.2025]. Shopify Payments 3.55% on domestic cards [F:shopify.basic.card.online.pct.jp]; add PayPay and convenience store payment through a gateway (know-how)."
+tax = "Consumption tax 10% [F:jp.vat.standard]. Imports to JPY 10,000 are free of it [F:jp.import.parcel.free_limit] until sales from abroad become taxable on 2028-04-01 [F:jp.import.parcel.change]."
+consumer_law = "No cooling-off online. The return policy in the ad applies [F:jp.consumer.return_policy_wins]; without one the buyer has 8 days and pays the return [F:jp.consumer.return_default_days]. A legal notice page with name, address and phone of the seller is compulsory (know-how)."
+import = "To JPY 10,000, about USD 62, no tax and mostly no duty [F:jp.import.parcel.free_limit]. Goods with a PS mark (power banks, chargers, mains appliances) need a domestic manager in Japan [F:jp.law.product_safety.domestic_manager]: leave them out."
+delivery = "Yu-Pack size 60 from Tokyo to Kanto and its neighbours JPY 970 [F:jp.ship.yupack.60.kanto], counter price. Cash fee JPY 330 to JPY 10,000 [F:jp.cod.fee.sagawa]. Buyers expect a tracked parcel on the promised day (know-how)."
+channels = [
+  "Meta: CPM 6.73 [F:meta.cpm.ecom.jp.2026]; a second table says 7.20 to 11.80 [F:meta.cpm.range.jp.2026]",
+  "Amazon.co.jp: 15% on home and kitchen [F:jp.marketplace.amazon.commission.home], JPY 4,900 a month [F:jp.marketplace.amazon.plan]",
+  "Rakuten: JPY 34,000 a month from February 2027 [F:jp.marketplace.rakuten.monthly.ganbare.2027], JPY 60,000 to start [F:jp.marketplace.rakuten.setup], 2 to 7% usage fee [F:jp.marketplace.rakuten.usage_fee]: not for a first test",
+  "TikTok: own ad account open [F:tiktok.ads.selfserve.jp]",
+]
+season = "2027 (know-how): White Day March 14, new school and job year April 1, Mother's Day May 9, Father's Day June 20, summer bonus in June and July, Prime Day in July, Respect for the Aged Day September 20, Black Friday November 26, year-end gifts in December. Golden Week from April 29 slows parcels."
+first_test = { model = "china_dropship", why = "Short route from China and no tax on parcels to JPY 10,000. At about USD 43 (JPY 6,900) without tax 44 of 100 stores beat break-even; capital 2,500 loses its test money in 84% of runs. Only with a native writer: shop, ads, notice page and support in Japanese.", alternative = { model = "marketplace_stock", why = "Own product in Amazon's warehouse: carries the trust and the cash collection. Needs more than USD 10,000; at 10,000 the model still says do not start." } }
+blockers = [
+  "Language decides: machine Japanese kills trust (know-how). No writer, no test.",
+  "The tax gap closes on 2028-04-01 [F:jp.import.parcel.change]: do not build a business that lives on it.",
+  "Wholesale sites are for firms in Japan: NETSEA refuses an address abroad [F:jp.supply.netsea.members]. TopSeller ships per order for JPY 4,980 a month [F:jp.supply.topseller.monthly], returns at the shop's cost [F:jp.supply.topseller.return_cost]; no margin in the model at usual catalogue discounts.",
+  "Based there: Shopify Payments and Stripe open in your own name [F:shopify.payments.jp.supported] [F:stripe.countries.supported.jp].",
+]
+facts = ["jp.payment.credit_card.2025", "jp.payment.konbini.2025", "jp.cod.share.2025", "shopify.basic.card.online.pct.jp", "jp.vat.standard", "jp.import.parcel.free_limit", "jp.import.parcel.change", "jp.consumer.return_policy_wins", "jp.consumer.return_default_days", "jp.law.product_safety.domestic_manager", "jp.ship.yupack.60.kanto", "jp.cod.fee.sagawa", "meta.cpm.ecom.jp.2026", "meta.cpm.range.jp.2026", "jp.marketplace.amazon.commission.home", "jp.marketplace.amazon.plan", "jp.marketplace.rakuten.monthly.ganbare.2027", "jp.marketplace.rakuten.setup", "jp.marketplace.rakuten.usage_fee", "tiktok.ads.selfserve.jp", "jp.supply.netsea.members", "jp.supply.netsea.outage", "jp.supply.topseller.monthly", "jp.supply.topseller.return_cost", "shopify.payments.jp.supported", "stripe.countries.supported.jp", "paypal.payouts.jp.supported", "market.cvr.jp.2025.est", "jp.gdp_ppp.2025", "fx.usdjpy.ref"]
+unverified = ["Contract parcel price", "Refusal rate of cash orders", "Amazon.co.jp fees of 2027", "Shopify card rate of 2027", "Duty on leather, knitwear and shoes in small parcels"]

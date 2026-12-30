@@ -1,0 +1,2509 @@
+# Facts for new countries, part G: Peru, Argentina, Sri Lanka, Ghana, New Zealand, Japan (read 2026-12-30)
+
+[[fact]]
+id = "pe.gdp_ppp.2025"
+market = "PE"
+claim = "GDP per head at purchasing power parity, Peru, 2025"
+value = 18816.1045522938
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "18816.1045522938"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "fx.usdpen.ref"
+market = "PE"
+claim = "Peru: PEN per US dollar, December 2026"
+value = 3.4926
+unit = "PEN per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Peru | Peru Nuevo Sol | PEN | 4.75"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "4.75 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.pe.supported"
+market = "PE"
+claim = "Shopify Payments available to a business in Peru"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.pe"
+market = "PE"
+claim = "Stripe account for a business in Peru"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "tiktok.ads.selfserve.pe"
+market = "PE"
+claim = "TikTok: a business in Peru can open an ad account itself"
+value = "listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.payouts.pe.supported"
+market = "PE"
+claim = "PayPal account holders in Peru can receive and withdraw"
+value = "supported"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "Peru | Send, receive, and withdraw"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payouts product page; check checkout fees apart."
+
+[[fact]]
+id = "meta.cpm.range.pe.2026"
+market = "PE"
+claim = "Facebook CPM range in Peru, agency blog"
+value = "1.40-3.40"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Peru | $1.40 - $3.40 | +9%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range. No series with a stated basis covers this country: read the forecast in the ad account first."
+
+[[fact]]
+id = "market.cvr.pe.2025.est"
+market = "PE"
+claim = "Conversion rate estimate, Peru, whole online market (our arithmetic, not published)"
+value = 1.69
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/pe/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Peruvian E-Commerce Market was 9.0-9.5%, while the cart abandonment rate was 81.5-82.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.25% add-to-cart midpoint x (100 - 81.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "pe.cod.share.capece.2024"
+market = "PE"
+claim = "Share of Peruvian e-commerce transactions paid in cash on delivery, 2024"
+value = 10
+unit = "percent"
+source_url = "https://www.mercadonegro.pe/marketing/estudio-revela-que-peru-es-el-segundo-pais-en-latinoamerica-en-utilizar-efectivo-en-el-e-commerce/"
+source_type = "secondary"
+quote = "representa el 10% de las transacciones e-commerce en el Perú."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-09-27"
+notes = "Trade press on the Capece Observatorio Ecommerce 2024. The same report gives Colombia 12%, Argentina 4%, Mexico 3%, Chile 2%. It counts the whole market with banks and big retailers; small Instagram and Dropi shops run far higher (know-how)."
+
+[[fact]]
+id = "pe.cod.preference.vendor"
+market = "PE"
+claim = "Share of Peruvian buyers who prefer to pay at the door, by a dropshipping coach"
+value = 60
+unit = "percent"
+source_url = "https://www.andreybusiness.com/peru/blog/dropshipping-peru-2026-guia-completa"
+source_type = "vendor"
+quote = "60% prefiere pagar contraentrega"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "Coach and Dropi affiliate, no source named."
+
+[[fact]]
+id = "pe.payment.debit_share.2024"
+market = "PE"
+claim = "Debit cards' share of Peruvian e-commerce, 2024"
+value = 49
+unit = "percent"
+source_url = "https://paymentscmi.com/insights/mercado-comercio-electronico-peru/"
+source_type = "benchmark"
+quote = "Tarjeta débito — 49 %"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-06-18"
+notes = "PCMI: international credit cards 24%, PagoEfectivo cash voucher 12%, wallets 10%. Average basket 55 USD. Pay on delivery is hidden in the 1% of others, against 10% at Capece."
+
+[[fact]]
+id = "pe.cod.return.2026"
+market = "PE"
+claim = "Average return rate of COD dropshipping orders in Peru"
+value = "30-40"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/blog/tasa-devoluciones-dropshipping-contra-entrega-normal-2026"
+source_type = "vendor"
+quote = "Perú | 30% - 40%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-05"
+notes = "Coach and Dropi affiliate; no sample. The same author says 10 to 25% on the Dropi Peru page, more in the provinces, less in Lima."
+
+[[fact]]
+id = "pe.cod.delivered.confirmed"
+market = "PE"
+claim = "Share of COD orders delivered in Peru when confirmed first"
+value = "60-75"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/peru/blog/dropshipping-peru-2026-guia-completa"
+source_type = "vendor"
+quote = "60-75% con confirmación previa, 30-45% sin confirmación"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "Coach's own operations; Dropi affiliate."
+
+[[fact]]
+id = "pe.ship.dropi.lima"
+market = "PE"
+claim = "Average freight per parcel in Lima through Dropi"
+value = "10-18"
+unit = "PEN"
+source_url = "https://www.andreybusiness.com/blog/dropi-peru-plataforma-dropshipping-operador-2026"
+source_type = "vendor"
+quote = "Costo de flete promedio por paquete en Lima: S/10 - S/18 (PEN)."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "2.86 to 5.15 USD at fx.usdpen.ref; provinces S/15 to 30 on the same page. No courier publishes a price list: Olva and Shalom quote by volume."
+
+[[fact]]
+id = "pe.ship.olva.lima.small"
+market = "PE"
+claim = "Olva, parcel below 1 kg inside Lima, estimate"
+value = "10-15"
+unit = "PEN"
+source_url = "https://www.andreybusiness.com/blog/olva-courier-peru-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "Para paquetes pequeños (menor a 1kg) dentro de Lima, puede rondar los S/10-S/15."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "Provinces S/15 to 30, remote zones S/30 to 50 and more."
+
+[[fact]]
+id = "pe.cod.fee.range"
+market = "PE"
+claim = "Fee for collecting cash in Peru"
+value = "2-5"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/blog/olva-courier-peru-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "Generalmente entre 2% y 5% del valor declarado del producto, con un mínimo por envío."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "Another page of the author says 3% per delivered order at Dropi Peru."
+
+[[fact]]
+id = "pe.cod.return_fee.range"
+market = "PE"
+claim = "Cost of a parcel that comes back in Peru, as a share of the first freight"
+value = "50-100"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/blog/olva-courier-peru-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "Un paquete devuelto puede costar entre el 50% y el 100% del costo de envío original."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "pe.cod.payout"
+market = "PE"
+claim = "Working days from delivery to the seller's cash, Olva"
+value = "3-7"
+unit = "days"
+source_url = "https://www.andreybusiness.com/blog/olva-courier-peru-dropshipping-contra-entrega-2026"
+source_type = "vendor"
+quote = "Plazos estándar: 3-7 días hábiles después de la entrega exitosa."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "pe.ship.olva.pay_at_pickup.max"
+market = "PE"
+claim = "Olva pay-at-pickup: highest amount per parcel"
+value = 1500
+unit = "PEN"
+source_url = "https://kom.pe/olva-courier-shalom-envios-tienda-online-lima/"
+source_type = "secondary"
+quote = "hasta S/ 1,500 por envío"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-18"
+notes = "The service collects at an Olva shop in cash, Yape or Plin; uncollected parcels wait 7 working days. Read by the site on 2026-12-18."
+
+[[fact]]
+id = "pe.gateway.culqi.pct"
+market = "PE"
+claim = "Culqi, online sale by a Peruvian card or Yape"
+value = 3.44
+unit = "percent"
+source_url = "https://kom.pe/comisiones-de-culqi-en-peru-cuanto-cobra-por-venta-online/"
+source_type = "secondary"
+quote = "La comisión de Culqi por una venta en tu web es de 3.44 % más US$ 0.20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Foreign cards 3.99% plus USD 0.20. No IGV on top. Paid in 2 working days. A chargeback is taken from later sales, no fee named."
+
+[[fact]]
+id = "pe.vat.standard"
+market = "PE"
+claim = "Peru: standard VAT (IGV with the municipal part IPM) in 2027"
+value = 18
+unit = "percent"
+source_url = "https://orientacion.sunat.gob.pe/3053-concepto-tasa-y-operaciones-gravadas-igv-empresas"
+source_type = "government"
+quote = "18%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "2027: IGV 15.0% plus IPM 3.0%, total unchanged under Law 32387."
+
+[[fact]]
+id = "pe.import.parcel.free_limit"
+market = "PE"
+claim = "Parcels up to this FOB value enter Peru free of duty and IGV"
+value = 200
+unit = "USD"
+source_url = "https://www.sunat.gob.pe/orientacionaduanera/enviospostales/"
+source_type = "government"
+quote = "Mercancías (bienes, regalos, etc.) cuyo valor FOB(1) sea hasta US$ 200.00(2)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page adds: free of ad valorem, IGV and IPM. Split shipments and restricted goods are out. The cut to USD 50 is being weighed, see pe.import.parcel.change_plan."
+
+[[fact]]
+id = "pe.import.parcel.duty_over200"
+market = "PE"
+claim = "Duty on parcels of USD 200 to 2,000"
+value = 4
+unit = "percent"
+source_url = "https://www.sunat.gob.pe/orientacionaduanera/importaFacil/preguntasFrecuentes.pdf"
+source_type = "government"
+quote = "Paga 4% de Ad/Valorem y 18% de IGV."
+accessed = 2026-12-30
+confidence = "high"
+notes = "IGV is counted on the value with duty."
+
+[[fact]]
+id = "pe.import.parcel.change_plan"
+market = "PE"
+claim = "Peru weighs a lower free limit or a higher IGV on small imports"
+value = "USD 200 to USD 50, or a higher IGV rate"
+unit = "text"
+source_url = "https://www.peru-retail.com/compras-en-temu-amazon-y-shein-podrian-pagar-mas-impuestos-que-cambios-analiza-el-mef/"
+source_type = "secondary"
+quote = "bajas el monto de USD 200, que sería a USD 50, o se mantiene la cantidad actual."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-11"
+notes = "The economy minister in November 2026. Nothing published when read. Check El Peruano before any China parcel plan."
+
+[[fact]]
+id = "pe.consumer.no_withdrawal"
+market = "PE"
+claim = "Peru has no general right to return goods for a change of mind"
+value = "no general right"
+unit = "text"
+source_url = "https://kom.pe/devoluciones-cambios-tienda-online-consumidor-peru/"
+source_type = "secondary"
+quote = "No como regla general."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-02"
+notes = "Articles 58 and 59 of the Consumer Code: 7 calendar days only after an aggressive or deceptive sales method. A faulty item gives repair, replacement or refund, article 97, and the seller pays the return."
+
+[[fact]]
+id = "pe.consumer.fine.max_uit"
+market = "PE"
+claim = "Highest consumer-law fine in Peru, in tax units"
+value = 450
+unit = "UIT"
+source_url = "https://kom.pe/devoluciones-cambios-tienda-online-consumidor-peru/"
+source_type = "secondary"
+quote = "hasta 450 UIT si es muy grave"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-02"
+notes = "PEN 2,475,000 at the 2026 unit of PEN 5,500; small firms are capped at a share of last year's sales."
+
+[[fact]]
+id = "pe.law.ecommerce.complaints"
+market = "PE"
+claim = "Online sellers must run a complaint channel, foreign sellers who target Peru included"
+value = "complaint channel, foreign sellers too"
+unit = "text"
+source_url = "https://www.ey.com/es_pe/technical/tax-alert/decreto-legislativo-1729-practicas-reclamos-ecommerce"
+source_type = "secondary"
+quote = "incluidos los proveedores no domiciliados en el país cuyos bienes o servicios estén dirigidos al mercado peruano."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+notes = "Legislative Decree 1729, in force since 2026-02-13; dark patterns count as coercive practice."
+
+[[fact]]
+id = "pe.law.ruc_in_offers"
+market = "PE"
+claim = "Whoever sells through social networks or the web in Peru needs a tax number and shows it in the offer"
+value = "RUC shown in every offer"
+unit = "text"
+source_url = "https://kom.pe/dropshipping-peru-legal-viable-woocommerce/"
+source_type = "secondary"
+quote = "Necesitas un Registro Único de Contribuyente en SUNAT."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-22"
+notes = "Since July 2023 the number goes into the offer. Every sale gets a boleta or factura."
+
+[[fact]]
+id = "pe.marketplace.meli.commission.clasica"
+market = "PE"
+claim = "Mercado Libre Peru commission, Clasica listing"
+value = "8-19"
+unit = "percent"
+source_url = "https://kom.pe/marketplaces-en-peru-para-vender-comisiones-requisitos-y-para-quien/"
+source_type = "secondary"
+quote = "entre 8 % y 19 %"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Premium 12 to 23%; S/2 a unit on items to S/39. Persons may sell too. Money lands in Mercado Pago after delivery."
+
+[[fact]]
+id = "pe.marketplace.falabella.commission.max"
+market = "PE"
+claim = "Falabella.com Peru: commission on clothing and accessories"
+value = 25
+unit = "percent"
+source_url = "https://kom.pe/vender-falabella-ripley-seller/"
+source_type = "secondary"
+quote = "las comisiones van de 8 % a 25 %"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-02"
+notes = "Table of May 2026: clothing 25%, shoes 22%, beauty 15 to 16%, electronics 8 to 15%. Needs an active RUC 10 or 20."
+
+[[fact]]
+id = "pe.supply.aliclik"
+market = "PE"
+claim = "Aliclik: Peruvian dropshipping platform with local stock, no minimum order"
+value = "no minimum order"
+unit = "text"
+source_url = "https://kom.pe/proveedores-de-dropshipping-en-peru-lista-y-como-elegir-uno-confiable/"
+source_type = "secondary"
+quote = "No hay compra mínima."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Free registration. Freight, extra costs and returns are taken from the wallet. Its terms at aliclik.app/tycindex bind the supplier to ship within 48 working hours and pay the seller once the buyer has the parcel. No price list in the open."
+
+[[fact]]
+id = "pe.supply.dropi"
+market = "PE"
+claim = "Dropi Peru: open registration, no monthly fee"
+value = "free, no monthly fee"
+unit = "text"
+source_url = "https://kom.pe/proveedores-de-dropshipping-en-peru-lista-y-como-elegir-uno-confiable/"
+source_type = "secondary"
+quote = "Registro gratis, sin mensualidad"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "The commission shows only in the calculator after login. Announces 24 to 72 hours. Its terms leave the cash collection to the couriers."
+
+[[fact]]
+id = "pe.season.school_start.2027"
+market = "PE"
+claim = "Peru: school year 2027 starts"
+value = "2027-03-08"
+unit = "date"
+source_url = "https://kom.pe/calendario-comercial-para-tiendas-online-en-peru-fechas-clave/"
+source_type = "secondary"
+quote = "El año escolar 2027 empieza el lunes 8 de marzo en colegios públicos y privados."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-21"
+notes = "Same page: Mother's Day 9 May, Father's Day 20 June, national holidays 28 and 29 July, Children's Day 15 August, Black Friday 26 November. Cyber Wow dates for 2027 were not set on 2026-12-21."
+
+[[fact]]
+id = "ar.gdp_ppp.2025"
+market = "AR"
+claim = "GDP per head at purchasing power parity, Argentina, 2025"
+value = 32616.2596221245
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "32616.2596221245"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "fx.usdars.ref"
+market = "AR"
+claim = "Argentina: ARS per US dollar, December 2026"
+value = 1602.9
+unit = "ARS per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Argentina | Argentine Peso | ARS | 2,180.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "2,180.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement. Official side only; the card rate for foreign spending is higher, see ar.ads.card.perception."
+
+[[fact]]
+id = "shopify.payments.ar.supported"
+market = "AR"
+claim = "Shopify Payments available to a business in Argentina"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.ar"
+market = "AR"
+claim = "Stripe account for a business in Argentina"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "tiktok.ads.selfserve.ar"
+market = "AR"
+claim = "TikTok: a business in Argentina can open an ad account itself"
+value = "listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.payouts.ar.supported"
+market = "AR"
+claim = "PayPal account holders in Argentina can receive and withdraw"
+value = "supported"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "Argentina | Send, receive, and withdraw"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payouts product page; check checkout fees apart."
+
+[[fact]]
+id = "meta.cpm.range.ar.2026"
+market = "AR"
+claim = "Facebook CPM range in Argentina, agency blog"
+value = "1.40-3.60"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Argentina | $1.40 - $3.60 | +11%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range. No series with a stated basis covers this country: read the forecast in the ad account first."
+
+[[fact]]
+id = "market.cvr.ar.2025.est"
+market = "AR"
+claim = "Conversion rate estimate, Argentina, whole online market (our arithmetic, not published)"
+value = 1.6
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/ar/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Argentinian E-Commerce Market was 9.0-9.5%, while the cart abandonment rate was 82.5-83.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "9.25% add-to-cart midpoint x (100 - 82.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "ar.cod.share.capece.2024"
+market = "AR"
+claim = "Share of Argentine e-commerce transactions paid in cash on delivery, 2024"
+value = 4
+unit = "percent"
+source_url = "https://www.mercadonegro.pe/marketing/estudio-revela-que-peru-es-el-segundo-pais-en-latinoamerica-en-utilizar-efectivo-en-el-e-commerce/"
+source_type = "secondary"
+quote = "superando significativamente a países como Argentina con un 4%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-09-27"
+notes = "Trade press on the Capece Observatorio Ecommerce 2024; whole market, big retailers included."
+
+[[fact]]
+id = "ar.cod.return.2026"
+market = "AR"
+claim = "Average return rate of COD dropshipping orders in Argentina"
+value = "35-45"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/blog/tasa-devoluciones-dropshipping-contra-entrega-normal-2026"
+source_type = "vendor"
+quote = "Argentina | 35% - 45%+"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-05"
+notes = "Coach and Dropi affiliate; no sample. The highest of the six countries he lists."
+
+[[fact]]
+id = "ar.vat.standard"
+market = "AR"
+claim = "Argentina: general VAT on goods, imported parcels included"
+value = 21
+unit = "percent"
+source_url = "https://www.iprofesional.com/impuestos/473408-arca-nuevo-cupo-compras-courier-temu-shein-desde-enero"
+source_type = "secondary"
+quote = "IVA: generalmente, del 21%, aunque determinados productos tributan el 10,5%."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+notes = "Some goods 10.5%. A monotributo seller charges none."
+
+[[fact]]
+id = "ar.import.parcel.free_limit"
+market = "AR"
+claim = "Personal parcels: no import duty and no statistics fee on the first USD 400 of each"
+value = 400
+unit = "USD"
+source_url = "https://www.iprofesional.com/impuestos/473408-arca-nuevo-cupo-compras-courier-temu-shein-desde-enero"
+source_type = "secondary"
+quote = "Esta franquicia implica que sobre esos u$s400 no se pagan derechos de importación ni tasa de estadística."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+notes = "VAT is still due from the first dollar. Above 400: duty by product, no more flat 50%. Five parcels a person a year; the count starts again on 2027-01-01. Same rule for post and courier, General Resolution 5884/2026."
+
+[[fact]]
+id = "ar.import.parcel.count"
+market = "AR"
+claim = "Parcels with the free limit per person and calendar year"
+value = 5
+unit = "parcels"
+source_url = "https://www.iprofesional.com/impuestos/473408-arca-nuevo-cupo-compras-courier-temu-shein-desde-enero"
+source_type = "secondary"
+quote = "Cantidad de envíos con franquicia: 5 por persona y por año calendario."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+notes = "A new count starts on 2027-01-01."
+
+[[fact]]
+id = "ar.import.parcel.max"
+market = "AR"
+claim = "Largest personal parcel by courier or post"
+value = 3000
+unit = "USD"
+source_url = "https://www.iprofesional.com/impuestos/473408-arca-nuevo-cupo-compras-courier-temu-shein-desde-enero"
+source_type = "secondary"
+quote = "Monto máximo por envío: u$s3.000 de valor FOB, sin contar el flete ni el seguro internacional."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+
+[[fact]]
+id = "ar.import.parcel.personal_only"
+market = "AR"
+claim = "Parcels under the free limit are for personal use, never for resale"
+value = "personal use only"
+unit = "text"
+source_url = "https://www.iprofesional.com/impuestos/473408-arca-nuevo-cupo-compras-courier-temu-shein-desde-enero"
+source_type = "secondary"
+quote = "Destino de la mercadería: uso o consumo personal, sin finalidad comercial."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-28"
+notes = "So the buyer must be the importer on every China parcel, and each buyer has five a year. Stock for resale needs a normal import."
+
+[[fact]]
+id = "ar.import.parcel.units_max"
+market = "AR"
+claim = "Units of one kind in a personal parcel"
+value = "three"
+unit = "units"
+source_url = "https://www.derechoenzapatillas.com/2026/envios-postales-franquicia-400-dolares-correo-courier/"
+source_type = "secondary"
+quote = "hasta tres unidades de la misma especie"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-30"
+notes = "Law blog on General Resolution 5884/2026, published 30 July 2026."
+
+[[fact]]
+id = "ar.import.duty.clothing"
+market = "AR"
+claim = "Import duty on clothing and footwear"
+value = 20
+unit = "percent"
+source_url = "https://www.iprofesional.com/impuestos/425375-baja-de-impuestos-a-la-importacion-de-ropa-calzado-y-telas-cuales-son-las-nuevas-tasas"
+source_type = "secondary"
+quote = "se reducen los aranceles de ropa y calzado, que pasarán del 35% al 20%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-04-08"
+notes = "Decree 236/2025; fabrics 18%. VAT 21%, its perception and a statistics fee come on top (know-how)."
+
+[[fact]]
+id = "ar.fx.import_payment"
+market = "AR"
+claim = "When an importer may send money for goods"
+value = "once the goods clear customs"
+unit = "text"
+source_url = "https://www.cronista.com/economia-politica/de-las-sira-al-pago-a-la-vista-guia-para-cubrir-importaciones-y-la-medida-pendiente"
+source_type = "secondary"
+quote = "Hoy se puede girar al exterior apenas la mercadería llega a aduana (despacho a plaza)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-07"
+notes = "Central bank Communication A 8226; payment at sight is possible against shipping papers."
+
+[[fact]]
+id = "ar.fx.advance_payment"
+market = "AR"
+claim = "Paying a foreign supplier in advance at the official dollar stays restricted"
+value = "restricted"
+unit = "text"
+source_url = "https://www.cronista.com/economia-politica/de-las-sira-al-pago-a-la-vista-guia-para-cubrir-importaciones-y-la-medida-pendiente"
+source_type = "secondary"
+quote = "el acceso al dólar oficial para pagos anticipados sigue restringido."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-07"
+notes = "A factory that wants 30% down does not fit; ask for payment against shipping papers. Read again before an order: the rules move every few months."
+
+[[fact]]
+id = "ar.ads.card.perception"
+market = "AR"
+claim = "Extra charge on dollar purchases by an Argentine card, ads abroad included"
+value = 30
+unit = "percent"
+source_url = "https://tributosimple.com/como-conviene-pagar-meta-ads-en-argentina-tarjeta-vs-linea-de-credito-local/"
+source_type = "secondary"
+quote = "Percepción 30% (RG 5617) como pago a cuenta de Impuesto a las Ganancias o Bienes Personales."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-21"
+notes = "An advance on income tax, reclaimable from ARCA later, not a cost for good. Still in force on 2026-12-24 per iprofesional."
+
+[[fact]]
+id = "ar.ads.vat"
+market = "AR"
+claim = "VAT on Meta ads bought from Argentina"
+value = 21
+unit = "percent"
+source_url = "https://tributosimple.com/como-conviene-pagar-meta-ads-en-argentina-tarjeta-vs-linea-de-credito-local/"
+source_type = "secondary"
+quote = "IVA 21% – servicios digitales del exterior (RG 4240)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-21"
+notes = "A monotributo seller cannot deduct it. Provincial turnover-tax perceptions may come on top. A local credit line in pesos avoids the 30% but costs about 30% in fees."
+
+[[fact]]
+id = "ar.tax.monotributo.cap"
+market = "AR"
+claim = "Monotributo: top yearly turnover of the highest category, table of January 2027"
+value = 126610838.75
+unit = "ARS"
+source_url = "https://www.lanacion.com.ar/economia/cuales-son-las-nuevas-escalas-del-monotributo-2027-nid22122026/"
+source_type = "secondary"
+quote = "$126,610,838.75"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-29"
+notes = "About 79,000 USD at fx.usdars.ref. Category A ends at ARS 12,009,410 and costs ARS 49,527 a month, category K 702,103. New amounts from 2027-02-01."
+
+[[fact]]
+id = "ar.payment.credit_share.2025"
+market = "AR"
+claim = "Credit cards' share of Argentine e-commerce sales, 2025"
+value = 67
+unit = "percent"
+source_url = "https://www.perfil.com/noticias/economia/cuotas-y-billeteras-las-claves-del-ecommerce-8-de-cada-10-argentinos-miran-la-financiacion-antes-de-comprar-a40.phtml"
+source_type = "secondary"
+quote = "67%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "CACE and Kantar yearly study: wallet transfers 20%, debit cards 10%."
+
+[[fact]]
+id = "ar.payment.installments.2025"
+market = "AR"
+claim = "Buyers who say instalments matter to the purchase"
+value = 81
+unit = "percent"
+source_url = "https://www.perfil.com/noticias/economia/cuotas-y-billeteras-las-claves-del-ecommerce-8-de-cada-10-argentinos-miran-la-financiacion-antes-de-comprar-a40.phtml"
+source_type = "secondary"
+quote = "81%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "50% much and 31% some. 28% of financed sales were in three payments."
+
+[[fact]]
+id = "ar.order.value.2025"
+market = "AR"
+claim = "Average online order in Argentina, 2025"
+value = 134519
+unit = "ARS"
+source_url = "https://mercado.com.ar/tendencias/comercio-electronico-el-estudio-anual-de-cace-midio-34-033-238-millones-en-2025"
+source_type = "secondary"
+quote = "el ticket promedio alcanzó $134.519"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "CACE. It holds travel and appliances: a new store sells below it."
+
+[[fact]]
+id = "ar.gateway.mercadopago.18days"
+market = "AR"
+claim = "Mercado Pago online checkout, money after 18 days, before VAT"
+value = 3.39
+unit = "percent"
+source_url = "https://app.spomsolutions.com/herramientas/comisiones-mercado-pago-2026"
+source_type = "secondary"
+quote = "3.39%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "City of Buenos Aires, read by the site on 2026-11-02: at once 6.29%, 10 days 4.39%, 18 days 3.39%, 35 days 1.49%, each plus 21% VAT. Rates differ by province."
+
+[[fact]]
+id = "ar.gateway.mercadopago.instant"
+market = "AR"
+claim = "Mercado Pago online checkout, money at once, before VAT"
+value = 6.29
+unit = "percent"
+source_url = "https://app.spomsolutions.com/herramientas/comisiones-mercado-pago-2026"
+source_type = "secondary"
+quote = "6.29%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "City of Buenos Aires; 6.6% in the province of Buenos Aires and in Córdoba."
+
+[[fact]]
+id = "ar.marketplace.meli.commission"
+market = "AR"
+claim = "Mercado Libre Argentina commission"
+value = "11.8-17.14"
+unit = "percent"
+source_url = "https://base.com/es-AR/blog/costos-ventas-mercado-libre-argentina/"
+source_type = "secondary"
+quote = "comisión entre 11,8% y 17,14%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-25"
+notes = "Figures of December 2025 by category and province; instalments cost 13.10% for three payments, 20.85% for six, before VAT."
+
+[[fact]]
+id = "ar.marketplace.meli.fixed"
+market = "AR"
+claim = "Mercado Libre Argentina: fixed charge per unit priced ARS 15,000 to 25,000"
+value = 2300
+unit = "ARS"
+source_url = "https://jaguarsheet.com/es/blog/costo-fijo-mercado-libre"
+source_type = "secondary"
+quote = "De $15.000 a $25.000 | ~$2.300"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-16"
+notes = "About 1.43 USD. 1,115 below 15,000; 2,810 to 33,000; none above. Reference values of August 2026."
+
+[[fact]]
+id = "ar.marketplace.meli.free_ship.1500g"
+market = "AR"
+claim = "Mercado Libre Argentina: seller's cost of a free home delivery, 1 to 1.5 kg, item from ARS 50,000, green or no reputation"
+value = 8590
+unit = "ARS"
+source_url = "https://algoritmodigital.com.ar/nuevos-costos-mercado-libre-septiembre-2026/"
+source_type = "secondary"
+quote = "De 1 a 1,5 kg | $ 11.186 | $ 7.990 | $ 8.590"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-01"
+notes = "About 5.36 USD. Since 2026-09-01. ARS 7,990 for items of 33,000 to 49,999 and 11,186 below. 1.5 to 2 kg: 8,790. With orange or red reputation 17,180, close to the price without discount: about 10.72 USD."
+
+[[fact]]
+id = "ar.ship.freight.range"
+market = "AR"
+claim = "Freight inside greater Buenos Aires through Dropi"
+value = "2-5"
+unit = "USD"
+source_url = "https://www.andreybusiness.com/argentina/blog/guia-proveedores-dropshipping-argentina-2026"
+source_type = "vendor"
+quote = "Flete AMBA | $2 a $5 USD"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "The rest of the country USD 4 to 10. Dropi affiliate, no courier tariff behind it."
+
+[[fact]]
+id = "ar.cod.payout"
+market = "AR"
+claim = "Working days from delivery to the Dropi wallet"
+value = "2-7"
+unit = "days"
+source_url = "https://www.andreybusiness.com/argentina/blog/guia-proveedores-dropshipping-argentina-2026"
+source_type = "vendor"
+quote = "la liquidación a wallet ocurre 2 a 7 días hábiles después de la entrega exitosa"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "ar.cod.fee.dropi"
+market = "AR"
+claim = "Dropi commission per order"
+value = "2-5"
+unit = "percent"
+source_url = "https://www.andreybusiness.com/argentina/blog/guia-proveedores-dropshipping-argentina-2026"
+source_type = "vendor"
+quote = "La comisión Dropi por pedido oscila entre 2 y 5 por ciento según país"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+
+[[fact]]
+id = "ar.supply.dropi"
+market = "AR"
+claim = "Dropi works in Argentina with suppliers who hold stock there"
+value = "stock in the country, 24 to 48 hours"
+unit = "text"
+source_url = "https://www.andreybusiness.com/argentina/blog/guia-proveedores-dropshipping-argentina-2026"
+source_type = "vendor"
+quote = "Solo trabaja con proveedores que tengan producto dentro del pais, ya nacionalizado y listo para despachar."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-05-21"
+notes = "The sentence is the author's advice. The page names two different Dropi addresses for Argentina: start from dropi.co, never from an affiliate link. Wholesalers of the Once and Flores districts of Buenos Aires are named as a group only."
+
+[[fact]]
+id = "ar.supply.unidrop"
+market = "AR"
+claim = "Unidrop: Argentine dropshipping platform with one warehouse"
+value = 2000
+unit = "products"
+source_url = "https://www.tiendanube.com/blog/dropshipping-argentina/"
+source_type = "secondary"
+quote = "más de 2.000 productos de calidad AAA."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-09-18"
+notes = "Named beside Dropi, Dropdeal and Droppers without prices. 'AAA quality' is trade slang for copies of brands: ask for a brand licence or stay with unbranded goods."
+
+[[fact]]
+id = "ar.consumer.withdrawal_days"
+market = "AR"
+claim = "Buyers may cancel an online purchase within this many calendar days"
+value = 10
+unit = "days"
+source_url = "https://www.tiendanube.com/blog/boton-de-arrepentimiento/"
+source_type = "secondary"
+quote = "10 días corridos para utilizarlo desde la recepción del producto o la contratación del servicio"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-09"
+notes = "Custom, perishable and downloaded goods are out."
+
+[[fact]]
+id = "ar.consumer.return_cost"
+market = "AR"
+claim = "Who pays the return of a cancelled purchase"
+value = "the seller"
+unit = "text"
+source_url = "https://www.tiendanube.com/blog/boton-de-arrepentimiento/"
+source_type = "secondary"
+quote = "los gastos de devolución corren por cuenta del vendedor"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-09"
+notes = "Plan about USD 5 to 11 for each cancelled parcel."
+
+[[fact]]
+id = "ar.consumer.withdrawal_button"
+market = "AR"
+claim = "A cancellation button on the home page is mandatory for every online shop"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.tiendanube.com/blog/boton-de-arrepentimiento/"
+source_type = "secondary"
+quote = "es obligatorio para todas las tiendas online del país"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-09"
+notes = "Resolution 424/2020; the buyer gets a case number within 24 hours. Disposition 3/2026 changed details and could not be read."
+
+[[fact]]
+id = "ar.law.seller_registration"
+market = "AR"
+claim = "An Argentine online seller registers with ARCA and shows the tax QR code (form 960)"
+value = "ARCA registration and QR code"
+unit = "text"
+source_url = "https://www.tiendanube.com/blog/dropshipping-argentina/"
+source_type = "secondary"
+quote = "debe estar visible en tu tienda virtual."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-18"
+notes = "As monotributista or responsable inscripto. Dropshipping itself is legal."
+
+[[fact]]
+id = "lk.gdp_ppp.2025"
+market = "LK"
+claim = "GDP per head at purchasing power parity, Sri Lanka, 2025"
+value = 17065.029863532
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "17065.029863532"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "fx.usdlkr.ref"
+market = "LK"
+claim = "Sri Lanka: LKR per US dollar, December 2026"
+value = 334.56
+unit = "LKR per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Sri Lanka | Sri Lanka Rupee | LKR | 455.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "455.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.lk.supported"
+market = "LK"
+claim = "Shopify Payments available to a business in Sri Lanka"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.unsupported.lk"
+market = "LK"
+claim = "Stripe account for a business in Sri Lanka"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it."
+
+[[fact]]
+id = "tiktok.ads.selfserve.lk"
+market = "LK"
+claim = "TikTok: self-serve ad account for a business in Sri Lanka"
+value = "not listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. An agency or an account of a company elsewhere is the way in."
+
+[[fact]]
+id = "paypal.payouts.lk.supported"
+market = "LK"
+claim = "PayPal Payouts to receivers in Sri Lanka"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "lk.vat.standard"
+market = "LK"
+claim = "Sri Lanka: standard VAT"
+value = 18
+unit = "percent"
+source_url = "https://www.trade.gov/country-commercial-guides/sri-lanka-import-tariffs-and-taxes"
+source_type = "government"
+quote = "The current rate is 18%."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-12"
+
+[[fact]]
+id = "lk.vat.threshold"
+market = "LK"
+claim = "Sri Lanka: yearly turnover from which VAT registration is due, since July 2026"
+value = 36000000
+unit = "LKR"
+source_url = "https://www.ft.lk/business/Govt-widens-VAT-net-new-Bill-cuts-threshold-taxes-digital-services-raises-financial-sector-levy/34-791395"
+source_type = "secondary"
+quote = "reduction of the VAT registration threshold to Rs. 36 million annually."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-04"
+notes = "Was Rs. 60 million; about 108,000 USD at fx.usdlkr.ref. The Bill became Act 14 of 2026."
+
+[[fact]]
+id = "lk.ads.vat.digital"
+market = "LK"
+claim = "VAT on ads bought from a foreign platform by a buyer without VAT registration, since 2026-07-01"
+value = "VAT 18% added"
+unit = "text"
+source_url = "https://www.ft.lk/business/Govt-widens-VAT-net-new-Bill-cuts-threshold-taxes-digital-services-raises-financial-sector-levy/34-791395"
+source_type = "secondary"
+quote = "VAT on digital services supplied by non-resident providers to persons in Sri Lanka"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-04"
+notes = "Not charged to a VAT-registered buyer with papers. Read for digital services in general; whether Meta bills it was not read."
+
+[[fact]]
+id = "lk.import.duty.bands"
+market = "LK"
+claim = "Sri Lanka: customs duty tiers in a US government guide"
+value = "0, 10 and 15 percent"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/sri-lanka-import-tariffs-and-taxes"
+source_type = "government"
+quote = "simplified three-tier tariff structure in line with WTO commitments: zero, 10, and 15%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-12"
+notes = "Under change: a Ceylon Chamber paper of May 2026 describes a proposal with 20 to 30% on consumer goods. Check the tariff line at customs.gov.lk."
+
+[[fact]]
+id = "lk.import.pal"
+market = "LK"
+claim = "Sri Lanka: Port and Airport Development Levy on imports"
+value = 10
+unit = "percent"
+source_url = "https://www.trade.gov/country-commercial-guides/sri-lanka-import-tariffs-and-taxes"
+source_type = "government"
+quote = "The standard rate is 10%, with three concessionary rates also in place."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-12"
+notes = "SSCL 2.5% and, on listed goods, CESS come on top."
+
+[[fact]]
+id = "lk.import.sscl"
+market = "LK"
+claim = "Sri Lanka: Social Security Contribution Levy on imports"
+value = 2.5
+unit = "percent"
+source_url = "https://www.jetro.go.jp/world/asia/lk/trade_03.html"
+source_type = "government"
+quote = "SSCL税率（2.5％）"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12-18"
+
+[[fact]]
+id = "lk.import.cess.cut"
+market = "LK"
+claim = "Sri Lanka: CESS cut on this many import lines from 1 April 2027"
+value = 795
+unit = "tariff lines"
+source_url = "https://www.ft.lk/front-page/CESS-cut-on-795-import-lines-from-April-2027/44-800095"
+source_type = "secondary"
+quote = "CESS will be cut on 795 tariff lines from 1 April 2027."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-14"
+notes = "Budget proposal; gone on 499 lines, 25% off on sensitive ones. Imports get cheaper after April."
+
+[[fact]]
+id = "lk.import.parcel.personal_free"
+market = "LK"
+claim = "Personal parcels up to this value are free of customs duty"
+value = 15000
+unit = "LKR"
+source_url = "https://www.customs.gov.lk/personal/online-buyers/"
+source_type = "government"
+quote = "Personal items or gifts | ≤ LKR 15,000 | Customs Import Duty"
+accessed = 2026-12-30
+confidence = "high"
+notes = "About 45 USD. VAT is waived only to LKR 10,000; other levies always apply. Personal items only."
+
+[[fact]]
+id = "lk.import.commercial_registration"
+market = "LK"
+claim = "Commercial importers must register with Sri Lanka Customs"
+value = "registration needed"
+unit = "text"
+source_url = "https://www.customs.gov.lk/personal/online-buyers/"
+source_type = "government"
+quote = "All Commercial Importers are required to be registered at Sri Lanka Customs."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "lk.cod.share.2025"
+market = "LK"
+claim = "Sri Lankan online shoppers who prefer cash on delivery"
+value = 52
+unit = "percent"
+source_url = "https://www.dailymirror.lk/breaking-news/Sri-Lankan-online-shoppers-stick-to-cash-on-delivery-amid-digital-payment-hesitation/108-307888"
+source_type = "secondary"
+quote = "52 percent of Sri Lankan online shoppers prefer COD."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-05-02"
+notes = "Digital Outlook Sri Lanka 2025, APIDM and University of Kelaniya; 48% a year before. Share of people, not of orders."
+
+[[fact]]
+id = "lk.cod.rto.vendor"
+market = "LK"
+claim = "Refused cash orders in Sri Lanka without a confirmation step"
+value = "15-25"
+unit = "percent"
+source_url = "https://easysellapp.com/en-af/blogs/wiki/sri-lanka-ecommerce-cod-shopify-market-entry-2026"
+source_type = "vendor"
+quote = "expect 15-25% on pure COD without verification"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-10"
+notes = "COD form app; says prices of LKR 1,500 to 5,000 sell best."
+
+[[fact]]
+id = "lk.ship.exclusivelines"
+market = "LK"
+claim = "Island-wide delivery fee one Sri Lankan shop charges the buyer"
+value = 450
+unit = "LKR"
+source_url = "https://exclusivelines.lk/pages/shipping-policy"
+source_type = "vendor"
+quote = "LKR 450.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "About 1.35 USD, cash on delivery offered at the same price; free above LKR 20,000. A shop's price, not a courier tariff."
+
+[[fact]]
+id = "lk.ship.lakpura.1kg"
+market = "LK"
+claim = "Delivery to 1 kg in the Colombo area, one shop's table"
+value = 600
+unit = "LKR"
+source_url = "https://www.lakpura.com/pages/shipping-rates-domestic"
+source_type = "vendor"
+quote = "Akarawita (Colombo, Western): 600.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Galle LKR 700 to 800, Ampara 800, Puttalam 900; more weight costs more."
+
+[[fact]]
+id = "lk.gateway.payhere.lite"
+market = "LK"
+claim = "PayHere Lite plan, card payment"
+value = 3.3
+unit = "percent"
+source_url = "https://www.payhere.lk/fees"
+source_type = "official"
+quote = "3.30%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No monthly fee, to LKR 50,000 a payment and LKR 200,000 a month. Plus: 2.99% and LKR 3,990 a month; Premium 2.69% and LKR 9,990."
+
+[[fact]]
+id = "lk.marketplace.daraz.payment_fee"
+market = "LK"
+claim = "Daraz Sri Lanka: payment fee"
+value = 3
+unit = "percent"
+source_url = "https://lankawebsites.com/guides-how-to/how-to-start-selling-on-daraz-sri-lanka-in-2026-fees-logistics-and-profit-margins/"
+source_type = "secondary"
+quote = "around 3% of the total amount transferred"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-01-05"
+notes = "VAT on top of fees. The commission list by category sits in the seller centre; the guide uses 6, 10 and 12% as examples only."
+
+[[fact]]
+id = "lk.marketplace.daraz.individual"
+market = "LK"
+claim = "Daraz Sri Lanka opens an account for a person with a national ID card"
+value = "national ID and own bank account"
+unit = "text"
+source_url = "https://lankawebsites.com/guides-how-to/how-to-start-selling-on-daraz-sri-lanka-in-2026-fees-logistics-and-profit-margins/"
+source_type = "secondary"
+quote = "a valid national ID card"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-05"
+notes = "A business account needs the business registration and tax number."
+
+[[fact]]
+id = "lk.law.online_seller.disclosure"
+market = "LK"
+claim = "Online sellers in Sri Lanka must state return, exchange, refund and warranty terms before the sale"
+value = "terms on every order"
+unit = "text"
+source_url = "https://www.documents.gov.lk/view/extra-gazettes/2023/5/2332-15_E.pdf"
+source_type = "government"
+quote = "return, exchange, refunds, warranties and guarantees"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2023-05-17"
+notes = "Consumer Affairs Authority Direction 91 of 17 May 2023: order summary before confirmation, the listed price is the price charged, delivery terms and fees shown, chance to withdraw where practicable. No fixed number of return days."
+
+[[fact]]
+id = "lk.law.foreign_retail_capital"
+market = "LK"
+claim = "Foreign money needed to own a retail business in Sri Lanka"
+value = 5000000
+unit = "USD"
+source_url = "https://www.lexmundi.com/guides/foreign-investment-restrictions-guide/jurisdictions/asia-pacific/sri-lanka/"
+source_type = "secondary"
+quote = "where capital contributed by non-residents is less than USD 5 Million."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Below it a non-resident may not hold shares in a retail company. A foreigner needs a local owner or sells through a local supplier."
+
+[[fact]]
+id = "lk.supply.dropex"
+market = "LK"
+claim = "Dropex.lk: Sri Lankan dropship supplier with cash collection"
+value = "packs, delivers, collects cash, pays the margin"
+unit = "text"
+source_url = "https://makemoneyonline.lk/dropshipping/"
+source_type = "secondary"
+quote = "packs, delivers, collects cash, pays your margin"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-26"
+notes = "More than 2,000 products, Peliyagoda. Same model: Doit.lk (you set the price, free to join) and Dropco.lk. The author ordered from none: ask for the payment day and the charge for a refused parcel in writing."
+
+[[fact]]
+id = "lk.supply.doit.margin_example"
+market = "LK"
+claim = "Reseller margin per order in the sample figure of Doit.lk"
+value = 900
+unit = "LKR"
+source_url = "https://makemoneyonline.lk/dropshipping/"
+source_type = "secondary"
+quote = "LKR 900"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-26"
+notes = "About 2.69 USD. The article's own sum: at LKR 450 of ads per order and 20% refused, 60 orders leave LKR 12,000; at 650 nothing is left."
+
+[[fact]]
+id = "lk.season.new_year.2027"
+market = "LK"
+claim = "Sinhala and Tamil New Year 2027"
+value = "2027-04-14"
+unit = "date"
+source_url = "https://www.officeholidays.com/countries/sri-lanka/2027"
+source_type = "secondary"
+quote = "Wednesday, April 14"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Also: Eid al-Fitr 10 March, Vesak 19 May, Deepavali 28 October. The weeks before mid April are the clothing and home season of the year (know-how)."
+
+[[fact]]
+id = "gh.gdp_ppp.2025"
+market = "GH"
+claim = "GDP per head at purchasing power parity, Ghana, 2025"
+value = 8610.27969128852
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "8610.27969128852"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "fx.usdghs.ref"
+market = "GH"
+claim = "Ghana: GHS per US dollar, December 2026"
+value = 11.912
+unit = "GHS per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Ghana | Ghana New Cedi | GHS | 16.20"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "16.20 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.gh.supported"
+market = "GH"
+claim = "Shopify Payments available to a business in Ghana"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. Needs an outside gateway plus Shopify's third-party fee, or cash on delivery."
+
+[[fact]]
+id = "stripe.countries.supported.gh"
+market = "GH"
+claim = "Stripe account for a business in Ghana"
+value = "extended network, through Paystack"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Ghana is on the list only as extended network: the link leads to Paystack, not to a Stripe account."
+
+[[fact]]
+id = "tiktok.ads.selfserve.gh"
+market = "GH"
+claim = "TikTok: self-serve ad account for a business in Ghana"
+value = "not listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Whole list read; this country is not on it. An agency or an account of a company elsewhere is the way in."
+
+[[fact]]
+id = "paypal.payouts.gh.supported"
+market = "GH"
+claim = "PayPal Payouts to receivers in Ghana"
+value = "not listed"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "The following table lists countries eligible for payouts"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page covers the Payouts product, not every PayPal account feature; this country is in no table on it. Do not plan income on PayPal here."
+
+[[fact]]
+id = "gh.vat.standard"
+market = "GH"
+claim = "Ghana: VAT rate since 2026-01-01, before the two levies"
+value = 15
+unit = "percent"
+source_url = "https://taxnews.ey.com/news/2026-0163-ghanas-parliament-enacts-several-indirect-tax-related-laws-effective-1-january-2026"
+source_type = "secondary"
+quote = "15% on all taxable supplies"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-12"
+notes = "NHIL 2.5% and GETFund 2.5% come on top, all on the same base: 20% together. The COVID levy and the 3% flat rate for retailers are gone."
+
+[[fact]]
+id = "gh.vat.levies"
+market = "GH"
+claim = "Ghana: NHIL and GETFund levies on top of VAT, together"
+value = 5
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/ghana/corporate/other-taxes"
+source_type = "secondary"
+quote = "NHIL of 2.5% and GETFL of 2.5% are charged on the following:"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-11"
+derived = "NHIL 2.5% + GETFund 2.5%, both listed on the page"
+notes = "2.5% each, on local sales and on imports."
+
+[[fact]]
+id = "gh.vat.threshold.goods"
+market = "GH"
+claim = "Ghana: yearly sales of goods from which VAT registration is due"
+value = 750000
+unit = "GHS"
+source_url = "https://taxnews.ey.com/news/2026-0163-ghanas-parliament-enacts-several-indirect-tax-related-laws-effective-1-january-2026"
+source_type = "secondary"
+quote = "taxable supplies of at least GHS750k during the year"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-12"
+notes = "About 63,000 USD at fx.usdghs.ref; was GHS 200,000."
+
+[[fact]]
+id = "gh.import.upfront_vat"
+market = "GH"
+claim = "Importers without VAT registration pay this share of the customs value in advance"
+value = 20
+unit = "percent"
+source_url = "https://taxnews.ey.com/news/2026-0163-ghanas-parliament-enacts-several-indirect-tax-related-laws-effective-1-january-2026"
+source_type = "secondary"
+quote = "Administrative penalty increased from 12.5% to 20% of customs value"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-12"
+notes = "The page calls it a penalty in the summary and an upfront payment in section 17. A small trader does better to buy from a registered importer in Accra."
+
+[[fact]]
+id = "gh.import.duty.finished"
+market = "GH"
+claim = "Ghana: customs duty on finished goods, ECOWAS tariff"
+value = 20
+unit = "percent"
+source_url = "https://www.gtai.de/de/trade/ghana/zoll/zoelle-umsatzsteuer-und-verbrauchsteuern--878590"
+source_type = "government"
+quote = "20%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-06-16"
+notes = "Five bands: 0, 5, 10, 20 and 35% (sensitive goods). Import VAT 15% on the value with duty."
+
+[[fact]]
+id = "gh.import.levy.special"
+market = "GH"
+claim = "Ghana: special import levy on certain goods"
+value = 2
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/ghana/corporate/other-taxes"
+source_type = "secondary"
+quote = "imposes a levy of 2% on the cost, insurance, and freight (CIF) value of certain imported goods."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-11"
+notes = "African Union levy 0.2% as well. No free limit for small parcels was found."
+
+[[fact]]
+id = "gh.ads.meta_tax"
+market = "GH"
+claim = "Meta adds VAT and levies to ads billed to Ghana"
+value = 15
+unit = "percent"
+source_url = "https://yen.com.gh/ghana/237964-more-taxes-facebook-start-charging-ghanaians-15-vat-ads/"
+source_type = "secondary"
+quote = "a 15% value-added tax (VAT) and levies on all its ads on its platform."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-07"
+notes = "Since 1 August 2023: 15% VAT, 2.5% NHIL, 2.5% GETFund; the 1% COVID levy is gone since 2026. About 20% for an account whose sold-to country is Ghana."
+
+[[fact]]
+id = "gh.cod.failure.2026"
+market = "GH"
+claim = "Cash on delivery orders that fail in Ghana"
+value = "20-30"
+unit = "percent"
+source_url = "https://kolonell.com/en/blog/cash-on-delivery-vs-mobile-money-conversion-ghana-2026"
+source_type = "secondary"
+quote = "20 to 30 %"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-11"
+notes = "Agency estimate, order of magnitude; prepaid mobile money 3 to 6%. The same agency says 10 to 20% on another page."
+
+[[fact]]
+id = "gh.deposit.conversion.2026"
+market = "GH"
+claim = "Change in checkout conversion when all orders must be prepaid"
+value = "-5 to -10"
+unit = "percent"
+source_url = "https://kolonell.com/en/blog/cash-on-delivery-vs-mobile-money-conversion-ghana-2026"
+source_type = "secondary"
+quote = "-5 to -10 %"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-11"
+notes = "A small mobile money deposit instead costs less conversion: 8 to 14% better than full prepayment. Agency estimate."
+
+[[fact]]
+id = "gh.ship.rider.accra"
+market = "GH"
+claim = "Independent rider, delivery inside Accra"
+value = "15-30"
+unit = "GHS"
+source_url = "https://kolonell.com/en/blog/last-mile-delivery-accra-kumasi-courier-cost-2026"
+source_type = "secondary"
+quote = "15–30"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-05"
+notes = "1.26 to 2.52 USD. Bolt 20 to 40, Yango 15 to 35, Glovo 18 to 35. Add 30 to 50% for far districts."
+
+[[fact]]
+id = "gh.ship.intercity"
+market = "GH"
+claim = "Parcel between Accra and Kumasi"
+value = "60-120"
+unit = "GHS"
+source_url = "https://kolonell.com/en/blog/last-mile-delivery-accra-kumasi-courier-cost-2026"
+source_type = "secondary"
+quote = "60–120"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-05"
+notes = "5.04 to 10.07 USD, next day or two days. No price by weight."
+
+[[fact]]
+id = "gh.cod.failed_run.fee"
+market = "GH"
+claim = "Rider fee lost on a failed delivery in Accra, case of one shop"
+value = 20
+unit = "GHS"
+source_url = "https://kolonell.com/en/blog/last-mile-delivery-accra-kumasi-courier-cost-2026"
+source_type = "secondary"
+quote = "GHS 20"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-05"
+notes = "The shop cut failures from 18% to 7% by calling first."
+
+[[fact]]
+id = "gh.gateway.paystack"
+market = "GH"
+claim = "Paystack Ghana, local payment by mobile money or card"
+value = 1.95
+unit = "percent"
+source_url = "https://paystack.com/gh/pricing?localeUpdate=true"
+source_type = "official"
+quote = "1.95%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same rate for foreign cards; money on the next working day; GHS 1 per transfer to a wallet, 8 to a bank."
+
+[[fact]]
+id = "gh.marketplace.jumia.commission.example"
+market = "GH"
+claim = "Jumia Ghana: commission in the worked fashion example of the fee page"
+value = 20
+unit = "percent"
+source_url = "https://vendorhub.jumia.com.gh/fees"
+source_type = "official"
+quote = "=> (950+8)/(1 – 0.2) = 1197.5→ final price should be rounded up!"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "1 - 0.2 in the formula = 20% commission; 8 = shipping contribution in GHS"
+notes = "The table by category is a separate file. The example adds GHS 8 of shipping contribution per item. Paid weekly for orders delivered the week before."
+
+[[fact]]
+id = "gh.consumer.withdrawal_days"
+market = "GH"
+claim = "Buyers may cancel an online purchase of goods within this many days of receipt"
+value = 14
+unit = "days"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "of goods within fourteen days after the date of the receipt of the goods"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2008"
+derived = "fourteen in words"
+notes = "Electronic Transactions Act 2008 (Act 772), section 49; services seven days."
+
+[[fact]]
+id = "gh.consumer.return_cost"
+market = "GH"
+claim = "Who pays the return of a cancelled online purchase in Ghana"
+value = "the buyer, direct cost only"
+unit = "text"
+source_url = "https://csa.gov.gh/resources/Electronic%20Transactions%20Act.pdf"
+source_type = "government"
+quote = "The only charge that may be levied on the consumer is the direct cost of returning the goods."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2008"
+notes = "Refund within thirty days. An order ships within 14 days unless agreed otherwise."
+
+[[fact]]
+id = "gh.law.foreign_trading_capital"
+market = "GH"
+claim = "Foreign capital needed for a trading company in Ghana"
+value = 500000
+unit = "USD"
+source_url = "https://www.clydeco.com/en/insights/2026/08/understanding-ghana-s-new-investment-law"
+source_type = "secondary"
+quote = "reduces the minimum capital requirement for trading enterprises from USD1,000,000 to USD 500,000"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08"
+notes = "Investment law of 2026; three quarters of the staff must be skilled Ghanaians. Buying and selling is trading, so a small foreign seller needs a Ghanaian partner."
+
+[[fact]]
+id = "gh.supply.dropship.standard"
+market = "GH"
+claim = "What an Accra agency asks of a local dropship supplier: time to ship"
+value = "< 48 h"
+unit = "text"
+source_url = "https://kolonell.com/en/blog/local-dropshipping-suppliers-accra-2026"
+source_type = "secondary"
+quote = "< 48 h after order"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-24"
+notes = "No supplier is named. Same page: margin of 25 to 35% on goods sourced in the region, 7-day return window."
+
+[[fact]]
+id = "nz.gdp_ppp.2025"
+market = "NZ"
+claim = "GDP per head at purchasing power parity, New Zealand, 2025"
+value = 57350.3627657523
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "57350.3627657523"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "fx.usdnzd.ref"
+market = "NZ"
+claim = "New Zealand: NZD per US dollar, December 2026"
+value = 1.8309
+unit = "NZD per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "New Zealand | New Zealand Dollar | NZD | 2.49"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "2.49 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.nz.supported"
+market = "NZ"
+claim = "Shopify Payments available to a business in New Zealand"
+value = "yes"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "Shopify Payments for New Zealand"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.countries.supported.nz"
+market = "NZ"
+claim = "Stripe account for a business in New Zealand"
+value = "supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The country is on the list."
+
+[[fact]]
+id = "tiktok.ads.selfserve.nz"
+market = "NZ"
+claim = "TikTok: a business in New Zealand can open an ad account itself"
+value = "listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.payouts.nz.supported"
+market = "NZ"
+claim = "PayPal account holders in New Zealand can receive and withdraw"
+value = "supported"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "New Zealand | Send, receive, and withdraw in local currency"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payouts product page; check checkout fees apart."
+
+[[fact]]
+id = "meta.cpm.ecom.nz.2026"
+market = "NZ"
+claim = "Facebook CPM for online stores in New Zealand"
+value = 9.01
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "New Zealand | $9.01 | High"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Peru, Argentina, Sri Lanka and Ghana are not in the table."
+
+[[fact]]
+id = "meta.cpm.range.nz.2026"
+market = "NZ"
+claim = "Facebook CPM range in New Zealand, agency blog"
+value = "7.40-12.00"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "New Zealand | $7.40 - $12.00 | +3%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range."
+
+[[fact]]
+id = "market.cvr.nz.2025.est"
+market = "NZ"
+claim = "Conversion rate estimate, New Zealand, whole online market (our arithmetic, not published)"
+value = 3.43
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/nz/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the New Zealand E-Commerce Market was 8.5-9.0%, while the cart abandonment rate was 60.5-61.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "8.75% add-to-cart midpoint x (100 - 60.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "nz.gst.rate"
+market = "NZ"
+claim = "New Zealand GST"
+value = 15
+unit = "percent"
+source_url = "https://stripe.com/us/resources/more/gst-on-imported-goods-in-new-zealand"
+source_type = "secondary"
+quote = "The 15% GST applies to all imports above $1,000 NZD."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payment firm on the law; the customs levy pack also names 15%."
+
+[[fact]]
+id = "nz.gst.low_value_limit"
+market = "NZ"
+claim = "Goods up to this value: the seller collects GST at checkout, customs collects nothing"
+value = 1000
+unit = "NZD"
+source_url = "https://stripe.com/us/resources/more/gst-on-imported-goods-in-new-zealand"
+source_type = "secondary"
+quote = "The 15% GST applies to all imports above $1,000 NZD."
+accessed = 2026-12-30
+confidence = "high"
+notes = "At or below it overseas sellers collect at checkout, once registered. About 546 USD."
+
+[[fact]]
+id = "nz.gst.threshold"
+market = "NZ"
+claim = "Overseas sellers register for GST above this much sales to New Zealand in 12 months"
+value = 60000
+unit = "NZD"
+source_url = "https://stripe.com/us/resources/more/gst-on-imported-goods-in-new-zealand"
+source_type = "secondary"
+quote = "their New Zealand sales exceed $60,000 NZD in a 12-month period."
+accessed = 2026-12-30
+confidence = "high"
+notes = "About 32,800 USD. Below it no GST: a price edge for a new store."
+
+[[fact]]
+id = "nz.import.low_value_levy"
+market = "NZ"
+claim = "Customs levy on a low-value air consignment since 2026-04-01, before GST"
+value = 2.21
+unit = "NZD"
+source_url = "https://www.customs.govt.nz/media/0befgvrr/low-value-goods-levy-information-pack.pdf"
+source_type = "government"
+quote = "$2.21"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10"
+notes = "Goods to NZD 1,000, per house bill, collected from the carrier or broker, who may pass it on. With GST 2.54, about 1.39 USD. Above NZD 1,000 the air levy is 51.81."
+
+[[fact]]
+id = "nz.payment.wallet_share.2025"
+market = "NZ"
+claim = "Digital wallets' share of New Zealand e-commerce value, 2025"
+value = 29
+unit = "percent"
+source_url = "https://itbrief.com.au/story/digital-wallets-top-online-payments-in-new-zealand"
+source_type = "secondary"
+quote = "digital wallets accounted for 29% of eCommerce transaction value in New Zealand in 2025."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-09"
+notes = "Global Payments report: credit 25%, debit 20%, buy now pay later 13%, account to account 11%. No cash on delivery in the list."
+
+[[fact]]
+id = "nz.ship.nzpost.courier.m"
+market = "NZ"
+claim = "NZ Post courier, next working day to the door, size M in own packaging"
+value = 10.9
+unit = "NZD"
+source_url = "https://www.nzpost.co.nz/personal/sending/sending-within-nz"
+source_type = "official"
+quote = "M | $10.90 | $8.90"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Up to 3 kg. XS 7.60, S 8.90, L 11.90, XL 16.20; economy 2.00 less, to the letterbox. Rural delivery +6.00, signature +3.00. Business accounts pay less (know-how)."
+
+[[fact]]
+id = "nz.ship.nzpost.rural"
+market = "NZ"
+claim = "NZ Post surcharge for a rural address"
+value = 6
+unit = "NZD"
+source_url = "https://www.nzpost.co.nz/personal/sending/sending-within-nz"
+source_type = "official"
+quote = "Rural delivery: +$6.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Show it at checkout."
+
+[[fact]]
+id = "shopify.basic.card.online.pct.nz"
+market = "NZ"
+claim = "Shopify Payments New Zealand: online card rate on Basic"
+value = 2.65
+unit = "percent"
+source_url = "https://www.shopify.com/nz/pricing"
+source_type = "official"
+quote = "2.65% + $0.30 NZD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Basic NZD 65 a month, 59 paid yearly; 2% more with an outside gateway."
+
+[[fact]]
+id = "nz.marketplace.trademe.fee.max"
+market = "NZ"
+claim = "Trade Me: highest success fee of a business seller"
+value = 11.9
+unit = "percent"
+source_url = "https://help.trademe.co.nz/hc/en-us/articles/360032347131"
+source_type = "official"
+quote = "max fee $499"
+accessed = 2026-12-30
+confidence = "high"
+derived = "the page gives 5.9% to 11.9% by category for in-trade sellers"
+notes = "5.9 to 11.9% by category on item plus shipping, 15% off for Top Sellers. Private sellers pay none since 10 March 2026."
+
+[[fact]]
+id = "nz.marketplace.trademe.fee.home"
+market = "NZ"
+claim = "Trade Me: success fee of a business seller, most home and living goods"
+value = 9.9
+unit = "percent"
+source_url = "https://help.trademe.co.nz/hc/en-us/articles/360032347131"
+source_type = "official"
+quote = "9.9%: \"All other subcategories\""
+accessed = 2026-12-30
+confidence = "high"
+notes = "Row Home and living; small and large appliances 5.9%, food and drink 7.9%."
+
+[[fact]]
+id = "nz.marketplace.trademe.ping"
+market = "NZ"
+claim = "Trade Me: Ping payment fee"
+value = 2.19
+unit = "percent"
+source_url = "https://help.trademe.co.nz/hc/en-us/articles/360032347131"
+source_type = "official"
+quote = "2.19%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On item plus shipping; Afterpay 4.95%."
+
+[[fact]]
+id = "nz.marketplace.trademe.dropship"
+market = "NZ"
+claim = "Trade Me bans dropshipping unless it approves the seller"
+value = "not allowed by default"
+unit = "text"
+source_url = "https://help.trademe.co.nz/hc/en-us/articles/360011802912-Drop-shipping"
+source_type = "official"
+quote = "By default, drop shipping isn't allowed on Trade Me."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Approval asks for in-trade status and 1,500 trades or proof of experience elsewhere, disclosure of the origin and delivery time, and own responsibility for returns."
+
+[[fact]]
+id = "nz.consumer.change_of_mind"
+market = "NZ"
+claim = "New Zealand gives no legal right to return goods for a change of mind"
+value = "no right"
+unit = "text"
+source_url = "https://www.consumerprotection.govt.nz/general-help/common-consumer-issues/change-of-mind"
+source_type = "government"
+quote = "A business usually doesn't have to let you return an item you have simply changed your mind about."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The store's own policy binds it. Faulty goods fall under the Consumer Guarantees Act, whatever the policy says."
+
+[[fact]]
+id = "nz.supply.techexpress"
+market = "NZ"
+claim = "Techexpress NZ: dropship discount for the best resellers"
+value = 30
+unit = "percent"
+source_url = "https://dodropshipping.com/best-dropshipping-suppliers-in-new-zealand/"
+source_type = "secondary"
+quote = "Top dropshippers at Techexpress NZ have discounts of up to 30% and free delivery."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-09-28"
+notes = "Free to join, orders by hand. Its own dropshipping page showed no such terms when read, only free tracked delivery from NZD 149: ask for the discount in writing."
+
+[[fact]]
+id = "nz.supply.tradeaid.min_year"
+market = "NZ"
+claim = "Trade Aid wholesale: smallest yearly purchase"
+value = 500
+unit = "NZD"
+source_url = "https://www.tradeaid.org.nz/trade/wholesale-terms-and-conditions"
+source_type = "official"
+quote = "Our minimum annual order value for a wholesale account is $500 excluding freight GST."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Gifts and homeware, fair trade. New accounts pay before delivery; freight at cost. Forbids sale to resellers, says nothing on dropshipping."
+
+[[fact]]
+id = "nz.season.matariki.2027"
+market = "NZ"
+claim = "Matariki holiday 2027"
+value = "2027-06-25"
+unit = "date"
+source_url = "https://www.1news.co.nz/2026/12/07/key-public-holidays-in-2027-and-how-to-maximise-annual-leave/"
+source_type = "secondary"
+quote = "Friday, 25 June."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-07"
+notes = "Good Friday 26 March, Labour Day 25 October, Boxing Day observed 28 December."
+
+[[fact]]
+id = "jp.gdp_ppp.2025"
+market = "JP"
+claim = "GDP per head at purchasing power parity, Japan, 2025"
+value = 55421.8797530313
+unit = "international dollars"
+source_url = "https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1"
+source_type = "dataset"
+quote = "55421.8797530313"
+accessed = 2026-12-30
+confidence = "high"
+notes = "World Bank NY.GDP.PCAP.PP.CD; the US value in data/markets/worldbank.csv is 90,026.5. Feeds price_level."
+
+[[fact]]
+id = "fx.usdjpy.ref"
+market = "JP"
+claim = "Japan: JPY per US dollar, December 2026"
+value = 160.29
+unit = "JPY per USD"
+source_url = "https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv"
+source_type = "government"
+quote = "Japan | Japanese Yen | JPY | 218.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+derived = "218.00 per GBP / 1.36 USD per GBP, both from the same table"
+notes = "UK consular rate for 1 to 31 December 2026, rounded by the publisher; good for unit economics, not for settlement."
+
+[[fact]]
+id = "shopify.payments.jp.supported"
+market = "JP"
+claim = "Shopify Payments available to a business in Japan"
+value = "yes"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "Shopify Payments for Japan"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.countries.supported.jp"
+market = "JP"
+claim = "Stripe account for a business in Japan"
+value = "supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The country is on the list."
+
+[[fact]]
+id = "tiktok.ads.selfserve.jp"
+market = "JP"
+claim = "TikTok: a business in Japan can open an ad account itself"
+value = "listed"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/available-countries-and-regions-for-ad-account-creation-in-bc?lang=en"
+source_type = "official"
+quote = "Users from the following countries and regions can create ad accounts in TikTok Business Center"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.payouts.jp.supported"
+market = "JP"
+claim = "PayPal account holders in Japan can receive and withdraw"
+value = "supported"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features"
+source_type = "official"
+quote = "Japan | Fully localized"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payouts product page; check checkout fees apart."
+
+[[fact]]
+id = "meta.cpm.ecom.jp.2026"
+market = "JP"
+claim = "Facebook CPM for online stores in Japan"
+value = 6.73
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Japan | $6.73 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "Lebesgue ecommerce accounts, 2026, same table as the other meta.cpm.ecom facts; sample per country not stated. Peru, Argentina, Sri Lanka and Ghana are not in the table."
+
+[[fact]]
+id = "meta.cpm.range.jp.2026"
+market = "JP"
+claim = "Facebook CPM range in Japan, agency blog"
+value = "7.20-11.80"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "secondary"
+quote = "Japan | $7.20 - $11.80 | +5%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Stackmatix names no data source, method or sample. Use only as an outer range."
+
+[[fact]]
+id = "market.cvr.jp.2025.est"
+market = "JP"
+claim = "Conversion rate estimate, Japan, whole online market (our arithmetic, not published)"
+value = 2.56
+unit = "percent"
+source_url = "https://ecdb.com/resources/sample-data/market/jp/all"
+source_type = "benchmark"
+quote = "In 2025, the add-to-cart rate for the Japanese E-Commerce Market was 8.5-9.0%, while the cart abandonment rate was 70.5-71.0%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025"
+derived = "8.75% add-to-cart midpoint x (100 - 70.75)% not abandoned; assumes both rates share one session base, which the page does not state"
+notes = "Same method as market.cvr.tr.2025.est. Use only to rank countries, never as a forecast for a new store."
+
+[[fact]]
+id = "jp.vat.standard"
+market = "JP"
+claim = "Japan: consumption tax"
+value = 10
+unit = "percent"
+source_url = "https://taxsummaries.pwc.com/japan/corporate/other-taxes"
+source_type = "secondary"
+quote = "The general rate is 10%."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-07"
+notes = "Food 8% (know-how); changes to the tax on food were under discussion in 2026."
+
+[[fact]]
+id = "jp.import.parcel.free_limit"
+market = "JP"
+claim = "Imports up to this taxable value are free of consumption tax"
+value = 10000
+unit = "JPY"
+source_url = "https://www.bdo.global/en-gb/insights/tax/indirect-tax/japan-2026-tax-reform-includes-jct-changes-that-affect-nonresident-sellers"
+source_type = "secondary"
+quote = "imported goods with a taxable value of JPY 10,000 or less are, in principle, exempt from JCT."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "About 62 USD. Duty is free too, with exceptions such as leather and knitwear (know-how). Ends on 2028-03-31, see jp.import.parcel.change."
+
+[[fact]]
+id = "jp.import.parcel.change"
+market = "JP"
+claim = "Low-value goods sold to Japan from abroad become taxable"
+value = "2028-04-01"
+unit = "date"
+source_url = "https://www.bdo.global/en-gb/insights/tax/indirect-tax/japan-2026-tax-reform-includes-jct-changes-that-affect-nonresident-sellers"
+source_type = "secondary"
+quote = "These rules are planned to take effect on 1 April 2028."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "The seller, or a platform above JPY 5 billion, owes the tax. Registration opens 2027-10-01 per the tax agency."
+
+[[fact]]
+id = "jp.payment.credit_card.2025"
+market = "JP"
+claim = "Buyers who pay online purchases by credit card, 2025 survey"
+value = 79.7
+unit = "percent"
+source_url = "https://www.soumu.go.jp/johotsusintokei/statistics/pdf/HR202500_001.pdf"
+source_type = "government"
+quote = "「クレジットカード払い（代金引換時の利用を除く）」 | 76.7% | 79.8% | 79.7%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Ministry survey, several answers allowed: QR and e-money 45.8%, convenience store 35.2%, bank counter or ATM 23.3%."
+
+[[fact]]
+id = "jp.payment.konbini.2025"
+market = "JP"
+claim = "Buyers who pay at a convenience store"
+value = 35.2
+unit = "percent"
+source_url = "https://www.soumu.go.jp/johotsusintokei/statistics/pdf/HR202500_001.pdf"
+source_type = "government"
+quote = "「コンビニエンスストアでの支払い」 | 34.7% | 33.7% | 35.2%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+
+[[fact]]
+id = "jp.cod.share.2025"
+market = "JP"
+claim = "Buyers who use cash on delivery"
+value = 15.2
+unit = "percent"
+source_url = "https://www.soumu.go.jp/johotsusintokei/statistics/pdf/HR202500_001.pdf"
+source_type = "government"
+quote = "「代金引換」 | 17.8% | 16.1% | 15.2%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Share of people, several answers allowed; the share of orders is lower. Falling every year."
+
+[[fact]]
+id = "jp.ship.yupack.60.kanto"
+market = "JP"
+claim = "Yu-Pack size 60, Tokyo to Kanto, Tohoku, Shinetsu, Hokuriku or Tokai"
+value = 970
+unit = "JPY"
+source_url = "https://www.post.japanpost.jp/service/domestic/charge/list/yu-pack/13.html"
+source_type = "official"
+quote = "970円"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Counter price. Inside Tokyo 840, Kinki 1,090, Hokkaido 1,550, Okinawa 1,600; size 80 from 1,150. Contract shippers pay less (know-how)."
+
+[[fact]]
+id = "jp.cod.fee.sagawa"
+market = "JP"
+claim = "Sagawa e-Collect: cash fee on orders to JPY 10,000"
+value = 330
+unit = "JPY"
+source_url = "https://sg-systems.co.jp/assets/pdf/service/e-collect/tesuuryou.pdf"
+source_type = "official"
+quote = "1万円以下 300円（税込330円）"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-12"
+notes = "440 to JPY 30,000, 660 to 100,000. Shops often charge it to the buyer."
+
+[[fact]]
+id = "shopify.basic.card.online.pct.jp"
+market = "JP"
+claim = "Shopify Payments Japan: domestic and JCB cards on Basic"
+value = 3.55
+unit = "percent"
+source_url = "https://www.shopify.com/jp/blog/what-is-shopify-payments"
+source_type = "official"
+quote = "JCB及び国内のクレジットカード：3.55%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-11-12"
+notes = "Amex and foreign cards 3.9%. Basic JPY 3,650 a month paid yearly. Page of 2024: read the price page before launch."
+
+[[fact]]
+id = "jp.marketplace.rakuten.monthly.ganbare.2027"
+market = "JP"
+claim = "Rakuten Ichiba, small plan: monthly fee from 2027-02-01"
+value = 34000
+unit = "JPY"
+source_url = "https://netshop.impress.co.jp/n/2026/09/25/16782"
+source_type = "secondary"
+quote = "商品数1万品目までの「がんばれ！プラン出店」は2万5000円から3万4000円に改定する。"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-25"
+derived = "3万4000円 = 3 x 10,000 + 4,000"
+notes = "About 212 USD; the standard plan goes from 65,000 to 90,000."
+
+[[fact]]
+id = "jp.marketplace.rakuten.usage_fee"
+market = "JP"
+claim = "Rakuten Ichiba: system usage fee"
+value = "2.0-7.0"
+unit = "percent"
+source_url = "https://ecnomikata.com/blog/48296/"
+source_type = "secondary"
+quote = "売上高に連動するシステム利用料は2.0〜7.0%で、プランとモール経由チャネル(PC/モバイル)別に割合が変動します。"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "Small plan 3.5 to 7.0%; Rakuten Pay 2.5 to 3.5% on top; points and affiliates cost more. Figures of 2025."
+
+[[fact]]
+id = "jp.marketplace.rakuten.setup"
+market = "JP"
+claim = "Rakuten Ichiba: one-time registration fee"
+value = 60000
+unit = "JPY"
+source_url = "https://ecnomikata.com/blog/48296/"
+source_type = "secondary"
+quote = "初期登録費60,000円は全プラン共通で一括請求です。"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025"
+notes = "About 374 USD."
+
+[[fact]]
+id = "jp.marketplace.amazon.commission.home"
+market = "JP"
+claim = "Amazon.co.jp referral fee, home and kitchen"
+value = 15
+unit = "percent"
+source_url = "https://ecnomikata.com/ecnews/ecmall/43299/"
+source_type = "secondary"
+quote = "ホーム&キッチン | 15% | 30円"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-03-18"
+notes = "Before 10% tax on the fee. Clothes 8% to JPY 2,500; small appliances 8%; at least JPY 30. Fee changes for 2027 are announced: read Seller Central."
+
+[[fact]]
+id = "jp.marketplace.amazon.plan"
+market = "JP"
+claim = "Amazon.co.jp professional plan per month"
+value = 4900
+unit = "JPY"
+source_url = "https://ecnomikata.com/ecnews/ecmall/43299/"
+source_type = "secondary"
+quote = "月額4,900円"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-03-18"
+notes = "About 31 USD."
+
+[[fact]]
+id = "jp.consumer.return_default_days"
+market = "JP"
+claim = "Without a return policy in the ad, buyers may send goods back within this many days"
+value = 8
+unit = "days"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/center/kyoiku/web/kou05/assets/data/kaisetsu_4.pdf"
+source_type = "government"
+quote = "商品の引渡しを受けた日から（その日を含め）８日以内であれば、申込みの撤回や解除ができます。"
+accessed = 2026-12-30
+confidence = "high"
+derived = "8 in full-width digits"
+notes = "Distance sales have no cooling-off. The buyer pays the return. Faulty or missing goods are refunded whatever the policy says."
+
+[[fact]]
+id = "jp.consumer.return_policy_wins"
+market = "JP"
+claim = "A return policy shown in the ad replaces the eight-day rule"
+value = "own policy applies"
+unit = "text"
+source_url = "https://www.shouhiseikatu.metro.tokyo.lg.jp/center/kyoiku/web/kou05/assets/data/kaisetsu_4.pdf"
+source_type = "government"
+quote = "事業者が特約（= 返品特約）を定めて広告に表示していれば、その内容が有効になります。"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Write it in Japanese on the product page and at checkout."
+
+[[fact]]
+id = "jp.law.product_safety.domestic_manager"
+market = "JP"
+claim = "Overseas sellers of PS-marked goods need a domestic manager in Japan since 2025-12-25"
+value = "domestic manager needed"
+unit = "text"
+source_url = "https://www.meti.go.jp/product_safety/consumer/pdf/seller_product-safety-4law-overview.pdf"
+source_type = "government"
+quote = "令和７年12月25日より、当該海外事業者は、国内管理人を選任し、届出や自主検査等の所要の対応を行うことでPSマークを表示することができます。"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025"
+notes = "Power banks, chargers, mains appliances, some toys and lasers. Without the mark the goods may not be sold; up to a year in prison or JPY 1 million. Leave these goods out of a China parcel test."
+
+[[fact]]
+id = "jp.supply.netsea.members"
+market = "JP"
+claim = "NETSEA wholesale site: who may join"
+value = "business based in Japan"
+unit = "text"
+source_url = "https://stockcrew.co.jp/insights/article_platform_netsea_guide_2026-05-24"
+source_type = "secondary"
+quote = "日本国内に営業所または居所がある法人・個人事業主・開業準備中の方"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-24"
+notes = "Free. An address abroad is refused. Order size and direct shipping are set by each supplier."
+
+[[fact]]
+id = "jp.supply.topseller.monthly"
+market = "JP"
+claim = "TopSeller, Japanese dropship catalogue: monthly price of the plan with all goods"
+value = 4980
+unit = "JPY"
+source_url = "https://atsoho.com/blog/dropshipping-sourcing-sites"
+source_type = "secondary"
+quote = "全商品を扱うコースは、ミニマムプランが月額1,980円、スタンダードプランが月額4,980円です。"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Before tax, about 31 USD; the minimum plan is JPY 1,980. A Japanese address and bank are needed in practice (know-how)."
+
+[[fact]]
+id = "jp.supply.topseller.return_cost"
+market = "JP"
+claim = "TopSeller: freight of returned parcels falls on the shop"
+value = "shop pays"
+unit = "text"
+source_url = "https://atsoho.com/blog/dropshipping-sourcing-sites"
+source_type = "secondary"
+quote = "同じ第18条には、返品や返送の際にかかった配送料などは、仕入れ先に原因があるものを除いて店の負担とする、と書かれています。"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Except when the supplier is at fault. A refused parcel also costs a cancellation fee; late parcels are the shop's problem."
+
+[[fact]]
+id = "jp.supply.netsea.outage"
+market = "JP"
+claim = "NETSEA went down on 7 October 2026 and reported a ransomware attack"
+value = "2026-10-07"
+unit = "date"
+source_url = "https://atsoho.com/blog/dropshipping-sourcing-sites"
+source_type = "secondary"
+quote = "2026年10月7日にサイトが表示されない障害が起き、その後、利用しているクラウドサービスでランサムウェアによる不正アクセスの被害が発生したと公表しました。"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Check that it is running and use a password of its own."
+
+[[gap]]
+question = "Sri Lanka and Ghana: any conversion or cart figure"
+tried = "The ECDB pages for both countries show revenue only, no add-to-cart or abandonment rate."
+
+[[gap]]
+question = "Peru, Argentina, Sri Lanka and Ghana: Meta CPM with a stated sample"
+tried = "The Lebesgue ecommerce table has 52 countries and none of these four; Adamigo covers 15 others; Stackmatix gives a range without a source for Peru and Argentina and nothing for Sri Lanka and Ghana."
+
+[[gap]]
+question = "Peru: a courier's own price list for 1 to 2 kg to a home"
+tried = "Olva and Shalom quote by volume, distance and weight; the calculators need a form. Only ranges of a Dropi affiliate are open."
+
+[[gap]]
+question = "Peru: general import duty by line for bulk stock"
+tried = "The finance ministry page on tariffs did not open for the fetcher; know-how says 0, 6 and 11%."
+
+[[gap]]
+question = "Argentina: list price of Correo Argentino, Andreani or OCA for a 1 to 2 kg home delivery"
+tried = "Courier and Tiendanube pages point to calculators or a file; one comparison table had broken cells. Mercado Libre's seller tariff is used instead."
+
+[[gap]]
+question = "Argentina: rules for a foreign seller without a local tax number"
+tried = "Searches gave guides for residents only."
+
+[[gap]]
+question = "Argentina: Hot Sale and CyberMonday dates for 2027"
+tried = "Sources give 2026 dates or the month only (May and early November)."
+
+[[gap]]
+question = "Argentina: Disposition 3/2026 on the right to cancel"
+tried = "The law portal showed only the title; the official gazette page did not open for the fetcher."
+
+[[gap]]
+question = "Sri Lanka: courier price list (Koombiyo, Domex, Pronto, SL Post COD) by weight, cash fee and return fee"
+tried = "The couriers publish no price; the postal gazette of February 2026 covers letters only; two shop policies are used instead."
+
+[[gap]]
+question = "Sri Lanka: Daraz commission by category in 2026"
+tried = "Only in the seller centre; the guide gives examples."
+
+[[gap]]
+question = "Sri Lanka: customs duty tiers in force on 2027-01-01"
+tried = "The US guide says 0, 10, 15%; a chamber paper says 15% goes and consumer goods move to 20 to 30%, labelled proposed."
+
+[[gap]]
+question = "Ghana: a wholesaler or dropship supplier with public terms"
+tried = "Tendo, the reseller app of 2022, is spoken of in the past tense on its founders' page; one factory-price shop page had expired; agencies name no supplier. Start at Makola and Kantamanto markets or Jumia (know-how)."
+
+[[gap]]
+question = "Ghana: share of online orders paid on delivery"
+tried = "The US commercial guide and three agency pages give no figure."
+
+[[gap]]
+question = "Ghana: free limit for small parcels"
+tried = "PwC, GTAI and courier guides name none."
+
+[[gap]]
+question = "Ghana: Jumia commission by category for 2026"
+tried = "The fee page links a file that the fetcher cannot open."
+
+[[gap]]
+question = "New Zealand: NZ Post business contract price from July 2026"
+tried = "The announcement says prices rise and links a rate finder."
+
+[[gap]]
+question = "New Zealand: customs duty by line for bulk stock"
+tried = "Not searched to the end; know-how says 0 to 10%, and China goods mostly free under the trade agreement."
+
+[[gap]]
+question = "Japan: seasons of 2027 on Rakuten and Amazon"
+tried = "The vendor calendar needs a form; Rakuten announces each sale a few weeks ahead."
+
+[[gap]]
+question = "Japan: refusal rate of cash on delivery parcels"
+tried = "No public figure."

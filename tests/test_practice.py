@@ -112,6 +112,28 @@ class Weeks(unittest.TestCase):
         self.assertIn("In stock now: 80", self.ops("live", "write"))
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_the_way_back_from_a_wrong_price(self):
+        self.new()
+        p = self.world()
+        p.hit("wrong_price")
+        dry = self.ops("live", "dry")
+        self.assertIn("Ads running: 5", dry)          # a dry run changes nothing, so they still run
+        self.ops("live", "write"), self.ops("live", "write")
+        self.assertIn("CAREFUL", self.ops("restart"))
+        pid = next(k for k, x in self.world().w["products"].items() if x["status"] != "ACTIVE")
+        out = self.ops("price", pid)                  # during the stop, signed
+        self.ops("accept", self.world().owner_signs(out.split("page: ")[1].split()[0]))
+        self.assertIn("in the store again", self.ops("price", pid))
+        out = self.ops("restart")
+        self.assertNotIn("CAREFUL", out)
+        with self.assertRaises(SystemExit):
+            self.ops("publish", pid)                  # not before the restart
+        self.ops("accept", self.world().owner_signs(out.split("page: ")[1].split()[0]))
+        out = self.ops("publish", pid)
+        self.ops("accept", self.world().owner_signs(out.split("page: ")[1].split()[0]))
+        self.assertIn("on sale again", self.ops("publish", pid))
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_an_error_inside_the_daily_check_is_no_silence(self):
         """Whatever breaks: said the first time, everything off the second time."""
         from unittest import mock

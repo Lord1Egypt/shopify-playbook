@@ -176,16 +176,29 @@ class Practice:
         self.save()
 
     def hand(self, what: str) -> str:
-        """A step in the platform's own app: `170001` pauses, `170001=1.4` sets the budget a day, `170001=on` starts it; `8000000001=49.00` a price, `8000000001+50` stock."""
+        """A step in the platform's own app: `170001` pauses, `170001=1.4` sets the budget a day, `170001=on` starts it; `8000000001=49.00` a price, `8000000001+50` stock, `8000000001=on` back on sale, `0005=checked` or `0005=address` an order looked at or its address corrected."""
         if m := re.fullmatch(r"(\d+)([=+])([\d.]+)", what):
             if p := self.w["products"].get(m[1]):
                 if m[2] == "+":
                     p["stock"] += int(m[3])
                 else:
                     p["price"] = float(m[3])
-                p["status"] = "ACTIVE"
                 self.save()
-                return f"{m[1]}: price {p['price']:.2f}, stock {p['stock']}, on sale"
+                return f"{m[1]}: price {p['price']:.2f}, stock {p['stock']}, {'on sale' if p['status'] == 'ACTIVE' else 'off sale: `=on` puts it back'}"
+        if (m := re.fullmatch(r"(\d+)=on", what)) and m[1] in self.w["products"]:
+            self.w["products"][m[1]]["status"] = "ACTIVE"
+            self.save()
+            return f"{m[1]}: on sale"
+        if m := re.fullmatch(r"(\d+)=(checked|confirmed|address)", what):       # what a person does to an order in the admin
+            o = next((o for o in self.w["orders"] if o["id"].endswith(m[1])), None)
+            if o is None:
+                raise SystemExit(f"no order {m[1]}")
+            if m[2] == "address":
+                o["address_fixed"] = True
+            else:
+                o["tags"] = [*o.get("tags", []), m[2]]
+            self.save()
+            return f"#{o['id'][-4:]}: {m[2]}"
         i, _, budget = what.partition("=")
         a = self.w["ads"].get(i)
         if a is None:
@@ -203,13 +216,22 @@ class Practice:
         self.w["broken"], self.w["payouts"], self.w["disputes"] = [], [], []
         self.save()
 
-    def ship(self) -> int:
-        """Every open order handed to the supplier, written down as the runbook asks."""
+    def held(self, o: dict) -> bool:
+        i = int(o["id"])
+        return (i % 13 == 0 and not o.get("address_fixed")) or (i % 17 == 0 and not {"ok", "checked"} & set(o.get("tags", []))) or o["refunded"] >= o["total"]
+
+    def ship(self, all_: bool = True) -> int:
+        """Every open order handed to the supplier, written down as the runbook asks. all_=False leaves what `ops handoff` would hold."""
         f = self.dir / "processed.txt"
         have = set(f.read_text(encoding="utf-8").split())
-        new = [o["id"] for o in self.w["orders"] if o["id"] not in have]
+        new = [o["id"] for o in self.w["orders"] if o["id"] not in have and (all_ or not self.held(o))]
         with open(f, "a", encoding="utf-8") as fh:
             fh.writelines(x + "\n" for x in new)
+        for o in self.w["orders"]:       # what went out on an earlier day has its parcel number by now
+            if o["id"] in have and not o.get("tracking"):
+                o["tracking"] = {"company": "DHL", "number": f"PRAC{o['id'][-6:]}"}
+                o["sent"] = o["changed"] = self.clock().date().isoformat()
+        self.save()
         return len(new)
 
     def owner_signs(self, code: str) -> str:
@@ -326,7 +348,7 @@ class Practice:
             nodes = [{"id": f"gid://shopify/Order/{o['id']}", "name": f"#{o['id'][-4:]}", "createdAt": o["day"] + "T10:00:00Z", "cancelledAt": None, "test": False, "note": None, "tags": o.get("tags", []), "phone": None,
                       "displayFinancialStatus": "REFUNDED" if o["refunded"] >= o["total"] else "PAID", "paymentGatewayNames": ["shopify_payments"], "risk": {"recommendation": "INVESTIGATE" if int(o["id"]) % 17 == 0 else "ACCEPT"},
                       "currentTotalPriceSet": money(o["total"] - o["refunded"]), "totalRefundedSet": money(o["refunded"]),
-                      "shippingAddress": {"name": f"Practice Buyer {o['id'][-4:]}", "address1": None if int(o["id"]) % 13 == 0 else f"Example Street {int(o['id']) % 90 + 1}", "address2": None, "zip": f"{int(o['id']) % 90000 + 10000}", "city": "Hamburg",
+                      "shippingAddress": {"name": f"Practice Buyer {o['id'][-4:]}", "address1": None if int(o["id"]) % 13 == 0 and not o.get("address_fixed") else f"Example Street {int(o['id']) % 90 + 1}", "address2": None, "zip": f"{int(o['id']) % 90000 + 10000}", "city": "Hamburg",
                                           "province": None, "provinceCode": None, "countryCodeV2": "DE", "phone": f"+49 000 {o['id'][-7:]}"},
                       "lineItems": {"pageInfo": {"hasNextPage": False}, "nodes": [{"title": w["products"][o["product"]]["title"], "variantTitle": None, "sku": f"P{o['product'][-2:]}", "quantity": 1, "product": {"id": f"gid://shopify/Product/{o['product']}"},
                                                                                    "variant": {"id": f"gid://shopify/ProductVariant/{o['product']}1"}}]}} for o in w["orders"] if not o.get("tracking")]

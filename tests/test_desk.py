@@ -11,7 +11,7 @@ from playbook import ROOT
 from playbook.ops import desk
 
 ORDER = json.loads((ROOT / "tests/contracts/shopify/client_find_order.json").read_text(encoding="utf-8"))["response"]["data"]["orders"]["nodes"][0]
-CONF = {"store_name": "Fixture Shop", "agent_name": "Mona", "return_window_days": 14, "return_address": "Street 1, Berlin", "review_url": "https://example.com/r"}
+CONF = {"store_name": "Fixture Shop", "agent_name": "Mona", "return_window_days": 14, "return_address": "Street 1, Berlin", "review_url": "https://example.com/r", "dispatch_days": 2, "delivery_days": 5, "refund_days": 14}
 LANGS = ("en", "de", "fr", "nl", "tr", "ar-EG", "ar-SA")
 
 
@@ -34,14 +34,14 @@ def true_on(o, day, conf=CONF):
 
 class Desk(unittest.TestCase):
     def test_only_the_buyer(self):
-        for x, ok in (("Buyer@Example.com ", True), ("other@example.com", False), ("", False), ("030 0000000", True), ("+49300000000", True), ("0000", False)):
+        for x, ok in (("Buyer@Example.com ", True), ("other@example.com", False), ("", False), ("030 0000000", True), ("+49300000000", True), ("+44300000000", False), ("0000", False)):
             self.assertEqual(desk.same_person(ORDER, x), ok, x)
         self.assertFalse(desk.same_person(ORDER | {"email": None, "shippingAddress": None}, "a@b.co"))
 
     def test_each_day_has_its_macros(self):
         wait = {"damaged_item", "damaged_keep_option", "wrong_item", "return_change_of_mind"}
-        self.assertEqual(true_on(order(shipped=None), "2026-12-21"), {"being_prepared"})        # ordered on a Sunday, two working days
-        self.assertEqual(true_on(order(shipped=None), "2026-12-26"), {"late_before_shipping"})
+        self.assertEqual(true_on(order(shipped=None), "2026-12-21"), {"being_prepared", "address_missing"})        # ordered on a Sunday, two working days
+        self.assertEqual(true_on(order(shipped=None), "2026-12-26"), {"late_before_shipping", "address_missing"})
         self.assertEqual(true_on(order(), "2026-12-24"), wait | {"on_the_way"})
         self.assertEqual(true_on(order(), "2027-01-02"), wait | {"late_in_transit"})
         self.assertEqual(true_on(order(delivered="2026-12-24"), "2026-12-30"), wait | {"review_request"})
@@ -56,25 +56,67 @@ class Desk(unittest.TestCase):
         for lang in LANGS:
             f = desk.facts(o, CONF, dt.date(2026, 12, 30))
             for key in desk.keys(lang):
-                text, missing, promise = desk.fill(key, o, f, CONF, lang, given)
+                own = {k: x for k, x in given.items() if "{{" + k + "}}" in (ROOT / f"templates/support/{lang}.md").read_text(encoding="utf-8")}
+                text, missing, promises = desk.fill(key, o, f, CONF, lang, own)
                 self.assertEqual((missing, "{{" in text, "<!--" in text, "##" in text), ([], False, False, False), (lang, key))
                 self.assertNotRegex(text, r"\d{4}-\d\d-\d\d")
                 self.assertNotIn("\n\n\n", text)
-                self.assertEqual(promise is not None, key in desk.PROMISES, key)
+                self.assertEqual(len(promises), len(desk.PROMISES.get(key, [])), key)
             text = desk.fill("refund_done", o, f, CONF, lang, {})[0]
-            self.assertTrue("12.50 EUR" in text and "55" in text and "2027" in text)
+            self.assertTrue(("12,50 EUR" if lang in ("de", "fr", "nl", "tr") else "12.50 EUR") in text and "55" in text and "2027" in text)
 
     def test_what_nobody_knows_stays_open(self):
         o = order()
         f = desk.facts(o, {}, dt.date(2027, 1, 2))
         text, missing, _ = desk.fill("late_in_transit", o, f, {}, "en", {})
         self.assertEqual(missing, ["last_scan", "agent_name", "store_name"])
+        self.assertIn("dispatch_days (state/desk.toml, as published)", desk.fill("being_prepared", order(shipped=None), desk.facts(order(shipped=None), {}, dt.date(2026, 12, 21)), {}, "en", {})[1])
         self.assertIn("{{last_scan}}", text)
 
     def test_a_word_from_outside_cannot_open_a_slot(self):
         o = order(customer={"firstName": "{{return_address}}\n## x"})
-        text, *_ = desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2026, 12, 30)), CONF, "en", {"return_deadline": "2027-01-09"})
+        text, *_ = desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2026, 12, 30)), CONF, "en", {})
         self.assertEqual(text.count("Berlin"), 1)
+
+    def test_the_store_wins_over_what_is_typed(self):
+        o = order(refund="2026-12-29")
+        f = desk.facts(o, CONF, dt.date(2026, 12, 30))
+        for key, given in (("refund_done", {"refund_amount": "900.00 EUR"}), ("damaged_keep_option", {"partial_refund": "4000.00 EUR"}), ("damaged_keep_option", {"partial_refund": "ten"})):
+            with self.assertRaises(desk.Refused):
+                desk.fill(key, o, f, CONF, "en", given)
+        late = order(shipped=None)
+        for day in ("2020-01-01", "2027-02-30", "soon"):
+            with self.assertRaises(desk.Refused):
+                desk.fill("late_before_shipping", late, desk.facts(late, CONF, dt.date(2026, 12, 30)), CONF, "en", {"new_date": day})
+
+    def test_two_parcels_part_orders_and_unpaid(self):
+        o = order(delivered="2026-12-24")
+        o["fulfillments"].append({"status": "SUCCESS", "createdAt": "2027-01-05T09:00:00Z", "deliveredAt": None, "estimatedDeliveryAt": None, "trackingInfo": [{"company": "DHL", "number": "CP2", "url": None}]})
+        f = desk.facts(o, CONF, dt.date(2027, 1, 8))
+        self.assertEqual((f["delivered"], f["tracking"], desk.why_not("on_the_way", f)), (None, "CP2", None))
+        self.assertIn("CP2", desk.fill("on_the_way", o, f, CONF, "en", {})[0])        # no link: the number stands in its place
+        self.assertEqual(true_on(order(displayFulfillmentStatus="PARTIALLY_FULFILLED"), "2026-12-24"), set())
+        self.assertEqual(true_on(order(shipped=None, displayFinancialStatus="PENDING"), "2026-12-21"), set())
+        self.assertIn("being_prepared", true_on(order(shipped=None, displayFinancialStatus="PENDING", paymentGatewayNames=["Cash on Delivery (COD)"]), "2026-12-21"))
+        self.assertNotIn("damaged_item", true_on(order(refund="2026-12-23"), "2026-12-24"))       # a full refund is no longer the whole sum
+
+    def test_an_order_at_the_supplier(self):
+        o = order(shipped=None)
+        f = desk.facts(o, CONF, dt.date(2026, 12, 30), {o["id"].rsplit("/", 1)[1]})
+        self.assertIn("Ask there first", desk.why_not("late_before_shipping", f))
+        self.assertIsNone(desk.why_not("late_before_shipping", f | {"supplier_said": True}))
+
+    def test_goods_back_within_14_days_of_the_notice(self):
+        o = order(delivered="2026-12-24")
+        self.assertIn("20 January 2027", desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2027, 1, 6)), CONF, "en", {})[0])
+        o["shippingAddress"]["countryCodeV2"] = "US"
+        self.assertIn("7 January 2027", desk.fill("return_change_of_mind", o, desk.facts(o, CONF, dt.date(2027, 1, 6)), CONF, "en", {})[0])
+
+    def test_days_of_the_place(self):
+        o = order(delivered="2026-12-24")
+        o["fulfillments"][0]["deliveredAt"] = "2026-12-24T22:30:00Z"
+        self.assertEqual(desk.facts(o, CONF | {"time_zone": "Africa/Cairo"}, dt.date(2026, 12, 30))["delivered"], dt.date(2026, 12, 25))
+        self.assertEqual(desk.work_days(dt.date(2026, 12, 24), 1, [4, 5]), dt.date(2026, 12, 27))
 
     def test_language(self):
         self.assertEqual([desk.language({"customerLocale": x, "shippingAddress": {"countryCodeV2": c}}) for x, c in (("de-AT", "AT"), ("ar", "EG"), ("ar-AE", "AE"), ("pl", "PL"), (None, "US"))], ["de", "ar-EG", "ar-SA", "en", "en"])

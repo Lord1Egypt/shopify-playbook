@@ -2536,3 +2536,522 @@ who = "importers of branded goods"
 when = "before the goods ship"
 fine = "not sourced"
 facts = ["ke.ip.recordation"]
+
+# Round 7: entries for data/legal.toml. IQ, DZ, TN, LY, BD are new lists; RO, GR, PT, BE, SE, CZ only add to the entries that exist, the EU list holds the rest.
+
+[[legal.IQ]]
+duty = "E-commerce licence: file online with the Ministry of Trade before you sell. In force on paper since April 2025, but whether the platform takes files is open: write to the ministry, keep the letter, and have the trade registration ready meanwhile"
+who = "everyone who sells online in Iraq, foreign sellers with a buyer in Iraq included"
+when = "before_site; ask for renewal a month before the three years end"
+fine = "licence suspended up to one year; fines come from other laws, amounts not sourced"
+facts = ["iq.law.ecommerce.license", "iq.law.ecommerce.in_force", "iq.law.ecommerce.practice", "iq.law.ecommerce.foreign", "iq.law.ecommerce.decision_days", "iq.law.ecommerce.silence", "iq.law.ecommerce.validity", "iq.law.ecommerce.suspension"]
+
+[[legal.IQ]]
+duty = "Put on the site: name, address, licence number, phone, privacy policy, complaint steps, payment ways, return and exchange policy, delivery times. Put maker, contents, expiry and origin on each product page and on the goods; write in Arabic [L]"
+who = "all"
+when = "before_site"
+fine = "licence suspended up to one year"
+facts = ["iq.site.licence_number", "iq.consumer.return_policy", "iq.consumer.product_data"]
+
+[[legal.IQ]]
+duty = "Before the order show one total price with delivery and all charges, and the longest delivery time. Then send the order summary by message and ship only after the buyer says yes: without that yes there is no contract"
+who = "all, cash on delivery above all"
+when = "before_order"
+fine = "not sourced"
+facts = ["iq.offer.total_price", "iq.offer.delivery_max", "iq.order.confirm_message"]
+
+[[legal.IQ]]
+duty = "Write your own return rule, since the law sets no number of days: take back wrong and faulty goods and give the money back. Say on the page which goods cannot be cancelled (made to order, downloads)"
+who = "all"
+when = "before_order"
+fine = "not sourced"
+facts = ["iq.consumer.return_policy", "iq.consumer.cancel_exceptions", "iq.consumer.no_refund_right"]
+
+[[legal.IQ]]
+duty = "Tax: get a tax number as a business. There is no general VAT, income tax still applies; do not write VAT on the invoice"
+who = "sellers based in Iraq"
+when = "before_order"
+fine = "not sourced"
+facts = ["iq.tax.sales", "iq.tax.tin_online"]
+
+[[legal.IQ]]
+duty = "Data and messages: ask for an explicit yes before marketing messages, name courier and ad platforms as receivers in the consent text, and prepare a notice for a data leak"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["iq.ads.consent", "iq.data.no_sharing", "iq.data.breach_notice"]
+
+[[legal.IQ]]
+duty = "Adverts name the product, the shop and a contact and look like adverts. Creators pay a yearly fee to the media regulator: ask for proof before you pay them"
+who = "all who advertise or pay creators"
+when = "before the first advert"
+fine = "not sourced"
+facts = ["iq.ads.content", "iq.creator.fee.max"]
+
+[[legal.IQ]]
+duty = "Import: 5% duty on every parcel, no free limit; have the certificate of origin and the invoice verified electronically; get the certificate of conformity for cosmetics, toys, chargers and kitchenware from the inspection firm before loading"
+who = "importers"
+when = "before the goods ship"
+fine = "goods held at customs"
+facts = ["iq.import.duty.uniform", "iq.import.parcel.free_limit", "iq.import.e_verification", "iq.import.voc_cosmetics", "iq.import.voc_toys", "iq.import.inspection_min"]
+
+[[legal.DZ]]
+duty = "Register first: trade register (CNRC, activity code e-commerce) or craft card, then tax number. Check with the CNRC that the auto-entrepreneur card covers resale before you rely on it"
+who = "everyone who sells online"
+when = "before_site"
+fine = "domain suspended until registered"
+facts = ["dz.law.ecommerce.register", "dz.activity_code.ecommerce", "dz.tax.autoentrepreneur.cap", "dz.tax.autoentrepreneur.rate", "dz.register.update_month"]
+
+[[legal.DZ]]
+duty = "Take a .com.dz domain, host the shop in Algeria and file the domain with the CNRC. A Shopify store or a Facebook page alone does not meet the law: put the shop on a local host, or run a small .com.dz site and take orders there"
+who = "everyone who sells online"
+when = "before_site"
+fine = "domain suspended"
+facts = ["dz.law.ecommerce.site", "dz.law.ecommerce.domain_deposit", "dz.law.ecommerce.domain_suspended", "dz.law.ecommerce.compliance"]
+
+[[legal.DZ]]
+duty = "Show on each offer: tax number, register number, address, e-mail, phone, price with all taxes, stock, delivery cost and time, guarantee, returns and payment ways, in Arabic; French may be added"
+who = "all"
+when = "before_site"
+fine = "50,000 to 500,000 DZD; payment access cut up to 6 months; double on repeat"
+facts = ["dz.offer.identity", "dz.offer.price_ttc", "dz.label.arabic", "dz.label.before_purchase", "dz.offer.fine.max"]
+
+[[legal.DZ]]
+duty = "Build the order in three steps: terms, check and correct, confirm. No ticked boxes. Take money for a pre-order only when the goods are in stock, and close orders when stock is out"
+who = "all"
+when = "before_order"
+fine = "50,000 to 500,000 DZD"
+facts = ["dz.order.steps", "dz.preorder.no_payment", "dz.offer.fine.max"]
+
+[[legal.DZ]]
+duty = "Each parcel carries an invoice and comes back with a signed receipt: agree both with the courier. Keep a register of all sales and send it to the CNRC"
+who = "all"
+when = "before_order"
+fine = "20,000 to 200,000 DZD for no register; invoice breaches under law 04-02, amount not sourced"
+facts = ["dz.invoice.each_sale", "dz.delivery.receipt", "dz.records.fine.max"]
+
+[[legal.DZ]]
+duty = "Returns: late, wrong or faulty goods come back within 4 working days, you pay the way back for wrong or faulty goods and refund within 15 days. No right for a change of mind was found, so state your own rule"
+who = "all"
+when = "before_order"
+fine = "not sourced"
+facts = ["dz.consumer.late_return", "dz.refund.days"]
+
+[[legal.DZ]]
+duty = "Tax: a company charges 19% VAT from the first sale; an auto-entrepreneur pays 0.5% of turnover up to 5 million DZD. Read the finance law 2027 before January: a draft put platform sales under VAT"
+who = "all"
+when = "before_order"
+fine = "not sourced"
+facts = ["dz.vat.standard", "dz.vat.company_threshold", "dz.tax.autoentrepreneur.rate", "dz.vat.platform_draft.2027"]
+
+[[legal.DZ]]
+duty = "Personal data: file the declaration with the data authority ANPDP, ask for its authorisation before customer data goes to a server or an ad pixel abroad, and get consent on the order form"
+who = "all"
+when = "before_site"
+fine = "up to 500,000 DZD and prison, depending on the breach"
+facts = ["dz.data.anpdp_notice", "dz.data.transfer", "dz.data.consent"]
+
+[[legal.DZ]]
+duty = "Marketing messages only after an opt-in you can prove; stop within 24 hours of a no. Say in every advert that it is one and who sends it, creator posts included"
+who = "all who advertise"
+when = "before the first campaign"
+fine = "50,000 to 500,000 DZD"
+facts = ["dz.marketing.optin", "dz.marketing.optout_hours", "dz.marketing.fine.max"]
+
+[[legal.DZ]]
+duty = "Discounts: show both prices and a real cut. Sales, promotions and clearances follow decree 06-215: ask the provincial trade office for the declaration and the dates before the campaign"
+who = "all"
+when = "at the sale"
+fine = "not sourced"
+facts = ["dz.sales.decree", "dz.sales.real_discount"]
+
+[[legal.DZ]]
+duty = "Do not sell medicines, tobacco, alcohol, gambling or copies online. Cosmetics and children's goods need an import authorisation, commercial imports a validated programme: buy from an Algerian importer when you start"
+who = "all; importers for the papers"
+when = "before the goods ship"
+fine = "200,000 to 1,000,000 DZD for banned goods, site closed 1 to 6 months"
+facts = ["dz.consumer.fine.prohibited", "dz.import.cosmetics_auth", "dz.import.toys_auth", "dz.import.ppi", "dz.import.parcel.commercial"]
+
+[[legal.TN]]
+duty = "Register for tax (patente) or as auto-entrepreneur before the first parcel. Without a tax number the delivery firm holds back 3% of the cash and reports it. A company for e-commerce must be Tunisian with its seat in Tunisia"
+who = "everyone who sells online"
+when = "before_order"
+fine = "not sourced"
+facts = ["tn.tax.cod_withholding", "tn.tax.autoentrepreneur.cap", "tn.law.ecommerce.nationality", "tn.vat.standard"]
+
+[[legal.TN]]
+duty = "Show on the site and on every selling page or post: trade name, company number, address, phone, exact product, price, guarantee, delivery cost and time, payment ways, withdrawal and exchange rules"
+who = "all, sellers on Facebook and Instagram included"
+when = "before_site"
+fine = "500 to 5,000 TND"
+facts = ["tn.offer.identity", "tn.offer.tax_id", "tn.offer.costs", "tn.offer.fine.max"]
+
+[[legal.TN]]
+duty = "Let the buyer review and change the order, then confirm. Send a document of the sale with each order. Never ship unconfirmed cash orders: goods nobody ordered may not be charged"
+who = "all"
+when = "before_order"
+fine = "500 to 5,000 TND"
+facts = ["tn.order.recap", "tn.order.document_days", "tn.unsolicited"]
+
+[[legal.TN]]
+duty = "Returns: 10 working days without a reason, buyer pays the way back, refund within 10 working days; for late or wrong goods you also pay the costs. Write it on the site"
+who = "all sales to consumers"
+when = "before_order"
+fine = "500 to 5,000 TND"
+facts = ["tn.consumer.withdrawal", "tn.refund.days"]
+
+[[legal.TN]]
+duty = "No stock: tell the buyer at least 24 hours before the delivery date and give all the money back. Keep proof of what you showed and what the buyer confirmed"
+who = "all"
+when = "before_order"
+fine = "500 to 5,000 TND"
+facts = ["tn.stockout.notice_hours", "tn.offer.fine.max"]
+
+[[legal.TN]]
+duty = "Official sales: winter sales start 15 January 2027. To join, declare online 15 days before, cut at least 20%, show the old price struck through next to the new one. Ask the trade office before a discount outside the period"
+who = "all who join; the source does not name online shops"
+when = "at the sale; declaration by 2026-12-31 for winter"
+fine = "not sourced"
+facts = ["tn.sales.winter.2027", "tn.sales.declare_days", "tn.sales.min_cut"]
+
+[[legal.TN]]
+duty = "Personal data: file the declaration with the data authority INPDP; written consent and an authorisation before customer data goes abroad, a foreign shop host included"
+who = "all"
+when = "before_site"
+fine = "up to 5,000 TND and one year of prison"
+facts = ["tn.data.inpdp_declaration", "tn.data.fine.max"]
+
+[[legal.TN]]
+duty = "Import: cosmetics, perfume, underwear and some electrical goods pass a control before entry and must come straight from the factory. Get the maker's invoice, not a wholesaler's, and buy locally for the first test"
+who = "importers"
+when = "before the goods ship"
+fine = "goods held"
+facts = ["tn.import.prior_control", "tn.import.factory_direct", "tn.import.parcel.free_limit", "tn.import.nonpriority.deposit"]
+
+[[legal.TN]]
+duty = "Check two things again in 2027: whether the electronic invoice reaches small shops, and the bill on marketing by websites and social networks before you pay creators. Until then mark paid posts as adverts [L]"
+who = "all"
+when = "review in 2027-03"
+fine = "not sourced"
+facts = ["tn.einvoice.services_2026", "tn.social_selling.bill"]
+
+[[legal.LY]]
+duty = "Commercial register first [L], then build the store on its own domain and file for the e-commerce permit of the economy ministry (decision 7 of 2023). Fee, nationality and fines are open: ask the ministry in writing"
+who = "everyone who sells online"
+when = "before_order"
+fine = "not sourced"
+facts = ["ly.law.ecommerce.permit", "ly.law.ecommerce.live_store"]
+
+[[legal.LY]]
+duty = "Show before the order: name, address, phone, e-mail, product and price, delivery and other costs, how long the price holds, guarantee, payment ways, delivery time, how to return and when the money comes back"
+who = "all"
+when = "before_site"
+fine = "no fine found for this duty; the seller must prove it was met"
+facts = ["ly.offer.identity", "ly.offer.price", "ly.offer.costs"]
+
+[[legal.LY]]
+duty = "Let the buyer review the order and confirm it, by phone or message for cash orders, and keep the proof. Send the data of the sale with the parcel. Never ship what nobody ordered"
+who = "all"
+when = "before_order"
+fine = "not sourced"
+facts = ["ly.order.review", "ly.order.no_unsolicited", "ly.order.document_days", "ly.offer.proof"]
+
+[[legal.LY]]
+duty = "Returns: 10 days for goods that do not match, refund within 10 days. No stock: tell the buyer 24 hours before the delivery date. Say on the site whether you take back goods after a change of mind"
+who = "all sales to consumers"
+when = "before_order"
+fine = "not sourced"
+facts = ["ly.consumer.return", "ly.stockout.notice_hours"]
+
+[[legal.LY]]
+duty = "Tax: no VAT, so do not add one; ask the tax office about income tax and the number a small seller needs [L]"
+who = "sellers based in Libya"
+when = "before_order"
+fine = "not sourced"
+facts = ["ly.vat.none"]
+
+[[legal.LY]]
+duty = "Import: importer name and commercial register number, production and expiry dates on the pack in Arabic; certificate of conformity for every shipment; pay through a bank; no free limit for parcels"
+who = "importers"
+when = "before the goods ship"
+fine = "goods refused at the border or confiscated"
+facts = ["ly.label.arabic", "ly.label.confiscation", "ly.import.inspection", "ly.import.bank_channel", "ly.import.parcel.free_limit"]
+
+[[legal.LY]]
+duty = "Marketing: send messages only to buyers who said yes, stop at the first no; keep health claims out of adverts [L]"
+who = "all"
+when = "before the first campaign"
+fine = "not sourced"
+facts = []
+
+[[legal.BD]]
+duty = "Get the Digital Business ID (DBID) with a national ID and show the number on the site and the Facebook page; a trade licence is not needed for the ID, but couriers, gateways and the tax office may ask for it [L], and if you hold one it must be shown"
+who = "everyone who sells online, page sellers included; a foreign seller registers in Bangladesh first"
+when = "before_site"
+fine = "trade licence, company or VAT registration can be cancelled"
+facts = ["bd.law.ecommerce.dbid", "bd.offer.licence_shown", "bd.law.foreign_registered", "bd.law.authority_plan", "bd.law.guideline_sanction"]
+
+[[legal.BD]]
+duty = "Prepayment: take at most 10% unless the goods are in your hands and leave within 48 hours; full prepayment only for goods ready to ship. So no prepaid sale of goods still in China. Cash on delivery is the easy way"
+who = "all"
+when = "before_order"
+fine = "trade licence can be cancelled"
+facts = ["bd.prepay.cap", "bd.prepay.ready", "bd.delivery.handover_hours"]
+
+[[legal.BD]]
+duty = "Deliver prepaid orders in 5 days in the same city and 10 days elsewhere, and write these days on the site. Cannot deliver: tell the buyer within 48 hours and refund in full within 72 hours; late after an advance: all back within 10 days"
+who = "all"
+when = "before_order"
+fine = "up to 50,000 BDT or one year of prison, or both"
+facts = ["bd.consumer.delivery_days", "bd.delivery.other_city_days", "bd.refund.hours", "bd.consumer.delivery_fine"]
+
+[[legal.BD]]
+duty = "Write the terms in Bangla: sale, return, exchange, refund, delivery way and time. On each product: size, colour, material, brand, model, origin, price with delivery, expiry date and health risks"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["bd.offer.bangla", "bd.offer.product_data"]
+
+[[legal.BD]]
+duty = "Answer complaints within 72 hours and log them, leave bad reviews up, keep the sale records for six years"
+who = "all"
+when = "before_order"
+fine = "not sourced"
+facts = ["bd.complaints.hours", "bd.records.years"]
+
+[[legal.BD]]
+duty = "VAT and tax: register for VAT (15%) above 5 million BDT a year, 4% turnover tax between 3 and 5 million; get the tax number (TIN) first [L]"
+who = "sellers based in Bangladesh"
+when = "at_threshold (5,000,000 BDT/year)"
+fine = "VAT registration rules, amount not sourced"
+facts = ["bd.vat.threshold", "bd.vat.standard", "bd.tax.turnover"]
+
+[[legal.BD]]
+duty = "No false claims in adverts, no lottery or raffle, no gift card or wallet of your own. Budget 15% VAT on foreign ads and mark creators' paid posts as adverts [L]"
+who = "all who advertise"
+when = "before the first advert"
+fine = "up to 200,000 BDT or one year of prison, or both"
+facts = ["bd.consumer.false_ad_fine", "bd.lottery.ban", "bd.ads.vat.import", "bd.ads.foreign_platform_draft"]
+
+[[legal.BD]]
+duty = "Personal data: ask for explicit consent before you collect data and say where it is stored; no ads aimed at minors. The new act is in force since April 2026, parts start about May 2027"
+who = "all"
+when = "before_site"
+fine = "in the act, amounts for a small shop not sourced"
+facts = ["bd.data.act", "bd.data.consent", "bd.data.start_delay"]
+
+[[legal.BD]]
+duty = "Products: country of origin on the label; BSTI mark for toys, feeding bottles and LED lamps; cosmetics only from a firm with the drug administration's licence; no medicine without a licence"
+who = "importers and dealers"
+when = "before the goods ship"
+fine = "up to 50,000 BDT or one year of prison, or both, for missing pack data"
+facts = ["bd.label.origin", "bd.label.fine", "bd.product.bsti_toys", "bd.cosmetics.licence", "bd.import.duty.free_limit"]
+
+[[legal.RO]]
+duty = "Register a sole trade (PFA) or company (SRL) with an online retail code before regular sales; no extra licence for ordinary goods. VAT from 395,000 lei a year: file by the day you pass it"
+who = "sellers based in Romania"
+when = "before_order; VAT at_threshold (395,000 RON/year)"
+facts = ["ro.register.form", "ro.licence.none", "ro.vat.exempt_limit"]
+
+[[legal.RO]]
+duty = "Invoice every delivery and send invoices to private buyers through RO e-Factura. No fiscal till for a pure online shop; the courier gives the receipt for cash on delivery"
+who = "sellers taxable in Romania"
+when = "before_order"
+fine = "1,000 to 10,000 RON"
+facts = ["ro.invoice.each_delivery", "ro.einvoice.b2c.start", "ro.einvoice.fine.max", "ro.till.not_needed"]
+
+[[legal.RO]]
+duty = "Withdrawal button is enforced in Romania: put it on the site in Romanian, with a confirm step and an automatic receipt. A form to download is not enough"
+who = "all sales to consumers"
+when = "since 2026-06-19, before_order"
+fine = "up to 100,000 RON (press figure)"
+facts = ["ro.withdrawal_button.start", "ro.withdrawal_button.fine"]
+
+[[legal.RO]]
+duty = "Romanian texts for product data and terms; order button that says the order must be paid; the consumer authority's pictogram with the link to its SAL platform in the footer"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["ro.language.romanian", "ro.order_button.warning", "ro.sal.pictogram"]
+
+[[legal.RO]]
+duty = "Promise a delivery time you can keep: it binds you. Late and cancelled: money back within 7 days. No bought or fake reviews, and say how you check reviews"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["ro.delivery.agreed_term", "ro.reviews.fake_ban"]
+
+[[legal.RO]]
+duty = "Marketing e-mails only after an opt-in; own customers may get similar own products with an opt-out"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "GDPR fines"
+facts = ["ro.marketing.optin"]
+
+[[legal.GR]]
+duty = "Register the business (tax office and GEMI) before selling. VAT exemption only up to 10,000 EUR a year"
+who = "sellers based in Greece"
+when = "before_order; VAT at_threshold (10,000 EUR/year)"
+facts = ["gr.register.business", "gr.vat.exempt_limit"]
+
+[[legal.GR]]
+duty = "Greek texts on the site. Show company name, seat, VAT number, GEMI number, phone and e-mail, and the delivery deadline"
+who = "all"
+when = "before_site"
+fine = "not sourced"
+facts = ["gr.site.gemi", "gr.site.greek"]
+
+[[legal.GR]]
+duty = "Withdrawal button in Greek: 'Πατήστε εδώ για υπαναχώρηση', then 'Επιβεβαίωση υπαναχώρησης', then a receipt with date and time"
+who = "all sales to consumers"
+when = "in national law since July 2026, before_order"
+fine = "not sourced"
+facts = ["gr.withdrawal_button.law", "gr.withdrawal_button.label"]
+
+[[legal.GR]]
+duty = "Discounts: no crossed-out recommended price beside your price, no discount that runs all year, multi-packs at most 60 days unless single pieces are on sale"
+who = "all"
+when = "at the sale"
+fine = "fines possible, amount not sourced"
+facts = ["gr.discount.code", "gr.season.winter_sales.2027"]
+
+[[legal.GR]]
+duty = "SMS and e-mail marketing only after an express opt-in; act on an objection at once"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "60,000 EUR in one case for five messages after an objection"
+facts = ["gr.marketing.optin"]
+
+[[legal.PT]]
+duty = "Declare the start of activity in Portal das Finanças before the first sale. VAT exemption only up to 15,000 EUR a year"
+who = "sellers based in Portugal"
+when = "before_order; VAT at_threshold (15,000 EUR/year)"
+facts = ["pt.activity.start", "pt.vat.exempt_limit"]
+
+[[legal.PT]]
+duty = "Join the electronic complaints book and put its link in a visible place on the site; answer each complaint within 15 working days"
+who = "all who sell to consumers"
+when = "before_site"
+fine = "serious economic offence, first a warning with 90 days; amount not sourced"
+facts = ["pt.complaints_book.link", "pt.complaints_book.days"]
+
+[[legal.PT]]
+duty = "Name the consumer dispute body (RAL) and its web address on the site and in the terms"
+who = "sellers based in Portugal"
+when = "before_site"
+fine = "companies 5,000 to 25,000 EUR, persons 500 to 5,000 EUR"
+facts = ["pt.adr.info", "pt.adr.fine.max"]
+
+[[legal.PT]]
+duty = "Invoice every sale at once, private buyers included; certified invoicing software with organised accounts, the tax portal for the smallest"
+who = "sellers based in Portugal"
+when = "before_order"
+fine = "not sourced"
+facts = ["pt.invoice.at_once", "pt.invoice.certified"]
+
+[[legal.PT]]
+duty = "Before a saldos period send ASAE the free online notice 5 working days ahead; the reference price is the lowest of the last 30 days"
+who = "sellers that use the word saldos"
+when = "at the sale"
+fine = "serious economic offence"
+facts = ["pt.sales.notice_days", "pt.discount.fine_class"]
+
+[[legal.BE]]
+duty = "Get the enterprise number at a business counter (KBO/BCE) before selling [L]. VAT exemption up to 26,000 EUR in 2027"
+who = "sellers based in Belgium"
+when = "before_order; VAT at_threshold (26,000 EUR/year)"
+facts = ["be.vat.exempt_limit.2027"]
+
+[[legal.BE]]
+duty = "Show name, address, two ways of contact and the enterprise number on the site and on every selling social page. Then check the withdrawal text, the guarantee text and the unit prices: 96% of checked shops failed"
+who = "all"
+when = "before_site"
+fine = "mostly a warning first; amount not sourced"
+facts = ["be.site.identity", "be.webshop.breach_share", "be.webshop.withdrawal_breach"]
+
+[[legal.BE]]
+duty = "Withdrawal button on the site in the buyer's language, with a confirm step"
+who = "all sales to consumers"
+when = "since 2026-08-14 in Belgian law, before_order"
+fine = "not sourced"
+facts = ["be.withdrawal_button.start"]
+
+[[legal.BE]]
+duty = "Answer complaints yourself and fast: from 2027 each complaint that the ombudsman admits is to cost the firm a fee"
+who = "all sales to consumers"
+when = "from 2027-01-01 (expected)"
+facts = ["be.ombudsman.reform"]
+
+[[legal.BE]]
+duty = "Creators: mark paid posts with 'publicité' or 'reclame' [L], not 'sponsored' or 'collaboration'; pay only creators with an enterprise number and a business address on the profile, and write it into the contract"
+who = "all who pay creators"
+when = "before the first creator post"
+fine = "80,000 EUR threatens creators without an address; the brand is liable too"
+facts = ["be.creator.liability", "be.creator.fine.address"]
+
+[[legal.SE]]
+duty = "Register the firm, F-tax and VAT; VAT is due above 120,000 SEK a year, foreign firms use the separate service. Book every sale on its own"
+who = "sellers based in Sweden, foreign firms with a VAT duty there"
+when = "before_order; VAT at_threshold (120,000 SEK/year)"
+facts = ["se.vat.exempt_limit", "se.records.each_sale"]
+
+[[legal.SE]]
+duty = "Checkout: card, Swish or bank transfer above invoice and instalments, and no credit option ticked in advance. Set this order in Klarna or your gateway"
+who = "all with a credit or invoice option"
+when = "before_order"
+fine = "unfair marketing: injunction with penalty"
+facts = ["se.checkout.no_credit_first", "se.checkout.no_preselect"]
+
+[[legal.SE]]
+duty = "Withdrawal button in Swedish with a confirm step and a receipt with the time; the terms say where the form is. Test it yourself: 69 of 75 firms checked had failings"
+who = "all sales to consumers"
+when = "since 2026-06-19, before_order"
+fine = "injunction, penalty payment, market disruption fee"
+facts = ["se.withdrawal_button.start", "se.withdrawal_button.audit", "se.precontract.info", "se.withdrawal_button.sanction"]
+
+[[legal.SE]]
+duty = "Electronics: chemicals tax per kilo on computers, phones and white goods. Under 100,000 SEK a year of such sales to Sweden a foreign distance seller owes none; above it, register and price it in"
+who = "distance sellers and importers of electronics"
+when = "at_threshold (100,000 SEK/year)"
+facts = ["se.chemtax.threshold", "se.chemtax.base_rate"]
+
+[[legal.SE]]
+duty = "Creators: every paid post is clearly marked at the start, with 'Reklam' [L]; your firm is liable too"
+who = "all who pay creators"
+when = "before the first creator post"
+fine = "injunction with penalty"
+facts = ["se.creator.both_liable"]
+
+[[legal.CZ]]
+duty = "Trade licence before the first sale: notify at any trade office, 1,000 CZK, or 800 CZK online. VAT above 2,000,000 CZK a year"
+who = "sellers based in Czechia"
+when = "before_order; VAT at_threshold (2,000,000 CZK/year)"
+facts = ["cz.trade_licence.required", "cz.trade_licence.fee", "cz.vat.register_limit"]
+
+[[legal.CZ]]
+duty = "Withdrawal button: law from 1 January 2027. Text button 'zde odstoupit od smlouvy' on every page of the account or footer, second button 'potvrdit odstoupení od smlouvy', automatic receipt"
+who = "all sales to consumers over the internet"
+when = "2027-01-01, before_order"
+fine = "up to 5 million CZK"
+facts = ["cz.withdrawal_button.start", "cz.withdrawal_button.scope", "cz.withdrawal_button.label", "cz.withdrawal_button.fine"]
+
+[[legal.CZ]]
+duty = "Sales records EET 2.0 start 1 January 2027. A pure online shop has nothing to record: gateway, card online and cash collected by the carrier are outside. Register only if buyers pay you in person, your own pick-up point included"
+who = "sellers taxable in Czechia"
+when = "2027-01-01"
+fine = "up to 500,000 CZK"
+facts = ["cz.eet.start", "cz.eet.remote_payment", "cz.eet.cod", "cz.eet.fine.max"]
+
+[[legal.CZ]]
+duty = "Write on the site itself: name, company number, seat, register entry, phone, e-mail, and the out-of-court dispute body (trade inspectorate ČOI for goods [L])"
+who = "all"
+when = "before_site"
+fine = "10,000 CZK on the spot for small breaches"
+facts = ["cz.site.identity", "cz.adr.missing"]
+
+[[legal.CZ]]
+duty = "Marketing e-mail and SMS: opt-in, or own customers for similar own products; mark it 'obchodní sdělení' and give an opt-out"
+who = "all who send marketing"
+when = "before the first campaign"
+fine = "up to 10 million CZK"
+facts = ["cz.marketing.fine.max"]

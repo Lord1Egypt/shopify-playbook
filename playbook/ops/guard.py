@@ -32,7 +32,7 @@ from .words import say
 
 SPENDING = {"activate_ad", "raise_budget", "place_supplier_order", "refund", "start_subscription"}
 SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}      # these never wait for the log, a lock or a signature
-OWED = {"upload_tracking"}           # runs during a stop too, but logged and never twice: people who paid wait for it
+OWED = {"upload_tracking", "refund", "change_price"}      # run during a stop too and are logged: people who paid wait, and a wrong price is part of the trouble. Refund and price then need their own signature
 BUDGET = {"activate_ad", "raise_budget", "lower_budget"}        # params must hold "from" and "to", in USD a day
 ONCE = {"place_supplier_order", "refund"}                       # params must hold "order"; one write per order, ever
 EXPOSED = {"start"}                 # logged before the write: from then on the money counts as spent, whatever happens next
@@ -384,7 +384,7 @@ class Guard:
             self.log("restart", was=d["stop"], **used)
             (self.state / "STOP").unlink()
             return "the stop is lifted. Signatures from before it stay void. Ads that were paused stay paused: docs/runbooks.md rb.restart"
-        if self.stopped:
+        if self.stopped and not (d["type"] == "action" and action_of(d).kind in OWED):
             raise Refused(f"everything is stopped: {self.stopped}")
         if d["after"] != self._halt(es, *([("mandate", d["kind"])] if d["type"] == "mandate" else [])):
             raise Refused("there was a stop, a restart or a newer mandate after this code was printed: ask the owner again with a new one")
@@ -471,6 +471,15 @@ class Guard:
                 if e["kind"] == "pause_ad" and "stock covers" in e["reason"]:
                     out[e["target"]] = when(e)
         return out
+
+    def last_reason(self, kind: str, target: str) -> str:
+        return next((e.get("reason", "") for e in reversed(self._exposed()) if e["kind"] == kind and e["target"] == target), "")
+
+    def refunds_since_run(self) -> list[tuple[str, str]]:
+        """(order, sum) of the money that went back since the last daily run."""
+        es = self.entries()
+        n = max((i for i, e in enumerate(es) if e["event"] == "run"), default=-1)
+        return [(e["params"].get("title", e["target"]), e["params"].get("in_store_currency", f"{e['cost_usd']:.2f} USD")) for e in es[n + 1:] if e["event"] == "done" and e.get("kind") == "refund" and "params" in e]
 
     def last_raise(self, target: str) -> dt.datetime | None:
         return max((when(e) for e in self._exposed() if e["kind"] in ("raise_budget", "activate_ad") and e["target"] == target), default=None)
@@ -597,9 +606,9 @@ class Guard:
             age = (self.clock() - live["read_at"]).total_seconds() / 3600
             if not -0.1 <= age <= 1:
                 raise Refused(f"live numbers are {age:.1f} hours old")
-            if live.get("net_result_month", 0) <= -caps.get("month_loss_limit", math.inf):
+            if a.kind not in OWED and live.get("net_result_month", 0) <= -caps.get("month_loss_limit", math.inf):
                 raise Refused("this month's loss limit is reached: no new spending until next month")
-            if live["net_result_total"] <= -caps["total_loss_limit"]:
+            if a.kind not in OWED and live["net_result_total"] <= -caps["total_loss_limit"]:
                 raise Refused("total loss limit reached: close down, do not spend")
         if a.kind in ("activate_ad", "raise_budget"):
             # raises made after the numbers were read are not in them yet
@@ -622,7 +631,7 @@ class Guard:
             done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and when(e).date() == self._today())
             if done + a.cost_usd > caps["supplier_per_day"]:
                 raise Refused("daily supplier cap reached")
-        if a.kind == "refund" and a.cost_usd <= caps["refund_auto"]:
+        if a.kind == "refund" and a.cost_usd <= caps["refund_auto"] and not self.stopped:
             done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and e.get("by") == "auto" and when(e).date() == self._today())
             if done + a.cost_usd <= caps.get("refund_auto_per_day", 5 * caps["refund_auto"]):
                 return "auto"

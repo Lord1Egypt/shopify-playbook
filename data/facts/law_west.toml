@@ -1022,6 +1022,19 @@ confidence = "high"
 notes = "فيه استثناءات. لو مبلغتش العميل بحقه، المدة بتزيد 12 شهر حسب نفس الصفحة."
 
 [[fact]]
+id = "eu.consumer.withdrawal_send_back"
+market = "EU"
+claim = "Days a buyer has to send the goods back after telling the shop about the withdrawal, EU"
+value = 14
+unit = "days"
+source_url = "https://www.legislation.gov.uk/eudr/2011/83/article/14"
+source_type = "government"
+quote = "not later than 14 days from the day on which he has communicated his decision to withdraw from the contract"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Directive 2011/83/EU, Article 14(1), kept text of 2020 on the UK's law site. The 14 days run from the notice, not from the delivery: a text that wants the goods by the end of the withdrawal window asks too early."
+
+[[fact]]
 id = "eu.consumer.withdrawal_button"
 market = "EU"
 claim_ar = "لازم زرار إلغاء سهل يتلاقى على الموقع لكل عقود الأونلاين، من 19 يونيو 2026"

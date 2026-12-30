@@ -14,7 +14,7 @@
    "X-Shopify-Access-Token": "<token>"
   },
   "body": {
-   "query": "query($after: String, $q: String!) { orders(first: 50, after: $after, query: $q, sortKey: CREATED_AT) { pageInfo { hasNextPage endCursor } nodes { id name createdAt cancelledAt test note tags phone displayFinancialStatus paymentGatewayNames risk { recommendation } currentTotalPriceSet { shopMoney { amount currencyCode } } totalRefundedSet { shopMoney { amount } } shippingAddress { name address1 address2 zip city province provinceCode countryCodeV2 phone } lineItems(first: 50) { pageInfo { hasNextPage } nodes { title variantTitle sku quantity product { id } variant { id } } } } } }",
+   "query": "query($after: String, $q: String!) { orders(first: 50, after: $after, query: $q, sortKey: CREATED_AT) { pageInfo { hasNextPage endCursor } nodes { id name createdAt cancelledAt test displayFulfillmentStatus note tags phone displayFinancialStatus paymentGatewayNames risk { recommendation } currentTotalPriceSet { shopMoney { amount currencyCode } } totalRefundedSet { shopMoney { amount } } shippingAddress { name address1 address2 zip city province provinceCode countryCodeV2 phone } lineItems(first: 50) { pageInfo { hasNextPage } nodes { title variantTitle sku quantity currentQuantity product { id } variant { id } } } } } }",
    "variables": {
     "after": null,
     "q": "status:open fulfillment_status:unfulfilled"

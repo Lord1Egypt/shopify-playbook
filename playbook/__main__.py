@@ -537,20 +537,28 @@ def _launch(file: str | None, step: str, dry: bool):
 
 def _handoff(dry: bool):
     """New paid orders into one file for who ships them. Suspicious ones stay out and are named."""
+    import os
+
     from .ops import handoff
-    g, f = _guard(), STATE / "products.toml"
-    conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    done = STATE / "processed.txt"
-    rows, held, cost = handoff.ready(_shop(), conf.get("product", {}), conf.get("store", {}), set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), g.policy["caps_usd"]["supplier_per_day"], handoff.today(g))
-    n = len({r["order"] for r in rows})
-    if g.stopped:
-        print(f"note: everything is stopped ({g.stopped[:120]}). People who paid still get their goods, unless the reason is the goods, the price or fraud")
-    print(f"{n} orders ready, goods about {cost:.2f} USD", *(f"look first: {x}" for x in held), sep="\n")
-    if held:
-        print("Once a person has looked and the order is fine: tag it `checked` in the admin (cash on delivery: `confirmed`) and run this again")
-    if n and not dry:
-        out = handoff.write(rows, STATE / "handoff", g.clock(), cost)
-        print(f"written: {out}. Give it to who ships, pay there yourself, then `ops handed {out}`. It holds addresses: no chat, no mail to anybody else")
+    from .ops.words import for_owner
+    g, f, folder, book = _guard(), STATE / "products.toml", STATE / "handoff", STATE / "processed.txt"
+    with g.lock("handoff.lock"):       # two runs at once would write the same orders twice
+        conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        done = set(book.read_text(encoding="utf-8").split()) if book.exists() else set()
+        rows, held, cost = handoff.ready(_shop(), conf.get("product", {}), conf.get("store", {}), done, g.policy["caps_usd"]["supplier_per_day"], handoff.today(g))
+        n, old = len({r["order"] for r in rows}), handoff.waiting(folder, done)
+        if g.stopped:
+            print(f"note: everything is stopped ({g.stopped[:120]}). People who paid still get their goods, unless the reason is the goods, the price or fraud")
+        print(f"{n} orders ready, goods about {cost:.2f} USD", *(f"look first: {x}" + (f". Next: {a}" if (a := handoff.advice(x.partition(": ")[2])) else "") for x in held), sep="\n")
+        if n and old:
+            raise SystemExit(f"NOT WRITTEN. {', '.join(old)} was written before and nobody said that the supplier has it. It has it: `ops handed {old[0]}`. Nobody has it: delete the file. Then run this again, or the same orders go out twice")
+        if dry:
+            return 0
+        handoff.tidy(folder, g.clock(), done)
+        if n:
+            out = handoff.write(rows, folder, g.clock(), cost)
+            print(f"written: {out}. Next: 1. the file to who ships, with every column read as text (a spreadsheet eats the zero of a postcode). It holds addresses: to nobody else. 2. `ops handed {out}` at once. 3. the owner pays:")
+            print(for_owner(os.environ.get("OWNER_LANG", "ar-EG"), f"محتاج منك: دفع بضاعة {n} طلب للمورد، حوالي {cost:.2f} دولار.", f"For you: pay the supplier for the goods of {n} order(s), about {cost:.2f} USD."))
     return 0
 
 
@@ -575,7 +583,11 @@ def _refund(what: str | None, why: str | None, dry: bool):
 def _answer(a):
     """One customer question. Prints the facts and the macros that are true today, or one macro filled in. Sends nothing."""
     from .ops import desk
-    folder, today = STATE / "desk", _guard().clock().date()
+    f, book = STATE / "desk.toml", STATE / "processed.txt"
+    conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    folder, today = STATE / "desk", _guard().clock().astimezone(desk.zone(conf.get("time_zone", "UTC"))).date()
+    if a.sent and a.sent != "today":
+        today = dt.date.fromisoformat(a.sent)       # the dates in the text were counted from that day
     if a.arg == "due":
         late = desk.due(folder, today)
         return print(*(late or ["no promise to a customer is due"]), sep="\n")
@@ -584,33 +596,77 @@ def _answer(a):
         return print(f"{desk.done(folder, sender, today)} promises closed for {sender}")
     if not who or not sender:
         raise SystemExit("ops answer <order number>,<the address or phone the message came from> [macro] [--set slot=text] [--sent] | ops answer due | ops answer done,<order number>")
-    f = STATE / "desk.toml"
-    conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    o = _shop().find_order(who)
+    o = _shop().find_order(who, lambda o: desk.same_person(o, sender))
     if not o or not desk.same_person(o, sender):        # the same words for both: a stranger must not learn which orders exist
-        text, open_, _ = desk.fill("other_address", o or desk.NOBODY, desk.facts(o or desk.NOBODY, conf, today), conf, desk.language({"customerLocale": None}, a.lang), {})
-        print("STOP: no order with this number was placed from this address. Tell the writer nothing about an order, not even that it exists. Answer in their language:\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
+        text, open_, _ = desk.fill("other_address", desk.NOBODY, desk.facts(desk.NOBODY, conf, today), conf, desk.language({"customerLocale": None}, a.lang), {})
+        print("STOP: no order with this number was placed from this address. Tell the writer nothing about an order, not even that it exists. Answer in their language (--lang en, de, fr, nl, tr, ar-EG or ar-SA):\n", text, *(f"open: {{{{{x}}}}} is missing in state/desk.toml" for x in open_), sep="\n")
         return 1
-    facts, lang = desk.facts(o, conf, today), desk.language(o, a.lang)
+    given = dict(x.partition("=")[::2] for x in a.set or [])
+    facts, lang = desk.facts(o, conf, today, set(book.read_text(encoding="utf-8").split()) if book.exists() else set()), desk.language(o, a.lang)
+    facts["supplier_said"] = given.pop("supplier", None) == "not-sent"
     if not a.more:
         fits = {k: desk.why_not(k, facts) for k in desk.keys(lang)}
         print(json.dumps({k: str(v) if isinstance(v, dt.date) else {x: str(y) for x, y in v.items()} if isinstance(v, dict) else v for k, v in facts.items()}, ensure_ascii=False, indent=1))
+        if missing := sorted(set(desk.PUBLISHED.values()) - set(conf)):
+            print(f"state/desk.toml lacks {', '.join(missing)}: the dates above rest on a built-in guess, and a text that promises one says NOT READY")
         return print("true today: " + ", ".join(k for k, v in fits.items() if not v and k != "other_address"), *(f"not {k}: {v}" for k, v in fits.items() if v), f"language: {lang}", sep="\n")
-    given = dict(x.partition("=")[::2] for x in a.set or [])
     if a.more not in desk.keys(lang):
         raise SystemExit(f"no macro `{a.more}`: {', '.join(desk.keys(lang))}")
     why = desk.why_not(a.more, facts)
-    if why and not (a.more == "late_before_shipping" and given.pop("known", None) == "yes" and not facts["shipped"]):
-        raise SystemExit(f"`{a.more}` is not true for {facts['order']}: {why}")
-    text, open_, promise = desk.fill(a.more, o, facts, conf, lang, given)
+    if why and not (a.more == "late_before_shipping" and given.pop("known", None) == "yes" and not facts["shipped"] and (not facts["with_supplier"] or facts["supplier_said"])):
+        raise SystemExit(f"`{a.more}` does not fit {facts['order']}: {why}")
+    given.pop("known", None)
+    text, open_, promises = desk.fill(a.more, o, facts, conf, lang, given)
     if open_:
         print(text)
         raise SystemExit("NOT READY: " + ", ".join(open_) + ". What you know: --set slot=text. What belongs to the store: state/desk.toml. Never guess one")
-    if a.sent and promise:
-        desk.keep(folder, promise[0], facts["order"], promise[1])
+    if a.sent:
+        for day, what in promises:
+            desk.keep(folder, day, facts["order"], what)
     print(text)
-    if promise:
-        print(f"\n({'kept' if a.sent else 'after it went out run this again with --sent, so that this is kept'}: {promise[0]} {promise[1]})")
+    if promises:
+        print(f"\n({'kept' if a.sent else f'after it went out run this again with --sent {today}, so that this is kept'}: " + "; ".join(f"{day} {what}" for day, what in promises) + ")")
+    return 0
+
+
+def _on_sale(what: str, arg: str | None):
+    """Put the approved price back into the store, or a product back on sale. Both are signed; neither takes a number that is not in state/products.toml."""
+    import os
+
+    from .ops.guard import Action, Refused
+    from .ops.words import for_owner
+    f, lang = STATE / "products.toml", os.environ.get("OWNER_LANG", "ar-EG")
+    e = (tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}).get("product", {}).get(arg or "")
+    if not e or not e.get("approved_price"):
+        raise SystemExit(f"ops {what} <product id>: the digits of a block in state/products.toml that has approved_price")
+    g, shop, gid, want = _guard(), _shop(), f"gid://shopify/Product/{arg}", float(e["approved_price"])
+    p = shop.product(gid)
+    if not p:
+        raise SystemExit(f"the store has no product {arg}")
+    now = {v["id"]: float(v["price"]) for v in p["variants"]["nodes"]}
+    right = all(abs(x - want) < 0.005 for x in now.values())
+    try:
+        if what == "price":
+            if right:
+                return print(f"{p['title']} costs {want:.2f} already")
+            if len(set(now.values())) > 1 or p["variants"]["pageInfo"]["hasNextPage"]:
+                raise SystemExit("its variants have different prices: a person sets them in the admin")
+            old = next(iter(now.values()))
+            g.execute(Action("change_price", f"product:{arg}", {"title": p["title"], "price": f"{old:.2f} -> {want:.2f}"}, 0, for_owner(lang, f"السعر في المتجر {old:.2f} ويرجع للسعر المتفق عليه {want:.2f}", f"the store says {old:.2f}, back to the approved {want:.2f}"),
+                             for_owner(lang, f"يرجع {old:.2f}", f"back to {old:.2f}")), lambda _: shop.set_prices(gid, {k: f"{want:.2f}" for k in now}),
+                      lambda: all(abs(float(v["price"]) - want) < 0.005 for v in shop.product(gid)["variants"]["nodes"]), dry_run=False)
+            return print(f"{p['title']}: {want:.2f} in the store again")
+        if not right:
+            raise SystemExit(f"its price is {sorted(set(now.values()))}, approved is {want:.2f}: `ops price {arg}` first")
+        if p["status"] == "ACTIVE":
+            return print(f"{p['title']} is on sale already")
+        g.execute(Action("publish_product", f"product:{arg}", {"title": p["title"], "price": f"{want:.2f}"}, 0, for_owner(lang, "يرجع للبيع بعد ما المشكلة اتحلت", "back on sale, the trouble is repaired"), for_owner(lang, "يتشال من البيع في أي وقت", "off sale again at any time")),
+                  lambda _: shop.set_status(gid, "ACTIVE"), lambda: shop.product(gid)["status"] == "ACTIVE", dry_run=False)
+        print(f"{p['title']} is on sale again. Open its page logged out; its ads stay off until they are started (rb.restart step 4)")
+    except Refused as exc:
+        if "needs the owner" not in str(exc):
+            raise
+        return _waits(g, str(exc).rsplit(" ", 1)[-1])
     return 0
 
 
@@ -690,7 +746,9 @@ def _practice_store(what: str, more: str | None):
         p.next(int(more or 1))
         return print(f"day {p.w['day']}, {len(p.w['orders'])} orders so far")
     if what == "ship":
-        return print(f"{p.ship()} orders handed to the supplier and written to processed.txt")
+        n = p.ship(all_=False)
+        left = [o["id"][-4:] for o in p.w["orders"] if p.held(o) and o["refunded"] < o["total"]]
+        return print(f"{n} orders handed to the supplier and written to processed.txt; older ones got their parcel numbers (the short way past `ops handoff` and `ops track`)" + (f". Held, look first: {', '.join(left)} (`practice hand 0005=checked` or `=address`)" if left else ""))
     if what == "hit":
         p.hit(more or "")
         return print(f"done: {TROUBLE[more]}. Run `ops live write` and see what the loop makes of it")
@@ -745,6 +803,8 @@ def _ops(a):
         return print(f"{handoff.handed(Path(a.arg), STATE / 'processed.txt', _guard())} orders noted as handed over")
     if a.what == "answer":
         return _answer(a)
+    if a.what in ("price", "publish"):
+        return _on_sale(a.what, a.arg)
     if a.what == "refund":
         return _refund(a.arg, a.more, a.dry)
     if a.what == "by-hand":
@@ -959,7 +1019,7 @@ def main(argv=None) -> int:
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
-    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer"])
+    q.add_argument("what", choices=["rehearse", "practice", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/sign/truth for practice")
     q.add_argument("more", nargs="?", help="ops practice: seed, days, trouble or pbq1 code; ops launch: check, draft, publish, ads or start")
@@ -970,7 +1030,7 @@ def main(argv=None) -> int:
     q.add_argument("--sign-all", action="store_true", help="play an owner who approves everything")
     q.add_argument("--lang", help="rehearse: language of the owner message (ar-EG, ar, en, de, tr). answer: en, ar-EG, ar-SA, tr, de, fr or nl instead of the buyer's own")
     q.add_argument("--set", action="append", metavar="SLOT=TEXT", help="ops answer: what the store cannot know, for example new_date=2027-01-14")
-    q.add_argument("--sent", action="store_true", help="ops answer: the text went out, keep its promise")
+    q.add_argument("--sent", nargs="?", const="today", metavar="DAY", help="ops answer: the text went out (that day), keep its promises")
     a = p.parse_args(argv)
     return a.fn(a) or 0
 

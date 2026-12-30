@@ -347,3 +347,36 @@ SE,Sweden,NY.GDP.PCAP.PP.CD,2025,73346.5289623872,https://api.worldbank.org/v2/c
 TN,Tunisia,SP.POP.TOTL,2025,12348573,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
 TN,Tunisia,IT.NET.USER.ZS,2025,77.7,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
 TN,Tunisia,NY.GDP.PCAP.PP.CD,2025,15233.4885842317,https://api.worldbank.org/v2/country/IQ;DZ;TN;LY;BD;RO;GR;PT;BE;SE;CZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+AT,Austria,SP.POP.TOTL,2025,9206585,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+AT,Austria,IT.NET.USER.ZS,2025,91.92573373,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+AT,Austria,NY.GDP.PCAP.PP.CD,2025,77596.7897918317,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/NY.GDP.PCAP.PP.CD?date=2023:2025&format=json&per_page=50,2026-12-30
+IE,Ireland,SP.POP.TOTL,2025,5475422,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+IE,Ireland,IT.NET.USER.ZS,2024,97.18769836,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+IE,Ireland,NY.GDP.PCAP.PP.CD,2025,146527.779211543,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/NY.GDP.PCAP.PP.CD?date=2023:2025&format=json&per_page=50,2026-12-30
+DK,Denmark,SP.POP.TOTL,2025,6009169,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+DK,Denmark,IT.NET.USER.ZS,2024,99.76915157,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+DK,Denmark,NY.GDP.PCAP.PP.CD,2025,84733.308648608,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/NY.GDP.PCAP.PP.CD?date=2023:2025&format=json&per_page=50,2026-12-30
+HU,Hungary,SP.POP.TOTL,2025,9513965,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+HU,Hungary,IT.NET.USER.ZS,2025,92.80462302,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+HU,Hungary,NY.GDP.PCAP.PP.CD,2025,49839.0990128828,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/NY.GDP.PCAP.PP.CD?date=2023:2025&format=json&per_page=50,2026-12-30
+BG,Bulgaria,SP.POP.TOTL,2025,6430284,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+BG,Bulgaria,IT.NET.USER.ZS,2025,79.68352221,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+BG,Bulgaria,NY.GDP.PCAP.PP.CD,2025,44675.2133920732,https://api.worldbank.org/v2/country/AT;IE;DK;HU;BG;SG/indicator/NY.GDP.PCAP.PP.CD?date=2023:2025&format=json&per_page=50,2026-12-30
+PE,Peru,SP.POP.TOTL,2025,34576665,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+PE,Peru,IT.NET.USER.ZS,2024,81.95705992,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+PE,Peru,NY.GDP.PCAP.PP.CD,2025,18816.1045522938,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+AR,Argentina,SP.POP.TOTL,2025,45851378,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+AR,Argentina,IT.NET.USER.ZS,2024,89.66715228,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+AR,Argentina,NY.GDP.PCAP.PP.CD,2025,32616.2596221245,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+LK,Sri Lanka,SP.POP.TOTL,2025,21756000,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+LK,Sri Lanka,IT.NET.USER.ZS,2024,49.9,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+LK,Sri Lanka,NY.GDP.PCAP.PP.CD,2025,17065.029863532,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+GH,Ghana,SP.POP.TOTL,2025,35064272,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+GH,Ghana,IT.NET.USER.ZS,2024,72.17569733,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+GH,Ghana,NY.GDP.PCAP.PP.CD,2025,8610.27969128852,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,SP.POP.TOTL,2025,5324700,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,IT.NET.USER.ZS,2024,93.51930237,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,NY.GDP.PCAP.PP.CD,2025,57350.3627657523,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+JP,Japan,SP.POP.TOTL,2025,123366734,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+JP,Japan,IT.NET.USER.ZS,2024,85.54153081,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+JP,Japan,NY.GDP.PCAP.PP.CD,2025,55421.8797530313,https://api.worldbank.org/v2/country/PE;AR;LK;GH;NZ;JP/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
