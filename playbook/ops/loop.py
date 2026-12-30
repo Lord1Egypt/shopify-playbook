@@ -16,8 +16,8 @@ from .guard import Action, Guard, Refused
 @dataclass
 class Ad:
     id: str
-    product: str
-    active: bool
+    product: str            # "" when the ad set carries no known product tag
+    active: bool            # may spend now or soon; anything not clearly paused counts
     daily_budget: float
     spend_today: float
     spend_yesterday: float
@@ -32,7 +32,7 @@ class Product:
     id: str
     price: float
     landed_cost: float
-    breakeven_cpa: float
+    breakeven_cpa: float    # per order that is not cancelled: `unit` prints it as breakeven_per.confirmed
     median_cpa: float       # prior from the scenario table until the store has its own
     stock: float            # float("inf") when the store does not track it (dropshipping)
     sells_per_day: float
@@ -49,10 +49,14 @@ class Snapshot:
     store_orders: int           # orders the store shows since the start
     processed_orders: int       # orders the agent has handled
     spend_month: float
-    net_result: float           # contribution so far minus ad spend and fixed costs
+    net_result: float           # contribution so far minus ad spend and recorded costs
     prepaid_orders_30d: int = 0
     disputes_30d: int = 0
     payout_days_late: int = 0
+    net_result_month: float = 0.0
+    spend_today: float | None = None        # the whole ad account, untagged ads included
+    spend_yesterday: float | None = None
+    problems: list[str] = field(default_factory=list)       # what the reader could not make sense of
 
 
 class World(Protocol):
@@ -71,53 +75,77 @@ class Report:
     asks: list[dict] = field(default_factory=list)
     refused: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    stopped: str | None = None
+    dry_run: bool = False
+
+
+MAX_TEST = 5        # break-evens: a product still undecided here is dropped
 
 
 def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = True) -> Report:
-    """prices: last approved price per product. The caller stores it after each approved change_price."""
-    rep = Report()
-    s = world.read()
-    pol, caps, trips = guard.policy, guard.policy["caps_usd"], guard.policy["trips"]
-    live = {"read_at": s.at, "ads_daily_budget_total": sum(a.daily_budget for a in s.ads if a.active),
-            "ads_spent_today": sum(a.spend_today for a in s.ads), "ads_spent_month": s.spend_month, "net_result_total": s.net_result}
+    """prices: last approved price per product. The caller stores it after each approved change_price.
 
-    def act(a: Action, do, verify):
+    Order: stop what burns money, drop losers, cut, and only then ask for more. One failing platform call never ends the run.
+    """
+    rep = Report(dry_run=dry_run)
+    try:
+        s = world.read()
+    except Exception as exc:
+        rep.trips.append(f"cannot read the platforms ({exc!r:.200}): look at the ad account by hand now")
+        rep.stopped = guard.stopped
+        return rep
+    caps, trips = guard.policy["caps_usd"], guard.policy["trips"]
+    budgets = sum(a.daily_budget for a in s.ads if a.active)
+    today = s.spend_today if s.spend_today is not None else sum(a.spend_today for a in s.ads)
+    yesterday = s.spend_yesterday if s.spend_yesterday is not None else sum(a.spend_yesterday for a in s.ads)
+    live = {"read_at": s.at, "ads_daily_budget_total": budgets, "ads_spent_today": today, "ads_spent_month": s.spend_month,
+            "net_result_total": s.net_result, "net_result_month": s.net_result_month}
+
+    def act(a: Action, do, verify) -> bool:
+        """True when it was done, or would have been in a dry run."""
         try:
             guard.execute(a, do, verify, live, dry_run)
-            rep.done.append(f"{a.kind} {a.target}: {a.reason}")
         except Refused as exc:
-            text = str(exc)
-            if "needs the owner" in text:
-                rep.asks.append({"id": a.id, "kind": a.kind, "target": a.target, "cost_usd": a.cost_usd, "reason": a.reason, "undo": a.undo})
+            if "needs the owner" in str(exc):
+                rep.asks.append({"id": a.id, "kind": a.kind, "target": a.target, "cost_usd": a.cost_usd, "params": a.params, "reason": a.reason, "undo": a.undo})
+            elif a.kind in ("pause_ad", "unpublish_product", "lower_budget"):
+                rep.trips.append(f"{a.kind} {a.target} FAILED ({exc}): do it by hand now")
             else:
-                rep.refused.append(f"{a.kind} {a.target}: {text}")
+                rep.refused.append(f"{a.kind} {a.target}: {exc}")
+            return False
+        except Exception as exc:
+            rep.trips.append(f"{a.kind} {a.target} FAILED ({exc!r:.160}): " + ("do it by hand now" if a.kind in ("pause_ad", "unpublish_product", "lower_budget") else "look at the platform before trying again"))
+            return False
+        rep.done.append(f"{a.kind} {a.target}: {a.reason}")
+        return True
 
     def pause(ad: Ad, why: str):
-        try:
-            act(Action("pause_ad", f"ad:{ad.id}", {}, 0, why, "activate_ad"), lambda: world.pause_ad(ad.id), lambda: not world.ad_state(ad.id)[0])
-        except Exception as exc:        # one ad that will not pause must not keep the others running
-            rep.trips.append(f"ad {ad.id} could NOT be paused ({exc!r:.120}): pause it by hand now")
-            if not dry_run:
-                guard.stop(f"pausing ad {ad.id} failed")
+        if not act(Action("pause_ad", f"ad:{ad.id}", {}, 0, why, "activate_ad"), lambda p: world.pause_ad(ad.id), lambda: not world.ad_state(ad.id)[0]) and not dry_run:
+            guard.stop(f"ad {ad.id} could not be paused")
         ad.active = False
 
     def hide(p: Product, why: str):
-        try:
-            act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"), lambda: world.unpublish(p.id), lambda: not world.product_active(p.id))
-        except Exception as exc:
-            rep.trips.append(f"product {p.id} could NOT be unpublished ({exc!r:.120}): do it by hand now")
+        act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"), lambda _: world.unpublish(p.id), lambda: not world.product_active(p.id))
+
+    def budget(ad: Ad, kind: str, new: float, why: str) -> bool:
+        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new}, max(round(new - ad.daily_budget, 2), 0), why, f"back to {ad.daily_budget}")
+        return act(a, lambda p: world.set_budget(ad.id, p["to"]), lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02)
 
     # 1. trouble first: a trip acts before any decision that rests on the same data
     age = (guard.clock() - s.at).total_seconds() / 3600
     if age > trips["data_age_hours"]:
         rep.trips.append(f"data is {age:.1f} hours old: no decisions today")
+        rep.stopped = guard.stopped
         return rep
     stop_all, wrong_price = [], []
-    yesterday, today = sum(a.spend_yesterday for a in s.ads), live["ads_spent_today"]
     if max(yesterday, today) > caps["ads_per_day"] * trips["spend_over_cap"]:
-        stop_all.append(f"ad spend {max(yesterday, today):.2f} USD against a cap of {caps['ads_per_day']}")
+        stop_all.append(f"ad spend {max(yesterday, today):.2f} USD in a day against a cap of {caps['ads_per_day']}")
+    if s.spend_month >= caps["ads_per_month"]:
+        stop_all.append(f"ad spend this month {s.spend_month:.2f} USD reached the cap of {caps['ads_per_month']}")
     if s.net_result <= -caps["total_loss_limit"]:
         stop_all.append(f"total loss {s.net_result:.2f} USD reached the limit")
+    if s.net_result_month <= -caps.get("month_loss_limit", float("inf")):
+        stop_all.append(f"this month's loss {s.net_result_month:.2f} USD reached the limit")
     if s.prepaid_orders_30d >= 100 and s.disputes_30d / s.prepaid_orders_30d > trips["dispute_rate"]:
         stop_all.append(f"dispute rate {s.disputes_30d / s.prepaid_orders_30d:.2%}")
     for p in s.products:
@@ -135,13 +163,14 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         for p in wrong_price:
             if p.active:
                 hide(p, "selling at a price nobody approved")
+        rep.stopped = guard.stopped
         return rep
+    rep.trips += s.problems
     if s.store_orders - s.processed_orders >= trips["orders_missing"]:
         rep.trips.append(f"{s.store_orders - s.processed_orders} orders in the store were never processed: backfill before anything else")
     if s.payout_days_late >= trips["payout_late_days"]:
         rep.trips.append(f"payout {s.payout_days_late} business days late: no budget increases until it lands")
 
-    products = {p.id: p for p in s.products}
     for p in s.products:
         cover = p.stock / p.sells_per_day if p.sells_per_day > 0 else float("inf")
         bad_refunds = p.orders_30d >= 10 and p.refunds_30d / p.orders_30d > trips["refund_rate"]
@@ -153,9 +182,10 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
             if bad_refunds:
                 hide(p, why)
 
-    # 2. ads: keep, kill, trim or ask for more
+    # 2. ads: drop, cut, then ask for more
+    products, cuts, raises = {p.id: p for p in s.products}, [], []
     for ad in s.ads:
-        if not ad.active:
+        if not ad.active or ad.product not in products:
             continue
         p = products[ad.product]
         be = p.breakeven_cpa
@@ -170,35 +200,56 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         proven = ad.orders_total >= 10
         if not proven and d["decision"] == "kill":
             pause(ad, f"{ad.orders_total} orders for {ad.spend_total:.2f} USD; chance of a winner {d['p_profitable']:.0%}")
+        elif not proven and d["decision"] != "scale" and ad.spend_total >= MAX_TEST * be:
+            pause(ad, f"still undecided after {MAX_TEST} break-evens ({ad.orders_total} orders for {ad.spend_total:.2f} USD)")
         elif proven and ad.spend_recent > 3 * be and recent_cpa > 1.3 * be:
             pause(ad, f"last 7 days cost {recent_cpa:.2f} an order, break-even is {be:.2f}")
         elif proven and recent_cpa > 0.8 * be:
-            new = round(ad.daily_budget * 0.7, 2)
-            act(Action("lower_budget", f"ad:{ad.id}", {"to": new}, 0, f"order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}", f"back to {ad.daily_budget}"),
-                lambda ad=ad, new=new: world.set_budget(ad.id, new), lambda ad=ad, new=new: abs(world.ad_state(ad.id)[1] - new) < 0.01)
-        elif d["decision"] == "scale" and recent_cpa <= 0.7 * be and s.payout_days_late < trips["payout_late_days"]:
-            new = round(ad.daily_budget * 1.3, 2)
-            act(Action("raise_budget", f"ad:{ad.id}", {"to": new}, round(new - ad.daily_budget, 2),
-                       f"{ad.orders_recent} orders in 7 days at {recent_cpa:.2f}, break-even {be:.2f}", f"back to {ad.daily_budget}"),
-                lambda ad=ad, new=new: world.set_budget(ad.id, new), lambda ad=ad, new=new: abs(world.ad_state(ad.id)[1] - new) < 0.01)
+            cuts.append((ad, round(ad.daily_budget * 0.7, 2), f"order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}"))
+        elif d["decision"] == "scale" and recent_cpa <= 0.7 * be:
+            raises.append((ad, round(ad.daily_budget * 1.3, 2), f"{ad.orders_recent} orders in 7 days at {recent_cpa:.2f}, break-even {be:.2f}"))
         else:
             rep.notes.append(f"{ad.id}: keep testing, chance of a winner {d['p_profitable']:.0%}")
+    for ad, new, why in cuts:
+        if not budget(ad, "lower_budget", new, why) and not dry_run and not guard.stopped:
+            pause(ad, "its budget could not be lowered (platform minimum or error)")
+    if rep.trips and raises:
+        rep.notes.append("no budget increases while something above is open")
+    elif not guard.stopped:
+        for ad, new, why in raises:
+            budget(ad, "raise_budget", new, why)
+    rep.stopped = guard.stopped
     return rep
 
 
-AR = {"pause_ad": "وقفت إعلان", "lower_budget": "قللت ميزانية", "raise_budget": "زوّد ميزانية", "unpublish_product": "خفيت منتج",
-      "activate_ad": "شغّل إعلان", "refund": "رجّع فلوس", "place_supplier_order": "اطلب من المورد", "change_price": "غيّر سعر"}
+WORDS = {
+    "en": {"pause_ad": "Paused ad", "lower_budget": "Lowered the budget of", "raise_budget": "Raise the budget of", "unpublish_product": "Took off sale",
+           "trouble": "Something is wrong:", "asks": "{n} decision(s) need you:", "ask": "{i}. {verb} {target}: up to {cost:.2f} USD more a day. Why: {why}. Undo: {undo}. Request {id}",
+           "done": "Done without asking:", "would": "Dry run, this is what would be done:", "stopped": "Everything is stopped until you remove the stop: {why}", "fine": "All good, nothing needs you today."},
+    "ar": {"pause_ad": "وقفت إعلان", "lower_budget": "قللت ميزانية", "raise_budget": "زوّد ميزانية", "unpublish_product": "شلت من البيع",
+           "trouble": "فيه مشكلة:", "asks": "{n} قرار مستني موافقتك:", "ask": "{i}. {verb} {target}: لحد {cost:.2f}$ زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الطلب {id}",
+           "done": "اللي اتعمل من غير ما أسألك:", "would": "تجربة من غير تنفيذ، ده اللي كان هيتعمل:", "stopped": "كل حاجة واقفة لحد ما تشيل الإيقاف: {why}", "fine": "كله ماشي، ومفيش حاجة محتاجة منك النهارده."},
+}
 
 
-def owner_text(rep: Report) -> str:
-    """The daily message to the owner, in Egyptian Arabic: trouble, then decisions, then what was done."""
+def owner_text(rep: Report, lang: str = "ar", names: dict[str, str] | None = None) -> str:
+    """The daily message: trouble, stop state, decisions, what was done. Reasons stay in English: translate them before sending.
+    names: {"ad:123": "travel mat, UAE"} so the owner reads names, not ids."""
+    w, names = WORDS.get(lang, WORDS["en"]), names or {}
+
+    def nice(x: str) -> str:
+        kind, _, rest = x.partition(" ")
+        target, _, why = rest.partition(": ")
+        return f"- {w.get(kind, kind)} {names.get(target, target)}: {why}"
     out = []
     if rep.trips:
-        out.append("فيه مشكلة ووقفت اللي لازم يقف:\n" + "\n".join(f"- {x}" for x in rep.trips))
+        out.append(w["trouble"] + "\n" + "\n".join(f"- {x}" for x in rep.trips))
+    if rep.stopped:
+        out.append(w["stopped"].format(why=rep.stopped))
     if rep.asks:
-        out.append(f"{len(rep.asks)} قرار مستني موافقتك:")
-        out += [f"{i}. {AR.get(a['kind'], a['kind'])} {a['target']}: أقصى تكلفة {a['cost_usd']:.2f}$ في اليوم. السبب: {a['reason']}. للتراجع: {a['undo']}. رقم الطلب {a['id']}"
-                for i, a in enumerate(rep.asks, 1)]
+        out.append(w["asks"].format(n=len(rep.asks)) + "\n" + "\n".join(
+            w["ask"].format(i=i, verb=w.get(a["kind"], a["kind"]), target=names.get(a["target"], a["target"]), cost=a["cost_usd"], why=a["reason"], undo=a["undo"], id=a["id"])
+            for i, a in enumerate(rep.asks, 1)))
     if rep.done:
-        out.append("اللي عملته لوحدي:\n" + "\n".join(f"- {x}" for x in rep.done))
-    return "\n\n".join(out) or "كله ماشي، ومفيش حاجة محتاجة منك النهارده."
+        out.append(w["would" if rep.dry_run else "done"] + "\n" + "\n".join(nice(x) for x in rep.done))
+    return "\n\n".join(out) or w["fine"]

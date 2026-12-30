@@ -80,6 +80,7 @@ class Shopify:
           pageInfo { hasNextPage endCursor }
           nodes { id name createdAt updatedAt cancelledAt test displayFinancialStatus displayFulfillmentStatus
             currentTotalPriceSet { shopMoney { amount currencyCode } }
+            originalTotalPriceSet { shopMoney { amount } }
             totalRefundedSet { shopMoney { amount } }
             lineItems(first: 50) { nodes { quantity variant { id product { id } } } } } } }"""
         after = None

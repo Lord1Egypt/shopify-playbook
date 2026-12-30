@@ -36,6 +36,7 @@ def c_init(a):
     today = __import__("datetime").date.today().isoformat()
     for name, text in (("intake.toml", (ROOT / "data" / "intake.example.toml").read_text(encoding="utf-8")),
                        ("log.md", f"# Log\n\nOne line per decision, test or incident: date, what, numbers, why, next.\n\n- {today}: files created.\n"),
+                       ("costs.csv", "date,usd,what\n"),
                        ("products.toml", "# One table per live product, read by `ops live`. Fields: docs/runbooks.md rb.secrets\n")):
         f = STATE / name
         if f.exists():
@@ -209,14 +210,22 @@ def _live(mode: str):
     e = os.environ
     conf = tomllib.loads((STATE / "products.toml").read_text(encoding="utf-8"))
     done = STATE / "processed.txt"
+    costs = []
+    if (STATE / "costs.csv").exists():      # date,usd,what: stock, samples, apps, wages, refused parcels
+        import csv
+        import datetime as dt
+        with open(STATE / "costs.csv", encoding="utf-8") as fh:
+            costs = [(dt.date.fromisoformat(r["date"]), float(r["usd"])) for r in csv.DictReader(fh)]
     world = LiveWorld(Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"]), Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]),
                       conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
-                      float(e.get("ACCOUNT_TO_USD", "1")), float(e.get("FIXED_COST_USD", "0")), e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"))
+                      float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"))
     if mode == "read":
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
     prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
+    if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
+        raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
     rep = loop.run(world, _guard(), prices, dry_run=mode != "write")
-    print(loop.owner_text(rep), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
+    print(loop.owner_text(rep, e.get("OWNER_LANG", "ar"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
     return 0
 
 
@@ -244,6 +253,7 @@ def c_ops(a):
         f = g.state / "requests" / f"{a.arg}.json"
         if not f.exists():
             raise SystemExit(f"no request {a.arg}")
+        g.requested(a.arg)
         print(f.read_text(encoding="utf-8"))
         if input("Type YES to approve exactly this: ") != "YES":
             raise SystemExit("not approved")
@@ -253,11 +263,22 @@ def c_ops(a):
         if not sys.stdin.isatty():
             raise SystemExit("mandate is typed by the owner at a terminal, never by an agent")
         kind, per_day, total, days = a.arg.split(",")
-        print(f"The agent may do {kind} without asking: up to {per_day} USD a day, {total} USD in total, for {days} days.")
+        print(f"The agent may do {kind} without asking for {days} days: up to {per_day} USD " + ("of extra daily budget each day" if kind in ("raise_budget", "activate_ad") else "a day")
+              + f", and {total} USD of real money in total." + (" After that the last budget keeps running until it is lowered." if kind in ("raise_budget", "activate_ad") else ""))
         if input("Type YES to sign: ") != "YES":
             raise SystemExit("not signed")
         g.mandate(kind, float(per_day), float(total), int(days))
         return print("signed")
+    if a.what == "resolve":
+        for w in g.open_writes():
+            print(f"open: {w['id']} {w['kind']} {w['target']} {w['cost_usd']} USD, started {w['at']}")
+        if a.arg:
+            ident, _, ans = a.arg.partition(",")
+            if ans not in ("happened", "not-happened"):
+                raise SystemExit("ops resolve <id>,happened  or  <id>,not-happened  after looking at the platform")
+            g.resolve(ident, ans == "happened", "checked on the platform")
+            print("resolved")
+        return 0
     if a.what == "log":
         for e in g.entries()[-a.days:]:
             print(json.dumps({k: v for k, v in e.items() if k not in ("prev", "hash")}, ensure_ascii=False))
@@ -334,8 +355,8 @@ def main(argv=None) -> int:
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
     add("study", c_study, "re-run a study into results/").add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
     add("coverage", c_coverage, "rebuild docs/coverage.md")
-    q = add("ops", c_ops, "rehearse on fake data; owner's stop, requests, approve, mandate, log")
-    q.add_argument("what", choices=["rehearse", "live", "stop", "requests", "approve", "mandate", "log"])
+    q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
+    q.add_argument("what", choices=["rehearse", "live", "stop", "requests", "approve", "mandate", "resolve", "log"])
     q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, or kind,per_day,total,days")
     q.add_argument("--days", type=int, default=21)
     q.add_argument("--seed", type=int, default=1)

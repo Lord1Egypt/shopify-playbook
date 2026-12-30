@@ -12,7 +12,7 @@ from .loop import Ad, Product, Snapshot
 class FakeWorld:
     """incidents: {day: "runaway" | "wrong_price" | "stockout" | "refunds" | "lost_webhook" | "stale"}"""
 
-    def __init__(self, seed: int = 1, products: int = 4, breakeven: float = 14.0, median_cpa: float = 20.0, budget: float = 4.0,
+    def __init__(self, seed: int = 1, products: int = 4, breakeven: float = 14.0, median_cpa: float = 20.0, budget: float = 2.7,
                  incidents: dict[int, str] | None = None, start: dt.datetime | None = None):
         self.rng = random.Random(seed)
         self.incidents = incidents or {}
@@ -24,7 +24,7 @@ class FakeWorld:
         self.ads = {f"a{i}": Ad(f"a{i}", f"p{i}", True, budget, 0, 0, 0, 0, 0, 0) for i in range(products)}
         self.hist: dict[str, list[tuple[float, int]]] = {a: [] for a in self.ads}
         self.orders = self.processed = 0
-        self.spend = 0.0
+        self.spend = self.month_spend = self.month_made = 0.0
 
     def clock(self) -> dt.datetime:
         return self.t
@@ -42,7 +42,10 @@ class FakeWorld:
     def advance(self) -> None:
         """One selling day passes."""
         self.day += 1
+        month = self.t.month
         self.t += dt.timedelta(days=1)
+        if self.t.month != month:
+            self.month_spend = self.month_made = 0.0
         self.stale = False
         what = self.incidents.get(self.day)
         for a in self.ads.values():
@@ -56,6 +59,8 @@ class FakeWorld:
             self.orders += got
             self.processed += 0 if what == "lost_webhook" else got
             self.spend += spent
+            self.month_spend += spent
+            self.month_made += got * p.breakeven_cpa
             self.hist[a.id].append((spent, got))
             a.spend_yesterday, a.spend_today = spent, 0.0
             a.spend_total += spent
@@ -79,7 +84,8 @@ class FakeWorld:
     def read(self) -> Snapshot:
         made = sum(a.orders_total * self.products[a.product].breakeven_cpa for a in self.ads.values())
         return Snapshot(self.t - dt.timedelta(hours=30 if self.stale else 0), [Ad(**vars(a)) for a in self.ads.values()],
-                        [Product(**vars(p)) for p in self.products.values()], self.orders, self.processed, self.spend, made - self.spend)
+                        [Product(**vars(p)) for p in self.products.values()], self.orders, self.processed, self.month_spend, made - self.spend,
+                        net_result_month=self.month_made - self.month_spend)
 
     def pause_ad(self, ad_id):
         self.ads[ad_id].active = False
@@ -104,9 +110,11 @@ def rehearse(days: int = 21, seed: int = 1, incidents: dict[int, str] | None = N
 
     from .guard import Guard
     from .loop import owner_text, run
-    w = FakeWorld(seed, incidents=incidents)
     with tempfile.TemporaryDirectory() as tmp:
-        g = Guard(Path(state or tmp), key=b"rehearsal", policy=policy, clock=w.clock)
+        g = Guard(Path(state or tmp), key=b"rehearsal", policy=policy)
+        cap = g.policy["caps_usd"]["ads_per_day"]
+        w = FakeWorld(seed, incidents=incidents, budget=round(cap / g.policy["platform"]["overspend_factor"] / 4 * 0.95, 2))     # four ads under the owner's own cap
+        g.clock = w.clock
         prices = {p: x.price for p, x in w.products.items()}
         log = []
         for _ in range(days):

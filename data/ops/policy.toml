@@ -8,12 +8,15 @@ ads_per_month = 300
 per_action = 100            # most one approved action may cost
 supplier_per_day = 100
 refund_auto = 0             # refunds up to this amount without asking; 0 = every refund is asked
-total_loss_limit = 300      # spend minus contribution since the start; reaching it stops everything
+refund_auto_per_day = 0     # all refunds without asking, together
+month_loss_limit = 300      # result of this calendar month, costs in state/costs.csv included; no new spending after it
+total_loss_limit = 300      # result since the start, costs included; reaching it stops everything
 
 [platform]
-overspend_factor = 1.25     # Meta may spend 25% over a daily budget: F:meta.budget.daily.overspend
+overspend_factor = 1.75     # Meta's developer page says 25% over a daily budget (F:meta.budget.daily.overspend); its advertiser help is
+                            # remembered as up to 75% on one day (know-how, page not readable from here): the safer number stands until read
 budget_changes_per_hour = 4 # per ad set: F:meta.api.budget_changes_hour
-approval_hours = 24         # an approval request expires after this
+approval_hours = 24         # an approval expires after this
 
 # level: auto = the agent does it and logs it; approve = needs a signed owner approval or an unexpired mandate; never = refused
 [actions]

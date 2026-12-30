@@ -11,6 +11,7 @@ import fcntl
 import hashlib
 import hmac
 import json
+import math
 import os
 import tomllib
 from contextlib import contextmanager
@@ -20,11 +21,18 @@ from pathlib import Path
 from .. import ROOT
 
 SPENDING = {"activate_ad", "raise_budget", "place_supplier_order", "refund", "start_subscription"}
-SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}
+SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}      # these never wait for the log, a lock or a signature
+BUDGET = {"activate_ad", "raise_budget", "lower_budget"}        # params must hold "from" and "to", in USD a day
+ONCE = {"place_supplier_order", "refund"}                       # params must hold "order"; one write per order, ever
+EXPOSED = {"start"}                 # logged before the write: from then on the money counts as spent, whatever happens next
 
 
 def now() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
+
+
+def when(e: dict) -> dt.datetime:
+    return dt.datetime.fromisoformat(e["at"]).astimezone(dt.timezone.utc)
 
 
 @dataclass(frozen=True)
@@ -58,9 +66,9 @@ class Guard:
     # --- audit log: append-only, each line carries the hash of the one before it
 
     @contextmanager
-    def lock(self):
-        """One executor at a time, so two agents cannot both pass the cap check."""
-        with open(self.state / ".lock", "w") as fh:
+    def lock(self, name: str = ".lock"):
+        """.lock: one executor at a time, so two agents cannot both pass the cap check. .ledger.lock: one writer of the log."""
+        with open(self.state / name, "w") as fh:
             fcntl.flock(fh, fcntl.LOCK_EX)
             yield
 
@@ -68,8 +76,14 @@ class Guard:
         if not self.ledger.exists():
             return []
         out, prev = [], "0" * 64
-        for n, line in enumerate(self.ledger.read_text(encoding="utf-8").splitlines(), 1):
-            e = json.loads(line)
+        text = self.ledger.read_text(encoding="utf-8")
+        lines = text.split("\n")
+        lines.pop()         # empty, or a line cut off by a crash: it was never acknowledged, log() moves it aside
+        for n, line in enumerate(lines, 1):
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                raise Refused(f"audit log unreadable at line {n}: stop and compare with the platform") from None
             body = {k: v for k, v in e.items() if k != "hash"}
             if e["prev"] != prev or e["hash"] != self._hash(body):
                 raise Refused(f"audit log broken at line {n}: stop and compare with the platform")
@@ -82,14 +96,36 @@ class Guard:
         return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
     def log(self, event: str, **data) -> dict:
-        es = self.entries()
-        body = {"at": self.clock().isoformat(), "event": event, "prev": es[-1]["hash"] if es else "0" * 64, **data}
-        body["hash"] = self._hash(body)
-        with open(self.ledger, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(body, ensure_ascii=False) + "\n")
-            fh.flush()
-            os.fsync(fh.fileno())
+        with self.lock(".ledger.lock"):
+            if self.ledger.exists():
+                raw = self.ledger.read_bytes()
+                if raw and not raw.endswith(b"\n"):
+                    cut = raw.rfind(b"\n") + 1
+                    with open(self.state / "ledger.torn", "ab") as fh:
+                        fh.write(raw[cut:] + b"\n")
+                    with open(self.ledger, "r+b") as fh:
+                        fh.truncate(cut)
+            es = self.entries()
+            body = {"at": self.clock().astimezone(dt.timezone.utc).isoformat(), "event": event, "prev": es[-1]["hash"] if es else "0" * 64, **data}
+            body["hash"] = self._hash(body)
+            with open(self.ledger, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(body, ensure_ascii=False) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
         return body
+
+    def _log_safe(self, event: str, **data) -> dict:
+        """For the safe side: a broken log must never keep an ad running."""
+        try:
+            return self.log(event, **data)
+        except Exception as exc:
+            body = {"at": self.clock().isoformat(), "event": event, "log_error": repr(exc)[:200], **data}
+            try:
+                with open(self.state / "fallback.jsonl", "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(body, ensure_ascii=False, default=str) + "\n")
+            except OSError:
+                pass
+            return body
 
     # --- stop switch
 
@@ -101,7 +137,7 @@ class Guard:
     def stop(self, why: str) -> None:
         if not self.stopped:
             (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}", encoding="utf-8")
-            self.log("stop", why=why)
+            self._log_safe("stop", why=why)
 
     # --- owner approvals
 
@@ -122,16 +158,30 @@ class Guard:
             self.log("request", id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd)
         return a.id
 
+    def requested(self, action_id: str) -> Action:
+        """The request as written, only if its content still matches its id: what the owner reads is what will run."""
+        path = self._box("requests") / f"{action_id}.json"
+        if not path.exists():
+            raise Refused(f"no request {action_id}")
+        d = json.loads(path.read_text(encoding="utf-8"))
+        d.pop("asked", None)
+        a = Action(**d)
+        if a.id != action_id:
+            raise Refused(f"request {action_id} was changed after it was written: refuse it")
+        return a
+
     def approve(self, action_id: str) -> None:
         """Run by the owner, on the owner's device or account, with the owner's key."""
-        if not (self._box("requests") / f"{action_id}.json").exists():
-            raise Refused(f"no request {action_id}")
+        self.requested(action_id)
         body = {"id": action_id, "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
         (self._box("approvals") / f"{action_id}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
         self.log("approve", id=action_id, until=body["until"])
 
     def mandate(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> None:
+        """The owner signs once. For ads, every raise is charged as extra a day x days left, so total_usd is real money."""
         m = self.policy["mandate"]
+        if not all(math.isfinite(x) and x > 0 for x in (per_day_usd, total_usd)):
+            raise Refused("a mandate needs positive amounts")
         if kind not in m["allowed"]:
             raise Refused(f"{kind} cannot be covered by a mandate")
         if not 0 < days <= m["max_days"]:
@@ -156,14 +206,61 @@ class Guard:
             return "approval"
         m = self._valid(self._box("mandates") / f"{a.kind}.json")
         if m:
-            used = [e for e in self.entries() if e["event"] == "done" and e.get("by") == "mandate" and e["kind"] == a.kind and e["at"] >= m["from"]]
-            today = self.clock().date().isoformat()
-            if (sum(e["cost_usd"] for e in used if e["at"][:10] == today) + a.cost_usd <= m["per_day_usd"]
-                    and sum(e["cost_usd"] for e in used) + a.cost_usd <= m["total_usd"]):
+            start, until = dt.datetime.fromisoformat(m["from"]), dt.datetime.fromisoformat(m["until"])
+            used = [e for e in self._exposed() if e.get("by") == "mandate" and e["kind"] == a.kind and when(e) >= start]
+
+            def full(cost: float, at: dt.datetime) -> float:
+                return cost * max(1, math.ceil((until - at).total_seconds() / 86400)) if a.kind in BUDGET else cost
+            if (sum(e["cost_usd"] for e in used if when(e).date() == self._today()) + a.cost_usd <= m["per_day_usd"]
+                    and sum(full(e["cost_usd"], when(e)) for e in used) + full(a.cost_usd, self.clock()) <= m["total_usd"]):
                 return "mandate"
         return None
 
+    # --- what already happened
+
+    def _today(self) -> dt.date:
+        return self.clock().astimezone(dt.timezone.utc).date()
+
+    def _exposed(self) -> list[dict]:
+        """Every write that was started, minus those a person or a read-back proved not to have happened."""
+        es = self.entries()
+        undone = {e["start"] for e in es if e["event"] == "resolved" and not e["happened"]}
+        return [e for e in es if e["event"] in EXPOSED and e["hash"] not in undone]
+
+    def open_writes(self) -> list[dict]:
+        """Started, but nobody knows whether they happened. Each blocks its own repeat until resolve()."""
+        es = self.entries()
+        closed = {e.get("start") for e in es if e["event"] in ("done", "resolved")}
+        return [e for e in es if e["event"] == "start" and e["hash"] not in closed]
+
+    def resolve(self, action_id: str, happened: bool, how: str) -> None:
+        """After looking at the platform: did the unknown write happen?"""
+        hit = [e for e in self.open_writes() if e["id"] == action_id]
+        if not hit:
+            raise Refused(f"no open write {action_id}")
+        for e in hit:
+            self.log("resolved", id=action_id, start=e["hash"], happened=happened, how=how)
+
     # --- the gate
+
+    def _shape(self, a: Action) -> None:
+        """The stated cost must follow from the parameters."""
+        if not math.isfinite(a.cost_usd) or a.cost_usd < 0:
+            raise Refused("the cost must be a real, non-negative number")
+        if a.kind in BUDGET:
+            try:
+                old, new = float(a.params["from"]), float(a.params["to"])
+            except (KeyError, TypeError, ValueError):
+                raise Refused(f"{a.kind} needs params from and to, USD a day") from None
+            if not (math.isfinite(old) and math.isfinite(new) and old >= 0 and new >= 0):
+                raise Refused("budgets must be real, non-negative numbers")
+            if a.kind == "lower_budget":
+                if new >= old:
+                    raise Refused("lower_budget may only lower")
+            elif abs((new if a.kind == "activate_ad" else new - old) - a.cost_usd) > 0.011:
+                raise Refused(f"stated cost {a.cost_usd:.2f} does not match the budget change {old} -> {new}")
+        if a.kind in ONCE and not a.params.get("order"):
+            raise Refused(f"{a.kind} needs params order: the id that makes it unique")
 
     def check(self, a: Action, live: dict | None = None) -> str:
         """Returns how the action is allowed ("auto", "approval", "mandate") or raises Refused.
@@ -176,10 +273,17 @@ class Guard:
             raise Refused(f"unknown action {a.kind}: add it to data/ops/policy.toml first")
         if level == "never":
             raise Refused(f"{a.kind} is never done by the agent; hand it to the owner")
-        if self.stopped and a.kind not in SAFE_WHEN_STOPPED:
+        self._shape(a)
+        if a.kind in SAFE_WHEN_STOPPED and level == "auto":
+            return "auto"           # before anything that could fail: stopping losses needs no log and no permission
+        if self.stopped:
             raise Refused(f"stop switch is on: {self.stopped}")
-        if any(e["event"] == "done" and e["id"] == a.id and e["at"][:10] == self.clock().date().isoformat() for e in self.entries()) \
-                and a.kind not in SAFE_WHEN_STOPPED:
+        exposed = self._exposed()
+        if any(e["id"] == a.id for e in self.open_writes()):
+            raise Refused(f"{a.id} was started before and nobody knows if it happened: read the platform, then `ops resolve`")
+        if a.kind in ONCE and any(e["kind"] == a.kind and str(e.get("once")) == str(a.params["order"]) for e in exposed):
+            raise Refused(f"{a.kind} for {a.params['order']} already ran")
+        if any(e["id"] == a.id and when(e).date() == self._today() for e in exposed):
             raise Refused("the same action already ran today")
         caps = self.policy["caps_usd"]
         if a.kind in SPENDING:
@@ -189,31 +293,36 @@ class Guard:
                 raise Refused(f"{a.cost_usd:.2f} USD is over the per-action cap of {caps['per_action']}")
             if live is None:
                 raise Refused("spending needs live numbers from the platforms")
+            if not all(math.isfinite(live[k]) for k in ("ads_daily_budget_total", "ads_spent_today", "ads_spent_month", "net_result_total")):
+                raise Refused("live numbers are not complete")
             age = (self.clock() - live["read_at"]).total_seconds() / 3600
-            if age > 1:
+            if not -0.1 <= age <= 1:
                 raise Refused(f"live numbers are {age:.1f} hours old")
+            if live.get("net_result_month", 0) <= -caps.get("month_loss_limit", math.inf):
+                raise Refused("this month's loss limit is reached: no new spending until next month")
             if live["net_result_total"] <= -caps["total_loss_limit"]:
                 raise Refused("total loss limit reached: close down, do not spend")
         if a.kind in ("activate_ad", "raise_budget"):
-            since = live["read_at"].isoformat()     # raises made after the numbers were read are not in them yet
-            fresh = sum(e["cost_usd"] for e in self.entries() if e["event"] == "done" and e["kind"] in ("activate_ad", "raise_budget") and e["at"] >= since)
+            # raises made after the numbers were read are not in them yet
+            fresh = sum(e["cost_usd"] for e in exposed if e["kind"] in ("activate_ad", "raise_budget") and when(e) >= live["read_at"])
             worst = (live["ads_daily_budget_total"] + fresh + a.cost_usd) * self.policy["platform"]["overspend_factor"]
             if worst > caps["ads_per_day"]:
                 raise Refused(f"daily budgets could spend {worst:.2f} USD with platform overspend, cap is {caps['ads_per_day']}")
             if live["ads_spent_month"] + a.cost_usd > caps["ads_per_month"]:
                 raise Refused("monthly ad cap reached")
             if a.kind == "raise_budget":
-                hour = (self.clock() - dt.timedelta(hours=1)).isoformat()
-                n = sum(e["event"] == "done" and e["target"] == a.target and e["kind"] in ("raise_budget", "lower_budget") and e["at"] > hour for e in self.entries())
+                hour = self.clock() - dt.timedelta(hours=1)
+                n = sum(e["target"] == a.target and e["kind"] in ("raise_budget", "lower_budget") and when(e) > hour for e in exposed)
                 if n >= self.policy["platform"]["budget_changes_per_hour"]:
                     raise Refused("too many budget changes on this ad set in the last hour")
         if a.kind == "place_supplier_order":
-            today = self.clock().date().isoformat()
-            done = sum(e["cost_usd"] for e in self.entries() if e["event"] == "done" and e["kind"] == a.kind and e["at"][:10] == today)
+            done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and when(e).date() == self._today())
             if done + a.cost_usd > caps["supplier_per_day"]:
                 raise Refused("daily supplier cap reached")
         if a.kind == "refund" and a.cost_usd <= caps["refund_auto"]:
-            return "auto"
+            done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and e.get("by") == "auto" and when(e).date() == self._today())
+            if done + a.cost_usd <= caps.get("refund_auto_per_day", 5 * caps["refund_auto"]):
+                return "auto"
         if level == "approve":
             by = self._approved(a)
             if not by:
@@ -222,23 +331,28 @@ class Guard:
         return "auto"
 
     def execute(self, a: Action, do, verify=None, live: dict | None = None, dry_run: bool = True) -> dict:
-        """do() performs the write; verify() reads the target back and returns True when it holds."""
+        """do(params) performs the write with the checked parameters; verify() reads the target back and returns True when it holds."""
+        if a.kind in SAFE_WHEN_STOPPED:
+            return self._execute(a, do, verify, live, dry_run, self._log_safe)      # no lock: another run may hold it
         with self.lock():
-            by = self.check(a, live)
-            base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo)
-            if dry_run:
-                return self.log("dry_run", **base)
-            self.log("start", **base)       # written first: a crash after the write still leaves a trace
-            try:
-                result = do()
-            except Exception as exc:
-                self.log("unknown", **base, error=repr(exc)[:300])      # it may have happened: read back, never repeat blindly
-                raise
-            if verify is not None and not verify():
-                self.log("unverified", **base)
-                self.stop(f"{a.kind} on {a.target} did not read back as written")
-                raise Refused("write did not read back as expected; everything is stopped")
-            if by == "approval":        # one approval, one write
-                (self._box("approvals") / f"{a.id}.json").unlink(missing_ok=True)
-                (self._box("requests") / f"{a.id}.json").unlink(missing_ok=True)
-            return self.log("done", **base, result=str(result)[:200])
+            return self._execute(a, do, verify, live, dry_run, self.log)
+
+    def _execute(self, a: Action, do, verify, live, dry_run, log) -> dict:
+        by = self.check(a, live)
+        base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"))
+        if dry_run:
+            return log("dry_run", **base)
+        started = log("start", **base).get("hash")      # written first: a crash after the write still leaves a trace, and counts as spent
+        if by == "approval":        # one approval, one attempt
+            (self._box("approvals") / f"{a.id}.json").unlink(missing_ok=True)
+            (self._box("requests") / f"{a.id}.json").unlink(missing_ok=True)
+        try:
+            result = do(dict(a.params))
+        except Exception as exc:
+            log("unknown", **base, start=started, error=repr(exc)[:300])      # it may have happened: read back, never repeat blindly
+            raise
+        if verify is not None and not verify():
+            log("unverified", **base, start=started)
+            self.stop(f"{a.kind} on {a.target} did not read back as written")
+            raise Refused("write did not read back as expected; everything is stopped")
+        return log("done", **base, start=started, result=str(result)[:200])
