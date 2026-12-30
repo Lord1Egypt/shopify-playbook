@@ -104,7 +104,7 @@ payout_mena = "Polar: Egypt, Tunisia, Algeria, Jordan, Saudi Arabia, UAE, Kuwait
 automates = "Checkout, tax, delivery, licence keys, refunds by rule"
 needs_person = "Identity check, product, updates, answers to buyers. Neither shop brings buyers by itself: traffic is the work"
 first_step = "Turn one finished client job into a file with a read-me, price it above 15 USD (a dispute costs 15 [F:polar.dispute.fee]), publish a free smaller version where the users already look"
-stop_rule = "300 real visits with no sale: change the offer once; 600 with under 3 sales: stop"
+stop_rule = "199 visits to one file with no sale: replace it. 597 visits over all and fewer than 2 sales: another offer (`visit_rule` in playbook/listings.py)"
 facts = ["polar.fee.free", "polar.payout.countries", "polar.payout.why_wider", "polar.dispute.fee", "gumroad.direct_fee", "gumroad.discover_fee", "gumroad.payout.countries", "gumroad.payout.min", "lemonsqueezy.closing.date", "lemonsqueezy.signups.closed"]
 
 [[path]]
@@ -143,7 +143,7 @@ payout_mena = "Egypt through Payoneer [F:etsy.payments.country.eg]; others in et
 automates = "Products by Printify API [F:printify.api.products], 600 requests a minute [F:printify.api.rate.minute]; own-shop Etsy app approved in minutes [F:etsy.api.seller-app.approval] [F:etsy.api.seller-app.scope]; bulk listing tools are allowed [F:etsy.bulk_tools.allowed]"
 needs_person = "Creative input to every design: fully automated listings are banned [F:etsy.ai.full_automation_ban]. A real unedited photo per listing, AI disclosure [F:etsy.ai.art.allowed], production partner named, customer answers"
 first_step = "10 designs in one theme, one ordered sample photographed for each listing, then upload by script"
-stop_rule = "600 listing visits with under 2 orders, or any policy removal: stop uploading. AI-written patterns and plans are banned outright [F:etsy.ai.instructions_ban]; active checks from early 2027 [F:etsy.ai.enforcement]"
+stop_rule = "597 listing visits with fewer than 2 orders, or any policy removal: stop uploading. AI-written patterns and plans are banned outright [F:etsy.ai.instructions_ban]; active checks from early 2027 [F:etsy.ai.enforcement]"
 facts = ["etsy.listing.fee", "etsy.transaction.fee", "etsy.setup.fee", "etsy.payments.country.eg", "etsy.payments.country.payoneer_list", "etsy.api.seller-app.approval", "etsy.api.seller-app.scope", "etsy.bulk_tools.allowed", "etsy.ai.full_automation_ban", "etsy.ai.instructions_ban", "etsy.ai.art.allowed", "etsy.ai.enforcement", "printify.free.monthly", "printify.api.products", "printify.api.rate.minute", "printify.api.no_bypass"]
 
 [[path]]

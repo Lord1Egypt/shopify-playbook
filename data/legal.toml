@@ -345,6 +345,35 @@ fine = "up to 53,088 USD per violation"
 facts = ["us.ftc.shipping_rule.default_days", "us.ftc.shipping_rule.delay_consent", "us.ftc.shipping_rule.refund", "us.ftc.shipping_rule.refund_days", "us.ftc.shipping_rule.dropshipper_liable", "us.ftc.shipping_rule.penalty"]
 
 [[legal.US]]
+duty = "Import: no duty-free parcel from any country, and the relief ends by law on 2027-07-01. Every shipment needs an entry, a broker or carrier who files it, and duty: Chinese goods pay 20 to 37.5% on top of the base rate, many other countries 10 or 12.5%. Settle in writing who is the importer of record [K]"
+who = "all who bring goods in, single parcels to buyers included"
+when = "before_order"
+fine = "not sourced"
+facts = ["us.deminimis.status", "us.deminimis.repeal_date", "us.deminimis.entry_type", "us.tariff.china.stack_example_list4a", "us.tariff.china.stack_example_list3", "us.tariff.s301_forced_labor.scope", "us.tariff.s301_forced_labor.rate_nonadopters"]
+
+[[legal.US]]
+duty = "Children's goods to 12 years: children's product certificate from the US maker or importer, based on a test by an accepted laboratory, filed electronically at import. The supplier's own certificate does not replace it. Button or coin cells: secured compartment, warnings and a certificate"
+who = "makers and importers; a dealer asks for a copy before buying"
+goods = ["toys", "button_cell"]
+when = "before_order"
+fine = "not sourced"
+facts = ["us.toys.cpc.issuer", "us.toys.cpc.age", "us.cpsc.efiling.who", "us.cpsc.efiling.status", "us.cpsc.mail.importer", "us.button_cell.compartment"]
+
+[[legal.US]]
+duty = "Goods with a gate: electronics that emit radio frequency have FCC authorization, lithium batteries a UN 38.3 test summary, cosmetics a registered factory and an FDA listing by the name on the label, food and supplements a registered facility and prior notice of each shipment, some medical devices a premarket paper"
+who = "maker, importer or the name on the label; dealers ask for the number"
+goods = ["electrics", "radio", "battery", "cosmetics", "food", "supplement", "medical"]
+when = "before_order"
+fine = "not sourced"
+facts = ["us.fcc.authorization", "us.battery.test_summary", "us.cosmetics.facility_registration", "us.cosmetics.product_listing", "us.food.facility_registration", "us.food.prior_notice", "us.medical.registration", "us.medical.premarket"]
+
+[[legal.US]]
+duty = "GAP, not read yet: state warnings on goods (California Proposition 65 first), fibre, care and origin labels on clothing, product liability insurance. No fact in this repo. Ask the maker for a written answer on Proposition 65, and an insurance broker for a price, before the first lot [K]"
+who = "all who sell goods"
+when = "before_order"
+facts = []
+
+[[legal.US]]
 duty = "Reviews: none fake or bought, no reward tied to a positive rating, negatives not hidden; disclose gifted products"
 who = "all"
 when = "before_site"
