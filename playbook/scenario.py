@@ -79,14 +79,15 @@ def one_name(override: dict | None) -> dict:
 
 def build(market: str, model: str, override: dict | None = None, t: dict | None = None) -> Case:
     """override: {"market.cpm": 9, "model.goods": 5, "common.entrant": 1.0, "channel": "meta", "channel.cpa_ref": 30}
-    Two that are in no table: common.ad_markup = what a reseller or card adds to ad money; common.cost_vat = VAT rate a seller who is not registered
+    Three that are in no table: model.repeat_orders_90d = orders a new buyer places again within 90 days without an ad, 0 unless given: the unit is then
+    one NEW BUYER, later orders included (money of day 90 counted on day 1); common.ad_markup = what a reseller or card adds to ad money; common.cost_vat = VAT rate a seller who is not registered
     pays on costs that the tables hold before VAT and never gets back (use it with market.vat = 0)."""
     t = t or tables()
     if market not in t["markets"]:
         raise NotApplicable(f"no parameters for market {market}")
     if market not in t["models"][model]["markets"]:
         raise NotApplicable(f"{model} is not offered in {market}")
-    m, b = dict(t["markets"][market]), dict(t["models"][model])
+    m, b = dict(t["markets"][market]), {"repeat_orders_90d": 0.0, **t["models"][model]}
     ov = one_name(override)
     ch_name = ov.pop("channel", b["channel"])
     if ch_name == "common" or ch_name not in t["channels"]:
@@ -102,6 +103,8 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
             raise KeyError(f"override {key}: no such parameter")
         target[scope][name] = val
 
+    if not 0 <= (repeat := b["repeat_orders_90d"]) <= 3:
+        raise ValueError(f"model.repeat_orders_90d = {repeat}: orders a buyer adds in 90 days, 0 to 3. 30 of 100 buyers coming back once = 0.3")
     price = b["base_price"] * m["price_level"]
     net = price / (1 + m["vat"])
     goods = b["goods"] if b["goods_mode"] == "abs" else b["goods_share"] * net
@@ -160,11 +163,14 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     transit = m["china_days"] if b["supply"] == "china" else 3
     payout = m["mkt_payout"] if listed else m["payout_days"] + (transit if cod > 0.5 else 0)
     landed = goods + inbound + goods * duty_pct + duty_fixed
-    return Case(market, model, o, unit(o), cpa, common["sigma"], common["operator_share"], b["fixed_month"],
+    u = unit(o)
+    if repeat:
+        u = Unit(**{k: v * (1 + repeat) for k, v in vars(u).items()})
+    return Case(market, model, o, u, cpa, common["sigma"], common["operator_share"], b["fixed_month"],
                 b["test_cost"], round(payout), b["stock"], int(b.get("moq", 0)), int(b.get("lead_days", 0)),
                 int(b.get("test_moq", 0)), b.get("test_markup", 1.0), landed,
                 common["scale_beta"], scale_ref, common["fatigue_days"] * b.get("life_mult", 1.0), common["overhead_share"],
-                common["gmv_cap_us"] * size ** 2 * m["price_level"], b.get("organic_share", 0.0),
+                common["gmv_cap_us"] * size ** 2 * m["price_level"] / (1 + repeat), b.get("organic_share", 0.0),
                 local * ch["click_ref"] * on_top if ch_name == "google_shopping" else 0.0)
 
 
