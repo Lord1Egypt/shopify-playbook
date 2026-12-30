@@ -104,7 +104,8 @@ Fewer than three after 30 ideas: report that, change category or market, and don
 | Cosmetics | Factory registered, product listed [F:us.cosmetics.facility_registration] [F:us.cosmetics.product_listing] | UK responsible person, safety assessment, notification [F:uk.cosmetics.responsible_person] [F:uk.cosmetics.safety_assessment] [F:uk.cosmetics.scpn] | EU responsible person, safety report, notification [F:eu.cosmetics.responsible_person] [F:eu.cosmetics.safety_report] [F:eu.cosmetics.cpnp] |
 | Food, supplements | Facility registration, prior notice [F:us.food.facility_registration] [F:us.food.prior_notice] | Register 28 days before trading [F:uk.food.registration_days] | Seller is liable [F:eu.food.supplement_seller_duty]; national notices not read |
 | Medical, or a medical claim | Registration; 510(k) by class [F:us.medical.registration] [F:us.medical.premarket] | MHRA, UK responsible person [F:uk.medical.mhra] [F:uk.medical.responsible_person] | Authorised representative, EUDAMED [F:eu.medical.authorised_rep] [F:eu.medical.eudamed] |
-| Touches food | No rule here | No rule here | China polyamide or melamine: declaration and lab report per consignment [F:eu.foodcontact.china_declaration] |
+| Touches food | No rule here | No rule here | Maker's declaration for the item, finish included [K]; polyamide or melamine from China: declaration and lab report per consignment [F:eu.foodcontact.china_declaration] |
+| Wood | No rule here | No rule here | Deforestation rule: importer files species, country and plot; start dates for small firms not read here [K]. French and German rules on wood that touches food: a gap |
 
 | Class | Gulf | Egypt | Turkey |
 |---|---|---|---|

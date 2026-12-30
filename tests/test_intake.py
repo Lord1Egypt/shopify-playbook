@@ -62,12 +62,12 @@ class Money(unittest.TestCase):
         self.assertAlmostEqual(choose.first_test(meta, 1e9)["ads_per_product_usd"], 3 * meta.unit.contribution, places=2)
 
     def test_under_the_vat_limit_the_vat_on_costs_stays(self):
-        """Romania, own stock: 13.45 with every cost before VAT, 12.08 with 21% on courier, cash fee and way back."""
-        o = scenario.build("RO", "cod_stock", {"market.vat": 0.0, "common.cost_vat": 0.21})
+        """Romania, own stock, cash fee held at 1.69: 13.45 with every cost before VAT, 12.08 with 21% on courier, cash fee and way back."""
+        o = scenario.build("RO", "cod_stock", {"market.vat": 0.0, "common.cost_vat": 0.21, "market.cod_fee": 1.69})
         self.assertAlmostEqual(o.unit.contribution, 12.08, places=2)
         self.assertAlmostEqual(o.order.delivery, 27.83 * 0.1993 * 1.21, places=2)
-        cash = lambda **k: next((x for x in pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, **k)["options"] if x["model"] == "cod_dropship"), None)       # noqa: E731
-        self.assertEqual(cash(overrides={"common.ad_markup": 0.0})["first_test"]["breakeven_cpa"], 6.27)
+        cash = lambda **k: next((x for x in pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, overrides={"market.cod_fee": 1.69, **k})["options"] if x["model"] == "cod_dropship"), None)       # noqa: E731
+        self.assertEqual(cash(**{"common.ad_markup": 0.0})["first_test"]["breakeven_cpa"], 6.27)
         self.assertIsNone(cash())       # with 21% VAT on the ads, which the owner owes and never gets back, the test closes
         parcel, plain = (scenario.build("DE", "china_dropship", {"market.vat": 0.0, "common.cost_vat": x}) for x in (0.19, 0.0))
         self.assertAlmostEqual(parcel.unit_landed, 1.19 * plain.unit_landed, places=6)
@@ -88,7 +88,7 @@ class Channel(unittest.TestCase):
 
     def test_an_owner_is_told_of_the_cheaper_channel(self):
         r = pick("RO", 3000, markets=["RO"])
-        self.assertTrue(any("cod_stock in RO" in n and "on Google Shopping 17.06 (26%)" in n for n in r["notes"]))
+        self.assertTrue(any("cod_stock in RO" in n and "on Google Shopping 17.06 (28%)" in n for n in r["notes"]))
         r = pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, overrides={"cod_dropship": {"channel": "google_shopping"}})
         self.assertEqual(next(o for o in r["options"] if o["model"] == "cod_dropship")["ad_channel"], "google_shopping")
 
