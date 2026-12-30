@@ -20,7 +20,8 @@ from playbook.ops.guard import Action, Guard, Refused
 EXAMPLE = (ROOT / "data" / "launch.example.toml").read_text(encoding="utf-8")
 
 
-REAL = {"page_id": '"100000000000777"', "pixel_id": '"200000000000888"', "advertiser": '"Mats Ltd"', "store_url": '"https://mats.example.net/products/felt-mat"'}
+REAL = {"page_id": '"100000000000777"', "pixel_id": '"200000000000888"', "advertiser": '"Mats Ltd"', "store_url": '"https://mats.example.net/products/felt-mat"',
+        "manufacturer_name": '"Felt & Sons Ltd."', "manufacturer_email": '"safety@felt.test"'}
 
 
 def filled(**change) -> str:
@@ -29,6 +30,10 @@ def filled(**change) -> str:
     for a, b in {**REAL, **change}.items():
         text = re.sub(rf"(?m)^{a} = .*$", lambda _: f"{a} = {b}", text)
     return text
+
+
+def png(w: int, h: int) -> bytes:
+    return b"\x89PNG\r\n\x1a\n" + (13).to_bytes(4, "big") + b"IHDR" + w.to_bytes(4, "big") + h.to_bytes(4, "big") + b"\x08\x02\x00\x00\x00"
 
 
 class InTheStore(unittest.TestCase):
@@ -49,7 +54,7 @@ class InTheStore(unittest.TestCase):
         self.file.parent.mkdir()
         self.file.write_text(filled(daily_usd="5.0", price_usd="45.0"), encoding="utf-8")
         for n in (1, 2):
-            (self.file.parent / f"felt-{n}.jpg").write_bytes(b"picture %d" % n)
+            (self.file.parent / f"felt-{n}.jpg").write_bytes(png(1080, 1080 + n))
 
     def go(self, step: str, dry: bool = False) -> str:
         out = io.StringIO()
@@ -73,15 +78,15 @@ class InTheStore(unittest.TestCase):
 
     def on_sale(self) -> str:
         self.go("draft")
-        self.go("ads")
         with contextlib.suppress(Refused):
             self.go("publish")
         self.sign()
         self.go("publish")
+        self.go("ads")
         return self.made()["product"]
 
     def edit(self, **change) -> None:
-        self.file.write_text(filled(**{"daily_usd": "5.0", "price_usd": "45.0", "stock": '{ "Grey" = 20, "Black" = 20 }', **change}), encoding="utf-8")
+        self.file.write_text(filled(**{"daily_usd": "5.0", "price_usd": "45.0", "stock": '{ "Grau" = 20, "Schwarz" = 20 }', **change}), encoding="utf-8")
 
     def test_from_file_to_orders(self):
         self.assertIn("nothing in the file stands against", self.go("check"))
@@ -90,7 +95,7 @@ class InTheStore(unittest.TestCase):
         self.assertIn("is in the store", self.go("draft"))
         pid = self.made()["product"]
         self.assertEqual((self.p.w["products"][pid]["status"], self.p.w["products"][pid]["price"]), ("DRAFT", 45.0))
-        self.assertEqual(tomllib.loads((self.state / "products.toml").read_text())["product"][pid]["breakeven_cpa"], 14.6)
+        self.assertEqual(tomllib.loads((self.state / "products.toml").read_text())["product"][pid]["breakeven_cpa"], 15.81)
         with self.assertRaisesRegex(Refused, "waits for the owner"):
             self.go("publish")
         self.assertEqual(self.p.w["products"][pid]["status"], "DRAFT")
@@ -113,8 +118,7 @@ class InTheStore(unittest.TestCase):
 
     def test_a_second_run_makes_nothing_twice(self):
         """The state file is lost, as after a crash between the write and the note."""
-        self.go("draft")
-        self.go("ads")
+        self.on_sale()
         first = self.made()
         self.json().unlink()
         self.p.w["real"] -= 0
@@ -127,13 +131,11 @@ class InTheStore(unittest.TestCase):
 
     def test_no_ad_to_a_page_that_is_not_there(self):
         self.go("draft")
-        self.go("ads")
-        with self.assertRaisesRegex(Refused, "not on sale"):
-            self.go("start")
-        with contextlib.suppress(Refused):
-            self.go("publish")
-        self.sign()
-        self.go("publish")
+        for step in ("ads", "start"):
+            with self.assertRaisesRegex(Refused, "not on sale|run `ads` first"):
+                self.go(step)
+        self.assertEqual(self.p.w.get("campaigns", {}), {})
+        self.on_sale()
         pid = self.made()["product"]
         for change, why in (({"price": 4.5}, "one of them is wrong"), ({"price": 45.0, "stock": 0}, "restock first"), ({"stock": 40, "status": "DRAFT"}, "not on sale")):
             self.p.w["products"][pid].update(change)
@@ -189,8 +191,6 @@ class InTheStore(unittest.TestCase):
             return {str(f): f.read_bytes() for f in self.state.rglob("*") if f.is_file()}
         self.go("draft", dry=True)
         self.go("draft")
-        self.go("ads", dry=True)
-        self.go("ads")
         before = files()
         self.go("publish", dry=True)
         self.assertEqual(files(), before)
@@ -198,6 +198,10 @@ class InTheStore(unittest.TestCase):
             self.go("publish")
         self.sign()
         self.go("publish")
+        before = files()
+        self.go("ads", dry=True)
+        self.assertEqual({k: v for k, v in files().items() if "world.json" not in k}, {k: v for k, v in before.items() if "world.json" not in k})
+        self.go("ads")
         before = files()
         self.assertIn("would ask the owner", self.go("start", dry=True))
         self.assertEqual(files(), before)
@@ -217,7 +221,7 @@ class InTheStore(unittest.TestCase):
         self.assertEqual(cli._guard().waiting()[0], [])
 
     def test_the_cheapest_variant_is_the_approved_price(self):
-        self.file.write_text(filled(daily_usd="5.0", price_usd="45.0").replace("# variant_price = { \"Black\" = 47.00 }", "variant_price = { \"Black\" = 40.00 }"), encoding="utf-8")
+        self.file.write_text(filled(daily_usd="5.0", price_usd="45.0").replace("# variant_price = { \"Schwarz\" = 47.00 }", "variant_price = { \"Schwarz\" = 40.00 }"), encoding="utf-8")
         self.go("draft")
         self.assertEqual(tomllib.loads((self.state / "products.toml").read_text())["product"][self.made()["product"]]["approved_price"], 40.0)
 
@@ -240,8 +244,23 @@ class InTheStore(unittest.TestCase):
         for a in list(self.p.w["ads"].values())[:3]:
             a["active"], a["budget"] = True, 3.0
         self.p.save()
-        with self.assertRaisesRegex(Refused, "2.57 USD a day have to go first"):
+        with self.assertRaisesRegex(Refused, "2.57 USD a day have to go first. Or start smaller: 2.42 a day fits"):
             self.go("start")
+
+    def test_the_test_order_and_the_safety_block(self):
+        """rb.launch step 4 in the practice store: one order through the live page, handed on, and its money back."""
+        self.go("draft")
+        pid = self.made()["product"]
+        with self.assertRaisesRegex(SystemExit, "not on sale"):
+            self.p.buy(pid)
+        self.on_sale()
+        have = self.p.w["products"][pid]["stock"]
+        self.assertIn("45.00 USD", self.p.buy(pid))
+        o = self.p.w["orders"][-1]
+        self.assertEqual((o["product"], o["total"], self.p.w["products"][pid]["stock"]), (pid, 45.0, have - 1))
+        self.assertIn(o["id"], [x["id"].rsplit("/", 1)[1] for x in cli._shop().open_orders()])
+        with self.assertRaisesRegex(SystemExit, "no product 1"):
+            self.p.buy("1")
 
     def test_parcels(self):
         self.p.w["cpa"] = {k: 1.0 for k in self.p.w["cpa"]}
@@ -321,8 +340,9 @@ class TheFile(unittest.TestCase):
             f = Path(d) / "wool-mat-de.toml"
             f.write_text(filled(**change), encoding="utf-8")
             for n in (1, 2):
-                (Path(d) / f"felt-{n}.jpg").write_bytes(b"x")
-            return launch.Launch(f, dt.date(2027, 1, 11)).problems({"ads_per_day": 20})[0]
+                (Path(d) / f"felt-{n}.jpg").write_bytes(png(1080, 1080))
+            self.notes = (out := launch.Launch(f, dt.date(2027, 1, 11)).problems({"ads_per_day": 20}))[1]
+            return out[0]
 
     def test_the_example_is_ready_once_the_papers_are_there(self):
         self.assertEqual(self.problems(), [])
@@ -331,7 +351,7 @@ class TheFile(unittest.TestCase):
         for change, why in (({"media_rights": '""'}, "not yours"), ({"sample_passed": "2027-02-01"}, "past day"), ({"legal_read": '"yes"'}, "past day"), ({"title": '"Mat {{name}}"'}, "placeholder"),
                             ({"landed_cost": "60.0"}, "cost more than the price"), ({"breakeven_cpa": "31.0"}, "fees, tax or delivery"), ({"daily_usd": "12.0"}, "over ads_per_day"),
                             ({"advertiser": '""'}, "legal name"), ({"store_url": '"http://x.com"'}, "https"), ({"price": "true"}, "positive number"), ({"id": '"Wool Mat"'}, "a-z"), ({"price": "inf"}, "positive number"),
-                            ({"id": '"other"'}, "must be called other.toml"), ({"stock": "40"}, "how many of each"), ({"stock": '{ "Gray" = 1, "Black" = 2 }'}, "Grey, Black"), ({"options": '["Grey"]'}, "product.options"),
+                            ({"id": '"other"'}, "must be called other.toml"), ({"stock": "40"}, "how many of each"), ({"stock": '{ "Grey" = 1, "Schwarz" = 2 }'}, "Grau, Schwarz"), ({"options": '["Grau"]'}, "product.options"),
                             ({"countries": '"DE"'}, "list of two capital"), ({"countries": '["DE", "FR"]'}, "may not be sold yet"), ({"store_url": '"https://shop.net/products/Felt Mat"'}, "must be this product's page"),
                             ({"page_id": '"100000000000001"'}, "still the example's"), ({"title": '"Mat\\u200b"'}, "invisible"), ({"daily_usd": "nan"}, "positive number"), ({"images": '["https://cdn.shopify.com/s/files/1/0000/0000/files/a.jpg"]'}, "still the example's")):
             self.assertTrue(any(why in x for x in self.problems(**change)), (change, self.problems(**change)))
@@ -345,23 +365,89 @@ class TheFile(unittest.TestCase):
             f = Path(d) / "wool-mat-de.toml"
             f.write_text(EXAMPLE, encoding="utf-8")
             bad = launch.Launch(f, dt.date(2027, 2, 1)).problems()[0]
-        self.assertEqual(sum("still the example's" in x for x in bad), 5, bad)
+        self.assertEqual(sum("still the example's" in x for x in bad), 7, bad)
 
-    def test_a_typo_in_a_variant(self):
-        for special, why in (('{ "Blak" = 47.0 }', "names Blak"), ('{ "Black" = 0 }', "positive number"), ('{ "Black" = 9.0 }', "under cost")):
+    def test_product_safety(self):
+        """EU and Northern Ireland: the maker, the responsible person, model and warnings end the description, in the page's language."""
+        def look(text: str) -> tuple[list, list, str]:
             with tempfile.TemporaryDirectory() as d:
                 f = Path(d) / "wool-mat-de.toml"
-                f.write_text(filled().replace('# variant_price = { "Black" = 47.00 }', f"variant_price = {special}"), encoding="utf-8")
+                f.write_text(text, encoding="utf-8")
+                for n in (1, 2):
+                    (Path(d) / f"felt-{n}.jpg").write_bytes(png(1080, 1080))
+                x = launch.Launch(f, dt.date(2027, 1, 11))
+                bad, say = x.problems()
+                return bad, say, "" if bad else x.product_input(None)["descriptionHtml"]
+        text = filled()
+        html = look(text)[2]
+        self.assertTrue(html.startswith("<p>Gepresster Wollfilz"))
+        for part in ("Hersteller: Felt &amp; Sons Ltd., 12 Example Road", "Verantwortliche Person in der EU: Beispiel Import GmbH", "Modell oder Charge: FELT90", "Warn- und Sicherheitshinweise: Von offenem Feuer"):
+            self.assertIn(part, html)
+        a, b = text.index("[product.safety]"), text.index("# landed_cost =")
+        bare = text[:a] + text[b:]
+        self.assertTrue(any("product.safety: sales to DE need" in x for x in look(bare)[0]))
+        self.assertTrue(any("sales to XI need" in x for x in look(bare.replace('country_of_sale = "DE"', 'country_of_sale = ["GB", "XI"]').replace('countries = ["DE"]', 'countries = ["GB"]'))[0]))
+        gb = look(bare.replace('country_of_sale = "DE"', 'country_of_sale = "GB"').replace('countries = ["DE"]', 'countries = ["GB"]'))
+        self.assertEqual(gb[0], [])
+        self.assertTrue(any("Northern Ireland" in x for x in gb[1]))
+        self.assertNotIn("Hersteller", gb[2])
+        self.assertEqual(look(bare.replace('country_of_sale = "DE"', 'country_of_sale = "US"').replace('countries = ["DE"]', 'countries = ["US"]'))[0], [])
+        in_eu = "\n".join(x for x in text.replace("# manufacturer_in_eu", "manufacturer_in_eu").splitlines() if not x.startswith("responsible_person"))
+        self.assertNotIn("Verantwortliche Person", look(in_eu)[2])
+        self.assertIn("Hersteller", look(in_eu)[2])
+        self.assertIn("Producător: Felt", look(text.replace('language = "de"', 'language = "ro"'))[2])
+        self.assertTrue(any("page is in en and sells to DE" in x for x in look(text.replace('language = "de"', 'language = "en"'))[1]))
+        for old, new, why in (('language = "de"', "", "product.language"), ('language = "de"', 'language = "it"', "no ready words in it"), ('model_number = "FELT90, Charge 2026-11"', 'model_number = ""', "model_number is missing"),
+                              ('"sicherheit@import.example.com"', '"see the box"', "an e-mail address"), ('# text = "..."', 'text = "Hersteller: siehe Karton"', "text lacks what stands in manufacturer_name"), ('"Von offenem Feuer fernhalten."', '"{{warnings}}"', "placeholder")):
+            self.assertIn(old, text)
+            self.assertTrue(any(why in x for x in look(text.replace(old, new))[0]), (why, look(text.replace(old, new))[0]))
+        none = look(text.replace('"Von offenem Feuer fernhalten."', '"none"'))
+        self.assertNotIn("Sicherheitshinweise", none[2])
+        self.assertTrue(any("no warning" in x for x in none[1]))
+
+    def test_the_size_of_a_picture(self):
+        jpeg = b"\xff\xd8\xff\xe0\x00\x10" + b"JFIF" + bytes(10) + b"\xff\xff\xc4\x00\x05abc" + b"\xff\xc2\x00\x11\x08" + (1350).to_bytes(2, "big") + (1080).to_bytes(2, "big") + b"\x03"
+        self.assertEqual((launch.pixels(jpeg), launch.pixels(png(200, 300))), ((1080, 1350), (200, 300)))
+        for broken in (b"", b"x", b"\xff\xd8", b"\xff\xd8\xff\xe0\x00\x10JFIF", b"\xff\xd8" + bytes(40), png(9, 9)[:20], b"GIF89a" + bytes(30)):
+            self.assertIsNone(launch.pixels(broken))
+        for raw, bad, note in ((png(200, 200), "200 x 200: too small", None), (b"GIF89a", "not a PNG or JPEG", None), (png(1200, 628), None, "1200 x 628"), (jpeg, None, None)):
+            with tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "wool-mat-de.toml"
+                f.write_text(filled(), encoding="utf-8")
+                (Path(d) / "felt-1.jpg").write_bytes(raw)
+                (Path(d) / "felt-2.jpg").write_bytes(jpeg)
+                stops, notes = launch.Launch(f, dt.date(2027, 1, 11)).problems()
+                self.assertEqual([bad in x for x in stops] if bad else stops, [True] if bad else [])
+                self.assertEqual(sum("looks sharper" in x and note in x for x in notes) if note else sum("looks sharper" in x for x in notes), int(bool(note)))
+
+    def test_the_example_is_what_its_command_prints(self):
+        """The [money] of the example, and landed_cost by name, out of the command written above it."""
+        words = re.search(r"python3 -m playbook (unit .*)", EXAMPLE)[1].split()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(words)
+        d, m = json.loads(out.getvalue()), tomllib.loads(EXAMPLE)["money"]
+        self.assertEqual((round(d["inputs"]["price"], 1), d["landed_cost"], d["breakeven_cpa"], d["median_new_store_cpa"]), (m["price_usd"], m["landed_cost"], m["breakeven_cpa"], m["median_cpa"]))
+
+    def test_the_plan_names_the_files_own_budget(self):
+        self.problems(daily_usd="6.0")
+        self.assertTrue(any("8 days at ads.daily_usd 6.00" in x for x in self.notes), self.notes)
+
+    def test_a_typo_in_a_variant(self):
+        for special, why in (('{ "Schwarx" = 47.0 }', "names Schwarx"), ('{ "Schwarz" = 0 }', "positive number"), ('{ "Schwarz" = 9.0 }', "under cost")):
+            with tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "wool-mat-de.toml"
+                f.write_text(filled().replace('# variant_price = { "Schwarz" = 47.00 }', f"variant_price = {special}"), encoding="utf-8")
                 self.assertTrue(any(why in x for x in launch.Launch(f, dt.date(2027, 1, 11)).problems()[0]), why)
 
     def test_variants(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "wool-mat-de.toml"
-            f.write_text(filled(stock='{ "Grey" = 12, "Black" = 3 }').replace('# variant_price', 'variant_price'), encoding="utf-8")
+            f.write_text(filled(stock='{ "Grau" = 12, "Schwarz" = 3 }').replace('# variant_price', 'variant_price'), encoding="utf-8")
             x = launch.Launch(f, dt.date(2027, 1, 11))
             self.assertEqual([p for p in x.problems()[0] if "picture" not in p], [])
             v = x.product_input("gid://shopify/Location/1")["variants"]
-        self.assertEqual([(x["price"], x["inventoryQuantities"][0]["quantity"], x["sku"]) for x in v], [("45.00", 12, "FELT90-Grey"), ("47.00", 3, "FELT90-Black")])
+        self.assertEqual([(x["price"], x["inventoryQuantities"][0]["quantity"], x["sku"]) for x in v], [("45.00", 12, "FELT90-Grau"), ("47.00", 3, "FELT90-Schwarz")])
 
 
 if __name__ == "__main__":

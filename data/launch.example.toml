@@ -4,33 +4,49 @@
 id = "wool-mat-de"                      # the file's name without .toml, never reused for another product
 
 [product]
-title = "Felt mat, 90 x 40 cm"
-description_html = "<p>Pressed wool felt, 4 mm thick, weighed at 610 g. Ships from Hamburg in 1 to 2 working days. Returns within 14 days.</p>"
-country_of_sale = "DE"                  # or a list; ads may go to these countries only
+language = "de"                         # language of this page; title, description, warnings and ads are written in it
+title = "Filzmatte, 90 x 40 cm"
+description_html = "<p>Gepresster Wollfilz, 4 mm dick, 610 g gewogen. Versand aus Hamburg in 1 bis 2 Werktagen. Rückgabe innerhalb von 14 Tagen.</p>"
+country_of_sale = "DE"                  # or a list; ads may go to these countries only. "XI" = Northern Ireland
 price = 45.00
-cost = 15.20                            # shown to nobody but the admin
+cost = 11.25                            # goods for one piece; shown to nobody but the admin
 # compare_at = 55.00                    # only a price really charged before, with the proof beside it
 # compare_at_proof = "sold at 55.00 from 2027-01-02 to 2027-02-10, orders 1010 to 1064"
-vendor = "Own brand"
-type = "Desk mats"
+vendor = "Filzwerk Beispiel"
+type = "Schreibtischmatten"
 sku = "FELT90"
-stock = { "Grey" = 20, "Black" = 20 }   # pieces of each variant; one number when there is only one variant; "untracked" when a supplier ships
-options = { Colour = ["Grey", "Black"] }
-# variant_price = { "Black" = 47.00 }
+stock = { "Grau" = 20, "Schwarz" = 20 } # pieces of each variant; one number when there is only one variant; "untracked" when a supplier ships
+options = { Farbe = ["Grau", "Schwarz"] }
+# variant_price = { "Schwarz" = 47.00 }
 images = ["https://cdn.shopify.com/s/files/1/0000/0000/files/felt-grey.jpg"]      # https links, for example from the admin under Content > Files
-alt = "Grey felt desk mat on an oak table"
+alt = "Graue Filzmatte auf einem Schreibtisch aus Eiche"
 media_rights = "own photos, 2027-01-09"
 sample_passed = 2027-01-08
 legal_read = 2027-01-09
 
-[money]                                 # `python3 -m playbook unit DE dealer_dropship --set model.channel=meta model.base_price=48 model.goods_share=0.44 ...`: goods as a share of the price before tax, delivery, returns; and the price of an order on Meta
+[product.safety]                        # must be on the page for every sale to the EU and Northern Ireland (F:eu.gpsr.listing_info). `draft` puts it at the end of the description, in `language`
+manufacturer_name = "Example Felt Co., Ltd."
+manufacturer_address = "12 Example Road, Ningbo, China"
+manufacturer_email = "safety@maker.example.com"
+# manufacturer_in_eu = true             # then the three lines of the responsible person are left out
+responsible_person_name = "Beispiel Import GmbH"      # sits in the EU and agreed in writing
+responsible_person_address = "Beispielweg 1, 20095 Hamburg, Deutschland"
+responsible_person_email = "sicherheit@import.example.com"
+model_number = "FELT90, Charge 2026-11"               # as printed on the product or its pack
+safety_warnings = "Von offenem Feuer fernhalten."     # all warnings from the maker's papers, in `language`; "none" only when they give none
+# text = "..."                          # the whole block in your own words, for a language without ready ones: `check` says so
+
+# landed_cost = all that one piece costs until the buyer holds it, without ads: goods, freight, duty, delivery to the door. Fees, returns and tax are not in it, breakeven_cpa holds them.
+# The numbers are what this prints, with this product's own values (model.base_price = price in USD / the market's price level: `inputs.price` must show your price):
+#   python3 -m playbook unit DE private_label --set channel=meta model.base_price=52.18 model.goods=12 model.freight=0
+[money]                                 # price_usd = inputs.price, median_cpa = median_new_store_cpa. A supplier who ships: model dealer_dropship with model.goods_share instead of model.goods
 price_usd = 48.00
-landed_cost = 17.80
-breakeven_cpa = 14.60
-median_cpa = 21.00
+landed_cost = 19.53
+breakeven_cpa = 15.81
+median_cpa = 22.35
 
 [ads]
-daily_usd = 6.0                         # what leaves the bank in a day, tax included; about 0.6 x break-even is the pace of the test
+daily_usd = 9.0                         # what leaves the bank in a day, tax included; about 0.6 x break-even is the pace of the test
 countries = ["DE"]
 page_id = "100000000000001"
 pixel_id = "200000000000002"
@@ -39,11 +55,11 @@ store_url = "https://example.com/products/felt-mat"     # your own domain; the d
 # ages = [25, 55]                       # leave out: a broad audience is the default of rb.adtest
 
 [[ads.creative]]
-image = "felt-1.jpg"                    # a file beside this one, 1080 x 1080 or larger
-headline = "Felt mat, 4 mm"
-message = "Keeps the desk quiet and the mouse smooth. Pressed wool felt, ships from Hamburg."
+image = "felt-1.jpg"                    # a PNG or JPEG file beside this one, 1080 x 1080 or larger
+headline = "Filzmatte, 4 mm"
+message = "Macht den Schreibtisch leise und die Maus läuft glatt. Gepresster Wollfilz, Versand aus Hamburg."
 
 [[ads.creative]]
 image = "felt-2.jpg"
-headline = "Two colours, one size"
-message = "90 x 40 cm, 610 g. Send it back within 14 days if it does not fit your desk."
+headline = "Zwei Farben, eine Größe"
+message = "90 x 40 cm, 610 g. Passt sie nicht auf Ihren Tisch, schicken Sie sie innerhalb von 14 Tagen zurück."
