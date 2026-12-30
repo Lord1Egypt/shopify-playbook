@@ -301,6 +301,17 @@ basis = "sourced"
 facts = ["season.eid_fitr.2027", "tr.holiday.ramazan_bayrami.2027"]
 
 [[event]]
+id = "bd.eid-fitr-2027"
+date = 2027-03-10
+markets = ["BD"]
+what = "Eid al-Fitr in Bangladesh, about this day by moon sighting: the clothing season of the year; buyers order in the three weeks before."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-02-05
+action = "Goods in hand by Feb 5. Ads from about Feb 15, last order date five working days before Eid; couriers stop for several days, collect cash before."
+basis = "know-how"
+facts = []
+
+[[event]]
 id = "uk.subscription-rules"
 start = 2027-03-20
 end = 2027-06-20
@@ -355,6 +366,17 @@ prepare_by = 2027-02-28
 action = "Sellers of digital goods move checkout and licences to another merchant of record."
 basis = "sourced"
 facts = ["lemonsqueezy.closing.date"]
+
+[[event]]
+id = "bd.boishakh-2027"
+date = 2027-04-14
+markets = ["BD"]
+what = "Pohela Boishakh, Bengali new year: red and white clothing, gifts, home goods."
+effect = ["demand"]
+prepare_by = 2027-03-20
+action = "A small lot in the season's colours at most: it does not sell after the day."
+basis = "know-how"
+facts = []
 
 [[event]]
 id = "us.tax-returns-2027"
@@ -423,6 +445,17 @@ prepare_by = 2027-05-01
 action = "As Eid al-Fitr: stop COD ads two days before, collect courier cash before, promise dates after the holiday."
 basis = "sourced"
 facts = ["season.eid_adha.2027", "tr.holiday.kurban_bayrami.2027"]
+
+[[event]]
+id = "bd.eid-adha-2027"
+date = 2027-05-17
+markets = ["BD"]
+what = "Eid al-Adha in Bangladesh, about this day by moon sighting: money goes into the animal, less into clothes; couriers stop for days."
+effect = ["demand", "logistics"]
+prepare_by = 2027-05-03
+action = "No new test in the two weeks before. Last order date a week before, cash collected, dates after the holiday on the page."
+basis = "know-how"
+facts = []
 
 [[event]]
 id = "pl.mothers-day-2027"
@@ -747,7 +780,7 @@ facts = ["us.season.cyber5.2026"]
 [[event]]
 id = "global.black-friday-2027"
 date = 2027-11-26
-markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR", "BR"]
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR", "BR", "HU", "CZ", "RO", "BG", "GR", "PT", "BE", "SE", "AT", "IE", "DK"]
 what = "Black Friday. Meta's CPM was 59% above September in this week of 2025 for the median brand, while cost per purchase fell 20%."
 effect = ["demand", "ad_price", "logistics"]
 prepare_by = 2027-10-25
@@ -786,6 +819,17 @@ what = "Sinterklaas ends the first Dutch gift season; Nikolaus in Germany is Dec
 effect = ["demand"]
 prepare_by = 2027-11-05
 action = "Last order date Dec 2."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "ce.st-nicholas-2027"
+date = 2027-12-06
+markets = ["HU", "CZ", "RO", "BG", "BE", "NL"]
+what = "St Nicholas (Mikulás): small gifts, sweets and toys under about 15 USD; in the Netherlands the evening before."
+effect = ["demand", "logistics"]
+prepare_by = 2027-11-08
+action = "Gift sets in stock by Nov 8, last order date Dec 1 for lockers. Lockers are full from Black Friday on: say so on the page."
 basis = "know-how"
 facts = []
 

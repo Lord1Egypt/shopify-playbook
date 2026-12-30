@@ -14,14 +14,16 @@ import datetime as dt
 import functools
 import json
 import math
+import re
 import tomllib
 from pathlib import Path
 
 from . import ROOT, params, scenario
+from .search import EU
 
 LOG = ROOT / "data" / "rejected_products.toml"      # created by the first log_rejections call
 ORDER = ["bounded paid test", "order samples", "change supplier", "not enough data", "reject", "blocked"]
-CLASSES = {"electrics", "radio", "battery", "button_cell", "toys", "cosmetics", "food", "supplement", "medical", "food_contact"}
+CLASSES = {"electrics", "radio", "battery", "button_cell", "toys", "cosmetics", "food", "supplement", "medical", "food_contact", "textiles"}
 IMPORTED = {"china", "stock"}       # supply kinds where the seller is the importer
 SHIPPING = {"china": "market.china_ship", "stock": "model.freight", "pod": "model.pod_ship", "domestic": "market.local_delivery"}
 DUTY = {"china": "market.china_duty_pct", "stock": "market.bulk_duty_pct"}
@@ -33,15 +35,38 @@ def config() -> dict:
     return {**d, "rules": params.values(d["rules"]), "evidence": {e["field"]: e for e in d["evidence"]}}
 
 
+def words_hit(words: list[str], text: str) -> list[str]:
+    """Hint words found in a text. A word counts from its beginning ("led" is in "led lamp", not in "handled"); one written with a space at its end counts only whole ("brace " is not in "bracelet")."""
+    return [w for w in words if re.search(r"(?<!\w)" + re.escape(w.strip()) + (r"(?!\w)" if w.endswith(" ") else ""), text.lower())]
+
+
 def reason(what: str, undo: str) -> dict:
     return {"why": what, "changes_if": undo}
 
 
 # ---- law, rights, safety
 
+@functools.cache
+def rows_from_the_lists() -> list[dict]:
+    """Rows of data/legal.toml that name kinds of goods, in the form of a document row: a rule read for a country's list counts here too."""
+    lists = tomllib.loads((ROOT / "data" / "legal.toml").read_text(encoding="utf-8"))["legal"]
+    out, seen = [], {}
+    for country, rows in lists.items():
+        for r in rows:
+            for c in r.get("goods", []):
+                n = seen[country, c] = seen.get((country, c), 0) + 1
+                out.append({"id": f"doc.{c.replace('_', '-')}.{country.lower()}" + (f".{n}" if n > 1 else ""), "class": c, "markets": [country], "document": r["duty"], "who": r["who"], "facts": r["facts"],
+                            "when": "import" if r["who"].startswith("importer") and "sell" not in r["who"] and "deal" not in r["who"] and "trades" not in r["who"] else "always"})
+    return out
+
+
 def documents_needed(flags: list[str], market: str, importer: bool) -> tuple[list[dict], list[str]]:
-    """Rows of the document table that apply, and the flagged classes for which this repo knows no rule in this market."""
-    rows = [d for d in config()["document"] if d["class"] in {"any", *flags} and (market in d["markets"] or "*" in d["markets"])]
+    """Rows of the document table that apply, and the flagged classes for which this repo knows no rule in this market.
+    A class without a row there takes the rows of the country's legal list."""
+    here = lambda d: market in d["markets"] or "*" in d["markets"] or ("EU" in d["markets"] and market in EU)        # noqa: E731
+    rows = [d for d in config()["document"] if d["class"] in {"any", *flags} and here(d)]
+    held = {d["class"] for d in rows if "*" not in d["markets"]}
+    rows += [d for d in rows_from_the_lists() if d["class"] in set(flags) - held and here(d)]
     unknown = sorted(f for f in flags if f in CLASSES and not any(d["class"] == f and "*" not in d["markets"] for d in rows)
                      and f != "battery")        # UN 38.3 for batteries is world-wide
     return [d for d in rows if importer or d["when"] == "always"], unknown
@@ -55,9 +80,8 @@ def legal(p: dict, importer: bool) -> tuple[list[dict], list[str], list[str], li
             blockers.append(reason(f"{f}: {config()['refuse'][f]}", "never in this playbook"))
         elif f not in CLASSES:
             raise ValueError(f"unknown flag {f!r}: use {sorted(CLASSES | set(config()['refuse']))}")
-    name = f" {p.get('name', '')} ".lower()
     for cls, words in config()["hints"].items():
-        if cls not in flags and (hit := [w for w in words if w in name]):
+        if cls not in flags and (hit := words_hit(words, str(p.get('name', '')))):
             notes.append(f"the name says {hit[0].strip()!r}: check whether the {cls} flag is missing")
     docs, unknown = documents_needed(flags, p.get("market", ""), importer)
     waived = p.get("documents_not_needed", {})      # {id = "why, who said so, date"}: some rules cover only listed goods

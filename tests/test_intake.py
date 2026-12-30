@@ -5,7 +5,7 @@ import re
 import tomllib
 import unittest
 
-from playbook import ROOT, __main__ as cli, choose, facts, scenario, search
+from playbook import ROOT, __main__ as cli, choose, facts, listings, scenario, search
 
 
 def pick(home, capital, may_lose=None, simulate=False, **k):
@@ -66,9 +66,9 @@ class Money(unittest.TestCase):
         o = scenario.build("RO", "cod_stock", {"market.vat": 0.0, "common.cost_vat": 0.21})
         self.assertAlmostEqual(o.unit.contribution, 12.08, places=2)
         self.assertAlmostEqual(o.order.delivery, 27.83 * 0.1993 * 1.21, places=2)
-        r = pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False)
-        cash = next(x for x in r["options"] if x["model"] == "cod_dropship")
-        self.assertEqual(cash["first_test"]["breakeven_cpa"], 6.27)
+        cash = lambda **k: next((x for x in pick("RO", 3000, simulate=True, markets=["RO"], vat_registered=False, **k)["options"] if x["model"] == "cod_dropship"), None)       # noqa: E731
+        self.assertEqual(cash(overrides={"common.ad_markup": 0.0})["first_test"]["breakeven_cpa"], 6.27)
+        self.assertIsNone(cash())       # with 21% VAT on the ads, which the owner owes and never gets back, the test closes
         parcel, plain = (scenario.build("DE", "china_dropship", {"market.vat": 0.0, "common.cost_vat": x}) for x in (0.19, 0.0))
         self.assertAlmostEqual(parcel.unit_landed, 1.19 * plain.unit_landed, places=6)
         self.assertEqual(scenario.build("AT", "dealer_dropship", {"common.cost_vat": 0.2}).order.delivery, scenario.build("AT", "dealer_dropship").order.delivery)     # Austrian Post is free of VAT
@@ -131,7 +131,10 @@ class Reach(unittest.TestCase):
         r = pick("EG", 0, ad_money=False)
         shop = r["listing_tests"][0]
         self.assertEqual((shop["route"], shop["platforms"]), ("eg-digital-mor", ["gumroad"]))
-        self.assertEqual(shop["first_test"]["left_per_order_before_your_time_usd"], 23.86)         # 29 - 10% - 6% refunds - 0.50
+        t = shop["first_test"]
+        self.assertEqual((t["left_before_currency_loss_usd"], t["left_per_order_before_your_time_usd"]), (23.86, 22.91))         # 29 - 10% - 6% refunds - 0.50, then 4% lost in currency
+        self.assertEqual(t["same_sale_on_polar_usd"], 23.88)        # (29 - 5% - 1.5% - 6% - 0.50) x 0.96
+        self.assertFalse(any("VAT registration" in x or "US company" in x for x in shop["before_the_first_order"]))       # the merchant of record does both
         self.assertFalse(any("GPSR" in x or "China" in x for x in shop["before_the_first_order"]))
         self.assertTrue(any(k.startswith("marketplace_local without ads: the first lot") for k in r["blocked"]))
         self.assertIn("marketplace_local", {x["model"] for x in pick("EG", 1500, ad_money=False)["listing_tests"]})
@@ -144,6 +147,220 @@ class Reach(unittest.TestCase):
         self.assertTrue(noted(pick("NL", 5000, markets=["NL"])))
         self.assertFalse(noted(pick("DZ", 1500)))
         self.assertFalse(noted(pick("EG", 0, ad_money=False)))
+
+
+class ExemptSeller(unittest.TestCase):
+    def test_ads_carry_home_vat_under_the_limit(self):
+        """Reverse charge: 14.46 a cash order in Hungary becomes 14.46 x 1.27 = 18.36 when the VAT on ads never comes back."""
+        cpa = lambda **k: next(o for o in pick("HU", 5000, 1500, markets=["HU"], **k)["options"] if o["model"] == "cod_stock")["first_test"]["median_new_store_cpa"]      # noqa: E731
+        self.assertAlmostEqual(cpa(), 14.46, places=2)
+        self.assertAlmostEqual(cpa(vat_registered=True), 14.46, places=2)
+        self.assertAlmostEqual(cpa(vat_registered=False), 14.46 * 1.27, delta=0.01)
+        note = next(n for n in pick("HU", 5000, 1500, markets=["HU"], vat_registered=False)["notes"] if n.startswith("vat_registered = false"))
+        self.assertIn("carry 27% on top", note)
+        self.assertIn("reverse charge", note)
+        eg = pick("EG", 3000, markets=["EG"], vat_registered=False)
+        self.assertFalse(any("reverse charge" in n for n in eg["notes"]))
+        self.assertAlmostEqual(cpa(vat_registered=False, overrides={"common.ad_markup": 0.0}), 14.46, places=2)      # the owner's own number wins
+
+
+class OwnGoods(unittest.TestCase):
+    MAKER = {"markets": ["FR", "DE"], "has_company_in": ["MA"]}
+
+    def test_goods_not_held_yet_bring_their_papers(self):
+        for field in ("goods_note", "goods_plan"):
+            r = pick("MA", 8000, 3000, **self.MAKER, **{field: "argan oil cosmetics, made locally in Morocco"})
+            text = " ".join(r["own_goods"]["papers"])
+            for f in ("eu.cosmetics.cpnp", "eu.cosmetics.responsible_person", "ma.cosmetics.declaration", "eu.vat.ioss_limit"):
+                self.assertIn(f, text)
+            self.assertIn("none", r["own_goods"]["options_that_sell_them"])
+            self.assertTrue(r["answer"].startswith("no option below sells the owner's own goods"))
+            self.assertTrue(any(k.startswith("private_label") or k.startswith("marketplace_stock") for k in r["own_goods"]["why_not"]))
+        self.assertNotIn("own_goods", pick("MA", 8000, 3000, **self.MAKER))
+        r = pick("HU", 5000, 1500, markets=["HU"], goods_plan="wool blankets")
+        self.assertIn("cod_stock", r["own_goods"]["options_that_sell_them"])
+        self.assertNotIn("no option below", r["answer"])
+
+    def test_goods_in_hand_without_a_name(self):
+        self.assertTrue(any("goods_note is empty" in n for n in pick("HU", 5000, goods_on_hand_usd=900)["notes"]))
+
+
+class Allowance(unittest.TestCase):
+    def test_every_row_stands_on_facts(self):
+        known = facts.load().facts
+        rows = toml("data/ad_allowance.toml")["allowance"]
+        self.assertEqual({r["home"] for r in rows}, {"MA", "BD", "TN", "LY", "PK", "EG", "NG", "DZ"})
+        for r in rows:
+            for f in ([r["fact"]] if r["kind"] == "law" else []) + facts.CITE_RE.findall(r["lift"] + r.get("text", "")):
+                self.assertIn(f, known, r["home"])
+        self.assertEqual({r["kind"] for r in rows}, {"law", "bank", "none"})
+
+    def test_the_sums(self):
+        for home, company, day in (("MA", False, 5.4), ("MA", True, 13.5), ("BD", False, 8.22), ("TN", False, 0.9), ("TN", True, 8.98), ("LY", False, 5.48), ("PK", True, 82.19)):
+            self.assertAlmostEqual(choose.allowance(home, company)["usd_a_day"], day, delta=0.01, msg=(home, company))
+        self.assertNotIn("usd_a_day", choose.allowance("EG", False))
+        self.assertIsNone(choose.allowance("HU", True))
+
+    def test_it_caps_the_years_and_both_results_are_shown(self):
+        k = {"markets": ["FR", "DE"], "has_company_in": ["MA"]}
+        r = pick("MA", 8000, 3000, simulate=True, **k)
+        self.assertEqual(r["options"], [])
+        self.assertIn("card allowance of MA", r["answer"])
+        self.assertIn("ma.fx.export.kept_share", r["ad_allowance"]["lawful_way_out"])
+        both = r["ad_allowance"]["result_with_and_without_it"]
+        self.assertTrue(both)
+        self.assertTrue(all(x["with"]["verdict"] == "do not start" and x["without"]["verdict"] == "bounded test only" for x in both))
+        r = pick("MA", 8000, 3000, simulate=True, ads_per_day_usd=100, **k)        # the owner names a limit: it counts, with a warning
+        self.assertTrue(r["options"])
+        self.assertIn("100 USD of ads a day (the owner's limit)", r["options"][0]["figures_from"])
+        self.assertTrue(any("over the yearly card allowance" in n for n in r["notes"]))
+
+    def test_ads_inside_the_home_marketplace_are_free_of_it(self):
+        r = pick("BD", 25_000, 6000, simulate=True, markets=["BD"])
+        got = {o["model"]: o for o in r["options"]}
+        self.assertIn("8.22 USD of ads a day (the yearly card allowance of BD)", got["cod_dropship"]["figures_from"])
+        self.assertNotIn("allowance", got["marketplace_local"]["figures_from"])
+        self.assertTrue(any("cod_stock in BD" in n for n in r["notes"] if n.startswith("Closed only by the card")))
+
+
+class Rank(unittest.TestCase):
+    def test_unsourced_numbers_from_abroad_never_lead(self):
+        """Digital files in Brazil led the list of a US owner with a million, on guesses alone."""
+        for home in ("US", "NL", "DE", "GB"):
+            got = pick(home, 1_000_000, 200_000)["options"]
+            weak = [bool(choose.CORE & set(o["unsourced_inputs"])) and (o["market"] != home or o["model"] in choose.LAST) for o in got]
+            self.assertEqual(weak, sorted(weak), home)
+            self.assertFalse(weak[0], home)
+            self.assertNotEqual(got[0]["model"], "digital")
+
+    def test_a_cash_test_at_home_is_not_pushed_out_by_a_foreign_one(self):
+        """The guesses of a home market are cheap to replace. 1,000 USD in Egypt: cash on delivery at home stays the first option."""
+        for home, model in (("EG", "cod_dropship"), ("IN", "cod_stock"), ("ID", "cod_dropship")):
+            o = pick(home, 3000, 1000, simulate=home == "EG")["options"][0]
+            self.assertEqual((o["market"], o["model"]), (home, model))
+
+    def test_a_running_store_comes_first(self):
+        r = pick("US", 1_000_000, 200_000, store_and_ads_accounts=["shopify"])
+        self.assertTrue(r["answer"].startswith("first ask whether the store at shopify already sells"))
+        r = pick("US", 1_000_000, 200_000, store_sales_month_usd=80_000, store_profit_month_usd=11_300)
+        self.assertTrue(r["answer"].startswith("the running store first"))
+        self.assertIn("143,0", r["running_store"]["compare"])
+        self.assertIn("rb.go-live", r["running_store"]["steps"][0])
+        self.assertNotIn("running_store", pick("US", 1_000_000, 200_000))
+
+    def test_ads_a_day_have_a_ceiling(self):
+        self.assertEqual(choose.ads_ceiling(1071), 300)
+        self.assertAlmostEqual(choose.ads_ceiling(35_714), 5102, delta=1)
+        r = pick("US", 1_000_000, 200_000, simulate=True, markets=["US", "BR"])
+        for o in r["options"]:
+            self.assertLessEqual(o["ads_a_day_in_the_best_twentieth_usd"], 5102 * 1.01)
+
+    def test_the_owners_wish_stands_first(self):
+        r = pick("HU", 5000, 1500, markets=["HU"], want_models=["cod_stock", "dealer_dropship"])
+        self.assertEqual(r["options"][0]["model"], "cod_stock")
+        self.assertTrue(any("dealer_dropship" in n for n in r["notes"] if n.startswith("Wished and not")))
+        self.assertTrue(any(k.startswith("dealer_dropship") for k in r["blocked"]))
+        r = pick("HU", 5000, 1500, markets=["HU"], simulate=True, want_models=["cod_stock"])
+        self.assertTrue(any("cod_dropship in HU looks better" in n for n in r["notes"]))
+        with self.assertRaisesRegex(ValueError, "no model"):
+            pick("HU", 5000, want_models=["own_stock"])
+
+    def test_the_row_of_the_capital_table(self):
+        for money, lose, row in ((1_000_000, 200_000, 600_000), (5000, 1500, 4500), (8000, 3000, 8000), (0, 0, 0)):
+            self.assertEqual(pick("US", money, lose)["capital_row_usd"], row)
+        text = (ROOT / "docs" / "capital.md").read_text(encoding="utf-8").split("## Plans")[1].split("Not simulated")[0]
+        self.assertIn("3 x `total_loss_limit_usd`", text)
+        edges = [tuple(int(float(x.replace(",", "").rstrip("M")) * (1e6 if x.endswith("M") else 1)) for x in m) for m in re.findall(r"(?m)^\| ([\d,]+M?) to ([\d,]+M?) \|", text)]
+        self.assertEqual(len(edges), 10)
+        self.assertEqual([b for _, b in edges[:-1]], [a for a, _ in edges[1:]])        # no gap, no overlap
+
+
+class Places(unittest.TestCase):
+    def test_a_marketplace_option_names_marketplaces(self):
+        table = toml("data/model/paths.toml")["marketplaces"]
+        cards = {p["id"]: p for p in toml("data/platforms.toml")["platform"]}
+        self.assertEqual(set(table), set(scenario.tables()["models"]["marketplace_local"]["markets"]))
+        for m, x in table.items():
+            for c in x["cards"]:
+                self.assertIn("marketplace", cards[c]["kind"], (m, c))
+        for home, there in (("BD", []), ("PL", ["allegro", "kaufland"]), ("ID", []), ("CZ", ["allegro", "kaufland"])):
+            for o in pick(home, 25_000, markets=[home])["options"]:
+                if o["model"] == "marketplace_local":
+                    self.assertEqual(o["platforms"], there, home)
+                    self.assertEqual("platform_missing" in o, not there)
+                    if not there:
+                        self.assertIn("no card for it", o["before_the_first_order"][0])
+                else:
+                    self.assertNotIn("amazon_us", o["platforms"])
+        self.assertIn("marketplace_local", {o["model"] for o in pick("BD", 25_000, markets=["BD"])["options"]})
+
+    def test_a_foreign_seller_is_not_sent_to_a_marketplace_nobody_read(self):
+        r = pick("US", 1_000_000, 200_000)
+        self.assertTrue(any("no platform card for eMAG" in k and set(v) == {"RO", "BG"} for k, v in r["blocked"].items()))
+        self.assertFalse(any(o["model"] == "marketplace_local" and not o["platforms"] for o in r["options"]))
+
+    def test_a_seller_from_outside_the_eu_sees_every_duty(self):
+        r = pick("US", 1_000_000, 200_000, markets=["DE", "HU"])
+        for m, words in (("DE", ("de.packaging.lucid", "IOSS", "importer", "VAT number there")), ("HU", ("hu.packaging.representative", "IOSS", "importer"))):
+            o = next(o for o in r["options"] if o["market"] == m and o["model"] != "digital")
+            text = " ".join(o["before_the_first_order"])
+            for w in words:
+                self.assertIn(w, text, (m, w))
+            card = next(c for c in toml("data/countries.toml")["country"] if c["id"] == m)
+            mine = [b for b in card["blockers"] if not b.startswith("Based there:")]
+            self.assertTrue(all(any(b in x for x in o["before_the_first_order"]) for b in mine), m)
+        inside = next(o for o in pick("HU", 5000, 1500, markets=["HU"])["options"])
+        self.assertFalse(any("seller outside the EU" in x for x in inside["before_the_first_order"]))
+        lines = choose.blockers(next(c for c in toml("data/countries.toml")["country"] if c["id"] == "HU"), False)
+        self.assertGreater(lines.index(next(x for x in lines if x.startswith("Cheap single"))), lines.index(next(x for x in lines if x.startswith("Packaging"))))
+
+    def test_lines_for_sellers_abroad_do_not_reach_residents(self):
+        us = next(c for c in toml("data/countries.toml")["country"] if c["id"] == "US")
+        self.assertFalse(any("need a US company" in b for b in choose.blockers(us, True)))
+        self.assertTrue(any("need a US company" in b for b in choose.blockers(us, False)))
+
+
+class Assumed(unittest.TestCase):
+    def test_locker_price_and_refusals_are_said(self):
+        o = next(o for o in pick("HU", 5000, 1500, markets=["HU"])["options"] if o["model"] == "cod_stock")
+        for w in ("3.61", "7.22", "8.61 instead of 12.14", "28% of stores win instead of 42%"):
+            self.assertIn(w, o["delivery_assumed"])
+        r = pick("BD", 25_000, 6000, markets=["BD"])
+        o = next(o for o in r["options"] if o["model"] == "cod_dropship")
+        self.assertIn("From 24% on", o["refusals_assumed"])
+        c = scenario.build("BD", "cod_dropship", {"market.cod_refuse": 0.25})
+        self.assertLess(c.unit.contribution, c.median_cpa)
+
+    def test_repeat_orders(self):
+        """39 USD face oil in France: one order leaves 14.30, a buyer who comes back at 30% leaves 14.30 x 1.3."""
+        one, more = scenario.build("FR", "private_label"), scenario.build("FR", "private_label", {"model.repeat_orders_90d": 0.3})
+        self.assertAlmostEqual(more.unit.contribution, 1.3 * one.unit.contribution, places=6)
+        self.assertEqual((more.median_cpa, more.unit_landed), (one.median_cpa, one.unit_landed))
+        self.assertAlmostEqual(more.unit.inflow - more.unit.upfront - more.unit.later, more.unit.contribution, places=6)
+        self.assertEqual(scenario.build("FR", "private_label", {"model.repeat_orders_90d": 0.0}), one)
+        with self.assertRaises(ValueError):
+            scenario.build("FR", "private_label", {"model.repeat_orders_90d": 30})
+        r = pick("NL", 25_000, markets=["NL"], overrides={"private_label": {"model.repeat_orders_90d": 0.3}})
+        self.assertTrue(any("50 own buyers" in n for n in r["notes"]))
+
+    def test_a_developer_without_money_sees_paid_work_first(self):
+        r = pick("EG", 0, ad_money=False, skills=["developer"], goal="income")
+        self.assertTrue(r["answer"].startswith("paid work as a developer first"))
+        self.assertEqual([x["id"] for x in r["income_paths"]], [x["id"] for x in toml("data/dev_paths.toml")["path"][:3]])
+        self.assertTrue(all(x["stop_rule"] and x["payout_mena"] for x in r["income_paths"]))
+        self.assertNotIn("income_paths", pick("EG", 0, ad_money=False))
+        with self.assertRaisesRegex(ValueError, "goal"):
+            pick("EG", 0, goal="money")
+
+    def test_language_of_the_messages_follows_the_intake(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "intake.toml"
+            for text, want in (('residence = "EG"\nlanguages = ["ar", "en"]', "ar-EG"), ('residence = "HU"\nlanguages = ["hu", "en"]', "en"), ('residence = "MA"\nlanguages = ["fr"]', "en"), ('residence = "MA"\nlanguages = ["ar"]', "ar")):
+                f.write_text(text)
+                self.assertEqual(cli.owner_language(f), want)
+            self.assertIsNone(cli.owner_language(Path(d) / "none.toml"))
 
 
 class Docs(unittest.TestCase):
@@ -182,6 +399,30 @@ class Docs(unittest.TestCase):
         opens = lambda home, usd: any(o["model"] == "cod_dropship" for o in pick(home, usd, markets=[home])["options"])        # noqa: E731
         self.assertEqual([opens("EG", x) for x in (300, 400)], [False, True])
         self.assertEqual([opens("IN", x) for x in (400, 500)], [False, True])
+
+    def test_one_stop_rule_for_listings(self):
+        one, over_all = listings.visit_rule()
+        self.assertEqual((one, over_all), (199, 597))
+        self.assertIn(f"{one} visits to one listing and no order", pick("EG", 0, ad_money=False)["listing_tests"][0]["first_test"]["stop_rule"])
+        for path in ("docs/capital.md", "data/dev_paths.toml", "data/channels.toml", "data/ideas.toml"):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            self.assertTrue(f"{one} visits" in text or f"{over_all} " in text, path)
+            self.assertFalse(re.search(r"\b(300|600) (real |listing )?visits", text), path)
+
+    def test_dealer_countries_in_the_essence(self):
+        feas = choose.feasibility()
+        ok = {m for m, model, cap in feas if model == "dealer_dropship" and cap == 5000 and choose.ORDER[feas[m, model, cap]["verdict"]] <= 2}
+        self.assertEqual(ok, {"NL", "DK", "DE"})
+        row = next(x for x in (ROOT / "docs" / "00-essence.md").read_text(encoding="utf-8").splitlines() if x.startswith("| Company in a Stripe"))
+        self.assertIn("Netherlands and Denmark (87 and 89% of years lose at 5,000), Germany (93%), Austria from 10,000", row)
+        self.assertEqual([round(100 * float(feas[m, "dealer_dropship", 5000]["p_loss"])) for m in ("NL", "DK", "DE")], [87, 89, 93])
+
+    def test_the_intake_step_names_the_stop(self):
+        step = (ROOT / "docs" / "runbooks.md").read_text(encoding="utf-8").split("## rb.intake")[1].split("\n## ")[0]
+        self.assertIn("--stop <stop_this_bet_after_losing_usd>", step)
+        live = (ROOT / "docs" / "runbooks.md").read_text(encoding="utf-8").split("\n1b. A store that already runs")[1].split("\n2. ")[0]
+        for cap in toml("data/ops/policy.toml")["caps_usd"]:
+            self.assertIn(f"`{cap}`", live)
 
     def test_readme_counts(self):
         cards, lists = len(toml("data/countries.toml")["country"]), len(set(toml("data/legal.toml")["legal"]) - {"EU"})

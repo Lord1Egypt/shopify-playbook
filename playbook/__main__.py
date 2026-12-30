@@ -161,7 +161,7 @@ def c_sim(a):
     _case(a)
     if a.stop and a.stop <= 1:
         raise SystemExit(f"--stop is money in USD, not a share: for {a.stop:.0%} of the capital write --stop {a.stop * a.capital:.0f}")
-    pol = sim.with_policy(sim.Policy.for_capital(a.capital), max_loss=min(a.stop / a.capital, 1.0)) if a.stop else None
+    pol = sim.with_policy(sim.Policy.for_capital(a.capital), **({"max_loss": min(a.stop / a.capital, 1.0)} if a.stop else {}), **({"spend_cap": a.ads_per_day} if a.ads_per_day else {})) if a.stop or a.ads_per_day else None
     r = sim.run(a.market.upper(), a.model, a.capital, policy=pol, override=pairs(a.set) or None, runs=a.runs, days=a.days, seed=a.seed)
     show({k: round(v, 3) if isinstance(v, float) else v for k, v in r.summary().items()})
 
@@ -229,13 +229,25 @@ def c_cash(a):
 
 def c_legal(a):
     """Duties before the first order, each with the facts behind it."""
-    from . import choose, facts
+    from . import facts, goods
     lists = tomllib.loads((ROOT / "data" / "legal.toml").read_text(encoding="utf-8"))["legal"]
     cc = (a.country or "").upper()
+    if not cc:
+        return print(f"Lists, one per country the store sells into: {', '.join(c for c in lists if c != 'EU')}. EU = what holds in every member state.\n"
+                     "`legal DE` prints one; `legal DE --goods \"face cream\" --seller MA` the papers for these goods and for a seller from there.")
+    if a.goods:
+        kinds = goods.classes(a.goods)
+        print(f"Papers for \"{a.goods}\" in {cc}" + (f", read as: {', '.join(kinds).replace('_', ' ')}" if kinds else "") + ". They come on top of the general list: `legal " + cc + "`.\n")
+        if cc not in lists and cc not in goods.EU:
+            raise SystemExit(f"no list for {cc}. Lists: {', '.join(lists)}")
+        abroad = goods.from_abroad(cc, (a.seller or "").upper() or "outside")
+        lines = goods.papers(a.goods, cc) + abroad
+        print("\n".join(f"{i}. {x}" for i, x in enumerate(lines, 1)))
+        return print(("" if a.seller or not abroad else "\nNo --seller given: lines for a seller abroad are printed, leave them out when the seller sits there.") + "\n[K] and [L] = know-how without a source. `show <fact id>` for the source. This is a work list, not legal advice.")
     if cc not in lists:
-        raise SystemExit((f"no list for {cc}. " if cc else "") + f"Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
+        raise SystemExit(f"no list for {cc}. Lists: {', '.join(lists)}. For others read `show {cc}` (consumer_law, tax, import, blockers) and ask a local adviser")
     reg = facts.load().facts
-    eu = [*lists["EU"]] if cc in choose.EU and cc not in ("DE", "PL") else []        # those two carry the EU duties in their own words
+    eu = [*lists["EU"]] if cc in goods.EU and cc not in ("DE", "PL") else []        # those two carry the EU duties in their own words
     if eu:
         print(f"{len(lists[cc])} duties of {cc}, then {len(eu)} that hold in the whole EU.\n")
     for i, d in enumerate([*lists[cc], *eu], 1):
@@ -243,7 +255,8 @@ def c_legal(a):
         for f in d["facts"]:
             r = reg[f]
             print(f"   - {f} = {r['value']} {r.get('unit', '')} ({r['confidence']}, read {r['accessed']})")
-    print("\n[L] = know-how without a source. This is a work list, not legal advice.")
+    print(f"\nPapers that hang on the goods (cosmetics, toys, electrics, food contact, textiles, supplements and others) are not all above: `legal {cc} --goods \"<what you sell>\" --seller <country the seller sits in>`."
+          "\n[L] and [K] = know-how without a source. This is a work list, not legal advice.")
 
 
 def c_choose(a):
@@ -1232,6 +1245,18 @@ def _ops(a):
         return print(f"log intact, stop switch: {g.stopped or 'off'}")
 
 
+def owner_language(path: Path = ROOT / "state" / "intake.toml") -> str | None:
+    """Language of the messages to the owner from the intake, when nobody set OWNER_LANG: the first one there that the messages exist in, else English."""
+    try:
+        d = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    for lang in d.get("languages", []):
+        if lang in ("ar", "en", "de", "tr"):
+            return "ar-EG" if lang == "ar" and d.get("residence") == "EG" else lang
+    return "en"
+
+
 def main(argv=None) -> int:
     import signal
     if hasattr(signal, "SIGPIPE"):
@@ -1280,6 +1305,7 @@ def main(argv=None) -> int:
     q.add_argument("capital", type=float)
     q.add_argument("--runs", type=int, default=2000)
     q.add_argument("--stop", type=float, help="stop after losing this many USD; default 35%% of capital")
+    q.add_argument("--ads-per-day", type=float, help="never more than this many USD of ads a day, as in `figures_from` of `choose`")
     q.add_argument("--days", type=int, default=365)
     q.add_argument("--seed", type=int, default=7)
     add("landed", c_landed, "compare supply routes from a TOML file of [[route]] tables, fields in playbook/landed.py").add_argument("file")
@@ -1294,6 +1320,8 @@ def main(argv=None) -> int:
     add("cash", c_cash, "bank balance day by day of a running store, format in data/cash.example.toml").add_argument("file")
     q = add("legal", c_legal, "duties before the first order in a country, with sources")
     q.add_argument("country", nargs="?")
+    q.add_argument("--goods", help="what is sold, in plain words: prints the papers for that kind of goods")
+    q.add_argument("--seller", help="country where the seller sits: adds importer, responsible person and VAT for a seller from abroad")
     q = add("choose", c_choose, "owner intake file -> ranked paths or 'do not start'")
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)
@@ -1362,6 +1390,9 @@ def main(argv=None) -> int:
     q.add_argument("--set", action="append", metavar="SLOT=TEXT", help="ops answer: what the store cannot know, for example new_date=2027-01-14")
     q.add_argument("--sent", nargs="?", const="today", metavar="DAY", help="ops answer: the text went out (that day), keep its promises")
     a = p.parse_args(argv)
+    if a.cmd == "ops" and (lang := owner_language()):
+        import os
+        os.environ.setdefault("OWNER_LANG", lang)
     return a.fn(a) or 0
 
 

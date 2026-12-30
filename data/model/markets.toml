@@ -1183,6 +1183,7 @@ china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
 china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
 local_delivery = { v = 3.61, src = "D", lo = 2.5, hi = 9.9, why = "PPL pick-up 68 CZK x 1.19 fuel + 2.2 toll = 83.1 CZK x 0.04344: F:cz.delivery.ppl.pickup.2kg, F:cz.delivery.fuel_surcharge.packeta.2026-12; the top is home delivery, F:cz.delivery.ppl.home.2kg" }
+home_delivery = { v = 9.87, src = "D", why = "189 CZK x 1.19 fuel + 2.2 toll = 227 CZK x 0.04344: F:cz.delivery.ppl.home.2kg, F:cz.delivery.fuel_surcharge.packeta.2026-12" }
 cod_share = { v = 0.18, src = "F:cz.payment.cod_share.2026", mul = 0.01, lo = 0.1, hi = 0.36, why = "the top is a survey of 2023" }
 cod_confirm = { v = 0.98, src = "K", lo = 0.9, hi = 1, why = "orders ship without a call" }
 cod_refuse = { v = 0.091, src = "F:cz.cod.refused.alza.2023", mul = 0.01, lo = 0.07, hi = 0.2, why = "7.5% at DPD, 20% at one fashion shop, F:cz.cod.uncollected.vif.2026" }
@@ -1273,6 +1274,7 @@ china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
 china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
 local_delivery = { v = 4.71, src = "F:dk.delivery.postnord.locker.1kg", mul = 0.14262, lo = 4.2, hi = 7.8, why = "locker, before energy surcharge; to a home 44 DKK = 6.28, F:dk.delivery.postnord.home.1kg" }
+home_delivery = { v = 6.28, src = "F:dk.delivery.postnord.home.1kg", mul = 0.14262, why = "to an address, before energy surcharge" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.03, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
 cod_refuse = { v = 0, src = "K", lo = 0, hi = 0, why = "no COD" }
@@ -1301,6 +1303,7 @@ china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
 china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
 local_delivery = { v = 3.61, src = "F:hu.delivery.mpl.locker.2kg", mul = 0.0022979, lo = 2.9, hi = 7.3, why = "locker less 27% VAT; to a home 3,140 HUF = 7.22, F:hu.delivery.mpl.home.2kg; Foxpost locker 2.97, F:hu.delivery.foxpost.locker.2kg" }
+home_delivery = { v = 7.22, src = "F:hu.delivery.mpl.home.2kg", mul = 0.0022979, why = "to an address, less 27% VAT; `choose` prints the case beside the locker" }
 cod_share = { v = 0.45, src = "K", lo = 0.3, hi = 0.6, why = "60% in early 2024, F:hu.payment.cod_share.2024, falling; 44% do not prepay in 2026, F:hu.payment.prepaid.2026" }
 cod_confirm = { v = 0.95, src = "K", lo = 0.85, hi = 1, why = "few shops confirm by phone" }
 cod_refuse = { v = 0.05, src = "D", lo = 0.02, hi = 0.15, why = "3% of all orders uncollected / 60% paid on delivery, as if every one was a cash order: F:hu.parcel.uncollected.2024, F:hu.payment.cod_share.2024; Czech and Greek shops show 7 to 9%" }

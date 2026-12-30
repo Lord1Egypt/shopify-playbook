@@ -3,20 +3,22 @@
 from __future__ import annotations
 
 import csv
+import functools
 import math
 import re
 import tomllib
 from pathlib import Path
 
-from . import ROOT, adtest, listings, scenario
+from . import ROOT, adtest, facts, goods, listings, scenario
 
 EU = ["DE", "FR", "IT", "ES", "NL", "PL", "RO", "GR", "PT", "BE", "SE", "CZ", "AT", "IE", "DK", "HU", "BG"]
-ELSEWHERE = {"amazon_sa": "SA", "amazon_ae": "AE", "amazon_eg": "EG", "amazon_tr": "TR"}      # marketplaces that sell in one country only
+ELSEWHERE = {"amazon_us": "US", "amazon_sa": "SA", "amazon_ae": "AE", "amazon_eg": "EG", "amazon_tr": "TR"}      # marketplaces that sell in one country only
 NOT_FOR = {("other-us-llc", "DZ"): "whether a resident of Algeria may own a company abroad and leave its money there without the central bank's permission is not in this repo. Get the bank's written answer first"}
 CAPS = {"salla": ("withdrawals stop at 5,000 SAR a day (F:salla.payout.daily-cap.sa), and VAT invoices need the Pro plan (F:salla.pro.annual.sa)", 40_000)}
 KNOWN = {"EG", "TR", "SA", "AE"}
 ORDER = {"start with limits": 0, "measure first": 1, "bounded test only": 2, "do not start": 3,
          "too little capital": 4, "no margin": 5}
+CORE = {"cpm", "google_click", "model", "goods_share"}      # inputs that carry a verdict (studies.verdict). See `guessed`
 LAST = {"digital", "high_ticket"}      # ranked after the rest: their inputs are the weakest in the repo
 LANGUAGE = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "NG": "en", "ZA": "en", "PH": "en", "IN": "en", "DE": "de", "FR": "fr", "IT": "it", "ES": "es", "MX": "es", "BR": "pt",
             "NL": "nl", "PL": "pl", "TR": "tr", "PK": "ur", "ID": "id", "VN": "vi", "TH": "th", "MY": "ms", "CO": "es", "CL": "es", "KE": "en", "BD": "bn", "RO": "ro", "GR": "el", "PT": "pt", "BE": "nl", "SE": "sv", "CZ": "cs",
@@ -29,10 +31,13 @@ MEASURE = {"cpm": "the price of 1,000 ad views (20 USD of ads to a page that sel
            "model": "this model's own guesses: wholesale price of three products, and the first 20 orders' ad cost"}
 OVERRUN = 1.4               # bills under way take a loss up to this far past a stop, so the stop sits that much inside the owner's own limits
 ONE_BET = 6_250             # USD. More money than this does not make one untested store better: the rest waits for a winner, until a quarter of the money is more (four bets, from 25,000)
+BLIND_DAYS = 7              # H: days of ads that are gone before payouts, refunds and a weekly review show that a scaled product stopped selling
+ONE_PERSON = 300            # USD of ads a day up to which the model counts no staff (common.overhead_share in data/model/channels.toml)
 CLICKS = 150                # on Google Shopping a page is judged on this many clicks without an order (rb.google)
 MAX_FIXED_SHARE = 0.25      # legal and platform set-up may not eat more than this share of the capital
 
 
+@functools.cache
 def _toml(rel: str) -> dict:
     return tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))
 
@@ -52,23 +57,68 @@ def _has(market: str, model: str, key: str) -> bool:
     return True
 
 
-def goods_papers(note: str, markets: list[str]) -> list[str]:
-    """What the law asks for the goods the owner holds, before anyone sells or lists them. Read from the words the owner used."""
-    from . import product
-    text = f" {note.lower()} "
-    flags = [c for c, words in product.config()["hints"].items() if any(w in text for w in words)] + [c for c in product.CLASSES if c.replace("_", " ") in text]
-    if not note.strip():
-        return ["goods_note is empty: say what the goods are, some may not be sold without a listing or certificate"]
-    out = []
-    for m in markets:
-        docs, unknown = product.documents_needed(sorted(set(flags)), m, True)
-        out += [f"Before one unit is sold or listed in {m}: {d['document']}. By: {d['who']} ({', '.join('F:' + f for f in d['facts'])})" for d in docs if d["class"] != "any"]
-        out += [f"{m}: the goods look like {u} and this repo has no rule for that there. Ask the authority before selling" for u in unknown]
-    return out
-
-
 def bet_size(money: float) -> float:
     return max(money / 4, min(money, ONE_BET))
+
+
+def ads_ceiling(stop: float) -> float:
+    """Most USD of ads a day in a simulated year when the owner named no limit. Without one a lucky year of the simulation buys more ads in a month than the whole bet.
+    One blind week must not cost more than the stop; up to ONE_PERSON a day is open to every winner, because by then it pays for itself."""
+    return max(ONE_PERSON, stop / BLIND_DAYS)
+
+
+def allowance(home: str, company: bool) -> dict | None:
+    """What a resident may pay to foreign ad platforms by card, from data/ad_allowance.toml, with the yearly and daily sum in USD where a law sets one."""
+    rows = [a for a in _toml("data/ad_allowance.toml")["allowance"] if a["home"] == home and a["who"] in ("any", "company" if company else "person")]
+    if not rows:
+        return None
+    a = rows[0]
+    if a["kind"] != "law":
+        return {"kind": a["kind"], "text": a["text"], "lawful_way_out": a["lift"]}
+    f = listings.load().facts[a["fact"]]
+    year = f["value"] * a["times"] * facts.usd_per(f["unit"][:3])
+    return {"kind": "law", "text": f"{f['claim']}: {f['value']:,} {f['unit'][:3]} [F:{f['id']}] = {year:,.0f} USD a year = {year / 365:.2f} a day at the official rate", "usd_a_year": round(year), "usd_a_day": round(year / 365, 2), "lawful_way_out": a["lift"]}
+
+
+def guessed(x: dict, home: str) -> bool:
+    """Leans on an unsourced core input that the owner cannot replace cheaply. In the home market a few dozen dollars of ads, one wholesaler and one courier give the real numbers, so goods sold there are not held back."""
+    return bool(CORE & set(x["unsourced_inputs"])) and (x["market"] != home or x["model"] in LAST)
+
+
+def rank(x: dict, home: str, wanted: list[str] = ()) -> tuple:
+    """Order of the options: the owner's own wish, then guesses that are hard to check behind the rest, then verdict, chance of a loss, share of stores that win."""
+    return (x["model"] not in wanted, guessed(x, home), ORDER[x["verdict"]], x["model"] in LAST, x["p_loss_1y"], -x["beat_share"])
+
+
+def turning_refusals(market: str, model: str, ov: dict, c: scenario.Case) -> str | None:
+    """The share of refused cash parcels at which an order is worth no more than a typical new store pays for it."""
+    p = scenario.params.load_raw("markets")[market].get("cod_refuse")
+    if c.order.cod_share < 0.1 or c.order.cod_refuse <= 0 or p is None:
+        return None
+    left = lambda r: (x := scenario.build(market, model, {**ov, "market.cod_refuse": r})).unit.contribution - x.median_cpa      # noqa: E731
+    lo, hi = p.get("lo", p["v"]), p.get("hi", p["v"])
+    says = f"{c.order.cod_refuse:.0%} of cash parcels refused is assumed" + (f", {lo:.0%} to {hi:.0%} is possible" if lo < hi else "")
+    if left(0.0) <= 0:
+        return says + ": the typical store pays more for an order than it is worth at any refusal rate"
+    if left(0.95) > 0:
+        return None
+    a, b = 0.0, 0.95
+    for _ in range(40):
+        a, b = ((a + b) / 2, b) if left((a + b) / 2) > 0 else (a, (a + b) / 2)
+    return says + f". From {a:.0%} on an order is worth less than the typical store pays for it" + (": that lies inside the possible range, so get the courier's own rate for this category in writing before stock or ads" if lo <= a <= hi else "")
+
+
+def to_the_door(market: str, model: str, ov: dict, c: scenario.Case) -> str | None:
+    """Where the delivery price in the numbers is a locker, the same order brought to an address."""
+    home = scenario.tables()["markets"][market].get("home_delivery")
+    if home is None or c.order.delivery <= 0 or "market.local_delivery" in ov or scenario.tables()["models"][model].get("fulfil_fee"):
+        return None
+    h = scenario.build(market, model, {**ov, "market.local_delivery": home})
+    return (f"the numbers hold for a parcel to a locker or pick-up point, {c.order.delivery:.2f} USD. To the buyer's door it costs {h.order.delivery:.2f}: break-even {h.unit.contribution:.2f} instead of {c.unit.contribution:.2f}, "
+            f"{h.beat_share:.0%} of stores win instead of {c.beat_share:.0%}. Offer the locker first, or charge the difference for the door")
+
+
+LEGAL = re.compile(r"GPSR|VAT|[Rr]egist|[Ll]icen|[Pp]ermit|[Rr]epresentative|[Cc]ertificat|[Pp]ackag|authori[sz]|declar|\bban|LUCID")
 
 
 def ad_markup(home: str) -> float:
@@ -81,10 +131,12 @@ ABOUT_MONEY = re.compile(r"Stripe|Shopify Payments|PayPal|[Pp]ayout|Based there:
 ABOUT_GOODS = re.compile(r"GPSR|China|\b([Pp]arcels?|[Pp]ackaging|[Cc]ouriers?|[Rr]efus\w+|[Dd]uty|[Dd]ropship\w*|[Ww]holesale\w*|[Cc]osmetics|[Tt]oys|[Aa]pparel|[Gg]oods|stock|deliver\w*|cash)\b")
 
 
-def blockers(card: dict, resident: bool, digital: bool = False) -> list[str]:
-    """Lines of a country card that concern this owner. A card marks some lines for people who live there, some for people who do not."""
+def blockers(card: dict, resident: bool, digital: bool = False, record: bool = False, duties_first: bool = True) -> list[str]:
+    """Lines of a country card that concern this owner. A card marks some lines for people who live there, some for people who do not.
+    record: a merchant of record sells in its own name, so the owner needs no payment account, VAT number or company in the buyer's country."""
     skip = "From abroad:" if resident else "Based there:"
-    return [b for b in card.get("blockers", []) if not b.startswith(skip) and not (digital and ABOUT_GOODS.search(b))]
+    out = [b for b in card.get("blockers", []) if not b.startswith(skip) and not (digital and ABOUT_GOODS.search(b)) and not (record and b.startswith("From abroad:") and re.search("VAT|Stripe|company", b))]
+    return sorted(out, key=lambda b: not LEGAL.search(b)) if duties_first else out
 
 
 def seller_access(platform: dict, home: str) -> str:
@@ -171,22 +223,46 @@ def _own_figures(job) -> dict | None:
     return sim.run(market, model, bet, policy=pol, override=override, runs=runs, draws=120).summary()
 
 
-def _verdicts(rows: list[dict], runs: int, cap: float = float("inf")) -> bool:
-    """Replaces table figures by own simulations. False when numpy is not installed."""
+def _verdicts(rows: list[dict], runs: int, caps: list[tuple[float, str]]) -> bool:
+    """Replaces table figures by own simulations. caps: most USD of ads a day for each row, and whose limit that is. False when numpy is not installed."""
     try:
         from . import studies
     except ImportError:
         return False
-    got = studies.pmap(_own_figures, [(x["market"], x["model"], x["money_for_this_bet_usd"], x["stop_this_bet_after_losing_usd"], x["_override"], runs, cap) for x in rows])
-    for x, s in zip(rows, got):
+    got = studies.pmap(_own_figures, [(x["market"], x["model"], x["money_for_this_bet_usd"], x["stop_this_bet_after_losing_usd"], x["_override"], runs, cap) for x, (cap, _) in zip(rows, caps)])
+    for x, s, (cap, whose) in zip(rows, got, caps):
         c = scenario.build(x["market"], x["model"], x["_override"])
         x |= {"verdict": studies.verdict(c, s, x["unsourced_inputs"]), "p_loss_1y": round(s["p_loss"], 3), "profit_p50_1y": round(s["profit_p50"]), "profit_p95_1y": round(s["profit_p95"]),
               "beat_share": round(c.beat_share, 3), "ads_spent_in_the_typical_year_usd": round(s["ad_spend_p50"]), "products_tested_on_average": round(s["tests_mean"], 1),
               "average_result_without_the_best_twentieth_usd": round(s["profit_mean_without_best_5pct"]), "ads_a_day_in_the_best_twentieth_usd": round(s["peak_spend_p95"]),
-              "figures_from": f"{runs} simulated years at this money, this stop and {x['fx_loss_pct']}% lost in currency conversion"
-              + (f", never over {cap:g} USD of ads a day" if cap < float("inf") else "")
+              "figures_from": f"{runs} simulated years at this money, this stop and {x['fx_loss_pct']}% lost in currency conversion, never over {cap:,.5g} USD of ads a day ({whose})"
               + (f", with {', '.join(f'{k} = {v}' for k, v in x['_override'].items() if k != 'common.fx_loss')}" if len(x["_override"]) > 1 else "")}
     return True
+
+
+def income_paths(intake: dict) -> list[dict] | None:
+    """For an owner who can write software: ways to earn the first money that need no ad budget, soonest money first."""
+    if not any(re.search(r"develop|program|software|code|coding|engineer", str(x), re.I) for x in intake.get("skills", [])):
+        return None
+    return [{k: x[k] for k in ("id", "name", "start_cost_usd", "fee", "payout_mena", "first_step", "stop_rule")} for x in _toml("data/dev_paths.toml")["path"][:3]]
+
+
+def running_store(intake: dict) -> dict | None:
+    """The owner already sells: that store is the first path, a new one is compared with it."""
+    sales, profit, shops = float(intake.get("store_sales_month_usd") or 0), float(intake.get("store_profit_month_usd") or 0), intake.get("store_and_ads_accounts", [])
+    if not sales and not profit and not shops:
+        return None
+    from . import buy
+    out = {"what": f"a store that sells {sales:,.0f} USD a month" if sales else f"accounts at {', '.join(shops)}. Ask whether that store sells, how much a month and what stays after all costs (`store_sales_month_usd`, `store_profit_month_usd`). If it does, this path comes before every option below; if it is empty, skip it",
+           "steps": ["`rb.go-live` step 1b: connect it read-only, all caps from its own last 30 days",
+                     "`calibrate` its order and ad exports: its own cost per order and refusals beat every number in this repo from about 100 orders on",
+                     "`cash state/cash.toml`: 90 days of bank balance before one more dollar goes into ads",
+                     "Raise what works there: ads by 30% steps while the last 7 days cost 70% of break-even or less (`adtest`), then a second product, then a second country of the same store",
+                     "A second store only when the first pays its fixed cost and runs a week without the owner (docs/capital.md, Several stores), or buy one: `buy <price> <monthly profit>`"]}
+    if profit:
+        worth = buy.deal(24 * profit, profit)["most_to_pay_for_24_month_payback"]
+        out["compare"] = f"it earns about {profit * 12:,.0f} USD a year. An option below has to beat what the same money and hours add there. Measure for a purchase: a store with this profit is worth at most {worth:,.0f} USD, paid back in 24 months (`buy`)"
+    return out
 
 
 def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
@@ -203,23 +279,33 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     if odd := set(per_model) - set(scenario.tables()["models"]):
         raise ValueError(f"[overrides.{odd.pop()}]: no such model. Models: {', '.join(scenario.tables()['models'])}")
     want = {m.upper() for m in intake.get("markets", [])}
+    wanted = list(intake.get("want_models", []))
+    if odd := set(wanted) - set(scenario.tables()["models"]):
+        raise ValueError(f"want_models: no model {odd.pop()}. Models: {', '.join(scenario.tables()['models'])}")
     known = scenario.tables()["markets"]
     cards = {c["id"]: c for c in _toml("data/countries.toml")["country"]}
     if bad := sorted(m for m in want | {home} if len(m) != 2 or not m.isalpha() or (m in want and m not in known and m not in cards)):
         raise ValueError(f"unknown country code {', '.join(bad)}: use two-letter ISO codes with a card in data/countries.toml or a block in data/model/markets.toml")
+    if intake.get("goal", "") not in ("", "income", "growth"):
+        raise ValueError(f"goal = {intake['goal']!r}: use income (money to live on within months), growth (build a business) or leave it empty")
     refuse = set(intake.get("exclude_models", []))
     routes = {r["id"]: r for r in _toml("data/routes.toml")["route"]}
     plats = {p["id"]: p for p in _toml("data/platforms.toml")["platform"]}
     feas = feasibility()
     budgets = sorted({k[2] for k in feas})
     rows, blocked, reached = [], {}, set()
+    paths = _toml("data/model/paths.toml")
     markup = ad_markup(home)
+    limit = allowance(home, home in company) if ads else None
+    per_day = float(intake.get("ads_per_day_usd") or 0)
+    # An EU trader under the VAT limit owes the home VAT on ads billed from another member state and never gets it back [K]
+    vat_on_ads = known[home]["vat"] if intake.get("vat_registered") is False and home in goods.EU and home in known else 0.0
     refused = listings.load().facts.get(f"{home.lower()}.ads.card_refused")
     if refuse:
         blocked["exclude_models"] = f"left out at the owner's wish: {', '.join(sorted(refuse))}"
     for m in sorted(want - set(known)):
         blocked[f"market {m}"] = f"no parameters in data/model/markets.toml: this is missing data, not a verdict. Read `show {m}`, add the numbers it lists as unknown, then rerun"
-    for path in _toml("data/model/paths.toml")["path"]:
+    for path in paths["path"]:
         r, simulated = routes[path["route"]], path["evidence"] == "simulated"
         base = home
         if r["residence"] != (home if home in KNOWN else "other"):
@@ -263,6 +349,8 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                 ov = {"common.fx_loss": r["fx_loss_pct"] / 100, **own, **per_model.get(model, {})}
                 if intake.get("vat_registered") is False and market == home:       # under the limit: no VAT leaves the price, and none on costs comes back
                     ov = {"common.cost_vat": known[home]["vat"], **ov, "market.vat": 0.0}
+                if vat_on_ads:
+                    ov = {"common.ad_markup": vat_on_ads, **ov}
                 if markup and market != home and base == home:       # the home market's own ad price holds it already
                     ov = {"common.ad_markup": markup, **ov}
                 try:
@@ -275,7 +363,17 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                 if simulated and f is None:
                     blocked.setdefault(f"{model}: not simulated yet, run `study feasibility`", []).append(market)
                     continue
-                row = {"route": r["id"], "model": model, "market": market, "platforms": [p for p in path["platforms"] if p not in ELSEWHERE or ELSEWHERE[p] == market], "money_for_this_bet_usd": round(bet, 2),
+                shops_there, gap = [p for p in path["platforms"] if p not in ELSEWHERE or ELSEWHERE[p] == market], None
+                if model == "marketplace_local" and r["residence"] == "other":       # the numbers are a marketplace's fees: a web shop is not the place
+                    place = paths["marketplaces"][market]
+                    shops_there = place["cards"]
+                    if not shops_there:
+                        gap = (f"the numbers are the fees of {place['fees']}, and this repo has no card for it: who may sell, how it pays out and which papers it wants are not known here. "
+                               f"Read its own seller page first; `show {market}` holds the fees that were read")
+                        if market != base:
+                            blocked.setdefault(f"marketplace_local: no platform card for {place['fees']}, so nobody here can say whether a seller from {base} may list there. Missing work, not a verdict", []).append(market)
+                            continue
+                row = {"route": r["id"], "model": model, "market": market, "platforms": shops_there, **({"platform_missing": gap} if gap else {}), "money_for_this_bet_usd": round(bet, 2),
                        "stop_this_bet_after_losing_usd": round(stop, 2), "model_confidence": scenario.tables()["models"][model]["confidence"]}
                 if simulated:
                     row |= {"bet": (f"one of 4 bets: {bet:.0f} of {money:.0f} USD" if money >= 4 * ONE_BET else f"{bet:.0f} of {money:.0f} USD: more does not raise the odds of one untested store, the rest waits for a winner" if bet < money else "all the money in one store")}
@@ -294,7 +392,9 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                     row |= {"verdict": "listing test", "first_test": listings.first_test(c.order.price, c.order.goods + c.order.inbound, home, money)}
                 if base != home:
                     row["through_company_in"] = f"{base}: that company is the seller. Its owner lives in {home}: have the bank, the payment provider and a tax adviser in both countries confirm it in writing first"
-                rows.append(row | {"fx_loss_pct": r["fx_loss_pct"], "_route": r, "_override": ov, "_rank": (fixed, r["fx_loss_pct"])})
+                abroad_card = base != home or (r.get("company_in") in company and r.get("company_in") != home)      # ads paid by the card of a company the owner already has elsewhere
+                at_home = market == home and c.order.platform_pct > 0 and scenario.tables()["models"][model]["channel"] == "marketplace_ads"       # marketplace ads are paid in home currency [K]
+                rows.append(row | {"fx_loss_pct": r["fx_loss_pct"], "_route": r, "_override": ov, "_rank": (fixed, r["fx_loss_pct"]), "_card": not (abroad_card or at_home)})
     for m, model in sorted({(m, model) for m, model, _ in feas if m in (want or {home})} - reached):
         blocked.setdefault(f"{model}: simulated, but no route card says how a resident of {home} gets paid for it there", []).append(m)
     best: dict[tuple, dict] = {}
@@ -305,11 +405,20 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     for x in rows:
         del x["_rank"]
     sims = [x for x in best.values() if x["verdict"] != "listing test"]
+    capped = limit if limit and limit["kind"] == "law" and not per_day else None
+    near, without = [], []
     if simulate:
-        near = sorted((x for x in sims if ORDER[x["verdict"]] <= 3 and x["first_test"]["products_affordable_now"] >= 1),
-                      key=lambda x: (ORDER[x["verdict"]], x["model"] in LAST, x["p_loss_1y"], -x["beat_share"]))[:max(12, top)]
-        if near and _verdicts(near, 1200, float(intake.get("ads_per_day_usd") or "inf")):
+        near = sorted((x for x in sims if ORDER[x["verdict"]] <= 3 and x["first_test"]["products_affordable_now"] >= 1), key=lambda x: (ORDER[x["verdict"]] > 2, rank(x, home, wanted)))[:max(12, top)]
+        free = [(per_day, "the owner's limit") if per_day else (ads_ceiling(x["stop_this_bet_after_losing_usd"]), "no limit given: this model's ceiling, `ads_ceiling` in playbook/choose.py") for x in near]
+        told = [(min(cap, capped["usd_a_day"]), f"the yearly card allowance of {home}") if capped and x["_card"] and capped["usd_a_day"] < cap else (cap, whose) for x, (cap, whose) in zip(near, free)]
+        if near and told != free:
+            without = [dict(x) for x in near]
+            _verdicts(without, 1200, free)
+        if near and _verdicts(near, 1200, told):
             sims = [x for x in sims if x in near or ORDER[x["verdict"]] > 2 or x["first_test"]["products_affordable_now"] < 1]       # everything shown was simulated with the owner's own figures
+        if capped and without:
+            brief = lambda x: {k: x[k] for k in ("model", "market", "verdict", "p_loss_1y", "profit_p50_1y", "profit_p95_1y")}       # noqa: E731
+            capped["result_with_and_without_it"] = [{"with": brief(x), "without": brief(y)} for x, y, (cap, _), (more, _) in zip(near, without, told, free) if cap != more and min(ORDER[x["verdict"]], ORDER[y["verdict"]]) <= 2]
     for x in sims:
         if ORDER[x["verdict"]] > 2:
             blocked.setdefault(f"{x['model']} {x['verdict']}", []).append(x["market"])
@@ -318,7 +427,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         elif x["first_test"]["products_affordable_now"] < 1:
             blocked.setdefault(f"{x['model']}: one product test and a month of bills are over the stop", []).append(x["market"])
     good = sorted((x for x in sims if ORDER[x["verdict"]] <= 2 and x["first_test"]["products_affordable_now"] >= 1),
-                  key=lambda x: (ORDER[x["verdict"]], x["model"] in LAST, x["p_loss_1y"], -x["beat_share"]))[:top]
+                  key=lambda x: rank(x, home, wanted))[:top]
     legal = _toml("data/legal.toml")["legal"]
     shops: dict[tuple, dict] = {}
     for x in (x for x in best.values() if x["verdict"] == "listing test"):       # one row per route and model, markets together
@@ -326,9 +435,14 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         y["market"].append(x["market"])
     for x in [*good, *shops.values()]:
         r = x.pop("_route")
+        x.pop("_card", None)
         ov = x.pop("_override", None) or {}
         if x in good:
-            f = x["first_test"]
+            f, case = x["first_test"], scenario.build(x["market"], x["model"], ov)
+            if told := to_the_door(x["market"], x["model"], ov, case):
+                x["delivery_assumed"] = told
+            if told := turning_refusals(x["market"], x["model"], ov, case):
+                x["refusals_assumed"] = told
             f["keep_kill_table"] = [f"spent {k['spend_usd']}: " + (f"drop under {k['min_orders_to_continue']} orders, " if k['min_orders_to_continue'] else "too early to drop, ") + f"a winner so far from {k['min_orders_to_scale']}, raise by 30% while the last 7 days cost 70% of break-even or less"
                                     for k in adtest.table(f["breakeven_cpa"], f["median_new_store_cpa"], multiples=(1, 2, 3, 5))]
             x["product_must"] = product_bar(x["market"], x["model"], override=ov)
@@ -337,7 +451,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
             x["release_first_usd"] = min(round(tests + bills), x["stop_this_bet_after_losing_usd"])
             x["release_rule"] = (f"{n} product tests at {f['all_in_per_product_usd']:.0f} = {tests:.0f} USD, plus {f['months_of_bills']} month(s) of store plan and apps at {f['monthly_bills_usd']:.0f} = {bills:.0f}. "
                                  f"The typical year of this option ends at {x['profit_p50_1y']:.0f}. The rest of the money stays where it is until a product passes; the stop is a ceiling, not a budget")
-            if other := google_instead(x["market"], x["model"], ov, scenario.build(x["market"], x["model"], ov)):
+            if other := google_instead(x["market"], x["model"], ov, case):
                 x["cheaper_channel"] = other
         x["seller_access"] = {p: seller_access(plats[p], home) for p in x["platforms"]}
         x["not_verified"] = r["unverified"][:3]
@@ -351,11 +465,25 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         if lang:
             x["languages_the_owner_cannot_check"] = lang
         digital = scenario.tables()["models"][x["model"]]["supply"] == "none"
-        abroad = [] if home in markets else [f"{home}, where the owner lives: {b}" for b in blockers(cards.get(home, {}), True, digital) if ABOUT_MONEY.search(b)]
-        x["before_the_first_order"] = abroad + r["risks"][:3] + [f"{m}: {b}" for m in markets[:2] for b in blockers(cards.get(m, {}), m == home, digital)[:2]]
+        record = digital and set(x["platforms"]) <= {"gumroad", "lemonsqueezy"}
+        seats = company | {home}
+        abroad = [] if home in markets else [f"{home}, where the owner lives: {b}" for b in blockers(cards.get(home, {}), True, digital, duties_first=False) if ABOUT_MONEY.search(b)]
+        x["before_the_first_order"] = ([x["platform_missing"]] if "platform_missing" in x else []) + abroad + r["risks"][:3] + [f"{m}: {b}" for m in markets[:2] for b in blockers(cards.get(m, {}), m in seats, digital, record)]
+        if not digital:
+            x["before_the_first_order"] += [line for m in markets[:2] for line in goods.from_abroad(m, home, company)]
+        if len(markets) > 2:
+            x["before_the_first_order"].append(f"the same for each other country before it opens: {', '.join(f'`show {m}`' for m in markets[2:5])}" + (f" and {len(markets) - 5} more" if len(markets) > 5 else ""))
         x["legal_list"] = [f"legal {m}" if m in legal else f"{m}: no list in this repo. That is missing work, not permission: `show {m}`, then its ministry's site" for m in dict.fromkeys([*markets[:3], home])]
         x["money_limits"] = [f"{p}: {CAPS[p][0]}" for p in x["platforms"] if p in CAPS and x["money_for_this_bet_usd"] > CAPS[p][1]]
-    goods = float(intake.get("goods_on_hand_usd", 0))
+    held = float(intake.get("goods_on_hand_usd", 0))
+    words = " ".join(str(intake.get(k, "")) for k in ("goods_note", "goods_plan")).strip()
+    own_goods = None
+    if words:
+        carry = [x for x in [*good, *shops.values()] if x["model"] in goods.OWN]
+        shown = sorted({x["model"] for x in carry})
+        own_goods = {"goods": words, "read_as": goods.classes(words), "papers": [line for m in sorted(want | {home}) for line in goods.papers(words, m) + goods.from_abroad(m, home, company)],
+                     "options_that_sell_them": shown or "none: every option here sells somebody else's goods or files",
+                     "why_not": {k: v for k, v in blocked.items() if k.split()[0].strip(":") in goods.OWN}}
     if good and good[0]["verdict"] == "start with limits":
         answer = "start, with the stop on each option"
     elif good and good[0]["verdict"] == "measure first":
@@ -368,12 +496,36 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         answer = "no paid test is justified. Listing tests only: fees and samples, no ads, stop by the visit rule"
     else:
         answer = "do not start a store with this capital and these limits. Read `blocked` for what would open a way"
+    if capped and not good and (open_ := [x for x in without if ORDER[x["verdict"]] <= 2]):
+        named = ", ".join(f"{x['model']} in {x['market']}" for x in open_[:4])
+        answer = (f"no store with bought ads inside the yearly card allowance of {home} ({capped['usd_a_day']:.2f} USD a day). Without that limit {len(open_)} option(s) pass as a bounded test ({named}). "
+                  "First get the lawful way past it in writing (`ad_allowance`), then rerun with `ads_per_day_usd` set to what it allows. " + ("Until then listing tests only: no ads" if shops else "Until then: no start"))
+    if good and "inside the possible range" in good[0].get("refusals_assumed", ""):
+        answer += ". Before stock or ads get the refusal rate from two couriers in writing: `refusals_assumed` of the first option says from which rate on it loses"
+    if own_goods and not isinstance(own_goods["options_that_sell_them"], list):
+        answer = f"no option below sells the owner's own goods ({words}): see `own_goods` for what closed those models and the papers to get first. For the rest: " + answer
+    if weak := [x for x in good if CORE & set(x["unsourced_inputs"]) and ORDER[x["verdict"]] < ORDER[good[0]["verdict"]]]:
+        answer += f". {len(weak)} option(s) further down look better only on figures nobody has sourced ({weak[0]['model']} in {weak[0]['market']}): measure those before you believe them"
+    if (income := income_paths(intake)) and (not good or intake.get("goal") == "income"):
+        answer = f"paid work as a developer first: `income_paths`, {income[0]['id']} before the others. " + ("The typical year of every store below ends under zero, so none is an income. " if good else "") + "For a store: " + answer
+    store = running_store(intake)
+    if store:
+        answer = ("the running store first, see `running_store`; a new one is a side bet to compare with it. " if intake.get("store_sales_month_usd") or intake.get("store_profit_month_usd")
+                  else f"first ask whether the store at {', '.join(intake['store_and_ads_accounts'])} already sells: if so, `running_store` comes before everything below. ") + "For a new store: " + answer
+    if wanted:
+        missed = [w for w in wanted if not any(x["model"] == w for x in [*good, *shops.values()])]
+        better = next((x for x in sorted(good, key=lambda x: rank(x, home)) if x["model"] not in wanted), None)
+        mine = next((x for x in good if x["model"] in wanted), None)
     gate = f"Cards of {home} are refused by the ad platforms [F:{refused['id']}]. No paid test before the owner has a legal way to pay for ads, its markup in writing, and knows who owns the ad account" if refused and good else None
     if gate:
         answer = "not yet: settle `gate` first. Then: " + answer
     notes = ["A stop is a trigger, not a floor: bills already under way usually take the loss 10 to 40% past it. The stops printed here already sit that far inside the limits the owner gave.",
              "Doing nothing keeps the capital. Every option has to beat that after tax and the owner's hours; neither is in the simulation.",
              "Read the route card and the country card of the option (`show <id>`), then rerun `sim` with the owner's own numbers."]
+    if income:
+        notes.append("`income_paths` holds the first 3 of 12: `find developer --kind path` for all. Counts of app and plugin stores say most products there never sell, so paid jobs come first")
+    if intake.get("goal") == "income" and good:
+        notes.append("Goal is income: a new store pays nobody in the typical first year (`profit_p50_1y`). Keep the job or the paid work until 3 months in a row stay above zero after all costs")
     if capital < 100:
         free = [c["id"] for c in _toml("data/channels.toml")["channel"] if c["min_test_usd"] == 0]
         notes.append(f"No capital: first earn it with paid-in-advance work or orders for local goods, docs/capital.md, plan 0. Channels that cost nothing to try (`show <id>`): {', '.join(free)}")
@@ -384,14 +536,24 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     search = min(total, 0.35 * capital)
     if monthly < search and monthly / OVERRUN < 0.35 * bet_size(capital):
         notes.append(f"The simulated year stops for good at the monthly loss limit ({monthly:.0f} USD, taken with room for bills under way). With a pause to the next month instead, up to {search:.0f} USD can go in the year: both limits are the owner's, so ask which one ends the project")
+    if capped and good and (shut := [f"{y['model']} in {y['market']}" for x, y in zip(near, without) if ORDER[y["verdict"]] <= 2 < ORDER[x["verdict"]]]):
+        notes.append(f"Closed only by the card allowance of {home}: {', '.join(shut)}. The figures without it stand in `ad_allowance`, with the lawful way past it")
+    if wanted and missed:
+        notes.append(f"Wished and not among the options: {', '.join(missed)}. The reason stands in `blocked`, in the line that begins with the model")
+    if wanted and mine and better and rank(better, home) < rank(mine, home):
+        notes.append(f"The owner's wish stands first. {better['model']} in {better['market']} looks better by the numbers: {better['p_loss_1y']:.0%} of years lose against {mine['p_loss_1y']:.0%} for {mine['model']}, typical year {better['profit_p50_1y']:.0f} against {mine['profit_p50_1y']:.0f}"
+                     + (", and it rests on sourced inputs" if CORE & set(mine["unsourced_inputs"]) and not CORE & set(better["unsourced_inputs"]) else ""))
+    if any("model.repeat_orders_90d" in v for v in (own, *per_model.values())):
+        notes.append("model.repeat_orders_90d is in the numbers: break-even is per new buyer with the orders of the next 90 days, money of day 90 counted on day 1. Only a rate measured on at least 50 own buyers, 90 days after their first order, counts. A hope here turns a losing ad into a winner on paper")
     if not intake.get("monthly_loss_limit_usd"):
         notes.insert(0, f"Nobody gave a monthly loss limit: {monthly:.0f} USD was assumed. It decides which options are open, so ask the owner")
     used = {r.get("company_in") for r in routes.values()} | {x["through_company_in"][:2] for x in rows if "through_company_in" in x}
     if idle := sorted(company - {home} - used):
         notes.append(f"No route here uses the owner's company in {', '.join(idle)}. That is a gap in data/routes.toml, not a verdict: write the route (payments, bank, tax) before relying on this list")
-    if goods > 0:
-        notes[:0] = goods_papers(str(intake.get("goods_note", "")), sorted(want | {home}))
-        notes.insert(0, f"The owner already holds goods worth {goods:.0f} USD: that decision comes first and does not need this list. docs/capital.md, section on goods, then `stock`.")
+    if held > 0:
+        if not words:
+            notes.insert(0, "goods_note is empty: say what the goods are, some may not be sold without a listing or certificate")
+        notes.insert(0, f"The owner already holds goods worth {held:.0f} USD: that decision comes first and does not need this list. docs/capital.md, section on goods, then `stock`.")
     if float(intake.get("hours_per_week", 15)) < 10:
         notes.append("Under 10 hours a week: no cash on delivery (daily confirmation calls) and one product at a time.")
     if len(good) > 1:
@@ -402,8 +564,12 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
     if intake.get("vat_registered") is None and known.get(home, {}).get("vat") and any(home in x["market"] for x in [*good, *shops.values()]):       # the setting changes the home market only
         notes.append(f"VAT was taken out of every price as if the owner were registered. If the owner is under the limit in {home}, set vat_registered = false: the break-even rises, but by less than the VAT, because VAT on goods, parcels and couriers then stays a cost")
     if intake.get("vat_registered") is False and known.get(home, {}).get("vat"):
-        notes.append("vat_registered = false: VAT stays in the price, and VAT on goods, imports and couriers counts as a cost. Not added: VAT on commissions, payment fees and apps. Ask the platform whether it bills it")
-    return {"answer": answer, **({"gate": gate} if gate else {}), "total_stop_usd": round(search, 2), "monthly_loss_limit_usd": monthly, "options": good, "listing_tests": list(shops.values()),
+        notes.append("vat_registered = false: VAT stays in the price, and VAT on goods, imports and couriers counts as a cost"
+                     + (f". Ads bought from Meta, Google or TikTok carry {vat_on_ads:.0%} on top: the bill comes without VAT from another country, the buyer owes the home rate on it and gets nothing back (reverse charge) [K]. It needs a VAT number and a return before the first ad: ask the accountant" if vat_on_ads else "")
+                     + ". Not added: VAT on commissions, payment fees and apps. The same rule can hold for them: ask the platform and the accountant")
+    if limit and limit["kind"] == "law" and per_day > limit["usd_a_day"]:
+        notes.append(f"ads_per_day_usd = {per_day:g} is over the yearly card allowance of {home}, {limit['usd_a_day']:.2f} a day. It holds only with the lawful way past it in `ad_allowance`, in writing")
+    return {"answer": answer, **({"gate": gate} if gate else {}), **({"running_store": store} if store else {}), **({"income_paths": income} if income else {}), **({"own_goods": own_goods} if own_goods else {}), **({"ad_allowance": limit} if limit else {}), "capital_row_usd": round(min(capital, 3 * total)), "total_stop_usd": round(search, 2), "monthly_loss_limit_usd": monthly, "options": good, "listing_tests": list(shops.values()),
             "blocked": blocked, "notes": notes}
 
 

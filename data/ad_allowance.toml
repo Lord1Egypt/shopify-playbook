@@ -1,0 +1,82 @@
+# What a resident may pay to foreign ad platforms in a year with a card of the home country. Read by playbook/choose.py: used as `ads_per_day_usd` when the owner gave none.
+# fact = the amount, in its own currency. times = payments of that amount a year. who: person, company, or any. A home company takes the company row, everyone else the person row.
+# kind: law = a yearly ceiling, applied. bank = every bank sets its own limit, only told. none = no lawful card budget at all, only told: `choose` closes with its gate.
+# lift = the lawful way past the ceiling. Get it in writing from the bank or the agency before a budget is planned.
+# Ads inside a home marketplace are paid in home currency and do not count [K].
+
+[[allowance]]
+home = "MA"
+who = "person"
+kind = "law"
+fact = "ma.fx.ecommerce.personal"
+times = 1
+lift = "a company in the trade register: 50,000 MAD a year without a foreign currency account [F:ma.fx.ecommerce.company], 2,000,000 with the start-up label [F:ma.fx.ecommerce.startup]; an exporter pays ads from the 70% of export money kept in foreign currency [F:ma.fx.export.kept_share]"
+
+[[allowance]]
+home = "MA"
+who = "company"
+kind = "law"
+fact = "ma.fx.ecommerce.company"
+times = 1
+lift = "export money: up to 70% of it may stay in foreign currency and pay foreign ads [F:ma.fx.export.kept_share], so the first sales abroad come from wholesale or marketplaces; or the start-up label, 2,000,000 MAD a year [F:ma.fx.ecommerce.startup]"
+
+[[allowance]]
+home = "BD"
+who = "any"
+kind = "law"
+fact = "bd.ads.payment.sme_card"
+times = 1
+lift = "a local advertising agency pays the foreign platform, no separate approval needed [F:bd.ads.payment.agency]: get its fee in writing and the ad account in the owner's name. A freelancer who exports pays from the Freelancer Card [F:bd.fx.freelancer_card]. The card itself needs registration as a small firm"
+
+[[allowance]]
+home = "TN"
+who = "person"
+kind = "law"
+fact = "tn.fx.card.personal"
+times = 1
+lift = "a resident company: 10,000 TND a year [F:tn.fx.card.company]; above it a local agency that bills in dinars [K]"
+
+[[allowance]]
+home = "TN"
+who = "company"
+kind = "law"
+fact = "tn.fx.card.company"
+times = 1
+lift = "a local agency that buys the ads and bills in dinars [K]; the Startup label raises the card to 100,000 TND, in the note of [F:tn.fx.card.company]"
+
+[[allowance]]
+home = "LY"
+who = "any"
+kind = "law"
+fact = "ly.fx.personal_allowance"
+times = 1
+lift = "a local service that takes dinars and buys the ads [F:ly.ads.topup.creety]: not tested, its rate is not published; pay small sums and only into the owner's own ad account"
+
+[[allowance]]
+home = "PK"
+who = "any"
+kind = "law"
+fact = "pk.fx.card.personal"
+times = 1
+lift = "a firm asks its bank for a corporate card with its own limit [F:pk.fx.card.company]; a freelancer or IT firm pays ads from the special foreign currency account [F:pk.fx.freelancer.spend]"
+
+[[allowance]]
+home = "EG"
+who = "any"
+kind = "bank"
+text = "Pound debit cards do not pay abroad [F:eg.fx.card.debit]. Credit cards: each bank sets the limit [F:eg.fx.card.bank_rule], from 17,500 EGP on a classic card [F:nbe.card.online_fx.limit.classic.eg] to 200,000 on a top one [F:cib.card.online_fx.limit.top.eg], about 320 to 3,700 USD, a month as far as the pages say"
+lift = "a higher card tier or a card on a dollar account"
+
+[[allowance]]
+home = "NG"
+who = "any"
+kind = "bank"
+text = "Naira cards: the bank sets the limit, 40,000 USD a quarter at GTBank [F:ng.fx.card.gtbank], 10,000 at FirstBank [F:ng.fx.card.firstbank], 50,000 a year at Zenith [F:ng.fx.card.zenith]"
+lift = "a card on the owner's own dollar account [F:ng.fx.account.use]"
+
+[[allowance]]
+home = "DZ"
+who = "any"
+kind = "none"
+text = "The yearly allowance of 750 EUR is for travel [F:dz.fx.allowance] and pays online only for things tied to a trip [F:dz.fx.card.online_scope]: there is no lawful card budget for ads"
+lift = "sell at home with ads that a local firm buys and bills in dinars, or sell without ads; a reseller of ad money adds 8 to 20% [F:dz.ads.reseller_markup] and may close the account with your data in it"

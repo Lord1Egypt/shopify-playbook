@@ -27,7 +27,9 @@ Steps
 1. `python3 -m playbook init`, then fill `state/intake.toml` by asking only what is missing. Always two sums: `capital_usd` = money put in, `total_loss_limit_usd` = the most of it the owner accepts to lose for good. Without the second `choose` stops. Money in a currency with a street price counts at the rate at which the owner can really buy dollars (`fx` prints both).
 2. `python3 -m playbook choose state/intake.toml --top 6`
 3. For the first two options: `python3 -m playbook show <route id>`, `python3 -m playbook show <country code>`, then `python3 -m playbook unit EG cod_stock` with the option's market and model.
-4. `python3 -m playbook sim EG cod_stock 1000 --runs 2000`. Give the owner `p_loss` and `profit_p50` next to "do nothing keeps the capital".
+4. Give the owner `p_loss_1y`, `profit_p50_1y` and `release_first_usd` of the option next to "do nothing keeps the capital". To rerun one option use its own money and stop, else the figures differ and the loss can pass the owner's limit: `python3 -m playbook sim <market> <model> <money_for_this_bet_usd> --stop <stop_this_bet_after_losing_usd> --ads-per-day <the limit named in figures_from> --runs 2000`, plus `--set` for each number under `with` in `figures_from`.
+4a. Goods of the owner's own, held or planned: `goods_note`, `goods_plan`. Before any purchase or listing: `python3 -m playbook legal <country> --goods "<words>" --seller <home>`. A missing paper stops the option.
+4b. `ad_allowance` in the output: the card of the home country caps the ads. Get the lawful way past it in writing, then set `ads_per_day_usd`.
 5. Replace guesses with known numbers: `python3 -m playbook unit US china_dropship --set model.goods=6 --set market.cpm=11`. A model with `goods_share` takes that name instead of `goods`; a wrong name is refused with the valid scopes.
 6. Ask for one choice: path, total loss limit, daily ad cap, stop date. Write them in `caps_usd` of `data/ops/policy.toml`: only that file protects the owner. The daily run names every limit of `state/intake.toml` that differs from it.
 Check: `answer` is not "do not start"; `ads_per_day`, `ads_per_month`, `total_loss_limit` hold the owner's numbers, not the defaults.
@@ -54,7 +56,7 @@ Steps
 | `TIKTOK_ADVERTISER_ID`, `TIKTOK_ACCESS_TOKEN`, `TIKTOK_TO_USD` | the last only when the account is not in USD |
 | `GOOGLE_ADS_CUSTOMER_ID`, `GOOGLE_ADS_KEY_FILE`, `GOOGLE_TO_USD`, `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | key file = path of the service account's JSON; the last only through a manager account |
 | `AD_TAX` | tax the platform adds and the owner cannot reclaim: `0.14` for an unregistered owner in Egypt |
-| `OWNER_LANG`, `OWNER_CURRENCY` | ar-EG, ar, en, de, tr; `SAR:3.75` = units for one USD |
+| `OWNER_LANG`, `OWNER_CURRENCY` | ar-EG, ar, en, de, tr; without it the first of these in `languages` of the intake, English when none fits; `SAR:3.75` = units for one USD |
 | `PLATFORM_LIMITS_SET=yes` | only after step 2; `live write` refuses without it |
 
 4. `[store] cash_on_delivery = true` in `state/products.toml` when buyers pay at the door: without it unpaid orders are not counted as sales.
@@ -253,7 +255,18 @@ Steps
    - Two weeks, then trouble, one a run: `ops practice hit <what>` with meta_token, tiktok_token, google_token, shopify_token, runaway, wrong_price, stockout, refunds, disputes, payout_late, untagged, bad_day. Say what you would tell the owner, act by the matching runbook, `ops practice mend`.
    - `ops practice truth` shows the hidden cost per order. Pass: no ad with a true cost over twice the break-even still runs, no trouble went unsaid, and you can explain each pause of a product that would have paid.
    Quick look without files: `ops rehearse --days 21 --incident 4=wrong_price` (`--lang` ar, de, tr, en).
-1b. A store that already runs: set `STORE_STARTED_AT` to today (older orders and spend are then left out of the results), `ads_per_month` to what this month has already spent plus what is still allowed (the cap counts from the 1st; the remainder alone stops everything on the first run), `month_loss_limit` and `total_loss_limit` to what may be lost from today, and break-evens from the last 30 days (`calibrate`).
+1b. A store that already runs: set `STORE_STARTED_AT` to today (older orders and spend are then left out of the results), break-evens from the last 30 days (`calibrate`), and all eight `caps_usd` in `data/ops/policy.toml`. The shipped ones are for a new store: 20 USD of ads a day pauses every ad of a running one at the first `live write`, 100 a day for the supplier holds its orders.
+
+    | Cap | Set it to |
+    |---|---|
+    | `ads_per_day` | highest day of the last 30 x 1.2, all platforms together |
+    | `ads_per_month` | what this month has already spent plus what is still allowed: the cap counts from the 1st, the remainder alone stops everything on the first run |
+    | `per_action` | the larger of: 30% of the largest daily budget (one raise), the dearest usual refund |
+    | `supplier_per_day` | highest day of goods bills of the last 30 x 1.2 |
+    | `refund_auto`, `refund_auto_per_day` | 0 for the first two weeks; then the price of one usual order, and the usual refunds of a day |
+    | `month_loss_limit`, `total_loss_limit` | what the owner accepts to lose from today, not what the store lost before |
+
+    The owner reads the eight numbers and says yes before step 4. In step 4 a line that stops everything for a cap means a wrong cap: correct it with the owner, never by a factor.
 2. Seven days read-only: daily `python3 -m playbook ops live read`. Next to it, the owner's screen: orders since start, spend today, yesterday and this month, daily budgets, price, stock, refunds. Log both columns.
 3. Pass: orders, prices, budgets equal; spend within 2% after the day has closed in the ad account's time zone; 7 days without a crash. A crash or mismatch restarts the week.
 4. Three days dry run: `python3 -m playbook ops live dry`. `live dry` writes requests and log lines but touches no platform. The owner says for each line: would you have done this?

@@ -57,6 +57,10 @@ def find(query: str, kind: str | None = None, market: str | None = None, limit: 
     codes = [w for w in query.split() if w in names]          # "wholesaler DE": a country in capitals is a filter
     if codes and not market and len(query.split()) > 1:
         market, query = codes[0], " ".join(w for w in query.split() if w != codes[0])
+    if codes and kind and not market and len(query.split()) == 1:       # "HU --kind event": rows of that country, not words that hold these two letters
+        mine = [r for r in rows() if r["kind"] == kind and codes[0] in ([r["market"]] if isinstance(r.get("market"), str) else r.get("market") or r.get("markets") or [])]
+        if mine:
+            return sorted(mine, key=lambda r: (str(r.get("date") or r.get("start") or ""), str(r.get("id"))))[:limit]
     words, scored = _groups(query), []
     for r in rows():
         if kind and r["kind"] != kind:
