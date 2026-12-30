@@ -228,7 +228,8 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         return max(p.sells_per_day, ads / p.breakeven_cpa if p.breakeven_cpa > 0 else 0.0)
     cover = {p.id: p.stock / pace(p) if pace(p) > 0 else (float("inf") if p.stock >= 1 else 0.0) for p in s.products}
     rep.quiet = [f"product:{p.id}" for p in s.products if not p.draft and p.active and cover[p.id] < trips["stock_cover_days"]]
-    rep.off = [(f"product:{p.id}", safely(rep, lambda p=p: guard.last_reason("unpublish_product", f"product:{p.id}"), "read the audit log") or "") for p in s.products if not p.draft and not p.active]
+    rep.off = [(f"product:{p.id}", safely(rep, lambda p=p: guard.last_reason("unpublish_product", f"product:{p.id}"), "read the audit log") or "") for p in s.products if not p.active]
+    rep.off = [(t, why) for (t, why), p in zip(rep.off, [p for p in s.products if not p.active]) if why or not p.draft]
     rep.paid_back = safely(rep, guard.refunds_since_run, "read the audit log") or []
 
     def act(a: Action, do, verify, current=None) -> bool:
@@ -348,7 +349,7 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
     if s.payout_days_late >= trips["payout_late_days"]:
         s.problems.append(f"payout {s.payout_days_late} business days late: no budget increases until it lands")
     rep.numbers["stop_causes"] = [x for x in stop_all if "PAUSE ALL" not in x] + [f"price of {p.id} is {p.price:.2f} but the approved price is {prices[p.id]:.2f} (off sale since)" for p in s.products
-                                  if not p.active and not p.draft and prices.get(p.id) and abs(p.price / prices[p.id] - 1) * 100 > trips["price_change_pct"]]
+                                  if not p.active and prices.get(p.id) and abs(p.price / prices[p.id] - 1) * 100 > trips["price_change_pct"]]
     if stop_all:
         rep.trips += stop_all + s.problems
         if not dry_run:
