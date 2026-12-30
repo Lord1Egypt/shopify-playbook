@@ -3,6 +3,46 @@
 # without_ads: models that this route can also sell with no ad money, by listing them where buyers already look. The first platform sets the fees.
 # Used by: python3 -m playbook choose
 
+# Marketplaces behind `marketplace_local`, for routes that serve many countries. fees = whose commission data/model/markets.toml holds for that country.
+# cards = the ones with a card in data/platforms.toml that serve the country (the Jumia card is about Egypt only). Without a card `choose` names the marketplace and says that the card is missing,
+# and closes the model for a seller from another country: the fees alone do not say who may sell, how money comes home and which papers the platform wants.
+[marketplaces]
+AE = { fees = "noon", cards = ["noon", "amazon_ae"] }
+AR = { fees = "Mercado Libre", cards = ["mercadolibre"] }
+AT = { fees = "Kaufland.at", cards = ["kaufland"] }
+BD = { fees = "Daraz", cards = [] }
+BE = { fees = "bol", cards = ["bol"] }
+BG = { fees = "eMAG", cards = [] }
+BR = { fees = "Shopee and Mercado Livre", cards = ["mercadolibre"] }
+CO = { fees = "Mercado Libre", cards = ["mercadolibre"] }
+CZ = { fees = "Allegro.cz", cards = ["allegro", "kaufland"] }
+DK = { fees = "CDON", cards = [] }
+EG = { fees = "noon", cards = ["noon", "amazon_eg", "jumia"] }
+GH = { fees = "Jumia", cards = [] }
+GR = { fees = "Skroutz", cards = [] }
+HU = { fees = "Allegro.hu", cards = ["allegro"] }
+ID = { fees = "Shopee", cards = [] }
+IE = { fees = "Amazon.ie", cards = [] }
+JP = { fees = "Amazon.co.jp", cards = [] }
+KE = { fees = "Jumia", cards = [] }
+LK = { fees = "Daraz", cards = [] }
+MX = { fees = "Mercado Libre", cards = ["mercadolibre"] }
+MY = { fees = "Shopee", cards = [] }
+NG = { fees = "Jumia", cards = [] }
+NL = { fees = "bol", cards = ["bol"] }
+NZ = { fees = "Trade Me", cards = [] }
+PE = { fees = "Mercado Libre", cards = ["mercadolibre"] }
+PK = { fees = "Daraz", cards = [] }
+PL = { fees = "Allegro", cards = ["allegro", "kaufland"] }
+PT = { fees = "Worten", cards = [] }
+RO = { fees = "eMAG", cards = [] }
+SA = { fees = "Amazon.sa", cards = ["noon", "amazon_sa"] }
+SE = { fees = "CDON", cards = [] }
+SG = { fees = "Shopee", cards = [] }
+TH = { fees = "Shopee", cards = [] }
+TR = { fees = "Trendyol", cards = ["trendyol", "hepsiburada", "n11", "amazon_tr"] }
+VN = { fees = "Shopee", cards = [] }
+
 [[path]]
 route = "eg-sole-trader-cod-paymob"
 models = ["cod_stock"]
