@@ -269,8 +269,8 @@ class LiveWorld:
             ads.append(Ad(i, pid, active, self._usd(s.get("daily_budget") or 0), spend["today"].get(i, 0), spend["yesterday"].get(i, 0),
                           spend["last_7d"].get(i, 0), round(unclaimed(pid, 7) * share("last_7d")), spend["maximum"].get(i, 0), round(unclaimed(pid) * share("maximum")),
                           budget_known=bool(s.get("daily_budget"))))
-        self.tagged, seen_there = {}, set()
-        for client, _ in self.platforms:        # what can be paused there one by one: the name carries the product, and nothing else spends on it
+        self.tagged, seen_there, there = {}, set(), {}     # there: (platform, product) -> what its running rows may spend a day in USD, None = not visible
+        for client, fx in self.platforms:        # what can be paused there one by one: the name carries the product, and nothing else spends on it
             try:
                 rows = client.running()
                 seen_there.add(client.name.lower())
@@ -279,6 +279,13 @@ class LiveWorld:
                     m = TAG.search(r.get("adgroup_name") or r.get("name") or "")
                     if m and mixed.get(str(r.get("id")), {m[1]}) <= {m[1]}:
                         self.tagged.setdefault(f"other:{client.name.lower()}:{m[1]}", (client, []))[1].append(r)
+                groups: dict[tuple, list] = {}
+                for r in rows:
+                    m = TAG.search(r.get("adgroup_name") or r.get("name") or "")
+                    groups.setdefault((client.name.lower(), m[1] if m else ""), []).append(r)
+                for key, mine in groups.items():
+                    usd = client.a_day(mine) if hasattr(client, "a_day") else None
+                    there[key] = None if usd is None else usd * fx
                 for ident, pids in mixed.items():       # another campaign that also spends on this product keeps the key a person's
                     for pid in pids:
                         key = f"other:{client.name.lower()}:{pid}"
@@ -286,7 +293,7 @@ class LiveWorld:
                             del self.tagged[key]
             except Exception as exc:
                 problems.append(f"{client.name} does not list what is running there ({exc!r:.120}): single ads there are paused by hand today")
-        for platform, pid in sorted({(r[3], r[1]) for r in others if (today - r[0]).days < 7}):
+        for platform, pid in sorted({(r[3], r[1]) for r in others if (today - r[0]).days < 7} | set(there)):
             mine = [r for r in others if (r[3], r[1]) == (platform, pid)]
             spent = lambda days, mine=mine: sum(r[2] for r in mine if days is None or (today - r[0]).days < days)        # noqa: E731
 
@@ -300,7 +307,8 @@ class LiveWorld:
             known = pid if pid in self.eco else ""
             # Spend of an API platform on a product, and nothing with its tag is on any more: it was paused earlier today.
             off = platform in seen_there and pid and f"other:{platform}:{pid}" not in self.tagged and not self._others_spend(platform, pid)
-            ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, last > 0 and not off, last, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
+            plan = there.get((platform, pid))       # an ad that has not spent yet counts with its budget, or the cap would find room that is not there
+            ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, (last > 0 and not off) or (platform, pid) in there, last if plan is None else plan, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
                           spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, by_hand=f"other:{platform}:{pid}" not in self.tagged))
 
         products = []

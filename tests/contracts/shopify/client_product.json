@@ -14,7 +14,7 @@
    "X-Shopify-Access-Token": "<token>"
   },
   "body": {
-   "query": "query($id: ID!) { product(id: $id) { id title status\n          variants(first: 100) { nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }",
+   "query": "query($id: ID!) { product(id: $id) { id title status\n          variants(first: 100) { nodes { id title price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }",
    "variables": {
     "id": "gid://shopify/Product/77"
    }
@@ -37,7 +37,8 @@
         "unitCost": {
          "amount": "8.0"
         }
-       }
+       },
+       "title": "Default Title"
       },
       {
        "id": "gid://shopify/ProductVariant/2",
@@ -46,7 +47,8 @@
        "inventoryItem": {
         "tracked": false,
         "unitCost": null
-       }
+       },
+       "title": "Default Title"
       }
      ]
     }

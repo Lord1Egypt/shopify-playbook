@@ -38,7 +38,7 @@ def pmap(fn, jobs):
 
 # --- policy: how much to test, how strictly to keep, when to give up -------------------------------------------------
 
-RULES = {"daily check, kill under 5%": dict(kill_p=0.05), "daily check, kill under 10%": dict(kill_p=0.10), "daily check, kill under 15%": dict(kill_p=0.15),
+RULES = {"daily check, kill under 5%": dict(kill_p=0.05), "daily check, kill under 10%": dict(kill_p=0.10), "daily check, kill under 15%": dict(kill_p=0.15), "kill under 10%, no raise before 10 orders": dict(raise_from=10), "kill under 10%, no raise before 20 orders": dict(raise_from=20),
          "one look at 3 break-evens, keep at 70%": dict(sequential=False, keep_below=0.7), "one look at 3 break-evens, keep at 100%": dict(sequential=False, keep_below=1.0),
          "one look at 5 break-evens, keep at 70%": dict(sequential=False, test_mult=5.0, keep_below=0.7)}
 
@@ -46,7 +46,7 @@ RULES = {"daily check, kill under 5%": dict(kill_p=0.05), "daily check, kill und
 def _policy(job):
     (mk, md), (name, kw), loss, mt = job
     pol = replace(sim.Policy.for_capital(5000), max_loss=loss, max_tests=mt, **kw)
-    s = sim.run(mk, md, 5000, policy=pol, runs=3000, draws=200).summary()
+    s = sim.run(mk, md, 5000, policy=pol, runs=4000, draws=400).summary()
     return dict(market=mk, model=md, rule=name, max_loss=loss, max_tests=mt,
                 **{k: s[k] for k in ("p_loss", "p_winner", "profit_p5", "profit_p50", "profit_p95", "profit_mean", "profit_mean_se", "tests_mean")})
 
@@ -94,7 +94,7 @@ def weak_inputs(mk: str, md: str) -> list[str]:
 def _feas(job):
     mk, md, cap = job
     c = scenario.build(mk, md)
-    s = sim.run(mk, md, cap, runs=2000, draws=200).summary()
+    s = sim.run(mk, md, cap, runs=4000, draws=400).summary()
     mid = sim.run(mk, md, cap, runs=600, uncertain=False).summary()
     row = dict(market=mk, model=md, capital=cap, verdict=verdict(c, s, weak_inputs(mk, md)), unsourced_inputs=" ".join(weak_inputs(mk, md)), price=c.order.price,
                contribution_per_order=c.unit.contribution, breakeven_roas=(c.order.price / c.unit.contribution) if c.unit.contribution > 0 else "",
@@ -165,7 +165,7 @@ GUESSES = ("market.cpm", "market.cpa_market_adj", "model.base_price", "market.pr
 
 def _robust(job):
     mk, md, cap, label, ov = job
-    s, c = sim.run(mk, md, cap, runs=1200, draws=150, override=ov).summary(), scenario.build(mk, md, ov)
+    s, c = sim.run(mk, md, cap, runs=2400, draws=400, override=ov).summary(), scenario.build(mk, md, ov)
     return dict(market=mk, model=md, capital=cap, move=label, verdict=verdict(c, s, weak_inputs(mk, md)), p_loss=s["p_loss"], profit_p50=s["profit_p50"],
                 profit_mean=s["profit_mean"], profit_mean_se=s["profit_mean_se"], breakeven_cpa=c.unit.contribution, expected_cpa=c.median_cpa)
 
@@ -194,7 +194,7 @@ def robust():
 
 def _cap(job):
     (mk, md, capital), cap = job
-    s = sim.run(mk, md, capital, runs=2000, draws=200, policy=replace(sim.Policy.for_capital(capital), spend_cap=float(cap))).summary()
+    s = sim.run(mk, md, capital, runs=4000, draws=400, policy=replace(sim.Policy.for_capital(capital), spend_cap=float(cap))).summary()
     return dict(market=mk, model=md, capital=capital, ads_per_day_cap=cap, **{k: s[k] for k in ("p_loss", "profit_p5", "profit_p50", "profit_p95", "profit_mean", "profit_mean_se", "profit_mean_without_best_5pct", "peak_spend_p95")})
 
 

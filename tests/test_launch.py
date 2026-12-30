@@ -135,7 +135,7 @@ class InTheStore(unittest.TestCase):
         self.sign()
         self.go("publish")
         pid = self.made()["product"]
-        for change, why in (({"price": 4.5}, "one of them is wrong"), ({"price": 45.0, "stock": 0}, "nobody could buy"), ({"stock": 40, "status": "DRAFT"}, "not on sale")):
+        for change, why in (({"price": 4.5}, "one of them is wrong"), ({"price": 45.0, "stock": 0}, "restock first"), ({"stock": 40, "status": "DRAFT"}, "not on sale")):
             self.p.w["products"][pid].update(change)
             self.p.save()
             with self.assertRaisesRegex(Refused, why):
@@ -220,6 +220,20 @@ class InTheStore(unittest.TestCase):
         self.file.write_text(filled(daily_usd="5.0", price_usd="45.0").replace("# variant_price = { \"Black\" = 47.00 }", "variant_price = { \"Black\" = 40.00 }"), encoding="utf-8")
         self.go("draft")
         self.assertEqual(tomllib.loads((self.state / "products.toml").read_text())["product"][self.made()["product"]]["approved_price"], 40.0)
+
+    def test_the_wrong_currency_and_the_same_goods_twice(self):
+        self.p.w["currency"] = "EUR"
+        self.p.save()
+        self.file.write_text(filled(daily_usd="5.0", price="45.00", price_usd="45.0"), encoding="utf-8")       # 45 EUR written as 45 USD
+        with self.assertRaisesRegex(Refused, "the store sells in EUR: one EUR is about 1.088 USD, the file says 1"):
+            self.go("draft")
+        self.file.write_text(filled(daily_usd="5.0"), encoding="utf-8")
+        self.go("draft")
+        with self.assertRaisesRegex(Refused, "waits for the owner"):
+            self.go("publish")
+        self.assertIn(" EUR", cli._guard().waiting()[0][0]["params"]["price"])
+        self.file.with_name("mat-two.toml").write_text(self.file.read_text().replace('"wool-mat-de"', '"mat-two"'), encoding="utf-8")
+        self.assertIn("has the same title or store_url", self.go("check"))
 
     def test_caps_hold(self):
         self.on_sale()

@@ -93,6 +93,7 @@ class Report:
     running_usd: float = 0.0
     numbers: dict = field(default_factory=dict)     # what `ops total` adds up over several stores
     names: dict = field(default_factory=dict)
+    restock: list[dict] = field(default_factory=list)    # ads paused because the goods ran out: nothing starts them again by itself
     waiting: list[dict] = field(default_factory=list)    # requests of other commands that still wait for a signature
     quiet: list[str] = field(default_factory=list)  # products that sell nothing now although nothing is wrong today: off sale or out of stock
 
@@ -169,12 +170,32 @@ MAX_TEST = 5        # break-evens: a product still undecided here is dropped
 def numbers(s: Snapshot) -> dict:
     """What the guard wants to see before any spending."""
     return {"read_at": s.at, "ads_daily_budget_total": sum(a.daily_budget for a in s.ads if a.active),
+            "ads_google_budget": sum(a.daily_budget for a in s.ads if a.active and a.id.startswith("other:google:")),
             "ads_spent_today": s.spend_today if s.spend_today is not None else sum(a.spend_today for a in s.ads), "ads_spent_month": s.spend_month,
             "net_result_total": s.net_result, "net_result_month": s.net_result_month}
 
 
-def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = True) -> Report:
+def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = True, before: dict | None = None, lang: str = "en") -> Report:
+    """One daily run. An error inside it is a run that judged nothing, and is handled like one that could not read the numbers: said, and everything paused at the second."""
+    note = guard.state / "blind"
+    old = note.read_text() if note.exists() else None
+    try:
+        return _run(world, guard, prices, dry_run, before, lang)
+    except Exception as exc:
+        if old and not dry_run:
+            note.write_text(old)
+        return blind(guard, Report(dry_run=dry_run), f"the daily check itself failed: {exc!r}", world, dry_run)
+
+
+def worst_day(live: dict, policy: dict) -> float:
+    """What the running budgets may cost on their worst day: platforms go over a daily budget and even it out over the week."""
+    f = policy["platform"]
+    return live["ads_daily_budget_total"] * f["overspend_factor"] + live.get("ads_google_budget", 0.0) * (f.get("overspend_factor_google", f["overspend_factor"]) - f["overspend_factor"])
+
+
+def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, before: dict | None, lang: str) -> Report:
     """prices: last approved price per product. The caller stores it after each approved change_price.
+    before: {ad id: daily budget} at the end of the last run, so that a budget somebody raised elsewhere is seen before it is spent.
 
     Order: stop what burns money, drop losers, cut, and only then ask for more. One failing platform call never ends the run.
     """
@@ -188,8 +209,8 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     if not dry_run:
         safely(rep, lambda: (guard.state / "blind").unlink(missing_ok=True), "clear the blind counter")
         safely(rep, guard.see_stop, "read the audit log")
-        for w in safely(rep, guard.open_writes, "read the audit log") or []:
-            rep.trips.append(f"{w['kind']} {w['target']} was started on {w['at'][:16]} and nobody knows if it happened: look at the platform, then `ops resolve {w['id']},happened` or `not-happened`")
+    for w in safely(rep, guard.open_writes, "read the audit log") or []:
+        rep.trips.append(f"{w['kind']} {w['target']} was started on {w['at'][:16]} and nobody knows if it happened: look at the platform, then `ops resolve {w['id']},happened` or `not-happened`")
     rep.notes += s.remarks
     rep.numbers = {"read_at": s.at.isoformat(), "net_result_total": round(s.net_result, 2), "net_result_month": round(s.net_result_month, 2), "spend_month": round(s.spend_month, 2)}
     rep.names = dict(s.names)
@@ -226,9 +247,15 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         for d in (safely(rep, guard.waiting, "read the requests") or ([], []))[0]:      # asked by another command, like a launch: the owner sees it every day until it is void
             if d["kind"] not in ("raise_budget", "lower_budget") and not d["signed"] and d["id"] not in {a["id"] for a in rep.asks}:
                 rep.waiting.append({k: d[k] for k in ("id", "kind", "target", "cost_usd", "params", "reason", "undo")})
+        for target, since in (safely(rep, guard.off_for_stock, "read the audit log") or {}).items():
+            ad = next((a for a in s.ads if f"ad:{a.id}" == target and not a.active), None)
+            p = next((p for p in s.products if ad and p.id == ad.product and p.active), None)
+            if p and p.stock != float("inf"):
+                rep.restock.append({"ad": target, "product": f"product:{p.id}", "since": since.date().isoformat(), "stock": int(p.stock)})
         if not dry_run:
             guard._log_safe("run", spend_today=rep.numbers.get("spend_today"), net_result_total=rep.numbers.get("net_result_total"), trips=len(rep.trips), asks=len(rep.asks) + len(rep.waiting), done=len(rep.done) + len(rep.approved))
         on = [ad for ad in s.ads if ad.active or ad.id in unpaused]
+        rep.numbers["budgets"] = {ad.id: ad.daily_budget for ad in s.ads}
         rep.running, rep.running_usd = len(on), sum(ad.daily_budget for ad in on)
         return rep
 
@@ -255,11 +282,12 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     def budget(ad: Ad, kind: str, new: float, why: str) -> bool:
         if ad.by_hand or ad.id.startswith("other:"):       # budgets there are a person's: TikTok changes them at the next midnight only, so nothing could be read back
             if kind == "lower_budget":
-                by_hand(ad, kind, f"30% less than now ({ad.daily_budget:.2f} spent a day). {why}")
+                by_hand(ad, kind, f"30% less than now ({ad.daily_budget:.2f} spent a day). {why}" if abs(new - 0.7 * ad.daily_budget) < 0.02 else f"from {ad.daily_budget:.2f} to {new:.2f} USD a day. {why}")
                 return True
             # Same signature, caps and waiting time as any raise; only the hand that does it is a person's.
             a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new}, round(new - ad.daily_budget, 2), why, f"back to {ad.daily_budget:.2f}")
             if act(a, lambda p: "done by a person", None, lambda: ad.daily_budget):
+                rep.approved = [x for x in rep.approved if not x.startswith(f"{kind} ad:{ad.id}:")]     # signed, not done yet: it stands under what a person does
                 by_hand(ad, kind, f"from {ad.daily_budget:.2f} to {new:.2f} USD a day, approved. {why}")
             return True
         try:
@@ -270,7 +298,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         if not on or abs(there - ad.daily_budget) > 0.02:
             rep.notes.append(f"{ad.id}: its budget is {there:.2f} now and was {ad.daily_budget:.2f} when the numbers were read, somebody changed it: left alone today")
             return True
-        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new}, max(round(new - ad.daily_budget, 2), 0), why, f"back to {ad.daily_budget:.2f}")
+        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new, **({"worst_day": round(new * guard.policy["platform"]["overspend_factor"], 2)} if kind == "raise_budget" else {})}, max(round(new - ad.daily_budget, 2), 0), why, f"back to {ad.daily_budget:.2f}")
         return act(a, lambda p: world.set_budget(ad.id, p["to"]), lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02, lambda: world.ad_state(ad.id)[1])
 
     # 1. trouble first: a trip acts before any decision that rests on the same data
@@ -329,10 +357,31 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
                 hide(p, "selling at a price nobody approved")
         return end()
     rep.trips += s.problems
+
+    # budgets that grew since the last run without a signature given here: said the same day, and not after the money is gone
+    signed = safely(rep, guard.signed_budgets, "read the audit log") or {}
+    raised = {ad.id: max(before[ad.id], signed.get(f"ad:{ad.id}", 0.0)) for ad in s.ads if ad.active and before and ad.id in before
+              and ad.daily_budget > 1.2 * max(before[ad.id], signed.get(f"ad:{ad.id}", 0.0)) + 0.5 and not (ad.by_hand and ad.daily_budget <= ad.spend_yesterday + ad.spend_today)}
+    for ad in s.ads:
+        if ad.id in raised:
+            rep.trips.append(f"ad:{ad.id}: its budget is {ad.daily_budget:.2f} a day now and was {raised[ad.id]:.2f} at the last run. Nobody signed that here")
+    worst = worst_day(live, guard.policy)
+    if worst > caps["ads_per_day"] * trips["spend_over_cap"]:
+        for ad in s.ads:        # first back to what was there, then the largest off until the rest fits even without any overspend
+            if ad.id in raised and ad.active and not (budget(ad, "lower_budget", round(raised[ad.id], 2), "back to the last budget that was known here: with this one a day could cost more than your limit") or dry_run):
+                pause(ad, "a day could cost more than your limit and its budget could not be lowered")
+            elif ad.id in raised and ad.active and not ad.id.startswith("other:"):
+                live["ads_daily_budget_total"] -= ad.daily_budget - raised[ad.id]
+                ad.daily_budget = raised[ad.id]
+        while (left := [a for a in s.ads if a.active]) and sum(a.daily_budget for a in left) > caps["ads_per_day"]:
+            pause(max(left, key=lambda a: a.daily_budget), f"the running budgets add up to {sum(a.daily_budget for a in left):.2f} a day, your limit is {caps['ads_per_day']}")
+        worst = worst_day(numbers(s), guard.policy)
+        if worst > caps["ads_per_day"]:
+            rep.trips.append(f"the running budgets could cost {worst:.2f} USD on a day when the platforms overspend, your limit is {caps['ads_per_day']}: lower one, or set a new limit")
     for p in s.products:
         bad_refunds = p.orders_30d >= 10 and refunds_too_many(p.orders_30d, p.refunds_30d, trips["refund_rate"], p.planned_refunds)
         if (cover[p.id] < trips["stock_cover_days"] or bad_refunds) and p.active:
-            why = " and ".join([f"refund rate {p.refunds_30d / p.orders_30d:.0%}"] * bad_refunds + [f"stock covers {cover[p.id]:.1f} days"] * (cover[p.id] < trips["stock_cover_days"]))
+            why = " and ".join([f"refund rate {p.refunds_30d / max(p.orders_30d, 1):.0%}"] * bad_refunds + [f"stock covers {cover[p.id]:.1f} days"] * (cover[p.id] < trips["stock_cover_days"]))
             if bad_refunds:
                 rep.trips.append(f"product:{p.id}: {p.refunds_30d:.0f} of {p.orders_30d} buyers of 30 days got their money back. Maybe a bad batch: `rb.bad-batch` before one more is shipped")
             for ad in s.ads:
@@ -372,7 +421,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         elif proven and recent_cpa > 0.8 * be:
             cuts.append((ad, round(ad.daily_budget * 0.7, 2), f"order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}"))
         elif (proven or d["decision"] == "scale") and recent_cpa <= 0.7 * be and ad.budget_known:       # waiting for 10 orders changes nothing measurable: docs/results.md
-            raises.append((ad, round(ad.daily_budget * 1.3, 2), f"{ad.orders_recent} orders in 7 days at {recent_cpa:.2f}, break-even {be:.2f}"))
+            raises.append((ad, round(ad.daily_budget * 1.3, 2), say(f"{ad.orders_recent} orders in 7 days at {recent_cpa:.2f}, break-even {be:.2f}", lang)))
         else:
             rep.notes.append(f"{ad.id}: " + ("a winner so far, a raise waits until the last 7 days cost 70% of break-even or less" if d["decision"] == "scale" else f"keep testing, chance of a winner {d['p_profitable']:.0%}"))
     for ad, new, why in cuts:
@@ -436,6 +485,8 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
             for i, a in enumerate(rep.asks, 1)))
     if rep.waiting:
         out.append(w["waiting"] + "\n" + "\n".join(f"- {w.get(a['kind'], a['kind'])} {name(a['params'].get('product') or a['params'].get('title') or a['target'])}: {tell(a['reason'])}" for a in rep.waiting))
+    if rep.restock:
+        out.append("\n".join(w["restock"].format(ad=name(r["ad"]), since=r["since"], n=r["stock"]) for r in rep.restock))
     if rep.approved:
         out.append(w["approved"] + "\n" + "\n".join(nice(x, True) for x in rep.approved))
     if rep.done:
@@ -446,6 +497,6 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         out.append(w["idle"])
     if rep.quiet:
         out.append(w["quiet"].format(what="، ".join(name(q) for q in rep.quiet) if lang.startswith("ar") else ", ".join(name(q) for q in rep.quiet)))
-    if not (rep.trips or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.refused or rep.quiet) and (rep.running or "loss_limit" not in x):
+    if not (rep.trips or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.restock or rep.refused or rep.quiet) and (rep.running or "loss_limit" not in x):
         out.append(w["fine"])
     return "\n\n".join(out)

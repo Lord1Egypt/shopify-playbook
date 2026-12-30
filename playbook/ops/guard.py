@@ -28,6 +28,7 @@ from pathlib import Path
 
 from .. import ROOT
 from . import ed25519
+from .words import say
 
 SPENDING = {"activate_ad", "raise_budget", "place_supplier_order", "refund", "start_subscription"}
 SAFE_WHEN_STOPPED = {"read", "pause_ad", "lower_budget", "unpublish_product"}      # these never wait for the log, a lock or a signature
@@ -118,6 +119,7 @@ class Guard:
             raise ValueError("OWNER_PUBLIC_KEY is not the code the approval page shows")
         self.store = store if store is not None else os.environ.get("SHOPIFY_SHOP", "")
         self.clock = clock
+        self.lang = os.environ.get("OWNER_LANG", "ar-EG")       # what the owner reads on the phone page
         self.ledger = self.state / "ledger.jsonl"
 
     # --- audit log: append-only, each line carries the hash of the one before it
@@ -342,7 +344,7 @@ class Guard:
         if not self.stopped:
             raise Refused("nothing is stopped")
         self.see_stop()
-        return self._code({"type": "restart", "stop": self.stopped, "serial": secrets.token_hex(6), "after": self._halt(self.entries())})
+        return self._code({"type": "restart", "stop": say(self.stopped, self.lang), "serial": secrets.token_hex(6), "after": self._halt(self.entries())})
 
     def _signed(self, token: str, in_time: bool = True) -> tuple[dict, dict]:
         """(what was signed, stamp) of an answer of the page, or Refused."""
@@ -377,7 +379,7 @@ class Guard:
             raise Refused("this request was already signed and used: ask again if it is needed twice")
         used = {"nonce": stamp["nonce"], "serial": d["serial"], "by": "phone"}
         if d["type"] == "restart":
-            if d["after"] != self._halt(es) or d["stop"] != self.stopped:
+            if d["after"] != self._halt(es) or d["stop"] != say(self.stopped, self.lang):
                 raise Refused("there is another stop since this was signed: `ops restart` prints a new code, show the owner the new reason")
             self.log("restart", was=d["stop"], **used)
             (self.state / "STOP").unlink()
@@ -455,6 +457,20 @@ class Guard:
         if any(e["event"] in ("stop", "restart") for e in es[at:]):         # a stop ends every signature given before it, by order in the log and not by clock
             return None
         return None if any(e["event"] == "start" and e.get("nonce") == d["nonce"] and "id" in must for e in es) else {**d, "_logged": es[at]["hash"]}       # one approval, one write
+
+    def signed_budgets(self) -> dict[str, float]:
+        """target -> the daily budget it got from here last, by signature or by lowering it."""
+        return {e["target"]: float(e["to"]) for e in self.entries() if e["event"] == "done" and "to" in e}
+
+    def off_for_stock(self) -> dict[str, dt.datetime]:
+        """target -> when the loop paused it because the goods ran out, unless it was switched on from here since."""
+        out = {}
+        for e in self.entries():
+            if e["event"] == "done" and e["kind"] in ("pause_ad", "activate_ad"):
+                out.pop(e["target"], None)
+                if e["kind"] == "pause_ad" and "stock covers" in e["reason"]:
+                    out[e["target"]] = when(e)
+        return out
 
     def last_raise(self, target: str) -> dt.datetime | None:
         return max((when(e) for e in self._exposed() if e["kind"] in ("raise_budget", "activate_ad") and e["target"] == target), default=None)
@@ -588,7 +604,8 @@ class Guard:
         if a.kind in ("activate_ad", "raise_budget"):
             # raises made after the numbers were read are not in them yet
             fresh = sum(e["cost_usd"] for e in exposed if e["kind"] in ("activate_ad", "raise_budget") and when(e) >= live["read_at"])
-            worst = (live["ads_daily_budget_total"] + fresh + a.cost_usd) * self.policy["platform"]["overspend_factor"]
+            f = self.policy["platform"]
+            worst = (live["ads_daily_budget_total"] + fresh + a.cost_usd) * f["overspend_factor"] + live.get("ads_google_budget", 0.0) * (f.get("overspend_factor_google", f["overspend_factor"]) - f["overspend_factor"])
             if worst > caps["ads_per_day"]:
                 raise Refused(f"daily budgets could spend {worst:.2f} USD with platform overspend, cap is {caps['ads_per_day']}")
             if live["ads_spent_month"] + a.cost_usd > caps["ads_per_month"]:
@@ -637,7 +654,7 @@ class Guard:
                 raise Refused(f"the ad's budget is {now_usd:.2f}, over the {a.params['to']} that was approved: lower it first")
             if a.kind == "raise_budget" and abs(now_usd - float(a.params["from"])) > 0.02:
                 raise Refused(f"the budget is {now_usd:.2f} now, not {a.params['from']}: somebody changed it, decide again")
-        base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"), nonce=self._nonce)
+        base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"), nonce=self._nonce, **({"to": a.params["to"]} if a.kind in BUDGET else {}))
         if dry_run:
             return log("dry_run", **base)
         started = log("start", **base).get("hash")      # written first: a crash after the write still leaves a trace, and counts as spent

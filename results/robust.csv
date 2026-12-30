@@ -1,347 +1,347 @@
 market,model,capital,move,verdict,p_loss,profit_p50,profit_mean,profit_mean_se,breakeven_cpa,expected_cpa
-US,china_dropship,5000,as it is,bounded test only,0.9583,-1313,7769,2443,13.3,38.27
-US,china_dropship,5000,market.cpa_market_adj low 0.75,bounded test only,0.8892,-1253,3.001e+04,6699,13.3,28.71
-US,china_dropship,5000,market.cpa_market_adj high 1.6,do not start,0.99,-1326,424.5,687,13.3,61.24
-US,china_dropship,5000,model.base_price low 29,do not start,0.9983,-1241,-1174,65.11,4.461,33.8
-US,china_dropship,5000,model.base_price high 59,bounded test only,0.8158,-1543,3.969e+04,7239,30.98,45.54
-US,china_dropship,5000,market.price_level low 0.75,do not start,0.9983,-1242,-1200,49.31,4.682,38.27
-US,china_dropship,5000,market.price_level high 1.2,bounded test only,0.8658,-1304,3.672e+04,6307,20.2,38.27
-US,china_dropship,5000,model.cpa_adj low 0.8,bounded test only,0.9292,-1272,1.43e+04,3109,13.3,30.62
-US,china_dropship,5000,model.cpa_adj high 1.4,do not start,0.9825,-1312,1438,861.8,13.3,53.58
-US,china_dropship,5000,common.entrant low 1.0,bounded test only,0.9017,-1255,1.976e+04,3843,13.3,30.62
-US,china_dropship,5000,common.entrant high 2.0,do not start,0.985,-1320,1649,1201,13.3,61.24
-US,china_dropship,5000,model.goods low 5,bounded test only,0.91,-1303,1.97e+04,4842,17.05,38.27
-US,china_dropship,5000,model.goods high 13,do not start,0.995,-1281,-549.6,354.3,7.051,38.27
-US,china_dropship,5000,model.return_rate low 0.04,bounded test only,0.9292,-1280,1.192e+04,3094,14.86,38.27
-US,china_dropship,5000,model.return_rate high 0.15,do not start,0.9783,-1295,1522,1073,10.57,38.27
-US,china_dropship,5000,model.test_cost low 20,bounded test only,0.9483,-461.2,7872,1881,13.3,38.27
-US,china_dropship,5000,model.test_cost high 250,bounded test only,0.9767,-1810,2945,1575,13.3,38.27
-US,china_dropship,5000,market.prepaid_adj low 1,bounded test only,0.9192,-1250,1.922e+04,3703,13.3,38.27
-US,china_dropship,5000,market.prepaid_adj high 2,do not start,0.9925,-1327,-176.7,623.2,13.3,76.55
-US,china_dropship,5000,market.local_delivery low 8,bounded test only,0.9583,-1313,7769,2443,13.3,38.27
-US,china_dropship,5000,market.local_delivery high 13.5,bounded test only,0.9583,-1313,7769,2443,13.3,38.27
-US,china_dropship,5000,common.fatigue_days low 60,do not start,0.9783,-1301,-547.4,195.9,13.3,38.27
-US,china_dropship,5000,common.fatigue_days high 400,bounded test only,0.945,-1277,1.362e+04,3356,13.3,38.27
-US,china_dropship,5000,common.operator_share low 0.25,bounded test only,0.9333,-1266,1.511e+04,3218,13.3,38.27
-US,china_dropship,5000,common.operator_share high 0.75,bounded test only,0.9625,-1317,3089,1040,13.3,38.27
-US,china_dropship,5000,common.scale_ref_us low 60,bounded test only,0.9633,-1313,1199,653.9,13.3,38.27
-US,china_dropship,5000,common.scale_ref_us high 600,bounded test only,0.955,-1314,1.035e+04,2677,13.3,38.27
-US,china_dropship,5000,common.sigma low 0.6,do not start,0.9967,-1316,-1215,67.25,13.3,38.27
-US,china_dropship,5000,common.sigma high 1.1,bounded test only,0.8817,-1222,3.717e+04,6922,13.3,38.27
-US,china_dropship,5000,every guess half way to its bad end,do not start,1,-1244,-1247,33.83,0.9577,109.9
-US,china_dropship,5000,every guess half way to its good end,start with limits,0.3267,6.743e+04,3.4e+05,2.738e+04,29.43,29.86
-EG,cod_dropship,1000,as it is,bounded test only,0.8433,-361.9,2108,506.1,3.368,6.552
-EG,cod_dropship,1000,market.cpa_market_adj low 1.25,bounded test only,0.6967,-358.5,4596,952.9,3.368,4.575
-EG,cod_dropship,1000,market.cpa_market_adj high 2.86,do not start,0.9375,-363.8,667.9,333.4,3.368,10.47
-EG,cod_dropship,1000,model.base_price low 30,do not start,0.9567,-364.8,32.39,107.7,1.582,5.526
-EG,cod_dropship,1000,model.base_price high 70,bounded test only,0.7175,-361.1,4465,887,6.345,7.888
-EG,cod_dropship,1000,market.price_level low 0.35,do not start,0.9508,-365,310.2,203.4,2,6.552
-EG,cod_dropship,1000,market.price_level high 0.59,bounded test only,0.7208,-361.2,4191,898.3,4.736,6.552
-EG,cod_dropship,1000,model.cpa_adj low 0.65,bounded test only,0.67,-359.8,4790,922.7,3.368,4.259
-EG,cod_dropship,1000,model.cpa_adj high 1.5,bounded test only,0.9283,-364.8,563,269.7,3.368,9.827
-EG,cod_dropship,1000,common.entrant low 1.0,bounded test only,0.7158,-356.9,3988,687.1,3.368,5.241
-EG,cod_dropship,1000,common.entrant high 2.0,do not start,0.9258,-364.5,871.5,289.6,3.368,10.48
-EG,cod_dropship,1000,model.goods_share low 0.3,bounded test only,0.7317,-360.3,5127,892.2,4.509,6.552
-EG,cod_dropship,1000,model.goods_share high 0.55,do not start,0.9433,-365.3,86.39,116.3,2.133,6.552
-EG,cod_dropship,1000,model.return_rate low 0.02,bounded test only,0.8208,-360.7,2102,515.3,3.535,6.552
-EG,cod_dropship,1000,model.return_rate high 0.1,bounded test only,0.8858,-363.9,1417,452.4,2.868,6.552
-EG,cod_dropship,1000,model.test_cost low 5,bounded test only,0.7783,-143.1,2568,513.3,3.368,6.552
-EG,cod_dropship,1000,model.test_cost high 100,bounded test only,0.9033,-367.7,1062,302.6,3.368,6.552
-EG,cod_dropship,1000,market.prepaid_adj low 2.4,bounded test only,0.8433,-361.9,2108,506.1,3.368,6.552
-EG,cod_dropship,1000,market.prepaid_adj high 8,bounded test only,0.8433,-361.9,2108,506.1,3.368,6.552
-EG,cod_dropship,1000,market.cod_refuse low 0.15,bounded test only,0.745,-362.6,4690,784.7,4.564,6.552
-EG,cod_dropship,1000,market.cod_refuse high 0.4,bounded test only,0.9192,-364.3,321,123.5,2.571,6.552
-EG,cod_dropship,1000,model.cod_lead_adj low 0.6,bounded test only,0.7433,-358.7,3431,645.3,3.368,4.914
-EG,cod_dropship,1000,model.cod_lead_adj high 1.0,bounded test only,0.9025,-364.9,1208,415,3.368,8.19
-EG,cod_dropship,1000,market.mkt_commission low 0.114,bounded test only,0.8433,-361.9,2108,506.1,3.368,6.552
-EG,cod_dropship,1000,market.mkt_commission high 0.17,bounded test only,0.8433,-361.9,2108,506.1,3.368,6.552
-EG,cod_dropship,1000,market.local_delivery low 1.2,bounded test only,0.8033,-360.9,2813,553.2,3.653,6.552
-EG,cod_dropship,1000,market.local_delivery high 2.6,bounded test only,0.8958,-363.5,1233,525.7,2.603,6.552
-EG,cod_dropship,1000,common.fatigue_days low 60,bounded test only,0.8858,-362.8,600,216.7,3.368,6.552
-EG,cod_dropship,1000,common.fatigue_days high 400,bounded test only,0.8117,-362.1,3433,918.1,3.368,6.552
-EG,cod_dropship,1000,common.operator_share low 0.25,bounded test only,0.805,-361.7,3030,604.8,3.368,6.552
-EG,cod_dropship,1000,common.operator_share high 0.75,bounded test only,0.8617,-363.8,1693,538,3.368,6.552
-EG,cod_dropship,1000,common.scale_ref_us low 60,bounded test only,0.8783,-364.3,1141,469.1,3.368,6.552
-EG,cod_dropship,1000,common.scale_ref_us high 600,bounded test only,0.8392,-363.1,2705,572.3,3.368,6.552
-EG,cod_dropship,1000,common.sigma low 0.6,do not start,0.9458,-365.9,184.6,220.7,3.368,6.552
-EG,cod_dropship,1000,common.sigma high 1.1,bounded test only,0.755,-359.2,4637,841.3,3.368,6.552
-EG,cod_dropship,1000,every guess half way to its bad end,do not start,1,-365.9,-361.1,3.517,0.6427,14.41
-EG,cod_dropship,1000,every guess half way to its good end,measure first,0.1658,1.034e+04,2.991e+04,1842,7.767,4.006
-EG,cod_stock,5000,as it is,bounded test only,0.7608,-1642,8115,1692,4.842,6.634
-EG,cod_stock,5000,market.cpa_market_adj low 1.25,measure first,0.5525,-814.5,1.671e+04,2234,4.842,4.632
-EG,cod_stock,5000,market.cpa_market_adj high 2.86,bounded test only,0.8992,-1737,1502,717.6,4.842,10.6
-EG,cod_stock,5000,model.base_price low 30,bounded test only,0.8867,-1432,1124,443.2,2.528,5.595
-EG,cod_stock,5000,model.base_price high 70,bounded test only,0.6225,-1758,1.483e+04,1865,8.7,7.986
-EG,cod_stock,5000,market.price_level low 0.35,bounded test only,0.8767,-1511,1238,499.6,3.069,6.634
-EG,cod_stock,5000,market.price_level high 0.59,bounded test only,0.625,-1668,1.395e+04,1880,6.615,6.634
-EG,cod_stock,5000,model.cpa_adj low 0.65,measure first,0.5633,-1002,1.67e+04,2129,4.842,4.312
-EG,cod_stock,5000,model.cpa_adj high 1.5,bounded test only,0.8858,-1729,2372,721.8,4.842,9.95
-EG,cod_stock,5000,common.entrant low 1.0,measure first,0.595,-1293,1.58e+04,2433,4.842,5.307
-EG,cod_stock,5000,common.entrant high 2.0,bounded test only,0.88,-1731,3547,1228,4.842,10.61
-EG,cod_stock,5000,model.goods_share low 0.18,bounded test only,0.6275,-1072,1.684e+04,2632,5.769,6.634
-EG,cod_stock,5000,model.goods_share high 0.4,do not start,0.8983,-1779,501.3,647.1,3.504,6.634
-EG,cod_stock,5000,model.return_rate low 0.02,bounded test only,0.7217,-1559,9348,1552,5.029,6.634
-EG,cod_stock,5000,model.return_rate high 0.1,bounded test only,0.7983,-1669,4603,1020,4.281,6.634
-EG,cod_stock,5000,model.test_cost low 5,bounded test only,0.7358,-1195,7910,1605,4.842,6.634
-EG,cod_stock,5000,model.test_cost high 100,bounded test only,0.7883,-1778,6936,1666,4.842,6.634
-EG,cod_stock,5000,market.prepaid_adj low 2.4,bounded test only,0.7608,-1642,8115,1692,4.842,6.634
-EG,cod_stock,5000,market.prepaid_adj high 8,bounded test only,0.7608,-1642,8115,1692,4.842,6.634
-EG,cod_stock,5000,market.cod_refuse low 0.15,bounded test only,0.6583,-1505,1.178e+04,1775,6.324,6.634
-EG,cod_stock,5000,market.cod_refuse high 0.4,bounded test only,0.8333,-1669,2842,644.4,3.855,6.634
-EG,cod_stock,5000,model.cod_lead_adj low 0.6,bounded test only,0.6667,-1527,1.169e+04,1767,4.842,5.078
-EG,cod_stock,5000,model.cod_lead_adj high 1.0,bounded test only,0.83,-1695,4375,1029,4.842,8.19
-EG,cod_stock,5000,market.mkt_commission low 0.114,bounded test only,0.7608,-1642,8115,1692,4.842,6.634
-EG,cod_stock,5000,market.mkt_commission high 0.17,bounded test only,0.7608,-1642,8115,1692,4.842,6.634
-EG,cod_stock,5000,market.local_delivery low 1.2,bounded test only,0.72,-1593,9169,1642,5.132,6.634
-EG,cod_stock,5000,market.local_delivery high 2.6,bounded test only,0.8142,-1678,4410,1051,4.065,6.634
-EG,cod_stock,5000,common.fatigue_days low 60,do not start,0.8783,-1752,726.5,510,4.842,6.634
-EG,cod_stock,5000,common.fatigue_days high 400,bounded test only,0.6975,-1573,1.19e+04,2088,4.842,6.634
-EG,cod_stock,5000,common.operator_share low 0.25,bounded test only,0.7117,-1532,9790,1719,4.842,6.634
-EG,cod_stock,5000,common.operator_share high 0.75,bounded test only,0.8092,-1692,5518,1407,4.842,6.634
-EG,cod_stock,5000,common.scale_ref_us low 60,bounded test only,0.83,-1730,3428,1119,4.842,6.634
-EG,cod_stock,5000,common.scale_ref_us high 600,bounded test only,0.73,-1609,9935,1735,4.842,6.634
-EG,cod_stock,5000,common.sigma low 0.6,do not start,0.8925,-1754,399.2,431.9,4.842,6.634
-EG,cod_stock,5000,common.sigma high 1.1,bounded test only,0.6533,-1434,1.642e+04,2090,4.842,6.634
-EG,cod_stock,5000,every guess half way to its bad end,do not start,0.9983,-1688,-1536,42.62,1.546,14.49
-EG,cod_stock,5000,every guess half way to its good end,measure first,0.115,4.078e+04,9.14e+04,5372,9.977,4.092
-NL,dealer_dropship,5000,as it is,bounded test only,0.875,-690.7,3003,565.4,6.811,13.35
-NL,dealer_dropship,5000,market.cpa_market_adj low 0.72,bounded test only,0.8233,-677.1,4188,720.2,6.811,11.3
-NL,dealer_dropship,5000,market.cpa_market_adj high 1.02,bounded test only,0.9142,-702.5,1758,436.2,6.811,16.02
-NL,dealer_dropship,5000,model.base_price low 50,no margin,1,-207.2,-212.2,3.784,-1.411,10.68
-NL,dealer_dropship,5000,model.base_price high 150,measure first,0.5525,-449,1.4e+04,1267,22.08,16.94
-NL,dealer_dropship,5000,market.price_level low 0.73,do not start,0.9967,-696.1,-662.9,59.21,1.717,13.35
-NL,dealer_dropship,5000,market.price_level high 1.2,bounded test only,0.6942,-695.1,1.02e+04,1173,11.29,13.35
-NL,dealer_dropship,5000,model.cpa_adj low 0.7,bounded test only,0.72,-642.3,7413,981.9,6.811,9.342
-NL,dealer_dropship,5000,model.cpa_adj high 1.6,do not start,0.9542,-720.1,544.4,296.7,6.811,21.35
-NL,dealer_dropship,5000,common.entrant low 1.0,bounded test only,0.7792,-638.4,6501,1011,6.811,10.68
-NL,dealer_dropship,5000,common.entrant high 2.0,do not start,0.9567,-708.8,519.1,266,6.811,21.35
-NL,dealer_dropship,5000,model.goods_share low 0.5,bounded test only,0.6067,-746.8,1.331e+04,1225,14.7,13.35
-NL,dealer_dropship,5000,model.goods_share high 0.68,do not start,0.9942,-704.6,-632.9,65.09,2.867,13.35
-NL,dealer_dropship,5000,model.return_rate low 0.05,bounded test only,0.7658,-689.4,7228,908.2,9.071,13.35
-NL,dealer_dropship,5000,model.return_rate high 0.18,do not start,0.9967,-695.3,-634.4,77.84,1.726,13.35
-NL,dealer_dropship,5000,model.test_cost low 0,bounded test only,0.8575,-235.4,4086,675.4,6.811,13.35
-NL,dealer_dropship,5000,model.test_cost high 150,bounded test only,0.8975,-1735,1780,596,6.811,13.35
-NL,dealer_dropship,5000,market.prepaid_adj low 1,bounded test only,0.8025,-639.5,5239,796.9,6.811,13.35
-NL,dealer_dropship,5000,market.prepaid_adj high 2,do not start,0.955,-720.5,467.3,250.3,6.811,26.69
-NL,dealer_dropship,5000,market.mkt_commission low 0.07,bounded test only,0.875,-690.7,3003,565.4,6.811,13.35
-NL,dealer_dropship,5000,market.mkt_commission high 0.17,bounded test only,0.875,-690.7,3003,565.4,6.811,13.35
-NL,dealer_dropship,5000,market.local_delivery low 5,bounded test only,0.7842,-705.7,5772,826.2,8.811,13.35
-NL,dealer_dropship,5000,market.local_delivery high 10,do not start,0.97,-688.2,178.8,197.8,3.811,13.35
-NL,dealer_dropship,5000,common.fatigue_days low 60,bounded test only,0.8933,-691.5,1621,434.5,6.811,13.35
-NL,dealer_dropship,5000,common.fatigue_days high 400,bounded test only,0.8667,-683.2,3484,679.3,6.811,13.35
-NL,dealer_dropship,5000,common.operator_share low 0.25,bounded test only,0.8525,-675.5,4080,785.3,6.811,13.35
-NL,dealer_dropship,5000,common.operator_share high 0.75,bounded test only,0.8975,-692,2180,542,6.811,13.35
-NL,dealer_dropship,5000,common.scale_ref_us low 60,bounded test only,0.8892,-688.2,1571,421,6.811,13.35
-NL,dealer_dropship,5000,common.scale_ref_us high 600,bounded test only,0.865,-686.4,3854,666.6,6.811,13.35
-NL,dealer_dropship,5000,common.sigma low 0.6,do not start,0.9683,-734.6,6.39,252.5,6.811,13.35
-NL,dealer_dropship,5000,common.sigma high 1.1,bounded test only,0.7867,-641.8,6388,869.5,6.811,13.35
-NL,dealer_dropship,5000,every guess half way to its bad end,no margin,1,-207.2,-212.2,3.784,-4.043,33.78
-NL,dealer_dropship,5000,every guess half way to its good end,measure first,0.05583,5.649e+04,6.824e+04,2439,26.31,10.8
-DE,print_on_demand,5000,as it is,bounded test only,0.9233,-522.8,5617,1588,7.49,18.67
-DE,print_on_demand,5000,market.cpa_market_adj low 0.87,bounded test only,0.8925,-517.1,9073,2017,7.49,15.92
-DE,print_on_demand,5000,market.cpa_market_adj high 1.22,bounded test only,0.955,-532.5,3441,1326,7.49,22.33
-DE,print_on_demand,5000,model.base_price low 27,do not start,0.995,-503.3,-262,133.9,2.388,16.95
-DE,print_on_demand,5000,model.base_price high 45,bounded test only,0.7442,-633.9,2.079e+04,2654,15.51,21
-DE,print_on_demand,5000,market.price_level low 0.69,do not start,0.9975,-508,-428,84.67,1.295,18.67
-DE,print_on_demand,5000,market.price_level high 1.15,bounded test only,0.7442,-592.8,2.317e+04,3394,13.68,18.67
-DE,print_on_demand,5000,model.cpa_adj low 0.6,bounded test only,0.8067,-486.2,1.692e+04,2678,7.49,12.45
-DE,print_on_demand,5000,model.cpa_adj high 1.5,do not start,0.9717,-528.6,1826,760.1,7.49,31.11
-DE,print_on_demand,5000,common.entrant low 1.0,bounded test only,0.8192,-491.3,1.395e+04,2920,7.49,14.93
-DE,print_on_demand,5000,common.entrant high 2.0,do not start,0.9742,-532.1,2863,1143,7.49,29.87
-DE,print_on_demand,5000,model.return_rate low 0.01,bounded test only,0.9017,-523.6,8836,1978,8.015,18.67
-DE,print_on_demand,5000,model.return_rate high 0.08,bounded test only,0.9467,-521.4,4101,1391,6.175,18.67
-DE,print_on_demand,5000,model.test_cost low 5,bounded test only,0.9158,-229.4,6262,1662,7.49,18.67
-DE,print_on_demand,5000,model.test_cost high 100,bounded test only,0.9317,-1180,5229,1707,7.49,18.67
-DE,print_on_demand,5000,market.prepaid_adj low 1,bounded test only,0.8783,-500.6,9582,2287,7.49,18.67
-DE,print_on_demand,5000,market.prepaid_adj high 2,do not start,0.985,-538.3,1392,799.6,7.49,37.34
-DE,print_on_demand,5000,market.local_delivery low 5,bounded test only,0.9233,-522.8,5617,1588,7.49,18.67
-DE,print_on_demand,5000,market.local_delivery high 9,bounded test only,0.9233,-522.8,5617,1588,7.49,18.67
-DE,print_on_demand,5000,common.fatigue_days low 60,bounded test only,0.9558,-535.4,661.2,337.7,7.49,18.67
-DE,print_on_demand,5000,common.fatigue_days high 400,bounded test only,0.9175,-518.9,8912,2033,7.49,18.67
-DE,print_on_demand,5000,common.operator_share low 0.25,bounded test only,0.9083,-510.1,6268,1268,7.49,18.67
-DE,print_on_demand,5000,common.operator_share high 0.75,bounded test only,0.9425,-530.1,4701,1744,7.49,18.67
-DE,print_on_demand,5000,common.scale_ref_us low 60,bounded test only,0.9383,-520.2,2572,953.8,7.49,18.67
-DE,print_on_demand,5000,common.scale_ref_us high 600,bounded test only,0.92,-519.1,7953,1863,7.49,18.67
-DE,print_on_demand,5000,common.sigma low 0.6,do not start,0.9883,-535.9,-30.57,285.5,7.49,18.67
-DE,print_on_demand,5000,common.sigma high 1.1,bounded test only,0.8417,-489.6,1.734e+04,2815,7.49,18.67
-DE,print_on_demand,5000,every guess half way to its bad end,do not start,1,-508.3,-545.7,16.64,1.645,50.92
-DE,print_on_demand,5000,every guess half way to its good end,start with limits,0.2492,3.425e+04,1.004e+05,6477,15.44,13.81
-AE,marketplace_stock,25000,as it is,do not start,0.8433,-8783,-2564,898.9,10.39,6.66
-AE,marketplace_stock,25000,market.cpa_market_adj low 0.92,bounded test only,0.7125,-8756,3398,1506,10.39,4.677
-AE,marketplace_stock,25000,market.cpa_market_adj high 2.1,do not start,0.9292,-8798,-6101,485.2,10.39,10.68
-AE,marketplace_stock,25000,model.base_price low 22,do not start,0.9867,-8802,-8420,121.8,3.729,5.104
-AE,marketplace_stock,25000,model.base_price high 50,bounded test only,0.6483,-8610,1.508e+04,2245,22.37,9.143
-AE,marketplace_stock,25000,market.price_level low 0.73,do not start,0.98,-8803,-8337,155.1,5.115,6.66
-AE,marketplace_stock,25000,market.price_level high 1.2,bounded test only,0.6733,-8732,8624,1753,15.44,6.66
-AE,marketplace_stock,25000,model.cpa_adj low 0.6,bounded test only,0.6308,-8183,7216,1517,10.39,3.996
-AE,marketplace_stock,25000,model.cpa_adj high 2.0,do not start,0.9575,-8806,-7363,266.6,10.39,13.32
-AE,marketplace_stock,25000,common.entrant low 1.0,do not start,0.7567,-8762,1339,1234,10.39,5.328
-AE,marketplace_stock,25000,common.entrant high 2.0,do not start,0.9158,-8800,-5954,505.9,10.39,10.66
-AE,marketplace_stock,25000,model.goods low 3.5,bounded test only,0.6508,-8682,1.579e+04,2500,12.78,6.66
-AE,marketplace_stock,25000,model.goods high 10,do not start,0.9733,-8818,-8135,235.5,6.555,6.66
-AE,marketplace_stock,25000,model.return_rate low 0.03,do not start,0.7983,-8779,-254.6,1042,11.51,6.66
-AE,marketplace_stock,25000,model.return_rate high 0.15,do not start,0.8992,-8798,-5805,523,8.135,6.66
-AE,marketplace_stock,25000,model.test_cost low 150,do not start,0.7783,-8779,-256.9,1016,10.39,6.66
-AE,marketplace_stock,25000,model.test_cost high 1500,do not start,0.9225,-8787,-5810,528,10.39,6.66
-AE,marketplace_stock,25000,market.prepaid_adj low 1,do not start,0.8433,-8783,-2564,898.9,10.39,6.66
-AE,marketplace_stock,25000,market.prepaid_adj high 2.2,do not start,0.8433,-8783,-2564,898.9,10.39,6.66
-AE,marketplace_stock,25000,market.cod_refuse low 0.08,do not start,0.8333,-8781,-2299,931.8,10.61,6.66
-AE,marketplace_stock,25000,market.cod_refuse high 0.22,do not start,0.8567,-8788,-3148,816.6,10.09,6.66
-AE,marketplace_stock,25000,market.mkt_commission low 0.14,do not start,0.8433,-8783,-2564,898.9,10.39,6.66
-AE,marketplace_stock,25000,market.mkt_commission high 0.27,do not start,0.8433,-8783,-2564,898.9,10.39,6.66
-AE,marketplace_stock,25000,model.organic_share low 0.1,do not start,0.88,-8787,-4451,689,10.39,9.99
-AE,marketplace_stock,25000,model.organic_share high 0.7,do not start,0.8208,-8783,-534.1,1097,10.39,3.33
-AE,marketplace_stock,25000,common.fatigue_days low 60,do not start,0.8583,-8786,-3730,746.5,10.39,6.66
-AE,marketplace_stock,25000,common.fatigue_days high 400,do not start,0.8375,-8784,-2375,877,10.39,6.66
-AE,marketplace_stock,25000,common.operator_share low 0.25,do not start,0.8492,-8784,-2800,963.3,10.39,6.66
-AE,marketplace_stock,25000,common.operator_share high 0.75,do not start,0.8408,-8787,-2607,790.4,10.39,6.66
-AE,marketplace_stock,25000,common.scale_ref_us low 60,do not start,0.87,-8787,-4310,707.6,10.39,6.66
-AE,marketplace_stock,25000,common.scale_ref_us high 600,do not start,0.8392,-8784,-1784,1033,10.39,6.66
-AE,marketplace_stock,25000,common.sigma low 0.6,do not start,0.8958,-8795,-5237,647.3,10.39,6.66
-AE,marketplace_stock,25000,common.sigma high 1.1,do not start,0.8092,-8779,-525,1046,10.39,6.66
-AE,marketplace_stock,25000,every guess half way to its bad end,do not start,1,-8812,-8883,31.38,2.033,18.73
-AE,marketplace_stock,25000,every guess half way to its good end,start with limits,0.0975,8.715e+04,9.714e+04,3879,21.81,3.65
-AE,cod_stock,5000,as it is,bounded test only,0.8942,-1786,1561,493.7,19.66,31.46
-AE,cod_stock,5000,market.cpa_market_adj low 0.92,bounded test only,0.7525,-1772,6723,850.7,19.66,22.09
-AE,cod_stock,5000,market.cpa_market_adj high 2.1,do not start,0.965,-1790,-594.9,287.7,19.66,50.43
-AE,cod_stock,5000,model.base_price low 30,do not start,0.9475,-1780,-839.4,179.8,10.98,26.53
-AE,cod_stock,5000,model.base_price high 70,bounded test only,0.845,-1784,4611,804.1,34.12,37.87
-AE,cod_stock,5000,market.price_level low 0.73,do not start,0.9583,-1787,-759.2,209.7,13.22,31.46
-AE,cod_stock,5000,market.price_level high 1.2,bounded test only,0.8475,-1784,4372,801.9,25.83,31.46
-AE,cod_stock,5000,model.cpa_adj low 0.65,bounded test only,0.7567,-1774,6871,996.9,19.66,20.45
-AE,cod_stock,5000,model.cpa_adj high 1.5,do not start,0.9658,-1789,-740.2,232.9,19.66,47.19
-AE,cod_stock,5000,common.entrant low 1.0,bounded test only,0.7983,-1778,5631,914.8,19.66,25.17
-AE,cod_stock,5000,common.entrant high 2.0,do not start,0.9617,-1789,-503.6,279.4,19.66,50.33
-AE,cod_stock,5000,model.goods_share low 0.18,bounded test only,0.7817,-1774,6805,1161,23.06,31.46
-AE,cod_stock,5000,model.goods_share high 0.4,do not start,0.9792,-1790,-1381,111.6,14.74,31.46
-AE,cod_stock,5000,model.return_rate low 0.02,bounded test only,0.8742,-1783,2316,578.6,20.32,31.46
-AE,cod_stock,5000,model.return_rate high 0.1,do not start,0.9108,-1785,629.6,399.4,17.66,31.46
-AE,cod_stock,5000,model.test_cost low 5,bounded test only,0.87,-1780,2260,572.9,19.66,31.46
-AE,cod_stock,5000,model.test_cost high 100,bounded test only,0.9092,-1788,1190,452.8,19.66,31.46
-AE,cod_stock,5000,market.prepaid_adj low 1,bounded test only,0.8942,-1786,1561,493.7,19.66,31.46
-AE,cod_stock,5000,market.prepaid_adj high 2.2,bounded test only,0.8942,-1786,1561,493.7,19.66,31.46
-AE,cod_stock,5000,market.cod_refuse low 0.08,bounded test only,0.9025,-1786,1346,505,20.04,31.46
-AE,cod_stock,5000,market.cod_refuse high 0.22,bounded test only,0.8925,-1788,1548,524.9,19.14,31.46
-AE,cod_stock,5000,model.cod_lead_adj low 0.6,bounded test only,0.8808,-1786,1752,521.5,19.66,29.8
-AE,cod_stock,5000,model.cod_lead_adj high 1.0,bounded test only,0.9167,-1786,1243,490.8,19.66,33.11
-AE,cod_stock,5000,market.mkt_commission low 0.14,bounded test only,0.8942,-1786,1561,493.7,19.66,31.46
-AE,cod_stock,5000,market.mkt_commission high 0.27,bounded test only,0.8942,-1786,1561,493.7,19.66,31.46
-AE,cod_stock,5000,common.fatigue_days low 60,do not start,0.9417,-1787,-757.9,170.8,19.66,31.46
-AE,cod_stock,5000,common.fatigue_days high 400,bounded test only,0.8717,-1785,3135,657,19.66,31.46
-AE,cod_stock,5000,common.operator_share low 0.25,bounded test only,0.8917,-1784,1833,584,19.66,31.46
-AE,cod_stock,5000,common.operator_share high 0.75,bounded test only,0.9042,-1788,1227,456.6,19.66,31.46
-AE,cod_stock,5000,common.scale_ref_us low 60,do not start,0.9392,-1790,-32.33,355.4,19.66,31.46
-AE,cod_stock,5000,common.scale_ref_us high 600,bounded test only,0.875,-1784,2937,625.6,19.66,31.46
-AE,cod_stock,5000,common.sigma low 0.6,do not start,0.9717,-1789,-1155,175.3,19.66,31.46
-AE,cod_stock,5000,common.sigma high 1.1,bounded test only,0.8233,-1781,5658,841.9,19.66,31.46
-AE,cod_stock,5000,every guess half way to its bad end,do not start,0.9975,-1788,-1712,48.61,9.966,63.25
-AE,cod_stock,5000,every guess half way to its good end,measure first,0.3783,1.61e+04,3.493e+04,2100,34.04,21.46
-TR,cod_stock,5000,as it is,measure first,0.4525,2577,1.005e+04,963.6,14.03,7.274
-TR,cod_stock,5000,market.cpm low 1.6,measure first,0.2708,7158,1.632e+04,1306,14.03,4.751
-TR,cod_stock,5000,market.cpm high 4.4,bounded test only,0.6542,-1754,4632,624.6,14.03,13.06
-TR,cod_stock,5000,market.cpa_market_adj low 0.79,measure first,0.2817,7244,1.772e+04,1459,14.03,5.086
-TR,cod_stock,5000,market.cpa_market_adj high 1.81,bounded test only,0.6358,-1754,3938,494.5,14.03,11.65
-TR,cod_stock,5000,model.base_price low 30,measure first,0.5858,-1126,3798,519,8.553,6.135
-TR,cod_stock,5000,model.base_price high 70,measure first,0.3683,6250,1.813e+04,1710,23.16,8.758
-TR,cod_stock,5000,market.price_level low 0.53,measure first,0.575,-1144,3881,454.5,9.865,7.274
-TR,cod_stock,5000,market.price_level high 0.89,measure first,0.3533,5570,1.552e+04,1325,18.2,7.274
-TR,cod_stock,5000,model.cpa_adj low 0.65,measure first,0.2725,7007,1.589e+04,1267,14.03,4.728
-TR,cod_stock,5000,model.cpa_adj high 1.5,bounded test only,0.63,-1753,4904,718.5,14.03,10.91
-TR,cod_stock,5000,common.entrant low 1.0,measure first,0.325,5838,1.402e+04,1297,14.03,5.82
-TR,cod_stock,5000,common.entrant high 2.0,bounded test only,0.6242,-1727,4776,718.5,14.03,11.64
-TR,cod_stock,5000,model.goods_share low 0.18,measure first,0.305,9017,2.579e+04,2344,16.34,7.274
-TR,cod_stock,5000,model.goods_share high 0.4,bounded test only,0.6733,-1762,1829,317,10.7,7.274
-TR,cod_stock,5000,model.return_rate low 0.02,measure first,0.4267,3952,1.13e+04,1041,14.5,7.274
-TR,cod_stock,5000,model.return_rate high 0.1,measure first,0.4908,624.7,6226,689.1,12.63,7.274
-TR,cod_stock,5000,model.test_cost low 5,measure first,0.4317,2713,9828,1024,14.03,7.274
-TR,cod_stock,5000,model.test_cost high 100,measure first,0.4917,438.5,8314,853.3,14.03,7.274
-TR,cod_stock,5000,market.prepaid_adj low 1,measure first,0.4525,2577,1.005e+04,963.6,14.03,7.274
-TR,cod_stock,5000,market.prepaid_adj high 2.2,measure first,0.4525,2577,1.005e+04,963.6,14.03,7.274
-TR,cod_stock,5000,market.mkt_commission low 0.17,measure first,0.4525,2577,1.005e+04,963.6,14.03,7.274
-TR,cod_stock,5000,market.mkt_commission high 0.225,measure first,0.4525,2577,1.005e+04,963.6,14.03,7.274
-TR,cod_stock,5000,market.local_delivery low 1.5,measure first,0.4142,3517,1.226e+04,1102,14.22,7.274
-TR,cod_stock,5000,market.local_delivery high 4,measure first,0.54,-778.8,6126,719.8,11.73,7.274
-TR,cod_stock,5000,common.fatigue_days low 60,measure first,0.5917,-1184,5078,584,14.03,7.274
-TR,cod_stock,5000,common.fatigue_days high 400,measure first,0.3942,3992,1.093e+04,1062,14.03,7.274
-TR,cod_stock,5000,common.operator_share low 0.25,measure first,0.3817,4360,1.282e+04,1205,14.03,7.274
-TR,cod_stock,5000,common.operator_share high 0.75,measure first,0.5242,-663.7,6750,719.1,14.03,7.274
-TR,cod_stock,5000,common.scale_ref_us low 60,measure first,0.5875,-1264,5864,711.5,14.03,7.274
-TR,cod_stock,5000,common.scale_ref_us high 600,measure first,0.4117,3917,1.113e+04,1008,14.03,7.274
-TR,cod_stock,5000,common.sigma low 0.6,measure first,0.5325,-703.2,4339,539.4,14.03,7.274
-TR,cod_stock,5000,common.sigma high 1.1,measure first,0.4033,4266,1.402e+04,1174,14.03,7.274
-TR,cod_stock,5000,every guess half way to its bad end,do not start,0.9433,-1781,-1309,63.54,6.696,19.91
-TR,cod_stock,5000,every guess half way to its good end,measure first,0.08667,3.46e+04,8.657e+04,4878,23.35,4.204
-TR,marketplace_local,5000,as it is,bounded test only,0.7117,-1677,1027,388.1,3.888,1.5
-TR,marketplace_local,5000,market.cpm low 1.6,measure first,0.5642,-484.1,2594,519.6,3.888,0.9795
-TR,marketplace_local,5000,market.cpm high 4.4,do not start,0.8458,-1761,-500.3,176.5,3.888,2.694
-TR,marketplace_local,5000,market.cpa_market_adj low 0.79,measure first,0.5925,-685.1,2363,409.1,3.888,1.049
-TR,marketplace_local,5000,market.cpa_market_adj high 1.81,do not start,0.8375,-1758,-554.6,154.5,3.888,2.402
-TR,marketplace_local,5000,model.base_price low 22,do not start,0.825,-1755,-795.3,111.9,1.578,1.079
-TR,marketplace_local,5000,model.base_price high 60,bounded test only,0.7392,-1279,1502,404.5,8.331,2.199
-TR,marketplace_local,5000,market.price_level low 0.53,do not start,0.8233,-1761,-680.8,134.4,2.312,1.5
-TR,marketplace_local,5000,market.price_level high 0.89,bounded test only,0.6758,-1207,1897,415.9,5.465,1.5
-TR,marketplace_local,5000,model.cpa_adj low 0.5,measure first,0.4667,565.7,4319,683.7,3.888,0.7499
-TR,marketplace_local,5000,model.cpa_adj high 2.0,do not start,0.87,-1764,-705,152.9,3.888,3
-TR,marketplace_local,5000,common.entrant low 1.0,bounded test only,0.6158,-981.8,2125,390,3.888,1.2
-TR,marketplace_local,5000,common.entrant high 2.0,do not start,0.8267,-1758,-439.4,191,3.888,2.4
-TR,marketplace_local,5000,model.goods_share low 0.3,measure first,0.4083,1719,6754,867.3,5.874,1.5
-TR,marketplace_local,5000,model.goods_share high 0.5,do not start,0.96,-1765,-1518,42.51,1.903,1.5
-TR,marketplace_local,5000,model.return_rate low 0.03,bounded test only,0.6192,-1332,2910,491.6,4.417,1.5
-TR,marketplace_local,5000,model.return_rate high 0.15,do not start,0.8608,-1758,-963.8,102.2,2.302,1.5
-TR,marketplace_local,5000,model.test_cost low 10,bounded test only,0.6775,-1497,1161,306.9,3.888,1.5
-TR,marketplace_local,5000,model.test_cost high 150,do not start,0.7525,-1750,339.3,254.4,3.888,1.5
-TR,marketplace_local,5000,market.prepaid_adj low 1,bounded test only,0.7117,-1677,1027,388.1,3.888,1.5
-TR,marketplace_local,5000,market.prepaid_adj high 2.2,bounded test only,0.7117,-1677,1027,388.1,3.888,1.5
-TR,marketplace_local,5000,market.mkt_commission low 0.17,bounded test only,0.6317,-1156,2165,424.3,4.876,1.5
-TR,marketplace_local,5000,market.mkt_commission high 0.225,do not start,0.7675,-1753,-129.9,175.6,3.518,1.5
-TR,marketplace_local,5000,market.local_delivery low 1.5,bounded test only,0.7117,-1677,1027,388.1,3.888,1.5
-TR,marketplace_local,5000,market.local_delivery high 4,bounded test only,0.7117,-1677,1027,388.1,3.888,1.5
-TR,marketplace_local,5000,model.organic_share low 0.1,do not start,0.7475,-1734,270.9,232.7,3.888,2.25
-TR,marketplace_local,5000,model.organic_share high 0.7,bounded test only,0.6842,-1617,1866,389.7,3.888,0.7499
-TR,marketplace_local,5000,common.fatigue_days low 60,bounded test only,0.7342,-1709,473.3,259.3,3.888,1.5
-TR,marketplace_local,5000,common.fatigue_days high 400,bounded test only,0.7175,-1679,838.7,316.5,3.888,1.5
-TR,marketplace_local,5000,common.operator_share low 0.25,bounded test only,0.715,-1671,852.9,330.8,3.888,1.5
-TR,marketplace_local,5000,common.operator_share high 0.75,bounded test only,0.7142,-1723,631,245,3.888,1.5
-TR,marketplace_local,5000,common.scale_ref_us low 60,do not start,0.7417,-1727,338,299.8,3.888,1.5
-TR,marketplace_local,5000,common.scale_ref_us high 600,bounded test only,0.7067,-1689,1181,340.3,3.888,1.5
-TR,marketplace_local,5000,common.sigma low 0.6,do not start,0.7667,-1750,29.94,200.9,3.888,1.5
-TR,marketplace_local,5000,common.sigma high 1.1,bounded test only,0.6925,-1635,1228,341.7,3.888,1.5
-TR,marketplace_local,5000,every guess half way to its bad end,do not start,0.9992,-1768,-1753,6.388,0.6835,5.746
-TR,marketplace_local,5000,every guess half way to its good end,measure first,0.2333,1.037e+04,2.734e+04,3194,9.856,0.6623
-EG,marketplace_local,5000,as it is,bounded test only,0.8508,-1762,1095,513.1,1.949,1.755
-EG,marketplace_local,5000,market.cpa_market_adj low 1.25,bounded test only,0.6967,-1752,4635,863.6,1.949,1.226
-EG,marketplace_local,5000,market.cpa_market_adj high 2.86,do not start,0.9358,-1766,-528.7,282.6,1.949,2.805
-EG,marketplace_local,5000,model.base_price low 22,do not start,0.9625,-1759,-1179,146.4,0.4836,1.262
-EG,marketplace_local,5000,model.base_price high 60,bounded test only,0.7825,-1754,3444,717.1,4.766,2.574
-EG,marketplace_local,5000,market.price_level low 0.35,do not start,0.9508,-1766,-1129,155.9,0.9416,1.755
-EG,marketplace_local,5000,market.price_level high 0.59,bounded test only,0.7392,-1755,3774,705.1,2.956,1.755
-EG,marketplace_local,5000,model.cpa_adj low 0.5,measure first,0.545,-721,9089,1298,1.949,0.8776
-EG,marketplace_local,5000,model.cpa_adj high 2.0,do not start,0.9583,-1768,-954.9,203.6,1.949,3.511
-EG,marketplace_local,5000,common.entrant low 1.0,bounded test only,0.7267,-1754,3704,732.3,1.949,1.404
-EG,marketplace_local,5000,common.entrant high 2.0,do not start,0.9283,-1766,-202.1,427.5,1.949,2.808
-EG,marketplace_local,5000,model.goods_share low 0.3,measure first,0.5858,-1644,1.214e+04,1693,2.984,1.755
-EG,marketplace_local,5000,model.goods_share high 0.5,do not start,0.9933,-1768,-1682,21.41,0.9128,1.755
-EG,marketplace_local,5000,model.return_rate low 0.03,bounded test only,0.7775,-1759,3568,730.3,2.227,1.755
-EG,marketplace_local,5000,model.return_rate high 0.15,do not start,0.935,-1765,-1022,140.1,1.114,1.755
-EG,marketplace_local,5000,model.test_cost low 10,bounded test only,0.8083,-1754,1735,540.8,1.949,1.755
-EG,marketplace_local,5000,model.test_cost high 150,do not start,0.89,-1764,287.4,396.2,1.949,1.755
-EG,marketplace_local,5000,market.prepaid_adj low 2.4,bounded test only,0.8508,-1762,1095,513.1,1.949,1.755
-EG,marketplace_local,5000,market.prepaid_adj high 8,bounded test only,0.8508,-1762,1095,513.1,1.949,1.755
-EG,marketplace_local,5000,market.cod_refuse low 0.15,bounded test only,0.7075,-1753,5105,977.7,2.892,1.755
-EG,marketplace_local,5000,market.cod_refuse high 0.4,do not start,0.92,-1765,-439.4,312.3,1.319,1.755
-EG,marketplace_local,5000,market.mkt_commission low 0.114,bounded test only,0.7775,-1758,2837,667.9,2.219,1.755
-EG,marketplace_local,5000,market.mkt_commission high 0.17,do not start,0.89,-1762,150.8,426,1.56,1.755
-EG,marketplace_local,5000,market.local_delivery low 1.2,bounded test only,0.8508,-1762,1095,513.1,1.949,1.755
-EG,marketplace_local,5000,market.local_delivery high 2.6,bounded test only,0.8508,-1762,1095,513.1,1.949,1.755
-EG,marketplace_local,5000,model.organic_share low 0.1,do not start,0.8725,-1761,179.4,388.6,1.949,2.633
-EG,marketplace_local,5000,model.organic_share high 0.7,bounded test only,0.8167,-1760,3255,769.8,1.949,0.8776
-EG,marketplace_local,5000,common.fatigue_days low 60,do not start,0.8775,-1763,192.3,359.9,1.949,1.755
-EG,marketplace_local,5000,common.fatigue_days high 400,bounded test only,0.8342,-1760,1379,522.2,1.949,1.755
-EG,marketplace_local,5000,common.operator_share low 0.25,bounded test only,0.8292,-1761,1702,665.1,1.949,1.755
-EG,marketplace_local,5000,common.operator_share high 0.75,bounded test only,0.8525,-1761,825.1,415.8,1.949,1.755
-EG,marketplace_local,5000,common.scale_ref_us low 60,do not start,0.8867,-1763,-114.8,304.7,1.949,1.755
-EG,marketplace_local,5000,common.scale_ref_us high 600,bounded test only,0.8308,-1760,1520,504.8,1.949,1.755
-EG,marketplace_local,5000,common.sigma low 0.6,do not start,0.9117,-1763,-436.7,312.5,1.949,1.755
-EG,marketplace_local,5000,common.sigma high 1.1,bounded test only,0.7808,-1758,3372,745.8,1.949,1.755
-EG,marketplace_local,5000,every guess half way to its bad end,no margin,1,-119.4,-120.2,3.57,-0.1818,4.803
-EG,marketplace_local,5000,every guess half way to its good end,measure first,0.1783,5.202e+04,8.14e+04,4459,6.069,0.9373
+US,china_dropship,5000,as it is,bounded test only,0.9667,-1256,5058,1312,13.3,38.27
+US,china_dropship,5000,market.cpa_market_adj low 0.75,bounded test only,0.8954,-1217,1.933e+04,2956,13.3,28.71
+US,china_dropship,5000,market.cpa_market_adj high 1.6,do not start,0.9904,-1260,9.996,414.7,13.3,61.24
+US,china_dropship,5000,model.base_price low 29,do not start,0.9996,-1174,-1166,58.18,4.461,33.8
+US,china_dropship,5000,model.base_price high 59,bounded test only,0.8213,-1542,4.447e+04,5879,30.98,45.54
+US,china_dropship,5000,market.price_level low 0.75,do not start,0.9992,-1168,-1196,25.72,4.682,38.27
+US,china_dropship,5000,market.price_level high 1.2,bounded test only,0.8696,-1263,3.321e+04,4345,20.2,38.27
+US,china_dropship,5000,model.cpa_adj low 0.8,bounded test only,0.9192,-1248,1.434e+04,2394,13.3,30.62
+US,china_dropship,5000,model.cpa_adj high 1.4,do not start,0.9842,-1256,726.1,502.8,13.3,53.58
+US,china_dropship,5000,common.entrant low 1.0,bounded test only,0.9038,-1237,1.511e+04,2490,13.3,30.62
+US,china_dropship,5000,common.entrant high 2.0,do not start,0.9888,-1259,2065,1269,13.3,61.24
+US,china_dropship,5000,model.goods low 5,bounded test only,0.9171,-1273,2.045e+04,3319,17.05,38.27
+US,china_dropship,5000,model.goods high 13,do not start,0.9917,-1213,577,843.7,7.051,38.27
+US,china_dropship,5000,model.return_rate low 0.04,bounded test only,0.9454,-1262,1.1e+04,2067,14.86,38.27
+US,china_dropship,5000,model.return_rate high 0.15,do not start,0.9821,-1228,2385,1005,10.57,38.27
+US,china_dropship,5000,model.test_cost low 20,bounded test only,0.95,-463.6,8027,1610,13.3,38.27
+US,china_dropship,5000,model.test_cost high 250,bounded test only,0.9758,-1809,4316,1618,13.3,38.27
+US,china_dropship,5000,market.prepaid_adj low 1,bounded test only,0.9283,-1229,1.304e+04,2342,13.3,38.27
+US,china_dropship,5000,market.prepaid_adj high 2,do not start,0.9912,-1259,2211,1202,13.3,76.55
+US,china_dropship,5000,market.local_delivery low 8,bounded test only,0.9667,-1256,5058,1312,13.3,38.27
+US,china_dropship,5000,market.local_delivery high 13.5,bounded test only,0.9667,-1256,5058,1312,13.3,38.27
+US,china_dropship,5000,common.fatigue_days low 60,do not start,0.9779,-1262,-36.03,350.1,13.3,38.27
+US,china_dropship,5000,common.fatigue_days high 400,bounded test only,0.9558,-1251,1.338e+04,2740,13.3,38.27
+US,china_dropship,5000,common.operator_share low 0.25,bounded test only,0.9583,-1251,8644,2325,13.3,38.27
+US,china_dropship,5000,common.operator_share high 0.75,bounded test only,0.9679,-1261,3630,1473,13.3,38.27
+US,china_dropship,5000,common.scale_ref_us low 60,bounded test only,0.9708,-1257,2653,1036,13.3,38.27
+US,china_dropship,5000,common.scale_ref_us high 600,bounded test only,0.9633,-1256,9170,1999,13.3,38.27
+US,china_dropship,5000,common.sigma low 0.6,do not start,0.9979,-1259,-1172,51.65,13.3,38.27
+US,china_dropship,5000,common.sigma high 1.1,bounded test only,0.8833,-1199,3.52e+04,4384,13.3,38.27
+US,china_dropship,5000,every guess half way to its bad end,do not start,1,-1173,-1220,21.24,0.9577,109.9
+US,china_dropship,5000,every guess half way to its good end,start with limits,0.32,7.325e+04,3.334e+05,1.876e+04,29.43,29.86
+EG,cod_dropship,1000,as it is,bounded test only,0.8438,-363.6,1333,228.9,3.368,6.552
+EG,cod_dropship,1000,market.cpa_market_adj low 1.25,bounded test only,0.7071,-358.1,3214,345.3,3.368,4.575
+EG,cod_dropship,1000,market.cpa_market_adj high 2.86,do not start,0.9433,-368,335,122.3,3.368,10.47
+EG,cod_dropship,1000,model.base_price low 30,do not start,0.9604,-369.4,-100.4,48.31,1.582,5.526
+EG,cod_dropship,1000,model.base_price high 70,bounded test only,0.7146,-360.9,3237,377.7,6.345,7.888
+EG,cod_dropship,1000,market.price_level low 0.35,do not start,0.955,-369.4,-11.37,61.7,2,6.552
+EG,cod_dropship,1000,market.price_level high 0.59,bounded test only,0.7342,-360.7,3037,348,4.736,6.552
+EG,cod_dropship,1000,model.cpa_adj low 0.65,bounded test only,0.6887,-357.7,3305,333.2,3.368,4.259
+EG,cod_dropship,1000,model.cpa_adj high 1.5,bounded test only,0.935,-369,251.3,110.1,3.368,9.827
+EG,cod_dropship,1000,common.entrant low 1.0,bounded test only,0.7379,-358.6,2765,340.4,3.368,5.241
+EG,cod_dropship,1000,common.entrant high 2.0,do not start,0.9383,-368,439.3,141.6,3.368,10.48
+EG,cod_dropship,1000,model.goods_share low 0.3,bounded test only,0.7367,-361.5,4216,457,4.509,6.552
+EG,cod_dropship,1000,model.goods_share high 0.55,do not start,0.9508,-368.8,-72.15,45.77,2.133,6.552
+EG,cod_dropship,1000,model.return_rate low 0.02,bounded test only,0.8233,-362.3,1464,206.2,3.535,6.552
+EG,cod_dropship,1000,model.return_rate high 0.1,bounded test only,0.8838,-365.4,1142,218.2,2.868,6.552
+EG,cod_dropship,1000,model.test_cost low 5,bounded test only,0.7775,-146.8,2018,255.1,3.368,6.552
+EG,cod_dropship,1000,model.test_cost high 100,bounded test only,0.9142,-370,670.3,159.8,3.368,6.552
+EG,cod_dropship,1000,market.prepaid_adj low 2.4,bounded test only,0.8438,-363.6,1333,228.9,3.368,6.552
+EG,cod_dropship,1000,market.prepaid_adj high 8,bounded test only,0.8438,-363.6,1333,228.9,3.368,6.552
+EG,cod_dropship,1000,market.cod_refuse low 0.15,bounded test only,0.7479,-362.2,4067,470.6,4.564,6.552
+EG,cod_dropship,1000,market.cod_refuse high 0.4,bounded test only,0.9242,-367.9,220,81.94,2.571,6.552
+EG,cod_dropship,1000,model.cod_lead_adj low 0.6,bounded test only,0.7612,-358.6,2252,276,3.368,4.914
+EG,cod_dropship,1000,model.cod_lead_adj high 1.0,bounded test only,0.9117,-366.5,584,138.5,3.368,8.19
+EG,cod_dropship,1000,market.mkt_commission low 0.114,bounded test only,0.8438,-363.6,1333,228.9,3.368,6.552
+EG,cod_dropship,1000,market.mkt_commission high 0.17,bounded test only,0.8438,-363.6,1333,228.9,3.368,6.552
+EG,cod_dropship,1000,market.local_delivery low 1.2,bounded test only,0.8092,-361.4,1679,216.6,3.653,6.552
+EG,cod_dropship,1000,market.local_delivery high 2.6,bounded test only,0.9004,-365.9,484.6,132.3,2.603,6.552
+EG,cod_dropship,1000,common.fatigue_days low 60,bounded test only,0.895,-365.4,328.7,95.09,3.368,6.552
+EG,cod_dropship,1000,common.fatigue_days high 400,bounded test only,0.8187,-362.3,2042,343.9,3.368,6.552
+EG,cod_dropship,1000,common.operator_share low 0.25,bounded test only,0.82,-362.2,1807,280.6,3.368,6.552
+EG,cod_dropship,1000,common.operator_share high 0.75,bounded test only,0.8671,-365.6,768.4,149,3.368,6.552
+EG,cod_dropship,1000,common.scale_ref_us low 60,bounded test only,0.8892,-365.9,547.6,154.4,3.368,6.552
+EG,cod_dropship,1000,common.scale_ref_us high 600,bounded test only,0.8317,-363.6,2038,300,3.368,6.552
+EG,cod_dropship,1000,common.sigma low 0.6,do not start,0.945,-368.4,-49.65,48.84,3.368,6.552
+EG,cod_dropship,1000,common.sigma high 1.1,bounded test only,0.7529,-358.1,3988,417.3,3.368,6.552
+EG,cod_dropship,1000,every guess half way to its bad end,do not start,1,-371.3,-362,2.537,0.6427,14.41
+EG,cod_dropship,1000,every guess half way to its good end,measure first,0.1633,1.046e+04,2.969e+04,1410,7.767,4.006
+EG,cod_stock,5000,as it is,bounded test only,0.7483,-1632,6003,659.9,4.842,6.634
+EG,cod_stock,5000,market.cpa_market_adj low 1.25,measure first,0.5613,-947.9,1.491e+04,1069,4.842,4.632
+EG,cod_stock,5000,market.cpa_market_adj high 2.86,bounded test only,0.8933,-1753,1695,388.8,4.842,10.6
+EG,cod_stock,5000,model.base_price low 30,bounded test only,0.8967,-1393,581.7,265.6,2.528,5.595
+EG,cod_stock,5000,model.base_price high 70,bounded test only,0.6362,-1758,1.299e+04,996.9,8.7,7.986
+EG,cod_stock,5000,market.price_level low 0.35,bounded test only,0.8808,-1493,1087,316.4,3.069,6.634
+EG,cod_stock,5000,market.price_level high 0.59,bounded test only,0.6375,-1668,1.289e+04,1002,6.615,6.634
+EG,cod_stock,5000,model.cpa_adj low 0.65,measure first,0.5425,-840.3,1.533e+04,1105,4.842,4.312
+EG,cod_stock,5000,model.cpa_adj high 1.5,bounded test only,0.8825,-1754,1902,394.3,4.842,9.95
+EG,cod_stock,5000,common.entrant low 1.0,bounded test only,0.6017,-1322,1.24e+04,966.1,4.842,5.307
+EG,cod_stock,5000,common.entrant high 2.0,bounded test only,0.88,-1751,2211,446.6,4.842,10.61
+EG,cod_stock,5000,model.goods_share low 0.18,bounded test only,0.6221,-1088,1.478e+04,1125,5.769,6.634
+EG,cod_stock,5000,model.goods_share high 0.4,do not start,0.8904,-1774,304.2,232.4,3.504,6.634
+EG,cod_stock,5000,model.return_rate low 0.02,bounded test only,0.725,-1606,7422,723.7,5.029,6.634
+EG,cod_stock,5000,model.return_rate high 0.1,bounded test only,0.7875,-1699,4109,530.7,4.281,6.634
+EG,cod_stock,5000,model.test_cost low 5,bounded test only,0.725,-1229,6701,667.8,4.842,6.634
+EG,cod_stock,5000,model.test_cost high 100,bounded test only,0.7779,-1774,5619,668.5,4.842,6.634
+EG,cod_stock,5000,market.prepaid_adj low 2.4,bounded test only,0.7483,-1632,6003,659.9,4.842,6.634
+EG,cod_stock,5000,market.prepaid_adj high 8,bounded test only,0.7483,-1632,6003,659.9,4.842,6.634
+EG,cod_stock,5000,market.cod_refuse low 0.15,bounded test only,0.6608,-1516,1.095e+04,986.8,6.324,6.634
+EG,cod_stock,5000,market.cod_refuse high 0.4,bounded test only,0.8438,-1729,2379,418.5,3.855,6.634
+EG,cod_stock,5000,model.cod_lead_adj low 0.6,bounded test only,0.6521,-1476,9820,856,4.842,5.078
+EG,cod_stock,5000,model.cod_lead_adj high 1.0,bounded test only,0.8221,-1733,3644,541.2,4.842,8.19
+EG,cod_stock,5000,market.mkt_commission low 0.114,bounded test only,0.7483,-1632,6003,659.9,4.842,6.634
+EG,cod_stock,5000,market.mkt_commission high 0.17,bounded test only,0.7483,-1632,6003,659.9,4.842,6.634
+EG,cod_stock,5000,market.local_delivery low 1.2,bounded test only,0.7083,-1579,7886,801.9,5.132,6.634
+EG,cod_stock,5000,market.local_delivery high 2.6,bounded test only,0.7942,-1691,3998,549.7,4.065,6.634
+EG,cod_stock,5000,common.fatigue_days low 60,bounded test only,0.8717,-1754,655.2,236.7,4.842,6.634
+EG,cod_stock,5000,common.fatigue_days high 400,bounded test only,0.6929,-1576,1.037e+04,915.5,4.842,6.634
+EG,cod_stock,5000,common.operator_share low 0.25,bounded test only,0.6946,-1538,8106,783.7,4.842,6.634
+EG,cod_stock,5000,common.operator_share high 0.75,bounded test only,0.8,-1712,4235,570.7,4.842,6.634
+EG,cod_stock,5000,common.scale_ref_us low 60,bounded test only,0.825,-1744,2850,474.5,4.842,6.634
+EG,cod_stock,5000,common.scale_ref_us high 600,bounded test only,0.7096,-1569,8948,815.8,4.842,6.634
+EG,cod_stock,5000,common.sigma low 0.6,bounded test only,0.8804,-1758,569.6,285.2,4.842,6.634
+EG,cod_stock,5000,common.sigma high 1.1,bounded test only,0.6342,-1441,1.503e+04,1057,4.842,6.634
+EG,cod_stock,5000,every guess half way to its bad end,do not start,0.9967,-1675,-1532,17.89,1.546,14.49
+EG,cod_stock,5000,every guess half way to its good end,measure first,0.1133,4.236e+04,8.937e+04,3229,9.977,4.092
+NL,dealer_dropship,5000,as it is,bounded test only,0.8846,-725.4,2420,370.7,6.811,13.35
+NL,dealer_dropship,5000,market.cpa_market_adj low 0.72,bounded test only,0.8333,-697.9,4144,497.7,6.811,11.3
+NL,dealer_dropship,5000,market.cpa_market_adj high 1.02,bounded test only,0.9158,-751,1708,346.5,6.811,16.02
+NL,dealer_dropship,5000,model.base_price low 50,no margin,1,-210.1,-214.7,2.365,-1.411,10.68
+NL,dealer_dropship,5000,model.base_price high 150,measure first,0.4921,1399,1.561e+04,881.1,22.08,16.94
+NL,dealer_dropship,5000,market.price_level low 0.73,do not start,0.9962,-752.2,-716.8,40.97,1.717,13.35
+NL,dealer_dropship,5000,market.price_level high 1.2,bounded test only,0.6942,-720.4,1.024e+04,897.8,11.29,13.35
+NL,dealer_dropship,5000,model.cpa_adj low 0.7,bounded test only,0.7362,-658.9,6925,635.5,6.811,9.342
+NL,dealer_dropship,5000,model.cpa_adj high 1.6,do not start,0.9554,-765.2,417.1,193.1,6.811,21.35
+NL,dealer_dropship,5000,common.entrant low 1.0,bounded test only,0.7842,-670.2,6076,642.9,6.811,10.68
+NL,dealer_dropship,5000,common.entrant high 2.0,do not start,0.9487,-762.6,858.3,268.3,6.811,21.35
+NL,dealer_dropship,5000,model.goods_share low 0.5,measure first,0.5867,-701.6,1.444e+04,918.3,14.7,13.35
+NL,dealer_dropship,5000,model.goods_share high 0.68,do not start,0.99,-749.6,-598.1,64.27,2.867,13.35
+NL,dealer_dropship,5000,model.return_rate low 0.05,bounded test only,0.7667,-720.7,7418,673.8,9.071,13.35
+NL,dealer_dropship,5000,model.return_rate high 0.18,do not start,0.9971,-747,-704.4,45.74,1.726,13.35
+NL,dealer_dropship,5000,model.test_cost low 0,bounded test only,0.8667,-238,3675,423.2,6.811,13.35
+NL,dealer_dropship,5000,model.test_cost high 150,bounded test only,0.8971,-1738,1605,391.8,6.811,13.35
+NL,dealer_dropship,5000,market.prepaid_adj low 1,bounded test only,0.8146,-669.4,4917,539.2,6.811,13.35
+NL,dealer_dropship,5000,market.prepaid_adj high 2,do not start,0.9625,-766.9,403.7,227,6.811,26.69
+NL,dealer_dropship,5000,market.mkt_commission low 0.07,bounded test only,0.8846,-725.4,2420,370.7,6.811,13.35
+NL,dealer_dropship,5000,market.mkt_commission high 0.17,bounded test only,0.8846,-725.4,2420,370.7,6.811,13.35
+NL,dealer_dropship,5000,market.local_delivery low 5,bounded test only,0.8004,-760.7,5230,541.6,8.811,13.35
+NL,dealer_dropship,5000,market.local_delivery high 10,do not start,0.9658,-733.9,185.1,214.6,3.811,13.35
+NL,dealer_dropship,5000,common.fatigue_days low 60,bounded test only,0.8929,-745.7,1756,349.7,6.811,13.35
+NL,dealer_dropship,5000,common.fatigue_days high 400,bounded test only,0.8762,-724.5,3237,423,6.811,13.35
+NL,dealer_dropship,5000,common.operator_share low 0.25,bounded test only,0.8533,-704,3595,446,6.811,13.35
+NL,dealer_dropship,5000,common.operator_share high 0.75,bounded test only,0.905,-749.5,2015,340.8,6.811,13.35
+NL,dealer_dropship,5000,common.scale_ref_us low 60,bounded test only,0.8988,-744.9,1691,330.1,6.811,13.35
+NL,dealer_dropship,5000,common.scale_ref_us high 600,bounded test only,0.8838,-722,3034,401.2,6.811,13.35
+NL,dealer_dropship,5000,common.sigma low 0.6,do not start,0.9692,-779.5,-5.775,189.4,6.811,13.35
+NL,dealer_dropship,5000,common.sigma high 1.1,bounded test only,0.7829,-661.8,6416,625.5,6.811,13.35
+NL,dealer_dropship,5000,every guess half way to its bad end,no margin,1,-210.1,-214.7,2.365,-4.043,33.78
+NL,dealer_dropship,5000,every guess half way to its good end,measure first,0.04333,5.555e+04,6.838e+04,1672,26.31,10.8
+DE,print_on_demand,5000,as it is,bounded test only,0.9183,-554.1,5251,908.1,7.49,18.67
+DE,print_on_demand,5000,market.cpa_market_adj low 0.87,bounded test only,0.8812,-556.1,7826,1142,7.49,15.92
+DE,print_on_demand,5000,market.cpa_market_adj high 1.22,bounded test only,0.9413,-561.2,2497,461.9,7.49,22.33
+DE,print_on_demand,5000,model.base_price low 27,do not start,0.995,-531.5,-488.4,29.45,2.388,16.95
+DE,print_on_demand,5000,model.base_price high 45,bounded test only,0.7312,-652.1,2.194e+04,1969,15.51,21
+DE,print_on_demand,5000,market.price_level low 0.69,do not start,0.9975,-535.5,-441.1,89.75,1.295,18.67
+DE,print_on_demand,5000,market.price_level high 1.15,bounded test only,0.7137,-621.8,2.668e+04,2434,13.68,18.67
+DE,print_on_demand,5000,model.cpa_adj low 0.6,bounded test only,0.7971,-527.9,1.448e+04,1697,7.49,12.45
+DE,print_on_demand,5000,model.cpa_adj high 1.5,do not start,0.9704,-566,1097,317.1,7.49,31.11
+DE,print_on_demand,5000,common.entrant low 1.0,bounded test only,0.84,-544.7,1.138e+04,1348,7.49,14.93
+DE,print_on_demand,5000,common.entrant high 2.0,do not start,0.9717,-564.4,962.5,309.3,7.49,29.87
+DE,print_on_demand,5000,model.return_rate low 0.01,bounded test only,0.8962,-558.9,6793,988.4,8.015,18.67
+DE,print_on_demand,5000,model.return_rate high 0.08,bounded test only,0.9454,-551.8,3325,771.8,6.175,18.67
+DE,print_on_demand,5000,model.test_cost low 5,bounded test only,0.9146,-232.3,5171,789,7.49,18.67
+DE,print_on_demand,5000,model.test_cost high 100,bounded test only,0.9263,-1182,4278,800,7.49,18.67
+DE,print_on_demand,5000,market.prepaid_adj low 1,bounded test only,0.8583,-533.1,9589,1171,7.49,18.67
+DE,print_on_demand,5000,market.prepaid_adj high 2,do not start,0.9812,-567,487.9,244.7,7.49,37.34
+DE,print_on_demand,5000,market.local_delivery low 5,bounded test only,0.9183,-554.1,5251,908.1,7.49,18.67
+DE,print_on_demand,5000,market.local_delivery high 9,bounded test only,0.9183,-554.1,5251,908.1,7.49,18.67
+DE,print_on_demand,5000,common.fatigue_days low 60,bounded test only,0.9492,-567.4,764.4,298.2,7.49,18.67
+DE,print_on_demand,5000,common.fatigue_days high 400,bounded test only,0.9083,-551.1,9103,1403,7.49,18.67
+DE,print_on_demand,5000,common.operator_share low 0.25,bounded test only,0.905,-552.2,7229,1237,7.49,18.67
+DE,print_on_demand,5000,common.operator_share high 0.75,bounded test only,0.9375,-559.9,3316,662.2,7.49,18.67
+DE,print_on_demand,5000,common.scale_ref_us low 60,bounded test only,0.9313,-556.2,2403,531.9,7.49,18.67
+DE,print_on_demand,5000,common.scale_ref_us high 600,bounded test only,0.9163,-554.7,7679,1213,7.49,18.67
+DE,print_on_demand,5000,common.sigma low 0.6,do not start,0.9925,-568.4,-433.1,47.23,7.49,18.67
+DE,print_on_demand,5000,common.sigma high 1.1,bounded test only,0.8146,-529.1,1.71e+04,1808,7.49,18.67
+DE,print_on_demand,5000,every guess half way to its bad end,do not start,1,-537,-572.9,10.36,1.645,50.92
+DE,print_on_demand,5000,every guess half way to its good end,start with limits,0.2475,3.84e+04,9.517e+04,3873,15.44,13.81
+AE,marketplace_stock,25000,as it is,do not start,0.85,-8790,-3124,552.3,10.39,6.66
+AE,marketplace_stock,25000,market.cpa_market_adj low 0.92,bounded test only,0.7046,-8718,2627,823.1,10.39,4.677
+AE,marketplace_stock,25000,market.cpa_market_adj high 2.1,do not start,0.9321,-8806,-6382,370.6,10.39,10.68
+AE,marketplace_stock,25000,model.base_price low 22,do not start,0.9892,-8805,-8453,96.49,3.729,5.104
+AE,marketplace_stock,25000,model.base_price high 50,bounded test only,0.6242,-8479,1.596e+04,1556,22.37,9.143
+AE,marketplace_stock,25000,market.price_level low 0.73,do not start,0.9854,-8808,-8449,83.1,5.115,6.66
+AE,marketplace_stock,25000,market.price_level high 1.2,bounded test only,0.6529,-8562,9924,1274,15.44,6.66
+AE,marketplace_stock,25000,model.cpa_adj low 0.6,bounded test only,0.6242,-8146,6391,936.9,10.39,3.996
+AE,marketplace_stock,25000,model.cpa_adj high 2.0,do not start,0.9633,-8809,-7221,332.6,10.39,13.32
+AE,marketplace_stock,25000,common.entrant low 1.0,bounded test only,0.7421,-8761,1278,763.3,10.39,5.328
+AE,marketplace_stock,25000,common.entrant high 2.0,do not start,0.9279,-8804,-6203,356.8,10.39,10.66
+AE,marketplace_stock,25000,model.goods low 3.5,bounded test only,0.6462,-8655,1.413e+04,1519,12.78,6.66
+AE,marketplace_stock,25000,model.goods high 10,do not start,0.975,-8816,-8123,172.3,6.555,6.66
+AE,marketplace_stock,25000,model.return_rate low 0.03,do not start,0.8046,-8778,-586.1,668.8,11.51,6.66
+AE,marketplace_stock,25000,model.return_rate high 0.15,do not start,0.9146,-8798,-5977,369.5,8.135,6.66
+AE,marketplace_stock,25000,model.test_cost low 150,do not start,0.7846,-8776,-428,684,10.39,6.66
+AE,marketplace_stock,25000,model.test_cost high 1500,do not start,0.9213,-8782,-5850,407.2,10.39,6.66
+AE,marketplace_stock,25000,market.prepaid_adj low 1,do not start,0.85,-8790,-3124,552.3,10.39,6.66
+AE,marketplace_stock,25000,market.prepaid_adj high 2.2,do not start,0.85,-8790,-3124,552.3,10.39,6.66
+AE,marketplace_stock,25000,market.cod_refuse low 0.08,do not start,0.845,-8788,-2917,573.9,10.61,6.66
+AE,marketplace_stock,25000,market.cod_refuse high 0.22,do not start,0.8604,-8789,-3754,520.9,10.09,6.66
+AE,marketplace_stock,25000,market.mkt_commission low 0.14,do not start,0.85,-8790,-3124,552.3,10.39,6.66
+AE,marketplace_stock,25000,market.mkt_commission high 0.27,do not start,0.85,-8790,-3124,552.3,10.39,6.66
+AE,marketplace_stock,25000,model.organic_share low 0.1,do not start,0.8792,-8794,-4886,401.4,10.39,9.99
+AE,marketplace_stock,25000,model.organic_share high 0.7,do not start,0.8167,-8782,-873.1,714.7,10.39,3.33
+AE,marketplace_stock,25000,common.fatigue_days low 60,do not start,0.8708,-8791,-4165,504.3,10.39,6.66
+AE,marketplace_stock,25000,common.fatigue_days high 400,do not start,0.8492,-8789,-3049,564.6,10.39,6.66
+AE,marketplace_stock,25000,common.operator_share low 0.25,do not start,0.8596,-8790,-3846,507.2,10.39,6.66
+AE,marketplace_stock,25000,common.operator_share high 0.75,do not start,0.8404,-8788,-2662,597.9,10.39,6.66
+AE,marketplace_stock,25000,common.scale_ref_us low 60,do not start,0.8783,-8793,-4782,453.8,10.39,6.66
+AE,marketplace_stock,25000,common.scale_ref_us high 600,do not start,0.8367,-8789,-2439,617,10.39,6.66
+AE,marketplace_stock,25000,common.sigma low 0.6,do not start,0.9,-8798,-5453,440.9,10.39,6.66
+AE,marketplace_stock,25000,common.sigma high 1.1,do not start,0.805,-8781,-497.1,716.3,10.39,6.66
+AE,marketplace_stock,25000,every guess half way to its bad end,do not start,1,-8825,-8892,19.06,2.033,18.73
+AE,marketplace_stock,25000,every guess half way to its good end,start with limits,0.07958,8.59e+04,9.697e+04,2683,21.81,3.65
+AE,cod_stock,5000,as it is,bounded test only,0.8938,-1785,1723,355.3,19.66,31.46
+AE,cod_stock,5000,market.cpa_market_adj low 0.92,bounded test only,0.7671,-1774,6561,582.2,19.66,22.09
+AE,cod_stock,5000,market.cpa_market_adj high 2.1,do not start,0.9617,-1787,-551.7,198.6,19.66,50.43
+AE,cod_stock,5000,model.base_price low 30,do not start,0.9525,-1784,-474.8,198.3,10.98,26.53
+AE,cod_stock,5000,model.base_price high 70,bounded test only,0.8462,-1782,4490,535.1,34.12,37.87
+AE,cod_stock,5000,market.price_level low 0.73,do not start,0.9437,-1788,-464.8,166.9,13.22,31.46
+AE,cod_stock,5000,market.price_level high 1.2,bounded test only,0.8396,-1781,5279,562.2,25.83,31.46
+AE,cod_stock,5000,model.cpa_adj low 0.65,bounded test only,0.7429,-1772,7309,633.8,19.66,20.45
+AE,cod_stock,5000,model.cpa_adj high 1.5,do not start,0.9583,-1787,-347.7,224.8,19.66,47.19
+AE,cod_stock,5000,common.entrant low 1.0,bounded test only,0.7975,-1775,5133,517.7,19.66,25.17
+AE,cod_stock,5000,common.entrant high 2.0,do not start,0.9579,-1787,-362.5,210.6,19.66,50.33
+AE,cod_stock,5000,model.goods_share low 0.18,bounded test only,0.78,-1771,6961,653.4,23.06,31.46
+AE,cod_stock,5000,model.goods_share high 0.4,do not start,0.9663,-1789,-1145,95.77,14.74,31.46
+AE,cod_stock,5000,model.return_rate low 0.02,bounded test only,0.8842,-1784,2167,376.1,20.32,31.46
+AE,cod_stock,5000,model.return_rate high 0.1,bounded test only,0.91,-1785,982.8,303.3,17.66,31.46
+AE,cod_stock,5000,model.test_cost low 5,bounded test only,0.8754,-1781,2365,386.9,19.66,31.46
+AE,cod_stock,5000,model.test_cost high 100,bounded test only,0.9117,-1784,1339,347,19.66,31.46
+AE,cod_stock,5000,market.prepaid_adj low 1,bounded test only,0.8938,-1785,1723,355.3,19.66,31.46
+AE,cod_stock,5000,market.prepaid_adj high 2.2,bounded test only,0.8938,-1785,1723,355.3,19.66,31.46
+AE,cod_stock,5000,market.cod_refuse low 0.08,bounded test only,0.8879,-1783,2120,394.2,20.04,31.46
+AE,cod_stock,5000,market.cod_refuse high 0.22,bounded test only,0.905,-1783,1428,335.6,19.14,31.46
+AE,cod_stock,5000,model.cod_lead_adj low 0.6,bounded test only,0.8696,-1782,2415,385.4,19.66,29.8
+AE,cod_stock,5000,model.cod_lead_adj high 1.0,bounded test only,0.91,-1786,1188,315.7,19.66,33.11
+AE,cod_stock,5000,market.mkt_commission low 0.14,bounded test only,0.8938,-1785,1723,355.3,19.66,31.46
+AE,cod_stock,5000,market.mkt_commission high 0.27,bounded test only,0.8938,-1785,1723,355.3,19.66,31.46
+AE,cod_stock,5000,common.fatigue_days low 60,do not start,0.9387,-1787,-653.2,142.6,19.66,31.46
+AE,cod_stock,5000,common.fatigue_days high 400,bounded test only,0.8767,-1785,3236,472.3,19.66,31.46
+AE,cod_stock,5000,common.operator_share low 0.25,bounded test only,0.8912,-1785,1813,361.4,19.66,31.46
+AE,cod_stock,5000,common.operator_share high 0.75,bounded test only,0.9038,-1785,1497,361.1,19.66,31.46
+AE,cod_stock,5000,common.scale_ref_us low 60,do not start,0.9317,-1786,123.8,230.1,19.66,31.46
+AE,cod_stock,5000,common.scale_ref_us high 600,bounded test only,0.8767,-1784,2937,432,19.66,31.46
+AE,cod_stock,5000,common.sigma low 0.6,do not start,0.9663,-1788,-1144,113.8,19.66,31.46
+AE,cod_stock,5000,common.sigma high 1.1,bounded test only,0.8037,-1780,6632,586.8,19.66,31.46
+AE,cod_stock,5000,every guess half way to its bad end,do not start,0.9962,-1789,-1715,24.26,9.966,63.25
+AE,cod_stock,5000,every guess half way to its good end,measure first,0.3904,1.656e+04,3.537e+04,1434,34.04,21.46
+TR,cod_stock,5000,as it is,measure first,0.4612,1867,9243,646.3,14.03,7.274
+TR,cod_stock,5000,market.cpm low 1.6,measure first,0.2721,7198,1.692e+04,971.4,14.03,4.751
+TR,cod_stock,5000,market.cpm high 4.4,bounded test only,0.6533,-1755,5060,574.9,14.03,13.06
+TR,cod_stock,5000,market.cpa_market_adj low 0.79,measure first,0.2812,6708,1.715e+04,957.2,14.03,5.086
+TR,cod_stock,5000,market.cpa_market_adj high 1.81,bounded test only,0.6479,-1753,4857,566.2,14.03,11.65
+TR,cod_stock,5000,model.base_price low 30,bounded test only,0.6038,-1257,3472,334.8,8.553,6.135
+TR,cod_stock,5000,model.base_price high 70,measure first,0.3883,5879,1.624e+04,925.5,23.16,8.758
+TR,cod_stock,5000,market.price_level low 0.53,measure first,0.5988,-1358,3912,372.3,9.865,7.274
+TR,cod_stock,5000,market.price_level high 0.89,measure first,0.3688,5596,1.611e+04,983.1,18.2,7.274
+TR,cod_stock,5000,model.cpa_adj low 0.65,measure first,0.2787,7020,1.641e+04,920.4,14.03,4.728
+TR,cod_stock,5000,model.cpa_adj high 1.5,bounded test only,0.6242,-1752,5142,540.2,14.03,10.91
+TR,cod_stock,5000,common.entrant low 1.0,measure first,0.3275,5618,1.492e+04,928.2,14.03,5.82
+TR,cod_stock,5000,common.entrant high 2.0,bounded test only,0.6238,-1705,4954,487.4,14.03,11.64
+TR,cod_stock,5000,model.goods_share low 0.18,measure first,0.3179,9406,2.596e+04,1618,16.34,7.274
+TR,cod_stock,5000,model.goods_share high 0.4,bounded test only,0.6708,-1760,1924,246,10.7,7.274
+TR,cod_stock,5000,model.return_rate low 0.02,measure first,0.4342,3807,1.295e+04,785.3,14.5,7.274
+TR,cod_stock,5000,model.return_rate high 0.1,measure first,0.5038,-167.6,6907,543.6,12.63,7.274
+TR,cod_stock,5000,model.test_cost low 5,measure first,0.4396,2843,1.041e+04,668,14.03,7.274
+TR,cod_stock,5000,model.test_cost high 100,measure first,0.5,-0.06784,8420,585.6,14.03,7.274
+TR,cod_stock,5000,market.prepaid_adj low 1,measure first,0.4612,1867,9243,646.3,14.03,7.274
+TR,cod_stock,5000,market.prepaid_adj high 2.2,measure first,0.4612,1867,9243,646.3,14.03,7.274
+TR,cod_stock,5000,market.mkt_commission low 0.17,measure first,0.4612,1867,9243,646.3,14.03,7.274
+TR,cod_stock,5000,market.mkt_commission high 0.225,measure first,0.4612,1867,9243,646.3,14.03,7.274
+TR,cod_stock,5000,market.local_delivery low 1.5,measure first,0.4371,3243,1.187e+04,844,14.22,7.274
+TR,cod_stock,5000,market.local_delivery high 4,measure first,0.5288,-725.6,6257,581.1,11.73,7.274
+TR,cod_stock,5000,common.fatigue_days low 60,measure first,0.5979,-1276,5325,514.7,14.03,7.274
+TR,cod_stock,5000,common.fatigue_days high 400,measure first,0.4092,3772,1.117e+04,734.2,14.03,7.274
+TR,cod_stock,5000,common.operator_share low 0.25,measure first,0.3821,4287,1.279e+04,841,14.03,7.274
+TR,cod_stock,5000,common.operator_share high 0.75,measure first,0.5429,-843.8,6727,609.7,14.03,7.274
+TR,cod_stock,5000,common.scale_ref_us low 60,measure first,0.5663,-1075,6509,621.8,14.03,7.274
+TR,cod_stock,5000,common.scale_ref_us high 600,measure first,0.4275,3551,1.078e+04,707.1,14.03,7.274
+TR,cod_stock,5000,common.sigma low 0.6,measure first,0.5463,-836.2,4643,451.9,14.03,7.274
+TR,cod_stock,5000,common.sigma high 1.1,measure first,0.4154,4242,1.522e+04,907,14.03,7.274
+TR,cod_stock,5000,every guess half way to its bad end,do not start,0.9363,-1773,-1253,58.15,6.696,19.91
+TR,cod_stock,5000,every guess half way to its good end,measure first,0.1117,3.367e+04,8e+04,3044,23.35,4.204
+TR,marketplace_local,5000,as it is,bounded test only,0.72,-1648,1028,253.3,3.888,1.5
+TR,marketplace_local,5000,market.cpm low 1.6,measure first,0.5763,-605.8,2764,348,3.888,0.9795
+TR,marketplace_local,5000,market.cpm high 4.4,do not start,0.8533,-1762,-375.5,153.7,3.888,2.694
+TR,marketplace_local,5000,market.cpa_market_adj low 0.79,measure first,0.5958,-778.8,2750,349.8,3.888,1.049
+TR,marketplace_local,5000,market.cpa_market_adj high 1.81,do not start,0.8371,-1760,-216.6,169.5,3.888,2.402
+TR,marketplace_local,5000,model.base_price low 22,do not start,0.8221,-1757,-706.8,93.23,1.578,1.079
+TR,marketplace_local,5000,model.base_price high 60,bounded test only,0.7242,-1180,1891,312.3,8.331,2.199
+TR,marketplace_local,5000,market.price_level low 0.53,do not start,0.8146,-1759,-415.8,125.2,2.312,1.5
+TR,marketplace_local,5000,market.price_level high 0.89,bounded test only,0.6763,-1124,2386,388.9,5.465,1.5
+TR,marketplace_local,5000,model.cpa_adj low 0.5,measure first,0.4896,162.2,4406,458.7,3.888,0.7499
+TR,marketplace_local,5000,model.cpa_adj high 2.0,do not start,0.8833,-1764,-792.5,96.64,3.888,3
+TR,marketplace_local,5000,common.entrant low 1.0,bounded test only,0.6308,-984.4,2402,376,3.888,1.2
+TR,marketplace_local,5000,common.entrant high 2.0,do not start,0.83,-1760,-193.7,164.9,3.888,2.4
+TR,marketplace_local,5000,model.goods_share low 0.3,measure first,0.4092,1916,7335,576.9,5.874,1.5
+TR,marketplace_local,5000,model.goods_share high 0.5,do not start,0.9604,-1765,-1499,32.81,1.903,1.5
+TR,marketplace_local,5000,model.return_rate low 0.03,bounded test only,0.6258,-1236,3379,403.8,4.417,1.5
+TR,marketplace_local,5000,model.return_rate high 0.15,do not start,0.8788,-1760,-932.2,107.2,2.302,1.5
+TR,marketplace_local,5000,model.test_cost low 10,bounded test only,0.6842,-1484,1503,289,3.888,1.5
+TR,marketplace_local,5000,model.test_cost high 150,bounded test only,0.7721,-1750,590.1,226.4,3.888,1.5
+TR,marketplace_local,5000,market.prepaid_adj low 1,bounded test only,0.72,-1648,1028,253.3,3.888,1.5
+TR,marketplace_local,5000,market.prepaid_adj high 2.2,bounded test only,0.72,-1648,1028,253.3,3.888,1.5
+TR,marketplace_local,5000,market.mkt_commission low 0.17,bounded test only,0.6467,-1246,2269,318.5,4.876,1.5
+TR,marketplace_local,5000,market.mkt_commission high 0.225,do not start,0.7817,-1753,104.8,175,3.518,1.5
+TR,marketplace_local,5000,market.local_delivery low 1.5,bounded test only,0.72,-1648,1028,253.3,3.888,1.5
+TR,marketplace_local,5000,market.local_delivery high 4,bounded test only,0.72,-1648,1028,253.3,3.888,1.5
+TR,marketplace_local,5000,model.organic_share low 0.1,bounded test only,0.7608,-1750,327.5,181.4,3.888,2.25
+TR,marketplace_local,5000,model.organic_share high 0.7,bounded test only,0.6929,-1564,2250,377.4,3.888,0.7499
+TR,marketplace_local,5000,common.fatigue_days low 60,bounded test only,0.7483,-1707,627.3,215.8,3.888,1.5
+TR,marketplace_local,5000,common.fatigue_days high 400,bounded test only,0.725,-1654,1015,262.7,3.888,1.5
+TR,marketplace_local,5000,common.operator_share low 0.25,bounded test only,0.7183,-1631,1181,269.6,3.888,1.5
+TR,marketplace_local,5000,common.operator_share high 0.75,bounded test only,0.7392,-1736,864.7,235.7,3.888,1.5
+TR,marketplace_local,5000,common.scale_ref_us low 60,bounded test only,0.7638,-1734,326.6,189.9,3.888,1.5
+TR,marketplace_local,5000,common.scale_ref_us high 600,bounded test only,0.7171,-1659,1436,293.8,3.888,1.5
+TR,marketplace_local,5000,common.sigma low 0.6,do not start,0.7662,-1751,261.8,200.6,3.888,1.5
+TR,marketplace_local,5000,common.sigma high 1.1,bounded test only,0.705,-1598,1739,336.8,3.888,1.5
+TR,marketplace_local,5000,every guess half way to its bad end,do not start,0.9992,-1770,-1754,4.19,0.6835,5.746
+TR,marketplace_local,5000,every guess half way to its good end,measure first,0.2658,1.103e+04,2.937e+04,1948,9.856,0.6623
+EG,marketplace_local,5000,as it is,bounded test only,0.8442,-1762,1042,321.8,1.949,1.755
+EG,marketplace_local,5000,market.cpa_market_adj low 1.25,bounded test only,0.6913,-1752,4482,586.4,1.949,1.226
+EG,marketplace_local,5000,market.cpa_market_adj high 2.86,do not start,0.9358,-1765,-711.5,148,1.949,2.805
+EG,marketplace_local,5000,model.base_price low 22,do not start,0.9537,-1757,-1250,71.99,0.4836,1.262
+EG,marketplace_local,5000,model.base_price high 60,bounded test only,0.7696,-1755,4618,612.8,4.766,2.574
+EG,marketplace_local,5000,market.price_level low 0.35,do not start,0.9575,-1763,-1215,89.54,0.9416,1.755
+EG,marketplace_local,5000,market.price_level high 0.59,bounded test only,0.7525,-1755,4364,594.4,2.956,1.755
+EG,marketplace_local,5000,model.cpa_adj low 0.5,measure first,0.5604,-1019,8753,898.5,1.949,0.8776
+EG,marketplace_local,5000,model.cpa_adj high 2.0,do not start,0.96,-1766,-1156,98.43,1.949,3.511
+EG,marketplace_local,5000,common.entrant low 1.0,bounded test only,0.725,-1754,3685,552.3,1.949,1.404
+EG,marketplace_local,5000,common.entrant high 2.0,do not start,0.9263,-1765,-511.5,207.7,1.949,2.808
+EG,marketplace_local,5000,model.goods_share low 0.3,measure first,0.5663,-1484,1.246e+04,1004,2.984,1.755
+EG,marketplace_local,5000,model.goods_share high 0.5,do not start,0.9871,-1769,-1635,39.97,0.9128,1.755
+EG,marketplace_local,5000,model.return_rate low 0.03,bounded test only,0.7604,-1758,3952,530.8,2.227,1.755
+EG,marketplace_local,5000,model.return_rate high 0.15,do not start,0.9313,-1765,-1053,88.77,1.114,1.755
+EG,marketplace_local,5000,model.test_cost low 10,bounded test only,0.8104,-1754,1634,356.2,1.949,1.755
+EG,marketplace_local,5000,model.test_cost high 150,do not start,0.8904,-1765,454,306.8,1.949,1.755
+EG,marketplace_local,5000,market.prepaid_adj low 2.4,bounded test only,0.8442,-1762,1042,321.8,1.949,1.755
+EG,marketplace_local,5000,market.prepaid_adj high 8,bounded test only,0.8442,-1762,1042,321.8,1.949,1.755
+EG,marketplace_local,5000,market.cod_refuse low 0.15,bounded test only,0.7113,-1754,5279,655,2.892,1.755
+EG,marketplace_local,5000,market.cod_refuse high 0.4,do not start,0.925,-1764,-746.1,139.8,1.319,1.755
+EG,marketplace_local,5000,market.mkt_commission low 0.114,bounded test only,0.785,-1759,2740,446.1,2.219,1.755
+EG,marketplace_local,5000,market.mkt_commission high 0.17,do not start,0.8921,-1763,-91.58,231.2,1.56,1.755
+EG,marketplace_local,5000,market.local_delivery low 1.2,bounded test only,0.8442,-1762,1042,321.8,1.949,1.755
+EG,marketplace_local,5000,market.local_delivery high 2.6,bounded test only,0.8442,-1762,1042,321.8,1.949,1.755
+EG,marketplace_local,5000,model.organic_share low 0.1,do not start,0.8788,-1763,143,220.4,1.949,2.633
+EG,marketplace_local,5000,model.organic_share high 0.7,bounded test only,0.8158,-1761,3816,624.9,1.949,0.8776
+EG,marketplace_local,5000,common.fatigue_days low 60,bounded test only,0.8654,-1762,520.4,267.7,1.949,1.755
+EG,marketplace_local,5000,common.fatigue_days high 400,bounded test only,0.8367,-1762,1452,367.3,1.949,1.755
+EG,marketplace_local,5000,common.operator_share low 0.25,bounded test only,0.8408,-1762,1414,380.1,1.949,1.755
+EG,marketplace_local,5000,common.operator_share high 0.75,bounded test only,0.8479,-1761,891.2,283.3,1.949,1.755
+EG,marketplace_local,5000,common.scale_ref_us low 60,do not start,0.8733,-1763,136.5,225.8,1.949,1.755
+EG,marketplace_local,5000,common.scale_ref_us high 600,bounded test only,0.8371,-1761,1781,402,1.949,1.755
+EG,marketplace_local,5000,common.sigma low 0.6,do not start,0.9038,-1764,-238.6,222,1.949,1.755
+EG,marketplace_local,5000,common.sigma high 1.1,bounded test only,0.7804,-1759,3322,518.5,1.949,1.755
+EG,marketplace_local,5000,every guess half way to its bad end,no margin,1,-113.6,-116.5,1.95,-0.1818,4.803
+EG,marketplace_local,5000,every guess half way to its good end,measure first,0.19,5.33e+04,7.756e+04,2899,6.069,0.9373

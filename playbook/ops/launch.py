@@ -27,6 +27,7 @@ from .. import ROOT
 from ..search import EU
 from .guard import Action, Guard, Refused
 from .live import ON_SALE
+from .loop import worst_day
 from .words import for_owner
 
 STEPS = ("check", "draft", "publish", "ads", "start")
@@ -51,6 +52,14 @@ def above(x) -> bool:
 def hidden(text: str) -> bool:
     """Characters nobody sees: they break the owner's page and tricks hide in them. Joiners inside Arabic and Persian words are normal."""
     return any(unicodedata.category(c) in ("Cf", "Cc", "Cs", "Co") and c not in "\n\t\u200c\u200d" for c in text)
+
+
+def usd_per(code: str) -> float | None:
+    """The newest rate the fact files hold, or None."""
+    from .. import facts
+    if code == "USD":
+        return 1.0
+    return facts.usd_per(code)
 
 
 class Launch:
@@ -92,6 +101,11 @@ class Launch:
     def prices(self) -> dict[str, float]:
         special = {str(k): v for k, v in (self.p.get("variant_price") or {}).items()}
         return {k: round(float(special.get(k, self.p["price"])), 2) for k in self.variants()}
+
+    def pieces(self) -> int:
+        """Three days of orders at the cost where the product just pays: under that the daily loop switches the ad off."""
+        usd = self.a.get("daily_usd") if above(self.a.get("daily_usd")) else 0
+        return math.ceil(3 * usd / self.d["money"]["breakeven_cpa"]) + 1
 
     @property
     def handle(self) -> str:
@@ -168,12 +182,24 @@ class Launch:
                 bad.append("money: the goods cost more than the price")
             if be >= m["price_usd"] - m["landed_cost"]:
                 bad.append("money: break-even is not below price minus goods, so fees, tax or delivery were forgotten")
-            say.append(f"plan about {TESTS[1] * be:.0f} USD for this test, about {TESTS[0] * be:.0f} a day. Without enough orders it is dropped by {TESTS[2] * be:.0f} at the latest; a product that pays runs on. "
+            say.append(f"plan about {TESTS[1] * be:.0f} USD for this test, about {TESTS[0] * be:.0f} a day. Without enough orders the daily check switches it off after {TESTS[2] * be:.0f}; a product that pays runs on. "
                        f"An order may cost {be:.2f}, a typical new store pays {med:.2f}" + (", so expect this test to fail" if med > be else ""))
             if above(p.get("price")):
                 say.append(f"the file takes one unit of the store's currency as {m['price_usd'] / p['price']:.4f} USD")
-        if p.get("price") and not bad and p.get("stock", "untracked") != "untracked":
+        if p.get("price") and not bad and p.get("stock", "untracked") != "untracked" and not self.made.get("product"):
             say.append(f"{sum(p['stock'].values()) if isinstance(p['stock'], dict) else p['stock']} pieces go into the store's stock")
+        if not bad and p.get("stock", "untracked") != "untracked":
+            have = sum(p["stock"].values()) if isinstance(p["stock"], dict) else p["stock"]
+            if have < self.pieces():
+                bad.append(f"product.stock: {have} pieces. The daily loop pauses an ad under three days of stock, so this test needs {self.pieces()} at least")
+        for f in sorted(self.path.parent.glob("*.toml")):        # the same goods twice: two pages, two test budgets, one judged against the other
+            try:
+                o = tomllib.loads(f.read_text(encoding="utf-8")) if f != self.path else {}
+            except (tomllib.TOMLDecodeError, OSError):
+                continue
+            url, title = str((o.get("ads") or {}).get("store_url") or "").rstrip("/"), str((o.get("product") or {}).get("title") or "").strip().lower()
+            if (url and url == str(a.get("store_url") or "").rstrip("/")) or (title and title == str(p.get("title") or "").strip().lower()):
+                bad.append(f"{f.name} has the same title or store_url: one product, one launch. Another test of the same product goes on in that file")
         if len(self.images()) != len(set(self.images())):
             bad.append("product.images holds the same picture twice")
         bad += [f"picture {x} is not there" for x in [*self.images(), *(str(c.get("image")) for c in creatives if c.get("image"))] if not x.startswith("https://") and not self._file(x).is_file()]
@@ -261,9 +287,10 @@ class Launch:
 
     def _same_product(self, now: dict) -> list[str]:
         """What the store shows against the file."""
-        shown, want, out = sorted(round(float(v["price"]), 2) for v in now["variants"]["nodes"]), sorted(self.prices().values()), []
+        shown = {re.sub(r"\s*/\s*", "/", v.get("title") or "Default Title"): round(float(v["price"]), 2) for v in now["variants"]["nodes"]}
+        want, out = {re.sub(r"\s*/\s*", "/", k): x for k, x in self.prices().items()}, []
         if shown != want:
-            out.append(f"the store shows the prices {', '.join(f'{x:.2f}' for x in shown)}, the file says {', '.join(f'{x:.2f}' for x in want)}")
+            out.append(f"the store shows {', '.join(f'{k} {x:.2f}' for k, x in shown.items())}, the file says {', '.join(f'{k} {x:.2f}' for k, x in want.items())}")
         if now.get("title") not in (None, self.p["title"]):
             out.append(f"the store calls it \"{now['title']}\", the file \"{self.p['title']}\"")
         return out
@@ -286,10 +313,9 @@ class Launch:
             raise Refused(f"the store fetches pictures from an https address: {', '.join(local)}. Upload them in the admin under Content > Files and put their links in product.images")
         self._scopes(shop, "draft")
         target = f"shopify:launch:{self.id}"
-        if any(w["target"] == target for w in guard.open_writes()):
-            raise Refused("an earlier `draft` got no answer: look in the admin whether the product is there, then `ops resolve`")
-        if (shop.info().get("currencyCode") == "USD") and abs(self.d["money"]["price_usd"] / self.p["price"] - 1) > 0.02:
-            raise Refused(f"the store sells in USD, so money.price_usd {self.d['money']['price_usd']} and product.price {self.p['price']} must be the same")
+        if lost := next((w["id"] for w in guard.open_writes() if w["target"] == target), None):
+            raise Refused(f"an earlier `draft` got no answer: look in the admin whether the product is there, then `ops resolve {lost},happened` or `not-happened`")
+        self._currency(shop.info().get("currencyCode", ""))
         found = shop.find_by_tag(self.tag)
         if len(found) > 1:
             raise Refused(f"{len(found)} products carry the tag {self.tag}: delete the extra ones in the admin")
@@ -328,6 +354,13 @@ class Launch:
         with open(products, "a", encoding="utf-8") as fh:
             fh.write(new)
 
+    def _currency(self, code: str) -> str:
+        """Three-letter code of the store. A price in one currency read as another is the dearest typing error there is, so the file's own rate is held against the last known one."""
+        rate, now = self.d["money"]["price_usd"] / self.p["price"], usd_per(code)
+        if now and (abs(rate / now - 1) > (0.02 if code == "USD" else 0.12) or (rate == 1 and abs(now - 1) > 0.02)):
+            raise Refused(f"the store sells in {code}: one {code} is about {now:.4g} USD, the file says {rate:.4g}. Correct money.price_usd ({self.d['money']['price_usd']}) or product.price ({self.p['price']})")
+        return code
+
     def _shop_window(self, shop) -> str:
         where = self.p.get("publication") or shop.online_store()
         if not where:
@@ -345,7 +378,8 @@ class Launch:
         page = shop.page(gid, where)
         if page["status"] in ON_SALE and page["publishedOnPublication"]:
             return "it is on sale already"
-        prices = ", ".join(f"{k} {x:.2f}" for k, x in self.prices().items()) if len(self.prices()) > 1 else f"{self.p['price']:.2f}"
+        cur = self._currency(shop.info().get("currencyCode", ""))
+        prices = (", ".join(f"{k} {x:.2f}" for k, x in self.prices().items()) if len(self.prices()) > 1 else f"{self.p['price']:.2f}") + f" {cur}"
         if dry_run:
             return f"would ask the owner to sign: on sale at {prices}"
 
@@ -454,8 +488,8 @@ class Launch:
         if odd := self._same_product(now):
             raise Refused("; ".join(odd) + ": one of them is wrong")
         tracked = [v for v in now["variants"]["nodes"] if v["inventoryItem"]["tracked"]]
-        if len(tracked) == len(now["variants"]["nodes"]) and sum(max(v["inventoryQuantity"] or 0, 0) for v in tracked) < 1:
-            raise Refused("no stock: nobody could buy")
+        if len(tracked) == len(now["variants"]["nodes"]) and (have := sum(max(v["inventoryQuantity"] or 0, 0) for v in tracked)) < self.pieces():
+            raise Refused(f"stock is {have}, and under {self.pieces()} the daily loop would pause this ad for want of goods: restock first")
         mine = economics.get(pid)
         if not mine:
             raise Refused(f"state/products.toml has no [product.{pid}]: the daily loop would spend on it and judge nothing. `draft` again writes it")
@@ -474,17 +508,17 @@ class Launch:
                 raise Refused(f"ad set {', '.join(other)} in the same campaign is on and would start too: pause or delete it")
             return budget / meta.money(1, meta.account_info()["currency"]) * to_usd
         on = lambda x: x["status"] == "ACTIVE" and x.get("effective_status") not in ("PAUSED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "DELETED", "ARCHIVED")       # noqa: E731
+        as_signed()
         if on(meta.read(s)):
             return "it runs already"
-        as_signed()
         caps, factor = guard.policy["caps_usd"], guard.policy["platform"]["overspend_factor"]
-        if (live["ads_daily_budget_total"] + usd) * factor > caps["ads_per_day"]:
-            raise Refused(f"ads for {live['ads_daily_budget_total']:.2f} USD a day run already. With {usd:.2f} more and Meta's overspend of {factor - 1:.0%} a day could cost {(live['ads_daily_budget_total'] + usd) * factor:.2f}, "
-                          f"the cap is {caps['ads_per_day']}: {live['ads_daily_budget_total'] + usd - caps['ads_per_day'] / factor:.2f} USD a day have to go first")
+        if worst_day(live, guard.policy) + usd * factor > caps["ads_per_day"]:
+            raise Refused(f"ads for {live['ads_daily_budget_total']:.2f} USD a day run already. With {usd:.2f} more, and what platforms may spend over a daily budget, a day could cost {worst_day(live, guard.policy) + usd * factor:.2f}, "
+                          f"the cap is {caps['ads_per_day']}: {(worst_day(live, guard.policy) + usd * factor - caps['ads_per_day']) / factor:.2f} USD a day have to go first")
         if dry_run:
             return f"would ask the owner to sign: on at {usd:.2f} USD a day in {', '.join(self.a['countries'])}" + (f", after {spent:.2f} USD spent and {orders} orders so far" if spent else "")
         until = TESTS[2] * be
-        why = (for_owner(self.lang, f"أول اختبار لـ {self.id}: متخطط له حوالي {TESTS[1] * be:.0f} دولار، ولو الطلبات قليلة بيقف قبل {until:.0f}. لو كسب بيكمّل", f"first test of {self.id}: about {TESTS[1] * be:.0f} USD planned, dropped by {until:.0f} when orders stay away, runs on when it pays") if not spent else
+        why = (for_owner(self.lang, f"أول اختبار لـ {self.id}: متخطط له حوالي {TESTS[1] * be:.0f} دولار، ولو الطلبات قليلة الفحص اليومي بيوقفه بعد ما يعدي {until:.0f}. لو كسب بيكمّل", f"first test of {self.id}: about {TESTS[1] * be:.0f} USD planned, off at the first daily check after {until:.0f} when orders stay away, runs on when it pays") if not spent else
                for_owner(self.lang, f"تشغيل تاني لـ {self.id}: اتصرف عليه {spent:.2f} دولار وجاب {orders} طلب", f"{self.id} again: {spent:.2f} USD spent so far, {orders} orders"))
 
         def do(_):
@@ -498,6 +532,6 @@ class Launch:
                     return
             meta.set_status(s, "PAUSED")
             raise RuntimeError("Meta did not show the ad set as running, so it was paused again")
-        guard.execute(Action("activate_ad", f"ad:{s}", {"from": 0.0, "to": usd, "product": now["title"], "countries": ", ".join(self.a["countries"])}, usd, why,
+        guard.execute(Action("activate_ad", f"ad:{s}", {"from": 0.0, "to": usd, "worst_day": round(usd * factor, 2), "stop_after": round(until, 2), "product": now["title"], "countries": ", ".join(self.a["countries"])}, usd, why,
                              for_owner(self.lang, "يتوقف في أي وقت من غير موافقة", "pause: allowed at any time")), do, lambda: on(meta.read(s)), live, dry_run=False, current=as_signed)
         return f"on at {usd:.2f} USD a day. Meta reviews the ads first. From tomorrow `ops live write` judges it every day: do not touch it before {be:.0f} USD are spent"

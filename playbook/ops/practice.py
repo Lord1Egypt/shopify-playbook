@@ -269,7 +269,7 @@ class Practice:
             pid, prices = self._new_id("81000"), [float(i["price"]) for i in x["variants"]]
             stock = [sum(n["quantity"] for n in i.get("inventoryQuantities", [])) for i in x["variants"]]
             w["products"][pid] = {"title": x["title"], "price": prices[0], "list": prices[0], "stock": sum(stock) if x["variants"][0]["inventoryItem"]["tracked"] else 100000, "status": x["status"],
-                                  "tags": x["tags"], "handle": x.get("handle") or re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"), "more": prices[1:], "tracked": x["variants"][0]["inventoryItem"]["tracked"]}
+                                  "tags": x["tags"], "handle": x.get("handle") or re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"), "more": prices[1:], "titles": [" / ".join(o["name"] for o in i["optionValues"]) for i in x["variants"]], "tracked": x["variants"][0]["inventoryItem"]["tracked"]}
             w["cpa"][pid] = MEDIAN * prices[0] / PRICE * math.exp(random.Random(w["seed"] * 7 + int(pid)).gauss(0, SIGMA))
             self.save()
             return 200, {"data": {"productSet": {"product": {"id": f"gid://shopify/Product/{pid}", "status": x["status"], "variants": {"nodes": [
@@ -332,9 +332,9 @@ class Practice:
             pid = v["id"].rsplit("/", 1)[1]
             p = w["products"].get(pid)
             return 200, {"data": {"product": p and {"id": v["id"], "title": p["title"], "status": p["status"], "variants": {"pageInfo": {"hasNextPage": False}, "nodes": [
-                {"id": f"gid://shopify/ProductVariant/{pid}{n}", "price": f"{x:.2f}", "inventoryQuantity": p["stock"] if n == 1 else 0, "inventoryItem": {"tracked": p.get("tracked", True), "unitCost": {"amount": str(LANDED)}}}
+                {"id": f"gid://shopify/ProductVariant/{pid}{n}", "title": (p.get("titles") or ["Default Title"])[n - 1], "price": f"{x:.2f}", "inventoryQuantity": p["stock"] if n == 1 else 0, "inventoryItem": {"tracked": p.get("tracked", True), "unitCost": {"amount": str(LANDED)}}}
                 for n, x in enumerate([p["price"], *p.get("more", [])], 1)]}}}}
-        return 200, {"data": {"shop": {"name": "Practice", "myshopifyDomain": u.netloc, "currencyCode": "USD", "ianaTimezone": "UTC", "timezoneOffsetMinutes": 0,
+        return 200, {"data": {"shop": {"name": "Practice", "myshopifyDomain": u.netloc, "currencyCode": w.get("currency", "USD"), "ianaTimezone": "UTC", "timezoneOffsetMinutes": 0,
                                        "plan": {"publicDisplayName": "Basic", "shopifyPlus": False, "partnerDevelopment": False}}}}
 
     def _meta(self, method, u, headers, body):
@@ -421,7 +421,7 @@ class Practice:
                 ads[i]["active"] = d["operation_status"] == "ENABLE"
             self.save()
             return ok({"adgroup_ids": d["adgroup_ids"]})
-        return ok({"page_info": page, "list": [{"adgroup_id": i, "adgroup_name": a["name"], "operation_status": "ENABLE" if a["active"] else "DISABLE", "campaign_automation_type": "MANUAL"} for i, a in ads.items()]})
+        return ok({"page_info": page, "list": [{"adgroup_id": i, "adgroup_name": a["name"], "operation_status": "ENABLE" if a["active"] else "DISABLE", "campaign_automation_type": "MANUAL", "budget": a["budget"], "budget_mode": "BUDGET_MODE_DAY"} for i, a in ads.items()]})
 
     def _google_token(self, method, u, headers, body):
         if "google" in self.w["broken"]:
@@ -448,5 +448,5 @@ class Practice:
                 {"segments": {"date": day}, "campaign": {"resourceName": name(i), "id": i, "name": ads[i]["name"]}, "metrics": {"costMicros": str(round(x / EUR * 1e6)), "clicks": "3", "conversions": 0}}
                 for (day, i), x in self._spent("google", a, b).items()]
         else:
-            rows = [{"campaign": {"resourceName": name(i), "id": i, "name": a["name"], "status": "ENABLED" if a["active"] else "PAUSED"}} for i, a in ads.items()]
+            rows = [{"campaign": {"resourceName": name(i), "id": i, "name": a["name"], "status": "ENABLED" if a["active"] else "PAUSED"}, "campaignBudget": {"id": "5" + i, "amountMicros": str(round(a["budget"] / EUR * 1e6)), "period": "DAILY"}} for i, a in ads.items()]
         return 200, [{"results": rows, "requestId": "practice"}]

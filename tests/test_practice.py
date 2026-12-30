@@ -71,6 +71,50 @@ class Weeks(unittest.TestCase):
         f.write_text(f.read_text().replace("OWNER_LANG=ar-EG", f"OWNER_LANG={lang}"))
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_a_budget_raised_elsewhere_is_said_before_it_is_spent(self):
+        self.new()
+        self.ops("live", "write")
+        self.world().hand("120001=4")
+        out = self.ops("live", "write")
+        self.assertIn("its budget is 4.00 a day now and was 2.00", out)
+        self.assertEqual(self.world().w["ads"]["120001"]["budget"], 4.0)        # under the cap: said, left to the owner
+        self.world().hand("120001=60")
+        out = self.ops("live", "write")
+        self.assertIn("was 4.00", out)
+        self.assertEqual(self.world().w["ads"]["120001"]["budget"], 4.0)        # over it: back to what was known, before a cent is spent
+        self.world().hand("170001=60")
+        out = self.ops("live", "write")
+        self.assertFalse(self.world().w["ads"]["170001"]["active"], out)        # TikTok's budget cannot be read back the same day: off
+        self.assertNotIn("everything", out.lower().split("ads running")[0])
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_goods_run_out(self):
+        """No order yet and no stock: the ad goes off, and the owner hears about it every day until somebody starts it again."""
+        self.new()
+        p = self.world()
+        p.w["products"]["8000000001"]["stock"] = 0
+        p.save()
+        self.assertIn("stock covers 0.0 days", self.ops("live", "write"))
+        self.assertFalse(self.world().w["ads"]["120000"]["active"])
+        self.world().hand("8000000001+80")
+        self.world().next()
+        self.assertIn("In stock now: 80", self.ops("live", "write"))
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_an_error_inside_the_daily_check_is_no_silence(self):
+        """Whatever breaks: said the first time, everything off the second time."""
+        from unittest import mock
+
+        from playbook.ops import loop
+        self.new()
+        with mock.patch.object(loop, "worst_day", side_effect=ZeroDivisionError("x")):
+            out = self.ops("live", "write")
+            self.assertIn("the daily check itself failed", out)
+            self.world().next()
+            out = self.ops("live", "write")
+        self.assertFalse(any(a["active"] for a in self.world().w["ads"].values()), out)
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_every_trouble_is_noticed(self):
         want = {"meta_token": "Session has expired", "tiktok_token": "40105", "google_token": "invalid_grant", "shopify_token": "install the app", "runaway": "against a cap", "wrong_price": "approved price",
                 "stockout": "stock covers", "disputes": "disputes on", "payout_late": "payout", "untagged": "no known product tag", "refunds": "refund rate"}

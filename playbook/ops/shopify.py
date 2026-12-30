@@ -144,7 +144,7 @@ class Shopify:
     def product(self, gid: str) -> dict | None:
         """None when the store has no such product any more."""
         return self.gql("""query($id: ID!) { product(id: $id) { id title status
-          variants(first: 100) { pageInfo { hasNextPage } nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }""", {"id": gid})["product"]
+          variants(first: 100) { pageInfo { hasNextPage } nodes { id title price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }""", {"id": gid})["product"]
 
     # --- a new product: always a draft first, found again by its tag, so a second run makes no second product
 

@@ -629,7 +629,7 @@ class LiveTest(unittest.TestCase):
         policy = {**POLICY, "caps_usd": {**POLICY["caps_usd"], "ads_per_day": 100, "ads_per_month": 9999, "total_loss_limit": 9999, "month_loss_limit": 9999}}
         with tempfile.TemporaryDirectory() as tmp:
             rep = loop.run(w, Guard(Path(tmp), key=b"x", policy=policy), {}, dry_run=False)
-        self.assertEqual((list(c.rows), rep.by_hand, rep.running), (["2"], [], 0))
+        self.assertEqual((list(c.rows), rep.by_hand, rep.running), (["2"], [], 1))        # the other one is on and counts, although it has not spent yet
         self.assertIn("pause_ad ad:other:tiktok:77", rep.done[0])
 
     def test_a_campaign_with_several_products_is_a_persons(self):
@@ -652,7 +652,8 @@ class LiveTest(unittest.TestCase):
         for sells, by_hand in (({}, False), ({"1": {"77"}}, False), ({"1": {"77", "88"}}, True), ({"1": {"77"}, "2": {"77"}}, True)):
             c = Client()
             c.sells = sells
-            ad = LiveWorld(FakeShop(), NoMeta(), self.eco, set(), "2026-01-01", all_orders_scope=True, platforms=[(c, 1.0)]).read().ads[0]
+            ad = LiveWorld(FakeShop(), NoMeta(), self.eco, set(), "2026-01-01", all_orders_scope=True, platforms=[(c, 1.0)]).read().ads
+            ad = next(a for a in ad if a.product == "77")
             self.assertEqual((ad.active, ad.by_hand), (True, by_hand), sells)
 
     def test_what_the_api_does_not_see_is_never_called_paused(self):

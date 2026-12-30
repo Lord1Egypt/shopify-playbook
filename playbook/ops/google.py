@@ -125,9 +125,17 @@ class GoogleAds:
         return self._mixed
 
     def running(self) -> list[dict]:
-        return [r["campaign"] for r in self.query("SELECT campaign.id, campaign.name, campaign.status, campaign.serving_status, campaign.primary_status, campaign.advertising_channel_type, "
+        return [{**r["campaign"], "budget": r.get("campaignBudget") or {}} for r in self.query("SELECT campaign.id, campaign.name, campaign.status, campaign.serving_status, campaign.primary_status, campaign.advertising_channel_type, "
                                                   "campaign_budget.id, campaign_budget.amount_micros, campaign_budget.explicitly_shared, campaign_budget.reference_count, campaign_budget.period "
                                                   "FROM campaign WHERE campaign.status != 'REMOVED'") if r["campaign"].get("status") == "ENABLED"]
+
+    @staticmethod
+    def a_day(rows: list[dict]) -> float | None:
+        """Average daily budget of these rows of `running`, a shared one counted once. None = not a daily budget. One day may cost twice as much: F:gads.budget.daily_max."""
+        budgets = {r["budget"].get("id") or r["id"]: r["budget"] for r in rows}
+        if any(b.get("period", "DAILY") != "DAILY" or not b.get("amountMicros") for b in budgets.values()):
+            return None
+        return sum(int(b["amountMicros"]) for b in budgets.values()) / 1e6
 
     def pause_all(self) -> int:
         return self.pause(self.running())

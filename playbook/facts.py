@@ -98,6 +98,17 @@ def check_fact(f: dict, where: str) -> list[str]:
     return e
 
 
+FX_SOURCE = ("https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv", dt.date(2026, 12, 1))
+
+
+def usd_per(code: str) -> float | None:
+    """USD for one unit, from data/fx.csv: the UK's consular rates of December 2026, rounded to about 1% by the publisher. For sums and sanity checks, never for settling.
+    Where a black market exists (DZD, LYD, SYP, NGN, ARS) this is the official side only."""
+    with open(ROOT / "data" / "fx.csv", encoding="utf-8") as fh:
+        rate = dict(line.strip().split(",") for line in fh)
+    return float(rate["USD"]) / float(rate[code]) if code in rate and code != "code" else None
+
+
 def load(directory: Path = FACTS_DIR) -> Registry:
     reg = Registry()
     seen: dict[str, str] = {}

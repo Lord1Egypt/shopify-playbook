@@ -86,7 +86,14 @@ class TikTok:
         return out
 
     def running(self) -> list[dict]:
-        return [r for r in self.pages("adgroup/get/", {"fields": ["adgroup_id", "adgroup_name", "operation_status", "campaign_automation_type"]}) if r.get("operation_status") == "ENABLE"]
+        return [r for r in self.pages("adgroup/get/", {"fields": ["adgroup_id", "adgroup_name", "operation_status", "campaign_automation_type", "budget", "budget_mode"]}) if r.get("operation_status") == "ENABLE"]
+
+    @staticmethod
+    def a_day(rows: list[dict]) -> float | None:
+        """What these rows of `running` may spend a day, in the account's currency. None = a lifetime budget or one on the campaign: not visible here."""
+        if any("DAY" not in str(r.get("budget_mode")) and "DAILY" not in str(r.get("budget_mode")) for r in rows):
+            return None
+        return sum(float(r["budget"]) for r in rows)
 
     def pause_all(self) -> int:
         return self.pause(self.running())

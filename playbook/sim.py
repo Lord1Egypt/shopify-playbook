@@ -41,6 +41,7 @@ class Policy:
     min_daily: float = 5.0
     keep_below: float = 0.7     # without sequential: keep a product when observed CPA <= keep_below * break-even
     scale_up: float = 1.3
+    raise_from: int = 0         # orders a product must have before its budget goes up at all
     scale_down: float = 0.7
     scale_when: float = 0.70    # scale when recent CPA <= this share of break-even
     trim_when: float = 0.80     # cut budget above this share: the last dollar costs more than the average one
@@ -134,7 +135,8 @@ def draw_cases(market: str, model: str, draws: int, rng: np.random.Generator | N
 
     def draw_u(key: str, scope: str) -> np.ndarray:
         if key not in quant:
-            quant[key] = np.random.default_rng([shared_seed, zlib.crc32(f"{key}/{owner[scope]}".encode())]).random(draws)
+            r = np.random.default_rng([shared_seed, zlib.crc32(f"{key}/{owner[scope]}".encode())])
+            quant[key] = (r.permutation(draws) + r.random(draws)) / draws       # one draw from each of `draws` equal slices: half the noise of plain random draws
             if key == "model.goods":        # an absolute cost follows the price; goods_share does by itself
                 nd = statistics.NormalDist()
                 p = draw_u("model.base_price", "model")
@@ -428,11 +430,11 @@ def simulate(cases: list[Case], capital: float, policy: Policy, days: int = 365,
             bad = judged & ~good
         winners += good.sum(1)
         state[good] = SCALE
-        budget = np.where(good, budget * policy.scale_up, budget)
+        budget = np.where(good & (got >= policy.raise_from), budget * policy.scale_up, budget)
 
         scaling = (state == SCALE) & ran & ~good
         if t % 3 == 0:
-            budget = np.where(scaling & (est <= policy.scale_when * B) & (f[:, None] > 0.95), budget * policy.scale_up, budget)
+            budget = np.where(scaling & (got >= policy.raise_from) & (est <= policy.scale_when * B) & (f[:, None] > 0.95), budget * policy.scale_up, budget)
             budget = np.where(scaling & (est > policy.trim_when * B), budget * policy.scale_down, budget)
         bad |= scaling & (ew_s > 3 * B) & (est > 1.3 * B)
         bad |= scaling & (budget < 0.4 * test_daily[:, None])

@@ -23,7 +23,7 @@ media_rights = "own photos, 2027-01-09"
 sample_passed = 2027-01-08
 legal_read = 2027-01-09
 
-[money]                                 # `python3 -m playbook unit DE dealer_dropship --set model.channel=meta model.base_price=48 model.goods=17.8 ...`: this product's costs, and the price of an order on Meta
+[money]                                 # `python3 -m playbook unit DE dealer_dropship --set model.channel=meta model.base_price=48 model.goods_share=0.44 ...`: goods as a share of the price before tax, delivery, returns; and the price of an order on Meta
 price_usd = 48.00
 landed_cost = 17.80
 breakeven_cpa = 14.60

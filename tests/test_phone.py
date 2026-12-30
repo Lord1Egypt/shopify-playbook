@@ -260,7 +260,7 @@ class Phone(unittest.TestCase):
         """.replace(' + "\\n;globalThis.KIND = KIND;".replace("\\\\n", "")', ""), json.dumps(ids), self.core + ui, self.g.code_for(self.a.id))
         self.assertEqual(out["before"], {"first": False, "ask": True})
         self.assertEqual(out["shown"]["title"], "زيادة ميزانية إعلان")
-        self.assertIn("2.00 دولار زيادة في اليوم، لحد ما الميزانية تنزل", out["shown"]["rows"])
+        self.assertIn("2.00 دولار زيادة في اليوم في المتوسط، لحد ما حد يوقفه أو ينزله", out["shown"]["rows"])
         self.assertIn("ad:1", out["shown"]["rows"])
         self.assertTrue(out["shown"]["bad"])
         self.assertFalse(out["broken"])

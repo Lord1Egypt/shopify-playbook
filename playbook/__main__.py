@@ -195,6 +195,14 @@ def c_abtest(a):
     show({"per_arm": n, "total": 2 * n, "days": round(2 * n / a.per_day, 1) if a.per_day else None})
 
 
+def c_fx(a):
+    from .facts import FX_SOURCE, usd_per
+    one, two = (usd_per(x.upper()) for x in (a.code, a.to))
+    if not one or not two:
+        raise SystemExit(f"no rate for {a.code if not one else a.to} in data/fx.csv: read the central bank's page")
+    show({"amount": f"{a.amount:g} {a.code.upper()}", "is": f"{a.amount * one / two:.4g} {a.to.upper()}", "rate_of": FX_SOURCE[1].isoformat(), "source": FX_SOURCE[0], "use": "sums only: rounded to about 1%, and the official side where a black market exists"})
+
+
 def c_cash(a):
     from . import cash
     try:
@@ -444,7 +452,14 @@ def _live(mode: str):
         return 1
     if mode == "read":
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
-    rep = loop.run(world, guard, prices, dry_run=mode != "write")
+    last = STATE / "ops" / "last.json"
+    try:
+        before = json.loads(last.read_text(encoding="utf-8")).get("budgets")
+    except (OSError, ValueError):
+        before = None
+    rep = loop.run(world, guard, prices, dry_run=mode != "write", before=before, lang=e.get("OWNER_LANG", "ar-EG"))
+    if rep.numbers and mode != "write":     # a dry run looks, and leaves what the next live run compares with alone
+        rep.numbers["budgets"] = before
     if rep.numbers:
         tmp = STATE / "ops" / "last.json.tmp"
         tmp.write_text(json.dumps({**rep.numbers, "ads_running": rep.running}), encoding="utf-8")
@@ -545,13 +560,15 @@ def _other_clients(names: set[str], e, wire: dict) -> list:
 
 def _practice_store(what: str, more: str | None):
     """The made-up world itself: time, trouble, the owner's phone, the truth."""
-    from .ops.practice import TROUBLE, Practice
+    from .ops.practice import SHOP, TROUBLE, Practice
     p = Practice(ROOT / "state" / "practice")
     if what == "new":
         import shutil
         if p.dir.exists():
             shutil.rmtree(p.dir)
         p.new(int(more or 1))
+        for f in (ROOT / "state" / "launch").glob(f"*.{SHOP.removesuffix('.myshopify.com')}.json"):      # what launches made in the store that is gone
+            f.unlink()
         return print(f"practice store ready in {p.dir.relative_to(ROOT)}: 5 products, 5 ads on Meta, TikTok and Google. Now: export PRACTICE=1, `ops practice next`, `ops live read`")
     if p.w is None:
         raise SystemExit("no practice store yet: `ops practice new`")
@@ -718,6 +735,10 @@ def main(argv=None) -> int:
         q.add_argument("--set", action="append", nargs="+", default=[], metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
         return q
 
+    q = add("fx", c_fx, "amount in another currency, monthly rate: `fx 45 EUR` or `fx 45 EUR EGP`")
+    q.add_argument("amount", type=float)
+    q.add_argument("code")
+    q.add_argument("to", nargs="?", default="USD")
     add("init", c_init, "create state/ with intake, log and product files")
     q = add("suppliers", c_suppliers, "supplier cards that fit, cheapest known goods share first")
     q.add_argument("--into", help="country the customer lives in, e.g. DE")
