@@ -59,7 +59,7 @@ def get(ident: str) -> dict | None:
 def line(r: dict) -> str:
     if r["kind"] == "fact":
         return f"F:{r['id']} = {r['value']} {r['unit']} [{r['market']}] ({r['confidence']}, read {r['accessed']}) {r.get('claim') or r.get('claim_ar')} <{r['source_url']}>"
-    head = r.get("title") or r.get("name") or r.get("claim") or r.get("trigger") or r.get("practice") or r.get("lesson") or r.get("use") or ""
+    head = r.get("title") or r.get("name") or r.get("claim") or r.get("trigger") or r.get("practice") or r.get("lesson") or r.get("what_happened") or r.get("use") or r.get("what") or r.get("idea") or ""
     return f"{r['kind']}:{r.get('id')} {str(head)[:220]} ({r['file']})"
 
 

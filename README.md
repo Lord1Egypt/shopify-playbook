@@ -1,23 +1,22 @@
-# Shopify Playbook
+# shopify-playbook
 
-دليل عملي بالمصري لتجارة Shopify والدروب شيبنج، من أول رأس مال صغير لحد الكبير، وعليه هيتبني بعدين تشغيل المتجر والإعلانات أوتوماتك.
+An operating base for a model that plans, starts and runs online stores: Shopify and 47 other platforms, 22 countries, capital from 0 to 100M USD, with or without ad money.
 
-> **الحالة:** الفهرس بس. الفصول لسه متكتبتش، ومستنية تحديد السوق المستهدف.
+- Model: start at [AGENTS.md](AGENTS.md).
+- المالك: [OWNER.ar.md](OWNER.ar.md).
 
-## الفهرس
+| What | Where |
+|---|---|
+| Decisions on one page | [docs/00-essence.md](docs/00-essence.md) |
+| What is covered, and how well | [docs/coverage.md](docs/coverage.md) (generated) |
+| Money plans, stock on hand, buying a store | [docs/capital.md](docs/capital.md) |
+| Product and supplier search | [docs/product.md](docs/product.md) |
+| Channel tables | [docs/marketing.md](docs/marketing.md) |
+| Step by step operation | [docs/runbooks.md](docs/runbooks.md) |
+| Failure chains and daily checks | [docs/failures.md](docs/failures.md) |
+| Facts with source, date and quote; cards; ideas; calendar | `data/` |
+| Unit economics, simulation, guarded automation | `playbook/`, `python3 -m playbook --help` |
+| Simulation output | `results/` |
+| Texts in Arabic, English, German, French, Turkish | `templates/` |
 
-1. **التجارة ماشية إزاي:** المكسب بييجي منين، وحساب ربح الأوردر الواحد بعد كل التكاليف
-2. **الطرق:** دروب شيبنج وغيره، وإمتى تختار كل طريقة
-3. **البداية حسب رأس المال**
-   - رأس مال صغير
-   - رأس مال متوسط
-   - رأس مال كبير
-4. **التسويق:** كل القنوات، المدفوع منها والمجاني
-5. **الأتمتة:** ربط Shopify ومنصات الإعلانات، وإيه اللي يمشي لوحده وإيه اللي يستنى موافقة
-
-## قواعد الكتابة
-
-- كل معلومة ليها مصدر وتاريخ مراجعة.
-- كل خطة فيها حسبة بأرقام، والافتراضات مكتوبة جنبها.
-- مفيش قصص نجاح ولا أرقام أرباح من غير مصدر.
-- مفيش API keys ولا passwords ولا بيانات عملاء في الريبو.
+Not legal, tax or investment advice. Simulated results are not a track record. Private: no secrets, no customer data.

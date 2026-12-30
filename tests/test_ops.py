@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from playbook.ops import fake
+from playbook.ops import fake, loop
 from playbook.ops.guard import Action, Guard, Refused
 from playbook.ops.live import LiveWorld
 from playbook.ops.meta import Meta, MetaError
@@ -132,6 +132,36 @@ class LoopTest(unittest.TestCase):
         w = fake.rehearse(8, 3, {n: "lost_webhook" for n in range(1, 9)})
         self.assertTrue(any("never processed" in t for d in w["days"] for t in d["trips"]))
 
+    def test_one_ad_that_will_not_pause_does_not_save_the_others(self):
+        w = fake.FakeWorld(3, incidents={1: "runaway"})
+        w.advance()
+        real = w.pause_ad
+
+        def flaky(i):
+            if i == "a0":
+                raise MetaError("500")
+            real(i)
+        w.pause_ad = flaky
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Guard(Path(tmp), key=b"x", clock=w.clock)
+            rep = loop.run(w, g, {}, dry_run=False)
+            self.assertTrue(g.stopped)
+        self.assertEqual([a.active for a in w.ads.values()], [True, False, False, False])
+        self.assertTrue(any("could NOT be paused" in t for t in rep.trips))
+
+    def test_wrong_price_leaves_the_shelf(self):
+        d = fake.rehearse(8, 3, {5: "wrong_price"})["days"][4]
+        self.assertTrue(any("unpublish_product" in x for x in d["done"]))
+
+    def test_untracked_stock_is_not_a_stockout(self):
+        w = fake.FakeWorld(3)
+        w.advance()
+        for p in w.products.values():
+            p.stock, p.sells_per_day = float("inf"), 5
+        with tempfile.TemporaryDirectory() as tmp:
+            rep = loop.run(w, Guard(Path(tmp), key=b"x", clock=w.clock), {}, dry_run=False)
+        self.assertFalse(any("stock" in x for x in rep.done))
+
     def test_budget_never_passes_the_cap_even_with_an_owner_who_signs_everything(self):
         for seed in range(25):
             r = fake.rehearse(40, seed, auto_approve=True)
@@ -231,15 +261,24 @@ class LiveTest(unittest.TestCase):
     eco = {"77": {"landed_cost": 18.0, "breakeven_cpa": 14.0, "median_cpa": 20.0}}
 
     def test_snapshot(self):
-        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, {"o0", "o1"}, "2026-01-01").read()
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, {"o0", "o1"}, "2026-01-01", all_orders_scope=True, manual={"disputes_30d": 1}).read()
         ad, p = s.ads[0], s.products[0]
         self.assertEqual((ad.daily_budget, ad.orders_recent, ad.orders_total, ad.spend_total), (4.0, 2, 3, 60.0))
         self.assertEqual((p.price, p.stock, p.orders_30d, p.refunds_30d), (39.0, 20, 2, 1))
         self.assertEqual((s.store_orders, s.processed_orders, s.spend_month, s.net_result), (3, 2, 25.0, 3 * 14 - 60))
 
+    def test_untracked_stock_and_old_store(self):
+        shop = FakeShop()
+        real = shop.product
+        shop.product = lambda gid: {"status": "ACTIVE", "variants": {"nodes": [{**v, "inventoryQuantity": 0, "inventoryItem": {"tracked": False}} for v in real(gid)["variants"]["nodes"]]}}
+        s = LiveWorld(shop, FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", all_orders_scope=True).read()
+        self.assertEqual(s.products[0].stock, float("inf"))
+        with self.assertRaisesRegex(ValueError, "60 days"):
+            LiveWorld(shop, FakeMeta("x"), self.eco, set(), "2026-01-01")
+
     def test_untagged_active_ad_set_stops_the_read(self):
         with self.assertRaisesRegex(RuntimeError, "no product tag"):
-            LiveWorld(FakeShop(), FakeMeta("mystery"), self.eco, set(), "2026-01-01").read()
+            LiveWorld(FakeShop(), FakeMeta("mystery"), self.eco, set(), "2026-01-01", all_orders_scope=True).read()
 
 
 if __name__ == "__main__":

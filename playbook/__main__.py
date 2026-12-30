@@ -30,6 +30,21 @@ def pairs(items: list[str]) -> dict:
     return out
 
 
+def c_init(a):
+    """Creates the owner's working files once; never overwrites."""
+    STATE.mkdir(exist_ok=True)
+    today = __import__("datetime").date.today().isoformat()
+    for name, text in (("intake.toml", (ROOT / "data" / "intake.example.toml").read_text(encoding="utf-8")),
+                       ("log.md", f"# Log\n\nOne line per decision, test or incident: date, what, numbers, why, next.\n\n- {today}: files created.\n"),
+                       ("products.toml", "# One table per live product, read by `ops live`. Fields: docs/runbooks.md rb.secrets\n")):
+        f = STATE / name
+        if f.exists():
+            print(f"kept    state/{name}")
+        else:
+            f.write_text(text, encoding="utf-8")
+            print(f"created state/{name}")
+
+
 def c_check(a):
     from . import facts, params, records
     reg = facts.load()
@@ -84,7 +99,11 @@ def c_sources(a):
 
 def _case(a):
     from . import scenario
-    return scenario.build(a.market.upper(), a.model, pairs(a.set))
+    try:
+        return scenario.build(a.market.upper(), a.model, pairs(a.set))
+    except (KeyError, scenario.NotApplicable) as exc:
+        ids = ", ".join(scenario.tables()["models"])
+        raise SystemExit(f"{exc}. Names come from data/model/*.toml as market.X, model.X, common.X or channel.X; models: {ids}")
 
 
 def c_unit(a):
@@ -124,6 +143,11 @@ def c_choose(a):
     show(choose.choose(choose.load_intake(a.intake), a.top))
 
 
+def c_product(a):
+    from . import product
+    show(product.main_product(a.file))
+
+
 def c_etsy(a):
     from . import listings
     show(listings.first_test(a.price, a.cost, a.home, a.money, a.cvr))
@@ -138,6 +162,11 @@ def c_stock(a):
     from . import stock
     show(stock.best_price(a.units, a.price, a.weekly, a.elasticity, a.weeks, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads,
                           holding_week=a.holding, salvage=a.salvage))
+
+
+def c_buy(a):
+    from . import buy
+    show(buy.deal(a.price, a.monthly_profit, yearly_change=a.trend, haircut=a.haircut, stock_to_buy=a.stock, one_off=a.one_off, owner_hours_month=a.hours, hour_value=a.hour_value))
 
 
 def c_calibrate(a):
@@ -162,6 +191,35 @@ def _guard():
     return Guard(STATE / "ops")
 
 
+def _live(mode: str):
+    """read: print what the platforms say. dry: decide, touch nothing. write: act inside data/ops/policy.toml."""
+    import os
+
+    from .ops import loop
+    from .ops.live import LiveWorld
+    from .ops.meta import Meta
+    from .ops.shopify import Shopify
+    if mode not in ("read", "dry", "write"):
+        raise SystemExit("ops live read | dry | write")
+    need = ["SHOPIFY_SHOP", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "META_AD_ACCOUNT_ID", "META_SYSTEM_USER_TOKEN", "STORE_STARTED_AT"]
+    if miss := [k for k in need if not os.environ.get(k)]:
+        raise SystemExit(f"missing environment variables: {', '.join(miss)}. See docs/runbooks.md rb.secrets")
+    if not (STATE / "products.toml").exists():
+        raise SystemExit("state/products.toml is missing. See docs/runbooks.md rb.secrets")
+    e = os.environ
+    conf = tomllib.loads((STATE / "products.toml").read_text(encoding="utf-8"))
+    done = STATE / "processed.txt"
+    world = LiveWorld(Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"]), Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]),
+                      conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
+                      float(e.get("ACCOUNT_TO_USD", "1")), float(e.get("FIXED_COST_USD", "0")), e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"))
+    if mode == "read":
+        return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
+    prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
+    rep = loop.run(world, _guard(), prices, dry_run=mode != "write")
+    print(loop.owner_text(rep), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), sep="\n")
+    return 0
+
+
 def c_ops(a):
     if a.what == "rehearse":
         from .ops import fake
@@ -170,6 +228,8 @@ def c_ops(a):
             if d["trips"] or d["asks"] or d["done"] or d["refused"]:
                 print(f"--- day {d['day']}, daily budget {d['budget']:.2f} USD\n{d['text']}" + "".join(f"\n(refused) {x}" for x in d["refused"]))
         return show(r)
+    if a.what == "live":
+        return _live(a.arg or "read")
     g = _guard()
     if a.what == "stop":
         g.stop(a.arg or "owner")
@@ -219,6 +279,7 @@ def main(argv=None) -> int:
         q.add_argument("--set", action="append", metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
         return q
 
+    add("init", c_init, "create state/ with intake, log and product files")
     add("check", c_check, "lint facts, parameters, cards and citations")
     q = add("find", c_find, "search every record")
     q.add_argument("words", nargs="+")
@@ -247,6 +308,7 @@ def main(argv=None) -> int:
     q = add("choose", c_choose, "owner intake file -> ranked paths or 'do not start'")
     q.add_argument("intake")
     q.add_argument("--top", type=int, default=6)
+    add("product", c_product, "score product candidates from a TOML file, format in data/product.example.toml").add_argument("file")
     q = add("etsy", c_etsy, "Etsy order economics and listing test")
     q.add_argument("price", type=float)
     q.add_argument("cost", type=float, help="goods plus shipping per order")
@@ -261,6 +323,11 @@ def main(argv=None) -> int:
         q.add_argument(n, type=float)
     for n in ("cost-per-sale", "fees", "ads", "holding", "salvage"):
         q.add_argument(f"--{n}", type=float, default=0.0)
+    q = add("buy", c_buy, "price check for buying an existing store")
+    q.add_argument("price", type=float)
+    q.add_argument("monthly_profit", type=float)
+    for n, d in (("trend", -0.3), ("haircut", 0.2), ("stock", 0.0), ("one-off", 0.0), ("hours", 40.0), ("hour-value", 15.0)):
+        q.add_argument(f"--{n}", type=float, default=d)
     q = case(add("calibrate", c_calibrate, "replace assumptions with the owner's Shopify and Meta exports"))
     q.add_argument("orders")
     q.add_argument("--ads")
@@ -268,8 +335,8 @@ def main(argv=None) -> int:
     add("study", c_study, "re-run a study into results/").add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; owner's stop, requests, approve, mandate, log")
-    q.add_argument("what", choices=["rehearse", "stop", "requests", "approve", "mandate", "log"])
-    q.add_argument("arg", nargs="?", help="request id, stop reason, or kind,per_day,total,days")
+    q.add_argument("what", choices=["rehearse", "live", "stop", "requests", "approve", "mandate", "log"])
+    q.add_argument("arg", nargs="?", help="read/dry/write for live, request id, stop reason, or kind,per_day,total,days")
     q.add_argument("--days", type=int, default=21)
     q.add_argument("--seed", type=int, default=1)
     q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")

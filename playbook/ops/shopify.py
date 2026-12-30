@@ -92,7 +92,7 @@ class Shopify:
 
     def product(self, gid: str) -> dict:
         return self.gql("""query($id: ID!) { product(id: $id) { id title status
-          variants(first: 100) { nodes { id price inventoryQuantity inventoryItem { unitCost { amount } } } } } }""", {"id": gid})["product"]
+          variants(first: 100) { nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }""", {"id": gid})["product"]
 
     def set_prices(self, product_gid: str, prices: dict[str, str]) -> dict:
         return self.gql("""mutation($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {

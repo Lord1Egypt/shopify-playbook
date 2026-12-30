@@ -128,6 +128,7 @@ class Guard:
             raise Refused(f"no request {action_id}")
         body = {"id": action_id, "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
         (self._box("approvals") / f"{action_id}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
+        self.log("approve", id=action_id, until=body["until"])
 
     def mandate(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> None:
         m = self.policy["mandate"]
@@ -139,6 +140,7 @@ class Guard:
         body = {"kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "from": start.isoformat(),
                 "until": (start + dt.timedelta(days=days)).isoformat()}
         (self._box("mandates") / f"{kind}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
+        self.log("mandate", **body)
 
     def _valid(self, path: Path) -> dict | None:
         if not path.exists():

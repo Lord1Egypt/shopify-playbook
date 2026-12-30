@@ -1,7 +1,7 @@
 """Score a product idea and a supplier from measured fields. Standard library only.
 
     from playbook import product
-    product.main_product("state/products.toml")     # ranks every [product.<id>] table; fields as in data/product.example.toml
+    product.main_product("state/candidates.toml")     # ranks every [product.<id>] table; fields as in data/product.example.toml
     product.score(record), product.score_supplier(record)
 
 Order of judgement: law, rights and safety; margin at this market's prices; missing evidence; only then a ranking score.

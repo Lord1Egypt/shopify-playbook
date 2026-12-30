@@ -1,6 +1,6 @@
 # FAKE EXAMPLES. Invented products, prices and measurements, only to show the fields and the two outcomes. Never read them as research.
 #   python3 -c 'import json; from playbook import product; print(json.dumps(product.main_product("data/product.example.toml"), indent=1, default=str))'
-# Real candidates go to state/products.toml, which git ignores. All money in USD. Leave out what you don't know: absent = unknown, false = checked and no.
+# Real candidates go to state/candidates.toml, which git ignores. All money in USD. Leave out what you don't know: absent = unknown, false = checked and no.
 
 [product.fake-travel-mat]                       # passes: "bounded paid test"
 name = "FAKE EXAMPLE cork travel mat with strap"

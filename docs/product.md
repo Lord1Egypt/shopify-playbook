@@ -29,8 +29,8 @@ Reading rules. `automated = "no"` in `data/sources.toml` means one page at a tim
 - YouTube: 100 searches a day [F:youtube.api.search_calls]; delete statistics within 30 days [F:youtube.api.storage_days].
 
 ## 2. Cut 30 to 10 (one hour, 0 USD)
-Write one `[product.<id>]` table per idea and market in `state/products.toml`, then:
-`python3 -c 'import json; from playbook import product; print(json.dumps(product.main_product("state/products.toml"), indent=1, default=str))'`
+Write one `[product.<id>]` table per idea and market in `state/candidates.toml`, then:
+`python3 -m playbook product state/candidates.toml`
 Fill first: `market, model, price_usd, goods_usd, flags, price_high_usd`. That is enough to see blockers and `price_needed_usd`.
 Price is what live sellers get, not what you hope for. Goods cost: `python3 -m playbook find price <item>`, then a wholesale listing at your quantity.
 
@@ -111,7 +111,7 @@ First product: prefer goods with `flags = []`. In 2026 the Turkish ministry repo
 A posture belt or massager with a health claim is a medical question, and payment and ad platforms act on such claims too [F:stripe.restricted.nutra] [F:meta.policy.health.claims.deceptive].
 
 ## 7. Log every rejection
-`python3 -c 'from playbook import product as p; print(p.log_rejections(p.main_product("state/products.toml")["ranked"]))'`
+`python3 -c 'from playbook import product as p; print(p.log_rejections(p.main_product("state/candidates.toml")["ranked"]))'`
 appends blocked and rejected items to `data/rejected_products.toml` (created on first use, commit it) with market, reasons, `retry_only_if` and date.
 - One row per name and market. `main_product` puts an old rejection at the top of `notes`; retry only when its condition changed, and say which.
 - Products that die later (sample failed, ad test killed) are logged too: add a `[[rejected]]` row by hand with the same keys, spend and orders in `reasons`.

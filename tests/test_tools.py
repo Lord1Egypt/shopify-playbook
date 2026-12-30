@@ -31,6 +31,14 @@ class Stock(unittest.TestCase):
         self.assertAlmostEqual(stock.fitted_elasticity(30, 40, 24, 62.5), 2.0)
 
 
+class Buy(unittest.TestCase):
+    def test_hand_worked(self):
+        from playbook.buy import deal
+        r = deal(12000, 1000, yearly_change=0, haircut=0, owner_hours_month=0)      # one year of profit, nothing decays
+        self.assertEqual((r["payback_months"], r["multiple_of_stated_yearly_profit"], r["most_to_pay_for_24_month_payback"]), (12, 1.0, 24000))
+        self.assertIsNone(deal(50000, 1000, yearly_change=-0.5)["payback_months"])
+
+
 class Sources(unittest.TestCase):
     def test_against_a_local_server(self):
         pages = {"/ok": "<p>The fee is <b>6.5%</b> of the sale price.</p>" + "x " * 200, "/moved": "<p>The fee is 7.5% of the sale price.</p>" + "x " * 200,

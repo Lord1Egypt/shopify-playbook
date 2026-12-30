@@ -9,8 +9,8 @@ Unmarked thresholds and times are know-how: replace them with the owner's own nu
 |---|---|
 | Built | `playbook/ops/guard.py`: limits, approvals, stop switch, log. `loop.py`: daily decisions. `shopify.py`: read orders and one product, set prices, set status. `meta.py`: read ad sets and spend, create a PAUSED campaign, set ad set budget, pause or activate. `live.py`: joins both into one snapshot. Rehearsal on fake data |
 | Built, never run on a real store | `live.py`. Pass `rb.go-live` first |
-| Not built | a command that runs the live loop (use the script in `rb.secrets`), ad sets and ads by code, product creation, publishing, refunds, supplier orders, fulfilment, tracking upload, courier files, disputes, payouts, bank, Etsy, Amazon, noon, Trendyol, TikTok, Google. Do these by connector, dashboard or export, and write the action down |
-| Blind spots of the live loop | disputes, late payouts and prepaid orders always read 0, so those three trips never fire: check by hand. Only Meta spend counts against the caps. All store orders of a product are credited to each of its ad sets: run one ad set per product. Untracked stock reads as 0 and pauses the ads as soon as the product sells: track stock. A campaign-level budget reads as 0: put budgets on ad sets |
+| Not built | ad sets and ads by code, product creation, publishing, refunds, supplier orders, fulfilment, tracking upload, courier files, disputes, payouts, bank, Etsy, Amazon, noon, Trendyol, TikTok, Google. Do these by connector, dashboard or export, and write the action down |
+| Blind spots of the live loop | disputes, late payouts and prepaid order counts come from no API: put them in the `[manual]` table of `state/products.toml` (`prepaid_orders_30d`, `disputes_30d`, `payout_days_late`) or those three trips never fire. Only Meta spend counts against the caps. Ad sets of one product share its orders by spend: run one ad set per product. Untracked stock counts as unlimited, so a stockout at the supplier is not seen. A budget on the campaign instead of the ad set stops the read |
 
 **Rules for every runbook**
 1. Order: read, propose, approval, write, read back. A write with no read-back is not done.
@@ -24,11 +24,11 @@ Unmarked thresholds and times are know-how: replace them with the owner's own nu
 When: new owner, changed capital, or new country.
 Needs: the owner's answers. No accounts, no ID numbers.
 Steps
-1. `cp data/intake.example.toml state/intake.toml`, fill it by asking only what is missing. Capital = money the owner can lose completely.
+1. `python3 -m playbook init`, then fill `state/intake.toml` by asking only what is missing. Capital = money the owner can lose completely.
 2. `python3 -m playbook choose state/intake.toml --top 6`
 3. For the first two options: `python3 -m playbook show <route id>`, `python3 -m playbook show <country code>`, then `python3 -m playbook unit EG cod_stock` with the option's market and model.
 4. `python3 -m playbook sim EG cod_stock 1000 --runs 2000`. Give the owner `p_loss` and `profit_p50` next to "do nothing keeps the capital".
-5. Replace guesses with known numbers: `python3 -m playbook unit US china_dropship --set model.goods=6 --set market.cpm=11`. A model with `goods_share` takes that name instead of `goods`; a wrong name stops with KeyError.
+5. Replace guesses with known numbers: `python3 -m playbook unit US china_dropship --set model.goods=6 --set market.cpm=11`. A model with `goods_share` takes that name instead of `goods`; a wrong name is refused with the valid scopes.
 6. Ask for one choice: path, total loss limit, daily ad cap, stop date. Write them in `caps_usd` of `data/ops/policy.toml`.
 Check: `answer` is not "do not start"; `ads_per_day`, `ads_per_month`, `total_loss_limit` hold the owner's numbers, not the defaults.
 Stop if: `answer` says do not start, contribution is zero or less, or a blocker on the route card is open.
@@ -42,30 +42,9 @@ Steps
 2. The client asks for tokens itself; each lives 24 hours [F:shopify.api.client_credentials.hours].
 3. Meta: business portfolio, system user with access to this one ad account and page, token with `ads_read` and `ads_management` (know-how). For the Meta MCP the role must be Employee [F:meta.mcp.system_user_token]. Own account only: standard access is enough [F:meta.api.access].
 4. Second limit outside the code: ad account spending limit in Ads Manager = `ads_per_month`; a card with its own limit. How Meta behaves at the limit is an open gap: test it with a small one.
-5. File readable by the executor user alone (mode 600), names only shown here: `OWNER_KEY`, `SHOPIFY_SHOP` (*.myshopify.com), `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN`, `STORE_STARTED_AT` (ISO date), `ACCOUNT_TO_USD` (USD for one unit of the ad account's currency), `FIXED_COST_USD` (so far). Code reads only `OWNER_KEY` by itself; the script below reads the rest.
+5. File readable by the executor user alone (mode 600), names only shown here: `OWNER_KEY`, `SHOPIFY_SHOP` (*.myshopify.com), `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN`, `STORE_STARTED_AT` (ISO date), `ACCOUNT_TO_USD` (USD for one unit of the ad account's currency), `FIXED_COST_USD` (so far), `READ_ALL_ORDERS=yes` once that scope is granted (without it a store older than 60 days is refused).
 6. The executor runs its own copy of the repo. The agent user must not read `OWNER_KEY`, nor write that copy's code, `data/ops/policy.toml` or `state/ops/`: whoever can edit the code that holds the key has no gate. The owner looks at every change of `state/products.toml`. `ops approve` and `ops mandate` ask for a terminal, but a program can fake one: the separate key is the only real gate.
-7. Save as `state/live_run.py` (not in the repo, `state/` is ignored by git):
-```python
-import json, os, sys, tomllib
-from playbook import ROOT
-from playbook.ops.guard import Guard
-from playbook.ops.live import LiveWorld
-from playbook.ops.loop import owner_text, run
-from playbook.ops.meta import Meta
-from playbook.ops.shopify import Shopify
-E = os.environ
-eco = tomllib.loads((ROOT / "state/products.toml").read_text(encoding="utf-8"))["product"]
-done = ROOT / "state/processed.txt"      # one Shopify order id per line, added after the order went to the supplier or courier
-world = LiveWorld(Shopify(E["SHOPIFY_SHOP"], E["SHOPIFY_CLIENT_ID"], E["SHOPIFY_CLIENT_SECRET"]),
-                  Meta(E["META_AD_ACCOUNT_ID"], E["META_SYSTEM_USER_TOKEN"]), eco,
-                  set(done.read_text().split()) if done.exists() else set(), E["STORE_STARTED_AT"],
-                  float(E.get("ACCOUNT_TO_USD", "1")), float(E.get("FIXED_COST_USD", "0")))
-if sys.argv[1:] == ["read"]:
-    print(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)), indent=1))
-else:
-    rep = run(world, Guard(ROOT / "state/ops"), {k: v["approved_price"] for k, v in eco.items()}, dry_run=sys.argv[1:] != ["live"])
-    print(owner_text(rep), *rep.refused, *rep.notes, sep="\n")
-```
+7. `python3 -m playbook ops live read` prints what the platforms say; `live dry` decides and touches nothing; `live write` acts inside the policy. `state/processed.txt` holds one Shopify order id per line, added after the order went to the supplier or courier.
 8. `state/products.toml`, one table per product, numbers of the Shopify id as name. `landed_cost`, `breakeven_cpa`, `median_cpa` in USD; `approved_price` in the store's currency and equal to the cheapest variant:
 ```toml
 [product.1234567890]
@@ -74,7 +53,7 @@ breakeven_cpa = 14.2
 median_cpa = 30.0
 approved_price = 39.0
 ```
-Check: `PYTHONPATH=. python3 state/live_run.py read` prints the store's real orders. As the agent user, `echo $OWNER_KEY` is empty and the file cannot be opened. One budget read by the script equals the one on screen in Ads Manager (a factor of 100 = currency error).
+Check: `python3 -m playbook ops live read` prints the store's real orders. As the agent user, `echo $OWNER_KEY` is empty and the file cannot be opened. One budget read by the script equals the one on screen in Ads Manager (a factor of 100 = currency error).
 Stop if: a secret appears in a prompt, log or commit: go to `rb.breach`.
 Undo: uninstall the app, delete the system user token.
 Owner does: creates the accounts and app, makes `OWNER_KEY` and puts it in the file, sets the spending limit and card.
@@ -151,14 +130,14 @@ When: before the first write by code, and again after an API version, currency o
 Needs: `rb.secrets` done.
 Steps
 1. Rehearse: `python3 -m playbook ops rehearse --days 21`, then with trouble: `python3 -m playbook ops rehearse --days 10 --incident 4=wrong_price` and `--incident 3=runaway`. Kinds: runaway, wrong_price, stockout, refunds, lost_webhook, stale. Each must end in a pause or a report (lost_webhook shows only if an order fell on that day: try `--seed 2`).
-2. Seven days read-only: daily `PYTHONPATH=. python3 state/live_run.py read`. Next to it, the owner's screen: orders since start, spend today, yesterday and this month, daily budgets, price, stock, refunds. Log both columns.
+2. Seven days read-only: daily `python3 -m playbook ops live read`. Next to it, the owner's screen: orders since start, spend today, yesterday and this month, daily budgets, price, stock, refunds. Log both columns.
 3. Pass: orders, prices, budgets equal; spend within 2% after the day has closed in the ad account's time zone; 7 days without a crash. A crash or mismatch restarts the week.
-4. Three days dry run: `PYTHONPATH=. python3 state/live_run.py`. A dry run writes requests and log lines but touches no platform. The owner says for each line: would you have done this?
-5. Live, first two weeks: `PYTHONPATH=. python3 state/live_run.py live`. Without a signature the guard lets it only pause ads, lower budgets and unpublish. Raises become requests.
+4. Three days dry run: `python3 -m playbook ops live dry`. A dry run writes requests and log lines but touches no platform. The owner says for each line: would you have done this?
+5. Live, first two weeks: `python3 -m playbook ops live write`. Without a signature the guard lets it only pause ads, lower budgets and unpublish. Raises become requests.
 6. Then single approvals. The owner runs `python3 -m playbook ops requests` and `python3 -m playbook ops approve <id>` in the executor's account. Valid 24 hours, for one write, for exactly those numbers.
 7. After 10 good approvals of one kind: a mandate, `python3 -m playbook ops mandate raise_budget,5,50,7` (kind, USD a day, USD in total, days; at most 14 days). Allowed kinds are in `policy.toml`.
 8. Test the switch once: `python3 -m playbook ops stop "test"`, see that a raise is refused, the owner deletes `state/ops/STOP`.
-Check: `python3 -m playbook ops log --days 20` says "log intact". Approvals and mandates themselves are not in the log: keep the owner's message as proof.
+Check: `python3 -m playbook ops log --days 20` says "log intact". Approvals and mandates are in the log too.
 Stop if: any write did not read back, the log is broken, or the owner cannot say why an action ran.
 Undo: `ops stop`, then stage 2.
 Owner does: compares, approves, signs, deletes STOP.
@@ -169,12 +148,12 @@ Steps
 1. `python3 -m playbook ops log --days 5`: last run finished, switch off.
 2. `docs/failures.md`, the ten first-hour lines. By hand, because the code does not see them: disputes, payouts due against bank, COD cash with the courier, notices from platforms, test checkout, TikTok and Google spend.
 3. Orders: hand each new paid or confirmed order to the supplier or courier, then append its Shopify id to `state/processed.txt`.
-4. Dry run, read it, then live: `PYTHONPATH=. python3 state/live_run.py`, `PYTHONPATH=. python3 state/live_run.py live`.
+4. Dry run, read it, then live: `python3 -m playbook ops live dry`, `python3 -m playbook ops live write`.
 5. What the loop does. Stop everything: spend over 110% of the cap, total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or over 10% refunds (from 10 orders on), the latter also unpublishes. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%; from 10 orders on, lower by 30% when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less.
 6. Send the owner the printed Arabic text, plus the hand checks. One message a day.
 7. Answer customers with `support.<language>`; refunds are asked with `approvals.ar-eg` key `refund`.
 Check: Ads Manager shows the pauses and budgets; the log has `done` for each and no `start` without an end.
-Stop if: the script raises an error. Read the platforms by hand: an error in the middle of a stop-everything run leaves the other ads running and the switch off. Pause all in Ads Manager, then `python3 -m playbook ops stop "loop error"`.
+Stop if: the script raises an error. Read the platforms by hand. A line that says an ad could NOT be paused means: pause it in Ads Manager now. After any crash run `python3 -m playbook ops stop "loop error"`.
 Owner does: answers requests within 24 hours.
 ## rb.weekly Weekly review
 When: same weekday, 60 minutes.
@@ -323,7 +302,7 @@ Owner does: passwords, bank, authority notice, police report.
 ## rb.bad-price Wrong price or feed live
 When: price over 20% off the approved one, wrong currency, 2 orders under half the median, or feed disapprovals over 5%.
 Steps
-1. Unpublish the product. The loop only pauses the ads and sets STOP; the product stays for sale until you unpublish it.
+1. See that the product is off sale: the loop sets STOP, pauses all ads and unpublishes the product.
 2. Find the cause: price, compare-at price, stacked discount, currency, feed rule, app. Stop that app or job.
 3. Restore `approved_price`. While STOP is on, the guard refuses `change_price`: the owner types the price in the admin, or deletes STOP first (ads stay paused). By code, with a signature: `Guard.execute(Action("change_price", ...), do, verify, dry_run=False)`; `do` = `Shopify.set_prices(product_gid, {variant_gid: "39.00"})`, `verify` reads `Shopify.product(...)`. The first run prints a request id, the owner approves, the same run then writes.
 4. Hold the orders of the time window. Loss small: honour. Loss large: the owner decides with local contract law; Saudi ads are binding [F:sa.ads.binding].

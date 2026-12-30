@@ -34,7 +34,7 @@ class Product:
     landed_cost: float
     breakeven_cpa: float
     median_cpa: float       # prior from the scenario table until the store has its own
-    stock: float
+    stock: float            # float("inf") when the store does not track it (dropshipping)
     sells_per_day: float
     active: bool
     orders_30d: int = 0
@@ -93,15 +93,26 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
                 rep.refused.append(f"{a.kind} {a.target}: {text}")
 
     def pause(ad: Ad, why: str):
-        act(Action("pause_ad", f"ad:{ad.id}", {}, 0, why, "activate_ad"), lambda: world.pause_ad(ad.id), lambda: not world.ad_state(ad.id)[0])
+        try:
+            act(Action("pause_ad", f"ad:{ad.id}", {}, 0, why, "activate_ad"), lambda: world.pause_ad(ad.id), lambda: not world.ad_state(ad.id)[0])
+        except Exception as exc:        # one ad that will not pause must not keep the others running
+            rep.trips.append(f"ad {ad.id} could NOT be paused ({exc!r:.120}): pause it by hand now")
+            if not dry_run:
+                guard.stop(f"pausing ad {ad.id} failed")
         ad.active = False
+
+    def hide(p: Product, why: str):
+        try:
+            act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"), lambda: world.unpublish(p.id), lambda: not world.product_active(p.id))
+        except Exception as exc:
+            rep.trips.append(f"product {p.id} could NOT be unpublished ({exc!r:.120}): do it by hand now")
 
     # 1. trouble first: a trip acts before any decision that rests on the same data
     age = (guard.clock() - s.at).total_seconds() / 3600
     if age > trips["data_age_hours"]:
         rep.trips.append(f"data is {age:.1f} hours old: no decisions today")
         return rep
-    stop_all = []
+    stop_all, wrong_price = [], []
     yesterday, today = sum(a.spend_yesterday for a in s.ads), live["ads_spent_today"]
     if max(yesterday, today) > caps["ads_per_day"] * trips["spend_over_cap"]:
         stop_all.append(f"ad spend {max(yesterday, today):.2f} USD against a cap of {caps['ads_per_day']}")
@@ -113,13 +124,17 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         old = prices.get(p.id)
         if old and abs(p.price / old - 1) * 100 > trips["price_change_pct"]:
             stop_all.append(f"price of {p.id} is {p.price} but the approved price is {old}")
+            wrong_price.append(p)
     if stop_all:
+        rep.trips += stop_all
+        if not dry_run:
+            guard.stop("; ".join(stop_all))     # first, so a crash below still leaves the switch on
         for ad in s.ads:
             if ad.active:
                 pause(ad, "stop everything")
-        if not dry_run:
-            guard.stop("; ".join(stop_all))
-        rep.trips += stop_all
+        for p in wrong_price:
+            if p.active:
+                hide(p, "selling at a price nobody approved")
         return rep
     if s.store_orders - s.processed_orders >= trips["orders_missing"]:
         rep.trips.append(f"{s.store_orders - s.processed_orders} orders in the store were never processed: backfill before anything else")
@@ -136,8 +151,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
                 if ad.product == p.id and ad.active:
                     pause(ad, why)
             if bad_refunds:
-                act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"),
-                    lambda p=p: world.unpublish(p.id), lambda p=p: not world.product_active(p.id))
+                hide(p, why)
 
     # 2. ads: keep, kill, trim or ask for more
     for ad in s.ads:
