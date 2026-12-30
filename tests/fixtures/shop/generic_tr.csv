@@ -1,0 +1,8 @@
+UYDURMA ÖRNEK, gerçek sipariş değildir (invented sample)
+Sipariş No;Sipariş Tarihi;Teslim Tarihi;Vade Tarihi;Ürün Adı;Barkod;Adet;Satış Tutarı;Komisyon Tutarı;Kargo Tutarı;Durum;Müşteri Adı
+1001;03.12.2026;05.12.2026;02.01.2027;Çanta;CNT-1;1;1.250,00;-262,50;-75,50;Teslim Edildi;Uydurma Kişi
+1002;04.12.2026;06.12.2026;03.01.2027;Çanta;CNT-1;2;2.500,00;-525,00;-75,50;Teslim Edildi;Uydurma Kişi
+1003;05.12.2026;07.12.2026;;Çanta;CNT-1;1;1.250,00;-262,50;-151,00;İade Edildi;Uydurma Kişi
+1004;05.12.2026;08.12.2026;05.01.2027;Bardak;BRD-9;1;199,90;-41,98;-75,50;Teslim Edildi;Uydurma Kişi
+1005;25.12.2026;;;Bardak;BRD-9;1;199,90;-41,98;;Kargoda;Uydurma Kişi
+1006;06.12.2026;;;Bardak;BRD-9;1;199,90;;;İptal Edildi;Uydurma Kişi

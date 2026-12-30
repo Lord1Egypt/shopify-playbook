@@ -1,0 +1,4 @@
+id,created_at,updated_at,status,government,shipping_cost,total_cost,name,sku,quantity
+invented-1,2026-12-01T10:00:00Z,2026-12-05T10:00:00Z,delivered,Cairo,50,450,Lamp,L1,1
+invented-2,2026-12-01T10:00:00Z,2026-12-06T10:00:00Z,returning_from_delivery,Giza,50,450,Lamp,L1,1
+invented-3,2026-12-02T10:00:00Z,2026-12-02T10:00:00Z,in_delivery,Giza,50,450,Lamp,L1,1

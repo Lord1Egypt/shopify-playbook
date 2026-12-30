@@ -1,0 +1,123 @@
+# What marketplace and store files call their columns, read for data/shop_columns.toml, and what Shopify API 2027-01 takes away. Read 2026-12-30.
+# Quotes were read through a page reader that returns extracts, not from the raw HTML.
+
+[[fact]]
+id = "noon.statement.item_nr"
+market = "GCC"
+claim = "noon statement detail report has one row an item, linked by item_nr"
+value = "item_nr"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/finance-and-payments/new-statement-detail-report"
+source_type = "official"
+quote = "The unique item level identification number you can use to link a sale for any item across reports"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Download: Payments and Fees, Statements, date range. All column names stand in data/shop_columns.toml. The page does not say if fees carry a minus."
+
+[[fact]]
+id = "noon.statement.total_payment"
+market = "GCC"
+claim = "noon statement detail report: the column total_payment is what noon pays for the row"
+value = "total_payment"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/finance-and-payments/new-statement-detail-report"
+source_type = "official"
+quote = "Total eligible payout on any sale/ fee"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.settlement.v2.amount"
+market = "global"
+claim = "Amazon settlement report flat file V2 puts every sale, fee and refund into one amount column"
+value = "amount"
+unit = "text"
+source_url = "https://developer-docs.amazon/sp-api/docs/settlement-reports-attributes"
+source_type = "official"
+quote = "Amount values always populate in a single `amount` column"
+accessed = 2026-12-30
+confidence = "high"
+notes = "24 column names on the page, amounts in the local format such as 95,00. The values of amount-description are not listed there."
+
+[[fact]]
+id = "easyorders.api.order.status.count"
+market = "EG"
+claim = "EasyOrders: order statuses its API accepts"
+value = 14
+unit = "count"
+source_url = "https://public-api-docs.easy-orders.net/docs/update-order-status"
+source_type = "official"
+quote = "pending confirmed pending_payment paid paid_failed processing waiting_for_pickup in_delivery delivered canceled returning_from_delivery request_refund refund_in_progress refunded"
+derived = "counted from the list on the page"
+notes = "The quote is that list with its separators left out."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktok.budget.schedule.effect"
+market = "global"
+claim = "TikTok: a scheduled budget change starts at about midnight of the next day in the account's time zone"
+value = "12:00 AM the following day"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/scheduled-budget-change?lang=en"
+source_type = "official"
+quote = "go into effect at approximately 12:00 AM the following day"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same rule as the API: F:tiktokapi.budget.next_day."
+
+[[fact]]
+id = "google.ads.budget.shared"
+market = "global"
+claim = "Google Ads: a budget with explicitly_shared = false belongs to one campaign"
+value = "one campaign"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/campaigns/budgets/share-budgets"
+source_type = "official"
+quote = "Can be used by only one campaign."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A shared one also pays for campaigns of other products: the code leaves it to a person."
+
+[[fact]]
+id = "shopify.api.2027-01.stable"
+market = "global"
+claim = "Shopify Admin API 2027-01 is a release candidate until it becomes stable"
+value = 2027-01-01
+unit = "date"
+source_url = "https://shopify.dev/changelog/release-notes/2027-01.md"
+source_type = "official"
+quote = "2027-01 is available as a release candidate for development testing until January 1, 2027,"
+derived = "January 1, 2027"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Removed in the Admin API: automaticDiscounts, marketCurrencySettingsUpdate, the PRIVATE and PUBLIC_READ values of MetaobjectAdminAccess, the metafieldInteger collection condition. None is used in playbook/ops/shopify.py."
+
+[[fact]]
+id = "shopify.api.2027-01.search_seconds"
+market = "global"
+claim = "Shopify Admin API 2027-01: time filters in search without fractions of a second match the whole second"
+value = "whole second"
+unit = "text"
+source_url = "https://shopify.dev/changelog/release-notes/2027-01.md"
+source_type = "official"
+quote = "Timestamp filters without fractional seconds match the whole second,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The client filters by whole days with :>= only, so nothing changes for it."
+
+[[gap]]
+question = "Column names of the Excel that Trendyol's seller panel gives out (Finans, Sipariş Kayıtları)"
+tried = "developers.trendyol.com v2.0 and v3.0 name the API fields only; tools1984.com describes the export without headers"
+
+[[gap]]
+question = "Column names of Hepsiburada's settlement and order files"
+tried = "Three searches; no page of Hepsiburada or an integrator lists them"
+
+[[gap]]
+question = "Column names of Jumia's statement export beyond Transaction type and Transaction Date"
+tried = "vendorhub.jumia.sn (account statement, ads spend, reconciliation), vendorhub.jumia.com.gh, vendor.jumia.com order page"
+
+[[gap]]
+question = "Column names of Taager's order sheet and of the order file from the EasyOrders panel"
+tried = "Two searches for Taager without a page of its own; public-api-docs.easy-orders.net shows the API fields only"

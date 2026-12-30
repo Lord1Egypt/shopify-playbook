@@ -1,0 +1,195 @@
+# Column names of settlement and order exports, for `python3 -m playbook shop <file.csv>`. Read 2026-12-30.
+# basis "page": the names stand on the platform's own page at `source`. basis "guess": no public page shows them, the names are know-how [K].
+# Names are compared without case, spaces, punctuation, accents, Turkish dots and Arabic hamza, and without a currency in brackets.
+# A platform that is not here, or renamed its columns: copy templates/shop/map.toml to state/shop_map.toml, fill it from the header, give --map.
+#
+# layout "rows": one row an item or order, each kind of money in its own column. "ledger": one row a booking, with a type and one amount
+# (or debt and credit). Fields: order item name day delivered paid_on status qty price unit_price commission delivery other refund ads net type
+# detail amount debt credit revenue currency. commission, delivery, other, refund, ads: every column that matches is added up. The rest: the first match.
+
+[platform.trendyol]
+title = "Trendyol, current account (settlements) as its API names the fields"
+basis = "page"
+source = "https://developers.trendyol.com/v2.0/docs/current-account-statement-integration"
+market = "TR"
+layout = "ledger"
+detect = ["transactionType", "sellerRevenue", "commissionAmount"]
+note = "The page describes the API. The Excel of the seller panel (Finans, Sipariş Kayıtları) has Turkish headers that no public page lists: those go through the generic map. Parcel cost comes as an invoice of its own (DeductionInvoices), not in this file"
+payout_fact = "trendyol.payout.term.home.tr"
+decimal = "."
+[platform.trendyol.columns]
+order = ["orderNumber"]
+item = ["barcode"]
+name = ["description"]
+day = ["orderDate"]
+delivered = ["transactionDate"]
+paid_on = ["paymentDate"]
+type = ["transactionType"]
+debt = ["debt"]
+credit = ["credit"]
+revenue = ["sellerRevenue"]
+[platform.trendyol.kinds]
+sale = ["Sale", "Satış"]
+refund = ["Return", "İade", "ManualRefund", "ManuelRefund"]
+sale_extra = ["Discount", "DiscountCancel", "Coupon", "CouponCancel", "TYDiscount", "TYDiscountCancel", "TYCoupon", "TYCouponCancel", "ProvisionPositive", "ProvisionNegative", "ManualRefundCancel", "SellerRevenuePositive", "SellerRevenueNegative", "SellerRevenuePositiveCancel", "SellerRevenueNegativeCancel"]
+commission = ["CommissionPositive", "CommissionNegative", "CommissionPositiveCancel", "CommissionNegativeCancel", "CommissionAgreementInvoice", "CommissionInvoice"]
+delivery = ["DeductionInvoices"]
+other = ["Stoppage", "FinancialItem", "CreditNote", "ReturnInvoice"]
+payout = ["PaymentOrder", "Ödeme", "CashAdvance", "WireTransfer", "IncomingTransfer"]
+
+[platform.noon]
+title = "noon, statement detail report"
+basis = "page"
+source = "https://helpcenter.noon.partners/en/category/finance-and-payments/new-statement-detail-report"
+layout = "rows"
+detect = ["statement_nr", "item_nr", "total_payment"]
+note = "Fees stand there without VAT. The page does not say if fees carry a minus: the sign is read from the file"
+payout_fact = "noon.payout.day.eg"
+[platform.noon.columns]
+order = ["order_nr"]
+item = ["partner_sku", "sku"]
+day = ["ordered_date"]
+delivered = ["delivered_date"]
+status = ["item_status"]
+price = ["net_proceeds"]
+commission = ["referral_fee"]
+delivery = ["fbn_outbound_fee"]
+other = ["other_amounts"]
+type = ["fee_name"]
+net = ["total_payment"]
+currency = ["currency_code"]
+
+[platform.noon_transactions]
+title = "noon, export of the transaction view"
+basis = "page"
+source = "https://helpcenter.noon.partners/en/category/finance-and-payments/understanding-the-transaction-view"
+layout = "rows"
+detect = ["Net Proceeds", "Fulfillment & Logistic Fee", "Transaction Type"]
+note = "noon gives it as Excel: save it as CSV first"
+payout_fact = "noon.payout.day.eg"
+[platform.noon_transactions.columns]
+order = ["Order Number"]
+item = ["Partner SKU", "SKU"]
+name = ["Title"]
+day = ["Order Date"]
+delivered = ["Transaction Date"]
+type = ["Transaction Type"]
+price = ["Net Proceeds"]
+commission = ["Referral Fee"]
+delivery = ["Fulfillment & Logistic Fee"]
+other = ["Other Order Fee", "Non-Order Fee", "Others"]
+net = ["Total"]
+currency = ["Currency"]
+[platform.noon_transactions.kinds]
+payout = ["Payment", "Payout", "Balance Transfer"]
+
+[platform.amazon]
+title = "Amazon, settlement report flat file V2 (tab separated)"
+basis = "page"
+source = "https://developer-docs.amazon/sp-api/docs/settlement-reports-attributes"
+layout = "ledger"
+detect = ["settlement-id", "amount-description", "amount"]
+note = "The column names are Amazon's. Its page does not list the values of amount-description: they were read in a seller forum post (sellercentral-europe.amazon.com, discussion 328bfeed-9007-478e-bea8-20b370db2cde). A value that is not known counts as other fees and is named"
+[platform.amazon.columns]
+order = ["order-id"]
+item = ["sku"]
+day = ["posted-date"]
+paid_on = ["deposit-date"]
+type = ["transaction-type"]
+detail = ["amount-description"]
+amount = ["amount"]
+qty = ["quantity-purchased"]
+currency = ["currency"]
+[platform.amazon.kinds]
+sale = ["Principal"]
+sale_extra = ["Tax", "Shipping", "ShippingTax", "MarketplaceFacilitatorVAT-Principal", "MarketplaceFacilitatorVAT-Shipping"]
+commission = ["Commission", "RefundCommission"]
+delivery = ["FBAPerUnitFulfillmentFee", "ShippingChargeback", "ShippingHB", "Shipping label purchase"]
+other = ["DigitalServicesFee", "DisposalComplete", "StorageRenewalBilling"]
+payout = ["Previous Reserve Amount Balance", "Current Reserve Amount"]
+
+[platform.easyorders]
+title = "EasyOrders, order fields as its public API names them"
+basis = "page"
+source = "https://public-api-docs.easy-orders.net/docs/webhooks and /docs/update-order-status"
+market = "EG"
+layout = "rows"
+detect = ["total_cost", "shipping_cost", "government"]
+note = "The page describes the API. The panel's own file is not shown on a public page. Courier cost and the fee of the platform are not in it: put delivery and refused into costs.csv"
+decimal = "."
+[platform.easyorders.columns]
+order = ["id", "order_id", "short_id"]
+item = ["sku", "product_id"]
+name = ["name", "product"]
+day = ["created_at"]
+delivered = ["updated_at"]
+status = ["status"]
+qty = ["quantity"]
+price = ["total_cost"]
+
+[platform.jumia]
+title = "Jumia, account statement export"
+basis = "guess"
+source = "https://vendorhub.jumia.sn/how-to-validate-your-jumia-ads-spend-with-your-vendor-center-statement/"
+layout = "ledger"
+detect = ["Transaction Type", "Transaction Date", "Amount"]
+note = "Jumia's page names only Transaction type and Transaction Date; Seller SKU stands on its order page. The other names are know-how [K]: compare the total with the statement once"
+payout_fact = "jumia.statement.eg"
+[platform.jumia.columns]
+order = ["Order No", "Order Number", "Order No."]
+item = ["Seller SKU", "Jumia SKU"]
+name = ["Details", "Product name"]
+day = ["Transaction Date"]
+type = ["Transaction Type"]
+amount = ["Amount"]
+currency = ["Currency"]
+
+# Hepsiburada and Taager: no public page lists the columns of their files (looked for on 2026-12-30). They go through the names below.
+[generic]
+title = "generic map"
+basis = "guess"
+layout = "rows"
+[generic.columns]
+order = ["order", "order no", "order number", "order id", "order nr", "Sipariş No", "Sipariş Numarası", "Sipariş ID", "Paket No", "Paket Numarası", "رقم الطلب", "رقم الأوردر", "كود الطلب", "الطلب"]
+item = ["item", "sku", "seller sku", "partner sku", "merchant sku", "barcode", "Barkod", "Stok Kodu", "Satıcı Stok Kodu", "Model Kodu", "Ürün Kodu", "كود المنتج", "رمز المنتج", "الباركود"]
+name = ["name", "product", "product name", "title", "item name", "Ürün", "Ürün Adı", "المنتج", "اسم المنتج", "المنتجات"]
+day = ["day", "date", "order date", "created at", "Sipariş Tarihi", "Tarih", "İşlem Tarihi", "تاريخ الطلب", "التاريخ", "تاريخ الإنشاء"]
+delivered = ["delivered on", "delivered date", "delivery date", "Teslim Tarihi", "Teslimat Tarihi", "تاريخ التسليم", "تاريخ التوصيل"]
+paid_on = ["paid on", "payment date", "payout date", "due date", "Ödeme Tarihi", "Vade Tarihi", "Hakediş Tarihi", "تاريخ الدفع", "تاريخ التحويل", "تاريخ الاستحقاق"]
+status = ["status", "order status", "item status", "Durum", "Statü", "Sipariş Durumu", "Sipariş Statüsü", "الحالة", "حالة الطلب", "حالة الأوردر"]
+qty = ["qty", "quantity", "units", "Adet", "Miktar", "الكمية", "العدد"]
+price = ["price", "total", "order total", "amount", "sales", "sale amount", "Satış Tutarı", "Tutar", "Faturalanacak Tutar", "Toplam Tutar", "Sipariş Tutarı", "الإجمالي", "إجمالي الطلب", "المبلغ", "قيمة الطلب"]
+unit_price = ["unit price", "Birim Fiyat", "Birim Fiyatı", "Satış Fiyatı", "سعر البيع", "السعر", "سعر المنتج"]
+commission = ["commission", "commission amount", "referral fee", "Komisyon", "Komisyon Tutarı", "العمولة", "عمولة المنصة", "قيمة العمولة"]
+delivery = ["delivery", "shipping", "shipping fee", "delivery fee", "courier fee", "Kargo", "Kargo Ücreti", "Kargo Tutarı", "Kargo Bedeli", "الشحن", "مصاريف الشحن", "تكلفة الشحن", "سعر الشحن"]
+other = ["other fees", "fees", "service fee", "cod fee", "Hizmet Bedeli", "Platform Hizmet Bedeli", "İşlem Bedeli", "Ceza", "Stopaj", "Kesinti", "رسوم", "رسوم أخرى", "رسوم التحصيل"]
+refund = ["refund", "refunded amount", "İade Tutarı", "المبلغ المسترد", "المرتجع"]
+ads = ["ads", "ad spend", "Reklam", "Reklam Gideri", "الإعلانات", "تكلفة الإعلان"]
+net = ["net", "net amount", "payout", "total payment", "Hakediş", "Satıcı Hakedişi", "Satıcı Hakediş", "Net Hakediş", "Ödenecek Tutar", "الصافي", "صافي المبلغ", "المستحق"]
+profit = ["profit", "Kâr", "الربح", "صافي الربح", "ربحك", "أرباحك"]
+currency = ["currency", "Para Birimi", "العملة"]
+
+[costs.columns]
+item = ["item", "sku", "product", "Ürün", "Barkod", "Stok Kodu", "المنتج", "كود المنتج"]
+goods = ["goods", "goods cost", "cost", "Maliyet", "Alış Fiyatı", "تكلفة البضاعة", "التكلفة", "سعر الشراء"]
+delivery = ["delivery", "Kargo", "الشحن"]
+refused = ["refused", "return cost", "İade Kargo", "تكلفة المرتجع"]
+lost = ["lost", "lost percent", "Fire", "التالف"]
+ads = ["ads", "ad spend", "Reklam", "الإعلانات"]
+
+# A status or type is one of these words, or holds one. Read from the top: "not delivered" must not be read as delivered.
+[words]
+refused = ["not delivered", "undelivered", "delivery failed", "failed", "refused", "rejected", "rto", "returning_from_delivery", "Teslim Edilemedi", "Reddedildi", "Teslim Alınmadı", "مرفوض", "رفض", "لم يتم التسليم", "لم يتم التوصيل", "تعذر"]
+cancelled = ["cancel", "paid_failed", "İptal", "ملغي", "ملغى", "الغاء", "تم إلغاء"]
+returned = ["return", "refund", "İade", "مرتجع", "استرجاع", "تم الإرجاع", "مسترد"]
+open = ["pending", "confirmed", "processing", "waiting", "in_delivery", "in transit", "shipped", "ready to ship", "new", "paid", "undefined", "Kargoda", "Kargoya", "Hazırlanıyor", "Yeni", "Onaylandı", "Bekliyor", "Taşıma", "قيد", "جاري", "جديد", "مؤكد", "في الطريق", "تم الشحن", "انتظار"]
+delivered = ["delivered", "completed", "Teslim Edildi", "Teslim", "Tamamlandı", "تم التسليم", "تم التوصيل", "تم الاستلام", "مكتمل", "مسلم"]
+
+# The same for the type of a booking, where a platform's own `kinds` does not name it.
+[ledger_words]
+payout = ["payout", "bank transfer", "balance transfer", "transfer to", "Ödeme", "Havale", "تحويل"]
+ads = ["sponsored", "advert", "Reklam", "اعلان"]
+commission = ["commission", "referral", "Komisyon", "عمولة"]
+delivery = ["shipping", "delivery", "logistic", "fulfil", "Kargo", "شحن", "توصيل"]
+refund = ["refund", "return", "item price debit", "İade", "مرتجع", "استرجاع"]
+sale = ["item price", "sale", "order payment", "Satış", "بيع", "تحصيل"]

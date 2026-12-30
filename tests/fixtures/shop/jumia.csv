@@ -1,0 +1,6 @@
+invented sample
+Transaction Date,Transaction Type,Details,Seller SKU,Amount,Order No,Currency
+05/12/2026,Item Price Credit,Pan,PAN,"1,200.00",J1,EGP
+05/12/2026,Commission,Pan,PAN,-180.00,J1,EGP
+06/12/2026,Shipping Contribution,Pan,PAN,-40.00,J1,EGP
+07/12/2026,Sponsored Products,,,-100.00,,EGP

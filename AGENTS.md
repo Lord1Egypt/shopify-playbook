@@ -42,6 +42,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | A platform refuses the token, or a file or number here cannot be used | `ops connect check` | `rb.token`, `rb.secrets` step 5 |
 | Send new orders to who ships, answer a customer, give money back | `ops day write` or `ops handoff`, then `ops handed <file>`; `ops answer <order>,<sender> [macro]`, `ops answer due`; `ops refund <id>,<all or amount> "<why>"` | `rb.daily`, `rb.support` |
 | Put a product on sale and start its ads | `ops launch <file> check`, `draft`, `publish`, `ads`, `start`; `ops track`; an ad a person starts, with its signed end: `ops by-hand`, closed by `ops by-hand done "<name>"` | `rb.launch`, `data/launch.example.toml` |
+| A shop on Trendyol, Hepsiburada, noon, Amazon, Jumia, Taager, EasyOrders: which items earn, what changed, next step | `shop <file.csv> --costs state/shop_costs.csv` (`--vat 20` if registered, `--owner ar` for the message) | `data/shop_columns.toml`, `templates/shop/`, `rb.next` step 1a |
 | Run it day by day | `ops practice new` (made-up store, same commands), `ops live read`, then `ops day dry` and `ops day write` | `rb.go-live`, `rb.daily`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |
 | New angle nobody uses | `find <topic> --kind idea` | `data/ideas.toml` (hypotheses with a cheap test each) |

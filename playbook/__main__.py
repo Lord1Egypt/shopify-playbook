@@ -356,6 +356,16 @@ def c_calibrate(a):
         raise SystemExit(f"calibrate: {exc}") from None
 
 
+def c_shop(a):
+    """A settlement or order file of a marketplace or a local builder: money per item and the next step."""
+    from . import shop
+    try:
+        r = shop.main(a.file, a.costs, a.map, a.vat, a.decimal or "", a.dry, STATE)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"shop: {exc}") from None
+    print(shop.owner_text(r, a.owner)) if a.owner else show({k: v for k, v in r.items() if k != "sha"})
+
+
 def c_study(a):
     from . import studies
     only = {m.upper() for m in (a.markets or "").split(",") if m}
@@ -1654,6 +1664,14 @@ def main(argv=None) -> int:
     q.add_argument("--limit", type=int, default=50)
     q.add_argument("--pause", type=float, default=1.0)
     case(add("unit", c_unit, "unit economics, break-even and keep/kill table"))
+    q = add("shop", c_shop, "settlement or order file of Trendyol, Hepsiburada, noon, Amazon, Jumia, Taager, EasyOrders or any other (CSV): money per item, items under zero first, what changed, next step")
+    q.add_argument("file")
+    q.add_argument("--costs", help="CSV: item,goods,delivery,refused,lost,ads (templates/shop/costs.csv)")
+    q.add_argument("--map", help="the file's own column names, from templates/shop/map.toml, when no map knows them")
+    q.add_argument("--vat", type=float, default=0.0, help="percent, only for an owner who is registered: 20 in Turkey, 14 in Egypt")
+    q.add_argument("--decimal", choices=[",", "."], help="decimal sign, when the file does not prove one")
+    q.add_argument("--owner", choices=["ar", "en", "de", "tr"], help="print the short message to the owner instead of the numbers")
+    q.add_argument("--dry", action="store_true", help="do not remember this file for the next comparison")
     case(add("floor", c_floor, "lowest shop price that carries fees, delivery and ads, by goods share"))
     q = case(add("win", c_win, "what goods cost, price, ad cost or repeat rate stops a case from losing in most years (numpy)"))
     q.add_argument("capital", type=float)

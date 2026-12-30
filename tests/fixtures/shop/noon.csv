@@ -1,0 +1,6 @@
+invented sample
+statement_nr,order_nr,item_nr,sku,partner_sku,fee_name,item_status,ordered_date,delivered_date,currency_code,net_proceeds,referral_fee,fbn_outbound_fee,other_amounts,total_payment
+S1,N1,N1-1,Z1,mat-1,,delivered,2026-12-01,2026-12-03,EGP,400,-56,-30,0,314
+S1,N2,N2-1,Z1,mat-1,,delivered,2026-12-02,2026-12-04,EGP,400,-56,-30,0,314
+S1,N0,N0-1,Z1,mat-1,,returned,2026-11-20,2026-11-23,EGP,-400,56,0,-15,-359
+S1,,,,,storage fee,,,,EGP,0,0,0,-20,-20

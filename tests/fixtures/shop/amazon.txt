@@ -1,0 +1,12 @@
+invented sample
+settlement-id	settlement-start-date	deposit-date	total-amount	currency	transaction-type	order-id	amount-type	amount-description	amount	posted-date	sku	quantity-purchased
+9	01.12.2026	17.12.2026	"1.027,00"	TRY								
+9					Order	O1	ItemPrice	Principal	"1.000,00"	03.12.2026	K1	2
+9					Order	O1	ItemFees	Commission	"-150,00"	03.12.2026	K1	2
+9					Order	O2	ItemPrice	Principal	"500,00"	04.12.2026	K1	1
+9					Order	O2	ItemFees	Commission	"-75,00"	04.12.2026	K1	1
+9					Refund	O2	ItemPrice	Principal	"-500,00"	10.12.2026	K1	
+9					Refund	O2	ItemFees	Commission	"75,00"	10.12.2026	K1	
+9					Refund	O2	ItemFees	RefundCommission	"-15,00"	10.12.2026	K1	
+9					other-transaction		other-transaction	Subscription Fee	"-20,00"	11.12.2026		
+9					other-transaction		other-transaction	Current Reserve Amount	"-300,00"	11.12.2026		

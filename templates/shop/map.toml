@@ -1,0 +1,37 @@
+# For a file whose columns no map knows. Copy to state/shop_map.toml, put the file's own header names between the quotes, delete lines the file lacks.
+# Several columns of one kind: ["Komisyon", "Hizmet Bedeli"]. Then: python3 -m playbook shop <file.csv> --map state/shop_map.toml --costs state/shop_costs.csv
+platform = ""            # hepsiburada, taager, ...: names the file that the next run is compared with
+layout = "rows"          # rows: one row an item or order. ledger: one row a booking, with type and amount (or debt and credit)
+fees_vat_included = false       # true: the fees in the file hold VAT that a registered owner gets back
+
+[columns]
+order = ""
+item = ""                # the code; or only name
+name = ""
+day = ""                 # order date, day first
+delivered = ""
+paid_on = ""             # payout or due date
+status = ""              # delivered, returned, refused, cancelled, open: words in data/shop_columns.toml [words]
+qty = ""
+price = ""               # what the buyer paid for the row; unit_price instead if it is for one piece
+commission = ""
+delivery = ""
+other = ""
+refund = ""
+ads = ""
+net = ""                 # what the platform pays out for the row
+profit = ""              # a platform that shows only your profit per order: this one instead of price and net
+currency = ""
+
+# ledger only
+# type = ""
+# amount = ""
+
+# [kinds]                # ledger only: the file's own words for each kind of booking
+# sale = [""]
+# refund = [""]
+# commission = [""]
+# delivery = [""]
+# ads = [""]
+# other = [""]
+# payout = [""]          # transfers to the bank: left out

@@ -601,7 +601,7 @@ Steps
 7. Dispatch the same or next day, seven days a week. Cancellations stay under 2% of orders [F:hepsiburada.cancel.rate.max.tr] [F:mercadolivre.cancel.rate.green.br], late parcels under 3% [F:noon.late.rate.max]. With under 40 orders a week one cancellation breaks noon's limit, and it costs the commission [F:noon.cancel.rate.max] [F:noon.cancel.fee]. Out of stock: set stock to 0 before the next order, not after.
 8. Cash: money comes about 28 days after delivery on Trendyol [F:trendyol.payout.term.home.tr], weekly on noon. Reorder from money received. Early payment costs about 0.14% a day [F:trendyol.early-payment.daily].
 9. An item with 10 reviews and orders without ads: reorder a carton, add the second size or colour, then the same item on the next marketplace. Own store only for repeat buyers.
-Check: settlement line of the first five orders equals `floor`'s fees and delivery within 3%.
+Check: settlement line of the first five orders equals `floor`'s fees and delivery within 3%. From the first settlement file on: `shop <file.csv> --costs state/shop_costs.csv` each week (`rb.next` 1a); an item under zero there loses its ads the same day.
 Stop if: 100 clicks without an order, cost per order over break-even after 5 break-evens spent, or the lowest offer falls under your floor. Sell the rest at cost in one bundle.
 Undo: stock 0, end the ads, return unsold cartons if the wholesaler agreed to it in writing at step 4.
 Owner does: seller contract, identity, bank account, tax registration, invoices.
@@ -635,7 +635,13 @@ Owner does: signs mandate, origin declaration, contracts and insurance; opens ac
 When: `running_store` in `choose`, or the owner asks for a second store, more markets, or to buy one. Gate: three months above zero after all costs, by `rb.month-close`. Under it: `rb.weekly`, fix the first store, open nothing.
 Steps
 1. Read-only first, a shop on Shopify: `rb.go-live` 1b, `calibrate` its exports, `cash state/cash.toml`. From here on its own numbers count, not the model's.
-1a. A shop that lives on a marketplace or a local builder (Trendyol, noon, Taager, EasyOrders): no code here reads it. Export its settlement file each week and keep one row an order: `day, item, price, commission, delivery, other fees, refund, ad spend, paid on`. One closed month goes into `calibrate <market> marketplace_local --counts placed=..,delivered=..,average=..,ads=..,refunded=..,prepaid=all --fx .. --goods ..`; `floor` with those numbers says which items lose. Each day by hand: orders to pack, spend per item in the marketplace's ad panel, stock. "Ads at 70% of break-even" is read as ad spend / orders of the item there against `breakeven_cpa_usd` of `calibrate`.
+1a. A shop that lives on a marketplace or a local builder has no API here, it has files. Each week, same day:
+   - Export the settlement file (what was paid, best) or the order file: Trendyol panel Finans; noon Payments and Fees, Statements, Download; Amazon Payments, settlement report flat file V2; Jumia Account Statements, Download. Excel: save as CSV UTF-8. Keep the file under `state/`: it holds buyers' names.
+   - Fill `state/shop_costs.csv` from `templates/shop/costs.csv`: goods per unit; delivery per order and `refused` per returned parcel when the file lacks them (EasyOrders, cash on delivery); ads of the same days.
+   - `python3 -m playbook shop <file.csv> --costs state/shop_costs.csv`, registered owners with `--vat 20` (TR) or `--vat 14` (EG) and goods cost without VAT. It prints items under zero first, `price_for_zero`, `most_an_order_may_cost_in_ads`, days to payout, `changed` against the last file and `next`. `--owner ar|en|de|tr` prints the message to the owner, `--dry` remembers nothing.
+   - First run: compare `columns` with the header and `total.kept` with the platform's own total. `map.basis = "guess"` means that no public page shows these names. "cannot read this file" prints the header: fill `templates/shop/map.toml` from it, then `--map`. No usable export: `templates/shop/orders.csv`.
+   - One closed month: run the printed `calibrate` line, then `floor`. "Ads at 70% of break-even" below is `ads_per_order` against `most_an_order_may_cost_in_ads`.
+   - Each day by hand: orders to pack, spend per item in the marketplace's ad panel, stock.
 2. Take the first line that is true, one move at a time, one number that decides:
 
 | Move | True when | Test and money | Judge after | Keep if |

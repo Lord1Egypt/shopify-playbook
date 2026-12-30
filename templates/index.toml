@@ -1321,6 +1321,36 @@ check_before_use = [
 # Placeholder meanings, grouped by where the value comes from. Money always carries its currency, measures their unit.
 
 # Set once per shop
+[[template]]
+id = "shop.orders"
+file = "shop/orders.csv"
+language = "en"
+market = ["global"]
+use = "Columns for a shop without a readable export: one row an order and item, then `shop <file>`"
+placeholders = []
+facts = []
+check_before_use = ["Dates day first; no names, phones or addresses of buyers"]
+
+[[template]]
+id = "shop.costs"
+file = "shop/costs.csv"
+language = "en"
+market = ["global"]
+use = "What an item costs: goods for one unit, delivery an order, refused extra for a parcel that comes back, lost percent of returns that cannot be sold, ads of the period"
+placeholders = []
+facts = []
+check_before_use = ["Goods without VAT when --vat is given; same currency as the file"]
+
+[[template]]
+id = "shop.map"
+file = "shop/map.toml"
+language = "en"
+market = ["global"]
+use = "Column names of a file that no map in data/shop_columns.toml knows, for `shop --map`"
+placeholders = []
+facts = []
+check_before_use = ["kept in the output equals the platform's own total once"]
+
 [placeholder.store]
 store_name = "Shop name as registered with the ad platforms"
 store_url = "https address of the shop"
