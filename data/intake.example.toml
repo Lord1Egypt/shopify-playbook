@@ -3,10 +3,9 @@
 # Ask only for what is missing. Never put ID numbers, passwords or card details here.
 
 residence = "EG"            # ISO code of the country the owner lives in and is taxed in
-capital_usd = 1000          # money for the business, in US dollars at today's rate: `find fx --kind fact` lists the rates read (F:fx.eurusd.ref, F:eg.fx.usd.cbe.2026-12-28)
-                            # without total_loss_limit_usd the owner must be able to lose a third of it without harm
+capital_usd = 1000          # money put into the business, in US dollars at the rate at which the owner can really buy them: `fx 50000 EGP` (it prints the street rate where one was read, as in Algeria)
+total_loss_limit_usd = 350  # required, ask: the most of that money the owner accepts to lose for good, e.g. 300000 in, 100000 lost at most. The search for a product stops at 35% of the capital even when this is higher
 # monthly_loss_limit_usd = 300   # ask: the most the owner accepts to lose in one month. It opens and closes options; without it 30% of the capital is assumed
-# total_loss_limit_usd = 350   # set it when the owner puts in more money than they accept to lose, e.g. 300000 in, 100000 lost at most
 ad_money = true             # false = no paid ads at all
 # ads_per_day_usd = 20      # most the owner will ever spend on ads in a day. Without it a winner may grow to any budget, and the average year leans on those few
 hours_per_week = 15
@@ -16,7 +15,7 @@ exclude_models = []         # model ids from data/model/models.toml the owner re
 has_company_in = []         # countries where the owner already has a registered company
 goods_on_hand_usd = 0       # value of stock the owner already holds
 goods_note = ""             # what the goods are, in plain words ("skin cream, expiry in 14 months"): it brings up the papers they need
-# vat_registered = false    # when the owner sells under the VAT limit of the home country: no VAT leaves the price
+# vat_registered = false    # when the owner sells under the VAT limit of the home country: no VAT leaves the price, but VAT on goods, imports and couriers stays a cost
 store_and_ads_accounts = [] # platforms where accounts already exist
 
 # The owner's own numbers in place of the repo's, same names as `--set`. They apply to every option that has the parameter.
@@ -24,3 +23,5 @@ store_and_ads_accounts = [] # platforms where accounts already exist
 # [overrides]
 # "model.fixed_month" = 0       # no paid apps or page builder
 # "model.test_cost" = 5
+# [overrides.cod_stock]
+# channel = "google_shopping"   # price this model on another ad channel: meta, google_shopping, tiktok

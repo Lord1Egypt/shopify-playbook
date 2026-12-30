@@ -55,6 +55,7 @@ class Case:
     overhead_share: float
     gmv_cap: float          # most one product can sell a day in this market, USD
     organic_share: float = 0.0      # orders that cost no ad money once the listing ranks: already inside median_cpa
+    click: float = 0.0              # USD a click behind median_cpa, Google Shopping only
 
     @property
     def beat_share(self) -> float:
@@ -66,17 +67,31 @@ class NotApplicable(ValueError):
     pass
 
 
+# Markets whose carrier prices in markets.toml are read before VAT, or had it taken out. Elsewhere the lists show what a small seller pays, or do not say.
+# Not here on purpose: Austrian Post is free of VAT to 10 kg, and Belgium, Sweden and Ireland hold prices for private senders.
+CARRIER_BEFORE_VAT = {"DE", "FR", "IT", "ES", "NL", "PL", "GB", "RO", "GR", "PT", "CZ", "DK", "HU", "BG", "JO"}
+
+
+def one_name(override: dict | None) -> dict:
+    """The ad channel is written `channel=meta`; `model.channel=meta` means the same."""
+    return {"channel" if k == "model.channel" else k: v for k, v in (override or {}).items()}
+
+
 def build(market: str, model: str, override: dict | None = None, t: dict | None = None) -> Case:
-    """override: {"market.cpm": 9, "model.goods": 5, "common.entrant": 1.0, "channel.cpa_ref": 30}"""
+    """override: {"market.cpm": 9, "model.goods": 5, "common.entrant": 1.0, "channel": "meta", "channel.cpa_ref": 30}
+    Two that are in no table: common.ad_markup = what a reseller or card adds to ad money; common.cost_vat = VAT rate a seller who is not registered
+    pays on costs that the tables hold before VAT and never gets back (use it with market.vat = 0)."""
     t = t or tables()
     if market not in t["markets"]:
         raise NotApplicable(f"no parameters for market {market}")
     if market not in t["models"][model]["markets"]:
         raise NotApplicable(f"{model} is not offered in {market}")
     m, b = dict(t["markets"][market]), dict(t["models"][model])
-    ov = dict(override or {})
+    ov = one_name(override)
     ch_name = ov.pop("channel", b["channel"])
-    ch, common = dict(t["channels"][ch_name]), dict(t["channels"]["common"])
+    if ch_name == "common" or ch_name not in t["channels"]:
+        raise KeyError(f"channel {ch_name}: no such channel. Channels: {', '.join(c for c in t['channels'] if c != 'common')}")
+    ch, common = dict(t["channels"][ch_name]), {"ad_markup": 0.0, "cost_vat": 0.0, **t["channels"]["common"]}
     target = {"market": m, "model": b, "channel": ch, "common": common}
     if "market.google_click_usd" in ov:       # a click price as Keyword Planner shows it; the table holds the ratio to the average behind cpa_ref
         ov["market.google_click"] = ov.pop("market.google_click_usd") / t["channels"]["google_shopping"]["click_ref"]
@@ -107,6 +122,10 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
     listed = b.get("listed", False)             # own goods on a local marketplace that takes the money, prints the label and brings most visitors
     if listed:
         platform_pct, pay_pct, pay_fixed, delivery = m["mkt_commission"], 0.0, 0.0, m.get("mkt_delivery", delivery)
+    tax_in = 1 + common["cost_vat"]             # goods priced as a share of the shop price already hold it: the share is taken from the whole price then
+    carrier = tax_in if market in CARRIER_BEFORE_VAT else 1.0
+    if b["goods_mode"] == "abs":
+        goods, inbound, duty_fixed = goods * tax_in, inbound * tax_in, duty_fixed * tax_in
     cod = 0.0 if b["supply"] in ("none", "china", "pod") else m["cod_share"]
     if b.get("force_cod"):
         cod = 1.0
@@ -114,10 +133,10 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
         cod = 0.0
     o = Order(
         price=price, vat=m["vat"], goods=goods, inbound=inbound, duty_pct=duty_pct, duty_fixed=duty_fixed,
-        delivery=delivery, pay_pct=pay_pct, pay_fixed=pay_fixed, platform_pct=platform_pct,
+        delivery=delivery * carrier, pay_pct=pay_pct, pay_fixed=pay_fixed, platform_pct=platform_pct,
         return_rate=b["return_rate"], return_cost=b["return_cost"], resale=b["resale"],
         platform_fixed=m["mkt_order_fee"] if listed else 0.0, cod_share=cod, cod_confirm=m["cod_confirm"] if cod and not listed else 1.0, cod_refuse=m["cod_refuse"] if cod else 0.0,
-        cod_fee=0.0 if listed else m["cod_fee"], rto_cost=m["rto_cost"], rto_resale=b.get("rto_resale", 0.0),
+        cod_fee=0.0 if listed else m["cod_fee"] * carrier, rto_cost=m["rto_cost"] * carrier, rto_resale=b.get("rto_resale", 0.0),
         dispute_rate=b["dispute_rate"], dispute_fee=m["dispute_fee"], handling=b["handling"], fx_pct=common["fx_loss"],
     )
     local = m["google_click"] if ch_name == "google_shopping" and "google_click" in m else m["cpm"] / ch["cpm_ref"]
@@ -125,7 +144,10 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
            * (price / m["price_level"] / ch["aov_ref"]) ** ch.get("elasticity", common["elasticity"])
            * (1 + (m.get("ad_tax", 0.0) if m["vat"] == 0 else 0.0)) * common["entrant"] * b["cpa_adj"] * m["cpa_market_adj"] * (1 - b.get("organic_share", 0.0)))
     # What the ad platforms add for digital taxes. It comes back to nobody, registered or not.
-    cpa *= 1 + m.get("google_fee" if ch_name.startswith("google") else "meta_fee" if ch_name == "meta" else "", 0.0)
+    on_top = 1 + m.get("google_fee" if ch_name.startswith("google") else "meta_fee" if ch_name == "meta" else "", 0.0)
+    if ch_name != "marketplace_ads":
+        on_top *= 1 + common["ad_markup"]
+    cpa *= on_top
     # A cash lead costs less than a card purchase, so the discount counts only for the orders that really are cash.
     cpa *= 1 - o.cod_share * (1 - b.get("cod_lead_adj", 1.0))
     # ad_tax: a seller registered for VAT gets it back, one under the limit pays it and keeps the VAT of the price. Never both.
@@ -142,7 +164,8 @@ def build(market: str, model: str, override: dict | None = None, t: dict | None 
                 b["test_cost"], round(payout), b["stock"], int(b.get("moq", 0)), int(b.get("lead_days", 0)),
                 int(b.get("test_moq", 0)), b.get("test_markup", 1.0), landed,
                 common["scale_beta"], scale_ref, common["fatigue_days"] * b.get("life_mult", 1.0), common["overhead_share"],
-                common["gmv_cap_us"] * size ** 2 * m["price_level"], b.get("organic_share", 0.0))
+                common["gmv_cap_us"] * size ** 2 * m["price_level"], b.get("organic_share", 0.0),
+                local * ch["click_ref"] * on_top if ch_name == "google_shopping" else 0.0)
 
 
 def all_cases(override: dict | None = None):

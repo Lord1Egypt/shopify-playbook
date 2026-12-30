@@ -52,15 +52,15 @@ One page of decisions for the model that runs this. Money in USD. [F:id] = sourc
 | Owner | First look |
 |---|---|
 | Egypt, no money | paid-in-advance work, then own files: plan 0 in `docs/capital.md` |
-| Egypt, under 500 | Etsy or files with own designs. A COD dropshipping test from 300 is possible, and most such tests end at the stop, about a third of the money |
+| Egypt, under 500 | Etsy or files with own designs. Etsy opens at 120. A COD dropshipping test is possible from about 400 (one test and a month of store plan; more tests with a free landing page), and most such tests end at the stop, about a third of the money |
 | Egypt, 500 to 5,000 | COD through a supplier network to find the item, then small own stock; export by Etsy or print; US or UK company only when its yearly cost is under 25% of capital |
 | Turkey | needs a registered sole trader for marketplaces and own store; about 3,300 a year of fixed cost: from about 13,000, or if the company exists |
 | Saudi Arabia | citizens: Salla or Zid with freelance or commercial registration; ad prices are high: sell stock with a basket over about 80 USD, at 60 almost no goods price is low enough (`show SA`, `product_must`) |
 | UAE | licence first; COD stock and Gulf basket sizes |
-| Company in a Stripe or Shopify Payments country | approved dealer of a brand, orders over about 130 and a written dealer price at or under `product_must` (about half of the shop price before tax at 120): grid in `docs/coverage.md`. Without such a letter this route loses: open catalogues give 5 to 22% off [F:costway.dropship.discount.l1] [F:dropxl.discount.typical]. Then own designs on Etsy, or small stock on a marketplace |
+| Company in a Stripe or Shopify Payments country | approved dealer of a brand. Read the click price of the product in Keyword Planner first: it sets the dealer price you need (`floor NL dealer_dropship --set market.google_click_usd=1.05`, `product_must`). (m) Netherlands, dealer price half of the shop price before tax: works from an order of 92 at a click of 0.42, from 229 at a click of 1.05, the home and garden price [F:gshop.bench.home.2026]. At an order of 125 goods may cost 59% of the price before tax at the first click price, 29% at the second; at 167, 65% and 40%. Approved dealers get 35 to 50% off, so under a dear click only big orders pass. No written dealer price under that limit: no test, this route loses: open catalogues give 5 to 22% off [F:costway.dropship.discount.l1] [F:dropxl.discount.typical]. Then own designs on Etsy, or small stock on a marketplace |
 | No ad money anywhere | Etsy, marketplaces, organic video, with fixed cost near zero |
 | Goods already in a warehouse | price the lot first: `docs/capital.md` |
-| 250,000 and more that the owner accepts to risk | buy proof, build little: `docs/capital.md`. Money owned is not money to lose: set `total_loss_limit_usd` and read the row of that amount |
+| 250,000 and more that the owner accepts to risk | buy proof, build little: `docs/capital.md`. Money owned is not money to lose: read the row of `total_loss_limit_usd`, not of the money put in |
 `choose` decides with the owner's numbers and may answer "do not start". Believe it unless you have better inputs than the repo.
 
 ## If you only do five things

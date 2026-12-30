@@ -36,6 +36,19 @@ def etsy_unit(price: float, goods_and_shipping: float, home: str, buyer_currency
             "assumed": [] if f"etsy.processing.{home.lower()}" in reg.facts else [f"processing fee for {home} not in the registry, {proc:.1%} used"]}
 
 
+def no_ads_test(c, platform: str) -> dict:
+    """A product put where buyers already look, with no paid click: files on Gumroad, or a small lot on a local marketplace. c: scenario.Case"""
+    o, need = c.order, visits_to_judge(load().facts["store.cvr.shopify.median.2026"]["value"] / 100)
+    if platform == "gumroad":
+        fee = load().facts["gumroad.direct_fee"]["value"] / 100
+        left, first, note = o.price * (1 - fee - o.return_rate) - 0.50, 0.0, "10% + 0.50 a direct sale, 30% when Gumroad's own Discover brings the buyer [F:gumroad.direct_fee] [F:gumroad.discover_fee]. Nobody comes by themselves: visits are your posts and profile"
+    else:
+        left, first = c.unit.contribution, c.test_moq * c.unit_landed * c.test_markup + c.test_cost
+        note = "marketplace commission and delivery are taken out; no paid placement. New listings rank slowly"
+    return {"price_usd": round(o.price, 2), "left_per_order_before_your_time_usd": round(left, 2), "money_needed_first_usd": round(first, 2),
+            "stop_rule": f"{need} visits to one listing and no order: replace it. {need * 3} visits over all and fewer than 2 orders: another offer", "note": note}
+
+
 def first_test(price: float, goods_and_shipping: float, home: str, money: float, cvr: float | None = None, vat: bool = False) -> dict:
     cvr = cvr or load().facts["store.cvr.shopify.median.2026"]["value"] / 100     # stand-in: no public Etsy figure was found
     u = etsy_unit(price, goods_and_shipping, home, vat=vat)

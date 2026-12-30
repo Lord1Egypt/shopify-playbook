@@ -101,7 +101,8 @@ def country_test(r: dict) -> dict:
             continue
         out[label] = {"model": c.model, "price_usd": round(c.order.price, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
                       **choose.first_test(c, 1e9), "product_must": choose.product_bar(c.market, c.model)}
-        out[label].pop("products_affordable_now")
+        for k in ("products_affordable_now", "months_of_bills"):       # both hang on the owner's stop
+            out[label].pop(k, None)
     return out
 
 
@@ -124,6 +125,21 @@ EU = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO S
 
 def _reaches(codes: list[str], market: str) -> bool:
     return market in codes or "worldwide" in codes or ("EU" in codes and market in EU)
+
+
+DEALER_WORDS = {"nl": "dealer worden, wederverkoper worden", "de": "Händler werden, Fachhändler werden", "fr": "devenir revendeur, espace revendeurs", "it": "diventa rivenditore", "es": "hazte distribuidor",
+                "pl": "zostań dealerem, współpraca hurtowa", "pt": "seja revendedor", "sv": "bli återförsäljare", "da": "bliv forhandler", "cs": "staňte se prodejcem", "ro": "devino distribuitor", "tr": "bayi olmak, bayilik başvurusu"}
+
+
+def dealer_recipe(market: str) -> str:
+    """How to find makers with their own dealers: no list of them exists here."""
+    from .choose import LANGUAGE
+    lang = LANGUAGE.get(market, "en")
+    letters = sorted(r["language"] for r in rows() if r["kind"] == "template" and str(r["id"]).startswith("supplier.dealer_application."))
+    known = len(suppliers(market, kind="brand_dealer"))
+    return (f"{known or 'No'} card{'s' * (known != 1)} of a brand with its own dealers fit{'s' * (known == 1)} {market}. Find more (know-how): 1. web search `<niche> {DEALER_WORDS.get(lang, 'become a dealer, become a stockist')}`; "
+            f"2. the exhibitor list of the niche's trade fair, filtered to {market}; 3. the brand pages of three shops that already sell the niche: brands found in all three sell through dealers. "
+            f"Then `supplier.dealer_application.{lang if lang in letters else 'en'}` to ten of them. A yes needs a price list, single orders shipped from their own warehouse, and EANs")
 
 
 def suppliers(into: str | None = None, ships_from: str | None = None, kind: str | None = None, max_share: float | None = None) -> list[dict]:

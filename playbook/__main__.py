@@ -28,7 +28,8 @@ def pairs(items) -> dict:
             out[k] = float(v)
         except ValueError:
             out[k] = v
-    return out
+    from .scenario import one_name
+    return one_name(out)
 
 
 def c_init(a):
@@ -60,10 +61,16 @@ def c_check(a):
 def c_suppliers(a):
     from . import search
     found = search.suppliers(a.into, a.ships_from, a.kind, a.max_share)
-    for r in found:
-        share = "-".join(f"{x:.2f}" for x in dict.fromkeys(r["goods_share"])) if r.get("goods_share") else "ask"
-        print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | goods share {share} | use when: {r['use_when']}")
-    print(f"{len(found)} cards. Whole card: `show <id>`. A share under 0.65 only gets a supplier on the list. Whether ads can be paid is decided by `product_must` for your shop price (`unit <country> <model>`), often about half; 'ask' = no price published.")
+    priced, ask = [r for r in found if r.get("goods_share")], [r for r in found if not r.get("goods_share")]
+    for r in priced:
+        print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | goods share {'-'.join(f'{x:.2f}' for x in dict.fromkeys(r['goods_share']))} | use when: {r['use_when']}")
+    if ask:
+        print(f"\nNo price published, so {f'nobody knows whether they are under {a.max_share:g}' if a.max_share else 'ask first'}:")
+    for r in ask:
+        print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | use when: {r['use_when']}")
+    print(f"\n{len(priced)} cards with a price, {len(ask)} without. Whole card: `show <id>`. A share under 0.65 only gets a supplier on the list. Whether ads can be paid is decided by `product_must` for your shop price and click price (`unit <country> <model>`).")
+    if a.into:
+        print(search.dealer_recipe(a.into.upper()))
     return 0 if found else 1
 
 
@@ -137,13 +144,14 @@ def c_floor(a):
     """Below which price fees, delivery and ads eat the order."""
     from . import choose, scenario
     c, ov = _case(a), pairs(a.set)
+    top = 600 if a.model == "dealer_dropship" else 150          # a brand's goods sell above 150 too, and a dear click needs it
     if "model.goods_share" not in ov and "goods_share" in scenario.tables()["models"][a.model]:
-        by = {f"{g:.2f}": choose.price_floor(c.market, a.model, g, override=ov) for g in (0.3, 0.4, 0.5, 0.6, 0.7)}
+        by = {f"{g:.2f}": choose.price_floor(c.market, a.model, g, override=ov, top=top) for g in (0.3, 0.4, 0.5, 0.6, 0.7)}
     else:
-        by = {"as given": choose.price_floor(c.market, a.model, override=ov)}
-    show({"market": c.market, "model": a.model, "lowest_price_usd_by_goods_share": by, "none_means": "no price up to 150 USD works",
+        by = {"as given": choose.price_floor(c.market, a.model, override=ov, top=top)}
+    show({"market": c.market, "model": a.model, "lowest_price_usd_by_goods_share": by, "none_means": f"no price up to {top} USD works", **({"click_usd": round(c.click, 2)} if c.click else {}),
           "goods_share": "goods cost / shop price before tax", "fees": {"percent": round(c.order.platform_pct + c.order.pay_pct, 4), "fixed_usd": round(c.order.platform_fixed + c.order.pay_fixed, 2), "delivery_usd": round(c.order.delivery, 2)},
-          "weakest_input": "ad cost per order: replace it with your own through --set model.cpa_adj after 100 clicks"})
+          "weakest_input": "the click price: read it in Keyword Planner and give it as --set market.google_click_usd=<USD>" if c.click else "ad cost per order: replace it with your own through --set model.cpa_adj after 100 clicks"})
 
 
 def c_sim(a):
@@ -197,11 +205,16 @@ def c_abtest(a):
 
 
 def c_fx(a):
-    from .facts import FX_SOURCE, usd_per
-    one, two = (usd_per(x.upper()) for x in (a.code, a.to))
-    if not one or not two:
-        raise SystemExit(f"no rate for {a.code if not one else a.to} in data/fx.csv: read the central bank's page")
-    show({"amount": f"{a.amount:g} {a.code.upper()}", "is": f"{a.amount * one / two:.4g} {a.to.upper()}", "rate_of": FX_SOURCE[1].isoformat(), "source": FX_SOURCE[0], "use": "sums only: rounded to about 1%, and the official side where a black market exists"})
+    from . import facts
+    codes = [x.upper() for x in (a.code, a.to)]
+    if bad := [x for x in codes if not facts.rate(x)]:
+        raise SystemExit(f"no rate for {bad[0]} in the facts or data/fx.csv: read the central bank's page")
+    said = lambda got: f"{a.amount * got[0] / got[1]:.4g} {codes[1]}"      # noqa: E731
+    out = {"amount": f"{a.amount:g} {codes[0]}", "is": said([facts.rate(x)[0] for x in codes]), "source": list(dict.fromkeys(s for x in codes if (s := facts.rate(x)[1])))}
+    if street := [x for x in codes if facts.parallel(x)]:
+        out |= {"at_the_parallel_rate": said([(facts.parallel(x) or facts.rate(x))[0] for x in codes]), "parallel_source": [facts.parallel(x)[1] for x in street],
+                "use_which": f"`is` holds only for who gets dollars at the official rate in {', '.join(street)}. Savings, ads and goods paid by a private person: the parallel figure. It judges prices; changing money there may be illegal"}
+    show(out | {"use": "sums only, never for settling" + ("" if street else ". Official rates: where a black market exists a private person pays more")})
 
 
 def c_cash(a):
@@ -233,7 +246,10 @@ def c_legal(a):
 
 def c_choose(a):
     from . import choose
-    show(choose.choose(choose.load_intake(a.intake), a.top, not a.table))
+    try:
+        show(choose.choose(choose.load_intake(a.intake), a.top, not a.table))
+    except (KeyError, ValueError) as exc:
+        raise SystemExit(f"{a.intake}: {exc.args[0] if exc.args else exc}") from None
 
 
 def c_product(a):

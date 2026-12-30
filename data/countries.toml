@@ -72,7 +72,7 @@ channels = [
   "Google Shopping (know-how)",
 ]
 season = "2027 (dates know-how): Mother's Day May 9; Black Friday Nov 26; Nikolaus Dec 6. DHL peak surcharge Nov-Dec [F:dhl.kleinpaket.peak.de]."
-first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must` for your shop price: about half of the price before tax at 120 USD, less for cheaper goods. Open catalogues give 5 to 22% off and leave nothing for ads. EU wholesaler stock avoids import charges and can name a responsible person (know-how: ask in writing).", alternative = { model = "print_on_demand", why = "" } }
+first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must`, at your shop price and at the click price you read in Keyword Planner first. Half of the price before tax is enough from an order of 105 USD at a click of 0.42 USD, from 294 at 1.05, the home and garden price [F:gshop.bench.home.2026] (model). Open catalogues give 5 to 22% off and leave nothing for ads. EU wholesaler stock avoids import charges and can name a responsible person (know-how: ask in writing).", alternative = { model = "print_on_demand", why = "" } }
 blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
@@ -97,7 +97,7 @@ channels = [
   "Google Shopping (know-how)",
 ]
 season = "2027 (dates know-how): winter sales start about Jan 6; Mother's Day May 30; summer sales about Jun 23; Black Friday Nov 26."
-first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must` for your shop price: about half of the price before tax at 120 USD, less for cheaper goods. Open catalogues give 5 to 22% off and leave nothing for ads. China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "digital", why = "" } }
+first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must`, at your shop price and at the click price you read in Keyword Planner first. Half of the price before tax is enough from an order of 113 USD at a click of 0.42 USD, from 323 at 1.05, the home and garden price [F:gshop.bench.home.2026] (model). Open catalogues give 5 to 22% off and leave nothing for ads. China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "digital", why = "" } }
 blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
@@ -121,7 +121,7 @@ channels = [
   "Google Shopping (know-how)",
 ]
 season = "2027 (dates know-how): winter sales from about Jan 5; Mother's Day May 9; summer sales early July; Black Friday Nov 26."
-first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must` for your shop price: about half of the price before tax at 120 USD, less for cheaper goods. Open catalogues give 5 to 22% off and leave nothing for ads. China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "print_on_demand", why = "" } }
+first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must`, at your shop price and at the click price you read in Keyword Planner first. Half of the price before tax is enough from an order of 137 USD at a click of 0.42 USD, from 430 at 1.05, the home and garden price [F:gshop.bench.home.2026] (model). Open catalogues give 5 to 22% off and leave nothing for ads. China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "print_on_demand", why = "" } }
 blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
@@ -145,7 +145,7 @@ channels = [
   "Google Shopping (know-how)",
 ]
 season = "2027 (dates know-how): Reyes Jan 6 is a second gift peak; Mother's Day May 2; Black Friday Nov 26."
-first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must` for your shop price: about half of the price before tax at 120 USD, less for cheaper goods. Open catalogues give 5 to 22% off and leave nothing for ads. China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "print_on_demand", why = "" } }
+first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must`, at your shop price and at the click price you read in Keyword Planner first. Half of the price before tax is enough from an order of 125 USD at a click of 0.42 USD, from 375 at 1.05, the home and garden price [F:gshop.bench.home.2026] (model). Open catalogues give 5 to 22% off and leave nothing for ads. China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "print_on_demand", why = "" } }
 blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
@@ -168,7 +168,7 @@ channels = [
   "bol: EU company only [F:bol.seller.country], dropshipping banned [F:bol.policy.dropship]; KvK or KBO number [F:bol.kyc.kvk] and an EAN per item [F:bol.kyc.ean]; paid twice a month [F:bol.payout.cycle] with a 7-day reserve [F:bol.payout.reserve]",
 ]
 season = "2027 (dates know-how): King's Day Apr 27; Mother's Day May 9; Black Friday Nov 26; Sinterklaas Dec 5 ends the gift season before Christmas."
-first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must` for your shop price: about half of the price before tax at 120 USD, less for cheaper goods. Open catalogues give 5 to 22% off and leave nothing for ads. Highest market-wide conversion in the registry, 3.99% [F:market.cvr.nl.2025], and 94.4% of internet users buy online [F:nl.buyers.share.2025].", alternative = { model = "print_on_demand", why = "" } }
+first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must`, at your shop price and at the click price you read in Keyword Planner first. Half of the price before tax is enough from an order of 92 USD at a click of 0.42 USD, from 229 at 1.05, the home and garden price [F:gshop.bench.home.2026] (model). Open catalogues give 5 to 22% off and leave nothing for ads. Highest market-wide conversion in the registry, 3.99% [F:market.cvr.nl.2025], and 94.4% of internet users buy online [F:nl.buyers.share.2025].", alternative = { model = "print_on_demand", why = "" } }
 blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
@@ -193,7 +193,7 @@ channels = [
   "Google Shopping (know-how)",
 ]
 season = "2027 (dates know-how): Women's Day Mar 8; Mother's Day May 26; Children's Day Jun 1; Black Friday Nov 26."
-first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must` for your shop price: about half of the price before tax at 120 USD, less for cheaper goods. Open catalogues give 5 to 22% off and leave nothing for ads. Google Shopping plus an EU wholesaler avoids the parcel charges that kill China goods here.", alternative = { model = "private_label", why = "" } }
+first_test = { model = "dealer_dropship", why = "Only with a written dealer price at or under `max_goods_usd` in `product_must`, at your shop price and at the click price you read in Keyword Planner first. Half of the price before tax is enough from an order of 152 USD at a click of 0.42 USD, from 497 at 1.05, the home and garden price [F:gshop.bench.home.2026] (model). Open catalogues give 5 to 22% off and leave nothing for ads. Google Shopping plus an EU wholesaler avoids the parcel charges that kill China goods here.", alternative = { model = "private_label", why = "" } }
 blockers = [
   "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
   "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",

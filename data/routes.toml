@@ -408,13 +408,12 @@ risks = [
   "Account review can reject coaching, resale rights and copied content (know-how).",
   "Declare the income: exported services from Egypt still need registration [F:eg.vat.export_register].",
 ]
-facts = ["gumroad.payout.countries", "gumroad.direct_fee", "paddle.seller.countries", "paddle.physical", "eg.vat.export_register"]
+facts = ["gumroad.payout.countries", "gumroad.direct_fee", "gumroad.discover_fee", "paddle.seller.countries", "paddle.physical", "eg.vat.export_register"]
 unverified = [
-  "Fee per sale",
   "Payout currency and FX rate to Egypt",
   "Approval days",
 ]
-notes = "Lowest fixed cost of all export routes. Model win share for digital goods: AE 39%, US 38%, GB 39%, against 11% for China parcels to the US. | Costs: upfront: none. Yearly: no monthly fee (know-how); fee per sale is not in the registry. | FX: Not published for EGP; assumed like Payoneer."
+notes = "Lowest fixed cost of all export routes. Model win share for digital goods: AE 39%, US 38%, GB 39%, against 11% for China parcels to the US. | Costs: upfront: none. Yearly: none; Gumroad takes 10% + 0.50 USD a sale [F:gumroad.direct_fee], 30% when its own Discover brings the buyer [F:gumroad.discover_fee]. | FX: Not published for EGP; assumed like Payoneer."
 
 [[route]]
 id = "eg-amazon-us-payoneer"
@@ -798,7 +797,7 @@ notes = "Always check this route before any company abroad. | Costs: upfront: co
 [[route]]
 id = "other-local-cash"
 residence = "other"
-home_in = ["JO", "KW", "QA", "BH", "OM", "MA", "IN", "PK", "ID", "PH", "NG", "ZA", "MX", "BR", "VN", "TH", "MY", "CO", "CL", "KE", "IQ", "DZ", "TN", "LY", "BD"]
+home_in = ["JO", "KW", "QA", "BH", "OM", "MA", "IN", "PK", "ID", "PH", "NG", "ZA", "MX", "BR", "VN", "TH", "MY", "CO", "CL", "KE", "IQ", "DZ", "TN", "LY", "BD", "RO", "GR", "HU", "BG", "PE", "AR", "LK", "GH"]     # every simulated cash market without its own route
 title = "Sell at home: local wholesaler, local courier, cash or local payment"
 sells_to = ["home country"]
 opens = [
@@ -826,7 +825,7 @@ unverified = [
   "Wholesale price level",
   "Setup days",
 ]
-notes = "The first route to compare for anyone who lives where Stripe and Shopify Payments do not reach. | Costs: local registration not included. | FX: sells and buys in the home currency."
+notes = "The first route to compare where buyers pay at the door, and wherever Stripe and Shopify Payments do not reach. | Costs: local registration not included. | FX: sells and buys in the home currency."
 
 [[route]]
 id = "other-us-llc"
@@ -880,9 +879,10 @@ closed_to = [
 ]
 risks = [
   "GATE: the platform asks no registration, the country may. The UAE wants an e-commerce licence [F:ae.ecom.licence.required], Saudi Arabia a register entry or freelance document [F:sa.store.commercial_register], Kuwait a registration [F:kw.digital_commerce.registration], Bahrain a commercial registration [F:bh.ecom.registration], Oman a licence [F:om.ecom.licence]. Before the first ad get in writing from the platform who the seller of record is.",
+  "UAE VAT: a seller without a UAE base has no threshold and registers from the first supply [F:ae.vat.nonresident], unless the platform is the seller of record.",
   "Same as eg-gulf-cod-zambeel: platform risk, confirmation penalty [F:zambeel.low-confirmation.charge], and local registration law still exists.",
 ]
-facts = ["ae.ecom.licence.required", "sa.store.commercial_register", "kw.digital_commerce.registration", "bh.ecom.registration", "om.ecom.licence", "zambeel.seller.anywhere", "payoneer.withdraw.fx", "zambeel.low-confirmation.charge"]
+facts = ["ae.ecom.licence.required", "sa.store.commercial_register", "kw.digital_commerce.registration", "bh.ecom.registration", "om.ecom.licence", "ae.vat.nonresident", "zambeel.seller.anywhere", "payoneer.withdraw.fx", "zambeel.low-confirmation.charge"]
 unverified = [
   "Payout methods by country",
   "Setup days",
@@ -896,7 +896,7 @@ title = "Any residence: digital goods through a merchant of record"
 sells_to = ["worldwide"]
 opens = [
   "Paddle: anywhere except its unsupported list [F:paddle.seller.countries]",
-  "Gumroad: long payout country list [F:gumroad.payout.countries]",
+  "Gumroad: long payout country list [F:gumroad.payout.countries], 10% + 0.50 USD a sale [F:gumroad.direct_fee]",
 ]
 needs = [
   "Digital product with owned rights",
@@ -912,9 +912,8 @@ closed_to = [
 risks = [
   "Income is taxable where the seller lives (know-how).",
 ]
-facts = ["paddle.seller.countries", "gumroad.payout.countries", "paddle.physical"]
+facts = ["paddle.seller.countries", "gumroad.payout.countries", "gumroad.direct_fee", "paddle.physical"]
 unverified = [
-  "Fee per sale",
   "Approval days",
 ]
-notes = "First choice when no processor serves the country and the product can be digital. | Costs: upfront: none. Yearly: fee per sale only (know-how). | FX: Assumed; not published."
+notes = "First choice when no processor serves the country and the product can be digital. | Costs: upfront: none. Yearly: fee per sale only. | FX: Assumed; not published."

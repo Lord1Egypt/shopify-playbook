@@ -1,5 +1,6 @@
 # Which simulated business models each route can really run, and on which platforms (ids from data/platforms.toml).
 # evidence: "simulated" = results/feasibility.csv applies; "unit" = only unit economics apply (traffic is not bought).
+# without_ads: models that this route can also sell with no ad money, by listing them where buyers already look. The first platform sets the fees.
 # Used by: python3 -m playbook choose
 
 [[path]]
@@ -23,6 +24,7 @@ evidence = "simulated"
 [[path]]
 route = "eg-local-marketplaces"
 models = ["marketplace_local", "marketplace_stock"]
+without_ads = ["marketplace_local"]
 platforms = ["noon", "amazon_eg", "jumia"]
 evidence = "simulated"
 
@@ -35,6 +37,7 @@ evidence = "unit"
 [[path]]
 route = "eg-digital-mor"
 models = ["digital"]
+without_ads = ["digital"]
 platforms = ["gumroad"]
 evidence = "simulated"
 
@@ -77,12 +80,14 @@ evidence = "simulated"
 [[path]]
 route = "tr-sole-trader-iyzico-marketplaces"
 models = ["marketplace_local", "cod_stock", "dealer_dropship", "local_dropship", "marketplace_stock", "private_label"]
+without_ads = ["marketplace_local"]
 platforms = ["trendyol", "hepsiburada", "n11", "amazon_tr", "shopify", "ikas"]
 evidence = "simulated"
 
 [[path]]
 route = "tr-amazon-individual"
 models = ["marketplace_local", "marketplace_stock"]
+without_ads = ["marketplace_local"]
 platforms = ["amazon_tr"]
 evidence = "simulated"
 
@@ -101,6 +106,7 @@ evidence = "simulated"
 [[path]]
 route = "sa-national-commercial-register"
 models = ["cod_stock", "marketplace_local", "private_label", "marketplace_stock", "china_dropship"]
+without_ads = ["marketplace_local"]
 platforms = ["salla", "zid", "noon", "amazon_sa"]
 evidence = "simulated"
 
@@ -119,6 +125,7 @@ evidence = "simulated"
 [[path]]
 route = "ae-trade-licence-shopify-payments"
 models = ["china_dropship", "cod_stock", "marketplace_local", "private_label", "marketplace_stock"]
+without_ads = ["marketplace_local"]
 platforms = ["shopify", "noon", "amazon_ae"]
 evidence = "simulated"
 
@@ -149,5 +156,6 @@ evidence = "simulated"
 [[path]]
 route = "other-digital-mor"
 models = ["digital"]
+without_ads = ["digital"]
 platforms = ["gumroad"]
 evidence = "simulated"

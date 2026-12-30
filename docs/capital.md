@@ -1,7 +1,7 @@
 # Capital plans: 0 to 100M USD
 
 For the model planning an owner's money. Pick the row, then run `choose` with the owner's intake: it overrides this page.
-Capital = money put into the business; a third of it must be losable without harm, or the owner sets `total_loss_limit_usd`. All amounts USD. Simulated figures come from `results/feasibility.csv`, `portfolio.csv`, `organic.csv`: first year, new store,
+Capital = money put into the business (`capital_usd`). `total_loss_limit_usd` = the most of it the owner accepts to lose for good, always asked, at most the same sum. The search for a product stops at 35% of the capital even when all of it may be lost. All amounts USD. Simulated figures come from `results/feasibility.csv`, `portfolio.csv`, `organic.csv`: first year, new store,
 benchmark ad prices, owner's time not counted. They are a model, not a track record. Allocation shares and gates are (know-how).
 
 ## What the simulation says about size
@@ -24,12 +24,12 @@ So capital buys (1) enough tests, (2) stock and cash for a winner, (3) above 25,
 ## Plans
 | Capital | First move | Split of the money | Stop | Move up when |
 |---|---|---|---|---|
-| 0 | plan 0 below: paid-in-advance work first, Etsy and own files from the first 60 earned | nothing | 60 posts with under 3 orders, or 600 listing visits with under 2: new offer | 20 paid orders from strangers |
-| 100 | same, plus samples. No ads: one clean ad test costs 3 x break-even plus set-up, so 100 cannot give an answer | 60 samples, 20 listings, 20 kept | money gone or 90 days | 20 orders, contribution over 0 |
-| 300 to 500 | Egypt: `cod_dropship` with a supplier network, 3 to 6 product tests at 3 x break-even. Elsewhere: Etsy or organic; paid test only with break-even over 25 | ads up to the stop and no more, about 25%; 10% samples; the rest kept for the winner's goods | 35% of capital lost, bills included | one product at `scale` in `adtest` |
+| 0 | plan 0 below: paid-in-advance work first, own files at once, Etsy from the first 120 earned | nothing | 60 posts with under 3 orders, or 600 listing visits with under 2: new offer | 20 paid orders from strangers |
+| 100 | same, plus samples. No ads: one clean ad test costs 3 x break-even plus set-up, so 100 cannot give an answer. Etsy opens at 120 | 60 samples, 40 kept | money gone or 90 days | 20 orders, contribution over 0 |
+| 300 to 500 | Egypt: from 400 `cod_dropship` with a supplier network, 1 to 3 product tests at 3 x break-even and a month of store plan; 3 or 4 with a free landing page (`"model.fixed_month" = 0`). Elsewhere: Etsy or organic; paid test only with break-even over 25 | ads up to the stop and no more, about 25%; 10% samples; the rest kept for the winner's goods | 35% of capital lost, bills included | one product at `scale` in `adtest` |
 | 1,000 | one market, one model, one store; as many products as `choose` prints under `products_affordable_now` | 45% ads, 15% store and samples, 40% kept for the winner's cash gap | the stop triggers at 350 lost; bills under way can take it to about 540; or 10 products failed | 30 delivered orders at CPA under 80% of break-even |
 | 5,000 | same store, 8 to 10 products in 90 days, then all money behind one winner; second payment processor from the start | 30% tests, 10% set-up, 60% kept for scaling and holds | 1,750 lost | 3 months positive after all costs |
-| 10,000 to 25,000 | winner known: small local lot (`landed` finds the switch quantity), 3PL, second ad channel. No winner: treat as 5,000 | 35% stock, 25% ads, 10% people, 30% cash | stock over 90 days of sales, 30% of capital lost | repeat orders or a second winner |
+| 10,000 to 25,000 | winner known: small local lot (`landed` finds the switch quantity), 3PL, second ad channel. No winner: treat as 5,000; `choose` puts 6,250 into the one untested store and keeps the rest back | 35% stock, 25% ads, 10% people, 30% cash | stock over 90 days of sales, 30% of capital lost | repeat orders or a second winner |
 | 50,000 to 100,000 | 3 to 5 bets that fail for different reasons: a dealer store with a signed dealer price, own brand in one country, marketplace listing, Etsy or digital line. 5,000 to 10,000 each without stock; own brand only after a bet proved the item, since 10,000 is too little for a first lot plus tests; then fund only the best one | 40% bets, 40% held for the winner, 20% never touched | each bet has its own cap; kill at month 4 without proof | 1 bet pays its operator a wage |
 | 250,000 to 1M | build one proven bet and buy one small profitable store; hire an operator before a second store | 30% build, 40% buy, 30% cash and stock lines | purchase: see gates below | profit covers a manager |
 | 1M to 10M put in, 2 to 5M losable | release 1M: `choose` for the first bets, one purchase only at or under `buy` with paid staff in it. Second release after 6 months, on audited profit | purchases together never over the loss limit; the rest in treasury bills | half of the loss limit reached: nothing new | one store pays its team for 6 months |
@@ -42,16 +42,16 @@ Baseline for every row: the after-tax yield of a treasury bill in the owner's cu
 ## Plan 0: no capital, a skill and hours
 A store needs money before it earns any; a skill does not. Order: (1) paid custom work, (2) the same work as files, (3) a shop.
 1. Week 1: one narrow offer (drawing from a photo, menu design, invitation, planner), three samples, one price. Texts: `templates/service/`. Half in advance, one revision, final file after the balance. No unsolicited messages: own profile, groups that allow offers, people who ask.
-2. Platforms that bring buyers, and what they keep: Khamsat 20% [F:khamsat.commission], money held 14 working days [F:khamsat.hold.days], bank withdrawal from 250 USD [F:khamsat.withdraw.bank.min] or PayPal from 25 [F:khamsat.withdraw.paypal.min]. Fiverr pays out 80% [F:fiverr.share] after 14 days [F:fiverr.hold.days]. Upwork 0 to 15% [F:upwork.fee.range], 0.99 USD to an Egyptian bank [F:upwork.withdraw.local-bank.eg].
-3. Turn every third order into a file that sells without you: Gumroad (nothing monthly, 10% + 0.50 [F:gumroad.direct_fee]), Amazon KDP books and planners (50 or 60% of the paperback price less printing [F:amazon.kdp.royalty.paperback], paid to Egyptian banks in EGP [F:amazon.kdp.payout.eg]). Redbubble keeps half of a new seller's earnings [F:redbubble.fee.standard]: use it as a window, not an income.
-4. Etsy when 60 USD is earned: 30 listings 6 USD [F:etsy.listing.fee], the unpublished set-up fee [F:etsy.setup.fee], Payoneer 29.95 a year when income is low [F:payoneer.annual.fee]. `python3 -m playbook etsy 9 0 --home EG` shows what one sale leaves.
-5. Stop and change the offer: 60 posts or 30 honest replies to requests with under 3 paid orders. Raise the price 20% after every 5 orders until one in three says no.
-6. Tax: income is taxable from the first sale; exports from Egypt need a registration question to an accountant before the first foreign sale [F:eg.vat.export_register].
+2. Tax, before the first foreign sale (an Upwork or Fiverr client abroad counts): income is taxable from the first sale, and exports from Egypt register from day one [F:eg.vat.export_register]. Ask an accountant now, `legal EG`.
+3. Platforms that bring buyers, and what they keep: Khamsat 20% [F:khamsat.commission], money held 14 working days [F:khamsat.hold.days], bank withdrawal from 250 USD [F:khamsat.withdraw.bank.min] or PayPal from 25 [F:khamsat.withdraw.paypal.min]. Fiverr pays out 80% [F:fiverr.share] after 14 days [F:fiverr.hold.days]. Upwork 0 to 15% [F:upwork.fee.range], 0.99 USD to an Egyptian bank [F:upwork.withdraw.local-bank.eg].
+4. Turn every third order into a file that sells without you: Gumroad (nothing monthly, 10% + 0.50 [F:gumroad.direct_fee]), Amazon KDP books and planners (50 or 60% of the paperback price less printing [F:amazon.kdp.royalty.paperback], paid to Egyptian banks in EGP [F:amazon.kdp.payout.eg]). Redbubble keeps half of a new seller's earnings [F:redbubble.fee.standard]: use it as a window, not an income.
+5. Etsy when 120 USD is earned: 30 listings 6 USD [F:etsy.listing.fee], the unpublished set-up fee [F:etsy.setup.fee], Payoneer 29.95 a year when income is low [F:payoneer.annual.fee], which may take a quarter of the money at most (`choose` opens it at the same sum). `python3 -m playbook etsy 9 0 --home EG` shows what one sale leaves.
+6. Stop and change the offer: 60 posts or 30 honest replies to requests with under 3 paid orders. Raise the price 20% after every 5 orders until one in three says no.
 
 ## With and without ad money
 | | With | Without |
 |---|---|---|
-| 0 to 500 | Egypt or India COD tests, from 300 | Etsy, organic video, marketplaces, chat orders |
+| 0 to 500 | COD tests: Egypt from 400, India from 500 | Etsy, organic video, marketplaces, chat orders |
 | Speed of an answer | 3 to 14 days per product | 60 to 180 days |
 | Simulated first six months, one post a day, US dropship | - | median 4 orders, best tenth 19 or more; 13% get none, 98% end below zero with a 95 a month store. View counts are sourced, view-to-order is a guess |
 | What it buys | the right to stop early | an audience you keep |
