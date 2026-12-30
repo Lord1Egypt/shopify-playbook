@@ -1,0 +1,1546 @@
+# Facts behind the "before the first order" legal list: PL, KW, QA, IN, MX. Older facts for these markets sit in law_mena_tr.toml, countries_a.toml, countries_b.toml and law_west.toml.
+
+[[fact]]
+id = "pl.site.identity"
+market = "PL"
+claim = "Poland: before a distance contract the trader gives its identifying data, first of all the business name"
+value = "required"
+unit = "text"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "swoich danych identyfikujących, w szczególności o firmie"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Consumer Rights Act art. 12(1)(2), consolidated text Journal of Laws 2026 item 1244"
+
+[[fact]]
+id = "pl.price.total"
+market = "PL"
+claim = "Poland: before the contract the buyer is told the total price with taxes"
+value = "required"
+unit = "text"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "łącznej cenie lub wynagrodzeniu za świadczenie wraz z podatkami"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 12(1)(5)"
+
+[[fact]]
+id = "pl.order_button.wording"
+market = "PL"
+claim = "Poland: the order button carries this label or an equally clear one"
+value = "zamówienie z obowiązkiem zapłaty"
+unit = "text"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "zamówienie z obowiązkiem zapłaty"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 17(3)"
+
+[[fact]]
+id = "pl.order_button.no_contract"
+market = "PL"
+claim = "Poland: with a wrong order button no contract is formed"
+value = "no contract"
+unit = "text"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "umowa nie zostaje zawarta."
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 17(4)"
+
+[[fact]]
+id = "pl.withdrawal.days"
+market = "PL"
+claim = "Poland: withdrawal period for distance contracts"
+value = 14
+unit = "days"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "może w terminie 14 dni odstąpić od niej bez podawania przyczyny"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 27(1)"
+
+[[fact]]
+id = "pl.withdrawal.max_if_not_told"
+market = "PL"
+claim = "Poland: if the buyer was not told of the right, it lasts this much longer"
+value = 12
+unit = "months"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "wygasa po upływie 12 miesięcy od dnia upływu terminu"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 29(1); counted from the end of the normal period"
+
+[[fact]]
+id = "pl.refund.days"
+market = "PL"
+claim = "Poland: refund all payments within this time after the withdrawal statement"
+value = 14
+unit = "days"
+source_url = "https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf"
+source_type = "government"
+quote = "w terminie 14 dni od dnia otrzymania oświadczenia konsumenta o odstąpieniu od umowy"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 32(1)"
+
+[[fact]]
+id = "pl.withdrawal_button.national_law"
+market = "PL"
+claim = "Poland: the national act for the EU withdrawal button was not yet passed in mid-July 2026"
+value = "not passed"
+unit = "text"
+source_url = "https://www.shoper.pl/learn/artykul/przycisk-odstap-od-umowy-tutaj-w-sklepie-internetowym-zmiany-w-ustawie-o-prawach-konsumenta-w-2026-roku"
+source_type = "secondary"
+quote = "W Polsce ustawa wdrażająca nie została jeszcze uchwalona"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-14"
+notes = "The amending act of 4 September 2026 (item 1353) does not hold the button either. Status in December 2026 not confirmed"
+
+[[fact]]
+id = "pl.withdrawal_button.label"
+market = "PL"
+claim = "Poland: button label used in the draft and the EU rule"
+value = "Odstąp od umowy tutaj"
+unit = "text"
+source_url = "https://www.shoper.pl/learn/artykul/przycisk-odstap-od-umowy-tutaj-w-sklepie-internetowym-zmiany-w-ustawie-o-prawach-konsumenta-w-2026-roku"
+source_type = "secondary"
+quote = "Odstąp od umowy tutaj"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "second step: Potwierdź odstąpienie od umowy"
+
+[[fact]]
+id = "pl.consumer_law.next_change"
+market = "PL"
+claim = "Poland: new banned practices and new information duties in the consumer acts start on this date"
+value = "2027-09-27"
+unit = "date"
+source_url = "https://api.sejm.gov.pl/eli/acts/DU/2026/1353/text/T/D20261353L.pdf"
+source_type = "government"
+quote = "Ustawa wchodzi w życie z dniem 27 września 2027 r."
+accessed = 2026-12-30
+confidence = "high"
+notes = "act of 4 September 2026 amending the unfair practices act and the consumer rights act"
+
+[[fact]]
+id = "pl.unregistered.limit"
+market = "PL"
+claim = "Poland: a person may sell without registering a business while quarterly revenue stays under this share of the minimum wage"
+value = 225
+unit = "percent of monthly minimum wage per quarter"
+source_url = "https://podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana"
+source_type = "government"
+quote = "nie przekroczy 225% kwoty minimalnego wynagrodzenia za pracę"
+accessed = 2026-12-30
+confidence = "high"
+notes = "the page gives 10,813.50 PLN a quarter for 2026; the 2027 amount follows the 2027 minimum wage"
+
+[[fact]]
+id = "pl.unregistered.register_days"
+market = "PL"
+claim = "Poland: days to register the business after passing the unregistered-activity limit"
+value = 7
+unit = "days"
+source_url = "https://podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana"
+source_type = "government"
+quote = "w terminie 7 dni od dnia, w którym nastąpiło przekroczenie tego limitu."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "pl.packaging.bdo.who"
+market = "PL"
+claim = "Poland: a shop that packs its own orders can fall under the BDO packaging and waste register"
+value = "can apply"
+unit = "text"
+source_url = "https://www.shoper.pl/learn/artykul/bdo-w-sklepie-internetowym-kto-musi-sie-zarejestrowac-i-jakie-ma-obowiazki"
+source_type = "secondary"
+quote = "Sklep internetowy może podlegać obowiązkom BDO, gdy sam pakuje zamówienia do wysyłki"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "importers of packed goods too; the page gives a register fee of 200 PLN for a micro business and 800 PLN for others"
+
+[[fact]]
+id = "pl.packaging.bdo.before_start"
+market = "PL"
+claim = "Poland: file the BDO application before starting the activity that needs it"
+value = "before start"
+unit = "text"
+source_url = "https://www.shoper.pl/learn/artykul/bdo-w-sklepie-internetowym-kto-musi-sie-zarejestrowac-i-jakie-ma-obowiazki"
+source_type = "secondary"
+quote = "Wniosek o wpis należy złożyć przed rozpoczęciem działalności, która wymaga rejestracji."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+
+[[fact]]
+id = "pl.packaging.bdo.no_small_exempt"
+market = "PL"
+claim = "Poland: placing under 1 tonne of packaging does not free a shop from BDO registration"
+value = "no exemption"
+unit = "text"
+source_url = "https://www.shoper.pl/learn/artykul/bdo-w-sklepie-internetowym-kto-musi-sie-zarejestrowac-i-jakie-ma-obowiazki"
+source_type = "secondary"
+quote = "Próg 1 Mg wprowadzonych opakowań nie zwalnia z obowiązku rejestracji w systemie BDO."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "the 1 tonne limit can only lift the product fee"
+
+[[fact]]
+id = "pl.packaging.bdo.offence"
+market = "PL"
+claim = "Poland: running an activity without the required register entry is a fined offence"
+value = "offence"
+unit = "text"
+source_url = "https://arslege.pl/ustawa-o-odpadach/k1010/s7594/"
+source_type = "secondary"
+quote = "prowadzenie działalności w zakresie, o którym mowa w art. 50 ust. 1, bez wymaganego wpisu do rejestru;"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Waste Act art. 194(1)(5)"
+
+[[fact]]
+id = "pl.packaging.bdo.fine.max"
+market = "PL"
+claim = "Poland: maximum fine for trading without the BDO entry"
+value = 1000000
+unit = "PLN"
+source_url = "https://arslege.pl/ustawa-o-odpadach/k1010/s7594/"
+source_type = "secondary"
+quote = "wynosi nie mniej niż 1000 zł i nie może przekroczyć 1 000 000 zł."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "1 000 000 zł in the quote, written with spaces"
+notes = "Waste Act art. 194(3); other sites give a 5,000 PLN minimum, not checked on the official text"
+
+[[fact]]
+id = "pl.discount.lowest_30_days"
+market = "PL"
+claim = "Poland: every discount shows the lowest price of the 30 days before it"
+value = "required"
+unit = "text"
+source_url = "https://uokik.gov.pl/en/is-the-discount-obvious-to-everyone-not-necessarily-lowest-price-in-the-30-days-before-the-discount-penalties-for-zalando-and-temu"
+source_type = "government"
+quote = "The lowest price in the 30 days before the discount is a mandatory element of information about the reduction"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-14"
+
+[[fact]]
+id = "pl.discount.scope"
+market = "PL"
+claim = "Poland: the 30-day price duty covers shops, online sales and adverts"
+value = "shop, online, adverts"
+unit = "text"
+source_url = "https://prawakonsumenta.uokik.gov.pl/prawo-do-informacji/informacje-o-obnizkach-cen/"
+source_type = "government"
+quote = "stacjonarnej, internetowej oraz reklamy"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "pl.discount.fine.zalando"
+market = "PL"
+claim = "Poland: fine on Zalando over discount prices, January 2026"
+value = 30945000
+unit = "PLN"
+source_url = "https://uokik.gov.pl/en/is-the-discount-obvious-to-everyone-not-necessarily-lowest-price-in-the-30-days-before-the-discount-penalties-for-zalando-and-temu"
+source_type = "government"
+quote = "the President of UOKiK imposed a fine of nearly PLN 31 million (PLN 30,945,000) on Zalando SE"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-14"
+
+[[fact]]
+id = "pl.discount.fine.temu"
+market = "PL"
+claim = "Poland: fine on Temu over discount prices, January 2026"
+value = 5910900
+unit = "PLN"
+source_url = "https://uokik.gov.pl/en/is-the-discount-obvious-to-everyone-not-necessarily-lowest-price-in-the-30-days-before-the-discount-penalties-for-zalando-and-temu"
+source_type = "government"
+quote = "The President of UOKiK imposed a fine of nearly PLN 6 million (PLN 5,910,900) on Whaleco Technology Limited"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-14"
+notes = "a seller from outside Poland was reached"
+
+[[fact]]
+id = "pl.discount.fine.first"
+market = "PL"
+claim = "Poland: Trade Inspection fine for wrong price information, first time, up to"
+value = 20000
+unit = "PLN"
+source_url = "https://www.shoper.pl/learn/artykul/kontrola-sklepu-internetowego-przez-inspekcje-handlowa-jak-sie-przygotowac-i-uniknac-kar"
+source_type = "secondary"
+quote = "może nałożyć karę do 20 000 zł za błędne informowanie o cenach"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-14"
+
+[[fact]]
+id = "pl.discount.fine.repeat"
+market = "PL"
+claim = "Poland: Trade Inspection fine for wrong price information on repeat, up to"
+value = 40000
+unit = "PLN"
+source_url = "https://www.shoper.pl/learn/artykul/kontrola-sklepu-internetowego-przez-inspekcje-handlowa-jak-sie-przygotowac-i-uniknac-kar"
+source_type = "secondary"
+quote = "wysokość kary może zostać podwyższona do 40 000 zł"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-14"
+
+[[fact]]
+id = "pl.collective_interests.fine"
+market = "PL"
+claim = "Poland: fine for practices against the collective interests of consumers, share of yearly turnover, up to"
+value = 10
+unit = "percent"
+source_url = "https://www.shoper.pl/learn/artykul/kontrola-sklepu-internetowego-przez-inspekcje-handlowa-jak-sie-przygotowac-i-uniknac-kar"
+source_type = "secondary"
+quote = "kara może wynosić do 10% obrotu przedsiębiorstwa osiągniętego w roku obrotowym"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-14"
+
+[[fact]]
+id = "kw.digital_commerce.start_press"
+market = "KW"
+claim = "Kuwait: the state news report gives another start date for the digital commerce law, six months after publication"
+value = "6 months after publication"
+unit = "text"
+source_url = "https://www.alraimedia.com/ampArticle/1757545"
+source_type = "secondary"
+quote = "بعد مضي ستة أشهر من نشره في الجريدة الرسمية"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "law firms reading the text say one month after the regulations are published; published 2026-03-01 per HFW. Plan as if it applies"
+
+[[fact]]
+id = "kw.digital_commerce.site_details"
+market = "KW"
+claim = "Kuwait: the store shows name or trade name, registration number and contact data prominently"
+value = "required"
+unit = "text"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "Article 10 requires providers to display prominently on their platforms"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "kw.digital_commerce.terms"
+market = "KW"
+claim = "Kuwait: clear contract terms on goods, final price, payment, delivery, offers and returns"
+value = "required"
+unit = "text"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "Article 11 mandates clear and accessible contract terms covering"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "kw.digital_commerce.arabic_invoice"
+market = "KW"
+claim = "Kuwait: electronic invoice in Arabic for each sale, other languages may be added"
+value = "required"
+unit = "text"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "Article 12 requires providers to issue an electronic invoice in Arabic (with the option to include additional languages)."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "kw.digital_commerce.ads"
+market = "KW"
+claim = "Kuwait: every advert names the provider and the price"
+value = "required"
+unit = "text"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "Article 18 mandates that all advertisements include the provider’s name and product/service price."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "so no 'price in DM'"
+
+[[fact]]
+id = "kw.digital_commerce.influencer_records"
+market = "KW"
+claim = "Kuwait: keep all influencer agreements and records at least this long"
+value = 5
+unit = "years"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "retain all records, data, and agreements relating to influencers for a minimum of five years."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "five in the quote"
+
+[[fact]]
+id = "kw.digital_commerce.refund_method"
+market = "KW"
+claim = "Kuwait: refund by the same payment method at no extra cost, unless another way is agreed"
+value = "same method"
+unit = "text"
+source_url = "https://www.alraimedia.com/ampArticle/1757545"
+source_type = "secondary"
+quote = "مع استرداد قيمته بذات طريقة السداد أو طريقة أخرى يتم الاتفاق عليها دون أي تكلفة إضافية"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "kw.digital_commerce.payment_provider"
+market = "KW"
+claim = "Kuwait: online payment only through providers licensed by the Central Bank of Kuwait"
+value = "licensed provider only"
+unit = "text"
+source_url = "https://www.alraimedia.com/ampArticle/1757545"
+source_type = "secondary"
+quote = "مزودي خدمات الدفع الإلكتروني المرخص لهم من بنك الكويت المركزي"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "kw.digital_commerce.closure"
+market = "KW"
+claim = "Kuwait: the offending store can be closed"
+value = "closure possible"
+unit = "text"
+source_url = "https://www.alraimedia.com/ampArticle/1757545"
+source_type = "secondary"
+quote = "إغلاق المتجر المخالف عند توافر العلم بالمخالفة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "owner must have known of the offence"
+
+[[fact]]
+id = "kw.digital_commerce.block_days"
+market = "KW"
+claim = "Kuwait: the violations committee can block a store for up to"
+value = 30
+unit = "days"
+source_url = "https://alitqanlg.com/decree-law-no-10-of-2026-digital-commerce/"
+source_type = "secondary"
+quote = "for a period not exceeding (30) days."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "art. 34; an advert not fixed within 24 hours of notice can also lead to blocking (art. 20)"
+
+[[fact]]
+id = "kw.consumer.arabic_invoice"
+market = "KW"
+claim = "Kuwait consumer law 39/2014, already in force: the invoice is written in Arabic"
+value = "required"
+unit = "text"
+source_url = "https://www.tamimi.com/law-update/july-august-3/articles/kuwait-introduces-a-consumer-protection-law/"
+source_type = "secondary"
+quote = "written in Arabic"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "art. 16"
+
+[[fact]]
+id = "kw.consumer.arabic_product_data"
+market = "KW"
+claim = "Kuwait consumer law 39/2014: product details appear in Arabic"
+value = "required"
+unit = "text"
+source_url = "https://www.tamimi.com/law-update/july-august-3/articles/kuwait-introduces-a-consumer-protection-law/"
+source_type = "secondary"
+quote = "in Arabic, in a clear and legible manner."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "kw.consumer.defect_days"
+market = "KW"
+claim = "Kuwait consumer law 39/2014: days to return or replace a defective product"
+value = 14
+unit = "days"
+source_url = "https://www.tamimi.com/law-update/july-august-3/articles/kuwait-introduces-a-consumer-protection-law/"
+source_type = "secondary"
+quote = "replace or return a defected product within 14 days of purchase"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "art. 10; vendor and supplier are jointly liable"
+
+[[fact]]
+id = "kw.freelance.suspended"
+market = "KW"
+claim = "Kuwait: no new freelance business licences since August 2026"
+value = "suspended"
+unit = "text"
+source_url = "https://www.agbi.com/analysis/law/2026/08/kuwait-halts-new-freelance-licences-and-criminalises-misuse/"
+source_type = "secondary"
+quote = "Kuwait has suspended the issuing of new freelance business licences."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08"
+notes = "existing permits are not touched; the cheap home route is closed to a new owner until it reopens"
+
+[[fact]]
+id = "kw.nominee.fine.max"
+market = "KW"
+claim = "Kuwait: maximum fine for trading behind a nominee owner or a borrowed licence"
+value = 100000
+unit = "KWD"
+source_url = "https://www.agbi.com/analysis/law/2026/08/kuwait-halts-new-freelance-licences-and-criminalises-misuse/"
+source_type = "secondary"
+quote = "with offenders facing prison terms of up to three years and fines of as much as KD100,000 ($325,000)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08"
+
+[[fact]]
+id = "qa.ecom.licence.required"
+market = "QA"
+claim = "Qatar: selling through a website without premises needs an e-commerce licence (Ministerial Decision 25 of 2026)"
+value = "required"
+unit = "text"
+source_url = "https://www.legal500.com/intelligence/qatar/corporate-commercial-law/qatar-issues-decision-no-25-of-2026-regulating-e-commerce-activities-without-a-physical-presence-in-the-country"
+source_type = "secondary"
+quote = "no commercial activity may be conducted through electronic websites without obtaining an e-commerce license"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-02"
+
+[[fact]]
+id = "qa.ecom.licence.start"
+market = "QA"
+claim = "Qatar: the e-commerce licence rule applies since"
+value = "2026-03-16"
+unit = "date"
+source_url = "https://crowell.com/en/insights/client-alerts/qatar-introduces-licensing-framework-for-e-commerce-activities-without-a-physical-premises"
+source_type = "secondary"
+quote = "entered into force on 16 March 2026."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "qa.ecom.licence.fee"
+market = "QA"
+claim = "Qatar: fee to issue the e-commerce licence"
+value = 500
+unit = "QAR"
+source_url = "https://thepeninsulaqatar.com/article/17/09/2026/moci-launches-qr500-e-commerce-licence-for-194-business-activities"
+source_type = "secondary"
+quote = "apply electronically through the Single Window platform for a licence issuance fee of QR500."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-17"
+notes = "only for the listed activities, 194 in September 2026: check that yours is on the list"
+
+[[fact]]
+id = "qa.ecom.licence.international"
+market = "QA"
+claim = "Qatar: the licence is announced for foreign founders too"
+value = "Qatari and international"
+unit = "text"
+source_url = "https://thepeninsulaqatar.com/article/17/09/2026/moci-launches-qr500-e-commerce-licence-for-194-business-activities"
+source_type = "secondary"
+quote = "both Qatari and international entrepreneurs"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-17"
+
+[[fact]]
+id = "qa.commercial_register.required"
+market = "QA"
+claim = "Qatar: every business, online sellers included, applies for commercial registration"
+value = "required"
+unit = "text"
+source_url = "https://ecommerce.gov.qa/?p=466"
+source_type = "government"
+quote = "must apply for commercial registration."
+accessed = 2026-12-30
+confidence = "high"
+notes = "home-based businesses too"
+
+[[fact]]
+id = "qa.ecom.site.numbers"
+market = "QA"
+claim = "Qatar: the site shows the commercial registration and e-commerce licence numbers"
+value = "required"
+unit = "text"
+source_url = "https://crowell.com/en/insights/client-alerts/qatar-introduces-licensing-framework-for-e-commerce-activities-without-a-physical-premises"
+source_type = "secondary"
+quote = "Commercial registration and e-commerce licence numbers;"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "qa.ecom.site.contact"
+market = "QA"
+claim = "Qatar: the site shows contact and customer service details and describes the goods"
+value = "required"
+unit = "text"
+source_url = "https://crowell.com/en/insights/client-alerts/qatar-introduces-licensing-framework-for-e-commerce-activities-without-a-physical-premises"
+source_type = "secondary"
+quote = "Contact and customer service details and description of goods or services;"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "qa.ecom.site.returns"
+market = "QA"
+claim = "Qatar: the site shows exchange and return policy, complaint handling and consumer protection information"
+value = "required"
+unit = "text"
+source_url = "https://crowell.com/en/insights/client-alerts/qatar-introduces-licensing-framework-for-e-commerce-activities-without-a-physical-premises"
+source_type = "secondary"
+quote = "Exchange and return policies and procedures, complaint handling, and consumer protection information."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "qa.ecom.licensed_platform_only"
+market = "QA"
+claim = "Qatar: the licence holder sells only through the licensed platform"
+value = "licensed platform only"
+unit = "text"
+source_url = "https://crowell.com/en/insights/client-alerts/qatar-introduces-licensing-framework-for-e-commerce-activities-without-a-physical-premises"
+source_type = "secondary"
+quote = "Conduct commercial activities only through the licensed platform;"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "a second site or an app needs checking before use"
+
+[[fact]]
+id = "qa.ecom.law.identity"
+market = "QA"
+claim = "Qatar e-commerce law 16/2010: the provider makes its name, address and commercial register details available"
+value = "required"
+unit = "text"
+source_url = "https://www.wipo.int/wipolex/en/text/236945"
+source_type = "government"
+quote = "the details of the commercial register or any other equivalent means to identify the service provider"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 51, text on WIPO Lex"
+
+[[fact]]
+id = "qa.ecom.law.price"
+market = "QA"
+claim = "Qatar e-commerce law: before the order the buyer sees prices and whether tax and delivery are included"
+value = "required"
+unit = "text"
+source_url = "https://www.wipo.int/wipolex/en/text/236945"
+source_type = "government"
+quote = "the prices of services and goods, and whether they are inclusive of tax and delivery costs."
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 55"
+
+[[fact]]
+id = "qa.ecom.law.confirm"
+market = "QA"
+claim = "Qatar e-commerce law: the order is acknowledged without undue delay, after a chance to correct errors"
+value = "required"
+unit = "text"
+source_url = "https://www.wipo.int/wipolex/en/text/236945"
+source_type = "government"
+quote = "acknowledge receipt of the order to the consumer of the service without undue delay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 56"
+
+[[fact]]
+id = "qa.marketing.optout"
+market = "QA"
+claim = "Qatar e-commerce law: marketing messages need explicit consent and an opt-out at any time"
+value = "required"
+unit = "text"
+source_url = "https://www.wipo.int/wipolex/en/text/236945"
+source_type = "government"
+quote = "the appropriate opportunity and means to opt out from receiving any further electronic communications, at any time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 54; consent may be presumed for an existing customer"
+
+[[fact]]
+id = "qa.privacy.purposes"
+market = "QA"
+claim = "Qatar e-commerce law: the shop states why it collects customer data"
+value = "required"
+unit = "text"
+source_url = "https://www.wipo.int/wipolex/en/text/236945"
+source_type = "government"
+quote = "the purposes for which personal information about the customer is collected."
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 59"
+
+[[fact]]
+id = "qa.ecom.law.fine.max"
+market = "QA"
+claim = "Qatar e-commerce law: maximum fine, with or without prison, for breaking articles 51 to 55 and 59"
+value = 300000
+unit = "QAR"
+source_url = "https://www.wipo.int/wipolex/en/text/236945"
+source_type = "government"
+quote = "imprisonment not exceeding two (2) years and/or a fine not exceeding three hundred thousand (300,000) Riyals"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 67; managers can be punished in person (art. 69)"
+
+[[fact]]
+id = "qa.label.arabic"
+market = "QA"
+claim = "Qatar: data on the product cover or packing is in Arabic, clear and irremovable"
+value = "required"
+unit = "text"
+source_url = "https://www.moci.gov.qa/wp-content/uploads/2023/10/moci1.pdf"
+source_type = "government"
+quote = "shall state on its cover or packing, in Arabic, in a clear, readable and irremovable manner,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Executive Regulation art. 2 of consumer law 8/2008"
+
+[[fact]]
+id = "qa.invoice.arabic"
+market = "QA"
+claim = "Qatar: the buyer gets an invoice written in Arabic, at no charge"
+value = "required"
+unit = "text"
+source_url = "https://www.moci.gov.qa/wp-content/uploads/2023/10/moci1.pdf"
+source_type = "government"
+quote = "provide the consumer an invoice written in Arabic proving that he was dealt or contracted with"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Executive Regulation art. 4"
+
+[[fact]]
+id = "qa.price.display"
+market = "QA"
+claim = "Qatar: the price is shown clearly where the product is displayed"
+value = "required"
+unit = "text"
+source_url = "https://www.moci.gov.qa/wp-content/uploads/2023/10/moci1.pdf"
+source_type = "government"
+quote = "clearly label it with the price or conspicuously advertise the price at the place where the commodity is displayed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "consumer law art. 8"
+
+[[fact]]
+id = "qa.defect.refund"
+market = "QA"
+claim = "Qatar: a defective product is refunded, replaced or repaired free of charge"
+value = "required"
+unit = "text"
+source_url = "https://www.moci.gov.qa/wp-content/uploads/2023/10/moci1.pdf"
+source_type = "government"
+quote = "يلتزم المزود بإرجاع السلعة مع رد قيمتها أو إبدالها أو إصلاحها بدون مقابل"
+accessed = 2026-12-30
+confidence = "high"
+notes = "consumer law art. 5"
+
+[[fact]]
+id = "qa.consumer.fine.max"
+market = "QA"
+claim = "Qatar consumer law: maximum fine"
+value = 1000000
+unit = "QAR"
+source_url = "https://www.moci.gov.qa/wp-content/uploads/2023/10/moci1.pdf"
+source_type = "government"
+quote = "a fine of not less than three thousand Riyals )QR 3,000( and not more than one million Riyals )QR 1,000,000("
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 18; prison up to two years also possible"
+
+[[fact]]
+id = "qa.consumer.closure"
+market = "QA"
+claim = "Qatar consumer law: closure by administrative order, one month the first time, two months the second"
+value = "up to 1 month, then 2"
+unit = "text"
+source_url = "https://www.moci.gov.qa/wp-content/uploads/2023/10/moci1.pdf"
+source_type = "government"
+quote = "for a period not exceeding one month for the first violation, two months for the second violation,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 18 bis"
+
+[[fact]]
+id = "qa.price_increase.case"
+market = "QA"
+claim = "Qatar: a company was closed for one month and fined QAR 1 million for raising prices without ministry approval"
+value = "closure and fine"
+unit = "text"
+source_url = "https://thepeninsulaqatar.com/article/04/03/2026/qr1-million-fine-temporary-administrative-closure-of-company-in-qatar-moci"
+source_type = "secondary"
+quote = "increasing prices without obtaining prior approval from the Ministry."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-04"
+notes = "consumer law art. 10; which goods need approval is not confirmed"
+
+[[fact]]
+id = "in.ecom.scope.foreign"
+market = "IN"
+claim = "India e-commerce rules also cover a seller not established in India that systematically sells to Indian consumers"
+value = "covered"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "which is not established in India, but systematically offers goods or services to consumers in India"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 2(2); copy of the gazette text on a tax site"
+
+[[fact]]
+id = "in.ecom.site.identity"
+market = "IN"
+claim = "India: the shop shows legal name, address of headquarters and branches, and customer care contacts"
+value = "required"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "contact details like e-mail address, fax, landline and mobile numbers of customer care as well as of grievance officer."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 4(2)"
+
+[[fact]]
+id = "in.ecom.grievance_officer"
+market = "IN"
+claim = "India: appoint a grievance officer and show name, contacts and designation on the site"
+value = "required"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "shall appoint a grievance officer for consumer grievance redressal,"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 4(4); no size limit in the text"
+
+[[fact]]
+id = "in.ecom.complaint.ack"
+market = "IN"
+claim = "India: acknowledge a complaint within this time"
+value = 48
+unit = "hours"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "acknowledges the receipt of any consumer complaint within forty-eight hours"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "forty-eight in the quote"
+notes = "rule 4(5)"
+
+[[fact]]
+id = "in.ecom.complaint.resolve"
+market = "IN"
+claim = "India: settle a complaint within this time"
+value = 1
+unit = "month"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "redresses the complaint within one month from the date of receipt of the complaint."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "one month in the quote"
+notes = "rule 4(5)"
+
+[[fact]]
+id = "in.ecom.complaint.ticket"
+market = "IN"
+claim = "India: every complaint gets a ticket number the buyer can track"
+value = "required"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "a ticket number for each complaint lodged, through which the consumer can track the status of their complaint."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 7, own-stock sellers"
+
+[[fact]]
+id = "in.ecom.nodal_officer"
+market = "IN"
+claim = "India: a company also appoints a nodal officer who lives in India; since the 2021 change the rule names companies, not sole traders"
+value = "companies only"
+unit = "text"
+source_url = "https://www.scconline.com/blog/post/2021/05/18/consumer-protection-e-commerce-amendment-rules-2021-comes-into-force"
+source_type = "secondary"
+quote = "it shall appoint a nodal officer or an alternate senior designated functionary who is resident in India"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-05-18"
+notes = "rule 4(1); foreign companies are named too"
+
+[[fact]]
+id = "in.ecom.total_price"
+market = "IN"
+claim = "India: total price in one figure, with the breakup beside it"
+value = "required"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "total price in single figure of any good or service along with the breakup price for the good or service,"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 7(1)(e)"
+
+[[fact]]
+id = "in.ecom.no_preticked"
+market = "IN"
+claim = "India: consent may not be recorded by pre-ticked boxes"
+value = "banned"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "no such entity shall record such consent automatically, including in the form of pre-ticked checkboxes."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 4(9)"
+
+[[fact]]
+id = "in.ecom.cancel_charges"
+market = "IN"
+claim = "India: no cancellation charge unless the seller bears the same charge when it cancels"
+value = "restricted"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "No e-commerce entity shall impose cancellation charges on consumers cancelling after confirming purchase"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 4(8)"
+
+[[fact]]
+id = "in.ecom.returns_info"
+market = "IN"
+claim = "India: exact information on return, refund, exchange, warranty and delivery on the site"
+value = "required"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "accurate information related to return, refund, exchange, warranty and guarantee, delivery and shipment,"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 7(1)"
+
+[[fact]]
+id = "in.ecom.fake_reviews"
+market = "IN"
+claim = "India: an own-stock seller may not post reviews posing as a consumer"
+value = "banned"
+unit = "text"
+source_url = "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+source_type = "secondary"
+quote = "No inventory e-commerce entity shall falsely represent itself as a consumer and post reviews about goods and services"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 7"
+
+[[fact]]
+id = "in.packaged.listing"
+market = "IN"
+claim = "India: the package declarations also appear on the product page"
+value = "required"
+unit = "text"
+source_url = "https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf"
+source_type = "secondary"
+quote = "An E-Commerce entity shall ensure that the mandatory declarations as specified in sub-rule (1)"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Packaged Commodities Rules, rule 6(10): maker or importer name and address, country of origin for imports, net quantity, MRP, customer care; the month and year are left out online"
+
+[[fact]]
+id = "in.packaged.origin_filter"
+market = "IN"
+claim = "India: a shop with imported goods gives a searchable and sortable country-of-origin filter"
+value = "required"
+unit = "text"
+source_url = "https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf"
+source_type = "secondary"
+quote = "Every e-commerce entity selling imported products shall provide the product listings of such imported products"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "rule 6(10A)"
+
+[[fact]]
+id = "in.packaged.origin_filter.start"
+market = "IN"
+claim = "India: the country-of-origin filter duty applies since"
+value = "2026-07-01"
+unit = "date"
+source_url = "https://www.scconline.com/blog/post/2026/02/21/legal-metrology-packaged-commodities-amendment-rules-2026-explained/"
+source_type = "secondary"
+quote = "This amended provision will come into force on 1-7-2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-21"
+notes = "marketplaces and own-stock shops alike"
+
+[[fact]]
+id = "in.packaged.registration.days"
+market = "IN"
+claim = "India: a business that packs or imports packaged goods applies for Legal Metrology registration within"
+value = 90
+unit = "days"
+source_url = "https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf"
+source_type = "secondary"
+quote = "within ninety days from the date on which he or it commences such pre-packing."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "ninety in the quote"
+notes = "rule 27; fee 500 INR on the page"
+
+[[fact]]
+id = "in.packaged.enforcement"
+market = "IN"
+claim = "India: shops that did not show the package declarations online got offence notices"
+value = "notices issued"
+unit = "text"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2355636"
+source_type = "government"
+quote = "non-display of mandatory declarations on e-commerce platforms attracted notices for compounding of offences"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-27"
+notes = "after the 2026 reform some first offences get an improvement notice first"
+
+[[fact]]
+id = "in.ads.misleading.fine.max"
+market = "IN"
+claim = "India: penalty for a misleading advert, first time, up to"
+value = 1000000
+unit = "INR"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=1832906"
+source_type = "government"
+quote = "CCPA can impose penalty of upto 10 lakh rupees on manufacturers, advertisers and endorsers"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-06-10"
+derived = "10 lakh = 1,000,000"
+
+[[fact]]
+id = "in.ads.misleading.fine.repeat"
+market = "IN"
+claim = "India: penalty for a misleading advert, later times, up to"
+value = 5000000
+unit = "INR"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=1832906"
+source_type = "government"
+quote = "For subsequent contraventions, CCPA may impose a penalty of upto 50 lakh rupees."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-06-10"
+derived = "50 lakh = 5,000,000"
+
+[[fact]]
+id = "in.price.firstcry_case"
+market = "IN"
+claim = "India: online shop fined for adding GST at checkout on top of a price shown with all taxes"
+value = 200000
+unit = "INR"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2171807"
+source_type = "government"
+quote = "imposed a penalty of ₹2,00,000/- on M/s Digital Age Retail Pvt. Ltd. (FirstCry)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-09-26"
+
+[[fact]]
+id = "in.gst.threshold.goods"
+market = "IN"
+claim = "India: GST registration limit for goods, yearly turnover"
+value = 4000000
+unit = "INR/year"
+source_url = "https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Registration_under_GST_Law_new.pdf"
+source_type = "government"
+quote = "small businesses having all India aggregate turnover below Rupees40 Lakh"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "40 lakh = 4,000,000"
+notes = "undated flyer; only for sales inside one state; mixed or service sales and some states have a lower limit"
+
+[[fact]]
+id = "in.gst.interstate"
+market = "IN"
+claim = "India: a seller of goods to another state registers for GST from the first sale, whatever the turnover"
+value = "no threshold"
+unit = "text"
+source_url = "https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Registration_under_GST_Law_new.pdf"
+source_type = "government"
+quote = "he is required to take registration irrespective of the size of his turnover"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "undated flyer; an own shop that ships nationwide therefore needs GST before it sells"
+
+[[fact]]
+id = "in.gst.marketplace_exempt"
+market = "IN"
+claim = "India: a small seller on a marketplace may skip GST only with no sales to other states"
+value = "no inter-state sales"
+unit = "text"
+source_url = "https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-34-2023.pdf"
+source_type = "government"
+quote = "shall not make any inter-State supply of goods."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Notification 34/2023, from 2023-10-01; one state only, enrolment number first"
+
+[[fact]]
+id = "in.bis.products"
+market = "IN"
+claim = "India: number of products that need BIS certification before sale (March 2025)"
+value = 769
+unit = "products"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2115618"
+source_type = "government"
+quote = "Currently there are 769 products notified for compulsory certification"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-03-27"
+
+[[fact]]
+id = "in.bis.penalty"
+market = "IN"
+claim = "India: selling a listed product without BIS certification is punished by prison, a fine or both"
+value = "prison, fine or both"
+unit = "text"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2115618"
+source_type = "government"
+quote = "with imprisonment, a fine, or both."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-03-27"
+notes = "BIS Act section 29(3); warehouses of Amazon and Flipkart were raided and goods seized"
+
+[[fact]]
+id = "in.dpdp.phase_in"
+market = "IN"
+claim = "India: time given to comply with the personal data rules, counted from 14 November 2025"
+value = 18
+unit = "months"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
+source_type = "government"
+quote = "an eighteen-month period for phased compliance,"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-11-17"
+derived = "eighteen in the quote"
+notes = "full duties from about mid-May 2027"
+
+[[fact]]
+id = "in.dpdp.notice"
+market = "IN"
+claim = "India: a separate, clear consent notice before using customer data"
+value = "required"
+unit = "text"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
+source_type = "government"
+quote = "Every Data Fiduciary must issue a separate consent notice that is clear and easy to understand."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-11-17"
+
+[[fact]]
+id = "in.dpdp.fine.other"
+market = "IN"
+claim = "India: fine for other breaches of the data law, up to"
+value = 500000000
+unit = "INR"
+source_url = "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
+source_type = "government"
+quote = "Any other violation of the Act or Rules by a Data Fiduciary may attract penalties up to ₹50 crore."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-11-17"
+derived = "50 crore = 500,000,000"
+notes = "the page gives up to 250 crore INR for weak security"
+
+[[fact]]
+id = "mx.price.total"
+market = "MX"
+claim = "Mexico: the total amount to pay is shown clearly"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "El proveedor deberá informar de forma notoria y visible el monto total a pagar"
+accessed = 2026-12-30
+confidence = "high"
+notes = "consumer law (LFPC) art. 7 Bis"
+
+[[fact]]
+id = "mx.site.contact"
+market = "MX"
+claim = "Mexico: the shop shows its physical address, phone numbers and other complaint contacts before the sale"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "su domicilio físico, números telefónicos y demás medios a los que pueda acudir el propio consumidor"
+accessed = 2026-12-30
+confidence = "high"
+notes = "LFPC art. 76 Bis III"
+
+[[fact]]
+id = "mx.site.terms_costs"
+market = "MX"
+claim = "Mexico: the buyer can see all terms, costs, extra charges and payment methods"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "toda la información sobre los términos, condiciones, costos, cargos adicionales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "LFPC art. 76 Bis V"
+
+[[fact]]
+id = "mx.customer_data.confidential"
+market = "MX"
+claim = "Mexico: customer data given in an online sale stays confidential"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "El proveedor utilizará la información proporcionada por el consumidor en forma confidencial"
+accessed = 2026-12-30
+confidence = "high"
+notes = "LFPC art. 76 Bis I"
+
+[[fact]]
+id = "mx.marketing.optout"
+market = "MX"
+claim = "Mexico: the shop respects a buyer's choice not to get commercial messages"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "así como la de no recibir avisos comerciales"
+accessed = 2026-12-30
+confidence = "high"
+notes = "LFPC art. 76 Bis VI"
+
+[[fact]]
+id = "mx.ecom.standard"
+market = "MX"
+claim = "Mexico: online sellers follow the Mexican Standard for electronic commerce issued by the economy ministry"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "la Norma Mexicana expedida por la Secretaría de Economía"
+accessed = 2026-12-30
+confidence = "high"
+notes = "LFPC art. 76 Bis 1; standard text not read"
+
+[[fact]]
+id = "mx.ads.truthful"
+market = "MX"
+claim = "Mexico: advertising is truthful, provable and clear"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
+source_type = "government"
+quote = "deberán ser veraces, comprobables, claros y exentos de textos, diálogos"
+accessed = 2026-12-30
+confidence = "high"
+notes = "LFPC art. 32"
+
+[[fact]]
+id = "mx.profeco.ecom_in_128"
+market = "MX"
+claim = "Mexico: breaking the online-sale article 76 Bis falls in the article 128 fine band"
+value = "article 128"
+unit = "text"
+source_url = "https://sdv.com.mx/compendio/ley-federal-de-proteccion-al-consumidor/articulo-128/"
+source_type = "secondary"
+quote = "73, 73 Bis, 73 Ter, 73 Quáter, 73 Quintus, 74, 76 Bis, 80, 86 Bis, 87, 87 Ter, 92, 92 Ter, 98 Bis, y 121"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "articles 7 and 10 are in the same list; total price (7 Bis) is in the article 127 band"
+
+[[fact]]
+id = "mx.profeco.fine.128.max.2026"
+market = "MX"
+claim = "Mexico: PROFECO fine under article 128, maximum in 2026"
+value = 4274960.73
+unit = "MXN"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/ref/lfpc/LFPC_cant22_23dic25.pdf"
+source_type = "government"
+quote = "un mínimo de $1,093.02 y un máximo de $4,274,960.73"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12-23"
+
+[[fact]]
+id = "mx.profeco.fine.127.max.2026"
+market = "MX"
+claim = "Mexico: PROFECO fine under article 127 (price display and others), maximum in 2026"
+value = 2434847.42
+unit = "MXN"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/ref/lfpc/LFPC_cant22_23dic25.pdf"
+source_type = "government"
+quote = "un mínimo de $760.89 y un máximo de $2,434,847.42"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12-23"
+
+[[fact]]
+id = "mx.profeco.fine.128bis.max.2026"
+market = "MX"
+claim = "Mexico: PROFECO fine for very serious cases, maximum in 2026"
+value = 6391474.56
+unit = "MXN"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/ref/lfpc/LFPC_cant22_23dic25.pdf"
+source_type = "government"
+quote = "un mínimo de $228,266.96 y un máximo de $6,391,474.56"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12-23"
+
+[[fact]]
+id = "mx.profeco.fine.128.max.2027"
+market = "MX"
+claim = "Mexico: PROFECO fine under article 128, maximum in 2027"
+value = 4440720.54
+unit = "MXN"
+source_url = "https://idconline.mx/corporativo/2026/12/25/multas-profeco-2027-incremento-y-nuevos-montos"
+source_type = "secondary"
+quote = "Con montos entre $ 1,135.40 a $ 4’440,720.54"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-25"
+derived = "4’440,720.54 in the quote"
+notes = "official gazette of 2026-12-23 per the page"
+
+[[fact]]
+id = "mx.profeco.fine.127.max.2027"
+market = "MX"
+claim = "Mexico: PROFECO fine under article 127, maximum in 2027"
+value = 2529257.61
+unit = "MXN"
+source_url = "https://idconline.mx/corporativo/2026/12/25/multas-profeco-2027-incremento-y-nuevos-montos"
+source_type = "secondary"
+quote = "Las sanciones oscilan entre $ 790.39 y $ 2’529,257.61"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-25"
+derived = "2’529,257.61 in the quote"
+
+[[fact]]
+id = "mx.profeco.fine.128bis.max.2027"
+market = "MX"
+claim = "Mexico: PROFECO fine for very serious cases, maximum in 2027"
+value = 6639301.3
+unit = "MXN"
+source_url = "https://idconline.mx/corporativo/2026/12/25/multas-profeco-2027-incremento-y-nuevos-montos"
+source_type = "secondary"
+quote = "pueden ser de $ 237,117.92 hasta $ 6’639,301.30"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-25"
+derived = "6’639,301.30 in the quote"
+
+[[fact]]
+id = "mx.profeco.closure.days"
+market = "MX"
+claim = "Mexico: PROFECO can close an establishment in very serious cases for up to"
+value = 90
+unit = "days"
+source_url = "https://sdv.com.mx/compendio/ley-federal-de-proteccion-al-consumidor/articulo-128-bis/"
+source_type = "secondary"
+quote = "la cual podrá ser hasta de noventa días"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "noventa in the quote"
+notes = "only the place where the breach was proven"
+
+[[fact]]
+id = "mx.ads.misleading.fine.repeat"
+market = "MX"
+claim = "Mexico: repeated, very serious misleading advertising, share of yearly gross income, up to"
+value = 10
+unit = "percent"
+source_url = "https://sdv.com.mx/compendio/ley-federal-de-proteccion-al-consumidor/articulo-128-bis/"
+source_type = "secondary"
+quote = "multa de hasta un 10% de los ingresos brutos anuales del infractor"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "mx.privacy.notice"
+market = "MX"
+claim = "Mexico: a privacy notice (aviso de privacidad) is given to every person whose data is collected"
+value = "required"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+source_type = "government"
+quote = "El responsable tendrá la obligación de informar a la persona titular, a través del aviso de privacidad,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "data law of 2025, art. 14; content in art. 15; a short notice with a link is allowed online"
+
+[[fact]]
+id = "mx.privacy.notice.offence"
+market = "MX"
+claim = "Mexico: a privacy notice with missing parts is an offence"
+value = "offence"
+unit = "text"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+source_type = "government"
+quote = "Omitir en el aviso de privacidad, alguno o todos los elementos a que se refiere el artículo 15 de esta Ley;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 58 V"
+
+[[fact]]
+id = "mx.privacy.fine.max"
+market = "MX"
+claim = "Mexico: fine for a missing or incomplete privacy notice, maximum"
+value = 160000
+unit = "UMA (daily unit)"
+source_url = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+source_type = "government"
+quote = "Multa de 100 a 160,000 veces la Unidad de Medida y Actualización,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "art. 59 II; the peso value of the unit is not sourced here"
+
+[[fact]]
+id = "mx.rfc.register"
+market = "MX"
+claim = "Mexico: whoever files tax returns or issues tax invoices registers in the RFC taxpayer register"
+value = "required"
+unit = "text"
+source_url = "https://www.infobae.com/mexico/2025/07/21/sat-2025-cual-es-la-multa-por-no-sacar-el-rfc/"
+source_type = "secondary"
+quote = "obligadas a inscribirse y mantener actualizado su RFC."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-07-21"
+
+[[fact]]
+id = "mx.rfc.fine.max.2026"
+market = "MX"
+claim = "Mexico: fine for not registering in the RFC, maximum in 2026"
+value = 15200
+unit = "MXN"
+source_url = "https://idconline.mx/fiscal-contable/2026/10/22/multas-del-sat-por-rfc-errores-que-castiga-el-fisco"
+source_type = "secondary"
+quote = "$5,070.00 a $15,200.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-22"
+
+[[fact]]
+id = "mx.label.nom050"
+market = "MX"
+claim = "Mexico: country-of-origin marking on imported retail goods follows NOM-050; the label is in Spanish"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/mexico-labelingmarking-requirements"
+source_type = "government"
+quote = "country of origin marking follow NOM 050."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "product-specific NOMs come first where they exist"
+
+[[fact]]
+id = "mx.label.border_check"
+market = "MX"
+claim = "Mexico: label compliance is checked at the border"
+value = "checked at import"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/mexico-labelingmarking-requirements"
+source_type = "government"
+quote = "Compliance is verified at the border."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[gap]]
+question = "Poland: does the withdrawal button bind a Polish shop before the national act passes, and is the act passed by December 2026"
+tried = "EU date is 2026-06-19; shoper.pl (July 2026) says no Polish act; amending act item 1353 read, no button in it; no later page found. Safe course: build the button now"
+
+[[gap]]
+question = "Poland: site rules (regulamin) under the electronic services act, cookie consent rule and its fine, Polish-language duty for product data"
+tried = "no official page read inside the fetch limit; biznes.gov.pl pages did not come up in search"
+
+[[gap]]
+question = "Poland: cash register duty for mail order paid online or by COD, and the VAT exemption limit for 2027"
+tried = "podatki.gov.pl page read names both duties but gives no amount or mail-order exemption"
+
+[[gap]]
+question = "Poland: official text on the minimum BDO fine (1,000 or 5,000 PLN) and whether a foreign seller shipping parcels to Poland must register or name a representative"
+tried = "UOKiK trade-inspection decision on BDO refused (request rejected); arslege.pl shows 1,000 PLN"
+
+[[gap]]
+question = "Poland: registration, authorised representative and fines for electrical goods and batteries, and a GPSR fine amount"
+tried = "not read inside the fetch limit; treat both as open before selling electronics"
+
+[[gap]]
+question = "Kuwait: is Decree-Law 10/2026 in force on 2026-12-30, and are its regulations and penalties schedule published"
+tried = "law-firm page (alitqanlg.com) says not yet published; press says six months after publication; no gazette or moci.gov.kw page found"
+
+[[gap]]
+question = "Kuwait: does the law bind a seller abroad with no Kuwaiti registration, and can a foreigner register an online store"
+tried = "the pages read do not say; ministry page not found"
+
+[[gap]]
+question = "Kuwait: fine amounts under consumer law 39/2014, and whether a discount needs a ministry permit"
+tried = "Tamimi and ESCWA pages read; both mention sanctions without amounts"
+
+[[gap]]
+question = "Kuwait: privacy notice duty for online shops and consent for marketing messages"
+tried = "not covered in the pages read"
+
+[[gap]]
+question = "Qatar: penalty for selling without the e-commerce licence, licence length, and the list of the 194 activities"
+tried = "Crowell, Legal500 and The Peninsula read; none gives them; qatarliving page failed"
+
+[[gap]]
+question = "Qatar: does Decision 25/2026 reach a seller abroad who ships parcels to Qatar"
+tried = "not stated in the pages read"
+
+[[gap]]
+question = "Qatar: permit for discounts and sales, which goods need approval for a price rise, and duties under the data protection law 13/2016"
+tried = "ministry booklet read: no discount permit in it; data law not read inside the fetch limit"
+
+[[gap]]
+question = "India: e-commerce rules on a government site, any change after 2021, and the exact penalty for a missing grievance officer"
+tried = "taxguru copy of the gazette read; rule 8 only points to the Consumer Protection Act 2019; no amount found"
+
+[[gap]]
+question = "India: current fine for missing package declarations after the 2026 Jan Vishwas change, and fine for selling without GST registration"
+tried = "PIB release of 2026-12-27 says penalties were revised, without amounts; GST flyer has none"
+
+[[gap]]
+question = "India: importer code (IEC), food licence (FSSAI) and cosmetics import registration for resellers"
+tried = "not read inside the fetch limit; check before importing those goods"
+
+[[gap]]
+question = "India: a foreign seller with no Indian entity: can it ship parcels as a business, and must it hold GST registration for goods"
+tried = "GST flyer describes the non-resident taxable person but not parcels from abroad"
+
+[[gap]]
+question = "Mexico: SAT page on VAT (IVA) and invoice (CFDI) duties of an own online shop, and the fine for not issuing a CFDI"
+tried = "search gave only secondary pages; PDF of the tax code not read inside the fetch limit"
+
+[[gap]]
+question = "Mexico: number and text of the e-commerce standard named in LFPC art. 76 Bis 1, and whether online terms of sale must be registered with PROFECO"
+tried = "law text read: art. 86 lets a standard ask for registration; which standards do so for online goods was not found"
+
+[[gap]]
+question = "Mexico: does PROFECO enforce these duties on a seller abroad with no Mexican address"
+tried = "not stated in the articles read"

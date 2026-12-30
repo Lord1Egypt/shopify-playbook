@@ -256,7 +256,7 @@ def _guard():
 
 
 def _money_rows(name: str) -> list[tuple]:
-    """state/<name> with date,usd and maybe product: (day, product, USD). Stops with one clear line on anything unclear."""
+    """state/<name> with date,usd and maybe product, platform, orders: (day, product, USD, platform, orders or None). Stops with one clear line on anything unclear."""
     import csv
     import datetime as dt
     path, out = STATE / name, []
@@ -268,9 +268,10 @@ def _money_rows(name: str) -> list[tuple]:
             raise SystemExit(f"state/{name} needs the columns date,usd: amounts in US dollars, converted before you write them")
         for n, r in enumerate(rows, 2):
             try:
-                out.append((dt.date.fromisoformat(r["date"].strip()), (r.get("product") or "").strip(), float(r["usd"])))
+                out.append((dt.date.fromisoformat(r["date"].strip()), (r.get("product") or "").strip(), float(r["usd"]),
+                            (r.get("platform") or "other").strip().lower(), int(r["orders"]) if (r.get("orders") or "").strip() else None))
             except (ValueError, AttributeError):
-                raise SystemExit(f"state/{name} line {n}: date as 2026-12-30, usd as 1234.50 without a thousands comma or a currency sign") from None
+                raise SystemExit(f"state/{name} line {n}: date as 2026-12-30, usd as 1234.50 without a thousands comma or a currency sign, orders empty or a whole number") from None
     return out
 
 
@@ -279,12 +280,14 @@ def _live(mode: str):
     import os
 
     from .ops import loop
-    from .ops.live import LiveWorld
+    from .ops.live import LiveWorld, NoMeta, pause_reachable
     from .ops.meta import Meta
     from .ops.shopify import Shopify
     if mode not in ("read", "dry", "write"):
         raise SystemExit("ops live read | dry | write")
-    need = ["SHOPIFY_SHOP", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "META_AD_ACCOUNT_ID", "META_SYSTEM_USER_TOKEN", "STORE_STARTED_AT"]
+    need = ["SHOPIFY_SHOP", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "STORE_STARTED_AT"]
+    if os.environ.get("OTHER_ADS", "none") == "none" or os.environ.get("META_AD_ACCOUNT_ID"):       # no Meta at all is fine when another platform is named
+        need += ["META_AD_ACCOUNT_ID", "META_SYSTEM_USER_TOKEN"]
     if miss := [k for k in need if not os.environ.get(k)]:
         raise SystemExit(f"missing environment variables: {', '.join(miss)}. See docs/runbooks.md rb.secrets")
     if not (STATE / "products.toml").exists():
@@ -292,9 +295,9 @@ def _live(mode: str):
     e = os.environ
     conf = tomllib.loads((STATE / "products.toml").read_text(encoding="utf-8"))
     done = STATE / "processed.txt"
-    costs = [(d, x) for d, _, x in _money_rows("costs.csv")]
+    costs = [(d, x) for d, _, x, *_ in _money_rows("costs.csv")]
     if e.get("OTHER_ADS") not in ("none", "csv", "tiktok"):
-        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform, OTHER_ADS=tiktok (with TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN) if TikTok is the only other, OTHER_ADS=csv if TikTok, Google or Snapchat also spend (daily rows in state/other_ads.csv: date,usd,product,platform). "
+        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform, OTHER_ADS=tiktok (with TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN) if TikTok is the only other, OTHER_ADS=csv if TikTok, Google or Snapchat also spend (daily rows in state/other_ads.csv: date,usd,product,platform, and orders if you can count them by link or code). No Meta at all: leave META_AD_ACCOUNT_ID out. "
                          "Without it their orders would be credited to Meta and budgets raised on false numbers")
     other = _money_rows("other_ads.csv") if e["OTHER_ADS"] == "csv" else None
     tiktok, tt_fx = None, 1.0
@@ -303,13 +306,26 @@ def _live(mode: str):
         if not (e.get("TIKTOK_ADVERTISER_ID") and e.get("TIKTOK_ACCESS_TOKEN")):
             raise SystemExit("OTHER_ADS=tiktok needs TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN")
         tiktok = TikTok(e["TIKTOK_ADVERTISER_ID"], e["TIKTOK_ACCESS_TOKEN"])
-        if (cur := tiktok.currency()) != "USD":
+    meta = Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]) if e.get("META_AD_ACCOUNT_ID") else NoMeta()
+    try:
+        if tiktok and (cur := tiktok.currency()) != "USD":
             if not e.get("TIKTOK_TO_USD"):
                 raise SystemExit(f"the TikTok account runs in {cur}: set TIKTOK_TO_USD, the USD value of one unit")
             tt_fx = float(e["TIKTOK_TO_USD"])
-    world = LiveWorld(Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"]), Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]),
-                      conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
-                      float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"), other, tiktok, tt_fx)
+        world = LiveWorld(Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"]), meta,
+                          conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
+                          float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"), other, tiktok, tt_fx)
+        if e.get("AD_TAX"):     # all money in the loop includes the tax the platform adds
+            world.fx, world.tiktok_fx = world.fx * (1 + float(e["AD_TAX"])), world.tiktok_fx * (1 + float(e["AD_TAX"]))
+    except Exception as exc:        # an expired token ends up here: say it, and still stop what can be stopped
+        g, rep = _guard(), loop.Report(trips=[f"cannot reach a platform ({exc!r:.200}): nothing was judged, look at every ad account by hand now"])
+        rep.stopped = g.stopped
+        if mode == "write" and "PAUSE ALL" in (g.stopped or ""):
+            rep.done, failed = pause_reachable(meta, tiktok)
+            rep.trips += failed
+            g._log_safe("emergency_pause", done=rep.done, failed=failed)
+        print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG")))
+        return 1
     if mode == "read":
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
     prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}

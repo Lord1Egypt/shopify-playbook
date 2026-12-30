@@ -186,7 +186,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
         channel = scenario.tables()["models"][x["model"]]["channel"]
         x["automation"] = ("no code here runs this platform: work by its panel, connector or export" if "shopify" not in x["platforms"]
                            else "the daily loop can read and guard it if the store is on Shopify and the ads on Meta" if channel == "meta"
-                           else f"this option is priced on {channel}: the loop reads the store but not these ads. Judge them by hand every day with `adtest` and put their cost in policy.toml (`other_ads_usd_per_day`). "
+                           else f"this option is priced on {channel}: the loop reads the store, takes those ads from state/other_ads.csv (`OTHER_ADS=csv`, one row a day), judges them and says what to pause by hand. "
                                 f"On Meta the numbers are worse: `unit {x['market'] if isinstance(x['market'], str) else x['market'][0]} {x['model']} --set channel=meta`")
         markets = [x["market"]] if isinstance(x["market"], str) else x["market"]
         lang = sorted({LANGUAGE.get(m, "ar") for m in markets} - set(intake.get("languages", [])))

@@ -16,6 +16,9 @@ VERSION = "v27.0"       # F:meta.marketing_api.latest
 ZERO_DECIMAL = {"JPY", "KRW", "CLP", "VND", "TWD", "HUF", "ISK", "COP", "CRC", "IDR", "PYG"}   # K: check the account's own currency
 
 
+QUIET = {"PAUSED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "DELETED", "ARCHIVED"}     # every other status may spend
+
+
 class MetaError(Exception):
     pass
 
@@ -76,6 +79,19 @@ class Meta:
 
     def set_budget(self, adset_id: str, minor: int) -> dict:
         return self.call("POST", adset_id, {"daily_budget": minor})
+
+    def pause_all(self) -> int:
+        """Pauses every ad set that may spend and reads back. One failure does not keep the others running."""
+        on = lambda: [s["id"] for s in self.adsets() if s["effective_status"] not in QUIET]      # noqa: E731
+        ids, bad = on(), []
+        for i in ids:
+            try:
+                self.set_status(i, "PAUSED")
+            except Exception as exc:
+                bad.append(f"{i}: {exc!r:.80}")
+        if left := on():
+            raise MetaError(f"{len(left)} ad sets are still on {left[:5]} {bad[:2]}")
+        return len(ids)
 
     def set_status(self, node_id: str, status: str) -> dict:
         if status not in ("ACTIVE", "PAUSED"):

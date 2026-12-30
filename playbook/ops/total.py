@@ -30,7 +30,7 @@ def add_up(folders: list[str], limit_usd: float, clock=now, max_age_hours: float
     if total <= -abs(limit_usd):
         for f in map(Path, folders):
             g = Guard(f, policy=policy, clock=clock)
-            if not g.stopped:
+            if "PAUSE ALL" not in (g.stopped or ""):      # an ordinary stop leaves the ads running
                 g.stop(f"PAUSE ALL: all stores together lost {-total:.2f} USD, the limit is {abs(limit_usd):.2f}")
                 out["stopped_now"].append(str(f))
         out["next"] = "Run each store's `ops live write` now: it pauses every ad. Until then the ads still spend."

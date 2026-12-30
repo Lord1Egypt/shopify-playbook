@@ -25,6 +25,7 @@ class Ad:
     orders_recent: int      # last 7 days, counted in the store, not by the ad platform
     spend_total: float
     orders_total: int
+    by_hand: bool = False   # on a platform this code cannot control: judged like the rest, paused or cut by a person
 
 
 @dataclass
@@ -75,6 +76,7 @@ class Report:
     approved: list[str] = field(default_factory=list)      # signed by the owner, one by one or by mandate
     asks: list[dict] = field(default_factory=list)
     refused: list[str] = field(default_factory=list)
+    by_hand: list[str] = field(default_factory=list)      # steps on platforms the code cannot touch
     notes: list[str] = field(default_factory=list)
     stopped: str | None = None
     dry_run: bool = False
@@ -97,6 +99,10 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     except Exception as exc:
         rep.trips.append(f"cannot read the platforms ({exc!r:.200}): look at the ad account by hand now")
         rep.stopped = guard.stopped
+        if "PAUSE ALL" in (rep.stopped or "") and not dry_run and hasattr(world, "emergency"):
+            done, failed = world.emergency()
+            guard._log_safe("emergency_pause", done=done, failed=failed)
+            rep.done, rep.trips = rep.done + done, rep.trips + failed
         return rep
     rep.numbers = {"read_at": s.at.isoformat(), "net_result_total": round(s.net_result, 2), "net_result_month": round(s.net_result_month, 2), "spend_month": round(s.spend_month, 2)}
     caps, trips = guard.policy["caps_usd"], guard.policy["trips"]
@@ -132,7 +138,16 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         rep.running, rep.running_usd = len(on), sum(ad.daily_budget for ad in on)
         return rep
 
+    def by_hand(ad: Ad, verb: str, why: str):
+        platform, _, pid = ad.id.removeprefix("other:").partition(":")
+        rep.by_hand.append(f"{verb} {platform} / {pid}: {why}")
+
     def pause(ad: Ad, why: str):
+        if ad.by_hand:
+            by_hand(ad, "pause_ad", why)
+            unpaused.add(ad.id)
+            ad.active = False
+            return
         if not act(Action("pause_ad", f"ad:{ad.id}", {}, 0, why, "activate_ad"), lambda p: world.pause_ad(ad.id), lambda: not world.ad_state(ad.id)[0]) and not dry_run:
             unpaused.add(ad.id)
             guard.stop(f"ad {ad.id} could not be paused")
@@ -142,7 +157,10 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"), lambda _: world.unpublish(p.id), lambda: not world.product_active(p.id))
 
     def budget(ad: Ad, kind: str, new: float, why: str) -> bool:
-        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new}, max(round(new - ad.daily_budget, 2), 0), why, f"back to {ad.daily_budget}")
+        if ad.by_hand:
+            by_hand(ad, kind, why) if kind == "lower_budget" else rep.notes.append(f"{ad.id}: good enough to raise by hand, inside ads_per_day: {why}")
+            return True
+        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new}, max(round(new - ad.daily_budget, 2), 0), why, f"back to {ad.daily_budget:.2f}")
         return act(a, lambda p: world.set_budget(ad.id, p["to"]), lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02)
 
     # 1. trouble first: a trip acts before any decision that rests on the same data
@@ -173,15 +191,17 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         rep.trips += stop_all
         if not dry_run:
             guard.stop("; ".join(stop_all))     # first, so a crash below still leaves the switch on
-        for ad in s.ads:
-            if ad.active:
-                pause(ad, "stop everything")
         if not dry_run and hasattr(world, "pause_elsewhere"):
             try:
                 if n := world.pause_elsewhere():
                     rep.done.append(f"pause_ad other platforms: {n} ad groups, stop everything")
+                    for ad in s.ads:
+                        ad.active = ad.active and not ad.id.startswith("other:tiktok:")
             except Exception as exc:
                 rep.trips.append(f"the other ad platform could not be paused ({exc!r:.160}): do it by hand now")
+        for ad in s.ads:
+            if ad.active:
+                pause(ad, "stop everything")
         for p in wrong_price:
             if p.active:
                 hide(p, "selling at a price nobody approved")
@@ -248,27 +268,27 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
 
 
 WORDS = {
-    "en": {"pause_ad": "Paused ad", "lower_budget": "Lowered the budget of", "raise_budget": "Raise the budget of", "unpublish_product": "Took off sale",
+    "en": {"by_hand": "Do this by hand, I have no access to these ads:", "pause_ad": "Paused ad", "lower_budget": "Lowered the budget of", "raise_budget": "Raise the budget of", "unpublish_product": "Took off sale",
            "trouble": "Something is wrong:", "asks": "{n} decision(s) need you:", "ask": "{i}. {verb} {target}: up to {cost} more a day. Why: {why}. Undo: {undo}. Request {id}",
            "done": "Done without asking:", "approved": "Done with your approval:", "would": "Dry run, this is what would be done:", "stopped": "The agent is stopped until you remove the stop: {why}",
            "running": "Careful: {n} ad(s) still run and may spend {usd} a day. Pause them in the ad account if you want no spending.", "blocked": "{n} increase(s) were held back by your limits.",
            "fine": "All good, nothing needs you today."},
-    "ar-EG": {"pause_ad": "وقفت إعلان", "lower_budget": "قللت ميزانية", "raise_budget": "زوّد ميزانية", "unpublish_product": "شلت من البيع",
+    "ar-EG": {"by_hand": "دي اعملها بإيدك، مليش وصول للإعلانات دي:", "pause_ad": "وقفت إعلان", "lower_budget": "قللت ميزانية", "raise_budget": "زوّد ميزانية", "unpublish_product": "شلت من البيع",
               "trouble": "فيه مشكلة:", "asks": "{n} قرار مستني موافقتك:", "ask": "{i}. {verb} {target}: لحد {cost} زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الطلب {id}",
               "done": "اللي اتعمل من غير ما أسألك:", "approved": "اللي اتعمل بموافقتك:", "would": "تجربة من غير تنفيذ، ده اللي كان هيتعمل:", "stopped": "أنا واقف لحد ما تشيل الإيقاف: {why}",
               "running": "خد بالك: {n} إعلان لسه شغالين وممكن يصرفوا {usd} في اليوم. وقفهم من حساب الإعلانات لو مش عايز أي صرف.", "blocked": "{n} زيادة اتوقفت عند الحدود اللي حطيتها.",
               "fine": "كله ماشي، ومفيش حاجة محتاجة منك النهارده."},
-    "ar": {"pause_ad": "أوقفت إعلان", "lower_budget": "خفضت ميزانية", "raise_budget": "رفع ميزانية", "unpublish_product": "أزلت من البيع",
+    "ar": {"by_hand": "نفّذ هذا بنفسك، لا أملك وصولًا إلى هذه الإعلانات:", "pause_ad": "أوقفت إعلان", "lower_budget": "خفضت ميزانية", "raise_budget": "رفع ميزانية", "unpublish_product": "أزلت من البيع",
            "trouble": "توجد مشكلة:", "asks": "{n} قرار ينتظر موافقتك:", "ask": "{i}. {verb} {target}: حتى {cost} زيادة في اليوم. السبب: {why}. للتراجع: {undo}. رقم الطلب {id}",
            "done": "تم دون سؤالك:", "approved": "تم بموافقتك:", "would": "تجربة دون تنفيذ، وهذا ما كان سيتم:", "stopped": "أنا متوقف إلى أن تزيل الإيقاف: {why}",
            "running": "انتبه: {n} إعلان ما زال يعمل وقد يصرف {usd} في اليوم. أوقفها من حساب الإعلانات إن أردت وقف الصرف.", "blocked": "{n} زيادة أوقفتها الحدود التي وضعتها.",
            "fine": "كل شيء على ما يرام، ولا شيء يحتاجك اليوم."},
-    "de": {"pause_ad": "Anzeige pausiert:", "lower_budget": "Budget gesenkt:", "raise_budget": "Budget erhöhen:", "unpublish_product": "Aus dem Verkauf genommen:",
+    "de": {"by_hand": "Bitte selbst erledigen, auf diese Anzeigen habe ich keinen Zugriff:", "pause_ad": "Anzeige pausiert:", "lower_budget": "Budget gesenkt:", "raise_budget": "Budget erhöhen:", "unpublish_product": "Aus dem Verkauf genommen:",
            "trouble": "Es gibt ein Problem:", "asks": "{n} Entscheidung(en) für Sie:", "ask": "{i}. {verb} {target}: bis zu {cost} mehr am Tag. Grund: {why}. Zurück: {undo}. Anfrage {id}",
            "done": "Ohne Rückfrage erledigt:", "approved": "Mit Ihrer Freigabe erledigt:", "would": "Probelauf, das wäre passiert:", "stopped": "Der Agent steht still, bis Sie den Stopp entfernen: {why}",
            "running": "Achtung: {n} Anzeige(n) laufen noch und können {usd} am Tag ausgeben. Im Werbekonto pausieren, wenn nichts mehr ausgegeben werden soll.", "blocked": "{n} Erhöhung(en) an Ihren Limits gestoppt.",
            "fine": "Alles in Ordnung, heute ist nichts zu tun."},
-    "tr": {"pause_ad": "Reklam durduruldu:", "lower_budget": "Bütçe düşürüldü:", "raise_budget": "Bütçeyi artır:", "unpublish_product": "Satıştan kaldırıldı:",
+    "tr": {"by_hand": "Bunları siz yapın, bu reklamlara erişimim yok:", "pause_ad": "Reklam durduruldu:", "lower_budget": "Bütçe düşürüldü:", "raise_budget": "Bütçeyi artır:", "unpublish_product": "Satıştan kaldırıldı:",
            "trouble": "Bir sorun var:", "asks": "Onayınızı bekleyen {n} karar:", "ask": "{i}. {verb} {target}: günde en fazla {cost} ek harcama. Neden: {why}. Geri alma: {undo}. Talep {id}",
            "done": "Sormadan yapılanlar:", "approved": "Onayınızla yapılanlar:", "would": "Deneme, yapılacak olanlar:", "stopped": "Siz durdurmayı kaldırana kadar işlem yapmıyorum: {why}",
            "running": "Dikkat: {n} reklam hâlâ açık ve günde {usd} harcayabilir. Harcama istemiyorsanız reklam hesabından durdurun.", "blocked": "{n} artış koyduğunuz sınırlara takıldı.",
@@ -291,6 +311,8 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
     out = []
     if rep.trips:
         out.append(w["trouble"] + "\n" + "\n".join(f"- {x}" for x in rep.trips))
+    if rep.by_hand:
+        out.append(w["by_hand"] + "\n" + "\n".join(nice(x) for x in rep.by_hand))
     if rep.stopped:
         out.append(w["stopped"].format(why=rep.stopped) + (" " + w["running"].format(n=rep.running, usd=money(rep.running_usd)) if rep.running else ""))
     if rep.asks:

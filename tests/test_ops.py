@@ -8,7 +8,7 @@ from pathlib import Path
 
 from playbook.ops import fake, loop
 from playbook.ops.guard import Action, Guard, Refused
-from playbook.ops.live import LiveWorld
+from playbook.ops.live import LiveWorld, NoMeta, pause_reachable
 from playbook.ops.meta import Meta, MetaError
 from playbook.ops.shopify import Shopify, ShopifyError
 from playbook.ops.tiktok import TikTok, TikTokError
@@ -496,6 +496,92 @@ class LiveTest(unittest.TestCase):
                 rep = loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock), {}, dry_run=False)
             self.assertTrue(rep.stopped)
             self.assertIn("could not be paused" if broken else "3 ad groups", " ".join(rep.trips + rep.done))
+
+    def test_pause_all_is_stronger_than_a_stop_already_there(self):
+        from playbook.ops import total
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Guard(Path(tmp), key=b"x", policy=POLICY)
+            g.stop("payout hold")
+            g.stop("something else")
+            self.assertNotIn("something else", g.stopped)
+            g.stop("pause all, owner said so")
+            self.assertIn("PAUSE ALL", g.stopped)
+            self.assertIn("payout hold", g.stopped)
+            text = g.stopped
+            g.stop("PAUSE ALL again")
+            self.assertEqual(g.stopped, text)
+            (Path(tmp) / "STOP").write_text("payout hold")
+            (Path(tmp) / "last.json").write_text(json.dumps({"read_at": g.clock().isoformat(), "net_result_total": -500}))
+            self.assertEqual(total.add_up([tmp], 200, policy=POLICY)["stopped_now"], [tmp])
+            self.assertIn("PAUSE ALL", g.stopped)
+
+    def test_one_dead_token_does_not_save_the_other_platform(self):
+        class Dead:
+            def pause_all(self):
+                raise RuntimeError("token expired")
+
+        def alive():
+            sets = {"s1": "ACTIVE", "s2": "PAUSED"}
+            m = FakeMeta("x")
+            m.adsets = lambda: [{"id": i, "effective_status": x} for i, x in sets.items()]
+            m.set_status = lambda i, x: sets.__setitem__(i, x)
+            return m, sets
+        for flip in (False, True):
+            m, sets = alive()
+            done, failed = pause_reachable(*((Dead(), m) if flip else (m, Dead())))
+            self.assertEqual((len(done), len(failed), sets["s1"]), (1, 1, "PAUSED"))
+        # the same through the loop, when reading itself fails
+        m, sets = alive()
+        w = LiveWorld(FakeShop(), m, self.eco, set(), "2026-01-01", all_orders_scope=True, tiktok=Dead())
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Guard(Path(tmp), key=b"x", policy=POLICY)
+            g.stop("PAUSE ALL")
+            rep = loop.run(w, g, {}, dry_run=True)
+            self.assertEqual(sets["s1"], "ACTIVE")
+            rep = loop.run(w, g, {}, dry_run=False)
+        self.assertEqual(sets["s1"], "PAUSED")
+        self.assertIn("TikTok could not be paused", loop.owner_text(rep, "en"))
+
+    def test_first_days_compare_the_same_days(self):
+        """A store of 40 days that starts the loop yesterday: old orders are not profit, old spend is not cost."""
+        today = dt.datetime.now(dt.timezone.utc).date()
+        m, asked = FakeMeta("bottle [pb:77]"), []
+        m.insights = lambda preset="x", level="adset", since=None: asked.append((preset, since)) or [{"adset_id": "s1", "spend": "10"}]
+        start = (today - dt.timedelta(days=1)).isoformat()
+        s = LiveWorld(FakeShop(), m, self.eco, {"o0"}, start).read()
+        self.assertEqual((s.store_orders, s.ads[0].orders_total, s.ads[0].orders_recent), (1, 1, 1))
+        self.assertAlmostEqual(s.net_result, .9 * 14 - 10)
+        self.assertEqual(dict(asked)["last_7d"], start)
+        if today.day > 2:
+            self.assertAlmostEqual(s.net_result_month, s.net_result)
+
+    def test_other_platforms_are_judged_and_handed_to_a_person(self):
+        today = dt.datetime.now(dt.timezone.utc).date()
+        rows = [(today - dt.timedelta(days=d), "77", 25.0, "google", 0) for d in (1, 2, 3)]
+        w = LiveWorld(FakeShop(), NoMeta(), self.eco, set(), "2026-01-01", other_ads=rows, all_orders_scope=True)
+        ad = w.read().ads[0]
+        self.assertEqual((ad.id, ad.by_hand, ad.daily_budget, ad.orders_total, ad.spend_total), ("other:google:77", True, 25.0, 0, 75.0))
+        policy = {**POLICY, "caps_usd": {**POLICY["caps_usd"], "ads_per_day": 100, "ads_per_month": 9999, "total_loss_limit": 9999, "month_loss_limit": 9999}}
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Guard(Path(tmp), key=b"x", policy=policy)
+            rep = loop.run(w, g, {}, dry_run=False)
+            self.assertIn("google / 77", " ".join(rep.by_hand))
+            self.assertIsNone(g.stopped)
+            self.assertEqual(rep.running, 1)
+            self.assertIn("Do this by hand", loop.owner_text(rep, "en"))
+        # its own order count leaves the rest to Meta
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=[(*r[:4], 0) for r in rows], all_orders_scope=True).read()
+        self.assertEqual([a.orders_total for a in s.ads], [3, 0])
+
+    def test_raise_counts_the_other_platforms_spend(self):
+        today = dt.datetime.now(dt.timezone.utc).date()
+        rows = [(today - dt.timedelta(days=1), "77", 90.0, "google", 0)]
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=rows, all_orders_scope=True).read()
+        self.assertEqual(sum(a.daily_budget for a in s.ads if a.active), 94.0)
+
+    def test_processed_ids_as_digits(self):
+        w = LiveWorld(FakeShop(), FakeMeta("x"), self.eco, {"123", "gid://shopify/Order/5"}, "2026-01-01", all_orders_scope=True)
+        self.assertEqual(w.processed, {"gid://shopify/Order/123", "gid://shopify/Order/5"})
 
     def test_a_new_break_even_does_not_rewrite_old_orders(self):
         week = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=7)).isoformat()

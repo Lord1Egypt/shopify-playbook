@@ -13,6 +13,7 @@ import hmac
 import json
 import math
 import os
+import re
 import tomllib
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
@@ -135,9 +136,13 @@ class Guard:
         return f.read_text(encoding="utf-8") if f.exists() else None
 
     def stop(self, why: str) -> None:
-        if not self.stopped:
-            (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}", encoding="utf-8")
-            self._log_safe("stop", why=why)
+        """A second stop adds nothing, except PAUSE ALL: that one is stronger than whatever stop is already there."""
+        why = re.sub("pause all", "PAUSE ALL", why, flags=re.I)
+        old = self.stopped
+        if old and ("PAUSE ALL" in old or "PAUSE ALL" not in why):
+            return
+        (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}" + (f"; before that: {old}" if old else ""), encoding="utf-8")
+        self._log_safe("stop", why=why)
 
     # --- owner approvals
 
