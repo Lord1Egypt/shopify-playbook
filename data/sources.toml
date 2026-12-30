@@ -1,0 +1,754 @@
+# Where an agent may look for product, price, law and supplier data, and how. Read by `playbook find ... --kind source`.
+# automated: "yes" = the owner of the data offers an API or open data; "with approval" = the same, after an application or contract;
+# "no" = a person reads single pages by hand, or an agent opens one page the site allows. Never collect in bulk there.
+# access: official API | public dataset | public page | paid tool. status: verified = terms or limits read on an official page (ids in facts);
+# partly verified = some of it, or from a secondary source; unverified = check before use. No row allows personal contact data to be collected.
+# Names of parameters in how_to_use come from the pages in facts or from know-how: run one call and look before you build on it.
+
+[[source]]
+id = "src.google-trends"
+name = "Google Trends website"
+url = "https://trends.google.com/trends/"
+what = ["demand", "trend"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "0 to 100 index, rescaled for every query"
+terms_note = "Hand use and CSV export. No page read allows automated reading of the website"
+how_to_use = ["5 years, target country, local spelling; add one anchor term whose sales you know to every comparison", "Same term, 'YouTube Search' and 'Google Shopping' tabs, then related rising queries"]
+decision_it_feeds = "trend_24m_pct, trend_from_peak_pct; kill faded items"
+markets = ["global"]
+status = "partly verified"
+facts = ["trends.api.scaling"]
+
+[[source]]
+id = "src.google-trends-api"
+name = "Google Trends API (alpha)"
+url = "https://developers.google.com/search/apis/trends"
+what = ["demand", "trend"]
+access = "official API"
+automated = "with approval"
+auth = "application, Google account"
+cost = "no price stated on the page read"
+limits = "rolling 5 years; testers only"
+terms_note = "Official API; access is granted to accepted alpha testers"
+how_to_use = ["Apply once; then weekly series for 'term' in the target country and region", "Compare several products in one scale, because values are consistently scaled"]
+decision_it_feeds = "trend_24m_pct for many products at once"
+markets = ["global"]
+status = "verified"
+facts = ["googletrends.api.status", "googletrends.api.window", "trends.api.scaling"]
+
+[[source]]
+id = "src.keyword-planner"
+name = "Google Keyword Planner"
+url = "https://support.google.com/google-ads/answer/7337243?hl=en"
+what = ["demand", "ads"]
+access = "public page"
+automated = "with approval"
+auth = "Google Ads account with billing entered (owner's step)"
+cost = "0"
+limits = "API: planner calls are blocked at the lowest access level"
+terms_note = "Website by hand; Google Ads API needs a higher access level"
+how_to_use = ["Discover keywords: product name in the local language, target country, monthly searches", "Top-of-page bid x 50 clicks = search CPA at 2% conversion"]
+decision_it_feeds = "searches_month, top_bid_usd"
+markets = ["global"]
+status = "verified"
+facts = ["keyword_planner.access", "googleads.keyword_planner.explorer_blocked"]
+
+[[source]]
+id = "src.google-merchant"
+name = "Google Merchant Center market insights"
+url = "https://developers.google.com/merchant/api/guides/reports/understand-the-market"
+what = ["demand", "price", "competition"]
+access = "official API"
+automated = "yes"
+auth = "Merchant Center account that meets the eligibility rules"
+cost = "no price stated on the page read"
+limits = "own account; eligibility list not read"
+terms_note = "Use of exported data must follow the Merchant Center terms"
+how_to_use = ["best_sellers_product_cluster_view by country and category: rank and relative demand", "price_competitiveness_product_view: benchmark price of products you list"]
+decision_it_feeds = "which category rises; price_usd against the benchmark once a feed runs"
+markets = ["global"]
+status = "verified"
+facts = ["google.merchant.best_sellers", "google.merchant.price_benchmark"]
+
+[[source]]
+id = "src.meta-ad-library"
+name = "Meta Ad Library website"
+url = "https://www.facebook.com/ads/library/"
+what = ["ads", "competition"]
+access = "public page"
+automated = "no"
+auth = "none to look; not verified"
+cost = "0"
+limits = "no sales data; ad start date is shown"
+terms_note = "Read by hand. Website terms on robots were not read (gap)"
+how_to_use = ["Country, all ads, product name in the local language; note the oldest start date still running", "Open the advertiser: how many versions of the same ad run"]
+decision_it_feeds = "longest_ad_days, live_sellers, price from the landing page"
+markets = ["global"]
+status = "partly verified"
+facts = ["meta.adlibrary.eu_ads"]
+
+[[source]]
+id = "src.meta-ad-library-api"
+name = "Meta Ad Library API"
+url = "https://developers.facebook.com/docs/graph-api/reference/ads_archive/"
+what = ["ads", "competition"]
+access = "official API"
+automated = "yes"
+auth = "Meta developer account and identity confirmation (owner's step; not verified here)"
+cost = "no price stated on the page read"
+limits = "commercial ads only when they reached the EU; elsewhere political ads only"
+terms_note = "Official API: allowed inside its scope"
+how_to_use = ["ads_archive: search_terms='posture', ad_reached_countries=['DE'], ad_active_status='ACTIVE'", "Sort by ad_delivery_start_time: the oldest active ad gives longest_ad_days"]
+decision_it_feeds = "longest_ad_days for EU markets"
+markets = ["EU"]
+status = "verified"
+facts = ["meta.adlibrary.eu_ads", "meta.adlibrary.non_eu"]
+
+[[source]]
+id = "src.tiktok-creative-center"
+name = "TikTok Creative Center"
+url = "https://ads.tiktok.com/help/article/creative-center"
+what = ["ads", "trend"]
+access = "public page"
+automated = "no"
+auth = "login optional"
+cost = "0"
+limits = "shows ads that did well, not sales; Top Products is no longer described on the help page read"
+terms_note = "Hand use; no page read allows robots"
+how_to_use = ["Top Ads: country, industry, last 30 days, objective conversions", "Trends: hashtags by country"]
+decision_it_feeds = "creative angle, longest_ad_days hint"
+markets = ["global"]
+status = "partly verified"
+facts = ["tiktok.creative_center.login"]
+
+[[source]]
+id = "src.tiktok-ads-eu"
+name = "TikTok Commercial Content Library and API"
+url = "https://developers.tiktok.com/products/commercial-content-api"
+what = ["ads", "competition"]
+access = "official API"
+automated = "with approval"
+auth = "developer account and application"
+cost = "no price stated on the page read"
+limits = "EU ads only"
+terms_note = "Official API after approval; the library website by hand"
+how_to_use = ["Search ads by keyword and country, order by first shown date", "Search one competitor by advertiser name"]
+decision_it_feeds = "longest_ad_days, live_sellers in the EU"
+markets = ["EU"]
+status = "verified"
+facts = ["tiktok.commercial_content_api.scope"]
+
+[[source]]
+id = "src.marketplace-pages"
+name = "Marketplace search pages read by hand (Amazon, noon, Trendyol, Jumia, eBay, Etsy, Google Shopping)"
+url = "https://digprjsurvey.amazon.com/csad/help/node/GLSBYFE9MGKKQXXM"
+what = ["price", "competition", "reviews"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "small samples: first page, 200 reviews"
+terms_note = "Amazon excludes commercial use of its contents and robots; Etsy bans automated systems and extensions. An agent opens no result pages in bulk: the owner reads, or the agent opens single pages the site allows"
+how_to_use = ["Best-seller list of the category in the target country, then the 5 best: price, review count, newest review date", "Reviews of 3 stars or less: sort complaints, count the most frequent one"]
+decision_it_feeds = "price_low/median/high, live_sellers, fixable_complaint_pct"
+markets = ["global"]
+status = "partly verified"
+facts = ["amazon.site.commercial_use", "etsy.site.scraping_ban"]
+
+[[source]]
+id = "src.amazon-opportunity"
+name = "Amazon Product Opportunity Explorer"
+url = "https://sell.amazon.com/tools/product-opportunity-explorer"
+what = ["demand", "competition", "reviews"]
+access = "public page"
+automated = "no"
+auth = "Amazon seller account (owner's step)"
+cost = "inside the seller plan"
+limits = "Seller Central markets"
+terms_note = "Hand use inside the account"
+how_to_use = ["Niche search: product term; read search volume, growth, click share of the top products", "Reviews tab: topics that lower the star rating; returns tab"]
+decision_it_feeds = "searches_month on Amazon, fixable_complaint_pct"
+markets = ["US", "GB", "DE", "FR", "IT", "ES"]
+status = "partly verified"
+facts = ["amazon.opportunity_explorer.access"]
+
+[[source]]
+id = "src.amazon-brand-analytics"
+name = "Amazon SP-API brand analytics search terms report"
+url = "https://developer-docs.amazon/sp-api/docs/report-type-values-analytics?ld=ASXXSPAPIDirect"
+what = ["demand", "competition"]
+access = "official API"
+automated = "yes"
+auth = "own seller account, Brand Registry, Brand Analytics role"
+cost = "0"
+limits = "brand owners only; fees announced for the API were cancelled"
+terms_note = "Official API for the owner's own company"
+how_to_use = ["GET_BRAND_ANALYTICS_SEARCH_TERMS_REPORT weekly: rank of a search term, three most-clicked products", "Track the click share of one term for 8 weeks"]
+decision_it_feeds = "second product of an existing brand; not a first product"
+markets = ["US", "GB", "DE", "AE", "SA"]
+status = "verified"
+facts = ["amazon.brand_analytics.access", "amazon.api.private-developer", "amazon.spapi.fees.cancelled"]
+
+[[source]]
+id = "src.keepa"
+name = "Keepa (Amazon price and rank history)"
+url = "https://revenuegeeks.com/software/keepa/api"
+what = ["price", "trend", "competition"]
+access = "paid tool"
+automated = "yes"
+auth = "API key"
+cost = "from 49 EUR a month (secondary source)"
+limits = "20 tokens a minute on the entry plan; about one per product"
+terms_note = "Third party that collects Amazon data: its lawfulness is the vendor's claim, not checked"
+how_to_use = ["Product lookup by ASIN: 12 months of price and sales rank", "New sellers on the listing over time: a rising count means a price war"]
+decision_it_feeds = "stability of price_median_usd before buying stock"
+markets = ["US", "GB", "DE", "FR", "IT", "ES"]
+status = "partly verified"
+facts = ["keepa.api.starter", "keepa.api.token_cost"]
+
+[[source]]
+id = "src.ebay-browse"
+name = "eBay Browse API"
+url = "https://www.developer.ebay.com/develop/api/buy/browse_api"
+what = ["price", "competition"]
+access = "official API"
+automated = "with approval"
+auth = "OAuth app; production approval for partners"
+cost = "no price stated on the page read"
+limits = "5000 calls a day"
+terms_note = "Allowed for approved partners. The licence bans average selling prices, category statistics, price-modelling and AI training: do not build a price database from it"
+how_to_use = ["item_summary/search?q=term&filter=buyingOptions:{FIXED_PRICE} : see live offers", "Look at eBay by hand for sold prices instead"]
+decision_it_feeds = "live_sellers; nothing that needs a computed average"
+markets = ["US", "GB", "DE"]
+status = "verified"
+facts = ["ebay.browse.daily", "ebay.buy_api.partners_only", "ebay.api.avg_price_banned", "ebay.api.ai_training"]
+
+[[source]]
+id = "src.etsy-api"
+name = "Etsy Open API v3"
+url = "https://www.etsy.com/legal/api/"
+what = ["competition", "price"]
+access = "official API"
+automated = "no"
+auth = "own shop app"
+cost = "0"
+limits = "own shop only for seller apps"
+terms_note = "Terms ban requesting content for analytics or machine learning without written permission: use it to run your shop, never for research"
+how_to_use = ["Own listings and orders only", "For research, read Etsy search by hand: price, shop age, number of reviews"]
+decision_it_feeds = "none for research"
+markets = ["global"]
+status = "verified"
+facts = ["etsy.api.analytics_ban", "etsy.site.scraping_ban", "etsy.api.seller-app.scope"]
+
+[[source]]
+id = "src.shopify-stores"
+name = "Competitors' Shopify stores"
+url = "https://www.shopify.com/legal/api-terms"
+what = ["price", "competition"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "robots.txt differs per store"
+terms_note = "Pages are usually crawlable for robots, but Shopify staff say products.json stays under the API Terms, which ban systematic collection. Open single product pages by hand; no bulk reading of products.json"
+how_to_use = ["Open the product page: price, delivery promise, bundle, reviews", "Read the refund and shipping policy: that is their cost structure"]
+decision_it_feeds = "price_high_usd, difference to offer"
+markets = ["global"]
+status = "verified"
+facts = ["shopify.storefront.robots_example", "shopify.storefront.products_json", "shopify.api_terms.data_collection"]
+
+[[source]]
+id = "src.robots"
+name = "robots.txt and Common Crawl"
+url = "https://rfc-editor.org/rfc/rfc9309.html"
+what = ["law", "competition"]
+access = "public dataset"
+automated = "yes"
+auth = "none"
+cost = "0"
+limits = "crawls are periodic snapshots"
+terms_note = "Follow robots.txt; unreachable means closed; it is not permission: site terms still count. Common Crawl obeys robots.txt and is free, but rights in the pages stay with their owners"
+how_to_use = ["Before any automated read: fetch /robots.txt, then the site's terms", "Common Crawl URL index: how many product pages a domain has, without touching the site"]
+decision_it_feeds = "whether an automated read is allowed at all"
+markets = ["global"]
+status = "verified"
+facts = ["robots.rfc9309.follow", "robots.rfc9309.unreachable", "robots.rfc9309.not_permission", "commoncrawl.robots", "commoncrawl.cost"]
+
+[[source]]
+id = "src.youtube"
+name = "YouTube Data API"
+url = "https://developers.google.com/youtube/v3/determine_quota_cost"
+what = ["demand", "reviews"]
+access = "official API"
+automated = "yes"
+auth = "API key"
+cost = "no price stated on the page read"
+limits = "100 searches a day; 10,000 units a day for the rest"
+terms_note = "Official API; statistics kept 30 days at most; no derived metrics; no scraping"
+how_to_use = ["search.list q='product review' regionCode=SA order=viewCount publishedAfter=12 months ago", "commentThreads.list on the top 3 videos: questions buyers ask"]
+decision_it_feeds = "objections for the page, sign of interest in the last 12 months"
+markets = ["global"]
+status = "verified"
+facts = ["youtube.api.search_calls", "youtube.api.units", "youtube.api.storage_days", "youtube.api.derived_metrics"]
+
+[[source]]
+id = "src.reddit"
+name = "Reddit"
+url = "https://techcrunch.com/2024/05/09/reddit-locks-down-its-public-data-in-new-content-policy-says-use-now-requires-a-contract"
+what = ["reviews", "demand"]
+access = "public page"
+automated = "no"
+auth = "none to read"
+cost = "0"
+limits = "not verified"
+terms_note = "Commercial use of the data needs a contract, by a news report; read single threads by hand"
+how_to_use = ["Site search inside Reddit: 'product' + 'broke', 'worth it'", "Hobby community of the niche: what they buy instead"]
+decision_it_feeds = "fixable_complaint_pct, wording"
+markets = ["US", "GB"]
+status = "partly verified"
+facts = ["reddit.data.commercial"]
+
+[[source]]
+id = "src.trustpilot"
+name = "Trustpilot"
+url = "https://developers.trustpilot.com/business-units-api-(public)"
+what = ["reviews", "supplier"]
+access = "official API"
+automated = "with approval"
+auth = "API key"
+cost = "not verified"
+limits = "score and counts, no review text in the public call"
+terms_note = "Mining and scraping banned without permission, AI agents included"
+how_to_use = ["business-units/find?name=supplier.com: score and number of reviews", "By hand: newest 1-star reviews of a supplier app or a courier"]
+decision_it_feeds = "supplier and platform vetting"
+markets = ["global"]
+status = "verified"
+facts = ["trustpilot.terms.automation", "trustpilot.api.public"]
+
+[[source]]
+id = "src.wikipedia"
+name = "Wikimedia pageviews API"
+url = "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/"
+what = ["trend"]
+access = "official API"
+automated = "yes"
+auth = "User-Agent header"
+cost = "0"
+limits = "no fixed limit; one request at a time"
+terms_note = "CC0 data, free to reuse"
+how_to_use = ["pageviews/per-article/ar.wikipedia/all-access/user/ARTICLE/monthly/2024010100/2026120100", "Compare the same article in ar, tr, en"]
+decision_it_feeds = "season and trend of a topic, not of a product"
+markets = ["global"]
+status = "verified"
+facts = ["wikimedia.api.limit", "wikimedia.api.user_agent", "wikimedia.api.licence"]
+
+[[source]]
+id = "src.gdelt"
+name = "GDELT DOC 2.0 API"
+url = "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/"
+what = ["trend", "law"]
+access = "official API"
+automated = "yes"
+auth = "none mentioned"
+cost = "no price stated on the page read"
+limits = "last 3 months by default, back to 2017 with dates"
+terms_note = "Licence text not found on the pages read"
+how_to_use = ["query='product recall' sourcecountry:EG mode=timelinevol", "query='import ban' + product class, article list, last 3 months"]
+decision_it_feeds = "news of bans, recalls and shortages"
+markets = ["global"]
+status = "partly verified"
+facts = ["gdelt.doc.history"]
+
+[[source]]
+id = "src.comtrade"
+name = "UN Comtrade API"
+url = "https://comtradewiki.azurewebsites.net/?p=78"
+what = ["trade", "trend"]
+access = "official API"
+automated = "yes"
+auth = "free key"
+cost = "0"
+limits = "500 calls a day, 100,000 rows a call; preview 500 rows"
+terms_note = "Internal use allowed, AI included; raw rows may not be republished"
+how_to_use = ["reporter=818 (Egypt), partner=156 (China), cmdCode=HS 6 digits, flow M, last 5 years", "Import value / kg = average import price of the class"]
+decision_it_feeds = "size of an import category, average import price as a check on quotes"
+markets = ["global"]
+status = "verified"
+facts = ["comtrade.free.calls", "comtrade.free.records", "comtrade.preview.records", "comtrade.reuse.internal"]
+
+[[source]]
+id = "src.worldbank"
+name = "World Bank Indicators API"
+url = "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api"
+what = ["demand"]
+access = "official API"
+automated = "yes"
+auth = "none"
+cost = "0"
+limits = "not stated"
+terms_note = "Commercial reuse allowed with credit"
+how_to_use = ["https://api.worldbank.org/v2/country/EG;SA;TR/indicator/IT.NET.USER.ZS?format=json&date=2015:2025", "SP.POP.TOTL and NY.GDP.PCAP.PP.CD for the same countries"]
+decision_it_feeds = "online population and price level (already in data/markets/worldbank.csv)"
+markets = ["global"]
+status = "verified"
+facts = ["worldbank.api.auth", "worldbank.data.licence"]
+
+[[source]]
+id = "src.eurostat"
+name = "Eurostat statistics API"
+url = "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics"
+what = ["demand", "trade", "price"]
+access = "official API"
+automated = "yes"
+auth = "none mentioned"
+cost = "no price stated on the page read"
+limits = "large answers come later (asynchronous)"
+terms_note = "Reuse conditions not read on the API page"
+how_to_use = ["https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ib20?geo=DE : what people buy online (check the dataset code first)", "Comext tables by product code for imports from China"]
+decision_it_feeds = "which goods sell online per country"
+markets = ["EU"]
+status = "partly verified"
+facts = ["eurostat.api.format"]
+
+[[source]]
+id = "src.census-trade"
+name = "US Census international trade API"
+url = "https://cdn.www.census.gov/data/developers/data-sets/international-trade.html"
+what = ["trade", "trend"]
+access = "official API"
+automated = "yes"
+auth = "API key"
+cost = "no price stated on the page read"
+limits = "monthly, from January 2010"
+terms_note = "Public US data"
+how_to_use = ["timeseries/intltrade/imports/hs?get=I_COMMODITY,GEN_VAL_MO&I_COMMODITY=9503&CTY_CODE=5700&time=2026-10", "Same month in 3 years: growth of the category"]
+decision_it_feeds = "US import trend of the category before a bulk order"
+markets = ["US"]
+status = "verified"
+facts = ["census.trade.key", "census.trade.start"]
+
+[[source]]
+id = "src.usitc-hts"
+name = "USITC tariff schedule API"
+url = "https://www.usitc.gov/documents/hts/hts_external_user_guide.pdf"
+what = ["law", "trade"]
+access = "official API"
+automated = "yes"
+auth = "none"
+cost = "0"
+limits = "100 lines a search"
+terms_note = "Published for open use by the US government"
+how_to_use = ["https://hts.usitc.gov/reststop/search?keyword=yoga+mat", "exportList?from=9503&to=9504&format=JSON ; then add the extra duties in us.tariff.*"]
+decision_it_feeds = "duty_rate for the US"
+markets = ["US"]
+status = "verified"
+facts = ["usitc.hts.api", "us.tariff.china.stack_example_list4a"]
+
+[[source]]
+id = "src.taric"
+name = "EU TARIC consultation"
+url = "https://ec.europa.eu/taxation_customs/dds2/taric"
+what = ["law", "trade"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "updated daily"
+terms_note = "No automated-access condition stated: look up by hand"
+how_to_use = ["Goods code + origin CN: duty, anti-dumping, licences", "Read every footnote: anti-dumping duty comes on top and can be far larger (know-how)"]
+decision_it_feeds = "duty_rate for the EU, hidden anti-dumping duty"
+markets = ["EU"]
+status = "verified"
+facts = ["taric.lookup"]
+
+[[source]]
+id = "src.uk-tariff"
+name = "GOV.UK Trade Tariff API"
+url = "https://api.gov.uk/hmrc/gov-uk-trade-tariff-api/"
+what = ["law", "trade"]
+access = "official API"
+automated = "yes"
+auth = "none mentioned; a developer portal exists"
+cost = "0"
+limits = "not stated"
+terms_note = "Open Government Licence"
+how_to_use = ["https://www.trade-tariff.service.gov.uk/uk/api/commodities/CODE", "Read the measures for origin CN"]
+decision_it_feeds = "duty_rate for the UK"
+markets = ["GB"]
+status = "verified"
+facts = ["uk.tariff.api.licence"]
+
+[[source]]
+id = "src.cpsc-recalls"
+name = "CPSC recall API"
+url = "https://www.cpsc.gov/en/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information/"
+what = ["law", "reviews"]
+access = "official API"
+automated = "yes"
+auth = "none"
+cost = "0"
+limits = "not stated"
+terms_note = "Public US data"
+how_to_use = ["https://www.saferproducts.gov/RestWebServices/Recall?ProductName=blender&format=json", "Same with RecallDescription=lithium"]
+decision_it_feeds = "recalls_same_fault; the fault to test on the sample"
+markets = ["US"]
+status = "verified"
+facts = ["cpsc.recall.api"]
+
+[[source]]
+id = "src.safety-gate"
+name = "EU Safety Gate alerts"
+url = "https://ec.europa.eu/safety-gate/"
+what = ["law", "reviews"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "weekly alerts; export not verified"
+terms_note = "Search by hand (gap on export and reuse)"
+how_to_use = ["Category + 'China' + last 12 months: read the risk and the measure taken", "Search the supplier's brand and model number"]
+decision_it_feeds = "recalls_same_fault"
+markets = ["EU"]
+status = "unverified"
+facts = []
+
+[[source]]
+id = "src.uk-recalls"
+name = "UK product recalls and alerts"
+url = "https://www.gov.uk/guidance/product-recalls-and-alerts"
+what = ["law", "reviews"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "e-mail updates available"
+terms_note = "Public government list"
+how_to_use = ["Search the product type; read alerts for whole categories", "Subscribe the shop's address to updates"]
+decision_it_feeds = "recalls_same_fault"
+markets = ["GB"]
+status = "verified"
+facts = ["uk.recalls.list"]
+
+[[source]]
+id = "src.uspto"
+name = "USPTO trademark search"
+url = "https://www.uspto.gov/trademarks/search/federal-trademark-searching"
+what = ["law"]
+access = "public page"
+automated = "no"
+auth = "none to search"
+cost = "0"
+limits = "one step of a clearance search only"
+terms_note = "Hand search; an automated rule was not found on the page read"
+how_to_use = ["Name + spelling variants, live marks, class of the goods", "Design code search for a logo or shape"]
+decision_it_feeds = "trademark_search"
+markets = ["US"]
+status = "partly verified"
+facts = ["uspto.search.scope"]
+
+[[source]]
+id = "src.euipo-tmview"
+name = "EUIPO TMview and its API"
+url = "https://dev.euipo.europa.eu/product"
+what = ["law"]
+access = "official API"
+automated = "yes"
+auth = "EUIPO account"
+cost = "not stated"
+limits = "600 searches and 2,000 detail requests a day; EU and national EU marks"
+terms_note = "Official API under its terms of use (read in a news item of the Danish IP office)"
+how_to_use = ["TMview Search: mark name, offices EM+DE+FR, Nice class of the goods", "DesignView by hand for the product shape"]
+decision_it_feeds = "trademark_search, image_search"
+markets = ["EU", "GB"]
+status = "partly verified"
+facts = ["euipo.tmview.api.limit"]
+
+[[source]]
+id = "src.wipo-brand"
+name = "WIPO Global Brand Database"
+url = "https://www.wipo.int/reference/en/branddb/"
+what = ["law"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "hand use only"
+terms_note = "Automated queries, bulk download and scraping are prohibited"
+how_to_use = ["Name + country EG, SA, AE or TR where covered", "Image search with the supplier's logo"]
+decision_it_feeds = "trademark_search outside the US and EU"
+markets = ["global"]
+status = "verified"
+facts = ["wipo.branddb.automation"]
+
+[[source]]
+id = "src.companies-house"
+name = "UK Companies House API"
+url = "https://developer-specs.company-information.service.gov.uk/guides/rateLimiting"
+what = ["supplier"]
+access = "official API"
+automated = "yes"
+auth = "API key"
+cost = "no price stated on the page read"
+limits = "600 requests in 5 minutes"
+terms_note = "Official public register"
+how_to_use = ["search/companies?q=supplier name", "company/NUMBER: status, age, last accounts"]
+decision_it_feeds = "licence_checked for UK suppliers"
+markets = ["GB"]
+status = "verified"
+facts = ["uk.companieshouse.api.limit"]
+
+[[source]]
+id = "src.national-registers"
+name = "National company registers (China GSXT, Turkey, Egypt, Gulf)"
+url = "https://opencorporates.com/pricing/"
+what = ["supplier"]
+access = "public page"
+automated = "no"
+auth = "varies"
+cost = "0; OpenCorporates API from 2,250 GBP a year"
+limits = "not verified"
+terms_note = "Look one company up by hand. The Chinese register's own page was not read; ask the supplier for the 18-character code on the licence"
+how_to_use = ["Company number on the licence: active? age? does the business scope include making this product?", "Name on the licence = bank account holder = invoice"]
+decision_it_feeds = "licence_checked, name_matches_bank"
+markets = ["CN", "TR", "EG", "SA", "AE"]
+status = "unverified"
+facts = ["opencorporates.api.price"]
+
+[[source]]
+id = "src.alibaba-pages"
+name = "Alibaba.com, Made-in-China and Global Sources listings"
+url = "https://www.alibaba.com/"
+what = ["supplier", "price"]
+access = "public page"
+automated = "no"
+auth = "buyer account to ask for quotes (owner's step)"
+cost = "0"
+limits = "listing prices are opening offers"
+terms_note = "Terms and API of Alibaba.com were not read (gap): by hand, or through the owner's account. Listed prices already collected: `playbook find price alibaba`"
+how_to_use = ["Search with 'Trade Assurance' and 'Verified' filters; note price at your quantity from 5 suppliers", "Send template supplier.first_message.en to all five the same day"]
+decision_it_feeds = "goods_usd, supplier shortlist"
+markets = ["global"]
+status = "partly verified"
+facts = ["alibaba.trade-assurance.cost", "alibaba.trade-assurance.refund.days"]
+
+[[source]]
+id = "src.1688"
+name = "1688.com"
+url = "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20240913201059451/20240913201059451.html"
+what = ["supplier", "price"]
+access = "public page"
+automated = "no"
+auth = "Chinese-language site; an agent buys for you"
+cost = "0 to look; agent about 5%"
+limits = "domestic Chinese prices, no export papers"
+terms_note = "Systematic retrieval banned without written permission, by robots or by hand; partner APIs exist but access was not verified"
+how_to_use = ["Picture search with the product photo: factory price against the Alibaba quote", "Ask an agent for the factory invoice, not only the total"]
+decision_it_feeds = "floor of goods_usd in a negotiation"
+markets = ["CN"]
+status = "verified"
+facts = ["1688.terms.automation", "jingsourcing.1688.fee", "agent.fee.free-model.hidden"]
+
+[[source]]
+id = "src.aliexpress"
+name = "AliExpress"
+url = "https://www.aliexpress.com/"
+what = ["supplier", "price"]
+access = "public page"
+automated = "no"
+auth = "dropshipping API through an approved app; not verified"
+cost = "0"
+limits = "15-day dispute window"
+terms_note = "Official API pages did not come up (gap): use the link through DSers, or by hand"
+how_to_use = ["Order count and newest reviews with photos for the target country", "Order one unit to the target country: that is the sample"]
+decision_it_feeds = "sample_days_door, cheap first sample"
+markets = ["global"]
+status = "partly verified"
+facts = ["aliexpress.dispute.window.days", "dsers.basic.monthly"]
+
+[[source]]
+id = "src.cj-api"
+name = "CJ Dropshipping API and MCP"
+url = "https://developers.cjdropshipping.com/"
+what = ["supplier", "price"]
+access = "official API"
+automated = "yes"
+auth = "free account key"
+cost = "0; paid tier faster"
+limits = "1 request a second free; token 180 days"
+terms_note = "Official API for account holders"
+how_to_use = ["Product search by keyword and warehouse country: cost, weight, stock", "Freight calculation to the target country for that weight"]
+decision_it_feeds = "goods_usd, shipping_usd"
+markets = ["global"]
+status = "partly verified"
+facts = ["cj.api.rate.free", "cj.api.token.days", "cj.mcp.price"]
+
+[[source]]
+id = "src.capmas"
+name = "Egypt CAPMAS statistics"
+url = "https://censusinfo.capmas.gov.eg/metadata-en-v4.2/index.php/catalog/440/accesspolicy"
+what = ["price", "trade"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "index numbers, not shop prices; newest issue not checked"
+terms_note = "No special access conditions beyond the statistics law"
+how_to_use = ["Consumer price bulletin: group index for furnishings, clothing: price rises to plan for", "Foreign trade bulletin for the import category"]
+decision_it_feeds = "how fast to re-price in Egypt"
+markets = ["EG"]
+status = "partly verified"
+facts = ["eg.capmas.cpi_bulletin"]
+
+[[source]]
+id = "src.uae-opendata"
+name = "UAE open data (Bayanat, FCSC)"
+url = "https://opendata.fcsc.gov.ae/p/about"
+what = ["trade", "demand"]
+access = "public dataset"
+automated = "yes"
+auth = "none mentioned"
+cost = "0"
+limits = "dataset years vary"
+terms_note = "Free to use, reuse and share"
+how_to_use = ["Foreign trade by HS section and partner", "Population by emirate and nationality group"]
+decision_it_feeds = "size of an import category in the UAE"
+markets = ["AE"]
+status = "verified"
+facts = ["uae.opendata.reuse"]
+
+[[source]]
+id = "src.gastat"
+name = "Saudi GASTAT statistics"
+url = "https://www.stats.gov.sa/en/statistics"
+what = ["price", "demand"]
+access = "public page"
+automated = "no"
+auth = "none"
+cost = "0"
+limits = "average-price page refused our reader"
+terms_note = "Not verified (gap)"
+how_to_use = ["Average prices of goods and services: durable goods lines", "Household spending survey"]
+decision_it_feeds = "price_level check for Saudi Arabia"
+markets = ["SA"]
+status = "unverified"
+facts = []
+
+[[source]]
+id = "src.tuik"
+name = "Turkey TUIK data portal and SDMX service"
+url = "https://veriportali.tuik.gov.tr/en/sdmx-web-service-documentation"
+what = ["trade", "price"]
+access = "official API"
+automated = "yes"
+auth = "API key"
+cost = "not verified"
+limits = "not verified"
+terms_note = "Official service that needs a key"
+how_to_use = ["CPI item groups by month", "Foreign trade by HS chapter and partner"]
+decision_it_feeds = "re-pricing pace and import trend in Turkey"
+markets = ["TR"]
+status = "partly verified"
+facts = ["tr.tuik.sdmx_auth"]

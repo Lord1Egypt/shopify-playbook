@@ -1,0 +1,868 @@
+# Channel prices and rules read on 2026-12-30 for data/channels.toml. Older ad benchmarks live in ads.toml.
+
+[[fact]]
+id = "reddit.budget.min.daily"
+market = "global"
+claim = "Reddit Ads minimum daily budget, standard campaign"
+value = 5
+unit = "USD/day"
+source_url = "https://www.stackmatix.com/blog/reddit-ads-minimum-spend"
+source_type = "secondary"
+quote = "Daily budget minimum: $5 per day"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-09"
+notes = "Agency page; Reddit's own help page not found by search"
+
+[[fact]]
+id = "reddit.budget.min.daily.max"
+market = "global"
+claim = "Reddit Ads minimum daily budget, Max campaigns (automated)"
+value = 20
+unit = "USD/day"
+source_url = "https://www.stackmatix.com/blog/reddit-ads-minimum-spend"
+source_type = "secondary"
+quote = "Daily budget minimum: $20 per day"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-09"
+
+[[fact]]
+id = "telegram.ads.cpm.min"
+market = "global"
+claim = "Telegram Ads minimum CPM"
+value = 0.1
+unit = "TON"
+source_url = "https://ads.telegram.org/getting-started"
+source_type = "official"
+quote = "The minimum CPM for a sponsored message is 0.1 Toncoin."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "telegram.ads.placement"
+market = "global"
+claim = "Telegram Ads show in public channels of 1000+ subscribers"
+value = 1000
+unit = "subscribers"
+source_url = "https://ads.telegram.org/getting-started"
+source_type = "official"
+quote = "Ads are displayed in public channels with 1000+ subscribers."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "telegram.ads.links"
+market = "global"
+claim = "Telegram Ads links must point to a Telegram channel or bot, not to a shop"
+value = "channel or bot only"
+unit = "text"
+source_url = "https://ads.telegram.org/getting-started"
+source_type = "official"
+quote = "All links included in the Text and URL field must link to a channel or bot on Telegram."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Buy path is therefore ad, then channel or bot, then shop: one extra step"
+
+[[fact]]
+id = "etsy.ads.budget.min"
+market = "global"
+claim = "Etsy Ads minimum daily budget"
+value = 1
+unit = "USD/day"
+source_url = "https://help.etsy.com/hc/articles/360033701174"
+source_type = "official"
+quote = "The minimum daily budget is $1, and you can change your budget at any time."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.ads.budget.start-max"
+market = "global"
+claim = "Etsy Ads maximum daily budget for a new advertiser"
+value = 25
+unit = "USD/day"
+source_url = "https://help.etsy.com/hc/articles/360033701174"
+source_type = "official"
+quote = "All sellers start with a maximum daily budget of $25."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.ads.wait.new-shop"
+market = "global"
+claim = "A new Etsy shop waits this long before Etsy Ads"
+value = 15
+unit = "days"
+source_url = "https://help.etsy.com/hc/articles/360033701174"
+source_type = "official"
+quote = "After opening your Etsy shop, there is a 15 day waiting period before you can begin an Etsy Ads campaign."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.ads.read.days"
+market = "global"
+claim = "Etsy advises running an ads strategy this long before changing it"
+value = 30
+unit = "days"
+source_url = "https://help.etsy.com/hc/articles/360033701174"
+source_type = "official"
+quote = "We recommend running a strategy for at least 30 days"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "chatgpt.ads.cpc"
+market = "global"
+claim = "ChatGPT ads: self-serve Ads Manager offers CPC, charged on clicks only"
+value = "CPM or CPC, self-serve beta"
+unit = "text"
+source_url = "https://openai.com/index/new-ways-to-buy-chatgpt-ads"
+source_type = "official"
+quote = "Advertisers are only charged based on a click outcome"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-05"
+notes = "No minimum spend and no country list on this page"
+
+[[fact]]
+id = "google.lift.min"
+market = "global"
+claim = "Google Ads incrementality experiment, minimum spend after the change"
+value = 5000
+unit = "USD/experiment"
+source_url = "https://support.google.com/google-ads/answer/16719772?hl=en"
+source_type = "official"
+quote = "What once might have cost upwards of $100,000 for a single experiment can now be done for $5,000."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "google.demandgen.budget.min"
+market = "global"
+claim = "Demand Gen (YouTube, Discover, Gmail): Google's floor to avoid a cold start"
+value = 100
+unit = "USD/day/ad group"
+source_url = "https://support.google.com/google-ads/answer/14718973"
+source_type = "official"
+quote = "a minimum daily budget of at least $100 USD per day, per ad group will help avoid a cold start"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "google.demandgen.budget.tcpa-multiple"
+market = "global"
+claim = "Demand Gen: recommended budget as a multiple of target CPA"
+value = 20
+unit = "x target CPA"
+source_url = "https://support.google.com/google-ads/answer/14718973"
+source_type = "official"
+quote = "we recommend setting a budget that's at least 20 times your average target CPA for conversion bidding"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "google.pmax.run.weeks"
+market = "global"
+claim = "Performance Max: Google advises running a new campaign this long"
+value = 6
+unit = "weeks"
+source_url = "https://support.google.com/google-ads/answer/11385582?hl=en"
+source_type = "official"
+quote = "Run new campaigns for at least 6 weeks."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "taboola.budget.recommended.min"
+market = "global"
+claim = "Taboola Realize (native ads): recommended daily budget floor per campaign"
+value = 50
+unit = "USD/day"
+source_url = "https://realize.com/help/en/articles/3878086-setting-your-budget-and-pacing"
+source_type = "official"
+quote = "The recommended daily budget per campaign is 10 times your CPA goal, or at least $50 USD."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "taboola.budget.cpa-multiple"
+market = "global"
+claim = "Taboola Realize: recommended daily budget as a multiple of the CPA goal"
+value = 10
+unit = "x CPA goal"
+source_url = "https://realize.com/help/en/articles/3878086-setting-your-budget-and-pacing"
+source_type = "official"
+quote = "The recommended daily budget per campaign is 10 times your CPA goal, or at least $50 USD."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "trendyol.ads.product.budget.min"
+market = "TR"
+claim = "Trendyol product ads: minimum budget per product per day"
+value = 10
+unit = "TRY/product/day"
+source_url = "https://www.ticimax.com/blog/trendyol-reklam-verme"
+source_type = "secondary"
+quote = "minimum her ürün için 10 TL/gün"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-03-03"
+notes = "Page first published 2022, updated March 2026; check the seller panel before planning"
+
+[[fact]]
+id = "microsoft.ads.autobid.min-conversions"
+market = "global"
+claim = "Microsoft Ads: automated bidding stops optimising under this many conversions in 30 days"
+value = 30
+unit = "conversions/30 days"
+source_url = "https://learn.microsoft.com/en-us/advertising/guides/budget-bid-strategies"
+source_type = "official"
+quote = "If your campaign falls below 30 conversions over any 30-day period, Maximize Conversions will stop optimizing your bids."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.promoted.general.window"
+market = "US"
+claim = "eBay Promoted Listings general: ad fee is owed when the item sells within this window after any buyer's click"
+value = 30
+unit = "days"
+source_url = "https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164"
+source_type = "official"
+quote = "You will only be charged when the promoted item sells within 30 days of a click on your ad."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page says the click can come from any buyer, so organic sales are charged too"
+
+[[fact]]
+id = "ebay.promoted.general.rate.min"
+market = "US"
+claim = "eBay Promoted Listings general: lowest ad rate on the total sale amount"
+value = 2
+unit = "percent"
+source_url = "https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164"
+source_type = "official"
+quote = "You choose an ad rate between 2% - 100% of the item's total sale amount."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.promoted.eligibility"
+market = "US"
+claim = "eBay Promoted Listings need Above Standard or Top Rated status and account activity"
+value = "seller level required"
+unit = "text"
+source_url = "https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164"
+source_type = "official"
+quote = "Above Standard or Top Rated sellers with enough account activity can promote fixed price listings for most categories."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.pecr.b2b.email.companies"
+market = "GB"
+claim = "UK: cold marketing email to companies is outside the PECR consent rule"
+value = "consent rule does not apply to corporate subscribers"
+unit = "text"
+source_url = "https://ico.org.uk/for-organisations/direct-marketing/business-to-business-marketing"
+source_type = "government"
+quote = "The PECR rule on direct marketing by electronic mail does not apply to corporate subscribers."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Identify yourself, give an opt-out address, honour objections; UK GDPR still covers named people"
+
+[[fact]]
+id = "uk.pecr.b2b.email.sole-traders"
+market = "GB"
+claim = "UK: sole traders and some partnerships count as individuals, so consent or soft opt-in is needed"
+value = "treated as individuals"
+unit = "text"
+source_url = "https://ico.org.uk/for-organisations/direct-marketing/business-to-business-marketing"
+source_type = "government"
+quote = "they are treated the same as individuals and have greater protections under PECR."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.uwg.b2b.email"
+market = "DE"
+claim = "Germany: marketing email needs prior express consent, businesses included"
+value = "express consent required"
+unit = "text"
+source_url = "https://www.ihk.de/duesseldorf/recht-und-steuern/recht/merkblaetter-von-a-bis-z/werbung-per-telefon-fax-und-e-mail-5852168"
+source_type = "secondary"
+quote = "Sie ist zulässig, wenn der Empfänger, wie bei der Faxwerbung, sein Einverständnis vorher ausdrücklich erklärt hat"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Chamber of commerce guide to UWG section 7"
+
+[[fact]]
+id = "de.uwg.b2b.phone"
+market = "DE"
+claim = "Germany: a sales call to a business needs at least presumed consent"
+value = "presumed consent enough"
+unit = "text"
+source_url = "https://www.ihk.de/duesseldorf/recht-und-steuern/recht/merkblaetter-von-a-bis-z/werbung-per-telefon-fax-und-e-mail-5852168"
+source_type = "secondary"
+quote = "ist nach § 7 Abs. 2 Nr. 2 UWG die mutmaßliche Einwilligung des Adressaten ausreichend."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A general business link to the callee's trade is not enough, says the same page"
+
+[[fact]]
+id = "de.uwg.letter"
+market = "DE"
+claim = "Germany: advertising by post is allowed in principle"
+value = "allowed"
+unit = "text"
+source_url = "https://www.ihk.de/duesseldorf/recht-und-steuern/recht/merkblaetter-von-a-bis-z/werbung-per-telefon-fax-und-e-mail-5852168"
+source_type = "secondary"
+quote = "Werbung per Brief bzw. Werbewurfsendung (z. B. auch Flyer, Prospekte) ist grundsätzlich zulässig."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "shopify.collabs.fee"
+market = "global"
+claim = "Shopify Collabs: fee on each automatic commission payment to a creator"
+value = 2.9
+unit = "percent of commission"
+source_url = "https://help.shopify.com/en/manual/promoting-marketing/collabs/merchants/payments"
+source_type = "official"
+quote = "There's a 2.9% processing fee applied to every automatic commission payment, which is reflected in your Shopify bill."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "awin.access.monthly"
+market = "global"
+claim = "Awin affiliate network, Access plan"
+value = 99
+unit = "USD/month"
+source_url = "https://awin.com/pricing"
+source_type = "official"
+quote = "$99 per month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "awin.access.tracking"
+market = "global"
+claim = "Awin Access plan: tracking fee per transaction, on top of the partner's commission"
+value = 3.5
+unit = "percent"
+source_url = "https://awin.com/pricing"
+source_type = "official"
+quote = "+ 3.5% per transaction (tracking fee)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "idealo.deposit"
+market = "DE"
+claim = "idealo price comparison asks shops for a refundable safety deposit"
+value = "deposit required, amount not public"
+unit = "text"
+source_url = "https://partner.idealo.com/uk/learning-center"
+source_type = "official"
+quote = "The safety deposit is a form of security for us in the event that invoices are not paid."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "idealo.budget.stop"
+market = "DE"
+claim = "idealo listings go offline when the monthly budget is used up"
+value = "listing offline at budget"
+unit = "text"
+source_url = "https://partner.idealo.com/uk/learning-center"
+source_type = "official"
+quote = "Your monthly budget has been reached"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "akakce.easy-order.commission"
+market = "TR"
+claim = "Akakçe price comparison: commission on 'kolay sipariş' orders"
+value = 2.9
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/akakce-komisyon-oranlari"
+source_type = "secondary"
+quote = "1000 TL ve üzeri satışlarda yüzde 2,90 şeklindedir."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-11-05"
+notes = "Same rate printed for every bracket; a separate transaction fee exists without a figure"
+
+[[fact]]
+id = "akakce.credit.min"
+market = "TR"
+claim = "Akakçe: minimum credit a shop must load"
+value = 500
+unit = "TRY"
+source_url = "https://www.ticimax.com/blog/akakce-komisyon-oranlari"
+source_type = "secondary"
+quote = "Minimum kredi yüklemesi ise 500 TL olarak belirlenmiştir."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-11-05"
+
+[[fact]]
+id = "noon.ads.targeting"
+market = "AE"
+claim = "noon product ads: automatic or manual (keyword, product, category) targeting"
+value = "auto or manual"
+unit = "text"
+source_url = "https://intercom.help/noon-adsupport/en/articles/10682293-create-a-product-ads-campaign"
+source_type = "official"
+quote = "Choose either Auto Targeting or Manual Targeting as the campaign's targeting method."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "whatnot.commission.us"
+market = "US"
+claim = "Whatnot live shopping: standard-tier commission in most categories"
+value = 8
+unit = "percent"
+source_url = "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-s-Selling-and-Processing-Fees"
+source_type = "official"
+quote = "8.00%"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "whatnot.processing.us"
+market = "US"
+claim = "Whatnot: payment processing, plus 0.30 USD"
+value = 2.9
+unit = "percent"
+source_url = "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-s-Selling-and-Processing-Fees"
+source_type = "official"
+quote = "2.9% + $0.30 per transaction"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "whatnot.commission.uk-eu"
+market = "EU"
+claim = "Whatnot: standard-tier commission in the UK, AT, BE, DE, FR, NL for most categories, before VAT"
+value = 6.67
+unit = "percent"
+source_url = "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-s-Selling-and-Processing-Fees"
+source_type = "official"
+quote = "6.67%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Processing 2.42% + 0.25 EUR or GBP comes on top"
+
+[[fact]]
+id = "chatgpt.feed.onboarding"
+market = "global"
+claim = "ChatGPT product feed: a shop can start by itself in Business Hub"
+value = "open, self-service"
+unit = "text"
+source_url = "https://developers.openai.com/commerce/product-feeds/onboarding"
+source_type = "official"
+quote = "Businesses can start in Business Hub."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Upload, hosted URL or SFTP; identity check before upload; no cost or country list on the page"
+
+[[fact]]
+id = "whatsapp.marketing.us.blocked"
+market = "US"
+claim = "WhatsApp marketing templates to US numbers are blocked by Meta since April 2025"
+value = "blocked"
+unit = "text"
+source_url = "https://help.klaviyo.com/hc/en-us/articles/46890922548507"
+source_type = "vendor"
+quote = "As of April 1, 2025, Meta blocks delivery of all WhatsApp marketing template messages"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-03"
+notes = "A US WhatsApp price exists (whatsapp.marketing.us.2027) but do not plan on it: use email or SMS in the US"
+
+[[fact]]
+id = "us.tcpa.fifth-circuit.2026"
+market = "US"
+claim = "US: the Fifth Circuit no longer reads the TCPA as requiring WRITTEN consent for automated telemarketing calls"
+value = "written consent not required there, still required elsewhere"
+unit = "text"
+source_url = "https://www.hklaw.com/en/insights/publications/2026/03/tcpa-reset-fifth-circuit-rejects-prior-express-written-consent-rule"
+source_type = "secondary"
+quote = "does not require prior express written consent for automated or prerecorded telemarketing calls to cellphones."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-02"
+notes = "Other circuits and state laws differ: keep collecting written opt-in for SMS nationwide"
+
+[[fact]]
+id = "us.ftc.endorsement.monitor"
+market = "US"
+claim = "US: the brand must train and monitor its creators and affiliates"
+value = "brand duty"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking?mode=jqm"
+source_type = "government"
+quote = "Advertisers need to have reasonable programs in place to train and monitor members of their network."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ftc.endorsement.free-product"
+market = "US"
+claim = "US: a gifted product must be disclosed when promotion is expected"
+value = "disclosure required"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking?mode=jqm"
+source_type = "government"
+quote = "free products or other perks with the expectation that you’ll promote"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "haro.price.source"
+market = "global"
+claim = "HARO (journalist requests): cost for a source"
+value = 0
+unit = "USD/month"
+source_url = "https://www.helpareporter.com/compare/haro-vs-qwoted.md"
+source_type = "official"
+quote = "It is free for journalists and for sources."
+accessed = 2026-12-30
+confidence = "high"
+derived = "free = 0"
+
+[[fact]]
+id = "qwoted.free.pitches"
+market = "global"
+claim = "Qwoted free plan: pitches a month"
+value = 2
+unit = "pitches/month"
+source_url = "https://www.helpareporter.com/compare/haro-vs-qwoted.md"
+source_type = "vendor"
+quote = "Its free plan includes 2 pitches a month."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Stated by a competitor (HARO)"
+
+[[fact]]
+id = "amazon.ads.sp.budget.min"
+market = "US"
+claim = "Amazon Sponsored Products minimum daily budget"
+value = 1
+unit = "USD/day"
+source_url = "https://advertising.amazon.com/resources/faq"
+source_type = "official"
+quote = "The minimum daily budget for Sponsored Products is $1.00 (or equivalent in local currency)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.ads.sp.featured-offer"
+market = "global"
+claim = "Amazon ads stop when the listing is not the Featured Offer or is out of stock"
+value = "ad does not display"
+unit = "text"
+source_url = "https://advertising.amazon.com/resources/faq"
+source_type = "official"
+quote = "If your product isn't the Featured Offer or is out of stock, your ad will not display."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.inserts.review-bias"
+market = "global"
+claim = "Amazon: a pack insert may not ask for biased review feedback"
+value = "prohibited"
+unit = "text"
+source_url = "https://sellercentral-europe.amazon.com/seller-forums/discussions/t/3993a522-f22b-4e77-9c1c-e2fccb46789b"
+source_type = "official"
+quote = "ask a customer to leave specific biased feedback on product reviews"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Forum post by an Amazon moderator account"
+
+[[fact]]
+id = "amazon.inserts.incentive"
+market = "global"
+claim = "Amazon: a pack insert may not offer anything for a review"
+value = "prohibited"
+unit = "text"
+source_url = "https://sellercentral-europe.amazon.com/seller-forums/discussions/t/3993a522-f22b-4e77-9c1c-e2fccb46789b"
+source_type = "official"
+quote = "offer incentives for a review such as Coupons or free products"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "amazon.inserts.off-platform"
+market = "global"
+claim = "Amazon: a pack insert may not pull the buyer into contact outside Buyer-Seller Messaging"
+value = "prohibited"
+unit = "text"
+source_url = "https://sellercentral-europe.amazon.com/seller-forums/discussions/t/3993a522-f22b-4e77-9c1c-e2fccb46789b"
+source_type = "official"
+quote = "ask customers to contact you outside of Buyer-Seller Messaging platform."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So 'move marketplace buyers to my store with a card in the box' is not open on Amazon"
+
+[[fact]]
+id = "x.ads.min-spend"
+market = "global"
+claim = "X Ads minimum spend"
+value = 0
+unit = "USD"
+source_url = "https://help.x.com/en/business-and-advertising/ads-pricing"
+source_type = "official"
+quote = "There is no minimum spend required for"
+accessed = 2026-12-30
+confidence = "high"
+derived = "no minimum = 0"
+
+[[fact]]
+id = "tr.iys.registration"
+market = "TR"
+claim = "Turkey: every sender of commercial email, SMS or calls must register with İYS"
+value = "registration required"
+unit = "text"
+source_url = "https://ikas.com/tr/blog/iys-ileti-yonetim-sistemi-nedir"
+source_type = "secondary"
+quote = "tüm gerçek ve tüzel kişiler, İYS'ye kayıt olmak zorundadır."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.iys.b2b-exempt"
+market = "TR"
+claim = "Turkey: no prior consent is needed for commercial messages to merchants and tradespeople"
+value = "consent not required for tacir/esnaf"
+unit = "text"
+source_url = "https://ikas.com/tr/blog/iys-ileti-yonetim-sistemi-nedir"
+source_type = "secondary"
+quote = "Tacir ve esnaflara ticari elektronik iletiler gönderirken onay alma zorunluluğu bulunmamaktadır."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Honour a refusal; the ministry page read does not repeat the rule"
+
+[[fact]]
+id = "in.sms.registration"
+market = "IN"
+claim = "India: a business registers itself, its sender header and its templates before commercial SMS"
+value = "registration required"
+unit = "text"
+source_url = "https://trai.gov.in/advice-to-senders"
+source_type = "government"
+quote = "Principal entities are required to register their content template structure"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "in.sms.consent"
+market = "IN"
+claim = "India: commercial SMS needs consent collected through a registered consent template"
+value = "consent required"
+unit = "text"
+source_url = "https://trai.gov.in/advice-to-senders"
+source_type = "government"
+quote = "you must acquire consent of customers through a registered consent template"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.budget.min.secondary"
+market = "global"
+claim = "Meta ads: minimum daily budget quoted for click and page-view goals"
+value = 5
+unit = "USD/day"
+source_url = "https://cropink.com/minimum-budget-for-facebook-ads"
+source_type = "secondary"
+quote = "Link clicks, engagement, or landing page views: $5 per day"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-30"
+notes = "Tool vendor's page; the account's own number comes from GET act_ID/minimum_budgets"
+
+[[fact]]
+id = "meta.lift.holdout.advice"
+market = "global"
+claim = "Meta conversion lift: holdout share advised by Triple Whale"
+value = "10-20"
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/meta-conversion-lift-test.md"
+source_type = "vendor"
+quote = "A 10–20% holdout is ideal"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tiktok.gmvmax.roi.hold"
+market = "global"
+claim = "TikTok GMV Max: budget rule for product campaigns, from sales history"
+value = "2 x non-LIVE GMV / ROI target"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/best-practices-for-product-gmv-max?lang=en"
+source_type = "official"
+quote = "Recommended budget = 2 × Historical non-LIVE GMV ÷ ROI target."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Useless before the first shop sales: there is no history to divide"
+
+[[fact]]
+id = "ai.geo.visibility"
+market = "global"
+claim = "AI answer engines: page rewriting raised a source's visibility in answers by up to this much in a benchmark"
+value = 40
+unit = "percent"
+source_url = "https://arxiv.org/abs/2311.09735v1"
+source_type = "dataset"
+quote = "GEO can boost visibility by up to $40\\%$ in generative engine responses."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-11"
+notes = "Visibility in answers, not visits or sales; 2023 engines"
+
+[[fact]]
+id = "insert.handwritten.repeat"
+market = "global"
+claim = "A handwritten thank-you letter raised repeat purchase in a randomised field test; printed and photocopied ones did not"
+value = "handwritten works, printed does not"
+unit = "text"
+source_url = "https://www.bschool.cuhk.edu.hk/events/sincerity-begets-business-on-the-effectiveness-of-appreciation-letters-in-inducing-repeat-online-purchase"
+source_type = "secondary"
+quote = "whereas printed letters and photocopies of handwritten letters were not effective."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "2,000 consumers followed 6 months; the abstract gives no size of effect"
+
+[[fact]]
+id = "youcan.confirm.credit.min"
+market = "MA"
+claim = "YouCan Confirm (Morocco order-confirmation call service): minimum credit to start"
+value = 100
+unit = "MAD"
+source_url = "https://youcan.shop/en/help/blog/confirm"
+source_type = "official"
+quote = "a minimum credit of 100 MAD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Price per order is shown only in the seller dashboard; agents also upsell"
+
+[[fact]]
+id = "reddit.policy.spam"
+market = "global"
+claim = "Reddit sitewide rule 2: no spamming or ban evasion; each community sets its own promotion rule"
+value = "spam and ban evasion prohibited"
+unit = "text"
+source_url = "https://redship.io/blog/reddit-self-promotion-rules-2026"
+source_type = "secondary"
+quote = "do not cheat or engage in content manipulation (including spamming, vote manipulation, ban evasion, or subscriber fraud)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+
+[[fact]]
+id = "pinterest.budget.overspend"
+market = "global"
+claim = "Pinterest Performance+ may spend up to this share of the daily budget in one day"
+value = 125
+unit = "percent of daily budget"
+source_url = "https://help.pinterest.com/en/business/article/set-up-campaign-budgets"
+source_type = "official"
+quote = "We try our best to spend no more than 125% of your daily budget in a single day."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.repair.start"
+market = "EU"
+claim = "EU right to repair rules apply from this date"
+value = "2026-07-31"
+unit = "date"
+source_url = "https://commission.europa.eu/news-and-media/news/right-repair-new-consumer-rights-easy-and-attractive-repairs-2026-07-31_en?prefLang=es"
+source_type = "government"
+quote = "starting on 31 July 2026"
+accessed = 2026-12-30
+confidence = "high"
+derived = "date written in words on the page"
+
+[[fact]]
+id = "eu.repair.parts-price"
+market = "EU"
+claim = "EU right to repair: makers of listed products must give access to spare parts at a reasonable price"
+value = "required"
+unit = "text"
+source_url = "https://commission.europa.eu/news-and-media/news/right-repair-new-consumer-rights-easy-and-attractive-repairs-2026-07-31_en?prefLang=es"
+source_type = "government"
+quote = "access to spare parts at a reasonable price"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Washing machines, vacuum cleaners, phones, tablets and others listed in the directive"
+
+[[fact]]
+id = "eg.import.used-goods"
+market = "EG"
+claim = "Egypt: import of used goods is generally restricted"
+value = "restricted"
+unit = "text"
+source_url = "https://www.trade.gov/knowledge-product/egypt-prohibited-restricted-imports"
+source_type = "government"
+quote = "Generally restricted. For example, used computers older than five years are banned."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Source used goods inside Egypt, not from abroad"
+
+[[fact]]
+id = "eg.kenzz.group-order"
+market = "EG"
+claim = "Kenzz (Egypt) let friends order together and delivered to one place to cut delivery cost"
+value = "one address per group"
+unit = "text"
+source_url = "https://techcrunch.com/2022/10/18/kenzz-an-egyptian-e-commerce-platform-for-the-mass-market-grabs-3-5m-seed-funding/"
+source_type = "secondary"
+quote = "So when you're buying with your friends, we can deliver the order to one place."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2022-10-18"
+
+[[gap]]
+question = "Microsoft Shopping minimum bid and free product listings on Bing"
+tried = "help.ads.microsoft.com article 60054 and 60063 load an error page to the fetcher"
+
+[[gap]]
+question = "Taboola minimum CPC, Snapchat ad group minimum"
+tried = "The Taboola budget page gives recommendations only"
+
+[[gap]]
+question = "idealo and other European price comparison click prices"
+tried = "partner.idealo.com learning centre names a deposit but no click price; pricing is given to the shop at sign-up"
+
+[[gap]]
+question = "noon ads minimum daily budget and minimum bid"
+tried = "noon-adsupport 'create a product ads campaign' prints no figure; read it in the seller panel"
+
+[[gap]]
+question = "How ChatGPT shopping results are ranked, on OpenAI's help page"
+tried = "help.openai.com article 11128490 failed at its site (client_error)"
+
+[[gap]]
+question = "Pinterest minimum daily budget"
+tried = "help.pinterest.com set-up-campaign-budgets read: gives the 125% daily limit only"
+
+[[gap]]
+question = "Pricena (Gulf, Egypt) and PriceRunner click prices"
+tried = "ae.pricena.com/en/vendors failed at its site; pricerunner.com/register/merchant refers to a click price list that is not on the page"
+
+[[gap]]
+question = "Turkey to US/EU parcel price per kg for micro-export, and Egypt Post international parcel price"
+tried = "ikas.com yurt-disi-kargo-fiyatlari not read: the shared WebFetch budget ran out; no tariff page found for Egypt Post"
+
+[[gap]]
+question = "Prior art for the ideas in data/ideas.toml"
+tried = "The shared WebSearch budget ran out before the search; similar_known there is know-how unless it cites a fact"

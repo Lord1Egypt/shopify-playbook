@@ -1,0 +1,1351 @@
+# Lawful data access for product and supplier research, and documents by product class. Format: docs/research/PROTOCOL.md
+
+[[fact]]
+id = "trends.api.scaling"
+market = "global"
+claim = "Google Trends API values are consistently scaled across requests, unlike the website's 0 to 100 index"
+value = "not 0-100"
+unit = "text"
+source_url = "https://developers.google.com/search/apis/trends"
+source_type = "official"
+quote = "Since API data is not scaled from 0 to 100"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The website rescales every query: website exports cannot be compared or joined unless each contains the same anchor term"
+
+[[fact]]
+id = "keyword_planner.access"
+market = "global"
+claim = "Keyword Planner needs a Google Ads account with billing information entered"
+value = "billing required"
+unit = "text"
+source_url = "https://support.google.com/google-ads/answer/7337243?hl=en"
+source_type = "official"
+quote = "You must complete your account setup by entering your billing information to access basic features like"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Entering billing details is the owner's step"
+
+[[fact]]
+id = "youtube.api.search_calls"
+market = "global"
+claim = "YouTube Data API: default search.list calls per day"
+value = 100
+unit = "calls/day"
+source_url = "https://developers.google.com/youtube/v3/determine_quota_cost"
+source_type = "official"
+quote = "Projects that enable the YouTube Data API have a default quota allocation of 100 `search.list` calls"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Older guides say 100 units per search out of 10,000; the page now counts searches in their own bucket"
+
+[[fact]]
+id = "youtube.api.units"
+market = "global"
+claim = "YouTube Data API: default daily units for all other endpoints"
+value = 10000
+unit = "units/day"
+source_url = "https://developers.google.com/youtube/v3/determine_quota_cost"
+source_type = "official"
+quote = "10,000 units per day combined for all other endpoints."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "youtube.api.storage_days"
+market = "global"
+claim = "YouTube API: longest storage of public statistics"
+value = 30
+unit = "days"
+source_url = "https://developers.google.com/youtube/terms/developer-policies"
+source_type = "official"
+quote = "must not store statistics retrieved as Non-Authorized Data for more than 30 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Keep the decision, not the numbers"
+
+[[fact]]
+id = "youtube.api.derived_metrics"
+market = "global"
+claim = "YouTube API data may not be turned into derived metrics"
+value = "not allowed"
+unit = "text"
+source_url = "https://developers.google.com/youtube/terms/developer-policies"
+source_type = "official"
+quote = "access or use API Data to create new or derived data or metrics"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read counts as shown; do not build a score out of them. Scraping YouTube is banned too"
+
+[[fact]]
+id = "wikimedia.api.limit"
+market = "global"
+claim = "Wikimedia Analytics API: no fixed request limit, one request at a time"
+value = "no fixed limit"
+unit = "text"
+source_url = "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html"
+source_type = "official"
+quote = "There's no fixed limit on requests to the API"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wikimedia.api.user_agent"
+market = "global"
+claim = "Wikimedia Analytics API needs a User-Agent header"
+value = "required"
+unit = "text"
+source_url = "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html"
+source_type = "official"
+quote = "The API requires an HTTP User-Agent header for all requests."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wikimedia.api.licence"
+market = "global"
+claim = "Wikimedia Analytics API data licence"
+value = "CC0 1.0"
+unit = "text"
+source_url = "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html"
+source_type = "official"
+quote = "Data provided by the API is available under the CC0 1.0 license"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "worldbank.api.auth"
+market = "global"
+claim = "World Bank Indicators API needs no key"
+value = "no key"
+unit = "text"
+source_url = "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api"
+source_type = "official"
+quote = "API keys and other authentication methods are no longer necessary to access the API."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "worldbank.data.licence"
+market = "global"
+claim = "World Bank data may be reused commercially at no cost"
+value = "commercial use allowed"
+unit = "text"
+source_url = "https://data.worldbank.org/summary-terms-of-use"
+source_type = "official"
+quote = "free to copy, distribute, adapt, display or include the data in other products for commercial or noncommercial purposes"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eurostat.api.format"
+market = "EU"
+claim = "Eurostat statistics API returns JSON-stat 2.0"
+value = "JSON-stat 2.0"
+unit = "text"
+source_url = "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics"
+source_type = "official"
+quote = "provides data in JSON-stat 2.0 format;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page names no key and no size limit"
+
+[[fact]]
+id = "usitc.hts.api"
+market = "US"
+claim = "USITC HTS search endpoint returns up to 100 tariff lines as JSON"
+value = 100
+unit = "lines/query"
+source_url = "https://www.usitc.gov/documents/hts/hts_external_user_guide.pdf"
+source_type = "government"
+quote = "This will provide a list of up to the first 100 tariff articles in JSON format matching the query."
+accessed = 2026-12-30
+confidence = "high"
+notes = "GET https://hts.usitc.gov/reststop/search?keyword=copper . Additional duties on China and others are not in the base rate"
+
+[[fact]]
+id = "census.trade.key"
+market = "US"
+claim = "US Census trade API now needs a free key"
+value = "key required"
+unit = "text"
+source_url = "https://cdn.www.census.gov/data/developers/data-sets/international-trade.html"
+source_type = "government"
+quote = "All data queries to the Census Data API now require an API key."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "census.trade.start"
+market = "US"
+claim = "US Census monthly trade by HS code starts in January 2010"
+value = 2010
+unit = "year"
+source_url = "https://cdn.www.census.gov/data/developers/data-sets/international-trade.html"
+source_type = "government"
+quote = "statistics from January 2010 to present."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "comtrade.reuse.internal"
+market = "global"
+claim = "UN Comtrade data may be used internally, AI included"
+value = "internal use allowed"
+unit = "text"
+source_url = "https://comtradewiki.azurewebsites.net/?p=893"
+source_type = "official"
+quote = "UN Comtrade data may be used internally for research, analysis, processing, modelling and AI."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Republishing the raw rows is re-dissemination and needs a licence"
+
+[[fact]]
+id = "cpsc.recall.api"
+market = "US"
+claim = "CPSC recall API is public, XML or JSON, no key mentioned"
+value = "public"
+unit = "text"
+source_url = "https://www.cpsc.gov/en/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information/"
+source_type = "government"
+quote = "The API provides machine readable access to publicly available recall information visible on cpsc.gov."
+accessed = 2026-12-30
+confidence = "high"
+notes = "https://www.saferproducts.gov/RestWebServices/Recall?ProductName=Toddler&format=json"
+
+[[fact]]
+id = "uk.recalls.list"
+market = "GB"
+claim = "UK government list of product recalls, reports and alerts, with e-mail updates"
+value = "public list"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/product-recalls-and-alerts"
+source_type = "government"
+quote = "You can search the list to check products you own are safe and subscribe to email updates for new products added."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.tariff.api.licence"
+market = "GB"
+claim = "UK Trade Tariff API content is under the Open Government Licence"
+value = "OGL v3.0"
+unit = "text"
+source_url = "https://api.gov.uk/hmrc/gov-uk-trade-tariff-api/"
+source_type = "government"
+quote = "All content is available under the Open Government Licence v3.0, except where otherwise stated"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "taric.lookup"
+market = "EU"
+claim = "TARIC consultation searches measures by goods code and origin"
+value = "goods code + origin"
+unit = "text"
+source_url = "https://ec.europa.eu/taxation_customs/dds2/taric"
+source_type = "government"
+quote = "Search by goods code and geographical area"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page states no automated-access condition: use it by hand"
+
+[[fact]]
+id = "uk.companieshouse.api.limit"
+market = "GB"
+claim = "Companies House API limit per five minutes"
+value = 600
+unit = "requests/5 min"
+source_url = "https://developer-specs.company-information.service.gov.uk/guides/rateLimiting"
+source_type = "government"
+quote = "You can make up to 600 requests within a five-minute period."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "opencorporates.api.price"
+market = "global"
+claim = "OpenCorporates cheapest API plan"
+value = 2250
+unit = "GBP/year"
+source_url = "https://opencorporates.com/pricing/"
+source_type = "official"
+quote = "£ 2,250/year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "500 calls a month. Too dear for a small seller: use the national register instead"
+
+[[fact]]
+id = "wipo.branddb.automation"
+market = "global"
+claim = "WIPO Global Brand Database bans automated queries"
+value = "banned"
+unit = "text"
+source_url = "https://www.wipo.int/reference/en/branddb/terms_and_conditions.html"
+source_type = "official"
+quote = "perform automated queries;"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Listed as a prohibited activity, with bulk download and web scraping: search by hand"
+
+[[fact]]
+id = "euipo.tmview.api.limit"
+market = "EU"
+claim = "EUIPO TMview API: searches per account per day"
+value = 600
+unit = "searches/day"
+source_url = "https://www.lovguiden.dk/en/det-offentlige/eu-kontor-for-intellektuel-ejendomsret/2026-12-09-euipo-launches-tmview-api-with-data-on-13-million-eu-trade-marks"
+source_type = "secondary"
+quote = "600 searches and 2,000 trade mark detail requests per day."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "New in December 2026. EUIPO account needed; EU and EU national marks only"
+
+[[fact]]
+id = "uspto.search.scope"
+market = "US"
+claim = "USPTO says searching its database is only one step of a clearance search"
+value = "one step"
+unit = "text"
+source_url = "https://www.uspto.gov/trademarks/search/federal-trademark-searching"
+source_type = "government"
+quote = "searching the United States Patent and Trademark Office's (USPTO) federal trademark database is one essential step."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Also search designs, patents and unregistered use"
+
+[[fact]]
+id = "tiktok.creative_center.login"
+market = "global"
+claim = "TikTok Creative Center opens without login"
+value = "optional"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/top-products?lang=en"
+source_type = "official"
+quote = "You can access Creative Center without logging in."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The help page now describes Top Ads and Trends and no longer Top Products"
+
+[[fact]]
+id = "tiktok.commercial_content_api.scope"
+market = "EU"
+claim = "TikTok Commercial Content API holds EU ads only"
+value = "EU only"
+unit = "text"
+source_url = "https://developers.tiktok.com/products/commercial-content-api"
+source_type = "official"
+quote = "we are ONLY including data from EU countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Developer account and application needed"
+
+[[fact]]
+id = "ebay.api.avg_price_banned"
+market = "global"
+claim = "eBay API licence bans deriving average selling price or category sales"
+value = "banned"
+unit = "text"
+source_url = "https://developer.ebay.com/support/api-license-agreement"
+source_type = "official"
+quote = "Average selling price or gross merchandise sold for any eBay category."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Section 8.1 list of statistics that may not be derived; price suggestion tools need written consent"
+
+[[fact]]
+id = "ebay.api.ai_training"
+market = "global"
+claim = "eBay content may not train AI"
+value = "banned"
+unit = "text"
+source_url = "https://developer.ebay.com/support/api-license-agreement"
+source_type = "official"
+quote = "develop synthetic data sets, train large learning models, and/or train artificial intelligence systems."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.buy_api.partners_only"
+market = "global"
+claim = "eBay Buy APIs in production are for approved partners"
+value = "partners only"
+unit = "text"
+source_url = "https://www.developer.ebay.com/api-docs/buy/buy-requirements.html"
+source_type = "official"
+quote = "The use of eBay's Buy APIs in production is intended for eBay partners only."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A small seller should not plan on production access"
+
+[[fact]]
+id = "etsy.api.analytics_ban"
+market = "global"
+claim = "Etsy API terms ban requesting content for analytics or machine learning"
+value = "banned without written permission"
+unit = "text"
+source_url = "https://www.etsy.com/legal/api/"
+source_type = "official"
+quote = "collect, scan, or otherwise request Etsy content for purposes of analytics, machine learning"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.site.scraping_ban"
+market = "global"
+claim = "Etsy bans automated systems and extensions that analyse the site"
+value = "banned without written permission"
+unit = "text"
+source_url = "https://www.etsy.com/legal/api/"
+source_type = "official"
+quote = "automated systems or browser extensions to access, analyze, or scrape the Etsy Site"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "1688.terms.automation"
+market = "CN"
+claim = "1688 bans systematic retrieval of content by robots or by hand without written permission"
+value = "banned"
+unit = "text"
+source_url = "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20240913201059451/20240913201059451.html"
+source_type = "official"
+quote = "(whether through robots, spiders, automatic devices or manual processes)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Terms for users outside mainland China"
+
+[[fact]]
+id = "trustpilot.terms.automation"
+market = "global"
+claim = "Trustpilot bans mining and scraping without permission, AI agents included"
+value = "banned"
+unit = "text"
+source_url = "https://corporate.trustpilot.com/legal/for-reviewers/terms-of-use-for-consumers/oct-2026"
+source_type = "official"
+quote = "You must not carry out in any way (including facilitating, permitting or authorising) any text mining, data mining or web scraping of our platform for any purpose without our express permission."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "trustpilot.api.public"
+market = "global"
+claim = "Trustpilot public API finds a business by domain with an API key"
+value = "API key"
+unit = "text"
+source_url = "https://developers.trustpilot.com/business-units-api-(public)"
+source_type = "official"
+quote = "Returns publicly available information for a business unit, based on the domain name."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Gives score and review counts by star, not the review texts. Who gets a key was not on the page"
+
+[[fact]]
+id = "reddit.data.commercial"
+market = "global"
+claim = "Reddit data for commercial use needs a contract"
+value = "contract"
+unit = "text"
+source_url = "https://techcrunch.com/2024/05/09/reddit-locks-down-its-public-data-in-new-content-policy-says-use-now-requires-a-contract"
+source_type = "secondary"
+quote = "power, augment or enhance your product for any commercial purposes"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "News report of Reddit's own graphic, 2024; Reddit's pages could not be searched here"
+
+[[fact]]
+id = "amazon.site.commercial_use"
+market = "global"
+claim = "Amazon's site licence excludes commercial use of its contents"
+value = "excluded"
+unit = "text"
+source_url = "https://digprjsurvey.amazon.com/csad/help/node/GLSBYFE9MGKKQXXM"
+source_type = "official"
+quote = "This license does not include any resale or commercial use of any Amazon Service, or its contents;"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The same sentence also excludes robots and collecting product listings and prices; read on an Amazon subdomain"
+
+[[fact]]
+id = "amazon.opportunity_explorer.access"
+market = "global"
+claim = "Amazon Product Opportunity Explorer sits inside Seller Central"
+value = "seller account"
+unit = "text"
+source_url = "https://sell.amazon.com/tools/product-opportunity-explorer"
+source_type = "official"
+quote = "Sign up for a selling account or log in to Seller Central if you already have one"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Shows niches, search volume, reviews, returns. No separate price stated"
+
+[[fact]]
+id = "google.merchant.best_sellers"
+market = "global"
+claim = "Merchant API returns best-selling products with rank and relative demand"
+value = "best_sellers_product_cluster_view"
+unit = "text"
+source_url = "https://developers.google.com/merchant/api/guides/reports/understand-the-market"
+source_type = "official"
+quote = "Query `best_sellers_product_cluster_view` to view the best-selling products on Google."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Needs a Merchant Center account that meets the Market Insights eligibility rules"
+
+[[fact]]
+id = "google.merchant.price_benchmark"
+market = "global"
+claim = "Merchant API shows how other retailers price the products you list"
+value = "price_competitiveness_product_view"
+unit = "text"
+source_url = "https://developers.google.com/merchant/api/guides/reports/understand-the-market"
+source_type = "official"
+quote = "learn how other retailers are pricing the same products that you sell."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "robots.rfc9309.follow"
+market = "global"
+claim = "A crawler that can read robots.txt must follow it"
+value = "must follow"
+unit = "text"
+source_url = "https://rfc-editor.org/rfc/rfc9309.html"
+source_type = "official"
+quote = "If the crawler successfully downloads the robots.txt file, the crawler MUST follow the parseable rules."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "robots.rfc9309.unreachable"
+market = "global"
+claim = "If robots.txt is unreachable by server error, assume everything is disallowed"
+value = "assume disallow"
+unit = "text"
+source_url = "https://rfc-editor.org/rfc/rfc9309.html"
+source_type = "official"
+quote = "the robots.txt file is undefined and the crawler MUST assume complete disallow."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "robots.rfc9309.not_permission"
+market = "global"
+claim = "robots.txt is not permission: site terms still count"
+value = "not authorization"
+unit = "text"
+source_url = "https://rfc-editor.org/rfc/rfc9309.html"
+source_type = "official"
+quote = "These rules are not a form of access authorization."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.storefront.robots_example"
+market = "global"
+claim = "A live Shopify store's robots.txt leaves product and collection pages crawlable"
+value = "crawlable"
+unit = "text"
+source_url = "https://www.xtool.com/robots.txt"
+source_type = "official"
+quote = "Public product, collection, page, blog, policy, cart, and localized HTML is crawlable."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "One store only; each merchant can change the file, so read it per store. Carts and checkouts are disallowed"
+
+[[fact]]
+id = "shopify.storefront.products_json"
+market = "global"
+claim = "Shopify staff: unauthenticated storefront endpoints stay under the API Terms; no permission to index products"
+value = "not authorised"
+unit = "text"
+source_url = "https://community.shopify.dev/t/can-a-deal-aggregator-register-for-web-bot-auth-under-the-api-terms/39291.md"
+source_type = "official"
+quote = "It does not exempt a bot from the API Terms or authorize product indexing."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Forum answer of 2026-11-03, about products.json and the Ajax API. The API Terms ban systematic collection: F:shopify.api_terms.data_collection"
+
+[[fact]]
+id = "uae.opendata.reuse"
+market = "AE"
+claim = "UAE open data portal: free reuse without restrictions"
+value = "free reuse"
+unit = "text"
+source_url = "https://opendata.fcsc.gov.ae/p/about"
+source_type = "government"
+quote = "the data on Bayanat.ae is freely available for anyone to use, reuse, distribute or share with others without restrictions."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tr.tuik.sdmx_auth"
+market = "TR"
+claim = "Turkish statistics office SDMX service needs a key"
+value = "key required"
+unit = "text"
+source_url = "https://cran.r-universe.dev/tuiksdmx/doc/readme?highlight=hljs"
+source_type = "secondary"
+quote = "TÜİK SDMX endpoints require authentication."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eg.capmas.cpi_bulletin"
+market = "EG"
+claim = "CAPMAS consumer price bulletin is catalogued without special access conditions"
+value = "no special conditions"
+unit = "text"
+source_url = "https://censusinfo.capmas.gov.eg/metadata-en-v4.2/index.php/catalog/440/accesspolicy"
+source_type = "government"
+quote = "All statistics issued by CAPMAS do not have dealing conditions other than those incoming in Law 35 or under Law 35"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Catalogue entry of October 2019; newest issue not checked"
+
+[[fact]]
+id = "amazon.brand_analytics.access"
+market = "global"
+claim = "SP-API search terms report needs Brand Registry and the Brand Analytics role"
+value = "brand owners only"
+unit = "text"
+source_url = "https://developer-docs.amazon/sp-api/docs/report-type-values-analytics?ld=ASXXSPAPIDirect"
+source_type = "official"
+quote = "Sellers and vendors who have the Brand Analytics Selling Partner API role, are registered in Amazon Brand Registry,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Gives the most-clicked products by search term"
+
+[[fact]]
+id = "us.toys.cpc.issuer"
+market = "US"
+claim = "Children's product certificate comes from the US maker or the importer"
+value = "importer certifies"
+unit = "text"
+source_url = "https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Childrens-Product-Certificate/"
+source_type = "government"
+quote = "domestic manufacturers and importers of children's products"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A supplier's own certificate does not replace it. Testing by a CPSC-accepted laboratory"
+
+[[fact]]
+id = "us.toys.cpc.age"
+market = "US"
+claim = "US toy testing and certification rule covers children up to this age"
+value = 12
+unit = "years"
+source_url = "https://cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety"
+source_type = "government"
+quote = "only apply to products designed or intended primarily for children 12 years of age or younger"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.fcc.authorization"
+market = "US"
+claim = "Radio-frequency devices need FCC authorization before marketing or import"
+value = "required"
+unit = "text"
+source_url = "https://www.fcc.gov/oet/ea"
+source_type = "government"
+quote = "Radio Frequency (RF) devices are required to be properly authorized under 47 CFR part 2 prior to being marketed or imported"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Certification for transmitters such as Bluetooth and Wi-Fi, otherwise supplier's declaration of conformity"
+
+[[fact]]
+id = "us.cosmetics.facility_registration"
+market = "US"
+claim = "Cosmetic makers must register facilities with the FDA and renew"
+value = 2
+unit = "years"
+source_url = "https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products"
+source_type = "government"
+quote = "Manufacturers and processors must register their facilities with the FDA and renew their registration every two years."
+accessed = 2026-12-30
+confidence = "high"
+derived = "every two years"
+
+[[fact]]
+id = "us.cosmetics.product_listing"
+market = "US"
+claim = "A responsible person must list each cosmetic with the FDA"
+value = "required"
+unit = "text"
+source_url = "https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products"
+source_type = "government"
+quote = "A responsible person must list each marketed cosmetic product with the FDA."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The name on the label makes you the responsible person"
+
+[[fact]]
+id = "us.food.prior_notice"
+market = "US"
+claim = "FDA must be told before food reaches the US"
+value = "required"
+unit = "text"
+source_url = "https://www.fda.gov/industry/importing-fda-regulated-products/importing-human-foods"
+source_type = "government"
+quote = "FDA must receive notification before food is offered for import into the United States."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.food.facility_registration"
+market = "US"
+claim = "Food facilities must register with the FDA"
+value = 2
+unit = "years"
+source_url = "https://www.fda.gov/industry/importing-fda-regulated-products/importing-human-foods"
+source_type = "government"
+quote = "Most facilities that manufacture, process, pack, receive or hold food must register with FDA every two years."
+accessed = 2026-12-30
+confidence = "high"
+derived = "every two years"
+notes = "Dietary supplements fall under food, with their own labels"
+
+[[fact]]
+id = "us.medical.registration"
+market = "US"
+claim = "Medical device establishments register with the FDA every year"
+value = "yearly"
+unit = "text"
+source_url = "https://www.fda.gov/industry/importing-fda-regulated-products/importing-medical-devices"
+source_type = "government"
+quote = "are required to register annually with the FDA."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.medical.premarket"
+market = "US"
+claim = "Some medical devices need a 510(k) or other premarket submission"
+value = "by class and use"
+unit = "text"
+source_url = "https://www.fda.gov/industry/importing-fda-regulated-products/importing-medical-devices"
+source_type = "government"
+quote = "Some medical devices require premarket submissions depending on use and classification."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Without a needed one the shipment is refused"
+
+[[fact]]
+id = "us.battery.test_summary"
+market = "US"
+claim = "Maker and every later distributor of lithium batteries must make the UN 38.3 test summary available"
+value = "required"
+unit = "text"
+source_url = "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-09/Lithium-Battery-Test-Summary-2024.pdf"
+source_type = "government"
+quote = "EACH MANUFACTURER AND SUBSEQUENT DISTRIBUTOR OF LITHIUM CELLS OR BATTERIES"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Button cells installed in equipment are excluded. The UN 38.3 test itself is international"
+
+[[fact]]
+id = "eu.import.conformity"
+market = "EU"
+claim = "The importer must make sure the product conforms to EU law"
+value = "importer liable"
+unit = "text"
+source_url = "https://europa.eu/youreurope/business/product-requirements/compliance/"
+source_type = "government"
+quote = "As an importer, you must ensure that the products you import conform to EU law."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.ce.importer_docs"
+market = "EU"
+claim = "EU importer must have the declaration of conformity available on request"
+value = "required"
+unit = "text"
+source_url = "https://single-market-economy.ec.europa.eu/single-market/goods/ce-marking/importers-and-distributors_en"
+source_type = "government"
+quote = "the necessary documentation such as the EU Declaration of Conformity"
+accessed = 2026-12-30
+confidence = "high"
+notes = "For products under a CE rule, such as electrics, radio and toys"
+
+[[fact]]
+id = "eu.toys.new_regulation.start"
+market = "EU"
+claim = "New EU toy safety regulation applies in full from"
+value = "2030-08-01"
+unit = "date"
+source_url = "https://www.ptac.gov.lv/en/article/new-toy-safety-regulation-enters-force"
+source_type = "government"
+quote = "full application to toys placed on the market will begin on 1 August 2030."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regulation (EU) 2025/2509; until then the old toy directive and CE marking"
+
+[[fact]]
+id = "eu.cosmetics.responsible_person"
+market = "EU"
+claim = "A cosmetic needs a responsible person in the EU"
+value = "required"
+unit = "text"
+source_url = "https://single-market-economy.ec.europa.eu/sectors/cosmetics/legislation_en"
+source_type = "government"
+quote = "Only cosmetic products for which a legal or natural person is designated within the EU"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.cosmetics.safety_report"
+market = "EU"
+claim = "A cosmetic needs a product safety report before sale"
+value = "required"
+unit = "text"
+source_url = "https://single-market-economy.ec.europa.eu/sectors/cosmetics/legislation_en"
+source_type = "government"
+quote = "Manufacturers need to follow specific requirements in the preparation of a product safety report"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.cosmetics.cpnp"
+market = "EU"
+claim = "A cosmetic is notified once through the EU portal"
+value = "required"
+unit = "text"
+source_url = "https://single-market-economy.ec.europa.eu/sectors/cosmetics/legislation_en"
+source_type = "government"
+quote = "Manufacturers will need to notify their products only once – via the EU cosmetic products notification portal."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.medical.eudamed"
+market = "EU"
+claim = "Importer checks that the device complies and is registered in EUDAMED"
+value = "required"
+unit = "text"
+source_url = "https://webgate.ec.europa.eu/circabc-ewpp/rest/download/3a7e18c7-4fa2-4e89-a5ab-809f0924f0bb"
+source_type = "government"
+quote = "and are registered in EUDAMED, and that the manufacturer has fulfilled its obligations"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.medical.authorised_rep"
+market = "EU"
+claim = "A device maker outside the EU needs an authorised representative"
+value = "required"
+unit = "text"
+source_url = "https://webgate.ec.europa.eu/circabc-ewpp/rest/download/3a7e18c7-4fa2-4e89-a5ab-809f0924f0bb"
+source_type = "government"
+quote = "Manufacturers outside the EU/EEA must have an authorised representative"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.foodcontact.china_declaration"
+market = "EU"
+claim = "Polyamide and melamine kitchenware from China needs a declaration per consignment, with a lab report"
+value = "required"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/EN/legal-content/summary/import-of-plastic-kitchenware-from-china.html"
+source_type = "government"
+quote = "an importer must submit a declaration for each consignment to the competent national authority."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Regulation 284/2011; whether the current text is unchanged was not confirmed"
+
+[[fact]]
+id = "uk.ce.recognition"
+market = "GB"
+claim = "Great Britain keeps accepting CE marking for toys, electrical and radio goods"
+value = "indefinite"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/placing-manufactured-goods-on-the-market-in-great-britain"
+source_type = "government"
+quote = "The legislation will apply indefinitely for a range of product regulations."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Toys, low voltage, EMC and radio rules are on the list; importer duties remain"
+
+[[fact]]
+id = "uk.cosmetics.responsible_person"
+market = "GB"
+claim = "A cosmetic sold in Great Britain needs a responsible person in the UK"
+value = "required"
+unit = "text"
+source_url = "https://gov.uk/government/publications/cosmetic-products-enforcement-regulations-2013/regulation-20091223-and-the-cosmetic-products-enforcement-regulations-2013-great-britain"
+source_type = "government"
+quote = "there is a Responsible Person established in the UK in respect of that cosmetic product"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.cosmetics.scpn"
+market = "GB"
+claim = "A cosmetic is notified on the UK portal before sale"
+value = "required"
+unit = "text"
+source_url = "https://gov.uk/government/publications/cosmetic-products-enforcement-regulations-2013/regulation-20091223-and-the-cosmetic-products-enforcement-regulations-2013-great-britain"
+source_type = "government"
+quote = "The UK Government has established the Submit Cosmetic Product Notification (SCPN) service for this purpose."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.cosmetics.safety_assessment"
+market = "GB"
+claim = "A cosmetic needs a safety assessment before sale in Great Britain"
+value = "required"
+unit = "text"
+source_url = "https://gov.uk/government/publications/cosmetic-products-enforcement-regulations-2013/regulation-20091223-and-the-cosmetic-products-enforcement-regulations-2013-great-britain"
+source_type = "government"
+quote = "ensure that a safety assessment is completed on a cosmetic product before it is placed on the GB market"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gcc.gmark.toys"
+market = "GCC"
+claim = "Toys need a Gulf type examination certificate and the G mark"
+value = "required"
+unit = "text"
+source_url = "https://sgs.com/-/media/sgscorp/documents/corporate/sgs-tfs-pca-gmark-toys-datasheet-v8.cdn.en.pdf"
+source_type = "vendor"
+quote = "Gulf Type Examination Certificate for Toys complying with GSO technical regulation."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Toys for children under 14; mark with QR code on product or package"
+
+[[fact]]
+id = "gcc.gmark.low_voltage"
+market = "GCC"
+claim = "Listed household electrical goods need a Gulf type examination certificate"
+value = 13
+unit = "categories"
+source_url = "https://www.ul.com/services/access-gcc-markets-gulf-conformity-marking"
+source_type = "vendor"
+quote = "the 13 categories of household electrical equipment and appliances under List (2), TC143307-01."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Fans, toasters, plugs, chargers, mixers and others; from a notified body"
+
+[[fact]]
+id = "ae.montaji.registration"
+market = "AE"
+claim = "Dubai: imported consumer products must be registered in Montaji"
+value = "required"
+unit = "text"
+source_url = "https://dmpmedia.dm.gov.ae/uploads/2025/05/DM-HSD-GU100-CPIE2_Guidelines-for-Consumer-Products-Import-and-Re-export-V.2.pdf"
+source_type = "government"
+quote = "All imported consumer products for the local market must be registered in Montaji"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Cosmetics, detergents, supplements, children's toys. By the importing company or its local agent; samples are exempt"
+
+[[fact]]
+id = "ae.ecas.regulated"
+market = "AE"
+claim = "UAE federal conformity certificate is mandatory for regulated products"
+value = "required"
+unit = "text"
+source_url = "https://www.sgs.com/en-om/news/2024/06/pca-2024-q2-navigating-uae-product-conformity-understanding-ecas-and-eqm-certification"
+source_type = "vendor"
+quote = "ECAS – product certification scheme implemented by MoIAT as a mandated program for all regulated products."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Electrical, mechanical, metrology, chemical (cosmetics, detergents) and food groups"
+
+[[fact]]
+id = "sa.medical.mda"
+market = "SA"
+claim = "Medical devices need an SFDA marketing authorization or import permit"
+value = "required"
+unit = "text"
+source_url = "https://www.sfda.gov.sa/sites/default/files/2026-01/MDS-REQ10E.pdf"
+source_type = "government"
+quote = "All medical devices shall hold a valid Marketing Authorization certificate and/or a valid import permit issued by the SFDA."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Importer licence and a local authorized representative as well"
+
+[[fact]]
+id = "eg.goeic.factory_registration"
+market = "EG"
+claim = "The factory or trademark owner must be registered with GOEIC for regulated goods"
+value = "required"
+unit = "text"
+source_url = "https://trade.gov/country-commercial-guides/egypt-trade-barriers"
+source_type = "government"
+quote = "Factories, manufacturers, or trademark owners of regulated products must register with Egypt's General Authority for Exports and Imports Control (GOEIC)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "List includes toys, clothes, small electrics, cosmetics, plastic, wooden and metal household items, furniture, lighting, sporting goods"
+
+[[fact]]
+id = "eg.label.arabic"
+market = "EG"
+claim = "Finished consumer goods need Arabic labels with country of origin"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/egypt-labeling-marking-requirements"
+source_type = "government"
+quote = "must be labeled in Arabic with the country of origin."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eg.label.no_later"
+market = "EG"
+claim = "Labels cannot be added after import into Egypt"
+value = "not allowed"
+unit = "text"
+source_url = "https://www.trade.gov/country-commercial-guides/egypt-labeling-marking-requirements"
+source_type = "government"
+quote = "Importers are not permitted to affix printed labels to products after import."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eg.medical.eda"
+market = "EG"
+claim = "Medical devices must be registered with the Egyptian Drug Authority"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/market-intelligence/egypt-registration-medical-devices"
+source_type = "government"
+quote = "To market a medical device in Egypt, manufacturers must register their products with the Egyptian Drug Authority (EDA)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eg.medical.local_rep"
+market = "EG"
+claim = "A foreign device maker needs a local representative in Egypt"
+value = "required"
+unit = "text"
+source_url = "https://www.trade.gov/market-intelligence/egypt-registration-medical-devices"
+source_type = "government"
+quote = "Foreign manufacturers without a direct presence in Egypt must designate a local representative, known as an ERH."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tr.cosmetics.responsible_person"
+market = "TR"
+claim = "A cosmetic needs a responsible person in Turkey; for imports it is the importer"
+value = "required"
+unit = "text"
+source_url = "https://hukukcularevi.com/kozmetik-ithalati-nasil-yapilir-sorumlu-kisi-ubs-uts-bildirimi-tareks-turkce-etiket-5324-yonetmelik-6-16-22/"
+source_type = "secondary"
+quote = "Kozmetik ürün ancak Türkiye’de yerleşik bir sorumlu kişi belirlenmişse piyasaya arz edilebilir;"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.cosmetics.notification"
+market = "TR"
+claim = "A cosmetic is notified to the Turkish medicines agency before sale"
+value = "required"
+unit = "text"
+source_url = "https://hukukcularevi.com/kozmetik-ithalati-nasil-yapilir-sorumlu-kisi-ubs-uts-bildirimi-tareks-turkce-etiket-5324-yonetmelik-6-16-22/"
+source_type = "secondary"
+quote = "Sorumlu kişi, ürünü piyasaya arz etmeden önce ulusal elektronik veri tabanı aracılığıyla Kuruma bildirim yapar"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.tareks.consumer_goods"
+market = "TR"
+claim = "Toys, consumer goods and baby products go through TAREKS safety checks at import"
+value = "required"
+unit = "text"
+source_url = "https://www.sgs.com/news/2026/01/safeguards-00426-turkey-publishes-import-controls-for-toys-and-other-consumer-goods"
+source_type = "vendor"
+quote = "a system for electronically conducting safety and quality inspections on imported goods"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Importer uploads test reports; communiques 2026/10, 2026/12 and 2026/17, amended in July 2026"
+
+[[fact]]
+id = "tr.import.electrical_tse"
+market = "TR"
+claim = "Electrical goods under the CE rule are inspected at import by the standards institute TSE"
+value = "inspected"
+unit = "text"
+source_url = "https://ticaret.gov.tr/urun-guvenligi/ithalatta-urun-guvenligi-denetimleri/ithalatta-denetimi-gerceklestirilen-urun-gruplari"
+source_type = "government"
+quote = "Belirli Gerilim Sınırları Dahilinde Kullanılmak Üzere Tasarlanmış Elektrikli Teçhizat"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Communique 2026/9"
+
+[[fact]]
+id = "tr.import.toys_inspection"
+market = "TR"
+claim = "Toys are inspected at import against the Turkish toy safety regulation"
+value = "inspected"
+unit = "text"
+source_url = "https://ticaret.gov.tr/urun-guvenligi/ithalatta-urun-guvenligi-denetimleri/ithalatta-denetimi-gerceklestirilen-urun-gruplari"
+source_type = "government"
+quote = "Oyuncakların, Oyuncak Güvenliği Yönetmeliği’ne uygunlukları açısından denetimleri ithalat aşamasında"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Communique 2026/10"
+
+[[fact]]
+id = "tr.import.batteries_inspection"
+market = "TR"
+claim = "Batteries are inspected at import"
+value = "inspected"
+unit = "text"
+source_url = "https://ticaret.gov.tr/urun-guvenligi/ithalatta-urun-guvenligi-denetimleri/ithalatta-denetimi-gerceklestirilen-urun-gruplari"
+source_type = "government"
+quote = "Çeşitli pil ve akümülatörlerin denetimleri Atık Pil ve Akümülatörlerin Kontrolü Yönetmeliği’ne"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Communique 2026/15"
+
+[[fact]]
+id = "tr.import.medical_inspection"
+market = "TR"
+claim = "Medical devices have their own import inspection communique"
+value = "inspected"
+unit = "text"
+source_url = "https://ticaret.gov.tr/urun-guvenligi/ithalatta-urun-guvenligi-denetimleri/ithalatta-denetimi-gerceklestirilen-urun-gruplari"
+source_type = "government"
+quote = "Tıbbi Cihazların İthalat Denetimi Tebliği"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Communique 2026/16"
+
+[[fact]]
+id = "uk.medical.mhra"
+market = "GB"
+claim = "Medical devices are registered with the MHRA before sale in Great Britain"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market-from-1-january-2021"
+source_type = "government"
+quote = "Before placing a device on the GB market, it must be registered with the MHRA."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.medical.responsible_person"
+market = "GB"
+claim = "A device maker outside the UK appoints one UK responsible person"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market-from-1-january-2021"
+source_type = "government"
+quote = "they must appoint a single UK Responsible Person."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.button_cell.compartment"
+market = "US"
+claim = "Products with replaceable button or coin cells need a secured battery compartment"
+value = "required"
+unit = "text"
+source_url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Button-Cell-and-Coin-Battery"
+source_type = "government"
+quote = "Battery compartments containing replaceable button cell or coin batteries must be secured"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus warnings on pack, product and manual, and a certificate citing 16 CFR 1263.3"
+
+[[fact]]
+id = "de.weee.registration"
+market = "DE"
+claim = "Electrical goods: register with stiftung ear before the first sale in Germany"
+value = "before sale"
+unit = "text"
+source_url = "https://umweltbundesamt.de/en/topics/waste-resources/product-stewardship-waste-management/electrical-electronic-waste/electrical-electronic-equipment-act"
+source_type = "government"
+quote = "every producer is obliged to register with the competent authority,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "By brand and type of equipment"
+
+[[fact]]
+id = "de.weee.authorised_rep"
+market = "DE"
+claim = "A seller outside Germany needs an authorised representative for electrical goods"
+value = "required"
+unit = "text"
+source_url = "https://umweltbundesamt.de/en/topics/waste-resources/product-stewardship-waste-management/electrical-electronic-waste/electrical-electronic-equipment-act"
+source_type = "government"
+quote = "Producers not based in Germany must name an authorised representative to stiftung ear."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Marketplaces must check the registration before listing"
+
+[[fact]]
+id = "de.weee.fine"
+market = "DE"
+claim = "Highest fine for a missing electrical goods registration in Germany"
+value = 100000
+unit = "EUR"
+source_url = "https://umweltbundesamt.de/en/topics/waste-resources/product-stewardship-waste-management/electrical-electronic-waste/electrical-electronic-equipment-act"
+source_type = "government"
+quote = "can be fined with up to EUR 100,000 per infringement,"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.food.product_registration"
+market = "SA"
+claim = "Food importer registers itself and each product on the SFDA Ghad platform"
+value = "required"
+unit = "text"
+source_url = "https://sfda.gov.sa/sites/default/files/2025-04/ConditionsRequirementsFoodClearanceE.pdf"
+source_type = "government"
+quote = "The importer has registered the food items and products they wish to import on \"Ghad\" platform."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Licensed warehouse too, with exemptions"
+
+[[fact]]
+id = "eg.food.importer_licence"
+market = "EG"
+claim = "Food importer needs an NFSA licence"
+value = "required"
+unit = "text"
+source_url = "https://agriexchange.apeda.gov.in/ImportRegulations/0411120251222155512876.pdf"
+source_type = "secondary"
+quote = "subject to the importer receiving a food importer license from NFSA."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eg.food.supplement_registration"
+market = "EG"
+claim = "Supplements and dietary foods must be registered and approved by NFSA"
+value = "required"
+unit = "text"
+source_url = "https://agriexchange.apeda.gov.in/ImportRegulations/0411120251222155512876.pdf"
+source_type = "secondary"
+quote = "must register and approve all nutritional supplements, specialty foods, and dietary foods."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eg.food.registration_days"
+market = "EG"
+claim = "NFSA registration of a dietary food takes at most"
+value = 60
+unit = "days"
+source_url = "https://agriexchange.apeda.gov.in/ImportRegulations/0411120251222155512876.pdf"
+source_type = "secondary"
+quote = "The registration process may not exceed a 60-day term as of date of receipt of the required documents in full."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eu.food.supplement_seller_duty"
+market = "EU"
+claim = "Whoever makes, sells or imports a supplement must make sure it meets EU rules"
+value = "seller liable"
+unit = "text"
+source_url = "https://europa.eu/youreurope/business/product-requirements/food"
+source_type = "government"
+quote = "ensure that the product complies with EU rules."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "National notification duties differ by member state and were not read"
+
+[[fact]]
+id = "commoncrawl.robots"
+market = "global"
+claim = "Common Crawl's crawler checks robots.txt before each page"
+value = "obeys robots.txt"
+unit = "text"
+source_url = "https://commoncrawl.org/faq"
+source_type = "official"
+quote = "checking first the robots.txt, and if crawling a page is allowed"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "commoncrawl.cost"
+market = "global"
+claim = "Common Crawl data is free"
+value = 0
+unit = "USD"
+source_url = "https://commoncrawl.org/faq"
+source_type = "official"
+quote = "a copy of the Internet to Internet researchers, companies and individuals at no cost."
+accessed = 2026-12-30
+confidence = "high"
+derived = "at no cost = 0"
+
+[[fact]]
+id = "gdelt.doc.history"
+market = "global"
+claim = "GDELT DOC API searches news back to 2017"
+value = 2017
+unit = "year"
+source_url = "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/"
+source_type = "official"
+quote = "the new API now searches back to January 1, 2017."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No key mentioned; licence text not found on the pages read"
+
+[[gap]]
+question = "Reddit's own current Data API terms, free limits and approval process"
+tried = "WebSearch refuses redditinc.com and support.reddithelp.com; only a 2024 news report was read. Treat all automated Reddit reading as closed until the owner has written approval"
+
+[[gap]]
+question = "Alibaba.com and AliExpress official API access rules, and whether a buyer without a company gets keys"
+tried = "searches returned third-party guides only; openapi.alibaba.com and openservice.aliexpress.com pages did not come up. The 1688 terms were read"
+
+[[gap]]
+question = "Meta Ad Library website terms on automated reading"
+tried = "not read; the API scope is in meta.adlibrary.eu_ads and meta.adlibrary.non_eu. Read the website by hand"
+
+[[gap]]
+question = "Saudi GASTAT average-price series: items, frequency and licence"
+tried = "stats.gov.sa/en/w/apgs answered with a request-rejected page"
+
+[[gap]]
+question = "EU Safety Gate: export format, API and reuse licence"
+tried = "the statistics help page gives no download steps; the alert search page is an application and was not read. Search it by hand"
+
+[[gap]]
+question = "Food supplement approval in Turkey"
+tried = "tarimorman.gov.tr supplement page disallows automated reading in robots.txt"
+
+[[gap]]
+question = "Official Gulf (GSO) text naming the toys and electrical goods that need the G mark"
+tried = "gso.org.sa scheme page names the regulations but not the lists; the facts come from SGS and UL data sheets"
+
+[[gap]]
+question = "Official Egyptian or Turkish price databases for shop goods, item by item"
+tried = "CAPMAS publishes an index bulletin; the TUIK service needs a key. Neither gives prices of e-commerce items: use marketplace pages by hand"
+
+[[fact]]
+id = "uk.food.registration_days"
+market = "GB"
+claim = "Food sellers, online too, must register before trading"
+value = 28
+unit = "days"
+source_url = "https://www.gov.uk/guidance/starting-a-food-business"
+source_type = "government"
+quote = "You are required to register at least 28 days before trading."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.food.registration_cost"
+market = "GB"
+claim = "UK food business registration costs nothing"
+value = "free"
+unit = "text"
+source_url = "https://www.gov.uk/guidance/starting-a-food-business"
+source_type = "government"
+quote = "Registration of your food business is free and can’t be refused."
+accessed = 2026-12-30
+confidence = "high"

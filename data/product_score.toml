@@ -1,0 +1,690 @@
+# Used by playbook/product.py. Thresholds, ranking weights and the documents each product class needs per market.
+# src labels are explained in playbook/params.py: H = hypothesis, K = know-how. Nothing here was measured on this owner's shops:
+# after 20 tested products compare score with result and change the weights, or drop the ones that predict nothing.
+
+[rules]
+min_ratio = { v = 0.8, src = "K", lo = 0.6, hi = 1.2, why = "break-even CPA / expected CPA under this: no paid test (failure product.thin_margin)" }
+ad_breakevens = { v = 3, src = "K", lo = 2, hi = 5, why = "ad money per test, in break-even CPAs; same as playbook choose" }
+faded_pct = { v = -40, src = "K", lo = -60, hi = -25, why = "interest against its own peak (tactic.product.search-demand)" }
+copied_sellers = { v = 5, src = "K", lo = 3, hi = 10, why = "sellers on the same supplier picture (failure product.copied)" }
+undercut_pct = { v = 20, src = "K", lo = 10, hi = 30, why = "a rival's delivered price below yours by this much (failure product.copied)" }
+search_cvr = { v = 0.02, src = "K", lo = 0.01, hi = 0.04, why = "one order per 50 search clicks (tactic.product.search-demand)" }
+min_coverage = { v = 0.7, src = "H", lo = 0.5, hi = 0.9, why = "share of ranking weight that must be known before a score is shown" }
+sample_age_days = { v = 60, src = "K", lo = 30, hi = 90, why = "samples older than this no longer prove the current version (failure supplier.quality_swap)" }
+min_sample_units = { v = 2, src = "K", lo = 2, hi = 5, why = "two units show whether units differ (supplier.sample_checklist)" }
+max_defect_share = { v = 0.02, src = "K", lo = 0.01, hi = 0.05, why = "defects seen in a lot above this stop it (failure product.defective_batch)" }
+reply_hours = { v = 48, src = "K", lo = 24, hi = 72, why = "supplier.quote_comparison row 29" }
+deposit_share = { v = 0.10, src = "K", lo = 0.05, hi = 0.15, why = "deposit at risk against capital (failure supplier.takes_deposit)" }
+first_lot_share = { v = 0.20, src = "K", lo = 0.1, hi = 0.25, why = "first lot against capital (failure product.dead_stock)" }
+
+# A signal scores 0 at at_zero, 1 at at_one, straight in between ("log" = straight on a log scale), and is capped at both ends.
+[[weight]]
+id = "margin"
+signal = "breakeven_ratio"
+weight = 35
+at_zero = 0.8
+at_one = 2.0
+src = "H"
+reason = "Break-even against expected CPA decides most simulated outcomes in this repo, so it gets the largest share"
+
+[[weight]]
+id = "uncopied"
+signal = "same_image_sellers"
+weight = 15
+at_zero = 5
+at_one = 0
+src = "H"
+reason = "Sellers of the identical item push price to cost (exp.hn-ebay-dropship-breakeven)"
+
+[[weight]]
+id = "fixable_fault"
+signal = "fixable_complaint_pct"
+weight = 15
+at_zero = 0
+at_one = 15
+src = "H"
+reason = "A frequent complaint that your version does not have is a reason to buy from you (tactic.product.mine-reviews)"
+
+[[weight]]
+id = "paid_proof"
+signal = "longest_ad_days"
+weight = 10
+at_zero = 0
+at_one = 60
+src = "H"
+reason = "Somebody keeps paying for the ad. Weak: a brand may run a losing ad, and the library shows no sales"
+
+[[weight]]
+id = "searches"
+signal = "searches_month"
+weight = 10
+at_zero = 300
+at_one = 10000
+scale = "log"
+src = "H"
+reason = "People already look for it. Impulse goods can sell with none, hence the small weight"
+
+[[weight]]
+id = "trend"
+signal = "trend_24m_pct"
+weight = 5
+at_zero = -40
+at_one = 20
+src = "H"
+reason = "Rising interest is easier to sell into; the evidence behind it is about films, not goods"
+
+[[weight]]
+id = "speed"
+signal = "sample_days_door"
+weight = 10
+at_zero = 25
+at_one = 4
+src = "H"
+reason = "Slow parcels raise refunds and chargebacks (exp.hn-long-shipping-2019)"
+
+# Goods this playbook refuses in every market.
+[refuse]
+medicine = "Prescription or pharmacy goods need a licence"
+nicotine = "Age-restricted; ad and payment platforms refuse it"
+weapon = "Restricted in every market covered here"
+drug = "Illegal or licensed; payment platforms refuse it"
+adult = "Ad and payment platforms restrict it"
+replica = "Counterfeit: F:meta.policy.counterfeit, F:stripe.restricted.counterfeit"
+
+# Words in a product name that suggest a class the record forgot to flag.
+[hints]
+electrics = ["charger", "usb", "led", "lamp", "heater", "blender", "massager", "electric", "plug", "fan "]
+radio = ["bluetooth", "wireless", "wifi", "wi-fi", "smart watch", "earbud", "gps", "drone"]
+battery = ["cordless", "rechargeable", "power bank", "battery", "earbud", "portable blender"]
+toys = ["toy", "plush", "doll", "puzzle", "baby", "kids", "child", "slime"]
+cosmetics = ["serum", "cream", "makeup", "shampoo", "perfume", "lotion", "whitening", "lash"]
+supplement = ["vitamin", "gummies", "collagen", "protein", "supplement"]
+medical = ["posture", "brace", "orthopedic", "orthopaedic", "pain", "thermometer", "hearing"]
+food_contact = ["bottle", "lunch box", "cutlery", "mug", "pan ", "kitchen"]
+
+# Documents. class "any" = every physical product. when: "import" = only if you are the importer; "always" = hold a copy whoever imported.
+# A class with no row for a market is reported as missing evidence, never as "nothing needed".
+
+[[document]]
+id = "doc.any.eu"
+class = "any"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "Responsible person established in the EU, named with address on the product page and pack"
+who = "service in the EU, or your EU importer"
+facts = ["eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+
+[[document]]
+id = "doc.any.sa"
+class = "any"
+markets = ["SA"]
+when = "import"
+document = "SABER product certificate for the model and a certificate per shipment, if the product is on the regulated list"
+who = "Saudi importer with a SABER account"
+facts = ["sa.saber.pcoc", "sa.saber.shipment_cert", "sa.saber.access"]
+
+[[document]]
+id = "doc.any.eg"
+class = "any"
+markets = ["EG"]
+when = "import"
+document = "Factory registered with GOEIC if the goods are on the list, and Arabic label with origin printed before import"
+who = "factory"
+facts = ["eg.goeic.factory_registration", "eg.label.arabic", "eg.label.no_later"]
+
+[[document]]
+id = "doc.any.tr"
+class = "any"
+markets = ["TR"]
+when = "import"
+document = "TAREKS safety check passed with test reports, if the goods are in the consumer, toy or baby product lists"
+who = "Turkish importer"
+facts = ["tr.tareks.consumer_goods"]
+
+[[document]]
+id = "doc.toys.us"
+class = "toys"
+markets = ["US"]
+when = "always"
+document = "Children's product certificate based on a CPSC-accepted lab, filed electronically at import"
+who = "you as importer, or the US importer you buy from"
+facts = ["us.toys.cpc.issuer", "us.toys.cpc.age", "us.cpsc.efiling.who"]
+
+[[document]]
+id = "doc.toys.gb"
+class = "toys"
+markets = ["GB"]
+when = "always"
+document = "Declaration of conformity and CE or UKCA mark for this model"
+who = "manufacturer"
+facts = ["uk.ce.recognition"]
+
+[[document]]
+id = "doc.toys.eu"
+class = "toys"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "EU declaration of conformity and CE mark for this model"
+who = "manufacturer; the importer keeps a copy"
+facts = ["eu.ce.importer_docs", "eu.toys.new_regulation.start"]
+
+[[document]]
+id = "doc.toys.gcc"
+class = "toys"
+markets = ["SA", "AE", "KW", "QA", "BH", "OM"]
+when = "always"
+document = "Gulf type examination certificate and G mark; Montaji registration in Dubai"
+who = "manufacturer; the local importer for Montaji"
+facts = ["gcc.gmark.toys", "ae.montaji.registration"]
+
+[[document]]
+id = "doc.toys.eg"
+class = "toys"
+markets = ["EG"]
+when = "import"
+document = "GOEIC factory registration (toys are on the list)"
+who = "factory"
+facts = ["eg.goeic.factory_registration"]
+
+[[document]]
+id = "doc.toys.tr"
+class = "toys"
+markets = ["TR"]
+when = "import"
+document = "Test report uploaded to TAREKS, inspection passed"
+who = "Turkish importer"
+facts = ["tr.import.toys_inspection", "tr.tareks.consumer_goods"]
+
+[[document]]
+id = "doc.electrics.us"
+class = "electrics"
+markets = ["US"]
+when = "always"
+document = "FCC supplier's declaration or certification if it emits radio frequency; ask the marketplace or insurer whether it wants a safety mark"
+who = "manufacturer or importer"
+facts = ["us.fcc.authorization"]
+
+[[document]]
+id = "doc.electrics.gb"
+class = "electrics"
+markets = ["GB"]
+when = "always"
+document = "Declaration of conformity and CE or UKCA mark, UK plug"
+who = "manufacturer"
+facts = ["uk.ce.recognition"]
+
+[[document]]
+id = "doc.electrics.eu"
+class = "electrics"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "EU declaration of conformity and CE mark; producer registration per country (Germany: stiftung ear, with a representative)"
+who = "manufacturer; you for the registration"
+facts = ["eu.ce.importer_docs", "de.weee.registration", "de.weee.authorised_rep"]
+
+[[document]]
+id = "doc.electrics.gcc"
+class = "electrics"
+markets = ["SA", "AE", "KW", "QA", "BH", "OM"]
+when = "always"
+document = "Gulf type examination certificate if it is in the 13 listed categories; SABER in Saudi Arabia; ECAS in the UAE"
+who = "manufacturer; the local importer"
+facts = ["gcc.gmark.low_voltage", "sa.saber.pcoc", "ae.ecas.regulated"]
+
+[[document]]
+id = "doc.electrics.eg"
+class = "electrics"
+markets = ["EG"]
+when = "import"
+document = "GOEIC factory registration (small household electrics are on the list)"
+who = "factory"
+facts = ["eg.goeic.factory_registration"]
+
+[[document]]
+id = "doc.electrics.tr"
+class = "electrics"
+markets = ["TR"]
+when = "import"
+document = "CE documents; inspection by TSE at import"
+who = "Turkish importer"
+facts = ["tr.import.electrical_tse"]
+
+[[document]]
+id = "doc.radio.us"
+class = "radio"
+markets = ["US"]
+when = "always"
+document = "FCC certification of this model (Bluetooth, Wi-Fi)"
+who = "manufacturer"
+facts = ["us.fcc.authorization"]
+
+[[document]]
+id = "doc.radio.gb"
+class = "radio"
+markets = ["GB"]
+when = "always"
+document = "Declaration of conformity under the radio rules, CE or UKCA mark"
+who = "manufacturer"
+facts = ["uk.ce.recognition"]
+
+[[document]]
+id = "doc.radio.eu"
+class = "radio"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "EU declaration of conformity under the radio rules, CE mark"
+who = "manufacturer"
+facts = ["eu.ce.importer_docs"]
+
+[[document]]
+id = "doc.radio.sa"
+class = "radio"
+markets = ["SA"]
+when = "import"
+document = "SABER certificate; ask the importer about the telecom regulator's approval"
+who = "Saudi importer"
+facts = ["sa.saber.pcoc"]
+
+[[document]]
+id = "doc.radio.eg"
+class = "radio"
+markets = ["EG"]
+when = "import"
+document = "Approval of the telecom regulator NTRA"
+who = "importer"
+facts = ["eg.import.phones.ntra"]
+
+[[document]]
+id = "doc.battery.all"
+class = "battery"
+markets = ["*"]
+when = "always"
+document = "UN 38.3 test summary for this battery, and a carrier that accepts it"
+who = "battery maker, through the supplier"
+facts = ["us.battery.test_summary"]
+
+[[document]]
+id = "doc.battery.tr"
+class = "battery"
+markets = ["TR"]
+when = "import"
+document = "Battery inspection at import"
+who = "Turkish importer"
+facts = ["tr.import.batteries_inspection"]
+
+[[document]]
+id = "doc.button-cell.us"
+class = "button_cell"
+markets = ["US"]
+when = "always"
+document = "Secured battery compartment, warnings, certificate citing 16 CFR 1263"
+who = "manufacturer or importer"
+facts = ["us.button_cell.compartment"]
+
+[[document]]
+id = "doc.cosmetics.us"
+class = "cosmetics"
+markets = ["US"]
+when = "always"
+document = "FDA facility registration of the factory and FDA listing of the product"
+who = "factory; the name on the label"
+facts = ["us.cosmetics.facility_registration", "us.cosmetics.product_listing"]
+
+[[document]]
+id = "doc.cosmetics.gb"
+class = "cosmetics"
+markets = ["GB"]
+when = "always"
+document = "UK responsible person, safety report, SCPN notification"
+who = "UK responsible person"
+facts = ["uk.cosmetics.responsible_person", "uk.cosmetics.scpn", "uk.cosmetics.safety_assessment"]
+
+[[document]]
+id = "doc.cosmetics.eu"
+class = "cosmetics"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "EU responsible person, product safety report, CPNP notification"
+who = "EU responsible person"
+facts = ["eu.cosmetics.responsible_person", "eu.cosmetics.safety_report", "eu.cosmetics.cpnp"]
+
+[[document]]
+id = "doc.cosmetics.sa"
+class = "cosmetics"
+markets = ["SA"]
+when = "always"
+document = "SFDA listing of the product"
+who = "manufacturer or its authorised agent"
+facts = ["sa.cosmetics.listing", "sa.cosmetics.listing_applicant"]
+
+[[document]]
+id = "doc.cosmetics.ae"
+class = "cosmetics"
+markets = ["AE"]
+when = "always"
+document = "Montaji registration (Dubai) and ECAS certificate"
+who = "local company or agent"
+facts = ["ae.montaji.registration", "ae.ecas.regulated"]
+
+[[document]]
+id = "doc.cosmetics.eg"
+class = "cosmetics"
+markets = ["EG"]
+when = "import"
+document = "Import approval of the Egyptian Drug Authority; GOEIC factory registration"
+who = "importer"
+facts = ["eg.cosmetics.import_docs", "eg.goeic.factory_registration"]
+
+[[document]]
+id = "doc.cosmetics.tr"
+class = "cosmetics"
+markets = ["TR"]
+when = "always"
+document = "Responsible person in Turkey and notification to the medicines agency"
+who = "Turkish importer"
+facts = ["tr.cosmetics.responsible_person", "tr.cosmetics.notification"]
+
+[[document]]
+id = "doc.food.us"
+class = "food"
+markets = ["US"]
+when = "always"
+document = "FDA facility registration and prior notice per shipment"
+who = "producer; importer"
+facts = ["us.food.facility_registration", "us.food.prior_notice"]
+
+[[document]]
+id = "doc.food.gb"
+class = "food"
+markets = ["GB"]
+when = "always"
+document = "Your food business registration, 28 days before trading"
+who = "you"
+facts = ["uk.food.registration_days"]
+
+[[document]]
+id = "doc.food.sa"
+class = "food"
+markets = ["SA"]
+when = "import"
+document = "Importer and product registered with the SFDA, clearance documents"
+who = "Saudi importer"
+facts = ["sa.food.product_registration"]
+
+[[document]]
+id = "doc.food.eg"
+class = "food"
+markets = ["EG"]
+when = "import"
+document = "NFSA importer licence"
+who = "importer"
+facts = ["eg.food.importer_licence"]
+
+[[document]]
+id = "doc.supplement.us"
+class = "supplement"
+markets = ["US"]
+when = "always"
+document = "FDA facility registration, prior notice, supplement label"
+who = "producer; importer"
+facts = ["us.food.facility_registration", "us.food.prior_notice"]
+
+[[document]]
+id = "doc.supplement.gb"
+class = "supplement"
+markets = ["GB"]
+when = "always"
+document = "Your food business registration, 28 days before trading"
+who = "you"
+facts = ["uk.food.registration_days"]
+
+[[document]]
+id = "doc.supplement.ae"
+class = "supplement"
+markets = ["AE"]
+when = "always"
+document = "Montaji registration (Dubai)"
+who = "local company or agent"
+facts = ["ae.montaji.registration"]
+
+[[document]]
+id = "doc.supplement.eg"
+class = "supplement"
+markets = ["EG"]
+when = "always"
+document = "NFSA registration of the product, up to 60 days"
+who = "importer"
+facts = ["eg.food.supplement_registration", "eg.food.registration_days"]
+
+[[document]]
+id = "doc.medical.us"
+class = "medical"
+markets = ["US"]
+when = "always"
+document = "FDA establishment registration and listing, 510(k) where the class needs it"
+who = "manufacturer; importer"
+facts = ["us.medical.registration", "us.medical.premarket"]
+
+[[document]]
+id = "doc.medical.gb"
+class = "medical"
+markets = ["GB"]
+when = "always"
+document = "MHRA registration, UK responsible person"
+who = "manufacturer's UK responsible person"
+facts = ["uk.medical.mhra", "uk.medical.responsible_person"]
+
+[[document]]
+id = "doc.medical.eu"
+class = "medical"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "CE mark under the device rules, EU authorised representative, EUDAMED registration"
+who = "manufacturer; the importer checks"
+facts = ["eu.medical.eudamed", "eu.medical.authorised_rep"]
+
+[[document]]
+id = "doc.medical.sa"
+class = "medical"
+markets = ["SA"]
+when = "always"
+document = "SFDA marketing authorization, licensed importer"
+who = "authorised representative"
+facts = ["sa.medical.mda"]
+
+[[document]]
+id = "doc.medical.eg"
+class = "medical"
+markets = ["EG"]
+when = "always"
+document = "Registration with the Egyptian Drug Authority, local representative"
+who = "manufacturer's local representative"
+facts = ["eg.medical.eda", "eg.medical.local_rep"]
+
+[[document]]
+id = "doc.medical.tr"
+class = "medical"
+markets = ["TR"]
+when = "import"
+document = "Medical device import inspection; ask the importer for the device registration"
+who = "Turkish importer"
+facts = ["tr.import.medical_inspection"]
+
+[[document]]
+id = "doc.food-contact.eu"
+class = "food_contact"
+markets = ["DE", "FR", "IT", "ES", "NL", "PL", "IE", "RO", "SE", "BE", "AT", "PT", "GR", "CZ", "EU"]
+when = "always"
+document = "For polyamide or melamine from China: declaration and lab report per consignment. For other materials: the maker's food-contact declaration"
+who = "manufacturer; importer"
+facts = ["eu.foodcontact.china_declaration"]
+
+# What to do about each missing field, cheapest way first. key = true: no verdict without it. sources: ids in data/sources.toml.
+
+[[evidence]]
+id = "evidence.market"
+field = "market"
+key = true
+how = "Decide which country buys; one record per market"
+cost_usd = "0"
+sources = []
+
+[[evidence]]
+id = "evidence.model"
+field = "model"
+key = true
+how = "Pick a model id from data/model/models.toml, or take it from playbook choose"
+cost_usd = "0"
+sources = []
+
+[[evidence]]
+id = "evidence.price-usd"
+field = "price_usd"
+key = true
+how = "Price the buyer would pay, delivered and with tax: the median of the live sellers, not a wish"
+cost_usd = "0"
+sources = ["src.marketplace-pages"]
+
+[[evidence]]
+id = "evidence.goods-usd"
+field = "goods_usd"
+key = true
+how = "Ask 5 suppliers with template supplier.first_message.*; until then take the wholesale listing price at your quantity"
+cost_usd = "0"
+sources = ["src.alibaba-pages"]
+
+[[evidence]]
+id = "evidence.flags"
+field = "flags"
+key = true
+how = "List every class that fits: electrics, radio, battery, button_cell, toys, cosmetics, food, supplement, medical, food_contact. Write flags = [] when none fits"
+cost_usd = "0"
+sources = []
+
+[[evidence]]
+id = "evidence.documents"
+field = "documents"
+key = true
+how = "Ask the supplier for the papers named in documents_needed, for this exact model; look the numbers up at the issuer"
+cost_usd = "0"
+sources = []
+
+[[evidence]]
+id = "evidence.trademark-search"
+field = "trademark_search"
+key = true
+how = "Search the name, the logo and the product's own name in the register of the target country, by hand"
+cost_usd = "0"
+sources = ["src.uspto", "src.euipo-tmview", "src.wipo-brand"]
+
+[[evidence]]
+id = "evidence.image-search"
+field = "image_search"
+key = true
+how = "Reverse image search of the supplier photo, and a design register search for the shape"
+cost_usd = "0"
+sources = ["src.euipo-tmview"]
+
+[[evidence]]
+id = "evidence.live-sellers"
+field = "live_sellers"
+key = true
+how = "Count sellers of the same or a close item: first page of the main marketplace plus Google Shopping"
+cost_usd = "0"
+sources = ["src.marketplace-pages"]
+
+[[evidence]]
+id = "evidence.price-high-usd"
+field = "price_high_usd"
+key = true
+how = "Highest delivered price among live sellers that show sales or recent reviews"
+cost_usd = "0"
+sources = ["src.marketplace-pages"]
+
+[[evidence]]
+id = "evidence.demand"
+field = "demand"
+key = true
+how = "One of searches_month, longest_ad_days or paid_orders: start with Trends and the ad libraries"
+cost_usd = "0"
+sources = ["src.google-trends", "src.meta-ad-library", "src.tiktok-creative-center"]
+
+[[evidence]]
+id = "evidence.searches-month"
+field = "searches_month"
+key = false
+how = "Keyword Planner monthly searches for the target country and language"
+cost_usd = "0, but the owner enters billing details"
+sources = ["src.keyword-planner"]
+
+[[evidence]]
+id = "evidence.trend-24m-pct"
+field = "trend_24m_pct"
+key = false
+how = "Google Trends, 5 years: average of the last 12 months against the 12 before"
+cost_usd = "0"
+sources = ["src.google-trends"]
+
+[[evidence]]
+id = "evidence.trend-from-peak-pct"
+field = "trend_from_peak_pct"
+key = false
+how = "Google Trends, 5 years: last 3 months against the highest 3 months, same season"
+cost_usd = "0"
+sources = ["src.google-trends"]
+
+[[evidence]]
+id = "evidence.longest-ad-days"
+field = "longest_ad_days"
+key = false
+how = "Start date of the oldest ad still running for this item in an ad library"
+cost_usd = "0"
+sources = ["src.meta-ad-library", "src.tiktok-ads-eu"]
+
+[[evidence]]
+id = "evidence.same-image-sellers"
+field = "same_image_sellers"
+key = false
+how = "Reverse image search: sellers using the supplier's picture"
+cost_usd = "0"
+sources = []
+
+[[evidence]]
+id = "evidence.fixable-complaint-pct"
+field = "fixable_complaint_pct"
+key = false
+how = "Read 200 reviews of 3 stars or less by hand; share of the most frequent complaint a supplier can fix"
+cost_usd = "0"
+sources = ["src.marketplace-pages"]
+
+[[evidence]]
+id = "evidence.recalls-same-fault"
+field = "recalls_same_fault"
+key = false
+how = "Search the recall lists for this kind of product and hazard"
+cost_usd = "0"
+sources = ["src.cpsc-recalls", "src.safety-gate", "src.uk-recalls"]
+
+[[evidence]]
+id = "evidence.shipping-usd"
+field = "shipping_usd"
+key = false
+how = "Quote per order from the supplier or the carrier; the model's default is used until then"
+cost_usd = "0"
+sources = []
+
+[[evidence]]
+id = "evidence.supplier"
+field = "supplier"
+key = false
+how = "Send the first message to 5 suppliers, fill supplier.quote_comparison, then order samples from two"
+cost_usd = "samples and shipping"
+sources = ["src.alibaba-pages"]
+
+[[evidence]]
+id = "evidence.sample-days-door"
+field = "sample_days_door"
+key = false
+how = "Order the sample through the customer's own shipping line to an address in the target country"
+cost_usd = "one unit plus shipping"
+sources = []

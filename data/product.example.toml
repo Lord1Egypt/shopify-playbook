@@ -1,0 +1,66 @@
+# FAKE EXAMPLES. Invented products, prices and measurements, only to show the fields and the two outcomes. Never read them as research.
+#   python3 -c 'import json; from playbook import product; print(json.dumps(product.main_product("data/product.example.toml"), indent=1, default=str))'
+# Real candidates go to state/products.toml, which git ignores. All money in USD. Leave out what you don't know: absent = unknown, false = checked and no.
+
+[product.fake-travel-mat]                       # passes: "bounded paid test"
+name = "FAKE EXAMPLE cork travel mat with strap"
+market = "AE"                                   # one record per market
+model = "private_label"                         # id from data/model/models.toml; decides fees, freight, returns, expected CPA
+price_usd = 69                                  # what the buyer pays, tax and delivery included
+goods_usd = 7                                   # supplier price per order at the quantity you will buy
+shipping_usd = 2.5                              # per order: parcel line (china), freight per unit (stock), local courier (domestic)
+test_units = 30                                 # units bought for the first test
+test_unit_usd = 14                              # landed price per unit of that small lot
+capital_usd = 4000
+flags = []                                      # classes that need papers; [] = checked, none fits
+documents = []                                  # ids of [[document]] rows in data/product_score.toml seen for this exact model
+documents_not_needed = {}                       # { "doc.any.sa" = "not on the SABER list: importer, 2026-12-30" }, a reason is required
+trademark_search = "clear"                      # clear | conflict; absent = not done
+image_search = "clear"
+recalls_same_fault = 0
+live_sellers = 9
+price_low_usd = 31
+price_high_usd = 88
+searches_month = 2400
+trend_24m_pct = 8                               # last 12 months against the 12 before
+trend_from_peak_pct = -10
+longest_ad_days = 75
+same_image_sellers = 1
+fixable_complaint_pct = 18                      # share of bad reviews with the most frequent complaint that this version fixes
+difference = "strap sewn in, edges bound"
+
+[product.fake-travel-mat.supplier]
+licence_checked = true
+name_matches_bank = true
+protected_payment = true
+says_factory_or_trader = true
+inspection_allowed = true
+neutral_parcel = true
+tracking_real = true
+photo_rights = true
+fault_terms_written = true
+backup_sampled = true
+sample_units = 3
+sample_defects = 0
+sample_days_door = 9
+promised_days = 8
+reply_hours = 6
+deposit_usd = 130
+
+[product.fake-star-night-light]                 # blocked: no papers, protected character, no margin at this market's prices
+name = "FAKE EXAMPLE baby star projector night light"
+market = "US"
+model = "china_dropship"
+price_usd = 29
+goods_usd = 9
+flags = ["toys", "electrics", "battery"]
+documents = []                                  # the supplier was asked and had none for this model
+trademark_search = "clear"
+image_search = "conflict"
+live_sellers = 40
+price_low_usd = 14
+price_high_usd = 35
+searches_month = 30000
+trend_from_peak_pct = -55
+longest_ad_days = 12
+same_image_sellers = 22

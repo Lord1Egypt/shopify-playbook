@@ -1,0 +1,459 @@
+# Dates of holidays, sales and rule changes used by data/calendar_2027.toml. Moon-sighted dates can move by a day.
+
+[[fact]]
+id = "cn.holiday.spring_festival.2027"
+market = "CN"
+claim = "China Spring Festival 2027: official public holiday, 9 days"
+value = "2027-02-05/13"
+unit = "date"
+source_url = "https://www.news.cn/politics/20261105/f90cd6ad4df94ab4833b141e52ccfc13/c.html"
+source_type = "government"
+quote = "春节：2月5日（农历除夕、周五）至13日（农历正月初八、周六）放假调休，共9天。1月31日（周日）、2月14日（周日）上班。"
+accessed = 2026-12-30
+page_date = "2026-11-05"
+confidence = "high"
+notes = "State Council notice. Factories stop earlier and restart later than the public holiday: ask each supplier."
+
+[[fact]]
+id = "cn.holiday.labour_day.2027"
+market = "CN"
+claim = "China Labour Day 2027: official public holiday, 5 days"
+value = "2027-05-01/05"
+unit = "date"
+source_url = "https://www.news.cn/politics/20261105/f90cd6ad4df94ab4833b141e52ccfc13/c.html"
+source_type = "government"
+quote = "劳动节：5月1日（周六）至5日（周三）放假调休，共5天。5月8日（周六）上班。"
+accessed = 2026-12-30
+page_date = "2026-11-05"
+confidence = "high"
+
+[[fact]]
+id = "cn.holiday.golden_week.2027"
+market = "CN"
+claim = "China National Day (Golden Week) 2027: official public holiday, 7 days"
+value = "2027-10-01/07"
+unit = "date"
+source_url = "https://www.news.cn/politics/20261105/f90cd6ad4df94ab4833b141e52ccfc13/c.html"
+source_type = "government"
+quote = "国庆节：10月1日（周五）至7日（周四）放假调休，共7天。9月26日（周日）、10月9日（周六）上班。"
+accessed = 2026-12-30
+page_date = "2026-11-05"
+confidence = "high"
+
+[[fact]]
+id = "cn.holiday.new_year.2028"
+market = "CN"
+claim = "Chinese New Year 2028 falls on 26 January"
+value = "2028-01-26"
+unit = "date"
+source_url = "https://www.examinechina.com/holidays-in-china-2028/"
+source_type = "secondary"
+quote = "In 2028, it falls on January 26 (with New Year's Eve on January 25) and opens the Year of the Monkey."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The festival date is fixed by the lunar calendar. The official days off for 2028 come out about November 2027."
+
+[[fact]]
+id = "cn.factory.restart_after_new_year"
+market = "CN"
+claim = "Extra time factories may need after the Chinese New Year holiday to reach full capacity"
+value = "1 to 2"
+unit = "weeks"
+source_url = "https://www.examinechina.com/holidays-in-china-2028/"
+source_type = "secondary"
+quote = "factories can take another 1 to 2 weeks to rebuild full capacity."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "cn.factory.slowdown_before_new_year"
+market = "CN"
+claim = "Factories cut production several weeks before Chinese New Year"
+value = "several weeks"
+unit = "text"
+source_url = "https://www.sekologistics.com/emea-en/resource-hub/knowledge-hub/china-to-uk-shipping-lunar-new-year-2027/"
+source_type = "vendor"
+quote = "Many factories begin reducing production capacity and closing production lines several weeks before Lunar New Year."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "season.ramadan.2028.start"
+market = "global"
+claim = "Ramadan 1449 AH, expected first day by the Saudi Umm al-Qura calendar"
+value = "2028-01-28"
+unit = "date"
+source_url = "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
+source_type = "secondary"
+quote = "28 Jan 2028"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "University table of Umm al-Qura dates; the row is 1449 AH, column 1 Ramadan. Moon sighting can move it by a day."
+
+[[fact]]
+id = "season.eid_fitr.2028"
+market = "global"
+claim = "Eid al-Fitr 1449 AH, expected first day by the Saudi Umm al-Qura calendar"
+value = "2028-02-26"
+unit = "date"
+source_url = "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
+source_type = "secondary"
+quote = "26 Feb 2028"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Row 1449 AH, column 1 Shawwal. Moon sighting can move it by a day."
+
+[[fact]]
+id = "tr.holiday.ramazan_bayrami.2027"
+market = "TR"
+claim = "Turkey: Ramazan Bayrami 2027, eve on 8 March, first day 9 March"
+value = "2027-03-08/11"
+unit = "date"
+source_url = "https://www.milligazete.com.tr/2027-dini-gunler-takvimi-nasil-kadir-gecesi-ne-zaman-kurban-bayrami-hangi-tarihte"
+source_type = "secondary"
+quote = "Ramazan Bayramı arefesi 8 Mart Pazartesi, bayramın birinci günü 9 Mart Salı olacak. ... İkinci gün 10 Mart Çarşamba, üçüncü gün 11 Mart Perşembe günü idrak edilecek."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.holiday.kurban_bayrami.2027"
+market = "TR"
+claim = "Turkey: Kurban Bayrami 2027, eve on 15 May, four days from 16 May"
+value = "2027-05-15/19"
+unit = "date"
+source_url = "https://www.milligazete.com.tr/2027-dini-gunler-takvimi-nasil-kadir-gecesi-ne-zaman-kurban-bayrami-hangi-tarihte"
+source_type = "secondary"
+quote = "Kurban Bayramı arefesi 15 Mayıs Cumartesi gününe denk geliyor. ... üçüncü günü 18 Mayıs Salı ve dördüncü günü 19 Mayıs Çarşamba olacak."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ae.holiday.national_day.2027"
+market = "AE"
+claim = "UAE National Day (Eid Al Etihad) 2027, expected days off"
+value = "2027-12-02/03"
+unit = "date"
+source_url = "https://gulfnews.com/living-in-uae/ask-us/uae-public-holidays-2027-1.500638729"
+source_type = "secondary"
+quote = "The holidays are expected to fall on Thursday, December 2, and Friday, December 3."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "mena.mothers_day.date"
+market = "MENA"
+claim = "Mother's Day in most Middle East countries (UAE, Saudi Arabia, Egypt, Kuwait, Qatar, Jordan and others)"
+value = "March 21"
+unit = "date"
+source_url = "https://www.thenationalnews.com/lifestyle/2026/03/10/mothers-day-dates-uae-uk-us/"
+source_type = "secondary"
+quote = "In the Middle East, most countries celebrate the day on March 21"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "us.mothers_day.2027"
+market = "US"
+claim = "Mother's Day 2027 in the United States"
+value = "2027-05-09"
+unit = "date"
+source_url = "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
+source_type = "secondary"
+quote = "Mother's Day, US: Sunday 9 May"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "uk.mothers_day.2027"
+market = "GB"
+claim = "Mothering Sunday 2027 in the United Kingdom"
+value = "2027-03-07"
+unit = "date"
+source_url = "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
+source_type = "secondary"
+quote = "Mothering Sunday, UK: Sunday 7 March"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "global.fathers_day.2027"
+market = "global"
+claim = "Father's Day 2027 in the United States and the United Kingdom"
+value = "2027-06-20"
+unit = "date"
+source_url = "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
+source_type = "secondary"
+quote = "Father's Day, US and UK: Sunday 20 June"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.fathers_day.2027"
+market = "TR"
+claim = "Father's Day 2027 in Turkey"
+value = "2027-06-20"
+unit = "date"
+source_url = "https://www.milligazete.com.tr/babalar-gunu-2027-ne-zaman-hangi-gun-kutlanacak-turkiyede-tarihi-ve-ortaya-cikis-hikayesi"
+source_type = "secondary"
+quote = "Babalar Günü 2027 yılında 20 Haziran Pazar günü kutlanacak."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "global.black_friday.2027"
+market = "global"
+claim = "Black Friday 2027 and Cyber Monday 2027 (29 November)"
+value = "2027-11-26"
+unit = "date"
+source_url = "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
+source_type = "secondary"
+quote = "Black Friday 2027 is Friday 26 November, and Cyber Monday is Monday 29 November."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "in.diwali.2027"
+market = "IN"
+claim = "Diwali 2027"
+value = "2027-10-29"
+unit = "date"
+source_url = "https://www.drikpanchang.com/hindu-festivals/diwali/diwali.html"
+source_type = "secondary"
+quote = "October 29"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.school.start.2027"
+market = "SA"
+claim = "Saudi Arabia: school year 1449 starts"
+value = "2027-08-22"
+unit = "date"
+source_url = "https://mdares.ai/sa-en/calendar/events/academic-year-start-1449"
+source_type = "secondary"
+quote = "22 August 2027"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page says it follows the Ministry of Education calendar."
+
+[[fact]]
+id = "eg.school.start.2026"
+market = "EG"
+claim = "Egypt: public, private and language schools started the 2026/2027 year"
+value = "2026-09-12"
+unit = "date"
+source_url = "https://www.masrawy.com/news/education-schooleducation/details/2026/9/9/3045420/"
+source_type = "secondary"
+quote = "قبل انطلاق الدراسة في المدارس الرسمية والخاصة والرسمية للغات في 12 سبتمبر الجاري"
+accessed = 2026-12-30
+page_date = "2026-09-09"
+confidence = "medium"
+notes = "Last year's date, used to plan September 2027. The 2027/2028 date was not announced."
+
+[[fact]]
+id = "amazon.prime_day.2026"
+market = "global"
+claim = "Prime Day 2026 dates; Egypt, Saudi Arabia, UAE and Turkey took part"
+value = "2026-06-23/26"
+unit = "date"
+source_url = "https://www.aboutamazon.eu/news/retail/amazon-prime-day-2026-date"
+source_type = "official"
+quote = "Prime Day 2026 runs from June 23 at 12:01 a.m. CET through June 26."
+accessed = 2026-12-30
+confidence = "high"
+notes = "2027 dates were not announced on the access date."
+
+[[fact]]
+id = "amazon.prime_day.2026.fba_cutoff"
+market = "US"
+claim = "Prime Day 2026: last day for FBA stock to arrive with minimal shipment splits, about four weeks before the event"
+value = "2026-05-27"
+unit = "date"
+source_url = "https://ppc.land/prime-day-2026-is-in-june-and-the-inventory-clock-is-already-running/"
+source_type = "secondary"
+quote = "FBA inventory cutoff is May 27, for shipments with minimal shipment splits."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "amazon.prime_big_deal_days.2026"
+market = "global"
+claim = "Prime Big Deal Days 2026: 22 countries, Turkey included, no Gulf country or Egypt"
+value = "2026-10-06/07"
+unit = "date"
+source_url = "https://ppc.land/amazon-sets-prime-big-deal-days-for-october-6-7-across-22-countries/"
+source_type = "secondary"
+quote = "October 6 and 7"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.campaign.trendyol.november.2026"
+market = "TR"
+claim = "Trendyol's 11.11 period in 2026"
+value = "2026-11-06/11"
+unit = "date"
+source_url = "https://indigodergisi.com/2026/11/e-ticaret-kasim-indirimleri-2026/"
+source_type = "secondary"
+quote = "6 – 11 Kasım | Trendyol Süper Alışveriş Günleri"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Hepsiburada ran its November campaign from 26 October, Amazon Turkey 30 October to 30 November."
+
+[[fact]]
+id = "fr.soldes.winter.2027"
+market = "FR"
+claim = "France: legal winter sales 2027, online sellers included wherever the company sits"
+value = "2027-01-06/02-09"
+unit = "date"
+source_url = "https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/les-dates-des-soldes"
+source_type = "government"
+quote = "les soldes se dérouleront du mercredi 6 janvier 2027 à 8h00 ... au mardi 9 février 2027 (inclus)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Only goods on sale may be called 'soldes', and only in this period (know-how). The page extends the 2027 period to 5 weeks as an exception."
+
+[[fact]]
+id = "eu.battery.removable.date"
+market = "EU"
+claim = "EU: portable batteries in products must be removable and replaceable by the buyer from this date (Article 11, with exceptions)"
+value = "2027-02-18"
+unit = "date"
+source_url = "https://www.ul.com/news/eu-expands-portable-battery-removability-derogations"
+source_type = "secondary"
+quote = "will continue to apply from Feb. 18, 2027."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Exceptions include small or sealed wearables and appliances meant for wet use. Read the regulation for the exact product before listing."
+
+[[fact]]
+id = "uk.subscription.regime.start"
+market = "GB"
+claim = "UK: new subscription contract rules (pre-contract information, reminders, two 14-day cooling-off periods, easy exit) start"
+value = "spring 2027"
+unit = "date"
+source_url = "https://www.arnoldporter.com/en/perspectives/advisories/2026/05/eu-withdrawal-button-uk-subscription-rules-and-data-protection-risks-for-us-online-sellers"
+source_type = "secondary"
+quote = "confirmed a spring 2027 commencement, with further guidance to follow."
+accessed = 2026-12-30
+page_date = "2026-05"
+confidence = "medium"
+
+[[fact]]
+id = "eg.price_display.fine.max"
+market = "EG"
+claim = "Egypt: hiding a price in an advert or shop, highest fine (or the product's value if higher)"
+value = 500000
+unit = "EGP"
+source_url = "https://english.ahram.org.eg/News/583364.aspx"
+source_type = "secondary"
+quote = "hiding a price can draw a fine of up to EGP 500,000 or the product's value, whichever is higher."
+accessed = 2026-12-30
+page_date = "2026-11"
+confidence = "medium"
+notes = "Inspectors cited sellers who posted adverts with no price and asked buyers to message for it."
+
+[[fact]]
+id = "eg.white_friday.markdown_display"
+market = "EG"
+claim = "Egypt White Friday: what a shop must show for a discount"
+value = "both prices, percentage, terms and duration"
+unit = "text"
+source_url = "https://english.ahram.org.eg/News/583364.aspx"
+source_type = "secondary"
+quote = "before and after a markdown, the percentage reduction and the offer's terms and duration."
+accessed = 2026-12-30
+page_date = "2026-11"
+confidence = "medium"
+
+[[fact]]
+id = "usps.holiday.ground_advantage.2026"
+market = "US"
+claim = "USPS: last recommended day to send Ground Advantage for Christmas 2026, lower 48 states"
+value = "2026-12-17"
+unit = "date"
+source_url = "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm"
+source_type = "official"
+quote = "USPS Ground Advantage service: Dec. 17"
+accessed = 2026-12-30
+page_date = "2026-09-22"
+confidence = "high"
+notes = "Last year's date. USPS published it in late September; read the 2027 list then."
+
+[[fact]]
+id = "meta.cpm.cyber5.2026"
+market = "global"
+claim = "Meta: rise of the median advertiser's CPM in Cyber 5 2026 against 1-28 October"
+value = 49
+unit = "percent"
+source_url = "https://ppc.land/meta-says-cyber-5-purchases-cost-advertisers-13-less-than-in-october/"
+source_type = "vendor"
+quote = "median advertiser cost per thousand impressions (49% versus 36%)"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Meta's own data. Cost per purchase fell 13% in the same days because more people buy, so CPM alone is not a reason to stop. A brand with no deal does not get that conversion."
+
+[[fact]]
+id = "meta.cpm.black_friday_week.2025"
+market = "global"
+claim = "Meta CPM of the median brand in Black Friday week 2025 against September"
+value = 59
+unit = "percent"
+source_url = "https://lebesgue.io/facebook-ads/are-meta-ads-worth-it-black-friday"
+source_type = "vendor"
+quote = "the median brand paid 59% more per 1,000 impressions in Black Friday week."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Sample: 22.6M USD of Meta spend, September to November 2025. The same page: median cost per purchase fell 20% that week."
+
+# Two Shopify rules that docs/runbooks.md needs; not dates, kept here until a platform file takes them.
+
+[[fact]]
+id = "shopify.api.orders.window_days"
+market = "global"
+claim = "read_orders returns only orders created in this many days; older ones need read_all_orders as well"
+value = 60
+unit = "days"
+source_url = "https://shopify.dev/docs/api/usage/access-scopes"
+source_type = "official"
+quote = "Both cover orders created within the last 60 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "read_all_orders is an extra scope: it widens the order scope the app already has and gives nothing alone."
+
+[[fact]]
+id = "shopify.api.product_create.unpublished"
+market = "global"
+claim = "productCreate makes a product that no buyer sees until it is published"
+value = "unpublished"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/mutations/productCreate"
+source_type = "official"
+quote = "mutation creates products in an unpublished state by default"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page names publishablePublish as the call that makes it visible. productCreate takes one variant; more need productVariantsBulkCreate."
+
+[[gap]]
+question = "Amazon Prime Day 2027 dates and the FBA arrival deadline"
+tried = "Search on 2026-12-30: only 2026 dates are published"
+
+[[gap]]
+question = "First school day in Egypt for 2027/2028"
+tried = "Search on 2026-12-30: only the 2026/2027 school map is published"
+
+[[gap]]
+question = "White Friday 2027 dates on noon and Amazon in Egypt and the Gulf, and the 2027 calendars of Trendyol and Hepsiburada"
+tried = "Search on 2026-12-30: only 2026 campaigns are published"
+
+[[gap]]
+question = "French summer sales 2027, official dates"
+tried = "entreprises.gouv.fr and service-public.gouv.fr give the winter dates and La Reunion only; economie.gouv.fr did not load"
+
+[[gap]]
+question = "Exact day the UK subscription rules start in spring 2027"
+tried = "Law-firm page from May 2026 says spring 2027 only; the government page was not read"
+
+[[gap]]
+question = "Meta CPM in Egypt, Saudi Arabia and Turkey by week of Ramadan"
+tried = "Search on 2026-12-30: agency posts without a sample, nothing usable"

@@ -1,0 +1,718 @@
+# One card per sales channel, for a model that has to choose, test, stop or scale it. Money in USD.
+# cost_inputs are fact ids (python3 -m playbook show <id>). min_test_usd is the least money that can give an answer, not a promise of one.
+# (know-how) marks practice without a source. Every spend, public post and message to a person needs the owner's approval: data/ops/policy.toml.
+# Break-even and median CPA quoted here come from `python3 -m playbook unit <market> <model>` on 2026-12-30; re-run with own numbers.
+
+[[channel]]
+id = "channel.meta_ads"
+name = "Meta ads (Facebook, Instagram)"
+cost_inputs = ["meta.cpm.ecom.us.2026", "meta.cpm.ecom.gb.2026", "meta.cpm.ecom.de.2026", "meta.cpm.ecom.sa.2026", "meta.cpm.ecom.ae.2026", "meta.cpm.ecom.eg.2026", "meta.cpm.ecom.in.2026", "meta.cpm.range.tr.2026", "meta.cpa.ecom.global.2026", "meta.cvr.ecom.global.2026", "meta.ctr.ecom.global.2026", "meta.budget.daily.overspend", "meta.budget.min.secondary", "meta.location.fee.range"]
+min_test_usd = 40
+min_test_derivation = "3 x break-even CPA per product: 40 in US china_dropship (break-even 13.3), 15 in EG cod_stock (4.84), 67 in US private_label (22.4); run `unit` for yours. A clean zero-order read needs about 196 clicks at 1.52% conversion: 124 USD at the average CPM, 14 USD at the Egypt CPM (CPM / 1000 / 2.51% click rate)"
+works_when = "The product shows its use in 3 seconds, contribution per order beats the market's CPA (see `unit`), local delivery or stated long delivery, purchase or COD-order event works"
+fails_when = "Break-even CPA under a third of the market median (US china_dropship: 13.3 against 38.27, 11% of stores win); goods people search for by name; one creative only; a health or before/after promise"
+first_test = "One campaign, one country, broad audience, purchase event, one ad set, 3 to 5 creatives that differ in the idea, landing on the product page that shows total price. Daily cap = break-even CPA, 5 USD at least. API creates it paused; owner turns it on"
+read_after = "Not before 1 x break-even CPA is spent. Look daily for faults only. Judge at 2, 3 and 5 break-evens; include orders of the next 3 days (know-how)"
+kill_rule = "P(profitable) under 0.10 from `python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`; or 0 carts after 200 to 300 clicks (failure product.no_demand); or 2 x break-even CPA with nothing"
+scale_rule = "P >= 0.60 and 3 orders or more: +30% every 3 days while blended CPA (all ad money / all orders) stays under break-even. Four budget changes an hour is the API limit [F:meta.api.budget_changes_hour]"
+markets = ["global", "US", "GB", "DE", "FR", "SA", "AE", "KW", "EG", "TR", "IN"]
+automation = "Official MCP and CLI create paused objects [F:meta.mcp.paused_default] [F:meta.cli.paused_default]; Marketing API needs only standard access for your own account [F:meta.api.access]. Agent alone: read, pause, lower. Approval: activate, raise, new product"
+account_risk = "High. Restriction can hit ad account, page, user and business together. Page changed behind a live ad, exaggerated claims and unpaid balance are the usual triggers. Third-party connectors have reported shutdowns [F:meta.connectors.account_risk]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.click_to_whatsapp"
+name = "Click-to-WhatsApp ads (Meta)"
+cost_inputs = ["meta.cpm.ecom.eg.2026", "meta.cpm.ecom.sa.2026", "whatsapp.fep.window", "whatsapp.service.window", "whatsapp.utility.eg.2027", "whatsapp.marketing.eg.2027"]
+min_test_usd = 15
+min_test_derivation = "3 x break-even CPA of the cheapest COD case, EG cod_stock 4.84; use 3 x your own"
+works_when = "COD markets where buyers ask before ordering, products with size, fit or trust questions, someone or an agent answers in minutes"
+fails_when = "Replies later than an hour (know-how), a price hidden until asked (illegal practice in Egypt, see exp.eg-hidden-price-cases), US buyers"
+first_test = "One ad with price in the text, optimised for purchase and not for conversations (tactic.whatsapp.optimise-for-purchase), answer script with total, delivery day and a confirm button"
+read_after = "Count delivered orders, not chats: 7 to 14 days after the first order, when parcels close"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>` on CONFIRMED orders x your delivered share; or 30 chats with 0 confirmed orders (know-how)"
+scale_rule = "Same as Meta, but the cap is reply capacity: hold when median first reply passes 15 minutes (know-how)"
+markets = ["EG", "SA", "AE", "KW", "QA", "MA", "IN", "TR", "BR"]
+automation = "WhatsApp Cloud API: agent answers from approved macros inside the 24 h window; marketing templates and price promises need approval"
+account_risk = "Number quality falls with blocks and reports [F:whatsapp.quality.ratelimit]; keep one number for service only"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.tiktok_ads"
+name = "TikTok ads (web conversion, Spark Ads)"
+cost_inputs = ["tiktok.budget.min.campaign", "tiktok.budget.min.adgroup", "tiktok.cpm.ecom.global.2026", "tiktok.cpa.ecom.global.2026", "tiktok.cvr.ecom.global.2026", "tiktok.learning.results", "tiktok.roas.ecom.global.2026"]
+min_test_usd = 140
+min_test_derivation = "platform floor: ad group 20 USD a day x 7 days of learning = 140. A zero-order read (221 clicks at 1.35%) costs about 148 at the median CPM and click rate"
+works_when = "Price under about 40 USD, visible effect, native-looking video, fashion (ROAS 2.76) or home (1.97)"
+fails_when = "Beauty on last-click numbers (ROAS 0.34), older buyers, a store with no video supply, budget under the 20 USD a day floor"
+first_test = "Boost 2 or 3 organic posts that already beat your own median views (Spark Ads), one ad group, 20 USD a day, purchase event, 7 days, frozen landing page"
+read_after = "Test days + 9 days (tactic.tiktok.lagged-read). First stop for faults at day 3"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>` at 7 days AND no rise in direct or branded-search orders by day 16"
+scale_rule = "+20% every 3 days; new creative weekly. Add budget only when creative supply is at least 3 new videos a week (know-how)"
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "SA", "AE", "EG", "TR"]
+automation = "TikTok Ads MCP can create whole campaigns [F:tiktok.mcp.capability] and has no built-in step approval [F:tiktok.mcp.unattended]: keep it behind the repo guard. AI-made content must be labelled [F:tiktok.ads.ai_disclosure]"
+account_risk = "High. Changing the landing page after launch and buyer complaints are suspension reasons; 30 days to appeal [F:tiktok.suspension.appeal.days]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.tiktok_shop"
+name = "TikTok Shop: open collaboration and GMV Max"
+cost_inputs = ["tiktokshop.us.referral.fee", "tiktokshop.affiliate.commission.range", "tiktokshop.uk.settlement.new.days", "tiktokshop.seller.residency", "tiktokshop.eu.cross_border", "tiktokshop.sa.launch", "tiktok.gmvmax.roi.hold"]
+min_test_usd = 100
+min_test_derivation = "10 samples at about 10 USD landed (know-how); commission is paid only on sales"
+works_when = "You are resident or registered in a shop country, stock is inside it, margin leaves 6% fee + 15% commission + sample cost"
+fails_when = "Outside shop countries (Egypt, Turkey, most of the Gulf today), goods bought from another marketplace, cash cannot wait 31 days"
+first_test = "Open collaboration at 15%, 10 samples to creators who already sell the category, 3 product videos of your own, no GMV Max until 20 shop orders exist"
+read_after = "30 days: creators need 1 to 2 weeks to receive and post (know-how)"
+kill_rule = "0 orders after 10 posted creator videos, or refunds above 15% (know-how)"
+scale_rule = "GMV Max budget = 2 x non-LIVE sales / ROI target [F:tiktok.gmvmax.roi.hold]; hold each ROI target 3 days before changing it"
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "IE"]
+automation = "Partner API exists, app approval terms not verified. Agent: pick creators, track samples, write briefs. Approval: samples, commission change"
+account_risk = "Violations stop payouts; late dispatch counts. One account per person or company"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.google_shopping"
+name = "Google Shopping ads (standard campaign)"
+cost_inputs = ["google.shopping.cpc.eu.2026", "google.cpa.ecom.global.2026", "google.cvr.ecom.global.2026", "google.roas.ecom.global.2026", "google.ads.surcharge.gb", "google.ads.surcharge.fr", "google.ads.vat.eg"]
+min_test_usd = 40
+min_test_derivation = "98 clicks per product to exclude luck at 3.03% conversion x 0.37 EUR = 39 USD per product in Europe. US Shopping click price is not in the registry"
+works_when = "People already type the product name, price is at or under the first row of results, GTIN and stock data are right, delivery under 5 days"
+fails_when = "Nobody searches it yet; ten shops sell the same SKU cheaper; break-even click price (break-even CPA x conversion) is under the market click. DE local_dropship: 13.04 x 3.03% = 0.40 USD against 0.39 USD, no room for error"
+first_test = "Clean feed (title = brand + type + key attribute + size), one standard Shopping campaign, 20 products or fewer, manual or capped CPC at break-even click price, one country, search terms read daily"
+read_after = "14 days or 98 clicks per product, whichever is later"
+kill_rule = "Product: 98 clicks and 0 orders. Campaign: `python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`"
+scale_rule = "Raise bids only on products with P >= 0.60; add products of the same type; then try PMax beside it"
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR", "AE", "SA", "IN"]
+automation = "Google Ads API: explorer level is open by default [F:googleads.api.explorer_ops]; Google's own MCP cannot change campaigns [F:googleads.mcp.no_campaigns]. Merchant API replaces the Content API, which dies early 2027 [F:google.content_api.shutdown]"
+account_risk = "High on identity: misrepresentation suspends without warning [F:google.ads.misrep.suspension]. Real address, returns page, matching price"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.google_pmax"
+name = "Google Performance Max"
+cost_inputs = ["google.pmax.cpc.eu.2026", "google.cpa.ecom.global.2026", "google.pmax.run.weeks", "google.roas.ecom.global.2026"]
+min_test_usd = 420
+min_test_derivation = "10 USD a day (know-how floor for one country) x 42 days that Google asks for before judging"
+works_when = "30 or more conversions a month already recorded (know-how), many products, brand terms excluded"
+fails_when = "New account with no conversions, one product, no brand exclusion: it buys your own name and reports it as profit"
+first_test = "One campaign with the feed only, brand exclusion on, new-customer goal, same products held out of standard Shopping in a second country or product group"
+read_after = "6 weeks [F:google.pmax.run.weeks]; earlier only for faults"
+kill_rule = "Blended CPA above break-even at week 6, or non-brand share of search terms under half (know-how)"
+scale_rule = "+20% every 2 weeks while blended profit in money, not ROAS, rises"
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR", "AE", "SA"]
+automation = "Same API as Shopping; budget changes need approval"
+account_risk = "As Google Shopping"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.google_search"
+name = "Google Search text ads"
+cost_inputs = ["google.search.cpc.shopping.us.2026", "google.search.cvr.all.us.2026", "google.search.cpc.furniture.us.2026", "google.search.cpl.furniture.us.2026", "google.search.cpc.fashion.us.2026"]
+min_test_usd = 400
+min_test_derivation = "100 clicks at about 4 USD in the US on exact model terms; for a 900 USD basket that is 2 break-even CPAs (190)"
+works_when = "High-ticket goods with exact model or problem words, dealer approval in hand, a phone number that is answered"
+fails_when = "Baskets under about 100 USD in the US (4.14 a click), broad words, benchmarks read as sales: they count leads"
+first_test = "Exact match on model numbers only, one ad group per brand, bid under break-even CPA x 1% to 2%, own brand name only if a rival bids on it (tactic.search.brand-only-if-contested)"
+read_after = "100 clicks and 14 days; for high ticket add 21 days, buyers compare (know-how)"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`; or 200 clicks without a call, quote or cart"
+scale_rule = "Add models with an order or 2 quotes; never widen the match type first"
+markets = ["US", "GB", "CA", "AU", "DE", "AE", "SA"]
+automation = "Google Ads API; agent mines search terms and adds negatives alone, bids up with approval"
+account_risk = "As Google Shopping, plus rival trademark complaints (avoid.rival-trademark-in-ad)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.youtube_demand_gen"
+name = "YouTube and Demand Gen"
+cost_inputs = ["google.demandgen.budget.min", "google.demandgen.budget.tcpa-multiple"]
+min_test_usd = 1400
+min_test_derivation = "Google's floor 100 USD a day per ad group x 14 days"
+works_when = "Demonstration products with proven video on Meta or TikTok, ad money of 10k a month or more"
+fails_when = "Small budgets: under 100 USD a day it starts cold; still images only"
+first_test = "One ad group, the two best proven videos in 9:16 and 16:9, purchase goal, lookalike or custom search-term audience"
+read_after = "14 days + 14 days for late orders (know-how)"
+kill_rule = "Blended CPA above break-even at day 28"
+scale_rule = "To 20 x target CPA a day [F:google.demandgen.budget.tcpa-multiple], then a second ad group"
+markets = ["US", "GB", "DE", "FR", "CA", "AU", "SA", "AE", "TR", "IN"]
+automation = "Google Ads API"
+account_risk = "As Google Shopping"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.google_free_listings"
+name = "Google free product listings"
+cost_inputs = ["seo.ctr.pos1.2026"]
+min_test_usd = 0
+min_test_derivation = "no ad money; cost is feed work, about half a day (know-how)"
+works_when = "Any store with real stock, prices, returns page and shipping settings; long tail SKUs"
+fails_when = "Product data copied from the supplier, missing GTIN, price mismatch; nobody searches the item"
+first_test = "Submit the whole catalogue through the Merchant API or the store's Google app; own photos, titles as people search, returns and shipping filled"
+read_after = "8 weeks; look at impressions first, then clicks"
+kill_rule = "Impressions zero after 8 weeks with 95% of items approved: demand or price problem, not a feed problem"
+scale_rule = "Add variants, GTINs, reviews; pay for the items that already get free clicks"
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "IN", "AE", "SA", "TR"]
+automation = "Merchant API: agent keeps price and stock equal to the store every hour; no approval needed for corrections"
+account_risk = "Same account as Shopping ads: one misrepresentation loses both. Showing is not guaranteed"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.microsoft_ads"
+name = "Microsoft Ads (Bing search and shopping)"
+cost_inputs = ["microsoft.ads.autobid.min-conversions", "google.search.cpc.shopping.us.2026"]
+min_test_usd = 100
+min_test_derivation = "about 100 clicks at an assumed 1 USD or less (know-how, no click price in the registry)"
+works_when = "A Google Shopping campaign that already pays; older or desktop buyers; US, UK, Germany"
+fails_when = "Starting here: volume is thin and automated bids stop under 30 conversions a month [F:microsoft.ads.autobid.min-conversions]"
+first_test = "Import the paying Google campaign, manual bids 20% under Google's (know-how), turn off partner sites if the option is offered"
+read_after = "30 days"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`"
+scale_rule = "Only up to its impression ceiling; it rarely takes over 10% of Google's volume (know-how)"
+markets = ["US", "GB", "DE", "CA", "AU", "FR"]
+automation = "Microsoft Advertising API; import can be scheduled. Approval for new spend"
+account_risk = "Low to medium, same misrepresentation rules (know-how)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.snapchat_ads"
+name = "Snapchat ads"
+cost_inputs = ["snapchat.budget.min.daily", "snapchat.cpm.gupta.2025-06", "snapchat.cplc.gupta.2025-01", "sa.social.snapchat.2026", "eg.social.snapchat.2026"]
+min_test_usd = 150
+min_test_derivation = "5 USD is the floor and 20 to 50 a day is advised: 20 x 7.5 days; about 144 clicks at 1.04 USD"
+works_when = "Saudi Arabia, Kuwait and young Gulf buyers, 26.6m users against 17.6m on Facebook in Saudi Arabia; perfume, fashion, gifts, food tools"
+fails_when = "Europe with an unknown product; English copy in Saudi Arabia; long video"
+first_test = "One ad set, Saudi Arabia, 3 vertical videos under 10 seconds with Khaliji voice, price on screen in the first 3 seconds, COD and card both shown"
+read_after = "10 days, then 7 more for COD parcels to close"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>` on delivered orders"
+scale_rule = "+20% every 3 days; add Kuwait only with its own stock or stated delivery time"
+markets = ["SA", "KW", "AE", "QA", "BH", "OM", "EG", "US", "GB", "FR"]
+automation = "Official MCP is read-only [F:snap.mcp.read_only]; writing goes through the Marketing API with approval"
+account_risk = "Medium. Saudi creators in the ad must hold a Mawthooq licence [F:sa.ads.mawthooq.business_duty]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.pinterest_ads"
+name = "Pinterest ads"
+cost_inputs = ["pinterest.bid.floor.cpc.us", "pinterest.cpc.us.webfx.2025", "pinterest.budget.overspend"]
+min_test_usd = 200
+min_test_derivation = "199 clicks to judge a 1.5% store at about 1 USD, the middle of the 0.50 to 1.50 US range"
+works_when = "Home, craft, wedding, fashion, printables; planned purchases; seasonal pins posted 45 to 90 days ahead (know-how)"
+fails_when = "Gadgets, urgent needs, men's tools, the Gulf and Egypt"
+first_test = "Promote 5 organic pins that already get saves, one campaign, US or UK, 10 USD a day, catalogue connected"
+read_after = "30 days: saves turn into orders late (know-how)"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>` at day 30; 200 clicks and 0 carts at any time"
+scale_rule = "+30% every 2 weeks, 10 new pins a week"
+markets = ["US", "GB", "CA", "AU", "DE", "FR", "IT", "ES", "NL", "BR"]
+automation = "API starts on trial access [F:pinterest.api.trial_ads]; MCP is invite-only [F:pinterest.mcp.status]. Agent makes pins, owner approves spend"
+account_risk = "Low (know-how)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.reddit_ads"
+name = "Reddit ads"
+cost_inputs = ["reddit.budget.min.daily", "reddit.budget.min.daily.max"]
+min_test_usd = 150
+min_test_derivation = "10 USD a day for 15 days, above the 5 USD floor; click price range on record is too wide (0.20 to 4 USD) to derive better"
+works_when = "Hobby and technical niches with named communities, founder-voice copy, comments answered"
+fails_when = "Impulse gadgets, hype copy, comments off"
+first_test = "One ad group of 3 to 5 communities, plain photo, title that says the price and the drawback, comments on and answered within a day"
+read_after = "15 days + 7"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`; or 200 clicks and 0 carts"
+scale_rule = "Add communities one at a time; keep each one's result apart"
+markets = ["US", "GB", "CA", "AU", "DE"]
+automation = "Ads API exists (know-how); approval for spend and for each public reply"
+account_risk = "Medium: hostile comments, and organic spam risks the same account [F:reddit.policy.spam]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.x_ads"
+name = "X ads"
+cost_inputs = ["x.ads.min-spend"]
+min_test_usd = 100
+min_test_derivation = "no platform minimum [F:x.ads.min-spend]; 100 is one block of about 200 clicks at an assumed 0.50 USD (know-how)"
+works_when = "News-tied, finance, tech or fan goods; Saudi Arabia and Turkey where X reach is broad (know-how)"
+fails_when = "Most physical goods: no e-commerce benchmark was found, so treat it as an experiment after two channels pay"
+first_test = "One post that already got replies, promoted to one country, website conversions, 10 USD a day"
+read_after = "10 days"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`"
+scale_rule = "Do not plan scale here"
+markets = ["US", "GB", "SA", "TR"]
+automation = "API is paid (know-how); approval for every post"
+account_risk = "Medium: reply scams copy brands"
+basis = "(know-how) throughout, except cited facts"
+
+[[channel]]
+id = "channel.telegram"
+name = "Telegram channels: own channel and sponsored posts"
+cost_inputs = ["telegram.ads.cpm.min", "telegram.ads.placement", "telegram.ads.links"]
+min_test_usd = 50
+min_test_derivation = "one paid post in 2 or 3 niche channels at 15 to 25 USD (know-how); ask for the last 10 posts' views before paying"
+works_when = "Deals, tools, books, tech, study material; Egypt, Turkey, Gulf, Eastern Europe"
+fails_when = "Bought followers; Telegram Ads that try to send people straight to a shop: links may point only to a channel or bot"
+first_test = "Buy one post in each of 3 channels, separate code per channel, link to your own channel with the price list; Telegram Ads only to grow that channel"
+read_after = "72 hours per post"
+kill_rule = "A channel whose orders x contribution did not cover the post price, or whose views were under half of what was promised"
+scale_rule = "Repeat the paying channel every 3 to 4 weeks, not weekly (know-how)"
+markets = ["EG", "TR", "SA", "AE", "IN", "DE"]
+automation = "Bot API posts to your own channel; agent drafts, owner approves deals"
+account_risk = "Low on ads. Paid posts must be labelled as ads; sellers of posts may vanish: pay after posting or through escrow"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.native_ads"
+name = "Native ads (Taboola type)"
+cost_inputs = ["taboola.budget.recommended.min", "taboola.budget.cpa-multiple"]
+min_test_usd = 700
+min_test_derivation = "recommended floor 50 USD a day x 14 days"
+works_when = "Story-led product for people over 45, one hero product, contribution above 40 USD, ad money of 10k a month or more"
+fails_when = "Small budgets, thin pages, health promises, fake news style"
+first_test = "One honest article page (label it advertisement), 10 headline and photo pairs, desktop and mobile apart, bid low, block sites daily"
+read_after = "14 days"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`; block any site at 1 x break-even CPA with 0 orders"
+scale_rule = "Budget towards 10 x CPA goal a day"
+markets = ["US", "GB", "DE", "FR", "IT", "IL", "TR"]
+automation = "API exists (know-how); agent may block sites and pause alone"
+account_risk = "Medium: advertorial claims are the usual complaint"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.chatgpt_ads"
+name = "Ads in AI assistants (ChatGPT Ads Manager)"
+cost_inputs = ["chatgpt.ads.cpc"]
+min_test_usd = 200
+min_test_derivation = "no minimum or click price published; 200 is a cap for one experiment, not a derived need"
+works_when = "Considered purchases that people ask an assistant about; US first"
+fails_when = "Impulse goods; markets where it is not open; nothing to compare with yet"
+first_test = "CPC bid at break-even CPA x 1.5%, 20 question themes, conversion API on, one product line"
+read_after = "21 days"
+kill_rule = "`python3 -m playbook adtest <spend> <orders> <break-even> <median CPA>`"
+scale_rule = "Stay under 10% of ad money until a holdout shows extra orders"
+markets = ["US", "GB", "BR", "JP"]
+automation = "Self-serve beta [F:chatgpt.ads.cpc]; no agent interface verified"
+account_risk = "Unknown: new platform"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.amazon_ads"
+name = "Amazon Sponsored Products"
+cost_inputs = ["amazon.ads.cpc.smallsellers.2026", "amazon.ads.cvr.smallsellers.2026", "amazon.ads.cpo.smallsellers.2026", "amazon.ads.acos.under50reviews.2026", "amazon.ads.cpo.price.15to30.2026", "amazon.ads.cpo.price.30to60.2026", "amazon.ads.sp.budget.min", "amazon.ads.cpc.eu.2026"]
+min_test_usd = 45
+min_test_derivation = "per listing: 49 clicks at 6% (under 50 reviews) x 0.89 USD = 44"
+works_when = "Listing holds the Featured Offer, contribution above 12 USD in the 30 to 60 USD band, stock in FBA, 15 reviews or more"
+fails_when = "No Featured Offer: the ad does not show [F:amazon.ads.sp.featured-offer]; price under 15 USD with 5 USD ad cost per order; Egypt marketplace_stock has negative margin before ads in the model"
+first_test = "One automatic campaign, 10 USD a day, down-only bids, 14 days; then exact match on terms that sold, negative on terms with 15 clicks and 0 orders"
+read_after = "14 days (orders are credited late, know-how)"
+kill_rule = "Term: 49 clicks and 0 orders. Listing: ad cost per order above contribution after 5 orders"
+scale_rule = "Raise bids on exact terms with 3 orders; budget up while total ad cost / total sales falls"
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "SA", "AE", "EG", "TR"]
+automation = "Ads API and SP-API for your own business are free [F:amazon.api.own-business.fee]; approval for bids up"
+account_risk = "Medium: the account dies from sourcing papers and reviews, not from ads"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.noon_ads"
+name = "noon product ads"
+cost_inputs = ["noon.ads.targeting", "noon.commission.home.ae", "noon.commission.other.eg"]
+min_test_usd = 50
+min_test_derivation = "5 USD a day x 10 days (know-how); minimums are shown only in the panel"
+works_when = "UAE, Saudi Arabia, Egypt listing already in stock at noon with a competitive price"
+fails_when = "Company papers missing; 27% apparel fee in the UAE leaves nothing for ads"
+first_test = "Auto targeting, 5 best priced SKUs, 10 days, then move terms that sold to manual exact"
+read_after = "10 to 14 days"
+kill_rule = "Ad cost per order above contribution after noon's fee, 5 orders or 50 clicks"
+scale_rule = "SKU by SKU"
+markets = ["AE", "SA", "EG"]
+automation = "Partner API exists [F:noon.api.platform]; ads endpoints not verified, so the owner sets ads by hand"
+account_risk = "Low; cancellations cost the referral fee"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.trendyol_ads"
+name = "Trendyol, Hepsiburada and N11 ads"
+cost_inputs = ["trendyol.ads.product.budget.min", "trendyol.commission.range.tr", "trendyol.service-fee.2026-11.tr"]
+min_test_usd = 30
+min_test_derivation = "5 products x 10 TRY floor x 14 days = 700 TRY = 14 USD; doubled because floor budgets rarely spend (know-how)"
+works_when = "Turkish company, product with reviews and a price in the first row, return rate under your break-even return rate"
+fails_when = "Sized fashion with free returns (exp.tr-trendyol-return-freight); brand goods without papers"
+first_test = "5 products, floor budget x 2, 14 days, coupons off so the effect is readable"
+read_after = "14 days + 14 for returns"
+kill_rule = "Contribution after returns under ad cost per order"
+scale_rule = "Double the budget on products still paying after returns"
+markets = ["TR"]
+automation = "Trendyol API covers catalogue and orders [F:trendyol.api.auth]; ads by hand (not verified)"
+account_risk = "Penalty points matter more than ads (exp.trendyol-48-points-closure)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.etsy_ads"
+name = "Etsy Ads and Offsite Ads"
+cost_inputs = ["etsy.ads.budget.min", "etsy.ads.budget.start-max", "etsy.ads.wait.new-shop", "etsy.ads.read.days", "etsy.offsite-ads.fee.standard", "etsy.listing.fee"]
+min_test_usd = 60
+min_test_derivation = "2 USD a day x 30 days that Etsy asks for"
+works_when = "Goods you made, designed, handpicked or sourced, 12 USD contribution or more, 5 reviews, listings that already convert"
+fails_when = "Contribution x conversion under the click price: at 15 USD contribution and 1.5% the most you can pay is 0.23 USD a click (`etsy 35 14`)"
+first_test = "Wait the 15 days, then 2 USD a day on the 3 listings with the best visit-to-order rate; keep Offsite Ads on for goods with margin over 25%"
+read_after = "30 days"
+kill_rule = "Listing with 199 visits and no order"
+scale_rule = "1 USD a day at a time, never above contribution x orders"
+markets = ["US", "GB", "DE", "FR", "CA", "AU", "EG", "TR", "AE"]
+automation = "Etsy API covers listings [F:etsy.api.capability], not ads (know-how)"
+account_risk = "Resale or dropshipping closes the shop [F:etsy.policy.dropship]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.marketplace_ebay"
+name = "Marketplaces as traffic: eBay, Kaufland, Allegro, OnBuy"
+cost_inputs = ["ebay.fvf.us.starter-store", "ebay.promoted.general.rate.min", "ebay.promoted.general.window", "ebay.hold.new-seller.max", "allegro.commission.max", "kaufland.basic.monthly"]
+min_test_usd = 50
+min_test_derivation = "listing is near free; 50 covers one sample and a starter store for 2 months"
+works_when = "Known-demand goods, parts, used and refurbished items, odd sizes; buyer already searches there"
+fails_when = "Buying from another retailer after the sale (banned), no local returns address, cash cannot wait 21 days"
+first_test = "20 listings, own photos, exact part numbers; eBay general promotion at 2%, counted as a cost on every sale because any click in 30 days triggers it"
+read_after = "30 days or 200 views per listing (know-how)"
+kill_rule = "No sale in 60 days: change price once, then remove"
+scale_rule = "More SKUs of the type that sold; then your own store in the parcel insert only where the marketplace allows it"
+markets = ["US", "GB", "DE", "FR", "IT", "PL", "AU"]
+automation = "eBay Inventory API [F:ebay.api.inventory_limit]; official MCP read-only [F:ebay.mcp.official]"
+account_risk = "Selling limits, holds and below-standard fee [F:ebay.below-standard.fee]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.price_comparison"
+name = "Price comparison sites (idealo, PriceSpy, Kelkoo, Akakçe, Cimri, Pricena)"
+cost_inputs = ["idealo.deposit", "idealo.budget.stop", "akakce.credit.min", "akakce.easy-order.commission"]
+min_test_usd = 50
+min_test_derivation = "Akakçe asks 500 TRY = 10 USD to start; European click prices and the idealo deposit are not public, so 50 is a cap until quoted"
+works_when = "Branded goods with EAN and one of the three lowest totals incl. shipping"
+fails_when = "Own-brand or unknown items, any price above the fifth offer"
+first_test = "Send 20 items where you are cheapest today, budget cap, own tracking code per site"
+read_after = "14 days or 100 clicks per item"
+kill_rule = "100 clicks and 0 orders, or price position lost: remove the item"
+scale_rule = "Only items that keep a top-3 total with contribution above clicks / conversion"
+markets = ["DE", "GB", "FR", "IT", "ES", "PL", "TR", "AE", "SA", "EG"]
+automation = "Feed file; agent removes items that lose their rank, no approval to lower exposure"
+account_risk = "Low; listing stops when budget or invoice fails [F:idealo.budget.stop]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.influencer_seeding"
+name = "Creator gifting and paid UGC"
+cost_inputs = ["creator.price.ugc.paid.2026", "creator.price.ugc.us.influee.2026", "creator.price.tiktok.paid.2026", "creator.price.instagram.paid.2026", "us.ftc.endorsement.free-product", "us.ftc.endorsement.monitor", "ae.ads.permit.scope", "sa.ads.mawthooq.business_duty", "tr.creator.withholding"]
+min_test_usd = 150
+min_test_derivation = "10 gifted parcels at about 15 USD landed (know-how); or one paid UGC video at 90 to 154"
+works_when = "Product with a visible use, creators under 10,000 followers who already post the category, usage rights in writing"
+fails_when = "Paying one large account first; Saudi Arabia without licensed creators; no code per creator"
+first_test = "15 polite messages to get 10 yes, product free with no duty to post, disclosure text supplied, own code each, ask rights for 6 months of ad use"
+read_after = "21 days after delivery"
+kill_rule = "Under 3 posts from 10 parcels, or no post above your own median views: change creator type, not number"
+scale_rule = "Pay the two best per video, run them as partnership ads (tactic.creators.partnership-ads)"
+markets = ["global", "US", "GB", "DE", "SA", "AE", "EG", "TR", "IN"]
+automation = "Agent finds, drafts and tracks; owner approves each message and parcel"
+account_risk = "Law, not platform: disclosure in the US and EU, permit in the UAE [F:ae.ads.permit.scope], Mawthooq in Saudi Arabia, 15% withholding in Turkey"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.creator_whitelisting"
+name = "Creator whitelisting: partnership ads, Spark Ads"
+cost_inputs = ["creator.price.ugc.paid.2026", "meta.ctr.ecom.global.2026"]
+min_test_usd = 195
+min_test_derivation = "one video with usage rights (154) + 3 break-even CPAs of ad spend (40)"
+works_when = "A creator post already got saves or comments; Meta or TikTok account is healthy"
+fails_when = "No written permission or end date; creator edits or deletes the post"
+first_test = "Same video from the creator's handle against the same video from the brand page, equal budgets, 7 days"
+read_after = "7 days for clicks, 21 for orders"
+kill_rule = "Cost per order no better than the brand-page version after 5 break-evens each"
+scale_rule = "New creators, not higher bids, each month"
+markets = ["US", "GB", "DE", "FR", "SA", "AE", "EG", "TR"]
+automation = "Meta and TikTok APIs support it; agent sets it up paused"
+account_risk = "The creator's violations can stop your ad"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.affiliate"
+name = "Affiliate and creator commission programme"
+cost_inputs = ["affiliate.commission.shopify.range", "shopify.collabs.fee", "awin.access.monthly", "awin.access.tracking"]
+min_test_usd = 0
+min_test_derivation = "pay on delivered sales; the own programme costs only the commission. Awin Access = 99 USD a month + 3.5%, needs about 20 orders at 5 USD contribution to pay for itself"
+works_when = "Contribution leaves commission: at 15% US china_dropship pays 5.85 of 13.3 per order; content sites, coupon-free niches"
+fails_when = "Coupon and cashback sites that take buyers you already had; COD markets where commission is paid on placed orders"
+first_test = "Recruit 20 past buyers and 10 niche writers by hand, 15%, paid after the return window, no brand bidding clause"
+read_after = "60 days"
+kill_rule = "No order from 30 partners in 60 days, or over half of commissions on coupon pages"
+scale_rule = "Raise commission for partners with first-time buyers only; network only after 50 orders a month"
+markets = ["global", "US", "GB", "DE", "FR", "AE", "SA", "IN"]
+automation = "Shopify Collabs or an app; agent checks fraud and disclosure weekly; payouts approved"
+account_risk = "Brand must monitor partners [F:us.ftc.endorsement.monitor]; pay on delivered orders in COD (exp.india-fashion-portal-dropped-cod)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.organic_short_video"
+name = "Organic TikTok, Reels and Shorts"
+cost_inputs = ["organic.views.tiktok.median.2to5week", "organic.views.tiktok.p90.2to5week", "organic.views.tiktok.lt2k.2026", "organic.views.reels.lt2k.2026", "organic.views.shorts.lt2k.2026", "organic.views.tiktok.drop.2026"]
+min_test_usd = 20
+min_test_derivation = "one sample; time is the price. `organic`: 7 posts a week for 6 months gives a median 23 orders and 1% chance of none; 3 a week gives 9"
+works_when = "One person can film real use daily, contribution above 13 USD or no monthly fixed cost, founder or maker on camera"
+fails_when = "Fixed cost of 95 USD a month with 7 posts a week: 70% of runs lose money in the US dropship case; reposted supplier clips"
+first_test = "30 videos in 30 days: 10 ideas x 3 openings, same product, link in bio, price said aloud. Post each on all three apps without a watermark"
+read_after = "30 posts, views at 7 days each"
+kill_rule = "30 posts with no post above 10 x your median and 0 orders: change the product or the person, not the hashtags"
+scale_rule = "Remake the best post 5 ways, then boost it (Spark Ads)"
+markets = ["global", "US", "GB", "DE", "FR", "SA", "AE", "EG", "TR", "IN"]
+automation = "Agent writes scripts and captions, cuts and schedules; a human films. AI people or scenes must be labelled [F:tiktok.ads.ai_label_methods]"
+account_risk = "Low; copied clips bring strikes (avoid.copied-creatives)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.organic_pinterest"
+name = "Pinterest organic"
+cost_inputs = ["pinterest.cpc.us.webfx.2025"]
+min_test_usd = 0
+min_test_derivation = "no money; 100 pins from own photos"
+works_when = "Home, craft, printables, wedding, food, fashion sets; Etsy or Shopify page with a good photo"
+fails_when = "Gulf and Egypt, fast trends, plain product cut-outs"
+first_test = "5 pins a day for 20 days: 20 products x 5 images, keyword in title, claimed site and catalogue"
+read_after = "90 days"
+kill_rule = "Fewer than 200 outbound clicks after 100 pins and 90 days (200 is what one zero-order read needs)"
+scale_rule = "More boards in the topic that got clicks; promote the top 5"
+markets = ["US", "GB", "CA", "AU", "DE", "FR", "IT", "ES"]
+automation = "Pinterest API: agent posts from approved images"
+account_risk = "Low; repeated spam links limit reach (know-how)"
+basis = "(know-how) throughout, except cited facts"
+
+[[channel]]
+id = "channel.seo_content"
+name = "SEO: product, category and answer pages"
+cost_inputs = ["seo.ctr.pos1.2026", "seo.ctr.pos3.2026", "seo.aio.ctr.drop.2025"]
+min_test_usd = 0
+min_test_derivation = "no money; 10 pages written from own tests and data"
+works_when = "Specific problems, sizes, compatibility, local-language gaps; the store lives 6 months or more"
+fails_when = "Generic 'best X' lists, AI text with nothing measured in it; a plan that needs sales this quarter"
+first_test = "10 pages: 5 'does X fit Y' with own photos, 3 comparisons with measured numbers, 2 local-language versions of pages that sell; descriptions open, not in tabs"
+read_after = "4 months; impressions at 6 weeks show if it is indexed"
+kill_rule = "No page in the top 20 for its query at month 4"
+scale_rule = "Write next to pages that rank 5 to 20. Plan with 9% click rate at position 1, not 30%"
+markets = ["global", "US", "GB", "DE", "FR", "EG", "SA", "TR", "IN"]
+automation = "Search Console API: agent finds pages at 5 to 20 and drafts; owner approves facts"
+account_risk = "Low; mass-made pages can drop the whole site (know-how)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.ai_answer_engines"
+name = "AI assistants: being cited and listed"
+cost_inputs = ["chatgpt.feed.onboarding", "ai.geo.visibility", "shopify.agentic.plan_price", "seo.aio.ctr.drop.2025"]
+min_test_usd = 0
+min_test_derivation = "no money; one day of work"
+works_when = "Complex purchases, products with measurable specs, stores with own data that others can quote"
+fails_when = "As a main channel: 50,251 of 164.9 million transactions in one 973-site study came from ChatGPT"
+first_test = "Send the product feed to ChatGPT Business Hub and Shopify's agentic channels, put specs, sizes, prices, delivery and returns in plain text and structured data, allow assistant crawlers in robots.txt"
+read_after = "60 days: ask 20 buyer questions in 4 assistants monthly and log who is cited"
+kill_rule = "Not cited in any of 20 questions after 90 days: publish data nobody else has, or stop"
+scale_rule = "More pages with own numbers, statistics and sources, which raised visibility in tests [F:ai.geo.visibility]"
+markets = ["global", "US", "GB", "DE", "AE", "SA", "IN"]
+automation = "Agent runs the monthly question log and keeps the feed exact; feed changes need no approval, claims do"
+account_risk = "Low; a wrong price in a feed is a misleading price"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.email_owned"
+name = "Email flows and newsletters (permission only)"
+cost_inputs = ["shopify.email.free.monthly", "klaviyo.free.emails", "klaviyo.cart.rpr.email.2026", "klaviyo.flows.vs.campaigns.rpr", "us.canspam.address", "us.canspam.optout_days", "eg.pdpl.marketing_licence", "sa.pdpl.marketing_consent"]
+min_test_usd = 0
+min_test_derivation = "free tiers cover the first 500 to 10,000 emails a month"
+works_when = "Card markets, repeat or gift goods, consent stored with date and text"
+fails_when = "Bought lists; COD buyers who gave only a phone; Egypt without the marketing licence"
+first_test = "5 flows before any newsletter: welcome, cart after 24 h, order updates, review request, replenishment or win-back"
+read_after = "Flow: 100 recipients per email; list value: 60 days"
+kill_rule = "Spam complaints over 0.1% or unsubscribes over 1% per send (know-how): stop and cut the list"
+scale_rule = "One newsletter a week only if a 10% holdout group buys less"
+markets = ["global", "US", "GB", "DE", "FR", "CA", "AU", "AE"]
+automation = "Klaviyo MCP can send for real [F:klaviyo.mcp.send]: sending stays an approval. Shopify Email is cheapest"
+account_risk = "Domain reputation; fines per email in the US [F:us.canspam.penalty]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.whatsapp_owned"
+name = "WhatsApp broadcasts to opted-in buyers"
+cost_inputs = ["whatsapp.marketing.eg.2027", "whatsapp.marketing.sa.2027", "whatsapp.marketing.tr.2027", "whatsapp.marketing.gb.2027", "whatsapp.marketing.de.2027", "whatsapp.utility.eg.2027", "whatsapp.marketing.us.blocked", "eg.pdpl.marketing_licence"]
+min_test_usd = 25
+min_test_derivation = "300 messages at 0.074 USD in Egypt = 22"
+works_when = "Buyers in Egypt, Gulf, Turkey, India who ticked a WhatsApp opt-in naming the shop; repeat goods"
+fails_when = "United States: marketing templates are blocked [F:whatsapp.marketing.us.blocked]. Buy rate under price / contribution: 1.5% in Egypt (0.074 / 4.84), 1.2% in Saudi Arabia and Germany, 0.1% in Turkey"
+first_test = "300 past buyers, half held back, one useful offer, one button, stop word"
+read_after = "7 days"
+kill_rule = "Extra orders per message x contribution under the message price; block or report rate up"
+scale_rule = "At most 2 a month per person (know-how); replies inside 24 h"
+markets = ["EG", "SA", "AE", "KW", "TR", "IN", "BR", "GB", "DE"]
+automation = "Cloud API: utility messages alone, marketing with approval; auto stop on quality drop"
+account_risk = "Number loses quality and slows order confirmation (avoid.whatsapp-cold-blast)"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.sms_owned"
+name = "SMS to opted-in buyers"
+cost_inputs = ["klaviyo.sms.us.from", "sms.twilio.tr", "sms.twilio.eg", "sms.twilio.sa", "klaviyo.cart.rpr.sms.2026", "tr.iys.registration", "in.sms.registration", "in.sms.consent", "us.tcpa.fifth-circuit.2026"]
+min_test_usd = 15
+min_test_derivation = "1,000 texts in the US at 0.011 = 11; Turkey 0.03 each"
+works_when = "US cart and back-in-stock alerts with written opt-in; Turkey after İYS registration"
+fails_when = "Egypt (0.40 USD a text needs an 8% buy rate at 4.84 contribution) and Saudi Arabia (0.19); no consent record"
+first_test = "Back-in-stock and cart only, daytime of the receiver, half held out"
+read_after = "7 days"
+kill_rule = "Holdout buys as much"
+scale_rule = "Only flows, no weekly blast"
+markets = ["US", "GB", "CA", "AU", "TR", "IN"]
+automation = "Klaviyo, Omnisend or Twilio API; agent sends only triggered texts from approved templates"
+account_risk = "Consent law: written opt-in in most of the US [F:us.tcpa.fifth-circuit.2026], İYS in Turkey, DLT in India"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.referral"
+name = "Customer referral"
+cost_inputs = ["affiliate.commission.shopify.range"]
+min_test_usd = 0
+min_test_derivation = "reward paid only on a delivered first order of the friend"
+works_when = "Repeat rate above 20% or a product seen by others; 100 happy buyers exist (know-how)"
+fails_when = "New stores with no buyers, one-off gadgets"
+first_test = "After delivery + good rating, offer both sides the same credit = 15% of contribution or more; tell the friend who invited them (tactic.referral.remind-referred)"
+read_after = "60 days"
+kill_rule = "Under 2 friends' orders per 100 invites (know-how)"
+scale_rule = "Raise the friend's side first"
+markets = ["global", "US", "GB", "DE", "SA", "AE", "EG", "TR"]
+automation = "Store app; agent checks self-referral by address and phone"
+account_risk = "Self-referral fraud; in COD pay after acceptance"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.inserts_bundles"
+name = "Parcel inserts, samples and bundles"
+cost_inputs = ["insert.handwritten.repeat", "amazon.inserts.incentive", "amazon.inserts.off-platform", "amazon.inserts.review-bias"]
+min_test_usd = 20
+min_test_derivation = "100 handwritten notes or 100 printed cards at 0.10 to 0.20 USD (know-how)"
+works_when = "Own-store parcels, consumables, a second product that belongs with the first"
+fails_when = "Amazon parcels: no reward for reviews and no pull to your own contact channel; supplier packs the parcel"
+first_test = "Even order numbers get a handwritten 2-line note with a reorder link; odd ones nothing. Printed notes did not work in the trial"
+read_after = "90 days"
+kill_rule = "No difference in repeat orders after 200 parcels per arm: read with `abtest`"
+scale_rule = "Handwrite for baskets above the median only"
+markets = ["global", "US", "GB", "DE", "SA", "AE", "EG", "TR"]
+automation = "Agent writes the text and picks who gets one; a human writes it"
+account_risk = "None on own store; suspension risk on Amazon"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.communities"
+name = "Communities: Facebook groups, forums, Discord, subreddits"
+cost_inputs = ["reddit.policy.spam", "eg.channel.facebook.2022_23", "eg.channel.whatsapp.2022_23"]
+min_test_usd = 0
+min_test_derivation = "no money; 30 days of useful answers"
+works_when = "You know the hobby, moderators agree in writing, product solves a question asked weekly"
+fails_when = "Links from day one, several accounts, copied answers"
+first_test = "3 communities, 20 answers without a link, then ask the moderator for one offer post with a member price"
+read_after = "45 days"
+kill_rule = "No order from 3 agreed posts"
+scale_rule = "Own group or channel once 50 buyers exist"
+markets = ["global", "US", "GB", "DE", "EG", "SA", "AE", "TR", "IN"]
+automation = "Agent drafts answers; a human posts under a real name"
+account_risk = "Ban from the community; several accounts = ban evasion"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.pr_journalists"
+name = "PR and journalist requests"
+cost_inputs = ["haro.price.source", "qwoted.free.pitches"]
+min_test_usd = 0
+min_test_derivation = "free plans: HARO free, Qwoted 2 pitches a month"
+works_when = "You own data (prices, refusal rates, test results) or a real maker story"
+fails_when = "'New store opens' news; paid link packages"
+first_test = "One data page from own research with a chart and method, 10 pitches to named writers of the field, 5 journalist requests answered a week"
+read_after = "60 days"
+kill_rule = "0 replies from 30 pitches: the data is not news"
+scale_rule = "One data page per quarter"
+markets = ["US", "GB", "DE", "FR", "AE", "SA", "EG", "TR"]
+automation = "Agent finds requests and drafts; owner sends, since quotes carry a name"
+account_risk = "Low; false claims stay on record"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.local_shops"
+name = "Local shops: consignment shelf, QR, pick-up point"
+cost_inputs = ["cod.rto.rate.eg", "ideliver.cairo.delivery.fee.eg"]
+min_test_usd = 100
+min_test_derivation = "5 shops x 4 units x 5 USD of goods"
+works_when = "Dense city, item sells by touch, shop owner earns 20% to 30% and risks nothing"
+fails_when = "Fragile owner relations, no written count, expired goods"
+first_test = "5 shops, 4 units each, signed count sheet, QR to the full range, weekly visit for 4 weeks"
+read_after = "28 days"
+kill_rule = "Under 1 unit per shop per week in 3 of 5 shops"
+scale_rule = "Same shop type, 10 more; pick-up point for online COD orders"
+markets = ["EG", "TR", "SA", "AE", "IN", "MA", "GB", "DE"]
+automation = "Agent keeps counts and messages; a person visits"
+account_risk = "Unpaid stock: cap 20 USD per shop"
+basis = "(know-how) throughout, except cited facts"
+
+[[channel]]
+id = "channel.live_shopping"
+name = "Live shopping: Whatnot, TikTok LIVE, Instagram, Trendyol"
+cost_inputs = ["whatnot.commission.us", "whatnot.processing.us", "whatnot.commission.uk-eu"]
+min_test_usd = 50
+min_test_derivation = "10 units of goods for sale at cost, 4 shows"
+works_when = "Collectables, fashion, beauty tools, plants, anything with questions; a host who enjoys it"
+fails_when = "Slow items, no stock in the country, one show and a verdict"
+first_test = "4 shows in 2 weeks at the same hour, 60 minutes, questions first, one bundle per 10 minutes"
+read_after = "4 shows"
+kill_rule = "Show 4 sells less per hour than show 1 and under your hourly cost"
+scale_rule = "Two shows a week, clips into short video"
+markets = ["US", "GB", "DE", "FR", "NL", "BE", "AT", "TR", "SA"]
+automation = "Agent prepares run sheet, answers chat drafts, lists items; a human hosts. AI helper cut returns in one test (tactic.live.ai-assistant)"
+account_risk = "Medium: false urgency and giveaways are regulated"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.b2b_outreach"
+name = "B2B outreach to shops, gyms, clinics, offices"
+cost_inputs = ["faire.commission.marketplace", "faire.commission.first-order-fee", "faire.commission.first.intl", "faire.commission.reorder.intl", "uk.pecr.b2b.email.companies", "uk.pecr.b2b.email.sole-traders", "de.uwg.b2b.email", "de.uwg.letter", "tr.iys.b2b-exempt", "us.canspam.address"]
+min_test_usd = 60
+min_test_derivation = "4 sample packs at 15 USD (know-how); Faire listing itself is free"
+works_when = "Consumables and gifts in packs of 6 to 24, 50% margin for the shop, reorder within 60 days"
+fails_when = "Single-unit goods, no wholesale price, mass mail"
+first_test = "30 hand-written messages to named shops: UK companies by email, Germany by post, US with address and opt-out, Turkey after İYS registration. Offer one paid sample pack credited on the first order"
+read_after = "30 days"
+kill_rule = "0 sample packs sold from 60 messages"
+scale_rule = "Same shop type in the next city; Faire for reorders"
+markets = ["US", "GB", "DE", "FR", "TR", "AE", "SA", "EG"]
+automation = "Agent researches and drafts one by one; owner sends. No bulk tool"
+account_risk = "Legal: Germany needs prior express consent for email [F:de.uwg.b2b.email]; UK sole traders count as consumers"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.cod_callcenter_upsell"
+name = "COD confirmation call or chat with an add-on offer"
+cost_inputs = ["youcan.confirm.credit.min", "bosta.flexship.max.eg", "whatsapp.utility.eg.2027", "cod.rto.rate.eg"]
+min_test_usd = 0
+min_test_derivation = "uses calls already made; split by order number"
+works_when = "COD orders you confirm anyway, add-on shares the parcel and costs under 20% of the basket"
+fails_when = "Pushy script: extra items raise refusals; add-on not in stock"
+first_test = "Even order numbers: confirm, then one relevant add-on at a round price. Odd: confirm only"
+read_after = "When 100 parcels per arm have closed"
+kill_rule = "Contribution per PLACED order not higher in the add-on arm, or refusals up 3 points"
+scale_rule = "Offer only on baskets and items where it paid"
+markets = ["EG", "SA", "AE", "KW", "MA", "IN", "TR"]
+automation = "WhatsApp button first, call for no answer; voice AI only with a clear statement that it is a machine. Agent alone inside approved script"
+account_risk = "None on platforms; consumer law on clear total price"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"
+
+[[channel]]
+id = "channel.agentic_catalogue"
+name = "Shopify agentic channels and Google's shopping protocol"
+cost_inputs = ["shopify.agentic.plan_price", "shopify.agentic.card_rate", "google.ucp.availability", "google.ucp.countries", "openai.instant_checkout.status"]
+min_test_usd = 0
+min_test_derivation = "no monthly fee"
+works_when = "US seller, exact stock and returns data"
+fails_when = "Expecting volume: no sales figure for small stores is published"
+first_test = "Turn it on for the existing catalogue; check title, price and returns in each assistant once"
+read_after = "90 days"
+kill_rule = "Leave on unless returns or support cost exceed contribution"
+scale_rule = "None to buy"
+markets = ["US", "CA", "AU"]
+automation = "Automatic from the Shopify catalogue"
+account_risk = "You stay seller of record [F:shopify.agentic.seller_of_record]"
+basis = "mixed: figures come from the cited facts, records or `unit` arithmetic; every other rule in this card is (know-how)"

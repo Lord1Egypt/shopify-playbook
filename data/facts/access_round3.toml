@@ -1,0 +1,915 @@
+# Round 3: who can sell on what. Seller-country access, documents, dropshipping stance, entry prices.
+
+# ---------- noon ----------
+[[fact]]
+id = "noon.intl-seller.ae"
+market = "AE"
+claim = "noon UAE accepts a company registered outside the UAE as an international seller"
+value = "foreign company accepted"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Company registered anywhere in the world except UAE."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same table: VAT certificate not required, passport as ID. Shipping lane and import duty are separate questions."
+
+[[fact]]
+id = "noon.intl-seller.sa"
+market = "SA"
+claim = "noon KSA accepts a company registered outside Saudi Arabia as an international seller"
+value = "foreign company accepted"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Company registered anywhere in the world except KSA ."
+accessed = 2026-12-30
+confidence = "high"
+notes = "VAT certificate not required, passport as ID."
+
+[[fact]]
+id = "noon.intl-seller.eg"
+market = "EG"
+claim = "noon Egypt has no international-seller route: the company must be registered in Egypt"
+value = "Egyptian registration only"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Your company has to be mandatorily registered in Egypt to be able sell in noon Egypt."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.intl-seller.payout"
+market = "global"
+claim = "noon international sellers are paid through a Payoneer or Lian Lian account"
+value = "Payoneer or Lian Lian"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Details of your Payoneer or Lian Lian account in the form of an authorization letter, duly signed and stamped"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.individual.eg"
+market = "EG"
+claim = "noon Egypt accepts an individual without a company, using a Data Certificate"
+value = "individual accepted"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Individual Sellers need to provide Data Certificate as an alternative to the trade license."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The tax card is a mandatory requirement in the Egypt column of the same table. noon.fbp and older FAQ pages describe companies only; this page is the newer help centre."
+
+[[fact]]
+id = "noon.bank.personal.eg"
+market = "EG"
+claim = "noon Egypt pays to a personal bank account when the name matches; UAE and KSA do not"
+value = "personal account accepted in Egypt"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Sellers in Egypt can add a personal bank account as long as the name on the bank account matches the name"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Newer than noon.kyc.bank, which says company account only; that rule still holds for UAE and KSA."
+
+[[fact]]
+id = "noon.freelance.sa"
+market = "SA"
+claim = "noon KSA no longer accepts a Saudi freelance certificate for new sellers: a commercial registration is needed"
+value = "freelance certificate refused"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "Freelance Certificates are no longer accepted for new KSA seller registrations."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.vat.sa"
+market = "SA"
+claim = "noon KSA local sellers need a VAT registration number"
+value = "VAT number required"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+source_type = "official"
+quote = "all sellers operating in KSA must provide a valid VAT registration number."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The international-seller column says VAT is not required."
+
+# ---------- Jumia ----------
+[[fact]]
+id = "jumia.kyc.individual.eg"
+market = "EG"
+claim = "Jumia Egypt opens an individual account with a tax card, no commercial register"
+value = "tax card, no commercial register"
+unit = "text"
+source_url = "https://sell.jumia.com/en/rules-and-requirements-for-opening-an-account/"
+source_type = "official"
+quote = "In the case of an individual account, only the tax card is sufficient."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Also a national ID copy and a stamped bank certificate with IBAN. Undated page; it does not name Egypt, the depot cities (Cairo, Giza, Alexandria, Tanta) do."
+
+[[fact]]
+id = "jumia.kyc.company.eg"
+market = "EG"
+claim = "Jumia Egypt company account needs commercial register, tax card, VAT or exemption certificate and a company bank account"
+value = "register, tax card, VAT or exemption"
+unit = "text"
+source_url = "https://sell.jumia.com/en/rules-and-requirements-for-opening-an-account/"
+source_type = "official"
+quote = "Value-added registration certificate and a certificate in case the exemption limit is not exceeded"
+accessed = 2026-12-30
+confidence = "medium"
+
+# ---------- Trendyol outside Turkey ----------
+[[fact]]
+id = "trendyol.gulf.sellers"
+market = "GCC"
+claim = "Trendyol marketplace opened to sellers located in the Gulf: UAE, KSA, Qatar, Oman, Kuwait, Bahrain"
+value = "Gulf-located sellers"
+unit = "text"
+source_url = "https://developers.trendyol.com/v3.0/docs/4-frequently-asked-questions"
+source_type = "official"
+quote = "the marketplace model will be available for the sellers located in the Gulf region (UAE, KSA, Qatar, Oman, Kuwait, Bahrain)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Written in the future tense and undated. A Zid press release says KSA and UAE merchants can already connect. Payer is Trendyol DWC LLC (UAE)."
+
+[[fact]]
+id = "trendyol.gulf.documents"
+market = "GCC"
+claim = "Trendyol Gulf onboarding asks for a company extract or commercial registration under 3 months old plus a tax certificate copy"
+value = "commercial registration, tax certificate"
+unit = "text"
+source_url = "https://developers.trendyol.com/v3.0/docs/4-frequently-asked-questions"
+source_type = "official"
+quote = "Updated company extract / Commercial Registration (not older than 3 months)"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "trendyol.international.origin-country"
+market = "global"
+claim = "Trendyol international marketplace sellers sell in the country where their store is registered"
+value = "origin country only"
+unit = "text"
+source_url = "https://developers.trendyol.com/v3.0/docs/marketplace-business-model"
+source_type = "official"
+quote = "This model covers the product listing and sales operations of sellers within their origin country."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Regions: CEE, Gulf, DACH. Cross-country selling is described from Romania to Bulgaria and Greece only."
+
+# ---------- Hepsiburada, n11, Ciceksepeti ----------
+[[fact]]
+id = "hepsiburada.commission.apparel.2026.tr"
+market = "TR"
+claim = "Hepsiburada commission on clothing and bags, 2026"
+value = 18
+unit = "percent"
+source_url = "https://www.parasut.com/blog/hepsiburada-komisyon-oranlari"
+source_type = "secondary"
+quote = "Giyim ve çanta ürünlerinde %18"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-29"
+notes = "Rates stated as of January 2026. Same table: home textile 18, glassware 18, make-up 17, phones 7. Confirm in the seller panel."
+
+[[fact]]
+id = "n11.dropshipping.policy.tr"
+market = "TR"
+claim = "Dropshipping on n11 is described as technically possible by WorldFirst; no n11 clause read"
+value = "possible, secondary source"
+unit = "text"
+source_url = "https://www.worldfirst.com/tr/blog/online-seller/n11de-dropshipping-mumkun-mu/"
+source_type = "secondary"
+quote = "N11’de dropshipping teknik olarak mümkün"
+accessed = 2026-12-30
+confidence = "low"
+
+[[fact]]
+id = "n11.kyc.tr"
+market = "TR"
+claim = "n11 seller needs Turkish tax liability, ETBIS record, e-invoice set-up and a company bank account"
+value = "Turkish tax registration"
+unit = "text"
+source_url = "https://www.worldfirst.com/tr/blog/online-seller/n11de-dropshipping-mumkun-mu/"
+source_type = "secondary"
+quote = "vergi mükellefiyeti, ETBİS kaydı, e-fatura/e-arşiv altyapısı, bir şirket banka hesabı."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ciceksepeti.commission.personalised.tr"
+market = "TR"
+claim = "Çiçeksepeti commission on personalised products and gift sets"
+value = 27
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/ciceksepeti-komisyon-oranlari-hesaplama-araci/"
+source_type = "secondary"
+quote = "Kişiye özel tüm ürünler"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+derived = "table row, 27% in the rate column"
+notes = "Rates come from an undated Çiçeksepeti tariff copied by IdeaSoft. Skin care and make-up 15, bedding 20, home decoration 25 to 30."
+
+[[fact]]
+id = "ciceksepeti.opening-fee.tr"
+market = "TR"
+claim = "Çiçeksepeti charges no store opening fee"
+value = 0
+unit = "TRY"
+source_url = "https://www.ideasoft.com.tr/ciceksepeti-komisyon-oranlari-hesaplama-araci/"
+source_type = "secondary"
+quote = "başlangıç ücreti alınmaz"
+derived = "no fee = 0"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+
+# ---------- Regional builders ----------
+[[fact]]
+id = "easyorders.sell-anywhere"
+market = "global"
+claim = "EasyOrders says a store can sell in any country"
+value = "any country"
+unit = "text"
+source_url = "https://www.easyorders.eg/pricing/"
+source_type = "official"
+quote = "نعم، يمكنك البيع في أي دولة. منصتنا تدعم البيع الدولي مع خيارات شحن متعددة."
+accessed = 2026-12-30
+confidence = "high"
+notes = "About buyers, not seller residence. Local sites exist for Egypt, Morocco and Algeria."
+
+[[fact]]
+id = "easyorders.dropshipping.supported"
+market = "global"
+claim = "EasyOrders presents dropshipping stores as a supported use"
+value = "supported"
+unit = "text"
+source_url = "https://www.easyorders.ai/"
+source_type = "official"
+quote = "متجر دروب شيبينج أو متجر لمنتجاتك الخاصة"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "easyorders.terms.age"
+market = "global"
+claim = "EasyOrders terms set an age rule and state no seller country limit; it may refuse any account"
+value = 18
+unit = "years"
+source_url = "https://www.easyorders.eg/blog/conditions/"
+source_type = "official"
+quote = "يجب أن يكون عمرك 18 سنة أو أكثر"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The terms are governed by Moroccan law and Moroccan courts, also for an Egyptian merchant. A disputed account can need a business licence or national ID."
+
+[[fact]]
+id = "youcan.activation.topup"
+market = "global"
+claim = "YouCan store activation needs a one-time balance top-up"
+value = 2
+unit = "USD"
+source_url = "https://youcan.shop/en/conditions"
+source_type = "official"
+quote = "However, activating a store requires a one-time balance top-up of USD 2, with no expiration date."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Terms name no merchant country limit. Governing law is Delaware. Unpaid fees are invoiced at USD 25."
+
+[[fact]]
+id = "youcan.gateways"
+market = "global"
+claim = "YouCan checkout: COD, YouCan Pay for Moroccan cards, your own Stripe, your own PayPal"
+value = "COD, YouCan Pay (Moroccan cards), Stripe, PayPal"
+unit = "text"
+source_url = "https://youcan.shop/en/international"
+source_type = "official"
+quote = "Cash on delivery, cards and PayPal in one checkout."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Store currencies shown include EGP, SAR and AED. No Egyptian, Saudi or Turkish gateway is named, so card sales there need PayPal or a Stripe country."
+
+[[fact]]
+id = "expandcart.standard.annual"
+market = "global"
+claim = "ExpandCart Standard plan, yearly billing"
+value = 199
+unit = "USD/year"
+source_url = "https://expandcart.com/en/pricing-2/"
+source_type = "official"
+quote = "199 USD /year"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Page footer says 2024; 19 USD monthly. Current validity not confirmed."
+
+[[fact]]
+id = "expandcart.transaction-fee"
+market = "global"
+claim = "ExpandCart takes no commission on sales"
+value = 0
+unit = "percent"
+source_url = "https://expandcart.com/en/pricing-2/"
+source_type = "official"
+quote = "no commissions no matter how big your sales are."
+derived = "no commission = 0"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Same 2024 page."
+
+[[fact]]
+id = "expandcart.gateway.eg"
+market = "EG"
+claim = "ExpandCart lists Kashier for Egyptian merchants, plus Fawry and the National Bank of Egypt"
+value = "Kashier, Fawry, NBE"
+unit = "text"
+source_url = "https://support.expandcart.com/en/article/the-available-payment-gateways-in-your-store-1y5t601/"
+source_type = "official"
+quote = "available for Egyptian merchants"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-01-23"
+notes = "Same list: URWAY and Al Rajhi for Saudi Arabia, Innovate Payments (Dubai), COD."
+
+[[fact]]
+id = "expandcart.gateway.tr"
+market = "TR"
+claim = "ExpandCart lists iyzico and PayTR for Turkey, with TRY active in the store"
+value = "iyzico, PayTR"
+unit = "text"
+source_url = "https://support.expandcart.com/en/article/the-available-payment-gateways-in-your-store-1y5t601/"
+source_type = "official"
+quote = "You must add and activate the Turkish Lira in currencies on your store."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-01-23"
+
+[[fact]]
+id = "wuilt.personal.annual.us"
+market = "global"
+claim = "Wuilt Personal website plan, yearly, USD price; SAR and AED prices also published"
+value = 50
+unit = "USD/year"
+source_url = "https://wuilt.com/en/pricing"
+source_type = "official"
+quote = "US$ 50"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "SAR 188, AED 184, KWD 16. No Turkish lira price. Page names no gateway, order fee or API."
+
+[[fact]]
+id = "wuilt.wallet.eg-only"
+market = "EG"
+claim = "Wuilt Wallet, which collects order money, works in Egypt only"
+value = "Egypt only"
+unit = "text"
+source_url = "https://help.wuilt.com/en/updates/get-paid-safely-with-the-all-new-wuilt-wallet"
+source_type = "official"
+quote = "Available now for users in Egypt only"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ikas.starter.monthly.eu"
+market = "EU"
+claim = "ikas international Starter plan"
+value = 25
+unit = "EUR/month"
+source_url = "https://ikas.com/en/pricing"
+source_type = "official"
+quote = "Starter 25€/month incl. VAT €300/year + VAT"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Price shown per month on yearly billing; a Monthly toggle exists. About a quarter of the cheapest Turkish yearly plan. Hero 69, All-in-One 199 EUR. No country list."
+
+[[fact]]
+id = "ticimax.gateways"
+market = "TR"
+claim = "Ticimax connects iyzico, PayTR, Param, Stripe and all Turkish bank virtual POS systems"
+value = "iyzico, PayTR, Param, Stripe, banks"
+unit = "text"
+source_url = "https://www.ticimax.com/llms.txt"
+source_type = "official"
+quote = "Comprehensive payment infrastructure including iyzico, PayTR, Param, Stripe, and all bank virtual POS systems."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ticimax.monthly.from.tr"
+market = "TR"
+claim = "Ticimax cheapest package expressed per month"
+value = 3833
+unit = "TRY/month"
+source_url = "https://www.ticimax.com/llms.txt"
+source_type = "official"
+quote = "Pricing starting from 3.833 TL per month."
+accessed = 2026-12-30
+confidence = "high"
+notes = "46,000 TRY a year divided by 12; paid yearly, see ticimax.advantage.annual.tr."
+
+[[fact]]
+id = "tr.store.tax-certificate"
+market = "TR"
+claim = "An online store in Turkey needs a tax certificate, as a sole trader or a company"
+value = "tax certificate"
+unit = "text"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitesi-kurmak-icin-gerekenler"
+source_type = "vendor"
+quote = "Şahıs işletmesi veya şirket olarak vergi levhası çıkarmalısınız."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "ETBIS registration is also listed. A sole-trader business is enough."
+
+[[fact]]
+id = "ticimax.api.scope"
+market = "TR"
+claim = "Ticimax web service API covers categories, products and order transfer"
+value = "categories, products, orders"
+unit = "text"
+source_url = "https://www.ticimax.com/web-servis-api/"
+source_type = "official"
+quote = "Gelişmiş Web Servis API'lerimiz ile kategori, ürün, sipariş aktarımı, düzenleme gibi birçok işlemi"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ideasoft.pos.documents.tr"
+market = "TR"
+claim = "Bank virtual POS for an IdeaSoft store asks for tax certificate, trade registry gazette and signature circular"
+value = "tax certificate, registry gazette, signature circular"
+unit = "text"
+source_url = "https://www.ideasoft.com.tr/yardim/online-odeme-sistemi-basvurusu-nasil-yapilir/"
+source_type = "official"
+quote = "Vergi levhası, ticaret sicil gazetesi, imza sirküleri gibi evraklar gereklidir."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ideasoft.api.addon.tr"
+market = "TR"
+claim = "IdeaSoft API must be added to the plan by the vendor, then gives a client id and secret"
+value = "on request"
+unit = "text"
+source_url = "https://www.ideasoft.com.tr/yardim/api-kullanimi/"
+source_type = "official"
+quote = "API sistemini paketinize ekletmek için"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Only the admin user with ID 1 can open the API section. Read and read/write permissions."
+
+# ---------- Global builders: gateways ----------
+[[fact]]
+id = "wix.gateway.kashier.eg"
+market = "EG"
+claim = "Wix store in Egypt can take cards through Kashier"
+value = 2.85
+unit = "percent"
+source_url = "https://support.wix.com/en/article/connecting-kashier-payment-solutions-as-a-payment-provider"
+source_type = "official"
+quote = "2.85% + 3 EGP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Supported country: Egypt. Currencies EGP, and USD, EUR, GBP subject to the merchant contract."
+
+[[fact]]
+id = "wix.gateway.sipay.tr"
+market = "TR"
+claim = "Wix store in Turkey can take cards through Sipay in TRY, USD, EUR"
+value = "Sipay"
+unit = "text"
+source_url = "https://support.wix.com/en/article/connecting-sipay-as-a-payment-provider"
+source_type = "official"
+quote = "USD, EUR, TRY"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Supported country: Turkey. The page says fees may vary."
+
+[[fact]]
+id = "wix.gateway.ziina.ae"
+market = "AE"
+claim = "Wix no longer connects Ziina, its low-friction UAE gateway"
+value = "closed"
+unit = "text"
+source_url = "https://support.wix.com/en/article/connecting-ziina-as-a-payment-provider"
+source_type = "official"
+quote = "Ziina is no longer available to connect and process payments in Wix."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bigcommerce.gateway.checkoutcom.eg"
+market = "EG"
+claim = "BigCommerce gateway table lists Egypt under Checkout.com; Saudi Arabia and the UAE are in the same row"
+value = "Checkout.com"
+unit = "text"
+source_url = "https://support.bigcommerce.com/articles/en_US/Knowledge/Available-Payment-Gateways"
+source_type = "official"
+quote = "DK, EC, EG, EE, FI"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Checkout.com's own merchant approval in each country is a separate gate and was not read. No COD row in the table."
+
+[[fact]]
+id = "bigcommerce.gateway.tr"
+market = "TR"
+claim = "BigCommerce lists Adyen, BlueSnap, NMI and Paymetric for Turkey, no iyzico or PayTR"
+value = "NMI, Adyen, BlueSnap"
+unit = "text"
+source_url = "https://support.bigcommerce.com/articles/en_US/Knowledge/Available-Payment-Gateways"
+source_type = "official"
+quote = "SE, CH, TW, TR, UK, US"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Quote is the end of the NMI country row; the Turkey gateway page at bigcommerce.com/payments/gateways/turkey names the others."
+
+[[fact]]
+id = "ecwid.payments.egypt"
+market = "EG"
+claim = "Ecwid payment options for Egypt: PayPal Checkout, 2Checkout, TotalPay; no Paymob, Kashier or Fawry"
+value = "PayPal, 2Checkout, TotalPay"
+unit = "text"
+source_url = "https://support.ecwid.com/hc/en-us/articles/360003055819-Payment-options-for-Egypt"
+source_type = "official"
+quote = "Also, you can use manual payment methods in your store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The manual method is the COD route. The provider list is on the same page."
+
+[[fact]]
+id = "ecwid.payments.saudi"
+market = "SA"
+claim = "Ecwid payment options for Saudi Arabia: PayPal Checkout, 2Checkout, TotalPay; no mada gateway named"
+value = "PayPal, 2Checkout, TotalPay"
+unit = "text"
+source_url = "https://support.ecwid.com/hc/en-us/articles/360003076020-Payment-options-for-Saudi-Arabia"
+source_type = "official"
+quote = "TotalPay Payment Gateway"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.payments.uae"
+market = "AE"
+claim = "Ecwid payment options for the UAE include Stripe, CC Avenue, Foloosi, PayPal, 2Checkout"
+value = "Stripe, CC Avenue, Foloosi, PayPal"
+unit = "text"
+source_url = "https://support.ecwid.com/hc/en-us/articles/360003194219-Payment-options-for-the-United-Arab-Emirates"
+source_type = "official"
+quote = "Foloosi payment"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.dropshipping.apps"
+market = "global"
+claim = "Ecwid supports dropshipping through Alibaba, Syncee, Printful and Wholesale2B; variants need Business or Unlimited"
+value = "supported"
+unit = "text"
+source_url = "https://support.ecwid.com/hc/en-us/articles/115005463865-Dropshipping-and-Ecwid"
+source_type = "official"
+quote = "In Ecwid, you can connect your store to Alibaba, Syncee, Printful, and Wholesale2B to start dropshipping."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "squarespace.dropshipping.apps"
+market = "global"
+claim = "Squarespace help names dropshipping platforms Spocket, Syncee and Printful as supported connections"
+value = "supported"
+unit = "text"
+source_url = "https://support.squarespace.com/hc/en-us/articles/206540877-Connecting-your-store-to-third-party-fulfillment-services"
+source_type = "official"
+quote = "Drop shipping platform with global pre-vetted suppliers from the United States, Europe, and Asia."
+accessed = 2026-12-30
+confidence = "high"
+
+# ---------- Amazon Middle East ----------
+[[fact]]
+id = "amazon.global-selling.me.stores"
+market = "global"
+claim = "Amazon's own cross-border page for the Middle East offers the UAE and Saudi stores; Egypt is not offered on it"
+value = "UAE and Saudi Arabia"
+unit = "text"
+source_url = "https://sell.amazon.com/global-selling/middle-east"
+source_type = "official"
+quote = "Sell to customers in the United Arab Emirates (UAE) and Saudi Arabia."
+accessed = 2026-12-30
+confidence = "high"
+notes = "New sellers first register a North America and Brazil unified account, then add UAE and Saudi stores from Sell Globally. The page does not list accepted home countries. Fulfilment: ship stock to Amazon centres there, or self-ship."
+
+[[fact]]
+id = "amazon.sa.kyc.company"
+market = "SA"
+claim = "Amazon.sa local registration: trade licence for a business, bank statement, card statement or utility bill for an individual, plus KSA national ID"
+value = "KSA ID plus licence or statement"
+unit = "text"
+source_url = "https://sell.amazon.sa/en/beginners-guide"
+source_type = "official"
+quote = "For Individuals – Either of recent bank account statement, credit card statement or utility bill"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page does not say whether a seller outside Saudi Arabia can register."
+
+[[fact]]
+id = "amazon.sa.payout.cycle"
+market = "SA"
+claim = "Amazon.sa pays available funds every two weeks"
+value = "biweekly"
+unit = "text"
+source_url = "https://sell.amazon.sa/en/beginners-guide"
+source_type = "official"
+quote = "Amazon collects payment from the customer and pays you available funds every two weeks."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Stated in the FBA section."
+
+[[fact]]
+id = "amazon.ae.kyc.id"
+market = "AE"
+claim = "Amazon.ae registration accepts a passport, a GCC national ID or a UAE resident ID"
+value = "passport, GCC ID or UAE resident ID"
+unit = "text"
+source_url = "https://m.media-amazon.com/images/G/39/sellonamazon-new/GREx_AE_Guideline_Updated.pdf"
+source_type = "official"
+quote = "Passport, GCC national ID, or UAE Residents ID."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "A business account also needs a trade licence showing the owner's name. The guide lists no residence countries."
+
+# ---------- Global marketplaces ----------
+[[fact]]
+id = "ebay.tr.program"
+market = "TR"
+claim = "eBay runs an official free growth programme for Turkish businesses"
+value = "Turkish businesses accepted"
+unit = "text"
+source_url = "https://export.ebay.com/tr/shipentegra"
+source_type = "official"
+quote = "eBay'in, Türk işletmeleri için Büyüme Programına tamamen ücretsiz katıl."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The form asks whether the business has more than 100 products to sell."
+
+[[fact]]
+id = "walmart.seller.countries"
+market = "global"
+claim = "Walmart US accepted seller countries, August 2026: Turkey is on the list; Egypt, Saudi Arabia and the UAE are not"
+value = "Turkey listed"
+unit = "text"
+source_url = "https://www.geekseller.com/?p=26934"
+source_type = "secondary"
+quote = "Turkey"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08"
+notes = "Full list on the page: Canada, China, Chile, Germany, Hong Kong, India, Japan, Mexico, Singapore, South Korea, Taiwan, Thailand, Turkey, UK, Vietnam. Integration vendor, not Walmart."
+
+[[fact]]
+id = "walmart.us-returns"
+market = "US"
+claim = "A non-US Walmart seller needs WFS or a US warehouse that takes returns"
+value = "US warehouse with returns"
+unit = "text"
+source_url = "https://marketplace.walmart.com/seller-registration-guide/"
+source_type = "official"
+quote = "Fulfillment through Walmart Fulfillment Services (WFS) or another B2C U.S. warehouse with returns capability"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.countries.brands"
+market = "global"
+claim = "Faire brands must be in its country list: US, CA, UK, AU, NZ, NO, CH and most of the EU; Egypt, Turkey, Saudi Arabia and the UAE are absent"
+value = "EG, TR, SA, AE not listed"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/360018466032"
+source_type = "official"
+quote = "Faire is currently available for both brands and retailers in the following countries:"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "kaufland.kyc.register-age"
+market = "EU"
+claim = "Kaufland registration wants ID, business registration and a commercial register excerpt no older than four weeks"
+value = 4
+unit = "weeks"
+source_url = "https://www.kauflandglobalmarketplace.com/en/seller-university/registration/seller-registration/"
+source_type = "official"
+quote = "no older than four weeks."
+derived = "four weeks = 4"
+accessed = 2026-12-30
+confidence = "high"
+notes = "CE-marked goods made outside the EU also need an authorised representative. Page names no accepted or excluded countries."
+
+[[fact]]
+id = "temu.local.tr"
+market = "TR"
+claim = "Temu local seller programme in Turkey takes registered Turkish businesses with local stock, by invitation at launch"
+value = "Turkish company, local stock"
+unit = "text"
+source_url = "https://www.turkiyetoday.com/business/chinese-temu-launches-local-seller-program-in-turkiye-offering-next-day-delivery-3206315"
+source_type = "secondary"
+quote = "registered Turkish businesses with locally stocked inventory"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-02"
+notes = "Was invitation-only in September 2025 with a promise to open to all; present status not read."
+
+[[fact]]
+id = "temu.local.ae"
+market = "AE"
+claim = "Temu local seller programme in the UAE takes UAE-registered businesses with local stock"
+value = "UAE company, local stock"
+unit = "text"
+source_url = "https://www.zawya.com/en/press-release/companies-news/temu-expands-in-uae-with-local-seller-program-faster-shipping-ehcgw1f0"
+source_type = "secondary"
+quote = "UAE-registered businesses that have locally stocked inventory can now tap Temu"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Company press release; no commission given."
+
+# ---------- Turkish marketplaces: documents ----------
+[[fact]]
+id = "hepsiburada.kyc.tr"
+market = "TR"
+claim = "Hepsiburada refuses individuals; a company is required and a sole trader counts"
+value = "company required"
+unit = "text"
+source_url = "https://birfatura.com/hepsiburada-magaza-acmak-icin-gerekenler/"
+source_type = "secondary"
+quote = "Hepsiburada satıcı olmak için şirket kurmak zorunludur."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Documents: tax certificate and MERSIS number, signature circular, IBAN, e-invoice or e-archive status. Nothing on foreign companies."
+
+[[fact]]
+id = "ciceksepeti.kyc.tr"
+market = "TR"
+claim = "Çiçeksepeti needs a tax-registered business that can issue invoices; a tax-exemption certificate is not accepted"
+value = "tax-registered business"
+unit = "text"
+source_url = "https://birfatura.com/cicek-sepeti-satici-olmak-icin-gerekenler/"
+source_type = "secondary"
+quote = "fatura kesebilmek, yani vergi mükellefi olmaktır."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Documents: tax certificate, ID copy for a sole trader, signature circular, bank document, signed agreement and platform rules."
+
+[[fact]]
+id = "ciceksepeti.foreign-national.tr"
+market = "TR"
+claim = "Çiçeksepeti: a foreign national can sell with a Turkish work permit plus company documents"
+value = "work permit plus company"
+unit = "text"
+source_url = "https://birfatura.com/cicek-sepeti-satici-olmak-icin-gerekenler/"
+source_type = "secondary"
+quote = "Yabancı uyruklu girişimciler ise, Aile, Çalışma ve Sosyal Güvenlik Bakanlığı tarafından verilen çalışma izni ile"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "trendyol.commission.apparel.2026-11.tr"
+market = "TR"
+claim = "Trendyol commission on clothing, shoes and bags before the 20% VAT added to it"
+value = "21.50-22.50"
+unit = "percent"
+source_url = "https://www.parasut.com/blog/trendyol-magaza-komisyon-oranlari"
+source_type = "secondary"
+quote = "%21,50 – %22,50"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+notes = "Home textile and glassware 20 to 22, cosmetics 17 to 20. Page says VAT is added on top, so the cost is about 26%; trendyol.commission.apparel.tr is stated VAT included at 21.36 from another vendor. Use the seller panel rate."
+
+[[fact]]
+id = "ebay.ae.program"
+market = "AE"
+claim = "eBay runs an official seller programme page for UAE exporters; a business account needs registration paperwork"
+value = "UAE sellers accepted"
+unit = "text"
+source_url = "https://export.ebay.com/en/uae"
+source_type = "official"
+quote = "Register now to join eBay Global Seller Program and reach over 147 million buyers worldwide."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The UAE scope is the page itself (export.ebay.com/en/uae). The form asks for more than 100 items; business applications need business registration documents."
+
+[[fact]]
+id = "amazon.ae.kyc.company"
+market = "AE"
+claim = "Amazon.ae registration: Emirates ID or similar, trade licence for the owner, recent bank or card statement or utility bill"
+value = "ID, trade licence, statement"
+unit = "text"
+source_url = "https://sell.amazon.ae/beginners-guide"
+source_type = "official"
+quote = "Trade License if you are owner"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page neither offers nor refuses sellers based outside the UAE."
+
+[[fact]]
+id = "amazon.ae.payout.cycle"
+market = "AE"
+claim = "Amazon.ae pays available funds every two weeks"
+value = "biweekly"
+unit = "text"
+source_url = "https://sell.amazon.ae/beginners-guide"
+source_type = "official"
+quote = "pays you available funds every two weeks."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Stated in the FBA section."
+
+[[fact]]
+id = "jumia.overseas-warehouse.entity.eg"
+market = "EG"
+claim = "A foreign seller stocking Jumia's Egypt warehouse must operate through a local Egyptian company"
+value = "Egyptian company required"
+unit = "text"
+source_url = "https://vendor.jumia.com/?p=2486"
+source_type = "official"
+quote = "must operate using a local Egyptian company entity"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies to new onboarding and to transfers from the international platform. Needs commercial registration, tax card, VAT certificate, a local company bank account and an Egyptian resident as representative."
+
+[[fact]]
+id = "wix.gateway.stripe.countries"
+market = "AE"
+claim = "Stripe on Wix covers the UAE; Egypt, Saudi Arabia and Turkey are not on the list"
+value = "UAE listed"
+unit = "text"
+source_url = "https://support.wix.com/en/article/connecting-stripe-as-a-payment-provider"
+source_type = "official"
+quote = "Switzerland, Thailand, United Arab Emirates, United Kingdom and United States"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "trendyol.ae.intro-discount"
+market = "AE"
+claim = "Trendyol UAE gives sellers a standard introductory commission discount; 40% through a Dubai Chambers referral"
+value = 20
+unit = "percent"
+source_url = "https://gulfnews.com/business/retail/dubai-smes-get-40-trendyol-commission-discount-in-new-e-commerce-deal-1.500644491"
+source_type = "secondary"
+quote = "double the standard 20 per cent discount available to all sellers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-18"
+notes = "Two months standard, three months with the referral. Base commission is not stated. Confirms the UAE marketplace is live for local sellers."
+
+[[fact]]
+id = "bigcommerce.dropshipping.apps"
+market = "global"
+claim = "BigCommerce has a dropshipping app category: DSers, Spocket, Doba, Syncee, AliExpress apps, Printful"
+value = "supported"
+unit = "text"
+source_url = "https://www.bigcommerce.com/apps/categories/shipping-fulfillment/drop-shipping/"
+source_type = "official"
+quote = "AliExpress Dropshipping By Webkul"
+accessed = 2026-12-30
+confidence = "high"
+
+[[gap]]
+question = "Meta CPM in Turkey and Morocco with a stated sample"
+tried = "Superads Turkey page read again: method and sample stated, the Turkey figure loads by script only. Two searches (English for Turkey, French for Morocco) gave no other page with a country figure; Adapty Q3 2026 covers subscription apps and names neither country. A last search was refused because the shared search budget ran out."
+
+[[gap]]
+question = "eBay: can a seller registered in Egypt or Saudi Arabia sell and be paid?"
+tried = "export.ebay.com country pages exist for Turkey and the UAE; none found for Egypt or Saudi Arabia. A community thread on Egypt only points to Payoneer."
+
+[[gap]]
+question = "OnBuy supported seller countries and dropshipping rule"
+tried = "One search, then the CedCommerce and Koongo pages: only counts of covered countries, no list, no word on dropshipping."
+
+[[gap]]
+question = "Mercado Libre Global Selling: accepted seller countries, commission, dropshipping rule"
+tried = "help/33611 terms speak of sellers from a foreign country and name none; landing/about has no registration requirements."
+
+[[gap]]
+question = "Kaufland: accepted non-EU countries by name, and dropshipping rule"
+tried = "seller-university registration page read: no country list, no word on dropshipping."
+
+[[gap]]
+question = "Amazon.sa, Amazon.ae, Amazon.eg: official list of accepted home countries, and the Egyptian store for foreign sellers"
+tried = "sell.amazon.sa and .ae beginner guides, the AE registration PDF, sell.amazon.com/global-selling/middle-east, seller central G201468460 and a UK forum thread on Egypt read: none answers it."
+
+[[gap]]
+question = "ikas, Ticimax, IdeaSoft: can a foreign company subscribe without a Turkish tax number, and is dropshipping addressed in the terms?"
+tried = "Pricing, llms.txt, API and payment help pages read: none addresses foreign companies. IdeaSoft hizmet-ve-kullanim-sartlari not read."
+
+[[gap]]
+question = "Official Trendyol payout days and Gulf commission"
+tried = "Parasut 2026-11 page gives no payout term; Trendyol developer FAQ gives documents and payer only."

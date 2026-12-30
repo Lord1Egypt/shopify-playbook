@@ -1,0 +1,939 @@
+# Selling and law calendar, 2027 and the first quarter of 2028. One [[event]] per row, sorted by date.
+# date, or start and end. markets: ISO codes. effect: any of demand, ad_price, logistics, law ("law" also marks a tool or fee rule that ends).
+# prepare_by: the day the action must be finished. basis: sourced = the date or rule rests on `facts`; know-how = the date is computed, copied
+# from last year or uncited, and `facts` only gives context. Actions and lead times are know-how unless a fact says otherwise.
+# Daily use: python3 -m playbook find <word> --kind event   or load the file and take rows with prepare_by within 45 days.
+# Moon-sighted dates can move by a day. Re-read in November 2027 for the official 2028 China holidays.
+
+[[event]]
+id = "br.cbs-2027"
+date = 2027-01-01
+markets = ["BR"]
+what = "Low-value parcels into Brazil pay the full federal CBS from 2027."
+effect = ["law", "demand"]
+prepare_by = 2027-01-01
+action = "Recompute landed cost before any Brazil ad."
+basis = "sourced"
+facts = ["br.cbs.parcel.2027", "br.cbs.estimate"]
+
+[[event]]
+id = "google-ads.surcharge-2027"
+date = 2027-01-01
+markets = ["FR", "IT", "TR"]
+what = "Google Ads adds a country surcharge on ads shown in France, Italy and Turkey."
+effect = ["ad_price", "law"]
+prepare_by = 2027-01-01
+action = "Add 3% (FR, IT) or 2.25% (TR) to Google spend when you compute break-even CPA."
+basis = "sourced"
+facts = ["google.ads.surcharge.fr", "google.ads.surcharge.it", "google.ads.surcharge.tr"]
+
+[[event]]
+id = "tool.google-content-api"
+start = 2027-01-01
+end = 2027-03-31
+markets = ["US", "GB", "DE", "FR", "SA", "AE", "EG", "TR"]
+what = "Google Content API is switched off early in 2027."
+effect = ["law"]
+prepare_by = 2027-01-01
+action = "Ask the feed app whether it uses Merchant API. If not, change it now or free listings stop."
+basis = "sourced"
+facts = ["google.content_api.shutdown"]
+
+[[event]]
+id = "tr.etbis-fine-2027"
+date = 2027-01-01
+markets = ["TR"]
+what = "The minimum fine for an unregistered or unreported own-site store in Turkey rises to 182,927 TRY."
+effect = ["law"]
+prepare_by = 2027-01-01
+action = "Owner registers the store in ETBIS before the first sale, or no Turkish store opens."
+basis = "sourced"
+facts = ["tr.etbis.fine.min.2027", "tr.etbis.notify_days"]
+
+[[event]]
+id = "whatsapp.prices-2027"
+date = 2027-01-01
+markets = ["EG", "SA", "AE", "TR", "GB", "DE", "US"]
+what = "New WhatsApp message prices apply."
+effect = ["ad_price"]
+prepare_by = 2027-01-01
+action = "Recompute the cost of one confirmation and one win-back message per market."
+basis = "sourced"
+facts = ["whatsapp.utility.eg.2027", "whatsapp.marketing.eg.2027", "whatsapp.utility.sa.2027", "whatsapp.marketing.sa.2027", "whatsapp.utility.tr.2027"]
+
+[[event]]
+id = "us.returns-peak-2027"
+start = 2027-01-02
+end = 2027-01-31
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL"]
+what = "Holiday returns and refund requests arrive."
+effect = ["logistics", "demand"]
+prepare_by = 2026-12-31
+action = "Keep a refund reserve from December cash; answer returns within one day; no new bulk order from December profit yet."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "es.reyes-2027"
+date = 2027-01-06
+markets = ["ES"]
+what = "Reyes, the second gift day in Spain."
+effect = ["demand", "logistics"]
+prepare_by = 2026-12-28
+action = "Stop promising delivery before Jan 6 once the carrier's cut-off has passed; send gift returns to the January return plan."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "fr.soldes-winter-2027"
+start = 2027-01-06
+end = 2027-02-09
+markets = ["FR"]
+what = "Legal winter sales, online sellers abroad included. Only this period may carry the word 'soldes'."
+effect = ["demand", "law"]
+prepare_by = 2027-01-04
+action = "Use 'soldes' only between these dates and only for goods offered for at least a month before (know-how); show the lowest price of the last 30 days as reference."
+basis = "sourced"
+facts = ["fr.soldes.winter.2027", "eu.pricing.discount_30_days"]
+
+[[event]]
+id = "eg.coptic-christmas-2027"
+date = 2027-01-07
+markets = ["EG"]
+what = "Coptic Christmas, public holiday in Egypt."
+effect = ["logistics"]
+prepare_by = 2027-01-05
+action = "No COD delivery promised for Jan 7."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "us.cpsc-efiling-ftz"
+date = 2027-01-08
+markets = ["US"]
+what = "Goods with a CPSC certificate that leave a US free-trade zone also need the electronic certificate."
+effect = ["law", "logistics"]
+prepare_by = 2027-01-04
+action = "Ask the US warehouse whether stock sits in a free-trade zone; send certificate data to the broker."
+basis = "sourced"
+facts = ["us.cpsc.efiling.ftz_date", "us.cpsc.efiling.who"]
+
+[[event]]
+id = "tool.stripe-mcp-keys"
+date = 2027-01-11
+markets = ["US", "GB", "DE", "FR", "AE"]
+what = "Stripe MCP stops taking full-access secret keys."
+effect = ["law"]
+prepare_by = 2027-01-08
+action = "Owner creates an agent key or uses OAuth. Remove the old key from the vault."
+basis = "sourced"
+facts = ["stripe.mcp.key_cutoff"]
+
+[[event]]
+id = "us.fba-fees-2027"
+date = 2027-01-15
+markets = ["US"]
+what = "Amazon FBA fees rise by 0.19 USD a unit on average."
+effect = ["logistics"]
+prepare_by = 2027-01-13
+action = "Recompute contribution for every FBA item; raise price or drop items that fall under zero."
+basis = "sourced"
+facts = ["fba.us.increase.2027.avg"]
+
+[[event]]
+id = "us.usps-prices-2027"
+date = 2027-01-17
+markets = ["US"]
+what = "USPS Ground Advantage commercial prices rise by 5.9%."
+effect = ["logistics"]
+prepare_by = 2027-01-15
+action = "Update delivery cost in the unit economics and the shipping table in checkout."
+basis = "sourced"
+facts = ["usps.ga.commercial.increase.2027-01", "usps.fuel-surcharge.2027"]
+
+[[event]]
+id = "mena.pre-ramadan-2027"
+start = 2027-01-25
+end = 2027-02-07
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA"]
+what = "The two weeks before Ramadan: buyers stock up and new customers come cheaper than in the month itself."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-01-15
+action = "Stock in the country by Jan 25 or skip the season. Put about 60% of the season's new-customer budget here (tactic.season.ramadan-acquire-early)."
+basis = "sourced"
+facts = ["season.ramadan.2027.start", "sa.season.ramadan_growth.2026", "ae.season.ramadan_growth.2026", "eg.season.ramadan_growth.2026"]
+
+[[event]]
+id = "us.tariff-hearing"
+date = 2027-01-25
+markets = ["US", "CN"]
+what = "Public hearing on further US tariffs."
+effect = ["law"]
+prepare_by = 2027-01-22
+action = "No change to prices yet. Do not sign a six-month import plan for the US before the decision; re-read the fact weekly."
+basis = "sourced"
+facts = ["us.tariff.proposed_overcapacity.hearing"]
+
+[[event]]
+id = "cn.new-year-2027"
+start = 2027-02-05
+end = 2027-02-13
+markets = ["CN"]
+what = "Spring Festival (new year's day Feb 6): official 9-day holiday. Factories slow several weeks earlier and need 1 to 2 weeks more afterwards."
+effect = ["logistics"]
+prepare_by = 2027-01-08
+action = "Today's job: get last-order and reopening dates in writing from every supplier, buy cover to Mar 5 for proven winners only, lower ad budgets on items without cover. In 2027 it overlaps the first week of Ramadan."
+basis = "sourced"
+facts = ["cn.holiday.spring_festival.2027", "cn.factory.slowdown_before_new_year", "cn.factory.restart_after_new_year"]
+
+[[event]]
+id = "mena.ramadan-2027"
+start = 2027-02-08
+end = 2027-03-08
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Ramadan 1448, expected; the moon sighting can move it by a day."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-01-15
+action = "Move message and delivery hours to after iftar, plan shorter courier days, confirm every COD order. Print a delivery date that ignores the last ten days."
+basis = "sourced"
+facts = ["season.ramadan.2027.start", "season.eid_fitr.2027", "mena.season.ramadan_gmv.2026"]
+
+[[event]]
+id = "global.valentine-2027"
+date = 2027-02-14
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR", "AE"]
+what = "Valentine's Day. In 2027 it falls inside Ramadan: no Valentine advert in Saudi Arabia or Egypt."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-01-20
+action = "Goods in the selling country by Jan 28; last order date on the page = carrier days + 2; stop ads on that date."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "eu.batteries-removable"
+date = 2027-02-18
+markets = ["DE", "FR", "IT", "ES", "NL", "PL"]
+what = "EU rule: a portable battery in a product must be removable by the buyer, with exceptions."
+effect = ["law"]
+prepare_by = 2027-01-31
+action = "List every product with a built-in battery. Ask the supplier in writing for the rule or exception it meets. No answer: unpublish in the EU."
+basis = "sourced"
+facts = ["eu.battery.removable.date"]
+
+[[event]]
+id = "sa.founding-day-2027"
+date = 2027-02-22
+markets = ["SA"]
+what = "Saudi Founding Day; in 2027 inside Ramadan."
+effect = ["demand", "logistics"]
+prepare_by = 2027-02-08
+action = "Expect no courier pickup; a small themed offer only if the goods fit."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "tool.meta-api-v25"
+date = 2027-02-23
+markets = ["US", "GB", "DE", "FR", "SA", "AE", "EG", "TR"]
+what = "Meta Marketing API v25.0 stops."
+effect = ["law"]
+prepare_by = 2027-02-10
+action = "playbook/ops/meta.py uses v27.0. Check every other tool, feed app and script."
+basis = "sourced"
+facts = ["meta.marketing_api.v25_end", "meta.marketing_api.latest"]
+
+[[event]]
+id = "kw.national-days-2027"
+start = 2027-02-25
+end = 2027-02-26
+markets = ["KW"]
+what = "National and Liberation Days, inside Ramadan in 2027."
+effect = ["demand", "logistics"]
+prepare_by = 2027-02-10
+action = "No delivery promise for these days."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "mena.eid-gifts-2027"
+start = 2027-02-26
+end = 2027-03-06
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Last days for Eid clothes, sweets and gifts."
+effect = ["demand", "logistics"]
+prepare_by = 2027-02-15
+action = "Last order date = Eid minus carrier days minus 3 (know-how). After it, sell only with an after-Eid date on the page."
+basis = "sourced"
+facts = ["season.eid_fitr.2027"]
+
+[[event]]
+id = "gb.mothers-day-2027"
+date = 2027-03-07
+markets = ["GB"]
+what = "Mothering Sunday. Not in May."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-02-05
+action = "Goods in the UK by Feb 15; ads from Feb 18; stop on the last delivery date."
+basis = "sourced"
+facts = ["uk.mothers_day.2027"]
+
+[[event]]
+id = "pl.womens-day-2027"
+date = 2027-03-08
+markets = ["PL", "TR", "IT"]
+what = "Women's Day, a gift day."
+effect = ["demand"]
+prepare_by = 2027-02-12
+action = "Small gift offer from existing stock only."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "mena.eid-fitr-2027"
+start = 2027-03-09
+end = 2027-03-12
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Eid al-Fitr, expected Mar 9 or 10. In Turkey the eve is Mar 8 and the holiday ends Mar 11."
+effect = ["logistics", "demand"]
+prepare_by = 2027-02-20
+action = "Couriers and call centres stop. Pause COD ads from two days before; tell waiting buyers the new date; collect courier cash before the holiday."
+basis = "sourced"
+facts = ["season.eid_fitr.2027", "tr.holiday.ramazan_bayrami.2027"]
+
+[[event]]
+id = "uk.subscription-rules"
+start = 2027-03-20
+end = 2027-06-20
+markets = ["GB"]
+what = "New UK rules for subscriptions start in spring 2027; the exact day was not confirmed."
+effect = ["law"]
+prepare_by = 2027-03-01
+action = "If the store sells subscriptions to UK buyers: add the notice, reminders and an easy exit, or switch subscriptions off for the UK."
+basis = "sourced"
+facts = ["uk.subscription.regime.start"]
+
+[[event]]
+id = "mena.mothers-day-2027"
+date = 2027-03-21
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA"]
+what = "Mother's Day in most Arab countries, only 9 days after Eid in 2027."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-02-20
+action = "Order goods before Eid: suppliers and couriers restart about Mar 14. Ads Mar 13 to 18."
+basis = "sourced"
+facts = ["mena.mothers_day.date"]
+
+[[event]]
+id = "us.easter-2027"
+date = 2027-03-28
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "AU"]
+what = "Easter Sunday; Good Friday Mar 26 and Easter Monday Mar 29 stop parcels in many countries."
+effect = ["demand", "logistics"]
+prepare_by = 2027-03-01
+action = "Add two days to delivery promises from Mar 24."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "eg.income-tax-individuals-2027"
+date = 2027-03-31
+markets = ["EG"]
+what = "Yearly income tax return for individuals (companies: Apr 30)."
+effect = ["law"]
+prepare_by = 2027-03-10
+action = "Give the owner the closed books of 2026. The owner or an accountant files."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "tool.lemonsqueezy-end"
+date = 2027-03-31
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL"]
+what = "Lemon Squeezy stops processing payments."
+effect = ["law"]
+prepare_by = 2027-02-28
+action = "Sellers of digital goods move checkout and licences to another merchant of record."
+basis = "sourced"
+facts = ["lemonsqueezy.closing.date"]
+
+[[event]]
+id = "us.tax-returns-2027"
+date = 2027-04-15
+markets = ["US"]
+what = "US yearly return date; a foreign-owned single-member LLC files Form 5472 with a pro forma 1120."
+effect = ["law"]
+prepare_by = 2027-03-01
+action = "Owner hires a preparer by March and signs. Give them the bank and store exports."
+basis = "know-how"
+facts = ["us.form5472.service.price"]
+
+[[event]]
+id = "cn.labour-day-2027"
+start = 2027-05-01
+end = 2027-05-05
+markets = ["CN"]
+what = "China Labour Day: 5 days off."
+effect = ["logistics"]
+prepare_by = 2027-04-15
+action = "Place orders to ship by Apr 27."
+basis = "sourced"
+facts = ["cn.holiday.labour_day.2027"]
+
+[[event]]
+id = "es.mothers-day-2027"
+date = 2027-05-02
+markets = ["ES"]
+what = "Mother's Day in Spain (first Sunday of May)."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-04-05
+action = "Goods in the EU by Apr 15."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "eg.sham-el-nessim-2027"
+date = 2027-05-03
+markets = ["EG"]
+what = "Sham El-Nessim, public holiday."
+effect = ["logistics", "demand"]
+prepare_by = 2027-04-26
+action = "No COD delivery that day; outdoor goods sell the week before."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "west.mothers-day-2027"
+date = 2027-05-09
+markets = ["US", "CA", "AU", "DE", "IT", "NL", "TR", "BR"]
+what = "Mother's Day (second Sunday of May)."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-04-05
+action = "Goods in the country by Apr 20, ads from Apr 22, stop on the last delivery date. The US date is sourced, the others follow the same rule (know-how)."
+basis = "sourced"
+facts = ["us.mothers_day.2027"]
+
+[[event]]
+id = "mena.eid-adha-2027"
+start = 2027-05-15
+end = 2027-05-20
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Eid al-Adha, expected May 16 or 17; in Turkey May 15 (eve) to 19."
+effect = ["logistics", "demand"]
+prepare_by = 2027-05-01
+action = "As Eid al-Fitr: stop COD ads two days before, collect courier cash before, promise dates after the holiday."
+basis = "sourced"
+facts = ["season.eid_adha.2027", "tr.holiday.kurban_bayrami.2027"]
+
+[[event]]
+id = "pl.mothers-day-2027"
+date = 2027-05-26
+markets = ["PL"]
+what = "Mother's Day in Poland; Children's Day follows on Jun 1."
+effect = ["demand"]
+prepare_by = 2027-05-05
+action = "One gift offer covers both dates."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "fr.mothers-day-2027"
+date = 2027-05-30
+markets = ["FR"]
+what = "Mother's Day in France (last Sunday of May)."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-05-01
+action = "Goods in the EU by May 12."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "us.delaware-llc-tax"
+date = 2027-06-01
+markets = ["US"]
+what = "Delaware LLC yearly tax is due."
+effect = ["law"]
+prepare_by = 2027-05-20
+action = "Owner pays; the agent only reminds and stores the receipt."
+basis = "sourced"
+facts = ["us.delaware.llc.due"]
+
+[[event]]
+id = "br.valentine-2027"
+date = 2027-06-12
+markets = ["BR"]
+what = "Dia dos Namorados."
+effect = ["demand"]
+prepare_by = 2027-05-15
+action = "Stock already in Brazil only."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "west.fathers-day-2027"
+date = 2027-06-20
+markets = ["US", "GB", "CA", "FR", "NL", "TR"]
+what = "Father's Day (Germany: Ascension, May 6; Spain and Italy: Mar 19, know-how)."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-05-20
+action = "Goods in the country by Jun 1."
+basis = "sourced"
+facts = ["global.fathers_day.2027", "tr.fathers_day.2027"]
+
+[[event]]
+id = "amazon.prime-day-2027"
+start = 2027-06-22
+end = 2027-06-25
+markets = ["US", "GB", "CA", "DE", "FR", "IT", "ES", "NL", "PL", "EG", "SA", "AE", "TR"]
+what = "Prime Day. 2027 dates are not announced; this is the 2026 week (Jun 23 to 26) moved to 2027."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-05-20
+action = "Marketplace sellers: stock at the warehouse four weeks before. Own stores: expect Amazon buyers to compare prices; no big ad raise that week."
+basis = "know-how"
+facts = ["amazon.prime_day.2026", "amazon.prime_day.2026.fba_cutoff"]
+
+[[event]]
+id = "fr.soldes-summer-2027"
+start = 2027-06-23
+end = 2027-07-20
+markets = ["FR"]
+what = "Summer sales. Date computed from the rule (last Wednesday of June unless after the 28th) and not yet announced."
+effect = ["demand", "law"]
+prepare_by = 2027-06-10
+action = "Read the official date in May; same conditions as the winter sales."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "us.de-minimis-repeal"
+date = 2027-07-01
+markets = ["US", "CN"]
+what = "The US duty exemption for small parcels ends by law, not only by order. No return to duty-free parcels."
+effect = ["law", "logistics"]
+prepare_by = 2027-05-15
+action = "Every US parcel is priced duty-paid already. By May 15 decide per product: US stock, a non-China source, or stop US ads."
+basis = "sourced"
+facts = ["us.deminimis.repeal_date", "us.deminimis.status"]
+
+[[event]]
+id = "us.back-to-school-2027"
+start = 2027-07-15
+end = 2027-09-05
+markets = ["US", "CA", "GB", "DE", "FR", "IT", "ES", "NL", "PL"]
+what = "Back to school; US schools open from early August, Europe in September."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-06-15
+action = "Order from China by Jun 1 by sea or Jun 25 by air (know-how)."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "q4.stock-order"
+start = 2027-08-01
+end = 2027-08-31
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Month to place bulk orders for the November sales, before Golden Week."
+effect = ["logistics"]
+prepare_by = 2027-07-25
+action = "Samples approved in July, order in August, inspection in September, goods in the country by Oct 25. Order at most what 25% of cash allows (know-how)."
+basis = "know-how"
+facts = ["cn.holiday.golden_week.2027"]
+
+[[event]]
+id = "sa.back-to-school-2027"
+start = 2027-08-01
+end = 2027-08-22
+markets = ["SA", "AE", "KW", "QA", "BH", "OM"]
+what = "Back to school. Saudi schools open Aug 22; the other Gulf states at the end of August (know-how)."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-07-01
+action = "Stock in the country by Jul 25; ads from Aug 1."
+basis = "sourced"
+facts = ["sa.school.start.2027"]
+
+[[event]]
+id = "br.fathers-day-2027"
+date = 2027-08-08
+markets = ["BR"]
+what = "Father's Day in Brazil."
+effect = ["demand"]
+prepare_by = 2027-07-10
+action = "Stock already in Brazil only."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "eg.back-to-school-2027"
+start = 2027-08-20
+end = 2027-09-18
+markets = ["EG", "MA", "TR", "JO"]
+what = "Back to school. Egypt opened on Sep 12 in 2026; the 2027 date is not announced."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-08-01
+action = "Read the ministry's date in August; stock by Aug 15."
+basis = "sourced"
+facts = ["eg.school.start.2026"]
+
+[[event]]
+id = "au.fathers-day-2027"
+date = 2027-09-05
+markets = ["AU"]
+what = "Father's Day in Australia."
+effect = ["demand"]
+prepare_by = 2027-08-05
+action = "Stock already in Australia only."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "sa.national-day-2027"
+date = 2027-09-23
+markets = ["SA"]
+what = "Saudi National Day; sales run about a week around it."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-09-01
+action = "Green themed offer from local stock, ads Sep 16 to 23. Use no official emblem on goods."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "cn.golden-week-2027"
+start = 2027-10-01
+end = 2027-10-07
+markets = ["CN"]
+what = "China National Day: 7 days off."
+effect = ["logistics"]
+prepare_by = 2027-09-10
+action = "Goods for November must leave the factory by Sep 25. Items sold as China parcels: show a later delivery date from Sep 24."
+basis = "sourced"
+facts = ["cn.holiday.golden_week.2027"]
+
+[[event]]
+id = "gb.vat-marketplaces"
+date = 2027-10-01
+markets = ["GB"]
+what = "UK marketplaces collect VAT for UK sellers too, from October 2027."
+effect = ["law"]
+prepare_by = 2027-09-01
+action = "UK companies on marketplaces: stop adding VAT twice, change bookkeeping for that channel."
+basis = "sourced"
+facts = ["uk.vat.marketplace_extension.date", "uk.vat.marketplace_extension.threshold"]
+
+[[event]]
+id = "tool.shopify-api-version"
+date = 2027-10-01
+markets = ["US", "GB", "DE", "FR", "SA", "AE", "EG", "TR"]
+what = "Shopify API version 2026-10, used by playbook/ops/shopify.py, reaches the end of its 12 months."
+effect = ["law"]
+prepare_by = 2027-08-01
+action = "Move to a newer version, run the tests, then a read-only week. After the end Shopify answers with another version and the client stops on purpose."
+basis = "sourced"
+facts = ["shopify.api.version.support_months", "shopify.api.version.fall_forward"]
+
+[[event]]
+id = "amazon.prime-october-2027"
+start = 2027-10-05
+end = 2027-10-06
+markets = ["US", "GB", "CA", "AU", "BR", "TR", "DE", "FR", "IT", "ES", "NL", "PL"]
+what = "Prime Big Deal Days. 2027 dates are not announced; 2026 was Oct 6 and 7. Not in Egypt or the Gulf in 2026."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-09-05
+action = "Marketplace sellers only: stock in by Sep 5."
+basis = "know-how"
+facts = ["amazon.prime_big_deal_days.2026"]
+
+[[event]]
+id = "ae.white-friday-prep"
+date = 2027-10-25
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Readiness date for November: last day to change checkout, theme and apps."
+effect = ["demand"]
+prepare_by = 2027-10-15
+action = "Test order per payment method and per courier. Confirm caps in data/ops/policy.toml. From here on no theme or app change until Dec 1 (know-how)."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "in.diwali-2027"
+date = 2027-10-29
+markets = ["IN"]
+what = "Diwali; marketplace sales start in late September (know-how)."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-09-01
+action = "Stock in India by Sep 15; COD returns rise in these weeks (tactic.cod.peak-tighten)."
+basis = "sourced"
+facts = ["in.diwali.2027"]
+
+[[event]]
+id = "eg.vat-quarters-2027"
+date = 2027-10-30
+markets = ["EG"]
+what = "Egypt: VAT return under the small-business regime, every three months; this is the quarter that ends in September."
+effect = ["law"]
+prepare_by = 2027-10-15
+action = "Quarters also close at the end of December, March and June: give the owner the sales book two weeks before each filing. The exact filing day is the accountant's."
+basis = "know-how"
+facts = ["eg.sme_tax.vat_filing"]
+
+[[event]]
+id = "cn-2028.stock-order"
+start = 2027-11-01
+end = 2027-11-30
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Window to order from China for January to March 2028: New Year is Jan 26 and Ramadan about Jan 28, so both fall right after the November sales."
+effect = ["logistics"]
+prepare_by = 2027-11-01
+action = "Order Ramadan 2028 goods in the first half of November, paid from cash and not from White Friday payouts that have not landed."
+basis = "know-how"
+facts = ["cn.holiday.new_year.2028", "season.ramadan.2028.start"]
+
+[[event]]
+id = "de.dhl-peak-2027"
+start = 2027-11-01
+end = 2027-12-31
+markets = ["DE"]
+what = "DHL peak surcharge on small parcels."
+effect = ["logistics"]
+prepare_by = 2027-10-20
+action = "Add 0.19 EUR a parcel; read the 2027 price list in September, the figure is from 2026."
+basis = "know-how"
+facts = ["dhl.kleinpaket.peak.de"]
+
+[[event]]
+id = "tr.november-campaigns-2027"
+start = 2027-11-01
+end = 2027-11-30
+markets = ["TR"]
+what = "November campaigns. 2026: Trendyol Nov 6 to 11, Hepsiburada from Oct 26, Amazon Turkey Oct 30 to Nov 30. 2027 dates are not announced."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-10-10
+action = "Join a marketplace campaign only if contribution stays above zero after its discount and commission."
+basis = "sourced"
+facts = ["tr.campaign.trendyol.november.2026"]
+
+[[event]]
+id = "global.1111-2027"
+date = 2027-11-11
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR", "US", "GB", "DE", "FR"]
+what = "11.11. In the Emirates one large fashion shop sells 3 to 4 times a normal month in the season."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-10-25
+action = "Use it as the rehearsal for White Friday: same offer on a small budget, check stock sync and courier capacity."
+basis = "sourced"
+facts = ["ae.season.1111_multiple.namshi"]
+
+[[event]]
+id = "mena.white-friday-2027"
+start = 2027-11-18
+end = 2027-11-29
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA"]
+what = "White Friday. Amazon UAE ran 12 days in 2026 (Nov 19 to 30); 2027 dates are not announced, these follow the same weekdays."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-10-25
+action = "COD: confirm all orders, prepay above 1.5 times the average basket (tactic.cod.peak-tighten). Egypt: show price before and after, percentage, terms and duration; an advert without a price can be fined."
+basis = "sourced"
+facts = ["season.white_friday.amazon_ae.2026", "eg.white_friday.markdown_display", "eg.price_display.fine.max"]
+
+[[event]]
+id = "us.thanksgiving-2027"
+date = 2027-11-25
+markets = ["US"]
+what = "Thanksgiving; US Cyber 5 runs to Nov 29."
+effect = ["demand", "logistics"]
+prepare_by = 2027-11-15
+action = "No carrier pickup on the day. Email the list in the morning."
+basis = "sourced"
+facts = ["us.season.cyber5.2026"]
+
+[[event]]
+id = "global.black-friday-2027"
+date = 2027-11-26
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR", "BR"]
+what = "Black Friday. Meta's CPM was 59% above September in this week of 2025 for the median brand, while cost per purchase fell 20%."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-10-25
+action = "A shop with no real discount stops new-customer ads Nov 24 to 30 or keeps them at break-even CPA. In the EU the reference price is the lowest of the last 30 days: hold prices from Oct 26."
+basis = "sourced"
+facts = ["global.black_friday.2027", "meta.cpm.black_friday_week.2025", "meta.cpm.cyber5.2026", "us.season.black_friday.2026", "eu.pricing.discount_30_days"]
+
+[[event]]
+id = "global.cyber-monday-2027"
+date = 2027-11-29
+markets = ["US", "GB", "CA", "DE", "FR", "IT", "ES", "NL", "PL"]
+what = "Cyber Monday, the largest US online day in 2026."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-10-25
+action = "Same offer as Black Friday, no deeper cut; check stock before each budget raise."
+basis = "sourced"
+facts = ["global.black_friday.2027", "us.season.cyber_monday.2026"]
+
+[[event]]
+id = "ae.national-day-2027"
+start = 2027-12-02
+end = 2027-12-03
+markets = ["AE"]
+what = "UAE National Day (Eid Al Etihad), expected days off."
+effect = ["demand", "logistics"]
+prepare_by = 2027-11-15
+action = "Offer from local stock, no delivery on the two days."
+basis = "sourced"
+facts = ["ae.holiday.national_day.2027"]
+
+[[event]]
+id = "nl.sinterklaas-2027"
+date = 2027-12-05
+markets = ["NL", "BE"]
+what = "Sinterklaas ends the first Dutch gift season; Nikolaus in Germany is Dec 6."
+effect = ["demand"]
+prepare_by = 2027-11-05
+action = "Last order date Dec 2."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "tr.1212-2027"
+date = 2027-12-12
+markets = ["TR", "SA", "AE", "EG"]
+what = "12.12, a smaller marketplace sale."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-11-30
+action = "Clear what November left; no new stock for it."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "bh-qa.national-days-2027"
+start = 2027-12-16
+end = 2027-12-18
+markets = ["BH", "QA"]
+what = "National Days: Bahrain Dec 16, Qatar Dec 18."
+effect = ["demand", "logistics"]
+prepare_by = 2027-12-01
+action = "No delivery promise on the day."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "west.christmas-cutoff-2027"
+date = 2027-12-16
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA"]
+what = "Last safe order week for Christmas. USPS advised Dec 17 for Ground Advantage in 2026."
+effect = ["logistics", "demand"]
+prepare_by = 2027-11-20
+action = "Read each carrier's 2027 dates in late September. Put the last order date on the page, stop gift ads one day before it, sell gift cards after it. China parcels: stop gift promises on Nov 25 (know-how)."
+basis = "know-how"
+facts = ["usps.holiday.ground_advantage.2026"]
+
+[[event]]
+id = "gb.boxing-day-2027"
+start = 2027-12-26
+end = 2027-12-31
+markets = ["GB", "CA", "AU"]
+what = "Boxing Day sales."
+effect = ["demand"]
+prepare_by = 2027-12-10
+action = "Clear seasonal stock here, before storage costs eat it (`stock` command)."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "fr.soldes-winter-2028"
+start = 2028-01-12
+end = 2028-02-08
+markets = ["FR"]
+what = "Winter sales, computed from the rule (second Wednesday of January, or the first if that is after the 12th)."
+effect = ["demand", "law"]
+prepare_by = 2027-12-15
+action = "Read the official date in December."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "cn.new-year-2028"
+start = 2028-01-25
+end = 2028-02-02
+markets = ["CN"]
+what = "Chinese New Year on Jan 26. The official days off come out about November 2027; about 8 days are expected."
+effect = ["logistics"]
+prepare_by = 2027-12-01
+action = "As 2027, but the last safe order for goods needed in February is the first half of December."
+basis = "sourced"
+facts = ["cn.holiday.new_year.2028", "cn.factory.restart_after_new_year"]
+
+[[event]]
+id = "mena.ramadan-2028"
+start = 2028-01-28
+end = 2028-02-25
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Ramadan 1449, expected by the Umm al-Qura calendar."
+effect = ["demand", "ad_price", "logistics"]
+prepare_by = 2027-12-20
+action = "Stock in the country by Jan 14, new-customer ads Jan 14 to 27. Factories in China are closed when it begins: no refill."
+basis = "sourced"
+facts = ["season.ramadan.2028.start"]
+
+[[event]]
+id = "global.valentine-2028"
+date = 2028-02-14
+markets = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "PL", "CA", "AU", "TR"]
+what = "Valentine's Day, again inside Ramadan and just after Chinese New Year."
+effect = ["demand", "ad_price"]
+prepare_by = 2027-12-15
+action = "Goods ordered in early December or not at all."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "mena.eid-fitr-2028"
+start = 2028-02-26
+end = 2028-02-29
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA", "TR"]
+what = "Eid al-Fitr 1449, expected."
+effect = ["logistics", "demand"]
+prepare_by = 2028-02-08
+action = "As Eid al-Fitr 2027."
+basis = "sourced"
+facts = ["season.eid_fitr.2028"]
+
+[[event]]
+id = "mena.mothers-day-2028"
+date = 2028-03-21
+markets = ["SA", "AE", "KW", "QA", "BH", "OM", "EG", "JO", "MA"]
+what = "Mother's Day in most Arab countries, more than three weeks after Eid in 2028."
+effect = ["demand", "ad_price"]
+prepare_by = 2028-02-10
+action = "More time than in 2027: ads Mar 8 to 18."
+basis = "sourced"
+facts = ["mena.mothers_day.date"]
+
+[[event]]
+id = "gb.mothers-day-2028"
+date = 2028-03-26
+markets = ["GB"]
+what = "Mothering Sunday 2028 (three weeks before Easter, Apr 16)."
+effect = ["demand", "ad_price"]
+prepare_by = 2028-02-25
+action = "Goods in the UK by Mar 5."
+basis = "know-how"
+facts = []
+
+[[event]]
+id = "eu.parcel-duty-2028"
+date = 2028-07-01
+markets = ["DE", "FR", "IT", "ES", "NL", "PL"]
+what = "Horizon: the flat 3 EUR duty on small parcels ends and normal duty per product starts; the EU customs data hub becomes compulsory for online trade."
+effect = ["law", "logistics"]
+prepare_by = 2028-01-15
+action = "In Q1 2028 compute landed cost with the product's real duty rate and decide on EU stock."
+basis = "sourced"
+facts = ["eu.customs.flat_duty.end", "eu.customs.data_hub.ecommerce_date"]
+
+[[event]]
+id = "gb.parcel-duty-2028"
+date = 2028-10-01
+markets = ["GB"]
+what = "Horizon: the UK duty relief for parcels under 135 GBP ends by October 2028 at the latest."
+effect = ["law", "logistics"]
+prepare_by = 2028-03-01
+action = "Watch the start date from Q1 2028; have a UK stock quote ready."
+basis = "sourced"
+facts = ["uk.customs.135_relief.removal_date"]
