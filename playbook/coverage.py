@@ -57,6 +57,12 @@ def build() -> str:
                 row.append("-")
         share.append(row)
 
+    grid = []
+    for m in (x for x in ("NL", "DE", "FR", "IT", "ES", "PL", "GB", "US", "CA", "AU", "TR") if x in scenario.tables()["models"]["dealer_dropship"]["markets"]):
+        for price in (85, 130, 200):
+            got = [scenario.build(m, "dealer_dropship", {"model.base_price": price, "model.goods_share": g}) for g in (0.5, 0.55, 0.6, 0.65, 0.7, 0.8)]
+            grid.append([m, f"{got[0].order.price:.0f}", *(f"{c.beat_share:.0%}" for c in got)])
+
     per_market = collections.Counter(f["market"] for f in reg.facts.values())
     data = []
     for m in dict.fromkeys(markets + list(cards)):
@@ -100,6 +106,9 @@ def build() -> str:
         "## Share of new stores that get an order for less than break-even (break-even CPA / median new-store CPA, USD)\n\n"
         "Default product of each model. Under 10%: no ads. 10% to 30%: a bounded test. `unit <market> <model>` shows what a product needs to do better.",
         _md(["market", *models], share),
+        "## Selling a brand's goods from its own warehouse: what the dealer price must be\n\n"
+        "Share of new stores that win, by order value (USD, tax included) and dealer price as a share of the shop price before tax. Open catalogues ask 0.80 to 0.95, approved dealers get about 0.50 to 0.65.",
+        _md(["market", "order", "0.50", "0.55", "0.60", "0.65", "0.70", "0.80"], grid),
         "## Data behind each market", _md(["market", "country card", "facts", "ad price (CPM)", "simulated", "open checks on the card"], data),
         "## Who can sell on what\n\nFirst word of `seller_access` on the platform card; read the card before relying on it.",
         _md(["platform", "kind", *homes, "dropshipping", "API"], access),

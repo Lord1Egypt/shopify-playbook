@@ -44,6 +44,11 @@ CARDS = {
         "required": {"id", "residence", "title", "sells_to", "opens", "needs", "yearly_cost_usd", "setup_days", "fx_loss_pct", "closed_to", "risks", "facts", "unverified"},
         "optional": {"notes", "upfront_cost_usd", "company_in", "home_in"},
     }),
+    "suppliers": ("supplier", {
+        "required": {"id", "name", "kind", "ships_from", "sells_into", "who_can_join", "cost", "price_level", "delivery", "returns", "connection", "invoice", "pros", "cons",
+                     "use_when", "avoid_when", "first_step", "facts", "unverified"},
+        "optional": {"notes", "goods_share"},
+    }),
     "failures": ("failure", {
         "required": {"id", "area", "trigger", "signal", "threshold", "causes_next", "first_response", "recovery", "prevention", "cost_if_ignored", "stop_when", "basis", "loss_limit"},
         "optional": {"seen_in", "facts", "chain", "guard", "notes", "no_fix"},

@@ -56,7 +56,7 @@ One page of decisions for the model that runs this. Money in USD. [F:id] = sourc
 | Turkey | needs a registered sole trader for marketplaces and own store; about 3,300 a year of fixed cost: from about 13,000, or if the company exists |
 | Saudi Arabia | citizens: Salla or Zid with freelance or commercial registration; ad prices are high, sell stock with a basket over 60 |
 | UAE | licence first; COD stock and Gulf basket sizes |
-| Company in a Stripe or Shopify Payments country | domestic supplier dropshipping in NL, FR, DE, IT before US parcels from China |
+| Company in a Stripe or Shopify Payments country | approved dealer of a brand, orders over about 130 and a written dealer price at 60% or less of the shop price before tax: grid in `docs/coverage.md`. Without such a letter this route loses: open catalogues give 5 to 22% off [F:costway.dropship.discount.l1] [F:dropxl.discount.typical]. Then own designs on Etsy, or small stock on a marketplace |
 | No ad money anywhere | Etsy, marketplaces, organic video, with fixed cost near zero |
 | Goods already in a warehouse | price the lot first: `docs/capital.md` |
 | 250,000 and more that the owner accepts to risk | buy proof, build little: `docs/capital.md`. Money owned is not money to lose: set `total_loss_limit_usd` and read the row of that amount |

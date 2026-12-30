@@ -1,0 +1,1625 @@
+# EU, UK, US and Canada suppliers, print on demand and liquidation. Read 2026-12-30.
+
+[[fact]]
+id = "bigbuy.no_withdrawal"
+market = "EU"
+claim = "BigBuy: the 14-day withdrawal right does not reach the reseller; you carry change-of-mind returns"
+value = "does not apply"
+unit = "text"
+source_url = "https://www.bigbuy.eu/en/terms-and-general-conditions.html"
+source_type = "official"
+quote = "The right of withdrawal does not apply to B2B sales."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigbuy.brands.channel_check"
+market = "EU"
+claim = "BigBuy: the reseller must check that the sales channel is allowed by the brand's selective distribution"
+value = "seller must check"
+unit = "text"
+source_url = "https://www.bigbuy.eu/en/terms-and-general-conditions.html"
+source_type = "official"
+quote = "must ensure, in advance, that the chosen sales channel conforms to the selective distribution"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Perfume and other branded goods: Amazon and similar channels may be closed by the brand"
+
+[[fact]]
+id = "bigbuy.minimum"
+market = "EU"
+claim = "BigBuy: no minimum order, single units at wholesale price"
+value = "none"
+unit = "text"
+source_url = "https://www.bigbuy.eu/en/solutions-dropshipping-wholesale-purchasing.html"
+source_type = "official"
+quote = "Wholesale prices for single units, with no minimum order."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigbuy.net_margin.claim"
+market = "EU"
+claim = "BigBuy resale: net margin after ads and fees, one reviewer's estimate"
+value = "10-20"
+unit = "percent"
+source_url = "https://www.copyfy.io/en/blog/bigbuy-review"
+source_type = "secondary"
+quote = "Low net margins: 10-20% after advertising and fees."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Author's worked example, no store data"
+
+[[fact]]
+id = "dropxl.who.business_only"
+market = "EU"
+claim = "dropXL: business accounts only"
+value = "business only"
+unit = "text"
+source_url = "https://www.dropxl.com/dropXL-terms-and-conditions.html"
+source_type = "official"
+quote = "The Service is purely a business-to-business program. Any account created for personal use will be terminated immediately."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropxl.who.tax_number"
+market = "global"
+claim = "dropXL: every dropshipper must give a valid tax number"
+value = "required"
+unit = "text"
+source_url = "https://www.dropxl.com/dropXL-terms-and-conditions.html"
+source_type = "official"
+quote = "The Dropshipper must provide a valid tax number (VAT/TAX/GST/JCT or otherwise)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Company or sole trader; whether an Egyptian tax number passes is not stated"
+
+[[fact]]
+id = "dropxl.who.kyc_payer"
+market = "global"
+claim = "dropXL KYC: the paying account must carry the VAT-registered company name"
+value = "required"
+unit = "text"
+source_url = "https://www.dropxl.com/kyc-guide-for-dropxl-account-verification.html"
+source_type = "official"
+quote = "The payer name must match the VAT-registered company name."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Company extract, VAT document, photo ID, face check and a small transfer from the company account are also asked"
+
+[[fact]]
+id = "dropxl.returns.no_withdrawal"
+market = "global"
+claim = "dropXL: no change-of-mind return for sales in Norway, UK, USA and UAE"
+value = "none in NO, GB, US, AE"
+unit = "text"
+source_url = "https://www.dropxl.com/dropXL-terms-and-conditions.html"
+source_type = "official"
+quote = "Norway, UK, USA and UAE: no right of withdrawal is granted to Dropshippers by GRW Tradings."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Elsewhere the end customer has 14 days (Art. 9.1.1). UK law still gives your buyer 14 days, so in GB the cost is yours"
+
+[[fact]]
+id = "dropxl.brand.vidaxl"
+market = "global"
+claim = "dropXL: listings must name vidaXL as the brand"
+value = "required"
+unit = "text"
+source_url = "https://www.dropxl.com/dropXL-terms-and-conditions.html"
+source_type = "official"
+quote = "must accurately indicate vidaXL as the product's brand/supplier and must not present their own brand as the manufacturer."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Buyers can find the same item at vidaXL's own price"
+
+[[fact]]
+id = "dropxl.feed"
+market = "global"
+claim = "dropXL connection: feed, plugin or API"
+value = "CSV, XML, plugin, API"
+unit = "text"
+source_url = "https://www.dropxl.com/dropshipper-guide.html"
+source_type = "official"
+quote = "a CSV or XML feed, a supported plugin, or the API."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropxl.invoice"
+market = "global"
+claim = "dropXL: invoices can be downloaded per order"
+value = "download"
+unit = "text"
+source_url = "https://www.dropxl.com/dropshipper-guide.html"
+source_type = "official"
+quote = "Order History for order details, statuses, tracking and invoice downloads."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "matterhorn.app.rating"
+market = "EU"
+claim = "Matterhorn Shopify app rating"
+value = 1.2
+unit = "stars"
+source_url = "https://apps.shopify.com/matterhorn-wholesale"
+source_type = "official"
+quote = "1.2"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "18 reviews, 61% one star"
+
+[[fact]]
+id = "matterhorn.review.scam"
+market = "EU"
+claim = "Matterhorn: buyer warning in app reviews"
+value = "negative"
+unit = "text"
+source_url = "https://apps.shopify.com/matterhorn-wholesale"
+source_type = "official"
+quote = "this is a total scam now. don't trust them."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "One reviewer's words, not a finding"
+
+[[fact]]
+id = "brandsgateway.grow.monthly"
+market = "EU"
+claim = "BrandsGateway cheapest dropship plan, monthly billing, up to 1,000 products"
+value = 209
+unit = "USD/month"
+source_url = "https://brandsgateway.com/pricing/"
+source_type = "official"
+quote = "$209.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "1,301 USD a year. API or CSV needs the 459 USD plan (2,201 a year)"
+
+[[fact]]
+id = "brandsgateway.api.monthly"
+market = "EU"
+claim = "BrandsGateway REST API/CSV plan, monthly billing"
+value = 459
+unit = "USD/month"
+source_url = "https://brandsgateway.com/pricing/"
+source_type = "official"
+quote = "$459.00"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "brandsgateway.subscription.no_refund"
+market = "EU"
+claim = "BrandsGateway: subscription money is never refunded"
+value = "no refund"
+unit = "text"
+source_url = "https://brandsgateway.com/pricing/"
+source_type = "official"
+quote = "We don't provide refunds for any of the subscription packages."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "brandsgateway.marketplaces"
+market = "EU"
+claim = "BrandsGateway: all marketplaces allowed for dropship clients"
+value = "allowed"
+unit = "text"
+source_url = "https://brandsgateway.com/terms-conditions/"
+source_type = "official"
+quote = "all marketplaces are accepted to re-sell our inventory."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The marketplace or the brand can still refuse you"
+
+[[fact]]
+id = "brandsgateway.returns.days"
+market = "EU"
+claim = "BrandsGateway takes returns for this many days after delivery to your customer"
+value = 14
+unit = "days"
+source_url = "https://brandsgateway.com/terms-conditions/"
+source_type = "official"
+quote = "Our return policy lasts for 14 days, starting from the day the package is delivered to your customer."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "brandsgateway.delivery.days"
+market = "EU"
+claim = "BrandsGateway delivery time"
+value = "EU 3-5, outside 5-8"
+unit = "business days"
+source_url = "https://brandsgateway.com/content-hubs/dropshipping-tutorial/common-questions/"
+source_type = "official"
+quote = "Economy delivery takes 3–5 business days within Europe and 5–8 outside; express takes 1–3 and 3–4."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "griffati.starter.monthly"
+market = "EU"
+claim = "Griffati (Sync2Fashion app) Starter plan"
+value = 90
+unit = "USD/month"
+source_url = "https://apps.shopify.com/sync2fashion-1"
+source_type = "official"
+quote = "$90 / month"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+
+[[fact]]
+id = "griffati.plus.monthly"
+market = "EU"
+claim = "Griffati Seller Plus plan, with 10% off the catalogue"
+value = 190
+unit = "USD/month"
+source_url = "https://apps.shopify.com/sync2fashion-1"
+source_type = "official"
+quote = "$190 / month"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Plan adds 'Exclusive -10% Catalog Discount'; the 100 USD step pays off above 1,000 USD of goods a month"
+
+[[fact]]
+id = "griffati.shipping.extra"
+market = "EU"
+claim = "Griffati: goods and shipping are on top of the plan"
+value = "extra"
+unit = "text"
+source_url = "https://apps.shopify.com/sync2fashion-1"
+source_type = "official"
+quote = "The cost for items sold and shipping charges are not included."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "griffati.app.rating"
+market = "EU"
+claim = "Griffati Sync2Fashion app rating"
+value = 4.3
+unit = "stars"
+source_url = "https://apps.shopify.com/sync2fashion-1"
+source_type = "official"
+quote = "4.3"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "34 reviews"
+
+[[fact]]
+id = "awdropship.dispatch.days"
+market = "GB"
+claim = "AW Dropship dispatch time"
+value = "1-2"
+unit = "working days"
+source_url = "https://www.aw-dropship.com/shipping"
+source_type = "official"
+quote = "We operate on 1-2 working days for dispatch."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Then 2-5 working days by Royal Mail in the UK; 3-4 days dispatch in October to December"
+
+[[fact]]
+id = "awdropship.shipping.uk"
+market = "GB"
+claim = "AW Dropship: lowest delivery price for a 100 g to 2 kg parcel"
+value = 2.99
+unit = "GBP/order"
+source_url = "https://www.aw-dropship.com/shipping"
+source_type = "official"
+quote = "£2.99"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Zone names are images; the cheapest table is taken as UK mainland. 0-99 g is 2.79, over 2 kg 5.99"
+
+[[fact]]
+id = "awdropship.returns.days"
+market = "EU"
+claim = "AW Dropship EU: days to announce a return"
+value = 14
+unit = "calendar days"
+source_url = "https://aw-dropship.eu/returns-policy"
+source_type = "official"
+quote = "within 14 calendar days of receipt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The end customer needs your own 14 days first, so the window is tight"
+
+[[fact]]
+id = "awdropship.returns.postage"
+market = "EU"
+claim = "AW Dropship EU: the reseller pays return postage"
+value = "reseller pays"
+unit = "text"
+source_url = "https://aw-dropship.eu/returns-policy"
+source_type = "official"
+quote = "You are responsible for the full cost of return postage."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "awdropship.paperwork"
+market = "EU"
+claim = "AW Dropship puts no paper in the parcel"
+value = "blind parcel"
+unit = "text"
+source_url = "https://www.aw-dropship.eu/faq"
+source_type = "official"
+quote = "No, no paperwork is sent with the goods other than the courier label."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "awdropship.who"
+market = "EU"
+claim = "AW Dropship EU: free for trading businesses"
+value = "trading businesses"
+unit = "text"
+source_url = "https://www.aw-dropship.eu/faq"
+source_type = "official"
+quote = "No, registration is free for all trading businesses."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "awdropship.eu.countries"
+market = "EU"
+claim = "AW Dropship EU site ships to EEA and EFTA only"
+value = "EEA/EFTA"
+unit = "text"
+source_url = "https://www.aw-dropship.eu/faq"
+source_type = "official"
+quote = "We Dropship in Europe (EEA/EFTA) only."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "awdropship.api"
+market = "GB"
+claim = "AW Dropship: product list with stock and prices by API, CSV or JSON"
+value = "API, CSV, JSON"
+unit = "text"
+source_url = "https://www.aw-dropship.com/docs/managing-products-on-the-manual-channel"
+source_type = "official"
+quote = "Through the API, your system can read the same list, and download it as a CSV or JSON feed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Store channels such as Shopify are connected separately and upload products by themselves"
+
+[[fact]]
+id = "puckator.dropship.closed"
+market = "GB"
+claim = "Puckator dropship service is closed for good"
+value = "closed"
+unit = "text"
+source_url = "https://www.puckator-dropship.co.uk/getting-started-with-dropship"
+source_type = "official"
+quote = "the Puckator Dropship website has now permanently closed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Only wholesale from 50 GBP is left, F:puckator.dropship.min_wholesale"
+
+[[fact]]
+id = "avasam.returns.days"
+market = "GB"
+claim = "Avasam: change-of-mind return window"
+value = 30
+unit = "days from shipping"
+source_url = "https://help.avasam.com/docs/returns-refunds"
+source_type = "official"
+quote = "If the customer changes their mind, then you have 30 days to request a return from the date of shipping."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "avasam.refund.wallet"
+market = "GB"
+claim = "Avasam: refund speed"
+value = "5 working days"
+unit = "text"
+source_url = "https://help.avasam.com/docs/returns-refunds"
+source_type = "official"
+quote = "Refunds may take up to 5 working days to be completed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Money returns to the Avasam deposit balance, not to the card"
+
+[[fact]]
+id = "avasam.dispatch.hours"
+market = "GB"
+claim = "Avasam suppliers must dispatch in this time"
+value = 24
+unit = "hours"
+source_url = "https://www.avasam.com/us/faqs/"
+source_type = "official"
+quote = "dispatch orders within 24 hours of payment on business days"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "US copy of the FAQ, text dated March 2021"
+
+[[fact]]
+id = "avasam.invoice"
+market = "GB"
+claim = "Avasam: invoices downloadable"
+value = "download"
+unit = "text"
+source_url = "https://www.avasam.com/us/faqs/"
+source_type = "official"
+quote = "Invoices are available to download from within the platform at any time."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "hurtprzem.no_returns"
+market = "PL"
+claim = "Hurtownia Przemyslowa: its 14-day return offer excludes wholesale and dropship orders"
+value = "excluded"
+unit = "text"
+source_url = "https://www.hurtowniaprzemyslowa.pl/hurt-i-dropshipping-pm-43.html"
+source_type = "official"
+quote = "Nie. Ten rodzaj promocji obowiązuje tylko przy zakupach w normalnych cenach detalicznych bez rabatów."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Answer on whether the return offer covers discounted orders"
+
+[[fact]]
+id = "hurtprzem.minimum"
+market = "PL"
+claim = "Hurtownia Przemyslowa: no minimum order"
+value = "none"
+unit = "text"
+source_url = "https://www.hurtowniaprzemyslowa.pl/hurt-i-dropshipping-pm-43.html"
+source_type = "official"
+quote = "brak minimów zakupowych"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hurtprzem.feed"
+market = "PL"
+claim = "Hurtownia Przemyslowa: hourly stock feed"
+value = "hourly XML or CSV"
+unit = "text"
+source_url = "https://www.hurtowniaprzemyslowa.pl/hurt-i-dropshipping-pm-43.html"
+source_type = "official"
+quote = "aktualizacja ilości w magazynie co 1h poprzez xml lub csv"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Feed is free"
+
+[[fact]]
+id = "hurtprzem.dispatch"
+market = "PL"
+claim = "Hurtownia Przemyslowa: same-day dispatch before 10:00"
+value = "same day"
+unit = "text"
+source_url = "https://www.hurtowniaprzemyslowa.pl/hurt-i-dropshipping-pm-43.html"
+source_type = "official"
+quote = "W większości przypadków zamówienie złożone i opłacone do godziny 10.00 zostanie wysłane w tym samym dniu."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropshipperspl.who"
+market = "PL"
+claim = "Dropshippers.pl: company with a Polish tax number and register entry"
+value = "company with NIP"
+unit = "text"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "official"
+quote = "Osoby z JDG, spółki z o.o., S.A., spółki cywilne — w każdej formie prawnej z NIP i wpisem do CEIDG lub KRS."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page also accepts foreign firms with an EU VAT number"
+
+[[fact]]
+id = "dropshipperspl.fee"
+market = "PL"
+claim = "Dropshippers.pl: panel, XML and CSV order import are free"
+value = "free"
+unit = "text"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "official"
+quote = "Nie. Rejestracja, panel B2B, plik XML, import CSV zamówień i wsparcie chat — wszystko bezpłatnie."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropshipperspl.minimum"
+market = "PL"
+claim = "Dropshippers.pl: no minimum order"
+value = "none"
+unit = "text"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "official"
+quote = "Bez minimum zamówienia"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropshipperspl.delivery.days"
+market = "EU"
+claim = "Dropshippers.pl delivery time"
+value = "PL/DE/CZ 1-3, rest of EU 3-5"
+unit = "days"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "official"
+quote = "Krajowe wysyłki do PL/DE/CZ standardowo D+1 do D+3, pozostałe kraje UE D+3 do D+5."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dropshipperspl.returns"
+market = "PL"
+claim = "Dropshippers.pl takes customer returns and issues a corrected invoice"
+value = "supplier takes them"
+unit = "text"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "official"
+quote = "my przyjmujemy i wystawiamy korektę faktury"
+accessed = 2026-12-30
+confidence = "high"
+notes = "14 days, undamaged and in the original box, shipping not refunded"
+
+[[fact]]
+id = "dropshipperspl.invoice"
+market = "PL"
+claim = "Dropshippers.pl: VAT invoice per day or per order"
+value = "VAT invoice"
+unit = "text"
+source_url = "https://dropshippers.pl/wspolpraca-b2b"
+source_type = "official"
+quote = "Fakturę VAT wystawiamy zbiorczo na koniec dnia roboczego albo na pojedyncze zamówienia"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hatoch.delivery.days"
+market = "DE"
+claim = "Hatoch delivery time in Germany"
+value = "2-4"
+unit = "working days"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "DHL, 2–4 Werktage."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hatoch.amazon.banned"
+market = "DE"
+claim = "Hatoch: resale on Amazon is excluded"
+value = "not allowed"
+unit = "text"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "Ausgenommen ist Amazon."
+accessed = 2026-12-30
+confidence = "high"
+notes = "eBay, Kaufland and Otto are allowed"
+
+[[fact]]
+id = "hatoch.dropship.minimum"
+market = "DE"
+claim = "Hatoch: no minimum on dropship orders"
+value = "none"
+unit = "text"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "Ein Mindestbestellwert gilt bei Direktsendungen nicht."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hatoch.countries"
+market = "DE"
+claim = "Hatoch ships inside Germany only"
+value = "DE only"
+unit = "text"
+source_url = "https://www.hatoch.de/pages/wiederverkaeufer-bedingungen"
+source_type = "official"
+quote = "Versand nur innerhalb Deutschlands"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "syncee.margin.typical"
+market = "global"
+claim = "Syncee: suggested retailer margin"
+value = "30-50"
+unit = "percent"
+source_url = "https://www.syncee.com/dropshipping"
+source_type = "vendor"
+quote = "usually fall between 30% to 50%."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Goods share 0.50 to 0.70 of the suggested price, before shipping"
+
+[[fact]]
+id = "syncee.who"
+market = "global"
+claim = "Syncee: established online stores anywhere"
+value = "online store on a supported platform"
+unit = "text"
+source_url = "https://www.syncee.com/dropshipping"
+source_type = "official"
+quote = "Established online stores on a supported e-commerce platform"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "syncee.free_plan"
+market = "global"
+claim = "Syncee has a free plan"
+value = "free plan"
+unit = "text"
+source_url = "https://www.syncee.com/dropshipping"
+source_type = "official"
+quote = "There is also a free plan available with features ideal for getting started."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ankorstore.who"
+market = "EU"
+claim = "Ankorstore buyer: registered retailer with a local registration number"
+value = "registered retailer"
+unit = "text"
+source_url = "https://support.ankorstore.com/articles/3353966746-starting-as-a-retailer"
+source_type = "official"
+quote = "To buy on Ankorstore, you must be a registered retailer with a valid local registration number."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ankorstore.no_vat"
+market = "EU"
+claim = "Ankorstore buyer: no VAT number needed"
+value = "not needed"
+unit = "text"
+source_url = "https://support.ankorstore.com/articles/3353966746-starting-as-a-retailer"
+source_type = "official"
+quote = "You do not need a VAT number to register on Ankorstore."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ankorstore.marketplace_only.refused"
+market = "EU"
+claim = "Ankorstore refuses shops that sell only on marketplaces or social pages"
+value = "refused"
+unit = "text"
+source_url = "https://support.ankorstore.com/articles/3353966746-starting-as-a-retailer"
+source_type = "official"
+quote = "Resell only on Facebook, Instagram, Etsy, or other third-party marketplaces"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ankorstore.returns"
+market = "EU"
+claim = "Ankorstore: no returns service; the brand decides"
+value = "brand decides"
+unit = "text"
+source_url = "https://knowledge.ankorstore.com/en/knowledge/what-is-the-procedure-to-return-a-product"
+source_type = "official"
+quote = "The brand will be free to accept or refuse your request."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "faire.buyer.docs"
+market = "global"
+claim = "Faire buyer check may ask for business papers"
+value = "may be asked"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/29881314074139"
+source_type = "official"
+quote = "additional documentation (e.g., business license, social media links, VAT, reseller ID)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.buyer.address"
+market = "global"
+claim = "Faire ships to a real business address"
+value = "required"
+unit = "text"
+source_url = "https://www.faire.com/support/articles/29881314074139"
+source_type = "official"
+quote = "a valid, physical business address."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Read on the part for buyers who purchase for their own use"
+
+[[fact]]
+id = "spocket.supplier.discount.min"
+market = "global"
+claim = "Spocket: discount off shop price that its suppliers must give, at least"
+value = 25
+unit = "percent"
+source_url = "https://www.spocket.co/supplier-faqs"
+source_type = "official"
+quote = "provide at least 25% discount off your regular retail price"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Supplier FAQ, page date unknown. Goods share can be 0.75, too high for ads"
+
+[[fact]]
+id = "spocket.claim.days"
+market = "global"
+claim = "Spocket: days to report damage or a wrong item"
+value = 15
+unit = "days"
+source_url = "https://help.spocket.co/en/articles/4193234-how-do-returns-exchanges-and-refunds-for-orders-work-on-spocket"
+source_type = "official"
+quote = "you must report the issue within 15 days of receipt."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spocket.returns.supplier_policy"
+market = "global"
+claim = "Spocket: each supplier sets its own return rule"
+value = "per supplier"
+unit = "text"
+source_url = "https://help.spocket.co/en/articles/4193234-how-do-returns-exchanges-and-refunds-for-orders-work-on-spocket"
+source_type = "official"
+quote = "Each supplier on Spocket has their own unique return policy."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spocket.returns.options"
+market = "global"
+claim = "Spocket suppliers may refuse all returns"
+value = "none, 15 or 30 days"
+unit = "text"
+source_url = "https://www.spocket.co/supplier-faqs"
+source_type = "official"
+quote = "you can either have no returns allowed, a 15 day return period, or a 30-day return period"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "spocket.payment.fee"
+market = "global"
+claim = "Spocket fee on each supplier payment, according to Doba, a competitor"
+value = "2.9 percent + 0.30 USD"
+unit = "text"
+source_url = "https://www.doba.com/blog/find-products-and-suppliers/finding-suppliers/best-dropshipping-platforms-by-total-cost-39923"
+source_type = "secondary"
+quote = "2.9% plus 30 cents on every supplier payment."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Not confirmed at Spocket"
+
+[[fact]]
+id = "doba.standard.monthly.list"
+market = "US"
+claim = "Doba Standard, monthly billing: cheapest plan with the API, 1,000 listings"
+value = 149.99
+unit = "USD/month"
+source_url = "https://apps.shopify.com/doba-1"
+source_type = "official"
+quote = "$149.99 / month"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "API starts at Standard, F:doba.api.plan"
+
+[[fact]]
+id = "doba.basic.monthly.list"
+market = "US"
+claim = "Doba Basic, monthly billing, 250 listings"
+value = 59.99
+unit = "USD/month"
+source_url = "https://apps.shopify.com/doba-1"
+source_type = "official"
+quote = "$59.99 / month"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+
+[[fact]]
+id = "doba.restocking.max"
+market = "US"
+claim = "Doba: restocking fee a supplier may charge on change-of-mind returns, up to"
+value = 35
+unit = "percent"
+source_url = "https://www.doba.com/blog/find-products-and-suppliers/finding-suppliers/best-dropshipping-platforms-by-total-cost-39923"
+source_type = "official"
+quote = "suppliers can charge a restocking fee of up to 35% on change-of-mind returns"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "doba.card.fee"
+market = "US"
+claim = "Doba: paying by card adds an unpublished fee; prepay does not"
+value = "undisclosed"
+unit = "text"
+source_url = "https://www.doba.com/blog/find-products-and-suppliers/finding-suppliers/best-dropshipping-platforms-by-total-cost-39923"
+source_type = "official"
+quote = "Doba's card transaction fee isn't published as a rate"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "doba.us_stock"
+market = "US"
+claim = "Doba: share of catalogue in US warehouses"
+value = 90
+unit = "percent"
+source_url = "https://www.doba.com/blog/find-products-and-suppliers/finding-suppliers/best-dropshipping-platforms-by-total-cost-39923"
+source_type = "vendor"
+quote = "Around 90% of Doba's catalog ships from U.S.-based warehouses."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "doba.app.rating"
+market = "US"
+claim = "Doba Shopify app rating"
+value = 4.4
+unit = "stars"
+source_url = "https://apps.shopify.com/doba-1"
+source_type = "official"
+quote = "Overall rating 4.4"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "46 reviews"
+
+[[fact]]
+id = "costway.dropship.returns.days"
+market = "US"
+claim = "Costway: customer return window on dropship orders"
+value = 90
+unit = "days"
+source_url = "https://www.costway.com/dropship-terms-conditions"
+source_type = "official"
+quote = "A customer can review any item for 90 days starting from the moment the items are delivered."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "costway.dropship.fee"
+market = "US"
+claim = "Costway: no extra fee on dropship orders"
+value = "none"
+unit = "text"
+source_url = "https://www.costway.com/dropship-terms-conditions"
+source_type = "official"
+quote = "there will be no additional fees involved"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "costway.dropship.feed"
+market = "US"
+claim = "Costway: daily product file, no API named"
+value = "daily file"
+unit = "text"
+source_url = "https://www.costway.com/dropship-terms-conditions"
+source_type = "official"
+quote = "The product link will update automatically every day."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A TXT file; orders go in through the account"
+
+[[fact]]
+id = "costway.dropship.price_free"
+market = "US"
+claim = "Costway: reseller sets own prices"
+value = "free"
+unit = "text"
+source_url = "https://www.costway.com/dropship-terms-conditions"
+source_type = "official"
+quote = "The drop shipper is allowed to set their own prices on items."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "worldwidebrands.price.official"
+market = "US"
+claim = "Worldwide Brands lifetime price on its own order page"
+value = 197
+unit = "USD once"
+source_url = "https://www.worldwidebrands.com/order-now/"
+source_type = "official"
+quote = "$197 USD"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Struck-through price 299. '(No Monthly or Annual Fees)'"
+
+[[fact]]
+id = "worldwidebrands.tax_id"
+market = "US"
+claim = "Worldwide Brands: its wholesalers want a registered business with a tax ID"
+value = "required"
+unit = "text"
+source_url = "https://worldwidebrands.com/wholesale-faqs/"
+source_type = "official"
+quote = "you need to be a legitimate business as well. This involves registering your business name and obtaining a tax ID."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "worldwidebrands.bulk.min"
+market = "US"
+claim = "Worldwide Brands: light bulk orders its wholesalers accept, up to"
+value = 500
+unit = "USD/order"
+source_url = "https://worldwidebrands.com/wholesale-faqs/"
+source_type = "official"
+quote = "$500 or less for light bulk wholesale purchases."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "worldwidebrands.international"
+market = "global"
+claim = "Worldwide Brands: share of listed wholesalers that work with retailers abroad"
+value = "60-70"
+unit = "percent"
+source_url = "https://worldwidebrands.com/wholesale-faqs/"
+source_type = "vendor"
+quote = "60%-70% of the listed wholesale suppliers will work with you and ship products worldwide."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "inventorysource.basic.monthly"
+market = "US"
+claim = "Inventory Source: price per feature per month"
+value = 99
+unit = "USD/month"
+source_url = "https://www.capterra.com/p/157867/Inventory-Source/"
+source_type = "secondary"
+quote = "$99.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Listed 'Per Feature,Per Month'"
+
+[[fact]]
+id = "inventorysource.shopify.delisted"
+market = "global"
+claim = "Inventory Source app is not in the Shopify App Store"
+value = "not available"
+unit = "text"
+source_url = "https://apps.shopify.com/inventory-source?locale=pl"
+source_type = "official"
+quote = "Ta aplikacja nie jest obecnie dostępna w Shopify App Store."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "shadusa.map"
+market = "US"
+claim = "Shad: advertised price may not go below MSRP"
+value = "MAP = MSRP"
+unit = "text"
+source_url = "https://dealers.shadusa.com/pages/shad-usa-wholesale-programs"
+source_type = "official"
+quote = "MAP = MSRP policy to maintain price integrity across the market"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bstock.premium"
+market = "US"
+claim = "B-Stock: standard buyer's premium on the winning bid"
+value = 10
+unit = "percent"
+source_url = "https://bstock.com/demo/faq/"
+source_type = "official"
+quote = "Our standard buyer's premium is 10% of the final bid price."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "FAQ of the demo store; each seller's store can differ"
+
+[[fact]]
+id = "bstock.returns"
+market = "US"
+claim = "B-Stock: no returns"
+value = "none"
+unit = "text"
+source_url = "https://bstock.com/demo/faq/"
+source_type = "official"
+quote = "Do not expect to be able to return any merchandise that you receive."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bstock.payment.days"
+market = "US"
+claim = "B-Stock: wire transfer due after auction close"
+value = 2
+unit = "business days"
+source_url = "https://bstock.com/demo/faq/"
+source_type = "official"
+quote = "All payments are due within 2 business days of the close of the auction and must be made by wire transfer."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bstock.us.certificate"
+market = "US"
+claim = "B-Stock: US buyers need a reseller certificate"
+value = "required"
+unit = "text"
+source_url = "https://bstock.com/demo/faq/"
+source_type = "official"
+quote = "A reseller's certificate is required for approval of any buyer located in the United States."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bstock.intl.docs"
+market = "global"
+claim = "B-Stock: buyers abroad need a business licence and a VAT number, or a government paper"
+value = "required"
+unit = "text"
+source_url = "https://bstock.com/blog/buying-basics-international-buyer-registration/"
+source_type = "official"
+quote = "You must be able to provide a business license and VAT number."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bstock.intl.shipping"
+market = "global"
+claim = "B-Stock: buyers abroad arrange their own shipping from a US address"
+value = "buyer arranges"
+unit = "text"
+source_url = "https://bstock.com/blog/buying-basics-international-buyer-registration/"
+source_type = "official"
+quote = "International buyers are responsible for arranging their own shipping."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bstock.intl.excluded"
+market = "global"
+claim = "B-Stock: countries that cannot register; Egypt is not on the list"
+value = "CU, IR, KP, SD, YE, NG, VE, SY"
+unit = "text"
+source_url = "https://bstock.com/blog/buying-basics-international-buyer-registration/"
+source_type = "official"
+quote = "Buyers from Cuba, Iran, North Korea, Sudan, Yemen, Nigeria, Venezuela, or Syria are not eligible."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "viatrading.minimum"
+market = "US"
+claim = "Via Trading: no membership fee and no minimum order"
+value = "none"
+unit = "text"
+source_url = "https://www.viatrading.com/how-it-works/?Language=EN"
+source_type = "official"
+quote = "There is no membership fee and no minimum dollar order."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "viatrading.who"
+market = "US"
+claim = "Via Trading sells to companies and individual resellers"
+value = "open"
+unit = "text"
+source_url = "https://www.viatrading.com/how-it-works/?Language=EN"
+source_type = "official"
+quote = "Businesses and individual resellers can buy from Via Trading."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "viatrading.final"
+market = "US"
+claim = "Via Trading: as-is, no returns"
+value = "all sales final"
+unit = "text"
+source_url = "https://www.viatrading.com/how-it-works/?Language=EN"
+source_type = "official"
+quote = "Unless a listing specifically states otherwise, merchandise is sold as-is and all sales are final."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "viatrading.international"
+market = "global"
+claim = "Via Trading ships abroad"
+value = "worldwide"
+unit = "text"
+source_url = "https://www.viatrading.com/how-it-works/?Language=EN"
+source_type = "official"
+quote = "We ship throughout the United States and internationally."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printful.tshirt.gildan5000.base"
+market = "global"
+claim = "Printful Gildan 5000 T-shirt with one print, free plan"
+value = 9.44
+unit = "USD/item"
+source_url = "https://www.gelato.com/gelato-vs-printful"
+source_type = "secondary"
+quote = "$9.44 with one print included, as displayed on 11 December 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-11"
+notes = "Read by Gelato, a competitor. Shipping extra"
+
+[[fact]]
+id = "printful.hoodie.gildan18500.base"
+market = "global"
+claim = "Printful Gildan 18500 hoodie with one print, free plan"
+value = 22.63
+unit = "USD/item"
+source_url = "https://www.gelato.com/gelato-vs-printful"
+source_type = "secondary"
+quote = "$22.63 with one print included, as displayed on 11 December 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-11"
+notes = "Read by Gelato, a competitor. Shipping extra"
+
+[[fact]]
+id = "printful.mug.11oz.base"
+market = "global"
+claim = "Printful white mug 11 oz"
+value = 6.07
+unit = "USD/item"
+source_url = "https://www.gelato.com/gelato-vs-printful"
+source_type = "secondary"
+quote = "$6.07, as displayed on 11 December 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-11"
+notes = "Read by Gelato, a competitor. Shipping extra"
+
+[[fact]]
+id = "printful.poster.8x10.base"
+market = "global"
+claim = "Printful matte poster 8x10 in"
+value = 5.5
+unit = "USD/item"
+source_url = "https://www.gelato.com/gelato-vs-printful"
+source_type = "secondary"
+quote = "$5.50, as displayed on 11 December 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-11"
+notes = "Read by Gelato, a competitor. Shipping extra"
+
+[[fact]]
+id = "gelato.countries.production"
+market = "global"
+claim = "Gelato print partners"
+value = 32
+unit = "countries"
+source_url = "https://www.gelato.com/gelato-vs-printful"
+source_type = "vendor"
+quote = "250+ print partners in 32 countries"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "gelato.returns.change_of_mind"
+market = "global"
+claim = "Gelato takes no returns"
+value = "not accepted"
+unit = "text"
+source_url = "https://support.gelato.com/en/articles/8996072-what-is-your-return-policy-and-quality-guarantee"
+source_type = "official"
+quote = "We currently do not support returns or provide a return address"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gelato.claim.days"
+market = "global"
+claim = "Gelato: days to claim a quality fault"
+value = 30
+unit = "days"
+source_url = "https://support.gelato.com/en/articles/8996072-what-is-your-return-policy-and-quality-guarantee"
+source_type = "official"
+quote = "within 30 days of receiving the item"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printify.tshirt.gildan64000.base"
+market = "global"
+claim = "Printify Gildan 64000 T-shirt, cheapest print shop, free plan"
+value = 7.95
+unit = "USD/item"
+source_url = "https://printify.com/make-your-own-shirt/"
+source_type = "official"
+quote = "Printify price $7.95"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Printify Choice lists the same shirt from 10.10 USD"
+
+[[fact]]
+id = "printify.tshirt.gildan64000.premium"
+market = "global"
+claim = "Printify Gildan 64000 T-shirt with Premium"
+value = 5.92
+unit = "USD/item"
+source_url = "https://printify.com/make-your-own-shirt/"
+source_type = "official"
+quote = "Printify Premium price $5.92"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "Saves 2.03 USD a shirt, so the 39 USD Premium plan pays from 20 shirts a month"
+
+[[fact]]
+id = "prodigi.fee"
+market = "global"
+claim = "Prodigi: no set-up or monthly fee"
+value = "free"
+unit = "text"
+source_url = "https://www.prodigi.com/faq/about-prodigi/"
+source_type = "official"
+quote = "completely free, with no set-up charges or mandatory monthly subscriptions."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prodigi.poster.budget.base"
+market = "global"
+claim = "Prodigi budget art print, smallest size, before tax and shipping"
+value = 2.35
+unit = "GBP/item"
+source_url = "https://www.prodigi.com/products/prints-and-posters/art-prints/budget-art-paper/"
+source_type = "official"
+quote = "From £2.35"
+accessed = 2026-12-30
+confidence = "high"
+notes = "6x4 in up to 48x48 in; Pro members save 15%"
+
+[[fact]]
+id = "prodigi.production.hours"
+market = "global"
+claim = "Prodigi budget art print production time"
+value = 72
+unit = "hours"
+source_url = "https://www.prodigi.com/products/prints-and-posters/art-prints/budget-art-paper/"
+source_type = "official"
+quote = "Production time 72 hours"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prodigi.facilities"
+market = "global"
+claim = "Prodigi own print sites"
+value = "US, UK, EU"
+unit = "text"
+source_url = "https://www.prodigi.com/faq/about-prodigi/"
+source_type = "official"
+quote = "Our in-house facilities are located in the US, UK and EU."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prodigi.cancel"
+market = "global"
+claim = "Prodigi: full refund only before production starts"
+value = "before production"
+unit = "text"
+source_url = "https://www.prodigi.com/faq/returns-and-cancellations/"
+source_type = "official"
+quote = "you can cancel and receive a full refund for orders before they are in production."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Change-of-mind returns are at the merchant's cost"
+
+[[fact]]
+id = "spreadconnect.fee"
+market = "global"
+claim = "Spreadconnect (formerly SPOD): no subscription"
+value = "free"
+unit = "text"
+source_url = "https://apps.shopify.com/spreadconnect"
+source_type = "official"
+quote = "Only pay when orders are fulfilled."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spreadconnect.production.hours"
+market = "global"
+claim = "Spreadconnect production time"
+value = 48
+unit = "hours"
+source_url = "https://apps.shopify.com/spreadconnect"
+source_type = "official"
+quote = "Orders are printed within just 48 hours."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Its FAQ says 95% of orders ship within 48 hours"
+
+[[fact]]
+id = "spreadconnect.app.rating"
+market = "global"
+claim = "Spreadconnect Shopify app rating"
+value = 3.9
+unit = "stars"
+source_url = "https://apps.shopify.com/spreadconnect"
+source_type = "official"
+quote = "3.9"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "143 reviews"
+
+[[fact]]
+id = "spreadconnect.second_print"
+market = "global"
+claim = "Spreadconnect: each extra print area"
+value = 5
+unit = "USD or EUR/area"
+source_url = "https://faq.spreadconnect.app/hc/en-us/articles/360020691160-How-is-your-order-price-calculated"
+source_type = "official"
+quote = "Additional print areas cost $5 / 5€ per area."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spreadconnect.shipping.by_value"
+market = "global"
+claim = "Spreadconnect shipping depends on order value only"
+value = "by order value"
+unit = "text"
+source_url = "https://faq.spreadconnect.app/hc/en-us/articles/360020928239-What-are-Spreadconnect-s-shipping-times-prices-from-the-US"
+source_type = "official"
+quote = "Our shipping prices are based solely on your order value, with no hidden fees."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spreadconnect.claim.days"
+market = "global"
+claim = "Spreadconnect: days to claim a misprint or damage"
+value = 30
+unit = "days"
+source_url = "https://faq.spreadconnect.app/hc/en-us/articles/360020606639-Spreadconnect-s-policy-on-returns"
+source_type = "official"
+quote = "within 30 days of delivery."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No refund for buyer dissatisfaction or late delivery"
+
+[[fact]]
+id = "merchize.fee"
+market = "global"
+claim = "Merchize: no subscription"
+value = "free"
+unit = "text"
+source_url = "https://merchize.com/merchize-shopify-app/"
+source_type = "official"
+quote = "No subscription. No hidden fees."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "merchize.aop_tee.us_delivered"
+market = "US"
+claim = "Merchize all-over-print T-shirt, item plus US shipping"
+value = 11.75
+unit = "USD/order"
+source_url = "https://merchize.com/merchize-shopify-app/"
+source_type = "vendor"
+quote = "$11.75"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Merchize's own comparison; it puts three rivals at 21.56 to 26.88"
+
+[[fact]]
+id = "merchize.sites"
+market = "global"
+claim = "Merchize prints in the US and Vietnam"
+value = "US, VN"
+unit = "text"
+source_url = "https://merchize.com/merchize-shopify-app/"
+source_type = "official"
+quote = "in-house manufacturing in both the United States and Vietnam."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Texas 1-3 days for DTG/DTF; Vietnam 1-5 days for all-over print and home decor"
+
+[[fact]]
+id = "merchize.claim.days"
+market = "global"
+claim = "Merchize: days to claim a fault"
+value = 30
+unit = "days"
+source_url = "https://merchize.com/return-and-refund-policy/"
+source_type = "official"
+quote = "within 30 days after the product is received."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "merchize.returns.user_error"
+market = "global"
+claim = "Merchize takes no returns for buyer mistakes"
+value = "not accepted"
+unit = "text"
+source_url = "https://merchize.com/return-and-refund-policy/"
+source_type = "official"
+quote = "We typically do not accept returns due to user error"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "contrado.wholesale.discount.small"
+market = "global"
+claim = "Contrado wholesale discount for 1-10 products in an order, up to"
+value = 20
+unit = "percent"
+source_url = "https://au.contrado.com/faq/148"
+source_type = "official"
+quote = "1 - 10 products: up to 20% discount"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Australian site. Goods share 0.80 of Contrado's own price; you set your own design price"
+
+[[fact]]
+id = "contrado.wholesale.discount.50"
+market = "global"
+claim = "Contrado wholesale discount for 50+ products, up to"
+value = 40
+unit = "percent"
+source_url = "https://au.contrado.com/faq/148"
+source_type = "official"
+quote = "50+ products: up to 40% discount"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "contrado.production.days"
+market = "global"
+claim = "Contrado production and delivery time"
+value = "1-3 + 1-4"
+unit = "days"
+source_url = "https://apps.shopify.com/contrado-print-on-demand"
+source_type = "vendor"
+quote = "Made on demand in 1-3 days. Delivered in 1-4 days"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "contrado.app.rating"
+market = "global"
+claim = "Contrado Shopify app rating"
+value = 4.5
+unit = "stars"
+source_url = "https://apps.shopify.com/contrado-print-on-demand"
+source_type = "official"
+quote = "4.5"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "46 reviews"
+
+[[fact]]
+id = "lulu.paperback.6x9.sample"
+market = "global"
+claim = "Lulu: print cost of the sample 6x9 paperback, one copy"
+value = 4.11
+unit = "USD/item"
+source_url = "https://blog.lulu.com/print-on-demand-costs-for-authors/"
+source_type = "official"
+quote = "$4.11"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page's rough sample book; KDP prints it for 2.30"
+
+[[fact]]
+id = "lulu.direct.fulfillment"
+market = "global"
+claim = "Lulu Direct fulfilment fee"
+value = 1.75
+unit = "USD/order"
+source_url = "https://blog.lulu.com/print-on-demand-costs-for-authors/"
+source_type = "official"
+quote = "$1.75"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "lulu.direct.shipping.cheapest"
+market = "US"
+claim = "Lulu Direct cheapest shipping"
+value = 5.69
+unit = "USD/order"
+source_url = "https://blog.lulu.com/print-on-demand-costs-for-authors/"
+source_type = "official"
+quote = "$5.69(estimated delivery 13-18 days)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gooten.app.rating"
+market = "global"
+claim = "Gooten Shopify app rating"
+value = 3.2
+unit = "stars"
+source_url = "https://apps.shopify.com/gooten"
+source_type = "official"
+quote = "3.2"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12"
+notes = "150 reviews; newest one-star review is from November 2026"
+
+[[gap]]
+question = "Real BigBuy wholesale and retail price pair, shipping price table, and which papers a reseller must show"
+tried = "Terms, solutions page and one review read; prices need a free login. After sign-up, export the catalogue and compare 20 items with shop prices"
+
+[[gap]]
+question = "Griffati price plan, contract, delivery days and margin"
+tried = "griffati.com refused the plan and contract pages; only the Shopify app page was read"
+
+[[gap]]
+question = "BrandsGateway shipping: exact wording of the starting price per warehouse order"
+tried = "Terms Art. 5 read; the figure 21 EUR or 23 USD came back as a summary, not a quote"
+
+[[gap]]
+question = "Matterhorn discount, minimum order and papers"
+tried = "Shopify app page and help centre have none of them"
+
+[[gap]]
+question = "AW Dropship and Avasam trade price against shop price"
+tried = "Hidden until sign-up; every AW product shows both prices after login"
+
+[[gap]]
+question = "Syncee and Spocket: real margin after shipping on named products"
+tried = "Only ranges published"
+
+[[gap]]
+question = "Doba price against shop price for named items, and delivery days"
+tried = "Plans, app page and cost article read; no figure"
+
+[[gap]]
+question = "Gooten product and US shipping prices"
+tried = "Product page shows no price"
+
+[[gap]]
+question = "Prodigi and Spreadconnect shipping and T-shirt prices"
+tried = "Only in their calculators and dashboards"
+
+[[gap]]
+question = "Gelato T-shirt price without Gelato+ and shipping prices"
+tried = "Comparison page gives no Gelato price"
+
+[[gap]]
+question = "Wholesale Central: cost for buyers and rules"
+tried = "The join page came back empty"
+
+[[gap]]
+question = "Via Trading price as a share of retail, and B-Stock average recovery"
+tried = "How-it-works page does not say"
+
+[[gap]]
+question = "Faire buyer rules for resale on Amazon in the US and first order minimum"
+tried = "Retailer terms page came back as an empty shell"
+
+[[gap]]
+question = "Whether an Egyptian company with only an Egyptian tax number passes dropXL, BigBuy, Avasam or Ankorstore checks"
+tried = "No page names Egypt"

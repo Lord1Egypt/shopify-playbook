@@ -251,39 +251,39 @@ US,print_on_demand,"one look at 5 break-evens, keep at 70%",0.35,10,0.899,0.1983
 US,print_on_demand,"one look at 5 break-evens, keep at 70%",0.35,25,0.856,0.2683,-1894,-1766,1.159e+05,2.589e+04,3083,22.63
 US,print_on_demand,"one look at 5 break-evens, keep at 70%",0.6,10,0.899,0.1983,-1459,-928.9,8.791e+04,2.205e+04,2812,12.95
 US,print_on_demand,"one look at 5 break-evens, keep at 70%",0.6,25,0.843,0.31,-3101,-2325,1.371e+05,3.093e+04,3353,27.85
-GB,local_dropship,"daily check, kill under 5%",0.2,10,0.8713,0.326,-1120,-724.7,4.343e+04,5852,475.2,10.16
-GB,local_dropship,"daily check, kill under 5%",0.2,25,0.8557,0.3577,-1143,-1020,4.075e+04,5721,456.2,14.38
-GB,local_dropship,"daily check, kill under 5%",0.35,10,0.864,0.3483,-1513,-721.2,4.697e+04,6047,475.2,10.54
-GB,local_dropship,"daily check, kill under 5%",0.35,25,0.821,0.4343,-1899,-1644,4.828e+04,6253,494.4,20.14
-GB,local_dropship,"daily check, kill under 5%",0.6,10,0.8617,0.3533,-1505,-719.6,4.712e+04,6129,485.3,10.6
-GB,local_dropship,"daily check, kill under 5%",0.6,25,0.8103,0.445,-3053,-1626,4.645e+04,5876,482.5,23.04
-GB,local_dropship,"daily check, kill under 10%",0.2,10,0.8683,0.3197,-1132,-665,3.835e+04,5991,480.5,10.38
-GB,local_dropship,"daily check, kill under 10%",0.2,25,0.8533,0.354,-1143,-1023,4.276e+04,6157,485.8,15.67
-GB,local_dropship,"daily check, kill under 10%",0.35,10,0.8683,0.332,-1439,-653.3,3.914e+04,5838,471.5,10.75
-GB,local_dropship,"daily check, kill under 10%",0.35,25,0.82,0.414,-1919,-1485,4.819e+04,6477,492.3,21.16
-GB,local_dropship,"daily check, kill under 10%",0.6,10,0.8673,0.3343,-1437,-647.7,4.61e+04,6212,482.3,10.74
-GB,local_dropship,"daily check, kill under 10%",0.6,25,0.8143,0.442,-3045,-1467,5.008e+04,6223,496.8,23.66
-GB,local_dropship,"daily check, kill under 15%",0.2,10,0.876,0.2983,-1124,-639,4.113e+04,5812,468,10.42
-GB,local_dropship,"daily check, kill under 15%",0.2,25,0.8563,0.3433,-1138,-1024,4.419e+04,6283,490.7,16.12
-GB,local_dropship,"daily check, kill under 15%",0.35,10,0.8723,0.3147,-1417,-631.6,4.308e+04,5820,463.2,10.91
-GB,local_dropship,"daily check, kill under 15%",0.35,25,0.8273,0.4053,-1913,-1420,4.437e+04,6186,486.5,21.62
-GB,local_dropship,"daily check, kill under 15%",0.6,10,0.8693,0.315,-1413,-629.6,4.403e+04,5886,466,11.04
-GB,local_dropship,"daily check, kill under 15%",0.6,25,0.8237,0.4263,-3034,-1396,5.204e+04,6431,502.7,23.74
-GB,local_dropship,"one look at 3 break-evens, keep at 70%",0.2,10,0.878,0.2593,-1133,-772.4,4.187e+04,5814,486.6,10.23
-GB,local_dropship,"one look at 3 break-evens, keep at 70%",0.2,25,0.8633,0.281,-1174,-1031,4.187e+04,5833,481.8,13.55
-GB,local_dropship,"one look at 3 break-evens, keep at 70%",0.35,10,0.867,0.2653,-1524,-762.4,4.568e+04,6403,513.3,10.67
-GB,local_dropship,"one look at 3 break-evens, keep at 70%",0.35,25,0.8313,0.347,-1907,-1755,4.714e+04,6122,507.3,20.11
-GB,local_dropship,"one look at 3 break-evens, keep at 70%",0.6,10,0.8723,0.2673,-1523,-763.9,4.745e+04,6370,515.6,10.69
-GB,local_dropship,"one look at 3 break-evens, keep at 70%",0.6,25,0.8213,0.3893,-3110,-1870,4.767e+04,6154,522,23.34
-GB,local_dropship,"one look at 3 break-evens, keep at 100%",0.2,10,0.862,0.4713,-1130,-799.3,4.036e+04,5894,469.6,10.07
-GB,local_dropship,"one look at 3 break-evens, keep at 100%",0.2,25,0.85,0.4967,-1154,-1024,3.832e+04,5647,461.4,13.18
-GB,local_dropship,"one look at 3 break-evens, keep at 100%",0.35,10,0.858,0.4937,-1556,-790.7,4.438e+04,6276,497.3,10.73
-GB,local_dropship,"one look at 3 break-evens, keep at 100%",0.35,25,0.8163,0.5873,-1891,-1756,4.685e+04,6213,498.1,19.56
-GB,local_dropship,"one look at 3 break-evens, keep at 100%",0.6,10,0.8613,0.4943,-1554,-790,4.357e+04,6047,481.7,10.54
-GB,local_dropship,"one look at 3 break-evens, keep at 100%",0.6,25,0.8017,0.6263,-3087,-1862,4.694e+04,6101,500.3,23.02
-GB,local_dropship,"one look at 5 break-evens, keep at 70%",0.2,10,0.872,0.2083,-1163,-902.8,4.412e+04,6115,481.4,9.974
-GB,local_dropship,"one look at 5 break-evens, keep at 70%",0.2,25,0.8623,0.2253,-1182,-1024,4.37e+04,6083,479.8,12.24
-GB,local_dropship,"one look at 5 break-evens, keep at 70%",0.35,10,0.8723,0.227,-1656,-890.4,4.659e+04,6047,494.8,10.49
-GB,local_dropship,"one look at 5 break-evens, keep at 70%",0.35,25,0.8283,0.287,-1941,-1766,4.901e+04,6471,506.7,18.58
-GB,local_dropship,"one look at 5 break-evens, keep at 70%",0.6,10,0.865,0.2333,-1690,-888.3,4.411e+04,6260,511.1,10.74
-GB,local_dropship,"one look at 5 break-evens, keep at 70%",0.6,25,0.8193,0.3243,-3177,-2203,5.008e+04,6152,516.5,22.95
+GB,dealer_dropship,"daily check, kill under 5%",0.2,10,0.939,0.1593,-1101,-602.2,7930,1405,228.9,8.937
+GB,dealer_dropship,"daily check, kill under 5%",0.2,25,0.9317,0.1737,-1138,-1017,1.154e+04,1343,229.4,14.24
+GB,dealer_dropship,"daily check, kill under 5%",0.35,10,0.9377,0.1547,-1400,-600.7,7830,1468,235.6,9.322
+GB,dealer_dropship,"daily check, kill under 5%",0.35,25,0.92,0.2117,-1917,-1329,1.118e+04,1129,232.7,19.19
+GB,dealer_dropship,"daily check, kill under 5%",0.6,10,0.935,0.1557,-1399,-600.1,9125,1675,254.8,9.31
+GB,dealer_dropship,"daily check, kill under 5%",0.6,25,0.9163,0.2327,-3029,-1321,1.218e+04,1051,247.2,21.23
+GB,dealer_dropship,"daily check, kill under 10%",0.2,10,0.945,0.143,-1104,-587.2,4171,1205,214.9,9.061
+GB,dealer_dropship,"daily check, kill under 10%",0.2,25,0.9337,0.1733,-1128,-1017,8612,1282,234.5,14.73
+GB,dealer_dropship,"daily check, kill under 10%",0.35,10,0.9417,0.1447,-1390,-586.1,6675,1504,243.6,9.223
+GB,dealer_dropship,"daily check, kill under 10%",0.35,25,0.921,0.2083,-1922,-1259,1.211e+04,1442,262.9,19.49
+GB,dealer_dropship,"daily check, kill under 10%",0.6,10,0.942,0.1477,-1389,-586.1,6284,1495,241,9.244
+GB,dealer_dropship,"daily check, kill under 10%",0.6,25,0.9167,0.2203,-3033,-1250,1.357e+04,1434,270.6,21.55
+GB,dealer_dropship,"daily check, kill under 15%",0.2,10,0.946,0.1293,-1122,-580.7,4643,1388,230.6,9.055
+GB,dealer_dropship,"daily check, kill under 15%",0.2,25,0.938,0.1727,-1134,-1018,8832,1346,235.3,14.84
+GB,dealer_dropship,"daily check, kill under 15%",0.35,10,0.944,0.1437,-1389,-579.8,4407,1573,246.4,9.355
+GB,dealer_dropship,"daily check, kill under 15%",0.35,25,0.9247,0.1943,-1921,-1251,1.021e+04,1272,253.7,19.73
+GB,dealer_dropship,"daily check, kill under 15%",0.6,10,0.94,0.1423,-1389,-579.2,7489,1538,236.2,9.437
+GB,dealer_dropship,"daily check, kill under 15%",0.6,25,0.9173,0.2113,-3055,-1246,1.224e+04,1216,254.2,21.68
+GB,dealer_dropship,"one look at 3 break-evens, keep at 70%",0.2,10,0.9467,0.1313,-1176,-693.6,3226,1371,256.1,8.792
+GB,dealer_dropship,"one look at 3 break-evens, keep at 70%",0.2,25,0.9427,0.1447,-1182,-1030,5753,1140,245.1,12.74
+GB,dealer_dropship,"one look at 3 break-evens, keep at 70%",0.35,10,0.9423,0.1393,-1471,-686.4,5578,1555,260.7,9.134
+GB,dealer_dropship,"one look at 3 break-evens, keep at 70%",0.35,25,0.923,0.1923,-1947,-1636,8526,1053,254.5,18.43
+GB,dealer_dropship,"one look at 3 break-evens, keep at 70%",0.6,10,0.9387,0.1437,-1471,-687.2,6062,1446,250.9,9.244
+GB,dealer_dropship,"one look at 3 break-evens, keep at 70%",0.6,25,0.9123,0.209,-3116,-1626,1.226e+04,1134,284.7,21.26
+GB,dealer_dropship,"one look at 3 break-evens, keep at 100%",0.2,10,0.943,0.2867,-1168,-697.9,4795,1196,214.2,8.761
+GB,dealer_dropship,"one look at 3 break-evens, keep at 100%",0.2,25,0.937,0.314,-1176,-1028,7436,1032,214.1,12.54
+GB,dealer_dropship,"one look at 3 break-evens, keep at 100%",0.35,10,0.938,0.2983,-1471,-697,6371,1464,248.9,9.154
+GB,dealer_dropship,"one look at 3 break-evens, keep at 100%",0.35,25,0.9207,0.3727,-1945,-1640,9689,1014,246.8,18.17
+GB,dealer_dropship,"one look at 3 break-evens, keep at 100%",0.6,10,0.9363,0.2937,-1472,-694.5,6869,1463,238.4,9.167
+GB,dealer_dropship,"one look at 3 break-evens, keep at 100%",0.6,25,0.915,0.401,-3107,-1636,1.104e+04,902.7,261.8,21.01
+GB,dealer_dropship,"one look at 5 break-evens, keep at 70%",0.2,10,0.9447,0.105,-1174,-770.1,5515,1396,243.5,8.679
+GB,dealer_dropship,"one look at 5 break-evens, keep at 70%",0.2,25,0.9347,0.1213,-1182,-1029,9491,1365,242.4,11.52
+GB,dealer_dropship,"one look at 5 break-evens, keep at 70%",0.35,10,0.9387,0.1127,-1555,-769.1,7635,1641,269.9,9.176
+GB,dealer_dropship,"one look at 5 break-evens, keep at 70%",0.35,25,0.921,0.159,-1889,-1757,9761,1053,254,17.4
+GB,dealer_dropship,"one look at 5 break-evens, keep at 70%",0.6,10,0.939,0.1163,-1554,-767.4,7435,1660,264.1,9.145
+GB,dealer_dropship,"one look at 5 break-evens, keep at 70%",0.6,25,0.9213,0.173,-3112,-1942,1.103e+04,793.2,269.1,20.97

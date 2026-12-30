@@ -1403,6 +1403,33 @@ cancel_after_days = "Days"
 claim_days = "Days after arrival"
 
 # Selling owned goods to traders and shops
+[placeholder.cash_and_dealer]
+case_number = "ticket number the gateway gave"
+contact_name = "person you deal with, by the name they use"
+credit_days = "days of credit you ask for"
+delivered_share = "share of open orders that show delivery, with %"
+due_date = "date the money was due"
+first_arrival_date = "latest day the first lot may arrive, before stock runs out"
+first_lot_qty = "units in the first lot"
+first_order_date = "date of your first paid order with them"
+first_payment = "amount paid today, with currency"
+hold_start_date = "first day without a payout"
+invoice_period = "period the invoices cover, such as 60 days"
+merchant_id = "your account number at the gateway"
+new_payment_date = "date you can keep even if held money never comes"
+order_qty = "units in the whole order"
+parcel_count = "number of delivered parcels not yet paid out"
+second_payment = "amount of the second payment, with currency"
+second_payment_date = "date of the second payment, after expected cash"
+sent_date = "date of the message you refer to"
+brand_name = "brand you apply to"
+niche = "what the shop is about, two or three words"
+retail_price = "shop price including tax, with currency"
+sales_country = "country you sell in"
+support_language = "language of customer support"
+volume_goal = "orders you commit to"
+volume_period = "time for that number of orders"
+
 [placeholder.wholesale]
 seller_name = "Owner or business that sells, as on its invoice"
 buyer_name = "Trader, shop or company as they introduced themselves; no guessed title"
@@ -1547,3 +1574,53 @@ next_review_date = "Date"
 error_plain = "What failed, in plain words"
 side_effects = "What was spent or changed; 'nothing' only if checked"
 next_step = "One step"
+
+[[template]]
+id = "cash.en"
+file = "cash/en.md"
+language = "en"
+market = ["global"]
+use = "Money tight or held: split a supplier payment, ask for terms, answer a gateway hold, chase courier cash"
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+facts = ["shopify.payments.terms.info_hold"]
+check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
+
+[[template]]
+id = "cash.ar-sa"
+file = "cash/ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE", "KW", "QA", "BH", "OM"]
+use = "Same messages in Gulf Arabic"
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+facts = ["shopify.payments.terms.info_hold"]
+check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
+
+[[template]]
+id = "cash.ar-eg"
+file = "cash/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Same messages in Egyptian Arabic"
+placeholders = ["amount_due", "case_number", "contact_name", "credit_days", "delivered_share", "due_date", "first_arrival_date", "first_lot_qty", "first_order_date", "first_payment", "hold_start_date", "invoice_period", "merchant_id", "new_payment_date", "order_qty", "parcel_count", "product_name", "quoted_price", "second_payment", "second_payment_date", "sent_date"]
+facts = ["shopify.payments.terms.info_hold"]
+check_before_use = ["`cash state/cash.toml` run today; only dates and amounts it can pay", "One complete reply to the gateway, not five"]
+
+[[template]]
+id = "supplier.dealer_application.en"
+file = "supplier/dealer_application.en.md"
+language = "en"
+market = ["global"]
+use = "Apply to a brand as an approved dealer with dropshipping, ask for a better level"
+placeholders = ["brand_name", "decision_date", "legal_name", "niche", "quoted_price", "retail_price", "sales_country", "sample_qty", "sent_date", "store_url", "support_language", "target_price", "volume_goal", "volume_period"]
+facts = ["dropxl.discount.typical", "westpaw.dropship.closed", "whitelotus.dropship.margin"]
+check_before_use = ["Registration and tax number attached", "`unit <market> dealer_dropship --set model.goods_share=..` run with the offered price"]
+
+[[template]]
+id = "supplier.dealer_application.de"
+file = "supplier/dealer_application.de.md"
+language = "de"
+market = ["DE", "AT"]
+use = "Dealer application in German"
+placeholders = ["brand_name", "decision_date", "legal_name", "niche", "quoted_price", "retail_price", "sales_country", "sample_qty", "sent_date", "store_url", "support_language", "target_price", "volume_goal", "volume_period"]
+facts = ["dropxl.discount.typical", "hatoch.requirements", "whitelotus.dropship.margin"]
+check_before_use = ["Registration and VAT id attached", "`unit DE dealer_dropship --set model.goods_share=..` run with the offered price"]

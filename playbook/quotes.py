@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import tomllib
 
 from . import ROOT, search
@@ -20,7 +21,8 @@ def render(q: dict) -> str:
     return q["text"].format(*vals)
 
 
-def check() -> list[str]:
+def check(fix: bool = False) -> list[str]:
+    """fix: put the new numbers into the prose. Read the sentences afterwards: a number can move far enough to make the claim wrong."""
     errs = []
     for q in tomllib.loads((ROOT / "data" / "quotes.toml").read_text(encoding="utf-8"))["quote"]:
         try:
@@ -28,6 +30,14 @@ def check() -> list[str]:
         except (ValueError, KeyError) as exc:
             errs.append(f"quotes.toml: {q['text']!r}: {exc}")
             continue
-        if want not in (ROOT / q["file"]).read_text(encoding="utf-8"):
+        path = ROOT / q["file"]
+        text = path.read_text(encoding="utf-8")
+        if want in text:
+            continue
+        old = re.compile(r"-?[\d,]+(?:\.\d+)?".join(re.escape(x) for x in q["text"].split("{}")))
+        if fix and len(old.findall(text)) == 1:
+            path.write_text(old.sub(lambda _: want, text), encoding="utf-8")
+            print(f"{q['file']}: now reads: {want}")
+        else:
             errs.append(f"{q['file']}: results changed, the text should now read: {want}")
     return errs

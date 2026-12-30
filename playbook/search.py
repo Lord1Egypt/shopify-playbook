@@ -87,3 +87,28 @@ def line(r: dict) -> str:
 def results(name: str, **where) -> list[dict]:
     with open(ROOT / "results" / f"{name}.csv", encoding="utf-8") as fh:
         return [r for r in csv.DictReader(fh) if all(str(r[k]) == str(v) for k, v in where.items() if v is not None)]
+
+
+EU = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split())
+
+
+def _reaches(codes: list[str], market: str) -> bool:
+    return market in codes or "worldwide" in codes or ("EU" in codes and market in EU)
+
+
+def suppliers(into: str | None = None, ships_from: str | None = None, kind: str | None = None, max_share: float | None = None) -> list[dict]:
+    """Cards that fit, cheapest known goods share first, unknown prices last, those above max_share left out."""
+    out = []
+    for r in rows():
+        if r["kind"] != "supplier" or (kind and r["subkind"] != kind):
+            continue
+        # A card that names no country says so in its own text: keep it, the reader has to ask.
+        if into and r["sells_into"] and not _reaches(r["sells_into"], into.upper()):
+            continue
+        if ships_from and not _reaches(r["ships_from"], ships_from.upper()):
+            continue
+        share = r.get("goods_share")
+        if max_share is not None and share and share[0] > max_share:
+            continue
+        out.append(r)
+    return sorted(out, key=lambda r: (r.get("goods_share") is None, (r.get("goods_share") or [0])[0], r["id"]))

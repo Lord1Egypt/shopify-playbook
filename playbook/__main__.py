@@ -49,11 +49,21 @@ def c_init(a):
 def c_check(a):
     from . import facts, params, quotes, records
     reg = facts.load()
-    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check()
+    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg) + quotes.check(a.fix_quotes)
     for e in errs:
         print(e)
     print(f"{len(reg.facts)} facts, {len(reg.gaps)} open gaps, {len(facts.stale(reg))} older than {facts.STALE_DAYS} days, {len(errs)} errors")
     return 1 if errs else 0
+
+
+def c_suppliers(a):
+    from . import search
+    found = search.suppliers(a.into, a.ships_from, a.kind, a.max_share)
+    for r in found:
+        share = "-".join(f"{x:.2f}" for x in dict.fromkeys(r["goods_share"])) if r.get("goods_share") else "ask"
+        print(f"{r['id']} [{r['subkind']}] from {','.join(r['ships_from']) or '?'} | goods share {share} | use when: {r['use_when']}")
+    print(f"{len(found)} cards. Whole card: `show <id>`. Goods share above 0.65 of the shop price before tax cannot carry ads; 'ask' = no price published.")
+    return 0 if found else 1
 
 
 def c_find(a):
@@ -397,7 +407,13 @@ def main(argv=None) -> int:
         return q
 
     add("init", c_init, "create state/ with intake, log and product files")
-    add("check", c_check, "lint facts, parameters, cards and citations")
+    q = add("suppliers", c_suppliers, "supplier cards that fit, cheapest known goods share first")
+    q.add_argument("--into", help="country the customer lives in, e.g. DE")
+    q.add_argument("--ships-from", help="country the parcel leaves from")
+    q.add_argument("--kind", choices=["agent", "china_marketplace", "pod", "domestic_catalogue", "brand_dealer", "wholesale_marketplace", "wholesaler_market", "cod_platform", "liquidation"])
+    q.add_argument("--max-share", type=float, help="leave out goods above this share of the shop price, e.g. 0.65")
+    q = add("check", c_check, "lint facts, parameters, cards and citations")
+    q.add_argument("--fix-quotes", action="store_true", help="after a study: put moved numbers into the prose, then read those sentences again")
     q = add("find", c_find, "search every record")
     q.add_argument("words", nargs="+")
     q.add_argument("--kind", help="fact, tactic, avoid, experience, failure, platform, country, route, template, fix, chain")

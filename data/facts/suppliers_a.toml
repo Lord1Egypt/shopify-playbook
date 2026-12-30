@@ -1,0 +1,1151 @@
+# Suppliers outside Europe and the US: China agents, India, Pakistan, Gulf, Egypt, Turkey. Read 2026-12-30.
+
+[[fact]]
+id = "zendrop.flex.free.limit"
+market = "global"
+claim = "Zendrop free plan cannot import products or fulfil orders"
+value = "browse only"
+unit = "text"
+source_url = "https://support.zendrop.com/en/articles/9981459-zendrop-plans-pricing-and-features"
+source_type = "official"
+quote = "You can browse the catalog, but you can't import products or process orders."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Real entry price is F:zendrop.beginner.monthly"
+
+[[fact]]
+id = "zendrop.flex.21-100.monthly"
+market = "global"
+claim = "Zendrop Flex with 21 to 100 linked products at the peak of the month"
+value = 49
+unit = "USD/month"
+source_url = "https://support.zendrop.com/en/articles/9981459-zendrop-plans-pricing-and-features"
+source_type = "official"
+quote = "Pro Plan – $49/month (peak usage of 21–100 linked products)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The bill follows peak linked products, not orders: unlink dead products"
+
+[[fact]]
+id = "zendrop.standard.legacy"
+market = "global"
+claim = "Zendrop Pro and Plus fixed plans are for users who joined before Flex"
+value = "older users only"
+unit = "text"
+source_url = "https://support.zendrop.com/en/articles/9981459-zendrop-plans-pricing-and-features"
+source_type = "official"
+quote = "available to users who joined before the switch to Flex Plan (Usage-Based Billing)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The public pricing page still shows Pro and Plus (F:zendrop.pro.monthly); a new account should budget the Flex price"
+
+[[fact]]
+id = "zendrop.flex.platforms"
+market = "global"
+claim = "Zendrop usage-based plan works with Shopify and Wix only"
+value = "Shopify, Wix"
+unit = "text"
+source_url = "https://support.zendrop.com/en/articles/9981459-zendrop-plans-pricing-and-features"
+source_type = "official"
+quote = "Usage-based billing is available through Shopify and Wix."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.refund.fault_only"
+market = "global"
+claim = "Zendrop refunds a product order only when Zendrop is at fault"
+value = "fault only"
+unit = "text"
+source_url = "https://support.zendrop.com/en/articles/10454772-refund-replacement-and-return-policy"
+source_type = "official"
+quote = "Zendrop refunds or replaces a product order only when we're at fault"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The seller pays every EU, UK or Turkish 14-day withdrawal out of margin"
+
+[[fact]]
+id = "zendrop.refund.change_of_mind"
+market = "global"
+claim = "Zendrop does not cover a customer who changed their mind"
+value = "not covered"
+unit = "text"
+source_url = "https://support.zendrop.com/en/articles/10454772-refund-replacement-and-return-policy"
+source_type = "official"
+quote = "This includes a customer who simply changed their mind, which this policy doesn't cover."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.refund.damage.days"
+market = "global"
+claim = "Days after delivery to report a damaged item to Zendrop"
+value = 30
+unit = "days"
+source_url = "https://support.zendrop.com/en/articles/10454772-refund-replacement-and-return-policy"
+source_type = "official"
+quote = "Report it within 30 days of delivery, with clear photos or a video of the product."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.refund.undelivered.days"
+market = "global"
+claim = "Undelivered Zendrop orders are refundable only within this many days of payment"
+value = 90
+unit = "days"
+source_url = "https://support.zendrop.com/en/articles/10454772-refund-replacement-and-return-policy"
+source_type = "official"
+quote = "Undelivered orders paid more than 90 days ago can't be refunded, whatever the reason."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.returns.physical"
+market = "global"
+claim = "Zendrop takes no physical returns except some US-supplier items"
+value = "not accepted"
+unit = "text"
+source_url = "https://support.zendrop.com/en/articles/10454772-refund-replacement-and-return-policy"
+source_type = "official"
+quote = "Apart from U.S.-supplier returns we ask for, Zendrop doesn't accept physical returns."
+accessed = 2026-12-30
+confidence = "high"
+notes = "For US-supplier returns the page adds: You pay the return shipping."
+
+[[fact]]
+id = "autods.warehouse.origin"
+market = "CN"
+claim = "The AutoDS own warehouse is in China"
+value = "China"
+unit = "text"
+source_url = "https://intercom.help/autods---new/en/articles/12699962-autods-marketplace-browse-and-import-winning-products"
+source_type = "official"
+quote = "AutoDS Warehouse: a fulfillment center located in China and managed directly by AutoDS."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Not a US or EU warehouse: China parcel duty rules apply"
+
+[[fact]]
+id = "autods.warehouse.returns"
+market = "global"
+claim = "Products from the AutoDS warehouse cannot be returned"
+value = "no returns"
+unit = "text"
+source_url = "https://intercom.help/autods---new/en/articles/12699962-autods-marketplace-browse-and-import-winning-products"
+source_type = "official"
+quote = "Products from AutoDS Warehouse cannot be returned."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Damaged items only: proof within seven business days of delivery, per the same page"
+
+[[fact]]
+id = "autods.marketplace.fee"
+market = "global"
+claim = "AutoDS supplier marketplace costs nothing beyond the subscription"
+value = "included"
+unit = "text"
+source_url = "https://intercom.help/autods---new/en/articles/12699962-autods-marketplace-browse-and-import-winning-products"
+source_type = "official"
+quote = "The AutoDS Marketplace feature is included in every subscription plan at no additional charge."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Order credits still apply: F:autods.credit.price.pack100"
+
+[[fact]]
+id = "autods.marketplace.manual_orders"
+market = "global"
+claim = "AutoDS marketplace orders only go through paid automation"
+value = "not possible manually"
+unit = "text"
+source_url = "https://intercom.help/autods---new/en/articles/12699962-autods-marketplace-browse-and-import-winning-products"
+source_type = "official"
+quote = "Orders from AutoDS Marketplace (AutoDS Suppliers and AutoDS Warehouse) cannot be processed manually."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hypersku.extra_store.fee"
+market = "global"
+claim = "HyperSKU fee for each extra store"
+value = 10
+unit = "USD/store"
+source_url = "https://www.hypersku.com/pricing/"
+source_type = "official"
+quote = "$10 per extra store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Page shows $0 monthly for both plans and no service fee; the margin sits inside product and shipping prices"
+
+[[fact]]
+id = "hypersku.refund.lost_damaged"
+market = "global"
+claim = "HyperSKU reships or refunds items lost or damaged in transit"
+value = "reship or refund"
+unit = "text"
+source_url = "https://dodropshipping.com/hypersku-review/"
+source_type = "secondary"
+quote = "guarantees to either reship a new product or refund your customer at no cost"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Review site; HyperSKU own policy page not read"
+
+[[fact]]
+id = "hypersku.batch.max"
+market = "global"
+claim = "Orders that can be paid and fulfilled in one HyperSKU batch"
+value = 50
+unit = "orders"
+source_url = "https://dodropshipping.com/hypersku-review/"
+source_type = "secondary"
+quote = "you can pay and fulfill up to 50 orders at one time."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "cj.dispute.api"
+market = "global"
+claim = "CJ API can open, answer and track disputes"
+value = "create endpoint"
+unit = "text"
+source_url = "https://developers.cjdropshipping.com/en/api/api2/api/dispute.html"
+source_type = "official"
+quote = "https://developers.cjdropshipping.com/api2.0/v1/disputes/create"
+accessed = 2026-12-30
+confidence = "high"
+notes = "An agent can file claims without the web panel; accepting a settlement stays with the owner"
+
+[[fact]]
+id = "cj.dispute.outcomes"
+market = "global"
+claim = "CJ disputes end in refund, reissue or rejection"
+value = "refund, reissue, reject"
+unit = "text"
+source_url = "https://developers.cjdropshipping.com/en/api/api2/api/dispute.html"
+source_type = "official"
+quote = "1:Refund, 2: Reissue, 3: Reject"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Refund goes to CJ balance or to the platform (refundType)"
+
+[[fact]]
+id = "aliexpress.ds-center.fee"
+market = "global"
+claim = "AliExpress Dropshipping Center has no application and no fee"
+value = 0
+unit = "USD"
+source_url = "https://www.alidrop.co/blogs/aliexpress-dropshipping-center"
+source_type = "vendor"
+quote = "There's no application and no fee."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "no fee = 0"
+notes = "Written by a tool vendor, not AliExpress"
+
+[[fact]]
+id = "aliexpress.ds-center.login"
+market = "global"
+claim = "AliExpress Dropshipping Center opens with a normal AliExpress login"
+value = "AliExpress login"
+unit = "text"
+source_url = "https://www.alidrop.co/blogs/aliexpress-dropshipping-center"
+source_type = "vendor"
+quote = "The DS Center login is simply your AliExpress login."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "aliexpress.ds-center.api"
+market = "global"
+claim = "AliExpress offers a set of APIs for dropshipping users"
+value = 16
+unit = "API services"
+source_url = "https://www.alidrop.co/blogs/aliexpress-dropshipping-center"
+source_type = "vendor"
+quote = "AliExpress offers 16 API services for dropshipping users."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Approval criteria for a private app are not stated"
+
+[[fact]]
+id = "alibaba.card.fee"
+market = "global"
+claim = "Alibaba.com fee when the buyer pays by card"
+value = 2.99
+unit = "percent"
+source_url = "https://wise.com/gb/blog/best-way-to-pay-alibaba-suppliers"
+source_type = "secondary"
+quote = "a 2.99% transaction fee"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06"
+notes = "Wise article; Wise sells an alternative"
+
+[[fact]]
+id = "alibaba.wire.fee"
+market = "global"
+claim = "Typical flat fee for an international wire to an Alibaba supplier"
+value = 40
+unit = "USD/transfer"
+source_url = "https://wise.com/gb/blog/best-way-to-pay-alibaba-suppliers"
+source_type = "secondary"
+quote = "Wire transfers on Alibaba typically carry a flat fee of around US$40"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06"
+notes = "Card is cheaper below about 1,340 USD (40 / 0.0299)"
+
+[[fact]]
+id = "alibaba.dropship.on_request"
+market = "global"
+claim = "Dropshipping on Alibaba depends on each supplier"
+value = "ask each supplier"
+unit = "text"
+source_url = "https://www.worldfirst.com/af/blog/online-sellers/alibaba-dropshipping-how-to-start-africa/"
+source_type = "vendor"
+quote = "Ask direct questions about MOQ, fulfilment time, and whether they support dropshipping."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "supplyia.fee.under500"
+market = "CN"
+claim = "Supplyia sourcing commission for goods under 500 USD"
+value = 10
+unit = "percent"
+source_url = "https://www.supplyia.com/our-services/pricing/"
+source_type = "official"
+quote = "Less than $500 | 10%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "1688 and Yiwu agent. No minimum order printed; compare F:jingsourcing.1688.fee.min"
+
+[[fact]]
+id = "supplyia.fee.1000-3000"
+market = "CN"
+claim = "Supplyia sourcing commission for goods of 1,000 to 3,000 USD"
+value = 9
+unit = "percent"
+source_url = "https://www.supplyia.com/our-services/pricing/"
+source_type = "official"
+quote = "$1,000 – $3,000 | 9%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "At 2,000 USD Jingsourcing costs 5% (100 USD), Supplyia 180 USD"
+
+[[fact]]
+id = "supplyia.fee.over30000"
+market = "CN"
+claim = "Supplyia sourcing commission for goods from 30,000 USD"
+value = 5
+unit = "percent"
+source_url = "https://www.supplyia.com/our-services/pricing/"
+source_type = "official"
+quote = "$30,000 – | 5%"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "indiamart.buyer.fee"
+market = "IN"
+claim = "IndiaMART charges buyers nothing"
+value = 0
+unit = "percent"
+source_url = "https://help.indiamart.com/knowledge-base/service-fee-for-buyers"
+source_type = "official"
+quote = "We do not charge any membership fee or any commission on transactions from our buyers."
+accessed = 2026-12-30
+confidence = "high"
+derived = "no commission = 0"
+notes = "A lead directory: price, minimum and freight are agreed with each seller"
+
+[[fact]]
+id = "indiamart.protection.limit"
+market = "IN"
+claim = "IndiaMART payment protection ceiling per transaction"
+value = 500000
+unit = "INR/transaction"
+source_url = "https://help.indiamart.com/knowledge-base/payment-protection-plan"
+source_type = "official"
+quote = "Subject to approval, IndiaMART may extend benefit up to a maximum of INR 5,00,000 per Eligible Transaction."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Claim within 60 days of payment. Quality disputes and custom orders are excluded"
+
+[[fact]]
+id = "indiamart.protection.domestic_only"
+market = "IN"
+claim = "IndiaMART payment protection does not cover buyers outside India"
+value = "India only"
+unit = "text"
+source_url = "https://help.indiamart.com/knowledge-base/payment-protection-plan"
+source_type = "official"
+quote = "executed strictly within the territorial jurisdiction of India"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A foreign buyer has no escrow: sample first, then pay in parts"
+
+[[fact]]
+id = "indiamart.price.cotton-kurti"
+market = "IN"
+claim = "Listed price of a cotton kurti from a Jaipur seller on IndiaMART"
+value = 195
+unit = "INR/piece"
+source_url = "https://m.indiamart.com/proddetail/cottan-sort-kurtis-2856381036573.html"
+source_type = "vendor"
+quote = "₹ 195/Piece"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "One seller, excluding taxes, minimum order not shown"
+
+[[fact]]
+id = "markaz.join.fee"
+market = "PK"
+claim = "Markaz has no joining or listing fee"
+value = 0
+unit = "PKR"
+source_url = "https://www.markaz.app/blog-post/daraz-vs-markaz-for-resellers-fees-cod-margins"
+source_type = "vendor"
+quote = "There is no joining fee and no listing fee."
+accessed = 2026-12-30
+confidence = "high"
+derived = "no fee = 0"
+
+[[fact]]
+id = "markaz.join.individual"
+market = "PK"
+claim = "A person without a company can resell through Markaz"
+value = "individual allowed"
+unit = "text"
+source_url = "https://www.markaz.app/blog-post/daraz-vs-markaz-for-resellers-fees-cod-margins"
+source_type = "vendor"
+quote = "you can start as an individual and receive profit into Easypaisa or JazzCash."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payout needs a Pakistani wallet, so in practice a resident"
+
+[[fact]]
+id = "markaz.moq"
+market = "PK"
+claim = "Markaz has no minimum order"
+value = 1
+unit = "unit"
+source_url = "https://www.markaz.app/blog-post/daraz-vs-markaz-for-resellers-fees-cod-margins"
+source_type = "vendor"
+quote = "You can resell one unit."
+accessed = 2026-12-30
+confidence = "high"
+derived = "one unit = 1"
+
+[[fact]]
+id = "markaz.payout.hours"
+market = "PK"
+claim = "Markaz pays profit after delivery"
+value = "48-72"
+unit = "hours"
+source_url = "https://www.markaz.app/blog-post/daraz-vs-markaz-for-resellers-fees-cod-margins"
+source_type = "vendor"
+quote = "Profit from a delivered order lands in your Easypaisa or JazzCash account within 48–72 hours."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "markaz.delivery.days"
+market = "PK"
+claim = "Markaz delivery for goods already in Pakistan"
+value = "3-5"
+unit = "days"
+source_url = "https://www.markaz.app/blog-post/daraz-vs-markaz-for-resellers-fees-cod-margins"
+source_type = "vendor"
+quote = "Markaz orders sourced within Pakistan typically reach the customer in 3–5 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Items from China on the same platform take 10 to 17 days"
+
+[[fact]]
+id = "markaz.delivery.fee"
+market = "PK"
+claim = "Typical delivery charge on a Markaz COD order"
+value = 165
+unit = "PKR/order"
+source_url = "https://www.markaz.app/blog-post/how-to-price-products-reseller-margin"
+source_type = "vendor"
+quote = "most COD orders carry around PKR 165 delivery"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "markaz.cod.fee"
+market = "PK"
+claim = "Markaz cash handling fee on COD"
+value = 50
+unit = "PKR/order"
+source_url = "https://www.markaz.app/blog-post/how-to-price-products-reseller-margin"
+source_type = "vendor"
+quote = "PKR 50 cash-handling fee (prepaid orders skip the 50)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "markaz.price.example"
+market = "PK"
+claim = "Markaz own example: 800 wholesale, 215 delivery and COD fee, 250 profit"
+value = 1265
+unit = "PKR/order"
+source_url = "https://www.markaz.app/blog-post/how-to-price-products-reseller-margin"
+source_type = "vendor"
+quote = "your customer pays roughly PKR 1,265 at the door"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Wholesale is 63% of the door price in this made-up example"
+
+[[fact]]
+id = "markaz.margin.advice"
+market = "PK"
+claim = "Margin Markaz tells resellers to keep"
+value = 15
+unit = "percent"
+source_url = "https://www.markaz.app/blog-post/how-to-price-products-reseller-margin"
+source_type = "vendor"
+quote = "Keep at least 15% or PKR 150 margin"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A 15% margin cannot carry paid ads: treat Markaz as an organic or WhatsApp model"
+
+[[fact]]
+id = "markaz.refused_parcel"
+market = "PK"
+claim = "On Markaz the seller carries the cost of a refused COD parcel"
+value = "seller pays"
+unit = "text"
+source_url = "https://www.markaz.app/blog-post/who-pays-delivery-charges-in-dropshipping-pakistan"
+source_type = "vendor"
+quote = "the seller carries it when a COD parcel is refused."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Use with F:pk.cod.rto"
+
+[[fact]]
+id = "markaz.shopify.app.unlisted"
+market = "PK"
+claim = "Markaz app is no longer on the Shopify App Store"
+value = "not available"
+unit = "text"
+source_url = "https://apps.shopify.com/markaz-dropshipping"
+source_type = "official"
+quote = "This app is not currently available on the Shopify App Store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read from a copy of 2026-12-09. Markaz own pages still advertise a Shopify portal"
+
+[[fact]]
+id = "hhc.shopify.app"
+market = "PK"
+claim = "HHC Dropshipping app links a Shopify store to suppliers in Pakistan"
+value = "free app"
+unit = "text"
+source_url = "https://apps.shopify.com/hhc-dropshipping"
+source_type = "official"
+quote = "HHC Dropshipping connects your Shopify store to suppliers on the HHC Dropshipping platform in Pakistan."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Launched 2026-10-29, two reviews. Delivery and return charges are not on the page"
+
+[[fact]]
+id = "roposo.shopify.app.unlisted"
+market = "IN"
+claim = "Roposo Clout app is no longer on the Shopify App Store"
+value = "not available"
+unit = "text"
+source_url = "https://apps.shopify.com/roposo-clout"
+source_type = "official"
+quote = "This app is not currently available on the Shopify App Store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Read from a copy of 2026-12-14. Qikink (a rival) writes about the service in the past tense"
+
+[[fact]]
+id = "ksadrop.app.fee"
+market = "SA"
+claim = "KSA Drop Shopify app is free, fulfilment is billed apart"
+value = 0
+unit = "USD/month"
+source_url = "https://apps.shopify.com/ksadrop-portal"
+source_type = "official"
+quote = "Shipping & fulfillment billed separately"
+accessed = 2026-12-30
+confidence = "high"
+derived = "plan named Free Forever = 0"
+notes = "Listed as Free Forever; launched 2026-08-28, one review"
+
+[[fact]]
+id = "ksadrop.documents"
+market = "SA"
+claim = "KSA Drop asks for no company papers"
+value = "none"
+unit = "text"
+source_url = "https://www.myzambeel.com/blog/zambeel-vs-ksa-drop-which-gulf-dropshipping-platform-should-you-choose-in-2026"
+source_type = "vendor"
+quote = "There is no requirement for company documentation"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Written by a competitor (Zambeel)"
+
+[[fact]]
+id = "ksadrop.payout"
+market = "SA"
+claim = "KSA Drop pays sellers every Friday"
+value = "every Friday"
+unit = "text"
+source_url = "https://www.myzambeel.com/blog/zambeel-vs-ksa-drop-which-gulf-dropshipping-platform-should-you-choose-in-2026"
+source_type = "vendor"
+quote = "receive payouts every Friday via local bank transfer or Binance"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Written by a competitor. A crypto payout needs a legal check in the seller country"
+
+[[fact]]
+id = "ksadrop.stock.local"
+market = "SA"
+claim = "Share of the KSA Drop catalogue stocked in local warehouses"
+value = 95
+unit = "percent"
+source_url = "https://www.myzambeel.com/blog/zambeel-vs-ksa-drop-which-gulf-dropshipping-platform-should-you-choose-in-2026"
+source_type = "vendor"
+quote = "roughly 95% of their catalog stocked in local warehouses"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Self-published figure repeated by a competitor"
+
+[[fact]]
+id = "ksadrop.cod.success"
+market = "SA"
+claim = "Delivery success rate KSA Drop claims on COD"
+value = 75
+unit = "percent"
+source_url = "https://www.myzambeel.com/blog/zambeel-vs-ksa-drop-which-gulf-dropshipping-platform-should-you-choose-in-2026"
+source_type = "vendor"
+quote = "a 75% Cash on Delivery success rate"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Vendor claim. Plan with 25% or more refused"
+
+[[fact]]
+id = "ksadrop.entry"
+market = "SA"
+claim = "KSA Drop opens the portal after a first order on WhatsApp"
+value = "first order by WhatsApp"
+unit = "text"
+source_url = "https://www.myzambeel.com/blog/zambeel-vs-ksa-drop-which-gulf-dropshipping-platform-should-you-choose-in-2026"
+source_type = "vendor"
+quote = "send your first order through WhatsApp to unlock portal access"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+
+[[fact]]
+id = "taager.china.office"
+market = "EG"
+claim = "Taager opened a China office to buy at factory level"
+value = "announced April 2026"
+unit = "text"
+source_url = "https://www.wamda.com/2026/04/taager-moves-china-fix-sourcing-bottlenecks-mena-sellers"
+source_type = "secondary"
+quote = "Negotiating at the factory level to ensure price competitiveness for merchants."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+notes = "Press release; no lead time, minimum or price in it"
+
+[[fact]]
+id = "makhazen.returns"
+market = "SA"
+claim = "M5AZN (Makhazen) replaces or returns damaged products only"
+value = "damaged only"
+unit = "text"
+source_url = "https://apps.apple.com/app/id1619773093"
+source_type = "vendor"
+quote = "We provide after-sales services and replacement or return of damaged products."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "App Store text; rating 1.0 from a single review"
+
+[[fact]]
+id = "makhazen.ship.gulf"
+market = "GCC"
+claim = "M5AZN (Makhazen) ships to all Gulf countries"
+value = "Gulf"
+unit = "text"
+source_url = "https://apps.apple.com/app/id1619773093"
+source_type = "vendor"
+quote = "We provide shipping services to all Gulf countries."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Basic, Premium and VIP plans exist; prices are not shown"
+
+[[fact]]
+id = "mazeed.join.orders"
+market = "SA"
+claim = "Orders a Zid store needs before it can join Mazeed"
+value = 50
+unit = "orders"
+source_url = "https://intercom.help/zid/ar/articles/7437446-الأسئلة-الشائعة-مزيد"
+source_type = "official"
+quote = "تحقيق 50 طلب على الأقل في المتجر"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Mazeed is a sales channel for Zid stores, not a supplier"
+
+[[fact]]
+id = "mazeed.no_order_no_fee"
+market = "SA"
+claim = "Mazeed charges only on completed sales"
+value = "no order, no fee"
+unit = "text"
+source_url = "https://intercom.help/zid/ar/articles/7437446-الأسئلة-الشائعة-مزيد"
+source_type = "official"
+quote = "في حالة أن التاجر لم يحقق أي طلب عبر مزيد لن يتم فرض أي رسوم عليه."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The percentage depends on the sector and stands in the contract; payout monthly, 500 SAR minimum"
+
+[[fact]]
+id = "lonca.buyers.business_only"
+market = "TR"
+claim = "Lonca sells to businesses only"
+value = "business only"
+unit = "text"
+source_url = "https://lonca.co/terms-conditions"
+source_type = "official"
+quote = "the Platform is a business to business (B2B) platform and provides services to business entities only."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No VAT id rule was found on the pages read"
+
+[[fact]]
+id = "lonca.dropshipping"
+market = "TR"
+claim = "Lonca does not dropship"
+value = "not offered"
+unit = "text"
+source_url = "https://lonca.co/help-center"
+source_type = "official"
+quote = "We currently don't offer dropshipping."
+accessed = 2026-12-30
+confidence = "high"
+notes = "GemPages lists Lonca among Turkish dropshipping suppliers: wrong per Lonca itself"
+
+[[fact]]
+id = "lonca.moq"
+market = "TR"
+claim = "Smallest Lonca order is one pack per brand"
+value = "one pack"
+unit = "text"
+source_url = "https://lonca.co/"
+source_type = "official"
+quote = "Boutique owners can buy as low as one pack from each brand since there is no MOQ."
+accessed = 2026-12-30
+confidence = "high"
+notes = "A pack is a size run; one example on the site is 6 dresses"
+
+[[fact]]
+id = "lonca.dress.price.min"
+market = "TR"
+claim = "Lowest dress price stated on Lonca"
+value = 4.85
+unit = "USD/piece"
+source_url = "https://lonca.co/category/p-women-apparel-dresses/dress-pt"
+source_type = "official"
+quote = "The price range for the wholesale dresses is from 4.85$ to 152.47$ in Lonca."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Range text; the text does not say if every figure is per piece"
+
+[[fact]]
+id = "lonca.dress.sample.eyyo"
+market = "TR"
+claim = "Sample dress price on Lonca (EYYO Black Strap Dress)"
+value = 15.86
+unit = "USD/piece"
+source_url = "https://lonca.co/category/p-women-apparel-dresses/dress-pt"
+source_type = "official"
+quote = "Black Strap Dress | 15.86$"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Vendor table; others there: 5.82 and 14.73"
+
+[[fact]]
+id = "lonca.exchange.days"
+market = "TR"
+claim = "Lonca offers exchange, not refund, within this window"
+value = 7
+unit = "days"
+source_url = "https://lonca.co/"
+source_type = "official"
+quote = "any products within 7 days of receiving your order."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No refund policy on the pages read"
+
+[[fact]]
+id = "lonca.delivery.days"
+market = "TR"
+claim = "Lonca delivery time, one consolidated parcel"
+value = "7-10"
+unit = "days"
+source_url = "https://lonca.co/"
+source_type = "official"
+quote = "seven to ten days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Customs at destination is extra outside countries it clears"
+
+[[fact]]
+id = "lonca.invoice"
+market = "TR"
+claim = "Lonca e-mails an invoice when the order is ready"
+value = "invoice given"
+unit = "text"
+source_url = "https://lonca.co/help-center"
+source_type = "official"
+quote = "Once your order status is marked as \"Ready,\" invoicing will be processed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Usable as proof of purchase; brand authorisation is a separate paper"
+
+[[fact]]
+id = "turkopt.moq"
+market = "TR"
+claim = "Turkopt minimum order"
+value = 300
+unit = "USD/order"
+source_url = "https://dodropshipping.com/best-turkish-clothing-wholesalers/"
+source_type = "secondary"
+quote = "$300"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Table row Turkopt, minimum order"
+
+[[fact]]
+id = "istanbulfashioncenter.moq"
+market = "TR"
+claim = "Istanbul Fashion Center minimum order"
+value = 800
+unit = "USD/order"
+source_url = "https://dodropshipping.com/best-turkish-clothing-wholesalers/"
+source_type = "secondary"
+quote = "$800"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Table row Istanbul Fashion Center, minimum order"
+
+[[fact]]
+id = "clos.moq"
+market = "TR"
+claim = "Clos minimum order for wholesale prices"
+value = 1000
+unit = "USD/order"
+source_url = "https://dodropshipping.com/best-turkish-clothing-wholesalers/"
+source_type = "secondary"
+quote = "$1,000 to unlock wholesale prices"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Another list says no minimum: ask"
+
+[[fact]]
+id = "merter.dress.price"
+market = "TR"
+claim = "Dress bought direct from Merter or Laleli"
+value = "8-14"
+unit = "USD/piece"
+source_url = "https://closo.co/blogs/inventory-liquidation/turkish-dresses-wholesale"
+source_type = "secondary"
+quote = "direct factory sourcing in Turkey's Merter district delivers the lowest unit cost at $8-$14 per dress"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "Written by a resale software vendor; freight and duty come on top"
+
+[[fact]]
+id = "merter.dress.moq"
+market = "TR"
+claim = "Minimum per style when buying direct in Merter or Laleli"
+value = "20-50"
+unit = "pieces/style"
+source_url = "https://closo.co/blogs/inventory-liquidation/turkish-dresses-wholesale"
+source_type = "secondary"
+quote = "20-50 pieces per style"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+
+[[fact]]
+id = "tr.private_label.moq"
+market = "TR"
+claim = "Turkish private label minimum"
+value = "100-500"
+unit = "pieces"
+source_url = "https://toko.com.tr/en/blog/private-label-manufacturing"
+source_type = "vendor"
+quote = "many manufacturers in Turkey work with quantities as low as 100–500 pieces"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Written by a Turkish sourcing company; ask if per colour"
+
+[[fact]]
+id = "tr.private_label.tshirt.fob"
+market = "TR"
+claim = "Example factory price of a private label T-shirt, FOB Turkey"
+value = "4.25-7.70"
+unit = "USD/piece"
+source_url = "https://toko.com.tr/en/blog/private-label-manufacturing"
+source_type = "vendor"
+quote = "$4.25–7.70"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Example cost table. 100 pieces cost 15 to 25% more each than 1,000"
+
+[[fact]]
+id = "tr.private_label.lead"
+market = "TR"
+claim = "Turkish private label time from design to shipment"
+value = "6-10"
+unit = "weeks"
+source_url = "https://toko.com.tr/en/blog/private-label-manufacturing"
+source_type = "vendor"
+quote = "Private label production in Turkey can be completed from design to shipment in 6–10 weeks"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The same page gives 16 to 22 weeks from concept to delivery"
+
+[[fact]]
+id = "tr.private_label.deposit"
+market = "TR"
+claim = "Usual deposit at a Turkish factory"
+value = 30
+unit = "percent"
+source_url = "https://toko.com.tr/en/blog/private-label-manufacturing"
+source_type = "vendor"
+quote = "Typically 30% deposit, 70% before shipment"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "All cash is out before the goods arrive"
+
+[[fact]]
+id = "tr.private_label.sample"
+market = "TR"
+claim = "Turkish proto sample price per style"
+value = "50-150"
+unit = "USD/style"
+source_url = "https://toko.com.tr/en/blog/private-label-manufacturing"
+source_type = "vendor"
+quote = "$50–150 per style"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ews.xml.discount"
+market = "TR"
+claim = "Dealer discount in the EWS (home and kitchen) XML feed"
+value = 40
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitelerine-xml-veren-firmalar"
+source_type = "secondary"
+quote = "EWS üzerinden aldığınız XML’iniz için %40 iskonto oranı tanımlanmaktadır."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated Ticimax article. Cost is 0.60 of the list price before shipping: the best Turkish figure found"
+
+[[fact]]
+id = "ews.dealer.no_cargo_contract"
+market = "TR"
+claim = "EWS has a dealer type for shops without a courier contract"
+value = "Bayi 3"
+unit = "text"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitelerine-xml-veren-firmalar"
+source_type = "secondary"
+quote = "Bayi 3; Hiçbir kargo anlaşması olmayan firmalar için oluşturulmuş sistemdir."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "yokyok.commission"
+market = "TR"
+claim = "What a seller earns on each YokYok sale"
+value = 25
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitelerine-xml-veren-firmalar"
+source_type = "secondary"
+quote = "satılan her ürün için %25 komisyon verilmektedir."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Cost is 0.75 of the price: no room for ads or for a 21% Trendyol commission"
+
+[[fact]]
+id = "yokyok.plans"
+market = "TR"
+claim = "YokYok XML is sold as monthly, yearly or lifetime packages"
+value = "paid packages"
+unit = "text"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitelerine-xml-veren-firmalar"
+source_type = "secondary"
+quote = "aylık, yıllık ve ömür boyu paketlerden birisini seçebilir."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "No amounts printed"
+
+[[fact]]
+id = "stokhanem.xml.fee"
+market = "TR"
+claim = "Stok Hanem fee for its XML feed"
+value = 2000
+unit = "TRY"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitelerine-xml-veren-firmalar"
+source_type = "secondary"
+quote = "Firmadan xml almak için ödenmesi gereken tutar 2000 TL’dir."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Undated and probably old: Turkish prices moved a lot, ask"
+
+[[fact]]
+id = "yenitoptanci.xml.fee"
+market = "TR"
+claim = "Yeni Toptanci is listed among free XML suppliers"
+value = "free XML"
+unit = "text"
+source_url = "https://www.ticimax.com/blog/e-ticaret-sitelerine-xml-veren-firmalar"
+source_type = "secondary"
+quote = "Ücretsiz xml veren firmalar arasında yer alan Yeni Toptancı’dan XML almak için"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Free feed, dealer price unknown"
+
+[[fact]]
+id = "turuncix.catalogue"
+market = "TR"
+claim = "Turuncix XML catalogue size"
+value = 10000
+unit = "products"
+source_url = "https://www.ticimax.com/ticimax-ve-turuncix-is-birligi/"
+source_type = "vendor"
+quote = "tam 10.000 çeşit ürünü geçmiş bulunmaktayız"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Fee, discount and returns are not on the page"
+
+[[fact]]
+id = "dragonmart.shops"
+market = "AE"
+claim = "Shops and kiosks in Dragon Mart Dubai"
+value = 6000
+unit = "shops"
+source_url = "https://storestarter.co/ae-en/ecommerce-product-sourcing/wholesale-suppliers-uae/"
+source_type = "secondary"
+quote = "Dragon Mart's official overview describes more than 6,000 shops and kiosks across B2B and B2C categories."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Each shop sets its own minimum and invoice"
+
+[[fact]]
+id = "dragonmart.quote.rule"
+market = "AE"
+claim = "What to get in writing at Dragon Mart"
+value = "written quotation"
+unit = "text"
+source_url = "https://storestarter.co/ae-en/ecommerce-product-sourcing/wholesale-suppliers-uae/"
+source_type = "secondary"
+quote = "Request a written quotation showing company name, quantity, unit price, VAT treatment, and delivery terms"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "dragonmart.bargain"
+market = "AE"
+claim = "Prices at Dragon Mart are negotiated"
+value = "negotiated"
+unit = "text"
+source_url = "https://www.bayut.com/mybayut/dragon-mart-dubai/"
+source_type = "secondary"
+quote = "try to negotiate with as many vendors as you can before settling on the final product."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Old page (mentions 2019)"
+
+[[fact]]
+id = "eg.wholesale.attaba.mobile"
+market = "EG"
+claim = "Attaba shops sell phone accessories wholesale and half-wholesale"
+value = "wholesale and half-wholesale"
+unit = "text"
+source_url = "https://almaal.org/mobile-phone-accessories"
+source_type = "secondary"
+quote = "تضم العديد من المحلات المتخصصة في بيع إكسسوارات الهواتف بالجملة ونصف الجملة"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "Half-wholesale means a small first order is possible"
+
+[[fact]]
+id = "eg.wholesale.abdelaziz.small_qty"
+market = "EG"
+claim = "Abdel Aziz street sells phone accessories in small or large quantities"
+value = "small quantities"
+unit = "text"
+source_url = "https://almaal.org/mobile-phone-accessories"
+source_type = "secondary"
+quote = "إمكانية شراء كميات كبيرة أو صغيرة"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "No prices on the page"
+
+[[fact]]
+id = "eg.wholesale.invoice.advice"
+market = "EG"
+claim = "Buy from Cairo wholesalers that give tax invoices"
+value = "tax invoice"
+unit = "text"
+source_url = "https://projectsegy.com/wholesalers-guide/"
+source_type = "secondary"
+quote = "تمنح فواتير ضريبية"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02"
+notes = "Without one there is no proof of origin for Amazon or noon and no VAT deduction"
+
+[[gap]]
+question = "Taager: base price against shop price, delivery fee, return fee, minimum withdrawal, days to pay (2026)"
+tried = "Searches in Arabic and English, almaal.org 2026 guide, Zambeel comparison, Wamda April 2026: none prints a fee. A merchant account is needed."
+
+[[gap]]
+question = "HHC Dropshipping: delivery charge, charge on refused parcels, payout days, dealer price"
+tried = "Shopify app page read, no charges on it; Markaz comparison says HHC terms are not publicly confirmed."
+
+[[gap]]
+question = "Makhazen (M5AZN) plan prices, order fee, COD and payout days"
+tried = "Salla help article and App Store page read: plan names only."
+
+[[gap]]
+question = "CJ days to open a dispute"
+tried = "cjdropshipping.com/article-details/120 (Refund, Resend and Returns Policy) and 173 load without the policy text; the dispute API page prints no deadline."
+
+[[gap]]
+question = "Yalla Tager (Egypt) and Tagerly: who may join, fees, payout"
+tried = "App Store page of Yalla Tager has a one-line description (4.8 from 13 ratings); almaal.org could not confirm Tagerly still works."
+
+[[gap]]
+question = "Turkish XML suppliers: 2026 yearly fees, returns, and whether the dealer discount is on a price with VAT"
+tried = "Ticimax list, Ticimax supplier page, BirFatura and Ulu Ithalat article read: only old or missing amounts. Supplier sites did not appear in search."
+
+[[gap]]
+question = "Unit prices in EGP at Attaba and Mousky, and in AED at Dragon Mart"
+tried = "projectsegy.com, almaal.org, storestarter.co and bayut.com read: no prices. A visit or WhatsApp quotes are needed."
+
+[[gap]]
+question = "Trendyol or Hepsiburada as a wholesale source with invoice for resellers"
+tried = "One Turkish search returned seller guides only; no buying programme for resellers found."

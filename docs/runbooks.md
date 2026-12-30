@@ -267,7 +267,7 @@ Steps
 2. `python3 -m playbook ops stop "payout hold"`, then lower ads to what bank cash can fulfil.
 3. Reply once, complete: tracking of all open orders, supplier invoices, refund policy, registration, delivery times. Payouts can wait until papers arrive [F:shopify.payments.terms.info_hold].
 4. New orders to the second processor or COD, never to the held one: a prepaid discount brings no cash while it holds. Open orders ship first, from bank cash.
-4b. `python3 -m playbook cash state/cash.toml` with `held_now` and `hold_until`: decide on the line `held money never comes`. Supplier asks for the full lot: pay the part that sells before the next cash arrives, the rest on release. Check the VAT position the same day: tax on past sales is due whether the gateway pays or not (`fail:legal.vat_missed`).
+4b. `python3 -m playbook cash state/cash.toml` with `held_now` and `hold_until`: decide on the line `held money never comes`. Texts: `templates/cash/`. Supplier asks for the full lot: pay the part that sells before the next cash arrives, the rest on release. Check the VAT position the same day: tax on past sales is due whether the gateway pays or not (`fail:legal.vat_missed`).
 5. Upload tracking daily; ask for a release date in writing. Plan as if the money comes after 90 days or never; PayPal can hold up to 180 days [F:paypal.hold.180_days].
 Check: every open order has a real tracking scan; cash forecast without the held money stays above zero.
 Stop if: bank cash cannot fulfil or refund open orders: close the checkout, refund oldest first.

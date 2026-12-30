@@ -12,9 +12,9 @@ Ordered by value to a real decision. Take the first open item. Done means its ac
 - [ ] **B26 More countries:** VN, TH, MY, CO, CL, KE, MA in depth. Card, route and parameters as for the ten added on 2026-12-30.
 - [ ] **B27 Quote re-check of the 200 facts that carry a price or a ban**, before each quarter. `python3 -m playbook sources <file>`; unreadable pages by hand.
 - [ ] **B28 People and tax in the simulation** above 100,000 USD.
-
 - [ ] **B30 `rb.google` tested by a fresh model** from feed to first decision without questions.
 - [ ] **B31 Legal lists for PL, KW, QA, IN, MX**, same form as `data/legal.toml`.
+- [ ] **B32 Supplier prices behind a login** (BigBuy, AW Dropship, Avasam, Griffati, Doba, Taager). Needs the owner's account. Accept: `goods_share` filled from 20 items each.
 
 ## Done
 B01 facts and linter · B03 platforms · B04 research · B05 unit economics · B06 simulation · B07 feasibility · B08 capital plans · B09 marketing tables · B10 guarded automation (fakes only) · B11 countries · B12 other models · B13 ideas · B14 product research · B15 templates · B16 sensitivity · B17 source re-check tool · B18 calibration from exports · B19 command line and entry page.

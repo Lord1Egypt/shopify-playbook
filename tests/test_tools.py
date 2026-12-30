@@ -176,6 +176,34 @@ class Cli(unittest.TestCase):
         self.assertEqual(search.get("F:etsy.listing.fee")["value"], 0.2)
         self.assertTrue(any(r["id"] == "etsy" for r in search.find("etsy", "platform")))
 
+    def test_suppliers(self):
+        de = search.suppliers("DE", max_share=0.65)
+        ids = [r["id"] for r in de]
+        self.assertIn("sup.dropshippers-pl", ids)       # sells into "EU"
+        self.assertNotIn("sup.hatoch", ids)             # 0.85 of its own shop price
+        self.assertNotIn("sup.markaz", ids)             # Pakistan only
+        known = [r["goods_share"][0] for r in de if r.get("goods_share")]
+        self.assertEqual(known, sorted(known))
+        self.assertTrue(all("goods_share" not in r for r in de[len(known):]))
+        self.assertEqual({r["subkind"] for r in search.suppliers(kind="pod")}, {"pod"})
+
+    def test_fix_quotes(self):
+        from unittest import mock
+        from playbook import quotes
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "data").mkdir()
+            (root / "data/quotes.toml").write_text("""[[quote]]
+file = "a.md"
+text = "loss {}%, median {}"
+values = [{result = "x", where = {}, column = "p", mul = 100}, {result = "x", where = {}, column = "m"}]
+""")
+            (root / "a.md").write_text("before loss 7%, median -1,250 after")
+            with mock.patch.object(quotes, "ROOT", root), mock.patch.object(quotes.search, "results", lambda *a, **k: [{"p": "0.94", "m": "2000.4"}]):
+                self.assertEqual(len(quotes.check()), 1)
+                self.assertEqual(quotes.check(fix=True), [])
+            self.assertEqual((root / "a.md").read_text(), "before loss 94%, median 2,000 after")
+
 
 if __name__ == "__main__":
     unittest.main()

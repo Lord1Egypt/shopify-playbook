@@ -1,0 +1,1031 @@
+# Supplier cards: who sells to you, on what terms, and when to use them. Search: `find <word> --kind supplier`.
+# price_level decides: goods above 0.65 of the shop price before tax leave nothing for ads (grid in docs/coverage.md).
+# goods_share = [low, high] of price_level where a page gave a number; absent = ask for prices first.
+# List and filter: `python3 -m playbook suppliers --into DE --max-share 0.65`.
+# [F:id] = read on a page. (know-how) = not. A supplier with unknown terms has no card.
+
+[[supplier]]
+id = "sup.cj"
+goods_share = [0.47, 0.70]
+name = "CJ Dropshipping"
+kind = "agent"
+ships_from = ["CN", "US"]
+sells_into = ["worldwide"]
+who_can_join = "Anyone with an account: no minimum order [F:cj.subscription.monthly]. No company paper seen on the pages read; free account gets an API key [F:cj.api.rate.free]."
+cost = "No monthly fee [F:cj.subscription.monthly]; app free to install, product and service fees are charged per order [F:cj.shopify-app.fee]. Own stock abroad: 100 pieces in total and 10 per variant [F:cj.stocking.moq.total] [F:cj.stocking.moq.variant], air to the US 7.5 USD/kg [F:cj.stocking.us.air.per-kg]."
+price_level = "Posture corrector 3 to 6 USD against a shop price of 19.99 to 29.99 [F:cj.cogs.posture-corrector.high]; a 500 g parcel adds 4 to 8 USD [F:carrier.yunexpress.us.500g]. Worst case 14/29.99 = 0.47 (ads possible), 14/19.99 = 0.70 (ads not possible): sell at 30 USD or more."
+delivery = "China to US 7 to 17 days by CJPacket [F:cj.cjpacket.us.days]; 2 to 4 days from a warehouse outside China [F:cj.shipping.local-warehouse.days]."
+returns = "Dispute ends in refund, reissue or rejection [F:cj.dispute.outcomes]. Days to open one are not published in readable form. Change of mind: plan to refund it yourself (know-how)."
+connection = "Shopify app [F:cj.shopify-app.fee], API at 1 request a second [F:cj.api.rate.free], MCP server for Claude [F:cj.mcp.price] that searches, orders and tracks [F:cj.mcp.scope]. An agent alone can search, price, sync, track and open disputes by API [F:cj.dispute.api]; paying orders needs the owner."
+invoice = "Not read on any page. Ask the CJ agent for a commercial invoice with your company name before you need it (know-how). No brand authorisation."
+pros = ["Free start, one piece at a time", "Best automation of the list: app, API and MCP", "Same supplier can later stock goods in the US, UK or Germany"]
+cons = ["US parcels pay duty: the low-value exemption is suspended [F:us.deminimis.status]", "EU parcels cost 5 EUR extra per different item [F:eu.customs.per_item_total]", "Dispute deadline not verified", "Unbranded goods anyone can copy"]
+use_when = "You test unbranded products with less than 500 USD, sell at 30 USD or more and want an agent to run the orders."
+avoid_when = "Shop price is under 25 USD, the customer is in the EU and the goods sit in China, or the product needs an importer (cosmetics, toys, electrical)."
+first_step = "Owner opens a free account and creates the API key; agent pulls price, weight and freight to the target country for 10 candidates through the API and runs `product` on them."
+unverified = ["Days to open a dispute (policy page loads without its text)", "Invoice with buyer company name and tax number", "Fees by order beyond product and freight", "Gulf warehouse still open: only an old blog lists it (F:cj.warehouse.gulf)"]
+facts = ["cj.subscription.monthly", "cj.api.rate.free", "cj.shopify-app.fee", "cj.stocking.moq.total", "cj.stocking.moq.variant", "cj.stocking.us.air.per-kg", "cj.cogs.posture-corrector.high", "carrier.yunexpress.us.500g", "cj.cjpacket.us.days", "cj.shipping.local-warehouse.days", "cj.dispute.outcomes", "cj.mcp.price", "cj.mcp.scope", "cj.dispute.api", "us.deminimis.status", "eu.customs.per_item_total", "cj.warehouse.gulf"]
+
+[[supplier]]
+id = "sup.hypersku"
+name = "HyperSKU"
+kind = "agent"
+ships_from = ["CN"]
+sells_into = ["worldwide"]
+who_can_join = "No order-per-day or company condition appears on the pricing page or in the review read; both plans cost 0 USD [F:hypersku.monthly]."
+cost = "0 USD a month [F:hypersku.monthly]; 10 USD per extra store [F:hypersku.extra_store.fee]; 30 days free storage in China [F:hypersku.free-storage.days]. Its margin is inside the product and freight quote."
+price_level = "unknown: quotes only. Reject any quote where product plus freight is above 0.65 of the shop price before tax."
+delivery = "5 to 12 days express, its own claim [F:hypersku.shipping.days]."
+returns = "Reship or refund when lost or damaged in transit [F:hypersku.refund.lost_damaged]. Change of mind is not mentioned."
+connection = "Shopify app; up to 50 orders paid in one batch [F:hypersku.batch.max]. No public API found. An agent can request quotes and prepare batches; the owner pays."
+invoice = "unknown; ask for a commercial invoice in the first chat."
+pros = ["Free", "A human agent sources and quotes", "Can bundle custom packaging"]
+cons = ["No price list: you compare blind", "No API found", "China parcels meet US duty [F:us.deminimis.status] and the EU 5 EUR an item [F:eu.customs.per_item_total]"]
+use_when = "You already have a product that sells 5 or more a day and want a second quote against CJ."
+avoid_when = "You have no sales yet, or you need full automation without the app."
+first_step = "Send the same product link and destination to CJ and HyperSKU, compare product + freight + days in writing."
+unverified = ["Product prices", "Invoice", "Own refund policy page", "Overseas stock minimum"]
+facts = ["hypersku.monthly", "hypersku.extra_store.fee", "hypersku.free-storage.days", "hypersku.shipping.days", "hypersku.refund.lost_damaged", "hypersku.batch.max", "us.deminimis.status", "eu.customs.per_item_total"]
+
+[[supplier]]
+id = "sup.zendrop"
+name = "Zendrop"
+kind = "agent"
+ships_from = ["CN", "US"]
+sells_into = ["worldwide"]
+who_can_join = "Anyone with a Shopify or Wix store on the usage plan [F:zendrop.flex.platforms]. The fixed Pro and Plus plans are described as for older users [F:zendrop.standard.legacy]."
+cost = "From 29 USD a month for 1 to 20 linked products [F:zendrop.beginner.monthly], 49 USD up to 100 [F:zendrop.flex.21-100.monthly]. The free plan cannot import or fulfil [F:zendrop.flex.free.limit]."
+price_level = "unknown without a login. The subscription alone is 2.9 USD an order at 10 orders a month (29/10)."
+delivery = "Average 9.9 days to the US [F:zendrop.shipping.us.days], 9.7 to Germany [F:zendrop.shipping.de.days], 9.3 to the UAE [F:zendrop.shipping.ae.days]; vendor averages."
+returns = "Only when Zendrop is at fault [F:zendrop.refund.fault_only]: report damage within 30 days of delivery [F:zendrop.refund.damage.days], non-delivery within 90 days of payment [F:zendrop.refund.undelivered.days]. Change of mind not covered [F:zendrop.refund.change_of_mind], no physical returns to China [F:zendrop.returns.physical]."
+connection = "Shopify or Wix app. No API on the plan page. An agent works through Shopify only."
+invoice = "unknown."
+pros = ["The clearest written refund rules of the China agents", "Published delivery averages by country", "US stock for some items"]
+cons = ["Monthly fee from day one while CJ is free", "Bill rises by itself with linked products", "You pay every 14-day withdrawal in the EU [F:eu.consumer.withdrawal_days]"]
+use_when = "You sell to the US from Shopify, pass 30 orders a month and found an item in its US stock."
+avoid_when = "You are still testing, or your store is not on Shopify or Wix."
+first_step = "Open the free plan, look up your 5 products and their freight, and pay only if one beats the CJ quote by more than 1 USD an order."
+unverified = ["Item prices", "API", "Whether a new account can still buy the fixed plans: the pricing page still shows them (F:zendrop.pro.monthly)", "Delivery to Egypt and Saudi Arabia"]
+facts = ["zendrop.flex.platforms", "zendrop.standard.legacy", "zendrop.beginner.monthly", "zendrop.flex.21-100.monthly", "zendrop.flex.free.limit", "zendrop.shipping.us.days", "zendrop.shipping.de.days", "zendrop.shipping.ae.days", "zendrop.refund.fault_only", "zendrop.refund.damage.days", "zendrop.refund.undelivered.days", "zendrop.refund.change_of_mind", "zendrop.returns.physical", "eu.consumer.withdrawal_days", "zendrop.pro.monthly"]
+
+[[supplier]]
+id = "sup.autods-marketplace"
+name = "AutoDS marketplace and warehouse"
+kind = "agent"
+ships_from = ["CN", "US"]
+sells_into = ["worldwide"]
+who_can_join = "Any AutoDS subscriber [F:autods.marketplace.fee]."
+cost = "Subscription from 26.90 USD a month [F:autods.import200.monthly] plus credits at 0.40 USD each in the small pack [F:autods.credit.price.pack100]; an order uses one credit or more, not returned on cancel or refund [F:autods.credit.refund]."
+price_level = "unknown without a login."
+delivery = "Set by each supplier; its own warehouse is in China [F:autods.warehouse.origin]."
+returns = "Goods from the AutoDS warehouse cannot be returned [F:autods.warehouse.returns]; damaged only, with proof within days."
+connection = "Shopify app and automatic ordering. Marketplace orders cannot be placed by hand [F:autods.marketplace.manual_orders], so every order burns credits."
+invoice = "unknown."
+pros = ["One tool for import, price and stock watching and ordering", "Watches many retail suppliers"]
+cons = ["Fee stack: plan plus credits", "No returns", "Retail suppliers (Amazon, Walmart) are arbitrage: eBay bans it [F:ebay.policy.dropship.banned]"]
+use_when = "You already pay for AutoDS to watch stock and prices on more than 100 products."
+avoid_when = "You want a first cheap supplier, or you sell where a 14-day return must be honoured with thin margin."
+first_step = "Compare: CJ free app against 26.90 + 0.40 per order for the same product."
+unverified = ["Prices", "Which private suppliers hold US stock", "Sourcing service price"]
+facts = ["autods.marketplace.fee", "autods.import200.monthly", "autods.credit.price.pack100", "autods.credit.refund", "autods.warehouse.origin", "autods.warehouse.returns", "autods.marketplace.manual_orders", "ebay.policy.dropship.banned"]
+
+[[supplier]]
+id = "sup.aliexpress"
+name = "AliExpress with DSers"
+kind = "china_marketplace"
+ships_from = ["CN"]
+sells_into = ["worldwide"]
+who_can_join = "Any AliExpress account opens the Dropshipping Center [F:aliexpress.ds-center.login]; no application and no fee, according to a tool vendor [F:aliexpress.ds-center.fee]."
+cost = "0: DSers Basic is free [F:dsers.basic.monthly]; Advanced 19.90 USD a month [F:dsers.advanced.monthly]. No minimum order."
+price_level = "Retail prices with a signed-in dropship price of unknown size: usually above an agent quote once you sell daily (know-how)."
+delivery = "Standard shipping to the US 2 to 5 weeks or more, a rival claim [F:aliexpress.standard.us.days]."
+returns = "Dispute within 15 days of confirming receipt [F:aliexpress.dispute.window.days]; seller has 48 hours to answer [F:aliexpress.seller.response.hours]."
+connection = "DSers app places orders in bulk; AliExpress has 16 APIs for dropshippers [F:aliexpress.ds-center.api], app approval terms not verified."
+invoice = "Not a wholesale invoice. Amazon asks for a supplier agreement naming you seller of record [F:amazon.policy.dropship.supplier_agreement]: a retail purchase cannot give it."
+pros = ["Free and widest choice", "Dispute system you can use alone", "Order one piece as a sample"]
+cons = ["Slowest delivery", "No control of packaging or papers", "Imported reviews are a payment and legal risk [F:shopify.payments.review.reviews_signal]", "Parcels to Turkey lost the simplified customs route [F:tr.import.simplified.end_date]"]
+use_when = "You need to see demand for a product in week one with no agreement at all."
+avoid_when = "You sell on Amazon or eBay, sell to Turkey, or already have 3 orders a day (move to an agent)."
+first_step = "Order one sample to the target country and time it before any ad."
+unverified = ["Size of the dropship discount", "API approval rules", "DDP or duty-paid options by country"]
+facts = ["aliexpress.ds-center.login", "aliexpress.ds-center.fee", "dsers.basic.monthly", "dsers.advanced.monthly", "aliexpress.standard.us.days", "aliexpress.dispute.window.days", "aliexpress.seller.response.hours", "aliexpress.ds-center.api", "amazon.policy.dropship.supplier_agreement", "shopify.payments.review.reviews_signal", "tr.import.simplified.end_date"]
+
+[[supplier]]
+id = "sup.alibaba"
+name = "Alibaba.com factories and traders"
+kind = "china_marketplace"
+ships_from = ["CN"]
+sells_into = ["worldwide"]
+who_can_join = "Free buyer account; built for business buyers, and dropshipping is agreed seller by seller [F:alibaba.dropship.on_request]."
+cost = "Card payment adds 2.99% [F:alibaba.card.fee], a wire about 40 USD [F:alibaba.wire.fee]: card is cheaper under about 1,340 USD. Minimum: from 1 piece for stock goods [F:price.posture-corrector.alibaba.moq1], 20 to 50 per style at small private label shops [F:alibaba.private-label.moq.small], 500 to 2,000 at big factories [F:alibaba.private-label.moq.oem]."
+price_level = "Posture corrector 2.20 USD at 1 piece [F:price.posture-corrector.alibaba.moq1] against 19.99 to 29.99 retail: under 0.12 before freight and duty. Clear phone case 0.28 USD at 10 pieces [F:price.phone-case-clear.alibaba.moq10]. Freight, duty and VAT decide, so run `landed`."
+delivery = "Weeks: production plus air or sea freight. Ask for DDP to your warehouse (know-how)."
+returns = "Trade Assurance refund within 30 days of delivery [F:alibaba.trade-assurance.refund.days], free of charge [F:alibaba.trade-assurance.cost]; easy return on orders under 3,000 USD in some countries [F:alibaba.easy-return.max-order]."
+connection = "Chat and Trade Assurance orders by hand. No verified buyer API. An agent can shortlist, write the RFQ and compare quotes; the owner sends money."
+invoice = "Yes: commercial invoice and packing list on request (know-how), needed for customs. Brand goods are not allowed without a licence."
+pros = ["Lowest unit cost of the list", "Escrow at no cost", "Private label from 20 to 50 pieces"]
+cons = ["Cash is locked before the first sale", "You are the importer: duty, VAT and safety papers are yours", "Import to Egypt as resale stock is not personal use [F:eg.customs.personal.register]"]
+use_when = "A product already sells through an agent and 100 pieces would cut landed cost by 30% or more."
+avoid_when = "You have no sales proof, or the total for goods and freight is more than the owner accepts to lose."
+first_step = "Send templates/supplier RFQ to 5 sellers with the same spec, order one sample each through Trade Assurance."
+unverified = ["Whether a buyer without a company is refused for some sellers", "Buyer API access"]
+facts = ["alibaba.dropship.on_request", "alibaba.card.fee", "alibaba.wire.fee", "price.posture-corrector.alibaba.moq1", "alibaba.private-label.moq.small", "alibaba.private-label.moq.oem", "price.phone-case-clear.alibaba.moq10", "alibaba.trade-assurance.refund.days", "alibaba.trade-assurance.cost", "alibaba.easy-return.max-order", "eg.customs.personal.register"]
+
+[[supplier]]
+id = "sup.cn-buying-agents"
+name = "1688 and Yiwu buying agents (Jingsourcing, Supplyia, Superbuy)"
+kind = "agent"
+ships_from = ["CN"]
+sells_into = ["worldwide"]
+who_can_join = "Open to foreign buyers; no company condition seen. 1688 terms ban bots [F:1688.terms.automation], so buy through an agent."
+cost = "Jingsourcing 5% with 100 USD minimum [F:jingsourcing.1688.fee]; Supplyia 10% under 500 USD [F:supplyia.fee.under500], 9% from 1,000 to 3,000 [F:supplyia.fee.1000-3000], 5% from 30,000 [F:supplyia.fee.over30000]; Superbuy no service fee on 1688 but 10% on other sites [F:superbuy.fee.other-platforms]. Under 1,000 USD of goods Supplyia is cheaper than Jingsourcing."
+price_level = "1688 price is often below Alibaba for the same item (know-how), unsourced here. Ask for the 1688 link and add fee + freight."
+delivery = "Consolidated freight, days by quote."
+returns = "Inspection before shipping is the only real protection: after export, returns do not pay (know-how)."
+connection = "Chat, spreadsheets, web panel. No Shopify app verified. An agent can prepare the order list and check quantities."
+invoice = "Agent issues a commercial invoice for customs (know-how); confirm it shows real values and your company."
+pros = ["Many small factories in one shipment", "Checks quality and repacks", "Fee is known in advance"]
+cons = ["Not dropshipping: you buy stock", "Small orders carry a high fee", "You are the importer"]
+use_when = "You need 3 or more different products from China in one box worth 500 USD or more."
+avoid_when = "One product from one factory: go straight to Alibaba with Trade Assurance."
+first_step = "Ask two agents for a quote on the same three 1688 links, with photos, weight, and freight to the destination."
+unverified = ["Price gap between 1688 and Alibaba", "Delivery days", "Minimum per product line"]
+facts = ["1688.terms.automation", "jingsourcing.1688.fee", "supplyia.fee.under500", "supplyia.fee.1000-3000", "supplyia.fee.over30000", "superbuy.fee.other-platforms"]
+
+[[supplier]]
+id = "sup.indiamart"
+name = "IndiaMART directory"
+kind = "wholesale_marketplace"
+ships_from = ["IN"]
+sells_into = ["IN", "worldwide"]
+who_can_join = "Anyone can ask sellers for quotes; buyers pay nothing [F:indiamart.buyer.fee]. Payment protection is for verified buyers in India only [F:indiamart.protection.domestic_only]."
+cost = "0 fee [F:indiamart.buyer.fee]. Minimum order is set by each seller, often not shown."
+price_level = "Cotton kurti 195 INR a piece from a Jaipur seller, before tax [F:indiamart.price.cotton-kurti]. No retail pair was read: check the shop price of the same type in the target country before you trust the gap."
+delivery = "Freight is arranged with the seller; no platform delivery."
+returns = "By agreement. The protection plan pays up to 500,000 INR [F:indiamart.protection.limit] and excludes foreign buyers, quality disputes and custom orders."
+connection = "Phone and chat leads; no feed, no buyer API found. An agent can write the request and score answers."
+invoice = "Sellers with a GST number can invoice (know-how). Ask for an export invoice."
+pros = ["Factory prices on cotton, jewellery, home textile and brass", "Free"]
+cons = ["A foreign buyer has no escrow", "No stock feed or dropship", "Phone calls from many sellers after one request"]
+use_when = "You want textile, jewellery or handicraft stock and can pay for a sample shipment first."
+avoid_when = "You need dropshipping, or you cannot risk an unprotected payment."
+first_step = "Ask 5 sellers with a TrustSEAL badge for sample, export invoice and price at 50, 100 and 300 pieces; pay the sample by a method that can be reversed."
+unverified = ["Export minimums and freight", "Retail price pair"]
+notes = "India dropship apps: Roposo Clout is no longer on the Shopify App Store [F:roposo.shopify.app.unlisted]."
+facts = ["indiamart.buyer.fee", "indiamart.protection.domestic_only", "indiamart.price.cotton-kurti", "indiamart.protection.limit", "roposo.shopify.app.unlisted"]
+
+[[supplier]]
+id = "sup.markaz"
+goods_share = [0.63, 0.63]
+name = "Markaz (Pakistan)"
+kind = "cod_platform"
+ships_from = ["PK", "CN"]
+sells_into = ["PK"]
+who_can_join = "Individuals allowed; profit goes to an Easypaisa or JazzCash wallet [F:markaz.join.individual], so in practice a resident of Pakistan."
+cost = "No joining or listing fee [F:markaz.join.fee], one unit is enough [F:markaz.moq]. Around 165 PKR delivery [F:markaz.delivery.fee] plus 50 PKR cash handling [F:markaz.cod.fee] per COD order."
+price_level = "Its own example: 800 PKR wholesale, 1,265 PKR at the door = 0.63 before ads and refused parcels [F:markaz.price.example]. Markaz itself speaks of a 15% margin [F:markaz.margin.advice]: paid ads do not fit unless you price far higher."
+delivery = "3 to 5 days from local stock [F:markaz.delivery.days]."
+returns = "Refused COD parcel is paid by the seller [F:markaz.refused_parcel]; national refusal rate 18 to 20% [F:pk.cod.rto]."
+connection = "Phone app and WhatsApp selling. Its Shopify app is no longer in the store [F:markaz.shopify.app.unlisted]; its pages still advertise a portal for Shopify and WooCommerce. No API found."
+invoice = "unknown."
+pros = ["No money needed to start", "Paid 48 to 72 hours after delivery [F:markaz.payout.hours]", "No company"]
+cons = ["Margins too thin for ads", "You pay refused parcels", "Shopify link broken or private", "Pakistan only"]
+use_when = "The owner lives in Pakistan and sells to people they reach free: WhatsApp, TikTok, groups."
+avoid_when = "You plan paid ads, or you live elsewhere."
+first_step = "Order two items to your own address, time them, then offer them to 20 contacts."
+unverified = ["Exact charge for a refused parcel", "Portal connection today", "Invoice"]
+notes = "HHC Dropshipping is the alternative with a live Shopify app since October 2026 [F:hhc.shopify.app], but its charges are published nowhere we could read: get them in writing first."
+facts = ["markaz.join.individual", "markaz.join.fee", "markaz.moq", "markaz.delivery.fee", "markaz.cod.fee", "markaz.price.example", "markaz.margin.advice", "markaz.delivery.days", "markaz.refused_parcel", "pk.cod.rto", "markaz.shopify.app.unlisted", "markaz.payout.hours", "hhc.shopify.app"]
+
+[[supplier]]
+id = "sup.zambeel"
+goods_share = [0.37, 0.45]
+name = "Zambeel"
+kind = "cod_platform"
+ships_from = ["AE", "SA", "PK"]
+sells_into = ["AE", "SA", "QA", "KW", "OM", "BH", "IQ", "PK"]
+who_can_join = "Any country, no local registration asked [F:zambeel.seller.anywhere]. Does not serve Egypt or Turkey [F:zambeel.countries]."
+cost = "Free plan, Gold 79 USD a month [F:zambeel.gold.monthly]. Per order: 20 AED in the UAE [F:zambeel.delivery-fee.ae], 26 SAR in Saudi Arabia [F:zambeel.delivery-fee.sa], including call and packing. Refused: 5 AED [F:zambeel.return-fee.ae], 7.5 SAR [F:zambeel.return-fee.sa]. Confirmation under 50%: 1 USD a lead [F:zambeel.low-confirmation.charge]."
+price_level = "Folding bed 130 AED [F:zambeel.cogs.folding-bed.ae] + 20 delivery = 150 against a suggested 330 to 405 AED: 0.37 to 0.45. Ads can be paid if 70% or more is delivered."
+delivery = "UAE 1 to 2 days [F:zambeel.uae.delivery.days], Saudi Arabia 1 to 3 [F:zambeel.delivery.days.sa]."
+returns = "Refused COD costs the small fee above and the item goes back to its stock. Defects after delivery: policy page exists, not read."
+connection = "Shopify app sends orders [F:zambeel.shopify.app]. No public API found. An agent can watch confirmation rate and stop ads when it drops under 50%."
+invoice = "unknown. Seller tax and consumer duties stay yours."
+pros = ["Goods already in the Gulf: no customs per parcel", "Weekly payout [F:zambeel.payout.weekly]", "Cheap refused parcel", "No stock to buy"]
+cons = ["Everybody sells the same catalogue", "Only five-star reviews in single digits", "80% delivery rate is its own claim"]
+use_when = "An owner abroad wants COD in the UAE or Saudi Arabia with ads and no stock."
+avoid_when = "The customer is in Egypt or Turkey, or the ad budget is under 10 test orders of product and refusals."
+first_step = "Open the free plan, take 3 items with cost + delivery under 0.45 of the local shop price, order one to a friend there."
+unverified = ["Payout method and minimum for a seller in Egypt", "Return window after delivery", "Invoice"]
+facts = ["zambeel.seller.anywhere", "zambeel.countries", "zambeel.gold.monthly", "zambeel.delivery-fee.ae", "zambeel.delivery-fee.sa", "zambeel.return-fee.ae", "zambeel.return-fee.sa", "zambeel.low-confirmation.charge", "zambeel.cogs.folding-bed.ae", "zambeel.uae.delivery.days", "zambeel.delivery.days.sa", "zambeel.shopify.app", "zambeel.payout.weekly"]
+
+[[supplier]]
+id = "sup.ksadrop"
+name = "KSA Drop"
+kind = "cod_platform"
+ships_from = ["SA", "AE"]
+sells_into = ["SA", "AE"]
+who_can_join = "No company papers asked [F:ksadrop.documents]; the portal opens after a first order sent on WhatsApp [F:ksadrop.entry]. Both statements come from a rival."
+cost = "App free, shipping and fulfilment billed apart [F:ksadrop.app.fee]; amounts not published."
+price_level = "unknown: see the catalogue after the first order."
+delivery = "About 95% of the catalogue in local warehouses, its own claim [F:ksadrop.stock.local]; days not stated."
+returns = "unknown. It claims 75% delivered [F:ksadrop.cod.success]: assume one parcel in four or more is refused."
+connection = "Shopify app since August 2026 [F:ksadrop.app.fee], one review; WhatsApp before that."
+invoice = "unknown."
+pros = ["Local Saudi stock", "Pays every Friday [F:ksadrop.payout]", "No company needed"]
+cons = ["Fees unknown before you start", "New app with one review", "Payout by bank or Binance: a crypto payout may be illegal or taxed where you live"]
+use_when = "You already sell in Saudi Arabia through Zambeel and want a second quote on the same item."
+avoid_when = "It would be your only supplier."
+first_step = "Ask on WhatsApp for product price, delivery fee and refused-parcel fee in writing, then send one real order."
+unverified = ["All fees", "Delivery days", "Refund rules", "Whether a bank transfer to Egypt works"]
+facts = ["ksadrop.documents", "ksadrop.entry", "ksadrop.app.fee", "ksadrop.stock.local", "ksadrop.cod.success", "ksadrop.payout"]
+
+[[supplier]]
+id = "sup.taager"
+name = "Taager"
+kind = "cod_platform"
+ships_from = ["EG", "SA", "AE"]
+sells_into = ["EG", "SA", "AE", "MA"]
+who_can_join = "No business registration needed to start, according to a rival [F:taager.no-registration]. Works in Egypt, Saudi Arabia and the Gulf [F:taager.countries.2026], Morocco since late 2025 [F:taager.morocco.launch]."
+cost = "No stock and no upfront payment [F:taager.model.no-inventory]. Delivery fee, refused-parcel fee and minimum withdrawal are not published."
+price_level = "unknown: Taager shows a base price and you add yours. Accept an item only when base price + delivery is under 0.45 of the price on noon, Amazon.eg or Facebook shops (know-how)."
+delivery = "Handled by Taager inside each country; days not published."
+returns = "Profit is paid only after delivery is confirmed [F:taager.payout.trigger]; who pays a refused parcel is not published."
+connection = "Own app and web panel. Its WooCommerce plugin was closed for a security issue [F:taager.woocommerce.plugin.closed]; no public API or Shopify app verified. Expect to enter orders by hand or sheet."
+invoice = "unknown. Not a source for noon or Amazon until you hold a tax invoice."
+pros = ["The only large platform with Egyptian stock and COD open to an individual", "No cash in goods", "China buying office since April 2026 [F:taager.china.office]"]
+cons = ["No published fees", "No verified automation", "Same goods as thousands of sellers", "Law gives the buyer 14 days to return [F:eg.return.distance.days]"]
+use_when = "The owner lives in Egypt, has ad money but no stock, and accepts manual order entry."
+avoid_when = "You need an API, brand packaging or a product nobody else has."
+first_step = "Owner opens a merchant account and writes down for 5 items: base price, delivery fee by governorate, refused fee, withdrawal minimum, days to pay. Fill `state/` with those before any ad."
+unverified = ["Every fee", "Payout cycle and minimum", "Refused-parcel cost", "API"]
+facts = ["taager.no-registration", "taager.countries.2026", "taager.morocco.launch", "taager.model.no-inventory", "taager.payout.trigger", "taager.woocommerce.plugin.closed", "taager.china.office", "eg.return.distance.days"]
+
+[[supplier]]
+id = "sup.cairo-wholesale"
+name = "Cairo wholesale markets (Attaba, Mousky, Abdel Aziz street)"
+kind = "wholesaler_market"
+ships_from = ["EG"]
+sells_into = ["EG"]
+who_can_join = "Anyone who walks in; shops sell wholesale and half-wholesale [F:eg.wholesale.attaba.mobile]."
+cost = "No fee. Phone accessories can be bought in small quantities on Abdel Aziz street [F:eg.wholesale.abdelaziz.small_qty]."
+price_level = "unknown: no page prints prices. Rule: buy only when price + delivery is under 0.45 of the lowest price on noon or Amazon.eg for the same item (know-how)."
+delivery = "You carry the goods home and ship with your own courier."
+returns = "By word with the shop. Buy 5 to 10 pieces first and agree on exchange of faulty ones (know-how)."
+connection = "None: visit, phone, WhatsApp. An agent can prepare the price list to fill, compare with marketplaces and build the listings."
+invoice = "Ask for a tax invoice [F:eg.wholesale.invoice.advice]: without it no proof of origin on marketplaces and no VAT deduction."
+pros = ["Goods in hand the same day: own photos and video", "Smallest cash risk for an owner in Egypt", "No customs"]
+cons = ["No feed, prices move", "Many copies of brands: refuse them", "Time cost of visits"]
+use_when = "The owner is in Egypt, has 2,000 to 10,000 EGP and wants stock with real photos."
+avoid_when = "The owner lives abroad, or the plan needs hundreds of products."
+first_step = "Visit with a list of 10 products, note price at 1, 10 and 50 pieces, invoice yes or no, and buy 5 pieces of the best two."
+unverified = ["Unit prices", "Which shops give tax invoices"]
+notes = "Cartona and similar apps serve food and grocery shops [F:cartona.buyers.eg]."
+facts = ["eg.wholesale.attaba.mobile", "eg.wholesale.abdelaziz.small_qty", "eg.wholesale.invoice.advice", "cartona.buyers.eg"]
+
+[[supplier]]
+id = "sup.dragon-mart"
+name = "Dragon Mart Dubai"
+kind = "wholesaler_market"
+ships_from = ["AE"]
+sells_into = ["AE", "SA", "OM", "BH", "QA", "KW"]
+who_can_join = "Anyone; more than 6,000 shops and kiosks for business and private buyers [F:dragonmart.shops]."
+cost = "No fee. Each shop sets its own minimum; prices are negotiated [F:dragonmart.bargain]."
+price_level = "unknown: no page prints prices. Ask the price at three quantities."
+delivery = "You collect or the shop delivers inside the UAE; then your own courier."
+returns = "Agree in writing: company, quantity, unit price, VAT, delivery terms [F:dragonmart.quote.rule]."
+connection = "Visit and WhatsApp. No feed. An agent can prepare quote requests and compare."
+invoice = "Ask for a VAT invoice with the shop name. Cosmetics, toys and supplements need registration in the UAE [F:ae.montaji.registration]."
+pros = ["Chinese goods without importing them yourself", "See and film the product before you buy", "Small first order is possible (know-how)"]
+cons = ["Needs a person in Dubai", "Shops differ in papers and quality", "Costs more than China"]
+use_when = "The owner or a partner lives in the UAE and needs 10 to 100 pieces this week."
+avoid_when = "Nobody is on the spot: use Zambeel or a China agent."
+first_step = "Collect three written quotes for one product at 10, 50 and 200 pieces, with VAT invoice yes or no."
+unverified = ["Unit prices and minimums", "Trade licence request at some shops", "State of its online shop"]
+facts = ["dragonmart.shops", "dragonmart.bargain", "dragonmart.quote.rule", "ae.montaji.registration"]
+
+[[supplier]]
+id = "sup.lonca"
+name = "Lonca (Turkish women fashion, online)"
+kind = "wholesale_marketplace"
+ships_from = ["TR"]
+sells_into = ["worldwide"]
+who_can_join = "Businesses only by its terms [F:lonca.buyers.business_only]; no VAT id rule was found on the pages read."
+cost = "No minimum beyond one pack per brand [F:lonca.moq]; no fee seen."
+price_level = "Dresses from 4.85 USD [F:lonca.dress.price.min]; sample 15.86 USD [F:lonca.dress.sample.eyyo]. At a shop price of 45 USD before tax the sample dress is 0.35 before freight and duty."
+delivery = "7 to 10 days in one parcel [F:lonca.delivery.days]; customs extra outside its cleared countries."
+returns = "Exchange only, within 7 days of receipt [F:lonca.exchange.days]. Your customers returning sizes is your cost."
+connection = "Website. No dropshipping [F:lonca.dropshipping], no app or feed found. An agent can shortlist and write listings; you hold the stock and take your own photos."
+invoice = "Invoice by e-mail when the order is ready [F:lonca.invoice]."
+pros = ["Small packs from many brands in one parcel", "Invoice", "Short transit to Europe and the Gulf"]
+cons = ["You buy a full size run and keep the odd sizes", "No refunds", "No dropshipping, though GemPages lists it as a dropship supplier"]
+use_when = "You sell women fashion from your own stock, with 300 to 1,000 USD for the first packs."
+avoid_when = "You want no stock, or you sell where returns of fashion pass 30%."
+first_step = "Register the business, buy one pack each of three dresses, sell them with own photos before a second pack."
+unverified = ["Freight price to the target country", "Trade papers checked at sign-up", "EU origin paper for lower duty"]
+facts = ["lonca.buyers.business_only", "lonca.moq", "lonca.dress.price.min", "lonca.dress.sample.eyyo", "lonca.delivery.days", "lonca.exchange.days", "lonca.dropshipping", "lonca.invoice"]
+
+[[supplier]]
+id = "sup.merter-laleli"
+name = "Merter and Laleli wholesalers and portals (Turkopt, Istanbul Fashion Center, Clos)"
+kind = "wholesaler_market"
+ships_from = ["TR"]
+sells_into = ["worldwide"]
+who_can_join = "Shops and portals sell to anyone who buys packs; most have no minimum in general [F:turkey.wholesale.vendor.moq], the portals do."
+cost = "Turkopt 300 USD [F:turkopt.moq], Istanbul Fashion Center 800 USD [F:istanbulfashioncenter.moq], Clos 1,000 USD [F:clos.moq]; a personal shopper from about 1,000 USD [F:turkey.wholesale.personal-shopper.min]."
+price_level = "Dress 8 to 14 USD bought direct at 20 to 50 pieces a style [F:merter.dress.price] [F:merter.dress.moq] (weak source). At 45 USD before tax that is 0.18 to 0.31 before freight and duty."
+delivery = "Air cargo in days, by weight; quote per shipment."
+returns = "Faulty pieces by agreement; no return of unsold sizes (know-how)."
+connection = "WhatsApp, visit, web portals. No verified feed. An agent can collect catalogues and compare prices."
+invoice = "Ask for an export invoice in the name of your company; some shops prefer cash without papers (know-how): refuse."
+pros = ["Best price level of the Turkish options", "Fresh styles every week", "Short transit to the Gulf, Egypt and Europe"]
+cons = ["Stock and size risk is yours", "Language and trust: pay small first", "Copies of brands are common: refuse them"]
+use_when = "You have a fashion store with proven styles and at least 1,000 USD for stock."
+avoid_when = "First store, no fashion sales yet: start with one Lonca pack."
+first_step = "Order the smallest pack from two portals, measure every size, then ask for the price at 50 pieces."
+unverified = ["Prices from the shops themselves", "Freight per kg", "Return terms"]
+facts = ["turkey.wholesale.vendor.moq", "turkopt.moq", "istanbulfashioncenter.moq", "clos.moq", "turkey.wholesale.personal-shopper.min", "merter.dress.price", "merter.dress.moq"]
+
+[[supplier]]
+id = "sup.tr-private-label"
+name = "Turkish private label clothing workshops"
+kind = "wholesaler_market"
+ships_from = ["TR"]
+sells_into = ["worldwide"]
+who_can_join = "Anyone with a spec and a deposit. A business name is needed for the export invoice (know-how)."
+cost = "Minimum 100 to 500 pieces [F:tr.private_label.moq]; sample 50 to 150 USD a style [F:tr.private_label.sample]; 30% deposit and 70% before shipment [F:tr.private_label.deposit]."
+price_level = "T-shirt 4.25 to 7.70 USD FOB [F:tr.private_label.tshirt.fob]; at 25 USD before tax that is 0.17 to 0.31 before freight and duty. First order of 100: 425 to 770 USD plus sample and freight."
+delivery = "6 to 10 weeks design to shipment [F:tr.private_label.lead]; the same page gives 16 to 22 weeks from concept."
+returns = "Defects by contract only: agree a tolerance and hold the 70% until inspection (know-how)."
+connection = "E-mail and WhatsApp. An agent can write the tech pack, compare quotes and track dates."
+invoice = "Yes, factory invoice; the brand is yours, so no authorisation problem on marketplaces."
+pros = ["Own brand: nobody can undercut the same item", "Lower minimum than most big Chinese factories [F:alibaba.private-label.moq.oem]", "Neighbour to Europe and the Gulf"]
+cons = ["All cash out before goods arrive", "Weeks before the first sale", "A wrong size chart kills the batch"]
+use_when = "A design already sells 30 or more a month in print on demand or from ready stock."
+avoid_when = "No proven design, or 1,500 USD is money the owner cannot lose."
+first_step = "Send one tech pack to 5 workshops, ask price at 100, 300 and 500 pieces per colour, order one paid sample from two."
+unverified = ["Prices from named factories", "Whether the minimum is per colour"]
+facts = ["tr.private_label.moq", "tr.private_label.sample", "tr.private_label.deposit", "tr.private_label.tshirt.fob", "tr.private_label.lead", "alibaba.private-label.moq.oem"]
+
+[[supplier]]
+id = "sup.ews-xml"
+goods_share = [0.60, 0.60]
+name = "EWS home and kitchen XML dealer (Turkey)"
+kind = "domestic_catalogue"
+ships_from = ["TR"]
+sells_into = ["TR"]
+who_can_join = "Turkish sellers; three dealer types, one of them for shops without a courier contract [F:ews.dealer.no_cargo_contract]. Marketplaces need a Turkish tax-paying company [F:trendyol.kyc.company.tr]."
+cost = "Fee not published. Turkish XML suppliers mostly charge membership or a monthly package [F:turkey.xml-supplier.fee]."
+price_level = "40% off its list price [F:ews.xml.discount], so cost is 0.60 of it: just under the 0.65 limit in your own shop. On Trendyol with 19.32% kitchen commission [F:trendyol.commission.kitchen.tr] about 0.21 is left for 81.95 TRY cargo [F:trendyol.tex.2desi.tr] and 10.99 TRY service fee [F:trendyol.service-fee.2026-11.tr]: loss under about 450 TRY list price (fees counted without their VAT)."
+delivery = "Supplier ships inside Turkey; days not stated. If it is late, the marketplace fines you [F:trendyol.dropshipping.supplier-delay.tr]."
+returns = "unknown. Buyers have 14 days [F:tr.return.days]: agree the return address in writing."
+connection = "XML feed with product, price and stock into Ticimax, ikas, IdeaSoft or an integrator. An agent can filter the feed by margin and raise prices when the feed moves."
+invoice = "Turkish suppliers invoice you and you invoice the customer (know-how); confirm before the first order."
+pros = ["Highest dealer discount found in Turkey", "No stock", "Local delivery without customs"]
+cons = ["Source is an undated article", "Thin after marketplace commission", "Same feed at many sellers"]
+use_when = "You have a Turkish company and your own shop, and sell items above 450 TRY."
+avoid_when = "You have no Turkish company, or plan to sell cheap items on Trendyol."
+first_step = "Ask EWS for fee, discount on which price (with or without VAT), stock update interval and return address; then price 20 items with the numbers above."
+unverified = ["Fee", "Discount today", "Returns", "Stock update interval"]
+notes = "Stok Hanem: 2,000 TRY for the feed, old figure [F:stokhanem.xml.fee]. Yeni Toptanci: free feed, dealer price unknown [F:yenitoptanci.xml.fee]. Turuncix: 10,000 products, terms unknown [F:turuncix.catalogue]."
+facts = ["ews.dealer.no_cargo_contract", "trendyol.kyc.company.tr", "turkey.xml-supplier.fee", "ews.xml.discount", "trendyol.commission.kitchen.tr", "trendyol.tex.2desi.tr", "trendyol.service-fee.2026-11.tr", "trendyol.dropshipping.supplier-delay.tr", "tr.return.days", "stokhanem.xml.fee", "yenitoptanci.xml.fee", "turuncix.catalogue"]
+
+[[supplier]]
+id = "sup.yokyok-xml"
+goods_share = [0.75, 0.75]
+name = "YokYok XML (Turkey, clothing, shoes, cosmetics)"
+kind = "domestic_catalogue"
+ships_from = ["TR"]
+sells_into = ["TR"]
+who_can_join = "Turkish sellers with a shop that reads XML; marketplaces need a Turkish tax-paying company [F:trendyol.kyc.company.tr]."
+cost = "Monthly, yearly or lifetime package [F:yokyok.plans]; amounts not printed."
+price_level = "You keep 25% of each sale [F:yokyok.commission]: cost is 0.75 of the price. Ads cannot be paid. On Trendyol clothing at 21.36% [F:trendyol.commission.apparel.tr] 3.6% is left before cargo: a loss on every order."
+delivery = "Supplier ships inside Turkey; days not stated."
+returns = "unknown; 14-day right applies [F:tr.return.days]."
+connection = "XML feed. An agent can import and filter."
+invoice = "unknown."
+pros = ["Wide catalogue without stock"]
+cons = ["Margin too thin for ads and for marketplaces", "Paid package on top"]
+use_when = "Only for a Turkish shop with free traffic that needs to fill a category."
+avoid_when = "You plan any paid ad or any marketplace sale."
+first_step = "Do nothing until YokYok confirms a dealer discount of 40% or more in writing."
+unverified = ["Package price", "Commission today", "Returns"]
+facts = ["trendyol.kyc.company.tr", "yokyok.plans", "yokyok.commission", "trendyol.commission.apparel.tr", "tr.return.days"]
+
+[[supplier]]
+id = "sup.bigbuy"
+name = "BigBuy"
+kind = "domestic_catalogue"
+ships_from = ["ES"]
+sells_into = ["EU"]
+who_can_join = "Resellers; terms are B2B only [F:bigbuy.no_withdrawal]. Papers asked at sign-up: unknown"
+cost = "API, feed and dropshipping need the Ecommerce Pack [F:bigbuy.ecommerce-pack.api]: 89 EUR a month [F:bigbuy.ecommerce-pack.monthly] plus 89 EUR once [F:bigbuy.setup.fee], so 178 EUR before the first sale. Marketplaces Pack 119 EUR a month [F:bigbuy.marketplace-pack.monthly]. No minimum order [F:bigbuy.minimum]"
+price_level = "Unknown before sign-up. One reviewer puts net margin at 10-20% after ads and fees [F:bigbuy.net_margin.claim]. Compare 20 exported items with street prices before paying for a pack"
+delivery = "Preparation 24-48 hours [F:bigbuy.dispatch.hours]; transit days by country unknown"
+returns = "Not taken: no refund for goods that are not faulty [F:bigbuy.returns.not_faulty]; damage claims within 5 days [F:bigbuy.claim.days]. EU buyers may return for 14 days [F:eu.consumer.withdrawal_days], so those goods become your stock"
+connection = "API and CSV/XML with the Ecommerce Pack; a Shopify app exists (know-how). An agent can sync stock and send orders by API once the pack and a prepaid balance are in place (know-how)"
+invoice = "The terms name an invoice with the goods; format not read"
+pros = ["No minimum, single units", "Stock in Europe, no import duty for EU buyers (know-how)", "No fixed term [F:bigbuy.commitment]"]
+cons = ["Change-of-mind returns are your loss [F:bigbuy.no_withdrawal]", "Brands may close marketplaces to you [F:bigbuy.brands.channel_check]", "178 EUR before one sale", "Same catalogue in thousands of shops (know-how)"]
+use_when = "You sell in several EU countries from organic or marketplace traffic and the exported price check shows goods share at or under 0.65"
+avoid_when = "You plan paid ads on its branded goods without a checked price list"
+first_step = "Open the free account [F:bigbuy.catalogue.free], pick 20 items, record wholesale plus shipping against the lowest Google Shopping price"
+facts = ["bigbuy.no_withdrawal", "bigbuy.ecommerce-pack.api", "bigbuy.ecommerce-pack.monthly", "bigbuy.setup.fee", "bigbuy.marketplace-pack.monthly", "bigbuy.minimum", "bigbuy.net_margin.claim", "bigbuy.dispatch.hours", "bigbuy.returns.not_faulty", "bigbuy.claim.days", "eu.consumer.withdrawal_days", "bigbuy.commitment", "bigbuy.brands.channel_check", "bigbuy.catalogue.free"]
+unverified = ["Ship-from ES (know-how)", "Papers asked", "Shipping prices by country", "Real price pairs", "Whether a company outside the EU and UK, such as an Egyptian one, is accepted"]
+
+[[supplier]]
+id = "sup.dropxl"
+goods_share = [0.80, 0.88]
+name = "dropXL (vidaXL)"
+kind = "domestic_catalogue"
+ships_from = ["NL"]
+sells_into = ["EU", "GB", "US", "AU", "JP", "AE"]
+who_can_join = "Company or sole trader only [F:dropxl.who.business_only] with a valid tax number [F:dropxl.who.tax_number]; KYC needs a paying account in the company name [F:dropxl.who.kyc_payer]"
+cost = "30 EUR a month [F:dropxl.monthly] for each delivery country [F:dropxl.account.per_country]; no minimum named"
+price_level = "12-20% off vidaXL's own price [F:dropxl.discount.typical], best 16-30% by country [F:dropxl.discount.best]: goods share 0.80-0.88 of the price before tax. Too high for ads"
+delivery = "5-14 days [F:dropxl.delivery.days]"
+returns = "dropXL handles requests [F:dropxl.returns.handled], but gives no withdrawal right in Norway, UK, USA and UAE [F:dropxl.returns.no_withdrawal]: change-of-mind returns there cost you the goods"
+connection = "CSV or XML feed, plugin or API [F:dropxl.feed]. An agent can sync stock and place orders by API from a wallet the owner tops up"
+invoice = "Invoice download per order [F:dropxl.invoice]"
+pros = ["Furniture and garden, heavy goods shipped for you", "Feed, API and invoices", "Sells into the UAE as well as the EU"]
+cons = ["vidaXL sells the same item at its own price and you must name the brand [F:dropxl.brand.vidaxl]", "Fee multiplies by country", "Goods share above 0.65 [F:dropxl.discount.typical]"]
+use_when = "You own free traffic (search content, marketplace listings) for furniture in one country"
+avoid_when = "Any paid ads; UK or US sales without a returns reserve"
+first_step = "Check your tax number against the KYC list, then open one country only and compare 20 items with vidaXL's shop"
+facts = ["dropxl.who.business_only", "dropxl.who.tax_number", "dropxl.who.kyc_payer", "dropxl.monthly", "dropxl.account.per_country", "dropxl.discount.typical", "dropxl.discount.best", "dropxl.delivery.days", "dropxl.returns.handled", "dropxl.returns.no_withdrawal", "dropxl.feed", "dropxl.invoice", "dropxl.brand.vidaxl"]
+unverified = ["Who pays return freight", "Whether an Egyptian tax number passes KYC", "Warehouse countries beyond NL (know-how)"]
+
+[[supplier]]
+id = "sup.brandsgateway"
+goods_share = [0.40, 0.40]
+name = "BrandsGateway"
+kind = "domestic_catalogue"
+ships_from = []
+sells_into = ["worldwide"]
+who_can_join = "Adults who can sign a contract; a VAT number removes VAT; no company rule found in the terms"
+cost = "209 USD a month for 1,000 products [F:brandsgateway.grow.monthly]; API or CSV 459 USD a month [F:brandsgateway.api.monthly]; never refunded [F:brandsgateway.subscription.no_refund]"
+price_level = "One handbag example at 0.40 of list price [F:pair.brandsgateway.versace]. Designer goods sell far below list, so test against street price"
+delivery = "3-5 business days in Europe, 5-8 outside [F:brandsgateway.delivery.days]"
+returns = "14 days after delivery to your customer [F:brandsgateway.returns.days]; who pays the label inside the window is not clear"
+connection = "Shopify, Wix and WooCommerce apps, CSV, REST API on the dearer plans. An agent can run orders by API"
+invoice = "Courier order invoices can be downloaded from the account (terms, Art. 5, summary)"
+pros = ["Returns accepted, rare for dropship", "All marketplaces allowed by the supplier [F:brandsgateway.marketplaces]", "High order value (know-how)"]
+cons = ["209 USD a month before a sale", "No refund of the plan", "Brands or marketplaces can still ask for authorisation (know-how)", "Street prices beat list prices"]
+use_when = "You already sell designer fashion and 20 checked items land at or under 0.65 of the street price, shipping included"
+avoid_when = "New store with no buyers, or ads built on list-price discounts"
+first_step = "Open the free account, check 20 items against Google Shopping prices, then take one month, not a year"
+facts = ["brandsgateway.grow.monthly", "brandsgateway.api.monthly", "brandsgateway.subscription.no_refund", "pair.brandsgateway.versace", "brandsgateway.delivery.days", "brandsgateway.returns.days", "brandsgateway.marketplaces"]
+unverified = ["Shipping starts near 21 EUR or 23 USD per warehouse order (terms read, wording not captured)", "Warehouse countries", "Proof of authenticity papers", "Ship-from countries"]
+
+[[supplier]]
+id = "sup.griffati"
+name = "Griffati (Sync2Fashion app)"
+kind = "domestic_catalogue"
+ships_from = ["IT"]
+sells_into = []
+who_can_join = "Shopify stores through the app; contract terms could not be opened"
+cost = "90 USD a month [F:griffati.starter.monthly] or 190 USD with 10% off goods [F:griffati.plus.monthly]; goods and shipping on top [F:griffati.shipping.extra]"
+price_level = "unknown: no discount published on the page read"
+delivery = "unknown"
+returns = "unknown"
+connection = "Shopify app: product import, live stock, automatic orders and tracking. An agent can run it inside the store after the owner installs it"
+invoice = "unknown"
+pros = ["Less than half the BrandsGateway entry price", "Automatic orders on the cheapest plan", "App rating 4.3 from 34 reviews [F:griffati.app.rating]"]
+cons = ["Price, returns and delivery not public", "One-day trial only", "Reviewers complain about cost for the service"]
+use_when = "Shopify designer-fashion test where BrandsGateway is too dear and the first month's price check passes"
+avoid_when = "You cannot check prices within the one-day trial"
+first_step = "Write to the supplier for the dropship contract and a price file before installing"
+facts = ["griffati.starter.monthly", "griffati.plus.monthly", "griffati.shipping.extra", "griffati.app.rating"]
+unverified = ["Margin", "Returns", "Delivery days", "Company papers", "Contract terms: site refused the pages", "Countries served"]
+
+[[supplier]]
+id = "sup.syncee"
+goods_share = [0.50, 0.70]
+name = "Syncee"
+kind = "wholesale_marketplace"
+ships_from = ["US", "CA", "GB", "EU", "AU"]
+sells_into = ["worldwide"]
+who_can_join = "Established online stores on a supported platform, worldwide [F:syncee.who]"
+cost = "Free plan [F:syncee.free_plan]; Basic 39.99 USD a month for 100 products [F:syncee.basic.monthly], Pro 59.99 for 250 [F:syncee.pro.monthly], Business 99.99 for 10,000 [F:syncee.business.monthly]"
+price_level = "Suggested margin usually 30-50% [F:syncee.margin.typical]: goods share 0.50-0.70 before shipping. Only the suppliers near 50% can carry ads"
+delivery = "Set by each supplier; no platform figure"
+returns = "Set by each supplier"
+connection = "Apps for Shopify and other platforms; orders and tracking sync. An agent can filter by country and margin, then import"
+invoice = "From each supplier; ask before ordering (know-how)"
+pros = ["Local suppliers in five regions under one app", "Free plan to look first", "Prices and delivery visible per product (know-how)"]
+cons = ["Terms differ by supplier", "Shipping can push the share above 0.65", "Some suppliers must approve you (know-how)"]
+use_when = "You want local stock in the US, UK or EU and will filter to margins of 45% or more"
+avoid_when = "You need one contract, one return rule and one invoice"
+first_step = "On the free plan list 20 items with ship-from in your market and compute (goods + shipping) / price"
+facts = ["syncee.who", "syncee.free_plan", "syncee.basic.monthly", "syncee.pro.monthly", "syncee.business.monthly", "syncee.margin.typical"]
+unverified = ["Return rules by supplier", "Real price pairs"]
+
+[[supplier]]
+id = "sup.aw-dropship"
+name = "AW Dropship (Ancient Wisdom)"
+kind = "wholesaler_market"
+ships_from = ["GB", "SK"]
+sells_into = ["GB", "EU", "NO", "CH"]
+who_can_join = "Trading businesses, free [F:awdropship.who]. EU site serves EEA and EFTA only [F:awdropship.eu.countries]; use the UK site for the UK"
+cost = "No subscription [F:awdropship.fee]; no order fee found except 1 GBP under 3 GBP of goods (page summary). UK delivery 2.99 GBP to 2 kg [F:awdropship.shipping.uk]"
+price_level = "Hidden until sign-up. Every item then shows your price and the recommended retail price. Small gifts need two or more per order to carry delivery"
+delivery = "Dispatch 1-2 working days [F:awdropship.dispatch.days], then 2-5 days in the UK"
+returns = "14 days to announce [F:awdropship.returns.days], you pay postage [F:awdropship.returns.postage], opened packs refused"
+connection = "Store channels such as Shopify upload products; API, CSV or JSON for the rest [F:awdropship.api]. An agent can run stock and price sync alone"
+invoice = "No paper in the parcel [F:awdropship.paperwork]; invoice route to you not read"
+pros = ["No monthly fee", "API and feeds free of charge as far as read", "Both retail and trade price shown per item", "Fast UK delivery"]
+cons = ["Low order value", "UK site does not ship to Germany", "US shipments were read as suspended", "Return window as short as your buyer's"]
+use_when = "First UK or EU test with little cash: gifts, aromatherapy, home fragrance, sold in bundles"
+avoid_when = "Single items under about 15 GBP on paid ads (know-how)"
+first_step = "Register the business, export the list, keep items where (price + 2.99) is at most 0.65 of the bundle price before VAT"
+facts = ["awdropship.who", "awdropship.eu.countries", "awdropship.fee", "awdropship.shipping.uk", "awdropship.dispatch.days", "awdropship.returns.days", "awdropship.returns.postage", "awdropship.api", "awdropship.paperwork"]
+unverified = ["Trade against retail price", "SK warehouse for the EU site (know-how)", "Whether a company outside the EU and UK, such as an Egyptian one, is accepted", "Invoice format"]
+
+[[supplier]]
+id = "sup.avasam"
+name = "Avasam"
+kind = "wholesale_marketplace"
+ships_from = ["GB"]
+sells_into = ["GB"]
+who_can_join = "unknown for companies outside the UK"
+cost = "Starter 24.99 GBP a month before VAT [F:avasam.starter.monthly.uk], Advanced 49.99 [F:avasam.advanced.monthly.uk], order fee 0% [F:avasam.transaction-fee.uk]"
+price_level = "unknown: trade prices need a login"
+delivery = "Suppliers dispatch within 24 hours on business days [F:avasam.dispatch.hours]; transit days unknown"
+returns = "Change of mind accepted for 30 days from shipping [F:avasam.returns.days]; refund goes to your Avasam balance [F:avasam.refund.wallet]"
+connection = "Listing to Shopify, WooCommerce, BigCommerce and marketplaces from the panel; API not seen in the pages read"
+invoice = "Invoices downloadable in the panel [F:avasam.invoice]"
+pros = ["Takes change-of-mind returns", "No order fee", "UK stock and downloadable invoices"]
+cons = ["Monthly fee before any price is visible", "Refund stays in the wallet", "Trade prices unknown"]
+use_when = "UK store that needs a supplier who takes 14-day returns"
+avoid_when = "You cannot cancel after a one-month price check"
+first_step = "Ask support for prices on 20 items, then take Starter for one month"
+facts = ["avasam.starter.monthly.uk", "avasam.advanced.monthly.uk", "avasam.transaction-fee.uk", "avasam.dispatch.hours", "avasam.returns.days", "avasam.refund.wallet", "avasam.invoice"]
+unverified = ["Trade prices", "Who may join from abroad", "API"]
+
+[[supplier]]
+id = "sup.hatoch"
+goods_share = [0.85, 0.85]
+name = "Hatoch"
+kind = "brand_dealer"
+ships_from = ["DE"]
+sells_into = ["DE"]
+who_can_join = "Businesses with a trade registration not older than 12 months and a VAT ID [F:hatoch.requirements]"
+cost = "4.90 EUR net per dropship order [F:hatoch.dropship.fee]; no minimum on dropship [F:hatoch.dropship.minimum]"
+price_level = "15% off its own shop price [F:hatoch.reseller.discount]: goods share 0.85 plus the fee. Cannot carry ads"
+delivery = "DHL, 2-4 working days [F:hatoch.delivery.days]"
+returns = "Go through you [F:hatoch.returns]; you need a German address"
+connection = "No feed or API on the page; orders by hand (an agent can draft them)"
+invoice = "Trade invoice; pay by invoice after three prepaid orders and a credit check (summary)"
+pros = ["Fast German delivery", "Prices are not tied", "eBay, Kaufland and Otto allowed"]
+cons = ["Goods share 0.85", "No Amazon [F:hatoch.amazon.banned]", "Germany only [F:hatoch.countries]", "No feed"]
+use_when = "You already have a German shop in its niche and need a filler item"
+avoid_when = "Everything else, ads above all"
+first_step = "Skip unless a customer already asks for the item"
+facts = ["hatoch.requirements", "hatoch.dropship.fee", "hatoch.dropship.minimum", "hatoch.reseller.discount", "hatoch.delivery.days", "hatoch.returns", "hatoch.amazon.banned", "hatoch.countries"]
+unverified = ["Stock feed"]
+
+[[supplier]]
+id = "sup.hurtownia-przemyslowa"
+goods_share = [0.80, 0.95]
+name = "Hurtownia Przemyslowa"
+kind = "wholesaler_market"
+ships_from = ["PL"]
+sells_into = ["PL"]
+who_can_join = "Shops, marketplace sellers and small unregistered sellers, as read on its page; no tax number rule named"
+cost = "No subscription; packing 2 PLN, bulky 9-25 PLN (page summary); no minimum [F:hurtprzem.minimum]"
+price_level = "5-20% off its own shop price [F:hurtprzem.dropship.discount]: goods share 0.80-0.95. Cannot carry ads"
+delivery = "Same-day dispatch before 10:00 [F:hurtprzem.dispatch]; transit days unknown"
+returns = "Its return offer excludes discounted orders [F:hurtprzem.no_returns]: change-of-mind returns are your stock"
+connection = "Free XML or CSV, stock refreshed hourly [F:hurtprzem.feed]. An agent can sync stock; order entry route not read"
+invoice = "One invoice per order, by e-mail"
+pros = ["Hourly free feed", "No minimum", "Invoice per order"]
+cons = ["Goods share 0.80 or more", "No returns", "Its own shop undercuts you"]
+use_when = "Polish marketplace seller adding tools and workshop goods with no ad cost"
+avoid_when = "Paid ads, or sales outside Poland"
+first_step = "Take the XML and keep only lines with the 20% discount"
+facts = ["hurtprzem.minimum", "hurtprzem.dropship.discount", "hurtprzem.dispatch", "hurtprzem.no_returns", "hurtprzem.feed"]
+unverified = ["Shipping price", "Delivery abroad", "Way to send orders"]
+
+[[supplier]]
+id = "sup.dropshippers-pl"
+goods_share = [0.55, 0.75]
+name = "Dropshippers.pl"
+kind = "wholesaler_market"
+ships_from = ["PL"]
+sells_into = ["EU"]
+who_can_join = "Company with a Polish tax number and register entry [F:dropshipperspl.who]; foreign firms with an EU VAT number are accepted per the same page"
+cost = "Free panel, XML and CSV import [F:dropshipperspl.fee]; no minimum [F:dropshipperspl.minimum]"
+price_level = "25-45% below suggested retail [F:dropshipperspl.below_srp]; its example is 0.596 of the net price [F:pair.dropshipperspl.99]. It names 18-30% left after Allegro fees and shipping [F:dropshipperspl.margin_after_costs]"
+delivery = "Poland, Germany, Czechia 1-3 days, rest of EU 3-5 [F:dropshipperspl.delivery.days]"
+returns = "It receives your customers' returns and corrects the invoice [F:dropshipperspl.returns]; 14 days, original box, no shipping refund"
+connection = "XML catalogue, CSV order upload; API for advanced users. An agent can do stock, orders and returns alone after sign-up"
+invoice = "VAT invoice per day or per order [F:dropshipperspl.invoice]"
+pros = ["Best checked price level in this European set", "No fee or minimum", "Takes returns", "Covers DE and CZ in 1-3 days"]
+cons = ["Needs EU VAT registration", "Suggested price may be above street price", "Shipping price not public", "Single example price only"]
+use_when = "You have or will open an EU company and sell in PL, DE or CZ"
+avoid_when = "No EU VAT number"
+first_step = "Register, download the XML, compute (net price + shipping) / street price before VAT and keep lines at or under 0.65"
+facts = ["dropshipperspl.who", "dropshipperspl.fee", "dropshipperspl.minimum", "dropshipperspl.below_srp", "pair.dropshipperspl.99", "dropshipperspl.margin_after_costs", "dropshipperspl.delivery.days", "dropshipperspl.returns", "dropshipperspl.invoice"]
+unverified = ["Shipping price", "Real price pairs beyond the one example", "How foreign VAT holders are approved"]
+
+[[supplier]]
+id = "sup.ankorstore"
+name = "Ankorstore"
+kind = "wholesale_marketplace"
+ships_from = ["EU", "GB"]
+sells_into = ["EU", "GB"]
+who_can_join = "Registered retailer with a local registration number [F:ankorstore.who]; no VAT number needed [F:ankorstore.no_vat]; marketplace-only sellers refused [F:ankorstore.marketplace_only.refused]"
+cost = "Free to buy; each brand sets its minimum [F:ankorstore.terms.brand-set]; shipping by brand; pay after 30 or 60 days free of charge [F:ankorstore.terms.free]"
+price_level = "unknown; about half of retail is usual for gift wholesale (know-how)"
+delivery = "Set by each brand"
+returns = "No returns service; the brand may refuse [F:ankorstore.returns]"
+connection = "Web orders only as far as read; no stock feed. Goods come to you, so this is stock, not dropship"
+invoice = "From the order or the brand (know-how)"
+pros = ["Trade credit pays for the first stock", "No VAT number needed", "Independent brands not on AliExpress"]
+cons = ["You hold stock", "Unsold goods are yours", "No marketplace-only sellers"]
+use_when = "Registered EU or UK shop with proven demand that wants stock on 60-day credit"
+avoid_when = "Dropship, or no local company"
+first_step = "Apply with the shop address and registration number, then order one brand's minimum"
+facts = ["ankorstore.who", "ankorstore.no_vat", "ankorstore.marketplace_only.refused", "ankorstore.terms.brand-set", "ankorstore.terms.free", "ankorstore.returns"]
+unverified = ["Current minimum by brand", "Price against retail", "Whether a company outside the EU and UK, such as an Egyptian one, is accepted"]
+
+[[supplier]]
+id = "sup.faire"
+name = "Faire"
+kind = "wholesale_marketplace"
+ships_from = ["US", "CA", "GB", "EU", "AU"]
+sells_into = ["US", "CA", "GB", "EU", "AU", "NZ"]
+who_can_join = "Shops in its countries, Egypt and the Gulf not among them [F:faire.countries]; may ask for a business licence, VAT or reseller ID [F:faire.buyer.docs]; needs a physical business address [F:faire.buyer.address]"
+cost = "Free to buy; brand minimums; qualified shops pay after 60 days [F:faire.payment-terms.days]"
+price_level = "unknown; about half of retail is usual (know-how)"
+delivery = "Set by each brand"
+returns = "First order from each new brand free to return within 60 days [F:faire.returns.first-order.days]"
+connection = "Web orders; goods come to you. No dropshipping in Europe [F:faire.eu.dropshipping]"
+invoice = "From the order (know-how)"
+pros = ["Free return on each first order: a stock test with small risk", "60-day credit for qualified shops", "Many small brands"]
+cons = ["Stock, not dropship", "EU: no resale on Amazon, eBay, Etsy without approval [F:faire.eu.marketplaces]", "EU buyer is importer on foreign brands [F:faire.eu.importer]"]
+use_when = "Registered shop in the US, Canada, UK, EU or Australia testing stock lines"
+avoid_when = "Owner has no company or address in those countries"
+first_step = "Apply, order one new brand, sell for 50 days, return what is left before day 60"
+facts = ["faire.countries", "faire.buyer.docs", "faire.buyer.address", "faire.payment-terms.days", "faire.returns.first-order.days", "faire.eu.dropshipping", "faire.eu.marketplaces", "faire.eu.importer"]
+unverified = ["US marketplace resale rule", "First-order minimum"]
+
+[[supplier]]
+id = "sup.spocket"
+name = "Spocket"
+kind = "wholesale_marketplace"
+ships_from = ["US", "EU"]
+sells_into = ["worldwide"]
+who_can_join = "Any store on a supported platform (know-how)"
+cost = "Starter 39.99 USD a month [F:spocket.starter.monthly], Pro 59.99 for 250 products [F:spocket.pro.monthly], Empire 99.99 [F:spocket.empire.monthly]; a rival reports 2.9% + 0.30 USD on each supplier payment [F:spocket.payment.fee]"
+price_level = "Suppliers must give only 25% off their shop price [F:spocket.supplier.discount.min]: goods share can be 0.75 before shipping. Check each item"
+delivery = "Set by each supplier; unknown"
+returns = "Each supplier's own rule [F:spocket.returns.supplier_policy], which may be none [F:spocket.returns.options]; faults reported within 15 days [F:spocket.claim.days]"
+connection = "Apps for Shopify, Wix and others; orders sent from the app. An agent can import and order inside it"
+invoice = "Unknown"
+pros = ["US and EU stock in one app", "Official Wix suggestion [F:wix.dropshipping.apps]"]
+cons = ["Discount floor of 25%", "App rating 3.5 [F:spocket.shopify-app.rating]", "Suppliers may refuse returns"]
+use_when = "One US or EU item whose supplier gives 45% or more off and accepts returns"
+avoid_when = "You expect the whole catalogue to carry ads"
+first_step = "Read the return rule and shipping on 20 items in the trial, keep those at or under 0.65"
+facts = ["spocket.starter.monthly", "spocket.pro.monthly", "spocket.empire.monthly", "spocket.payment.fee", "spocket.supplier.discount.min", "spocket.returns.supplier_policy", "spocket.returns.options", "spocket.claim.days", "wix.dropshipping.apps", "spocket.shopify-app.rating"]
+unverified = ["Delivery days", "Payment fee at Spocket itself", "Invoice", "Date of the supplier FAQ"]
+
+[[supplier]]
+id = "sup.doba"
+name = "Doba"
+kind = "domestic_catalogue"
+ships_from = ["US"]
+sells_into = ["US"]
+who_can_join = "No rule found; a US reseller certificate removes sales tax (know-how)"
+cost = "Basic 59.99 USD a month for 250 listings [F:doba.basic.monthly.list]; API starts at Standard [F:doba.api.plan], 149.99 a month [F:doba.standard.monthly.list]; card payments add an unpublished fee, prepay does not [F:doba.card.fee]"
+price_level = "unknown: no price pair published"
+delivery = "About 90% ships from US warehouses [F:doba.us_stock]; days unknown"
+returns = "Change of mind can cost up to 35% restocking [F:doba.restocking.max]"
+connection = "Shopify app and others; API from Standard. An agent can run orders by API with a prepaid balance"
+invoice = "unknown"
+pros = ["US stock avoids import duty at the buyer's door", "API with a public plan", "App rating 4.4 [F:doba.app.rating]"]
+cons = ["150 USD a month for the API", "35% restocking", "No price pairs", "Some suppliers also sell on Amazon and Walmart (know-how)"]
+use_when = "US store with search traffic that needs furniture or home goods from US warehouses"
+avoid_when = "Budget under about 500 USD a month, or a returns-heavy category"
+first_step = "Take the 0.99 USD trial named on its cost page, compare 20 items plus shipping with Amazon prices"
+facts = ["doba.basic.monthly.list", "doba.api.plan", "doba.standard.monthly.list", "doba.card.fee", "doba.us_stock", "doba.restocking.max", "doba.app.rating"]
+unverified = ["Goods share", "Delivery days", "Papers"]
+
+[[supplier]]
+id = "sup.costway"
+goods_share = [0.78, 0.82]
+name = "Costway"
+kind = "brand_dealer"
+ships_from = ["US", "CA", "GB"]
+sells_into = ["US", "CA", "GB"]
+who_can_join = "Anyone with an approved dropship account; papers not named"
+cost = "No subscription, no order fee [F:costway.dropship.fee], no minimum found"
+price_level = "18% off its own price at entry [F:costway.dropship.discount.l1], 22% at the top [F:costway.dropship.discount.l3]: goods share 0.78-0.82. Cannot carry ads"
+delivery = "Ships on the second working day; transit days unknown"
+returns = "90 days for the end customer [F:costway.dropship.returns.days]; who pays the freight is not clear"
+connection = "Daily product file [F:costway.dropship.feed]; no API named. An agent can sync prices; orders by account"
+invoice = "unknown"
+pros = ["No fees", "Long return window", "Free pricing [F:costway.dropship.price_free]"]
+cons = ["Costway sells the same item on its site and marketplaces at the price you see", "Goods share about 0.80", "No API"]
+use_when = "Free traffic for bulky home goods in the US with no cash for fees"
+avoid_when = "Paid ads"
+first_step = "Apply, then list only items where you add a bundle or service that lifts the price"
+facts = ["costway.dropship.fee", "costway.dropship.discount.l1", "costway.dropship.discount.l3", "costway.dropship.returns.days", "costway.dropship.feed", "costway.dropship.price_free"]
+unverified = ["Return freight", "Transit days", "Whether non-US owners are approved"]
+
+[[supplier]]
+id = "sup.shad-usa"
+goods_share = [0.65, 0.67]
+name = "Shad USA"
+kind = "brand_dealer"
+ships_from = ["US"]
+sells_into = ["US"]
+who_can_join = "Online retailers and motorcycle dealers; papers not named"
+cost = "5 USD per order [F:shadusa.dropship.fee]; no minimum"
+price_level = "35% off the list price [F:shadusa.dropship.discount], and you may not advertise under list [F:shadusa.map]: goods share 0.65 plus 5 USD. On a 250 USD case that is 0.67, just over the ad limit"
+delivery = "unknown"
+returns = "unknown"
+connection = "No feed seen; orders by the dealer account"
+invoice = "unknown"
+pros = ["Price floor stops undercutting", "High order value", "Real brand with search demand (know-how)"]
+cons = ["Share just above 0.65 with the fee", "No discounting to win a sale", "Returns not stated"]
+use_when = "Motorcycle accessory shop with search ads on exact model names and order value above 300 USD"
+avoid_when = "General store"
+first_step = "Ask for return terms, delivery price and a stock file with the application"
+facts = ["shadusa.dropship.fee", "shadusa.dropship.discount", "shadusa.map"]
+unverified = ["Returns", "Shipping price", "Stock feed", "Papers"]
+
+[[supplier]]
+id = "sup.white-lotus"
+goods_share = [0.50, 0.65]
+name = "White Lotus Home"
+kind = "brand_dealer"
+ships_from = ["US"]
+sells_into = ["US"]
+who_can_join = "Online shops, Etsy named as an example; application form, papers not named"
+cost = "No fee found; US delivery included, not Alaska or Hawaii"
+price_level = "35% margin on dropship [F:whitelotus.dropship.margin], goods share 0.65 with US shipping inside; 50% if you buy stock [F:whitelotus.wholesale.margin]"
+delivery = "unknown; made to order (know-how)"
+returns = "unknown; separate policy page"
+connection = "Orders by hand; no feed seen"
+invoice = "unknown"
+pros = ["Shipping included, so 0.65 is the whole landed share", "High order value bedding (know-how)", "15 more points when you hold stock"]
+cons = ["At the ad limit, no room for returns", "Bedding returns are hard to resell (know-how)", "No feed"]
+use_when = "Organic bedding niche in the US with content or search traffic"
+avoid_when = "Cold social ads"
+first_step = "Send the dropship application and ask for lead time and return rule in writing"
+facts = ["whitelotus.dropship.margin", "whitelotus.wholesale.margin"]
+unverified = ["Lead time", "Returns", "Amazon or Etsy limits"]
+
+[[supplier]]
+id = "sup.salehoo"
+name = "SaleHoo directory"
+kind = "wholesaler_market"
+ships_from = []
+sells_into = ["worldwide"]
+who_can_join = "Anyone; the suppliers inside set their own rules (know-how)"
+cost = "9 USD a month billed yearly [F:salehoo.directory.monthly] or 299 USD once [F:salehoo.directory.lifetime]"
+price_level = "Not a supplier; no price level"
+delivery = "Set by each supplier"
+returns = "Set by each supplier"
+connection = "A list of contacts, no order link. The separate dropship app starts at 27 USD a month [F:salehoo.dropship.basic.monthly]"
+invoice = "From each supplier"
+pros = ["Cheap for one year", "Starts a contact list"]
+cons = ["No goods, only names", "Free search and direct requests give much of the same (know-how)"]
+use_when = "You want 20 supplier contacts in one niche this week"
+avoid_when = "You expect prices or stock data"
+first_step = "Search the niche with free tools first; pay only when under 10 suppliers answer"
+facts = ["salehoo.directory.monthly", "salehoo.directory.lifetime", "salehoo.dropship.basic.monthly"]
+unverified = ["Number of live suppliers", "Ship-from countries"]
+
+[[supplier]]
+id = "sup.worldwide-brands"
+name = "Worldwide Brands directory"
+kind = "wholesaler_market"
+ships_from = ["US", "CA"]
+sells_into = ["US", "CA"]
+who_can_join = "Anyone can buy the list; its wholesalers want a registered business with a tax ID [F:worldwidebrands.tax_id]"
+cost = "197 USD once on its own page [F:worldwidebrands.price.official]; the 299 USD in rivals' tables is the old price [F:worldwidebrands.lifetime]. Bulk orders up to 500 USD are accepted by its wholesalers [F:worldwidebrands.bulk.min]"
+price_level = "Not a supplier; no price level"
+delivery = "Set by each wholesaler"
+returns = "Set by each wholesaler"
+connection = "A web list, no feed; an agent can read it and draft applications"
+invoice = "From each wholesaler"
+pros = ["One payment", "Wholesalers checked for small orders"]
+cons = ["No refund rule on the order page", "Needs a US or local company to use", "60-70% deal with foreign shops is its own claim [F:worldwidebrands.international]"]
+use_when = "US company with a tax ID that wants wholesale accounts"
+avoid_when = "No company yet"
+first_step = "Form the company and get the tax ID first"
+facts = ["worldwidebrands.tax_id", "worldwidebrands.price.official", "worldwidebrands.lifetime", "worldwidebrands.bulk.min", "worldwidebrands.international"]
+unverified = ["Refund rule", "Page date of the 197 USD price", "Number of suppliers"]
+
+[[supplier]]
+id = "sup.b-stock"
+name = "B-Stock"
+kind = "liquidation"
+ships_from = ["US"]
+sells_into = ["worldwide"]
+who_can_join = "US buyers need a reseller certificate [F:bstock.us.certificate]; abroad a business licence and VAT number or a government paper [F:bstock.intl.docs]; Egypt is not among the barred countries [F:bstock.intl.excluded]"
+cost = "10% on top of the winning bid [F:bstock.premium]; bank wire within 2 business days [F:bstock.payment.days]; freight extra; a pallet or more in practice"
+price_level = "Auction price, unknown share of retail. Bid from expected resale value, not from the retail total on the manifest"
+delivery = "Freight from the seller's US warehouse; buyers abroad arrange it themselves [F:bstock.intl.shipping]"
+returns = "None [F:bstock.returns]"
+connection = "Web auctions; no feed to a store. An agent can read manifests and work out a maximum bid; the owner bids and pays"
+invoice = "Order record names the retailer; not accepted as proof of origin by every marketplace (know-how)"
+pros = ["Goods from large US retailers", "Item lists before bidding on many lots"]
+cons = ["As-is, broken units included", "10% premium plus freight", "Stock and sorting work in the US"]
+use_when = "US address, space and time to grade goods, selling on eBay"
+avoid_when = "Dropship, or shipping to Egypt without a customs estimate"
+first_step = "Register, follow 10 closed lots in one category, then set max bid = (0.5 x expected resale - freight) / 1.10; the 0.5 is know-how"
+facts = ["bstock.us.certificate", "bstock.intl.docs", "bstock.intl.excluded", "bstock.premium", "bstock.payment.days", "bstock.intl.shipping", "bstock.returns"]
+unverified = ["Recovery rate", "Premium in each seller's store"]
+
+[[supplier]]
+id = "sup.via-trading"
+name = "Via Trading"
+kind = "liquidation"
+ships_from = ["US"]
+sells_into = ["worldwide"]
+who_can_join = "Companies and individual resellers [F:viatrading.who]"
+cost = "No membership and no minimum order [F:viatrading.minimum]; freight extra; pay within 48 hours"
+price_level = "unknown share of retail; each load states its own price"
+delivery = "Ships in the US and abroad [F:viatrading.international]; days unknown"
+returns = "None: as-is and final [F:viatrading.final]"
+connection = "Web orders by the load or case; no store link"
+invoice = "unknown; US sales tax unless a resale certificate or export paper is given"
+pros = ["Open to individuals", "No minimum: test one case", "Fixed prices, no auction (know-how)"]
+cons = ["All sales final", "Mixed quality", "Freight can exceed the goods on small loads (know-how)"]
+use_when = "First liquidation test with one case in the US"
+avoid_when = "You need the same item again next month"
+first_step = "Buy one manifested case, grade it, record money back per dollar before a pallet"
+facts = ["viatrading.who", "viatrading.minimum", "viatrading.international", "viatrading.final"]
+unverified = ["Price against retail", "Transit days", "Proof papers"]
+
+[[supplier]]
+id = "sup.printful"
+name = "Printful"
+kind = "pod"
+ships_from = ["US", "CA", "EU"]
+sells_into = ["worldwide"]
+who_can_join = "Anyone; no company rule known (know-how)"
+cost = "Free plan; Growth 24.99 USD a month [F:printful.growth.monthly] with up to 33% off [F:printful.growth.discount.max]; no minimum"
+price_level = "T-shirt 9.44 USD [F:printful.tshirt.gildan5000.base] + 4.95 US shipping [F:printful.shipping.tshirt.us] = 14.39: needs a price of 22.14 USD before tax to stay at 0.65. Hoodie 22.63 [F:printful.hoodie.gildan18500.base] + 8.79 [F:printful.shipping.hoodie.us] = 31.42: 48.34. Mug 6.07 [F:printful.mug.11oz.base] + 6.69 [F:printful.shipping.mug.us] = 12.76: 19.63"
+delivery = "2-5 business days to make [F:printful.fulfillment.days]; US 3-4 more [F:printful.shipping.us.days], abroad 5-20 [F:printful.shipping.international.days]"
+returns = "Faults only, within 30 days [F:printful.claim.window.days]; wrong size or change of mind refused [F:printful.returns.size]"
+connection = "Shopify app and API (know-how). An agent can create products, order and track alone once a card is on file"
+invoice = "Bill per order in the account (know-how)"
+pros = ["Own print sites, steadier quality (know-how)", "US and EU production", "No stock, no minimum"]
+cons = ["Basic shirt 9.44 USD against 7.95 at Printify (different Gildan models)", "Size mistakes are your loss", "Rest of world shipping 12.49 USD [F:printful.shipping.tshirt.worldwide]"]
+use_when = "Branded design store where quality and repeat buyers matter"
+avoid_when = "Price under 22 USD a shirt with ads"
+first_step = "Order samples at the discount, then list 5 designs at 27 USD or more"
+facts = ["printful.growth.monthly", "printful.growth.discount.max", "printful.tshirt.gildan5000.base", "printful.shipping.tshirt.us", "printful.hoodie.gildan18500.base", "printful.shipping.hoodie.us", "printful.mug.11oz.base", "printful.shipping.mug.us", "printful.fulfillment.days", "printful.shipping.us.days", "printful.shipping.international.days", "printful.claim.window.days", "printful.returns.size", "printful.shipping.tshirt.worldwide"]
+unverified = ["Ship-from list (know-how)", "Base prices come from a rival's page dated 11 December 2026", "Price of shipping to Egypt"]
+
+[[supplier]]
+id = "sup.printify"
+name = "Printify"
+kind = "pod"
+ships_from = ["US", "CA", "GB", "EU", "AU", "CN"]
+sells_into = ["worldwide"]
+who_can_join = "Anyone; no company rule known (know-how)"
+cost = "Free plan [F:printify.free.monthly]; Premium 39 USD a month [F:printify.premium.monthly] pays from 20 basic shirts a month"
+price_level = "Gildan 64000 7.95 USD [F:printify.tshirt.gildan64000.base] + 4.95 US shipping [F:printify.shipping.tshirt.us] = 12.90: needs 19.85 USD to stay at 0.65; with Premium 5.92 [F:printify.tshirt.gildan64000.premium], 10.87: 16.72. Mug 5.02 [F:printify.mug.white.base] + 7.29 [F:printify.shipping.mug.us] = 12.31: 18.94"
+delivery = "US 2-5 business days after making; rest of world 10-30 [F:printify.shipping.tshirt.worldwide]"
+returns = "Faults within 30 days [F:printify.claim.window.days]; no size or change-of-mind returns [F:printify.returns.size]"
+connection = "Shopify app and API (know-how). An agent can pick print shops, create products and order alone"
+invoice = "Bill per order in the account (know-how)"
+pros = ["Lowest checked shirt price here", "Choice of print shop and country", "Free plan with 5 stores"]
+cons = ["Quality depends on the print shop (know-how)", "Mixed carts ship from several shops (know-how)", "Rest of world shipping 10.39 USD"]
+use_when = "US design store that tests many designs at the lowest cost"
+avoid_when = "One brand look across items without sampling each print shop"
+first_step = "Pick one US print shop, sample 2 shirts, list 10 designs at 24 USD or more"
+facts = ["printify.free.monthly", "printify.premium.monthly", "printify.tshirt.gildan64000.base", "printify.shipping.tshirt.us", "printify.tshirt.gildan64000.premium", "printify.mug.white.base", "printify.shipping.mug.us", "printify.shipping.tshirt.worldwide", "printify.claim.window.days", "printify.returns.size"]
+unverified = ["Ship-from list (know-how)", "Exact print shop behind the 7.95 USD price", "Price of shipping to Egypt"]
+
+[[supplier]]
+id = "sup.gelato"
+name = "Gelato"
+kind = "pod"
+ships_from = ["US", "CA", "GB", "EU", "AU"]
+sells_into = ["worldwide"]
+who_can_join = "Anyone; no company rule known (know-how)"
+cost = "Free plan (know-how); Gelato+ 29.99 USD a month [F:gelato.plus.monthly] or 239.88 a year [F:gelato.plus.yearly]"
+price_level = "With Gelato+: T-shirt from 7.67 USD [F:gelato.tshirt.base.plus], mug from 5.01 [F:gelato.mug.base.plus], shipping extra and unknown"
+delivery = "Prints near the buyer in 32 countries [F:gelato.countries.production]; claims 90% within 5 days [F:gelato.delivery.days]"
+returns = "No returns [F:gelato.returns.change_of_mind]; faults and lost parcels replaced within 30 days [F:gelato.claim.days]; refused parcels are your cost"
+connection = "Shopify app and API. An agent can create products and order alone"
+invoice = "Bill per order in the account (know-how)"
+pros = ["Local printing cuts duty and days in many markets", "One account for US, EU, UK and more", "Lost parcels replaced"]
+cons = ["Lowest prices need the paid plan", "No return address", "Shipping price only in its tool"]
+use_when = "Same designs sold in three or more countries, posters and cards above all"
+avoid_when = "US only: Printify is cheaper as far as checked"
+first_step = "Price one poster and one shirt for each market in its price tool before opening ads"
+facts = ["gelato.plus.monthly", "gelato.plus.yearly", "gelato.tshirt.base.plus", "gelato.mug.base.plus", "gelato.countries.production", "gelato.delivery.days", "gelato.returns.change_of_mind", "gelato.claim.days"]
+unverified = ["Ship-from list (know-how)", "Free-plan prices", "Shipping prices", "Production in the Gulf or Egypt"]
+
+[[supplier]]
+id = "sup.prodigi"
+name = "Prodigi"
+kind = "pod"
+ships_from = ["GB", "US", "EU", "AU"]
+sells_into = ["worldwide"]
+who_can_join = "Companies of all sizes; no paper named"
+cost = "No set-up or monthly fee [F:prodigi.fee]; Pro optional, 15% off prints"
+price_level = "Budget art print from 2.35 GBP before tax and shipping [F:prodigi.poster.budget.base]; shipping only in the dashboard, so the full share is unknown"
+delivery = "72 hours to make [F:prodigi.production.hours]; own sites in the US, UK and EU [F:prodigi.facilities]"
+returns = "Change of mind at your cost; cancel only before production [F:prodigi.cancel]"
+connection = "Shopify link and print API; an agent can order alone by API"
+invoice = "unknown"
+pros = ["Art-grade prints and frames", "API on the free plan as far as read", "No monthly cost"]
+cons = ["Shipping price hidden until login", "No claim window stated", "Framed goods break in transit (know-how)"]
+use_when = "Wall art store with prices from about 35 GBP (know-how)"
+avoid_when = "T-shirts, or an offer under 15 GBP"
+first_step = "Open the free dashboard and price A3 print plus shipping to the UK, US and Germany"
+facts = ["prodigi.fee", "prodigi.poster.budget.base", "prodigi.production.hours", "prodigi.facilities", "prodigi.cancel"]
+unverified = ["Shipping prices", "Claim days", "Invoice"]
+
+[[supplier]]
+id = "sup.spreadconnect"
+name = "Spreadconnect (formerly SPOD)"
+kind = "pod"
+ships_from = ["US", "DE", "PL", "CZ"]
+sells_into = ["worldwide"]
+who_can_join = "Shopify and other stores; no paper named"
+cost = "No subscription [F:spreadconnect.fee]; extra print area 5 USD or EUR [F:spreadconnect.second_print]"
+price_level = "unknown: T-shirt price sits in its catalogue; shipping rises with order value [F:spreadconnect.shipping.by_value]"
+delivery = "Printed within 48 hours [F:spreadconnect.production.hours]; transit in its calculator"
+returns = "Misprint or damage within 30 days [F:spreadconnect.claim.days]; nothing for dissatisfaction or lateness"
+connection = "Shopify app; an agent can create products and order in the app"
+invoice = "unknown"
+pros = ["Fast printing", "EU and US sites from the same firm", "No monthly cost"]
+cons = ["App rating 3.9 [F:spreadconnect.app.rating]", "Prices not public", "Late parcels are your problem"]
+use_when = "EU clothing orders where 48-hour printing decides the sale"
+avoid_when = "You need a price before installing"
+first_step = "Read shirt and shipping price in the app, compare with Printify's 12.90 USD landed"
+facts = ["spreadconnect.fee", "spreadconnect.second_print", "spreadconnect.shipping.by_value", "spreadconnect.production.hours", "spreadconnect.claim.days", "spreadconnect.app.rating"]
+unverified = ["Product prices", "Shipping prices"]
+
+[[supplier]]
+id = "sup.merchize"
+name = "Merchize"
+kind = "pod"
+ships_from = ["US", "VN"]
+sells_into = ["US"]
+who_can_join = "Anyone; no paper named"
+cost = "No subscription [F:merchize.fee]"
+price_level = "All-over-print T-shirt 11.75 USD with US shipping [F:merchize.aop_tee.us_delivered]: needs a price of 18.08 USD to stay at 0.65. Vendor's own table"
+delivery = "Texas 1-3 days to make, Vietnam 1-5 [F:merchize.sites]; transit days unknown"
+returns = "Faults within 30 days [F:merchize.claim.days]; no returns for buyer mistakes [F:merchize.returns.user_error]"
+connection = "Shopify app and API (page links to one). An agent can order alone"
+invoice = "unknown"
+pros = ["Cheapest all-over print seen", "No monthly cost", "US site for plain prints"]
+cons = ["All-over goods come from Vietnam: US duty and longer transit to check", "Few independent checks", "Returns policy says 3-5% of parcels have problems"]
+use_when = "All-over-print clothing sold in the US at 25 USD or more"
+avoid_when = "Delivery promise under a week on all-over items"
+first_step = "Order one all-over sample to a US address and time it"
+facts = ["merchize.fee", "merchize.aop_tee.us_delivered", "merchize.sites", "merchize.claim.days", "merchize.returns.user_error"]
+unverified = ["Who pays US duty on Vietnam parcels", "Transit days", "Current price list"]
+
+[[supplier]]
+id = "sup.contrado"
+name = "Contrado"
+kind = "pod"
+ships_from = ["GB"]
+sells_into = ["worldwide"]
+who_can_join = "Any shop; wholesale account is free of minimums"
+cost = "No subscription; charged per order. Wholesale tiers: up to 20% off for 1-10 items [F:contrado.wholesale.discount.small], up to 40% from 50 [F:contrado.wholesale.discount.50]"
+price_level = "0.80 of Contrado's own high price on single orders; your design price is free, so set price at (cost + shipping) / 0.65. Item prices unknown"
+delivery = "1-3 days to make, 1-4 to deliver by its own words [F:contrado.production.days]"
+returns = "unknown"
+connection = "Shopify app; no API seen"
+invoice = "unknown"
+pros = ["Hand-made fabrics, swimwear, bags others lack (know-how)", "App rating 4.5 [F:contrado.app.rating]", "Fast by its own words"]
+cons = ["High unit cost (know-how)", "Single orders get the smallest discount", "Made in the UK: EU and US buyers face duty (know-how)"]
+use_when = "Artist or fashion label selling pieces from about 80 GBP in the UK (know-how)"
+avoid_when = "Basic shirts and mugs"
+first_step = "Price three items in the app, set the shop price, order one sample"
+facts = ["contrado.wholesale.discount.small", "contrado.wholesale.discount.50", "contrado.production.days", "contrado.app.rating"]
+unverified = ["Item prices", "Returns", "Duty handling for EU and US"]
+
+[[supplier]]
+id = "sup.lulu"
+name = "Lulu Direct (books)"
+kind = "pod"
+ships_from = ["US"]
+sells_into = ["worldwide"]
+who_can_join = "Authors and shops; you need the rights to the text"
+cost = "No subscription; 1.75 USD per order [F:lulu.direct.fulfillment]"
+price_level = "Sample 6x9 paperback 4.11 [F:lulu.paperback.6x9.sample] + 1.75 + shipping 5.69 [F:lulu.direct.shipping.cheapest] = 11.55 USD: needs 17.77 USD, shipping included, to stay at 0.65"
+delivery = "13-18 days on the cheapest shipping"
+returns = "unknown"
+connection = "Shopify app and API guides exist; an agent can upload files and send orders alone"
+invoice = "unknown"
+pros = ["Books, workbooks, planners with no stock", "Buyer data stays with you, unlike Amazon", "No monthly cost"]
+cons = ["Slow cheap shipping", "Print cost above Amazon KDP's 2.30 USD for the same sample", "Low price ceiling on books"]
+use_when = "Paid workbook or guide sold with a digital version, or a bundle of 2 or more books"
+avoid_when = "Single low-price paperback on ads"
+first_step = "Price your real page count in its calculator, then sell the bundle first"
+facts = ["lulu.direct.fulfillment", "lulu.paperback.6x9.sample", "lulu.direct.shipping.cheapest"]
+unverified = ["Returns", "Print sites outside the US", "Price for your page count"]

@@ -84,7 +84,7 @@ Fewest orders to go on / to scale, by spend in break-evens:
 | Case (BE, median CPA) | 1 | 2 | 3 | 5 | 10 |
 |---|---|---|---|---|---|
 | US dropship (13.3, 38.3) | 1 / 3 | 2 / 5 | 3 / 6 | 4 / 8 | 8 / 13 |
-| DE domestic (13.0, 20.7) | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 12 |
+| BE 13, median 20.7 | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 12 |
 | EG COD stock (4.8, 6.6) | 0 / 3 | 1 / 4 | 2 / 5 | 3 / 7 | 7 / 12 |
 | TR COD stock (14.0, 7.3) | 0 / 3 | 0 / 3 | 0 / 3 | 2 / 6 | 6 / 11 |
 

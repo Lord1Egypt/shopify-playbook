@@ -451,7 +451,7 @@ confidence = "high"
 [[fact]]
 id = "puckator.dropship.min_wholesale"
 market = "GB"
-claim = "Puckator (UK gifts) minimum bulk order; its dropship site is separate"
+claim = "Puckator (UK gifts) minimum bulk order; its dropship service is closed"
 value = 50
 unit = "GBP"
 source_url = "https://www.puckator-dropship.co.uk/getting-started-with-dropship"

@@ -67,42 +67,46 @@ Each store also has a 15% yearly chance of a 45-day ad ban with a 60-day payout 
 
 | setup | capital | loss | loses over half | median | best 5% above | mean |
 |---|---|---|---|---|---|---|
-| 1 Shopify store, US dropship | 1,000 | 98% | 8% | -410 | -351 | 1,989 |
-| 1 Shopify store, US dropship | 5,000 | 94% | 0% | -1,232 | 18,940 | 7,345 |
-| 1 Shopify store, US dropship | 25,000 | 94% | 0% | -1,234 | 47,480 | 18,080 |
-| 1 Shopify store, US dropship | 100,000 | 93% | 0% | -1,227 | 140,100 | 35,280 |
-| 5 Shopify stores, US dropship | 1,000 | 100% | 93% | -612 | -478 | -607 |
-| 5 Shopify stores, US dropship | 5,000 | 93% | 0% | -2,012 | 21,810 | 10,680 |
-| 5 Shopify stores, US dropship | 25,000 | 83% | 0% | -6,130 | 221,000 | 45,590 |
-| 5 Shopify stores, US dropship | 100,000 | 83% | 0% | -6,271 | 532,800 | 82,370 |
-| 5 Shopify stores, 5 countries | 1,000 | 100% | 93% | -617 | -493 | -632 |
-| 5 Shopify stores, 5 countries | 5,000 | 91% | 0% | -1,995 | 13,820 | 2,797 |
-| 5 Shopify stores, 5 countries | 25,000 | 81% | 0% | -5,886 | 94,880 | 12,720 |
-| 5 Shopify stores, 5 countries | 100,000 | 80% | 0% | -6,090 | 172,000 | 27,960 |
-| 1 store, EG cash on delivery | 1,000 | 85% | 0% | -361 | 8,721 | 1,488 |
-| 1 store, EG cash on delivery | 5,000 | 83% | 0% | -399 | 26,250 | 5,207 |
-| 1 store, EG cash on delivery | 25,000 | 82% | 0% | -398 | 47,580 | 9,748 |
-| 1 store, EG cash on delivery | 100,000 | 80% | 0% | -396 | 101,700 | 17,590 |
-| 5 stores, EG cash on delivery | 1,000 | 96% | 64% | -520 | -284 | -100 |
-| 5 stores, EG cash on delivery | 5,000 | 66% | 0% | -1,686 | 32,520 | 5,038 |
-| 5 stores, EG cash on delivery | 25,000 | 59% | 0% | -2,008 | 129,500 | 19,950 |
-| 5 stores, EG cash on delivery | 100,000 | 59% | 0% | -2,058 | 193,000 | 35,210 |
-| 1 store, NL domestic supplier | 1,000 | 89% | 0% | -370 | 14,800 | 1,556 |
-| 1 store, NL domestic supplier | 5,000 | 74% | 0% | -825 | 53,420 | 7,544 |
-| 1 store, NL domestic supplier | 25,000 | 73% | 0% | -815 | 89,580 | 13,700 |
-| 1 store, NL domestic supplier | 100,000 | 72% | 0% | -785 | 170,000 | 27,980 |
-| 5 different models and platforms | 1,000 | 100% | 81% | -587 | -458 | -500 |
-| 5 different models and platforms | 5,000 | 75% | 0% | -1,609 | 111,500 | 40,360 |
-| 5 different models and platforms | 25,000 | 60% | 0% | -5,871 | 706,100 | 147,400 |
-| 5 different models and platforms | 100,000 | 57% | 0% | -12,480 | 1,438,000 | 256,200 |
-| 4 European bets, one company | 1,000 | 99% | 99% | -676 | -574 | -487 |
-| 4 European bets, one company | 5,000 | 73% | 0% | -1,573 | 36,890 | 4,920 |
-| 4 European bets, one company | 25,000 | 57% | 0% | -4,419 | 124,100 | 20,740 |
-| 4 European bets, one company | 100,000 | 49% | 0% | 2,651 | 281,600 | 55,280 |
-| 3 models that share one skill (US, GB, CA print on demand) | 1,000 | 98% | 3% | -426 | -374 | 531 |
-| 3 models that share one skill (US, GB, CA print on demand) | 5,000 | 84% | 0% | -1,594 | 46,980 | 10,260 |
-| 3 models that share one skill (US, GB, CA print on demand) | 25,000 | 82% | 0% | -1,781 | 150,200 | 27,960 |
-| 3 models that share one skill (US, GB, CA print on demand) | 100,000 | 80% | 0% | -1,777 | 343,600 | 57,140 |
+| 1 Shopify store, US dropship | 1,000 | 98% | 10% | -395 | -310 | 2,543 |
+| 1 Shopify store, US dropship | 5,000 | 94% | 0% | -1,205 | 20,280 | 9,824 |
+| 1 Shopify store, US dropship | 25,000 | 94% | 0% | -1,199 | 42,700 | 16,080 |
+| 1 Shopify store, US dropship | 100,000 | 94% | 0% | -1,194 | 81,450 | 36,410 |
+| 5 Shopify stores, US dropship | 1,000 | 100% | 68% | -570 | -380 | -607 |
+| 5 Shopify stores, US dropship | 5,000 | 94% | 9% | -1,956 | 7,725 | 12,880 |
+| 5 Shopify stores, US dropship | 25,000 | 88% | 0% | -5,775 | 190,400 | 53,220 |
+| 5 Shopify stores, US dropship | 100,000 | 88% | 0% | -5,773 | 336,300 | 87,490 |
+| 5 Shopify stores, 5 countries | 1,000 | 100% | 71% | -588 | -382 | -606 |
+| 5 Shopify stores, 5 countries | 5,000 | 92% | 7% | -1,936 | 12,630 | 4,372 |
+| 5 Shopify stores, 5 countries | 25,000 | 84% | 0% | -5,232 | 119,700 | 18,460 |
+| 5 Shopify stores, 5 countries | 100,000 | 83% | 0% | -5,237 | 175,000 | 32,490 |
+| 1 store, EG cash on delivery | 1,000 | 85% | 0% | -360 | 6,980 | 988 |
+| 1 store, EG cash on delivery | 5,000 | 82% | 0% | -410 | 23,850 | 3,590 |
+| 1 store, EG cash on delivery | 25,000 | 82% | 0% | -410 | 42,540 | 6,465 |
+| 1 store, EG cash on delivery | 100,000 | 82% | 0% | -408 | 78,710 | 11,820 |
+| 5 stores, EG cash on delivery | 1,000 | 98% | 45% | -486 | -333 | -197 |
+| 5 stores, EG cash on delivery | 5,000 | 76% | 0% | -1,780 | 36,110 | 4,544 |
+| 5 stores, EG cash on delivery | 25,000 | 71% | 0% | -1,882 | 123,300 | 18,030 |
+| 5 stores, EG cash on delivery | 100,000 | 71% | 0% | -1,876 | 192,100 | 29,420 |
+| 1 store, NL approved dealer | 1,000 | 95% | 1% | -369 | 106 | 184 |
+| 1 store, NL approved dealer | 5,000 | 83% | 0% | -611 | 24,470 | 2,882 |
+| 1 store, NL approved dealer | 25,000 | 83% | 0% | -601 | 44,830 | 6,416 |
+| 1 store, NL approved dealer | 100,000 | 83% | 0% | -586 | 87,500 | 13,390 |
+| 4 stores, NL approved dealer | 1,000 | 100% | 91% | -669 | -472 | -672 |
+| 4 stores, NL approved dealer | 5,000 | 88% | 0% | -1,821 | 14,250 | 1,316 |
+| 4 stores, NL approved dealer | 25,000 | 76% | 0% | -2,157 | 92,700 | 12,320 |
+| 4 stores, NL approved dealer | 100,000 | 75% | 0% | -2,122 | 168,200 | 25,470 |
+| 5 different models and platforms | 1,000 | 99% | 80% | -573 | -456 | -398 |
+| 5 different models and platforms | 5,000 | 80% | 1% | -1,593 | 65,270 | 24,400 |
+| 5 different models and platforms | 25,000 | 67% | 0% | -5,674 | 579,500 | 114,100 |
+| 5 different models and platforms | 100,000 | 61% | 0% | -12,260 | 1,273,000 | 223,400 |
+| 4 European bets, one company | 1,000 | 100% | 100% | -705 | -572 | -595 |
+| 4 European bets, one company | 5,000 | 84% | 0% | -1,587 | 18,030 | 2,142 |
+| 4 European bets, one company | 25,000 | 74% | 0% | -4,538 | 80,270 | 10,200 |
+| 4 European bets, one company | 100,000 | 68% | 0% | -10,670 | 207,200 | 28,940 |
+| 3 models that share one skill (US, GB, CA print on demand) | 1,000 | 98% | 20% | -424 | -360 | 1,105 |
+| 3 models that share one skill (US, GB, CA print on demand) | 5,000 | 87% | 0% | -1,697 | 35,240 | 9,301 |
+| 3 models that share one skill (US, GB, CA print on demand) | 25,000 | 84% | 0% | -1,683 | 98,950 | 22,460 |
+| 3 models that share one skill (US, GB, CA print on demand) | 100,000 | 85% | 0% | -1,673 | 250,500 | 50,390 |
 
 ## What decides whether a store can work
 
@@ -114,7 +118,7 @@ Share of stores that get an order for less than break-even, when one input moves
 | DE | private_label | 41% | base_price 35 to 80: 15% to 67% | price_level 0.69 to 1.15: 16% to 59% | cpa_adj 0.65 to 1.3: 55% to 25% | entrant 1 to 2: 51% to 22% |
 | EG | cod_dropship | 18% | base_price 30 to 70: 6% to 35% | cpa_adj 0.5 to 1.2: 35% to 8% | price_level 0.35 to 0.59: 7% to 30% | cpa_market_adj 1.25 to 2.86: 31% to 7% |
 | EG | cod_stock | 31% | cpa_adj 0.5 to 1.2: 52% to 17% | base_price 30 to 70: 15% to 48% | cpa_market_adj 1.25 to 2.86: 47% to 15% | price_level 0.35 to 0.59: 15% to 44% |
-| GB | local_dropship | 19% | base_price 50 to 150: 2% to 43% | goods_share 0.48 to 0.7: 34% to 3% | price_level 0.64 to 1.06: 7% to 32% | cpa_adj 0.7 to 1.6: 32% to 8% |
+| GB | dealer_dropship | 5% | base_price 50 to 150: 0% to 29% | goods_share 0.5 to 0.68: 22% to 0% | price_level 0.64 to 1.06: 0% to 15% | return_rate 0.05 to 0.18: 9% to 0% |
 | US | china_dropship | 11% | base_price 29 to 59: 1% to 33% | price_level 0.75 to 1.2: 1% to 23% | goods 5 to 13: 18% to 3% | cpa_market_adj 0.75 to 1.6: 19% to 4% |
 | US | marketplace_stock | 57% | base_price 22 to 50: 7% to 80% | price_level 0.75 to 1.2: 15% to 74% | cpa_adj 0.6 to 2: 78% to 27% | organic_share 0.1 to 0.7: 39% to 83% |
 | US | print_on_demand | 18% | price_level 0.75 to 1.2: 3% to 31% | base_price 27 to 45: 7% to 33% | cpa_adj 0.6 to 1.5: 33% to 7% | cpa_market_adj 0.75 to 1.6: 28% to 7% |
@@ -137,12 +141,12 @@ The means differ less than their error: no rule wins clearly. The daily check lo
 | EG | cod_dropship | one look at 3 break-evens, keep at 70% | 81% | 45% | -481 | 4,229 ± 555 |
 | EG | cod_dropship | one look at 3 break-evens, keep at 100% | 80% | 63% | -477 | 4,008 ± 520 |
 | EG | cod_dropship | one look at 5 break-evens, keep at 70% | 80% | 42% | -505 | 4,223 ± 527 |
-| GB | local_dropship | daily check, kill under 5% | 86% | 35% | -721 | 6,047 ± 950 |
-| GB | local_dropship | daily check, kill under 10% | 87% | 33% | -653 | 5,838 ± 943 |
-| GB | local_dropship | daily check, kill under 15% | 87% | 31% | -632 | 5,820 ± 926 |
-| GB | local_dropship | one look at 3 break-evens, keep at 70% | 87% | 27% | -762 | 6,403 ± 1,027 |
-| GB | local_dropship | one look at 3 break-evens, keep at 100% | 86% | 49% | -791 | 6,276 ± 995 |
-| GB | local_dropship | one look at 5 break-evens, keep at 70% | 87% | 23% | -890 | 6,047 ± 990 |
+| GB | dealer_dropship | daily check, kill under 5% | 94% | 15% | -601 | 1,468 ± 471 |
+| GB | dealer_dropship | daily check, kill under 10% | 94% | 14% | -586 | 1,504 ± 487 |
+| GB | dealer_dropship | daily check, kill under 15% | 94% | 14% | -580 | 1,573 ± 493 |
+| GB | dealer_dropship | one look at 3 break-evens, keep at 70% | 94% | 14% | -686 | 1,555 ± 521 |
+| GB | dealer_dropship | one look at 3 break-evens, keep at 100% | 94% | 30% | -697 | 1,464 ± 498 |
+| GB | dealer_dropship | one look at 5 break-evens, keep at 70% | 94% | 11% | -769 | 1,641 ± 540 |
 
 ## When to cut a winner's budget
 
@@ -158,10 +162,10 @@ A store whose orders cost 55% of break-even at the start; budget raised 30% at a
 | EG | cod_dropship | 80% | 15,150 | 11,840 | 4% |
 | EG | cod_dropship | 90% | 12,130 | 9,667 | 3% |
 | EG | cod_dropship | 100% | 9,005 | 7,055 | 4% |
-| GB | local_dropship | 75% | 77,970 | 67,060 | 3% |
-| GB | local_dropship | 80% | 73,310 | 61,740 | 3% |
-| GB | local_dropship | 90% | 58,480 | 50,820 | 2% |
-| GB | local_dropship | 100% | 38,800 | 32,470 | 2% |
+| GB | dealer_dropship | 75% | 49,640 | 46,030 | 3% |
+| GB | dealer_dropship | 80% | 45,440 | 41,800 | 3% |
+| GB | dealer_dropship | 90% | 36,570 | 32,380 | 2% |
+| GB | dealer_dropship | 100% | 29,430 | 24,900 | 1% |
 | DE | private_label | 75% | 22,740 | 15,720 | 28% |
 | DE | private_label | 80% | 21,950 | 16,190 | 26% |
 | DE | private_label | 90% | 18,750 | 13,160 | 23% |
@@ -193,7 +197,7 @@ Views per post are sourced; new-account level, buyers per view and in-country sh
 | AE | cod_dropship | 7 | 121,000 | 3 | 14 | 17% | -208 | 40 |
 | AE | cod_dropship | 21 | 373,000 | 8 | 39 | 6% | 84 | 0 |
 | AE | cod_dropship | 21 | 373,000 | 8 | 39 | 6% | -156 | 40 |
-| GB | local_dropship | 7 | 121,000 | 3 | 15 | 18% | 35 | 0 |
-| GB | local_dropship | 7 | 121,000 | 3 | 15 | 18% | -775 | 135 |
-| GB | local_dropship | 21 | 373,000 | 9 | 43 | 4% | 104 | 0 |
-| GB | local_dropship | 21 | 373,000 | 9 | 43 | 4% | -706 | 135 |
+| GB | dealer_dropship | 7 | 121,000 | 3 | 15 | 18% | 17 | 0 |
+| GB | dealer_dropship | 7 | 121,000 | 3 | 15 | 18% | -793 | 135 |
+| GB | dealer_dropship | 21 | 373,000 | 9 | 43 | 4% | 51 | 0 |
+| GB | dealer_dropship | 21 | 373,000 | 9 | 43 | 4% | -758 | 135 |

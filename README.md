@@ -11,6 +11,7 @@ An operating base for a model that plans, starts and runs online stores: Shopify
 | What is covered, and how well | [docs/coverage.md](docs/coverage.md) (generated) |
 | Money plans, stock on hand, buying a store | [docs/capital.md](docs/capital.md) |
 | Product and supplier search | [docs/product.md](docs/product.md) |
+| Who sells to you, terms and price level (48 cards) | `python3 -m playbook suppliers`, `data/suppliers.toml` |
 | Channel tables | [docs/marketing.md](docs/marketing.md) |
 | Step by step operation | [docs/runbooks.md](docs/runbooks.md) |
 | Simulation tables | [docs/results.md](docs/results.md) (generated) |
