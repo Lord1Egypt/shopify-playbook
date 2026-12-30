@@ -99,9 +99,16 @@ def _feas(job):
     return row
 
 
-def feasibility():
-    jobs = [(c.market, c.model, b) for c in scenario.all_cases() for b in BUDGETS]
-    return write("feasibility", pmap(_feas, jobs))
+def feasibility(only: set[str] = frozenset()):
+    """only: market codes to redo after their parameters changed; every other row is kept as it is."""
+    jobs = [(c.market, c.model, b) for c in scenario.all_cases() for b in BUDGETS if not only or c.market in only]
+    rows = pmap(_feas, jobs)
+    if only:
+        with open(OUT / "feasibility.csv", encoding="utf-8") as fh:
+            rows += [r for r in csv.DictReader(fh) if r["market"] not in only]
+        order = {(c.market, c.model): i for i, c in enumerate(scenario.all_cases())}
+        rows = sorted((r for r in rows if (r["market"], r["model"]) in order), key=lambda r: (order[r["market"], r["model"]], int(r["capital"])))
+    return write("feasibility", rows)
 
 
 # --- sensitivity: which assumption moves profit ----------------------------------------------------------------------

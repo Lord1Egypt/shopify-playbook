@@ -10,13 +10,13 @@ Every run stops at 35% of capital lost, so nobody loses half; the question is ho
 |---|---|
 | Under about 300 there is no ad test, only a fee: set-up eats it | EG cod_dropship 300: loss 95%, median -124 |
 | In one new store more money does not raise the odds, only the size of a win: the stop rule ends tests after about 10 products | US china_dropship: loss 98% at 1,000, 94% at 5,000, 94% at 1,000,000; medians -409, -1,215, -1,204 |
-| Under 25,000 several stores do not improve the odds and the typical loss is bigger | US 5,000: loss 94% with one store, 93% with five; median -1,232 against -2,012 |
-| From 25,000 several bets help, because more products get tested; different models under one company did best | 25,000: loss 94% one US store, 83% five US stores, 60% five different models, 57% four European bets, 59% five Egyptian COD stores |
-| Only one plan had a typical run above zero | four European bets (domestic supplier in NL and DE, print on demand, own brand) with 100,000: loss 49%, median 2,700 |
+| Under 25,000 several stores do not improve the odds and the typical loss is bigger | 5,000: loss 94% with one US store, 94% with five; 68% with one Dutch store, 72% with four; medians -1,200 against -2,000 and -700 against -1,800 |
+| From 25,000 several stores lower the chance of a losing year, because more products get tested. Which market and model matters more than whether they differ: copies of the best case did as well as a mix, with a smaller worst case | 25,000: loss 94% with one US store, 88% with five; 66% with one Dutch domestic-supplier store, 55% with four; 59% with four different European bets; 82% with one Egyptian COD store, 71% with five. Worst twentieth: -6,200 for the four Dutch stores, -7,000 for the mix |
+| No plan has a typical year above zero, whatever the money: the gain sits in the few runs that find a winner | 100,000: median -1,700 for four Dutch stores, -9,500 for four European bets, -5,800 for five US stores |
 | Own-brand stock alone needs 50,000 before it is even a bounded test, and still mostly loses | DE private_label 50,000: loss 78%, NL 72% |
 | The profit sits in few runs: the mean is positive, the median is not | US 5,000: mean 6,400, median -1,215 |
 
-So capital buys (1) enough tests, (2) stock and cash for a winner, (3) above 25,000, different bets, (4) above 250,000, the option to buy proof instead of making it. It never buys a good offer.
+So capital buys (1) enough tests, (2) stock and cash for a winner, (3) above 25,000, more bets, (4) above 250,000, the option to buy proof instead of making it. It never buys a good offer.
 
 ## Plans
 | Capital | First move | Split of the money | Stop | Move up when |
@@ -58,7 +58,7 @@ Without ad money: fixed cost must be 0 until the 20th order. Marketplace and Ets
 2. Good reasons for a second store: another country with its own currency and law, another buyer, another failure risk (platform, processor, supplier). Bad reason: "more niches".
 3. Same owner, same address, all stores declared. Several stores never serve to get round a ban, a one-account rule or a rating.
 4. Per store: own processor account, own ad account, own P&L, own copy of the repo folder with its own `policy.toml` and `state/` (the loop runs one store). Shared: supplier terms, support macros, designs, the test log.
-5. Cost of five Shopify stores = five plans [F:shopify.multistore.plan_per_store]. Mixed sets worth testing from 25,000: with an EU company, domestic-supplier stores in two countries + print on demand + own brand once an item is proven; elsewhere Shopify (paid traffic) + Etsy (own designs) + a marketplace + a local COD page + a digital product.
+5. Cost of five Shopify stores = five plans [F:shopify.multistore.plan_per_store]. From 25,000 put the money where `docs/coverage.md` shows the highest share of winning stores and a written supplier price exists: with an EU company, domestic-supplier stores in two or three countries. Mix models to spread what the simulation cannot know (a platform ban, a law, a supplier), not to raise the odds: `bets 25000 NL:local_dropship DE:local_dropship ...` compares sets. Elsewhere Shopify (paid traffic) + Etsy (own designs) + a marketplace + a local COD page + a digital product.
 
 ## The owner already holds goods
 Ask: units, age, what a trader pays today for the lot, monthly storage, expiry, proof of origin, right to sell the brand online.

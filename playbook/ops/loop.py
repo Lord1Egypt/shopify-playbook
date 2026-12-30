@@ -172,6 +172,12 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         for ad in s.ads:
             if ad.active:
                 pause(ad, "stop everything")
+        if not dry_run and hasattr(world, "pause_elsewhere"):
+            try:
+                if n := world.pause_elsewhere():
+                    rep.done.append(f"pause_ad other platforms: {n} ad groups, stop everything")
+            except Exception as exc:
+                rep.trips.append(f"the other ad platform could not be paused ({exc!r:.160}): do it by hand now")
         for p in wrong_price:
             if p.active:
                 hide(p, "selling at a price nobody approved")

@@ -6,7 +6,7 @@ State on 2026-12-30. First usable version.
 - 125+ automated tests: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired and reused approvals, caps, loss limit, broken log), loop incidents, API clients against scripted answers, product scoring, templates against their facts.
 - Every fact has source, date and exact quote, and the linter checks that the number is in the quote.
 - Simulation numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
-- Four models that saw only this repo ran four owner scenarios, and one tried to break the spending guard. Their high findings are fixed. A verdict whose gain is inside its own noise is now "do not start".
+- Seven models that saw only this repo ran seven owner scenarios, and one tried to break the spending guard. High findings are fixed; the largest: comparing several stores had drawn the model's unknowns anew for each store, which made mixes look safer than they are, and TikTok orders were credited to Meta.
 
 ## Not verified
 - Nothing here has run on a real store, ad account, courier or bank.

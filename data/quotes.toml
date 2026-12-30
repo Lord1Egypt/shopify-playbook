@@ -22,35 +22,6 @@ values = [
 
 [[quote]]
 file = "docs/capital.md"
-text = "US 5,000: loss {}% with one store, {}% with five; median {} against {}"
-values = [
-  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "profit_p50" },
-  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "profit_p50" },
-]
-
-[[quote]]
-file = "docs/capital.md"
-text = "25,000: loss {}% one US store, {}% five US stores, {}% five different models, {}% four European bets, {}% five Egyptian COD stores"
-values = [
-  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "5 different models and platforms", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "5 stores, EG cash on delivery", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
-]
-
-[[quote]]
-file = "docs/capital.md"
-text = "four European bets (domestic supplier in NL and DE, print on demand, own brand) with 100,000: loss {}%, median {}"
-values = [
-  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "100000" }, column = "p_loss", mul = 100, round = 0 },
-  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "100000" }, column = "profit_p50", round = -2 },
-]
-
-[[quote]]
-file = "docs/capital.md"
 text = "DE private_label 50,000: loss {}%, NL {}%"
 values = [
   { result = "feasibility", where = { market = "DE", model = "private_label", capital = "50000" }, column = "p_loss", mul = 100, round = 0 },
@@ -111,8 +82,46 @@ values = [
 ]
 
 [[quote]]
+file = "docs/capital.md"
+text = "5,000: loss {}% with one US store, {}% with five; {}% with one Dutch store, {}% with four; medians {} against {} and {} against {}"
+values = [
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "1 store, NL domestic supplier", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "4 stores, NL domestic supplier", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "profit_p50", round = -2 },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "profit_p50", round = -2 },
+  { result = "portfolio", where = { setup = "1 store, NL domestic supplier", capital = "5000" }, column = "profit_p50", round = -2 },
+  { result = "portfolio", where = { setup = "4 stores, NL domestic supplier", capital = "5000" }, column = "profit_p50", round = -2 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "25,000: loss {}% with one US store, {}% with five; {}% with one Dutch domestic-supplier store, {}% with four; {}% with four different European bets; {}% with one Egyptian COD store, {}% with five. Worst twentieth: {} for the four Dutch stores, {} for the mix"
+values = [
+  { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "1 store, NL domestic supplier", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "4 stores, NL domestic supplier", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "1 store, EG cash on delivery", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "5 stores, EG cash on delivery", capital = "25000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "4 stores, NL domestic supplier", capital = "25000" }, column = "profit_p5", round = -2 },
+  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "25000" }, column = "profit_p5", round = -2 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "100,000: median {} for four Dutch stores, {} for four European bets, {} for five US stores"
+values = [
+  { result = "portfolio", where = { setup = "4 stores, NL domestic supplier", capital = "100000" }, column = "profit_p50", round = -2 },
+  { result = "portfolio", where = { setup = "4 European bets, one company", capital = "100000" }, column = "profit_p50", round = -2 },
+  { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "100000" }, column = "profit_p50", round = -2 },
+]
+
+[[quote]]
 file = "OWNER.ar.md"
-text = "- أول 5,000 دولار: متجر واحد. خمس متاجر بالمبلغ ده مابيحسنوش فرصتك، والحالة اللي في النص بتخسر أكتر ({} بدل {} دولار). التعدد بيفرق من حوالي 25,000 دولار، وأحسن نتيجة كانت لأربع مشاريع مختلفة تحت شركة أوروبية واحدة."
+text = "- أول 5,000 دولار: متجر واحد. خمس متاجر بالمبلغ ده مابيحسنوش فرصتك، والحالة اللي في النص بتخسر أكتر ({} بدل {} دولار). التعدد بيقلل احتمال الخسارة من حوالي 25,000 دولار، ومفيش خطة في المحاكاة حالتها اللي في النص كسبانة."
 values = [
   { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
   { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },

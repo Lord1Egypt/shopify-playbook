@@ -1330,3 +1330,29 @@ tried = "Two searches: no official country list came up. KDP is confirmed instea
 question = "Meta CPM Morocco and Turkey, Google click price Turkey with a named sample"
 tried = "Adapty (45 countries), searchlab, Adapte Dijital and Bravery read: none gives a Turkish or Moroccan figure with a sample. The Bravery Google figure is recorded as low confidence."
 
+[[fact]]
+id = "meta.cpm.all.tr.2026"
+market = "TR"
+claim = "Meta CPM in Turkey, all industries, median of Superads accounts"
+value = 2.45
+unit = "USD"
+source_url = "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/turkey"
+source_type = "benchmark"
+quote = "Facebook Ads CPM Benchmarks in Turkey"
+accessed = 2026-12-30
+confidence = "low"
+derived = "read by eye from the monthly chart, Dec 2025 to Sep 2026: 2.18, 2.58, 2.85, 2.21, 2.48, 2.85, 2.82, 2.72, 2.17, 1.64; mean 2.45"
+notes = "The page draws the figure by script. Dataset: over $3B of spend, thousands of accounts, medians, all industries and objectives, so a purchase campaign usually pays more."
+
+[[fact]]
+id = "tiktok.api.report"
+market = "global"
+claim = "TikTok ads API: path of the spend report"
+value = "/open_api/v1.3/report/integrated/get/"
+unit = "text"
+source_url = "https://apis.io/apis/tiktok/tiktok-reporting-api/"
+source_type = "secondary"
+quote = "/open_api/v1.3/report/integrated/get/"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Third-party index of the API; TikTok's own SDK page names the same path without the version, and /adgroup/status/update/ for pausing."

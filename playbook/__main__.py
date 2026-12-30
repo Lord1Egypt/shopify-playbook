@@ -229,7 +229,10 @@ def c_calibrate(a):
 
 def c_study(a):
     from . import studies
-    print(studies.STUDIES[a.name]())
+    only = {m.upper() for m in (a.markets or "").split(",") if m}
+    if only and a.name != "feasibility":
+        raise SystemExit("--markets works with feasibility only")
+    print(studies.feasibility(only) if only else studies.STUDIES[a.name]())
 
 
 def c_coverage(a):
@@ -280,13 +283,23 @@ def _live(mode: str):
     conf = tomllib.loads((STATE / "products.toml").read_text(encoding="utf-8"))
     done = STATE / "processed.txt"
     costs = [(d, x) for d, _, x in _money_rows("costs.csv")]
-    if e.get("OTHER_ADS") not in ("none", "csv"):
-        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform, OTHER_ADS=csv if TikTok, Google or Snapchat also spend (daily rows in state/other_ads.csv: date,usd,product,platform). "
+    if e.get("OTHER_ADS") not in ("none", "csv", "tiktok"):
+        raise SystemExit("OTHER_ADS=none if Meta is the only ad platform, OTHER_ADS=tiktok (with TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN) if TikTok is the only other, OTHER_ADS=csv if TikTok, Google or Snapchat also spend (daily rows in state/other_ads.csv: date,usd,product,platform). "
                          "Without it their orders would be credited to Meta and budgets raised on false numbers")
     other = _money_rows("other_ads.csv") if e["OTHER_ADS"] == "csv" else None
+    tiktok, tt_fx = None, 1.0
+    if e["OTHER_ADS"] == "tiktok":
+        from .ops.tiktok import TikTok
+        if not (e.get("TIKTOK_ADVERTISER_ID") and e.get("TIKTOK_ACCESS_TOKEN")):
+            raise SystemExit("OTHER_ADS=tiktok needs TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN")
+        tiktok = TikTok(e["TIKTOK_ADVERTISER_ID"], e["TIKTOK_ACCESS_TOKEN"])
+        if (cur := tiktok.currency()) != "USD":
+            if not e.get("TIKTOK_TO_USD"):
+                raise SystemExit(f"the TikTok account runs in {cur}: set TIKTOK_TO_USD, the USD value of one unit")
+            tt_fx = float(e["TIKTOK_TO_USD"])
     world = LiveWorld(Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"]), Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"]),
                       conf["product"], set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), e["STORE_STARTED_AT"],
-                      float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"), other)
+                      float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None, costs, e.get("READ_ALL_ORDERS", "") == "yes", conf.get("manual"), other, tiktok, tt_fx)
     if mode == "read":
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
     prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
@@ -440,7 +453,9 @@ def main(argv=None) -> int:
     q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
     q.add_argument("--goods", type=float, help="real goods and inbound freight cost per order, USD")
     q.add_argument("--tax-on-top", action="store_true", help="tax is added at checkout (US, Canada), not inside the price")
-    add("study", c_study, "re-run a study into results/").add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
+    q = add("study", c_study, "re-run a study into results/")
+    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
+    q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
     q.add_argument("what", choices=["rehearse", "live", "stop", "requests", "approve", "mandate", "resolve", "log"])

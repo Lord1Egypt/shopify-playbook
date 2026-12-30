@@ -20,7 +20,7 @@ Limits, all on purpose loud rather than silent:
 - the result counts one break-even CPA per order, less refunds. Orders with several items earn more than that: the total errs on the low side.
 - `costs` (state/costs.csv) holds what break-even does not know: samples, apps, wages, content, stock written off. Goods sold, delivery and the
   planned share of refused parcels are inside breakeven_cpa already: writing them there too counts them twice.
-- ads on other platforms are invisible here. With `other_ads` they come from state/other_ads.csv and count in caps, result and cost per order.
+- ads on other platforms are invisible here. With `other_ads` they come from state/other_ads.csv (TikTok: read by API) and count in caps, result and cost per order.
 - STORE_STARTED_AT is the day this loop starts to count, for orders and for ad spend alike. An older store starts it at go-live.
 """
 
@@ -40,13 +40,14 @@ QUIET = {"PAUSED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "DELETED", "ARCHIVED"}    
 class LiveWorld:
     def __init__(self, shop: Shopify, meta: Meta, economics: dict, processed: set[str], started: str, fx_to_usd: float | None = None,
                  costs: list[tuple[dt.date, float]] = (), all_orders_scope: bool = False, manual: dict | None = None,
-                 other_ads: list[tuple[dt.date, str, float]] | None = None):
+                 other_ads: list[tuple[dt.date, str, float]] | None = None, tiktok=None, tiktok_to_usd: float = 1.0):
         self.shop, self.meta, self.eco, self.processed, self.started = shop, meta, economics, processed, started
         self.info = meta.account_info()
         if fx_to_usd is None and self.info["currency"] != "USD":
             raise ValueError(f"the ad account runs in {self.info['currency']}: give the USD value of one unit, or every cap is wrong")
         self.fx, self.costs = fx_to_usd or 1.0, list(costs)
         self.other = other_ads          # (day, product id or "", USD) of every other ad platform; None = there is none
+        self.tiktok, self.tiktok_fx = tiktok, tiktok_to_usd
         self.manual = manual or {}      # {"prepaid_orders_30d": 120, "disputes_30d": 1, "payout_days_late": 0}
         age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(started).replace(tzinfo=dt.timezone.utc)
         if age.days > 59 and not all_orders_scope:
@@ -64,7 +65,11 @@ class LiveWorld:
     def read(self) -> Snapshot:
         now = dt.datetime.now(dt.timezone.utc)
         began = dt.date.fromisoformat(self.started[:10])
-        others = [x for x in self.other or [] if x[0] >= began]
+        listed = self.other
+        if self.tiktok:         # read here, so that the day it covers is the day of this snapshot
+            named = [(d, TAG.search(name), x * self.tiktok_fx) for d, name, x in self.tiktok.daily(began, now.date())]
+            listed = (self.other or []) + [(d, m[1] if m else "", x) for d, m, x in named]
+        others = [x for x in listed or [] if x[0] >= began]
         orders = [o for o in self.shop.orders_since(self.started) if not o["test"] and not o["cancelledAt"]]
         when = {o["id"]: dt.datetime.fromisoformat(o["createdAt"].replace("Z", "+00:00")) for o in orders}
         by_product: dict[str, set[str]] = {}
@@ -85,7 +90,7 @@ class LiveWorld:
         spend = {p: {r["adset_id"]: float(r["spend"]) * self.fx for r in (self.meta.insights(p, since=self.started[:10]) if p == "maximum" else self.meta.insights(p))}
                  for p in ("today", "yesterday", "last_7d", "this_month", "maximum")}
         today = now.date()
-        if self.other is not None and (not others or max(d for d, _, _ in others) < today - dt.timedelta(days=1)):
+        if self.other is not None and not self.tiktok and (not others or max(d for d, _, _ in others) < today - dt.timedelta(days=1)):
             problems.append("state/other_ads.csv has no row for yesterday: the cost of the other ad platforms is unknown, so nothing is raised")
         if bad := {p for _, p, _ in others if p and p not in self.eco}:
             problems.append(f"state/other_ads.csv names unknown products {sorted(bad)}: use the digits of the Shopify id")
@@ -143,6 +148,10 @@ class LiveWorld:
 
     def unpublish(self, product_id):
         self.shop.set_status(f"gid://shopify/Product/{product_id}", "DRAFT")
+
+    def pause_elsewhere(self) -> int:
+        """Stop everything means every platform this code can reach."""
+        return self.tiktok.pause_all() if self.tiktok else 0
 
     def ad_state(self, ad_id):
         d = self.meta.read(ad_id)

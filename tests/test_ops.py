@@ -11,6 +11,7 @@ from playbook.ops.guard import Action, Guard, Refused
 from playbook.ops.live import LiveWorld
 from playbook.ops.meta import Meta, MetaError
 from playbook.ops.shopify import Shopify, ShopifyError
+from playbook.ops.tiktok import TikTok, TikTokError
 
 POLICY = tomllib.loads((Path(__file__).parent / "fixtures" / "policy.toml").read_text())
 
@@ -447,6 +448,34 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(loose.ads[0].orders_recent, s.ads[0].orders_recent)
         late = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=[(today - dt.timedelta(days=5), "77", 9.0)], **kw).read()
         self.assertIn("no row for yesterday", late.problems[0])
+
+    def test_tiktok_is_read_counted_and_paused(self):
+        day = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+        row = lambda name, x: {"dimensions": {"adgroup_id": "9", "stat_time_day": f"{day} 00:00:00"}, "metrics": {"spend": str(x), "adgroup_name": name}}
+        ok = lambda rows, pages=1: (200, {}, {"code": 0, "data": {"list": rows, "page_info": {"total_page": pages}}})
+        on = lambda *ids: ok([{"adgroup_id": i, "operation_status": "ENABLE"} for i in ids])
+        t = Scripted(ok([row("mat [pb:77]", 60)], 2), ok([row("no tag", 15)]))
+        start = (day - dt.timedelta(days=10)).isoformat()
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), start, tiktok=TikTok("1", "k", t), tiktok_to_usd=0.5).read()
+        self.assertEqual((s.spend_yesterday, s.problems, s.ads[0].orders_recent), (4 + 37.5, [], round(2 * 20 / 57.5)))
+        self.assertTrue(all("k" not in c[1].split("?")[1].split("&") and c[2]["Access-Token"] == "k" for c in t.calls))
+        t = Scripted(on("1", "2"), (200, {}, {"code": 0, "data": {}}), on())
+        self.assertEqual(TikTok("1", "k", t).pause_all(), 2)
+        self.assertEqual(json.loads(t.calls[1][3])["operation_status"], "DISABLE")
+        with self.assertRaisesRegex(TikTokError, "still on"):
+            TikTok("1", "k", Scripted(on("1"), (200, {}, {"code": 0, "data": {}}), on("1"))).pause_all()
+        with self.assertRaisesRegex(TikTokError, "40001"):
+            TikTok("1", "k", Scripted((200, {}, {"code": 40001, "message": "bad token"}))).running()
+
+    def test_stop_everything_reaches_the_other_platform(self):
+        for broken in (False, True):
+            w = fake.FakeWorld(incidents={1: "runaway"}, budget=2.7)
+            w.pause_elsewhere = (lambda: 1 / 0) if broken else (lambda: 3)
+            w.advance()
+            with tempfile.TemporaryDirectory() as tmp:
+                rep = loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock), {}, dry_run=False)
+            self.assertTrue(rep.stopped)
+            self.assertIn("could not be paused" if broken else "3 ad groups", " ".join(rep.trips + rep.done))
 
     def test_a_new_break_even_does_not_rewrite_old_orders(self):
         week = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=7)).isoformat()
