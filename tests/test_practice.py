@@ -124,6 +124,7 @@ class Weeks(unittest.TestCase):
         out = self.ops("price", pid)                  # during the stop, signed
         self.ops("accept", self.world().owner_signs(out.split("page: ")[1].split()[0]))
         self.assertIn("in the store again", self.ops("price", pid))
+        self.ops("live", "dry")                       # `restart` goes by the last run
         out = self.ops("restart")
         self.assertNotIn("CAREFUL", out)
         with self.assertRaises(SystemExit):
