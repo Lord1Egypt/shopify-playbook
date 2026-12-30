@@ -90,6 +90,10 @@ def order_key(x) -> str:
 PAUSE_ALL = re.compile(r"pause[\s_-]*all|(?:وقف|اوقف|أوقف|إيقاف|ايقاف)\s+كل", re.I)
 
 
+# the causes the loop and `ops total` write into STOP
+MONEY = re.compile(r"ad spend .*USD|\bprice of .* but the approved price|\btotal loss |this month's loss |stores together lost |dispute rate |could not read the numbers")
+
+
 def b64(raw: bytes) -> str:
     return base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
 
@@ -165,13 +169,13 @@ class Guard:
             try:
                 e = json.loads(line)
             except json.JSONDecodeError:
-                raise Refused(f"audit log unreadable at line {n}: stop and compare with the platform") from None
+                raise Refused(f"audit log unreadable at line {n}: stop and compare with the platform, then `ops log repair`") from None
             if not isinstance(e, dict) or e.get("prev") != prev or e.get("hash") != self._hash({k: v for k, v in e.items() if k != "hash"}):
-                raise Refused(f"audit log broken at line {n}: stop and compare with the platform")
+                raise Refused(f"audit log broken at line {n}: stop and compare with the platform, then `ops log repair`")
             prev = e["hash"]
             out.append(e)
         if head and head["count"] and out[head["count"] - 1]["hash"] != head["hash"]:
-            raise Refused("audit log does not match its last known state: stop and compare with the platform")
+            raise Refused("audit log does not match its last known state: stop and compare with the platform, then `ops log repair`")
         return out
 
     def _head(self) -> dict | None:
@@ -180,12 +184,12 @@ class Guard:
         try:
             return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
         except (ValueError, OSError):
-            raise Refused("ledger.head is unreadable: stop and compare the log with the platform") from None
+            raise Refused("ledger.head is unreadable: stop and compare the log with the platform, then `ops log repair`") from None
 
     @staticmethod
     def _head_ok(count: int, head: dict | None) -> None:
         if head and count < head["count"]:
-            raise Refused(f"the audit log has {count} lines and had {head['count']}: lines were lost, stop and compare with the platform")
+            raise Refused(f"the audit log has {count} lines and had {head['count']}: lines were lost, stop and compare with the platform, then `ops log repair`")
 
     @staticmethod
     def _hash(body: dict) -> str:
@@ -247,6 +251,11 @@ class Guard:
         """True when the stop also means: pause every ad that runs."""
         return bool(PAUSE_ALL.search(self.stopped or ""))
 
+    @property
+    def money_stop(self) -> bool:
+        """True when everything was stopped over money, a price, a loss or numbers nobody could read: no ad may run until it is lifted, whoever starts it."""
+        return self.pause_all or bool(MONEY.search(self.stopped or ""))
+
     def see_stop(self) -> None:
         """A STOP written by hand leaves no log line. Write one, so that signatures given before it stay dead after the file is deleted.
         The file's own time tells two hand-made stops with the same words apart."""
@@ -266,10 +275,101 @@ class Guard:
 
     def stop(self, why: str) -> None:
         """Every new reason is added to the file, the newest first: who lifts the stop has to read all of them."""
+        self._write_stop(why)
+        self._log_safe("stop", why=why, text=self.stopped, made=self._stop_time())      # logged every time: each stop ends the signatures given before it
+
+    def _write_stop(self, why: str) -> None:
         old = self.stopped
         if not old or (why not in old and len(old) < 1500) or (PAUSE_ALL.search(why) and not self.pause_all):
             (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}" + (f"; before that: {old}" if old else ""), encoding="utf-8")
-        self._log_safe("stop", why=why, text=self.stopped, made=self._stop_time())      # logged every time: each stop ends the signatures given before it
+
+    # --- a new log after a broken one
+
+    def _salvage(self) -> tuple[list[dict], list[dict], bool]:
+        """(lines whose own hash holds, gaps, does the tail end where the last write ended). A gap: what stood in its text and the time of the next good line, None when there is none."""
+        raw = self.ledger.read_bytes() if self.ledger.exists() else b""
+        good, gaps, prev, open_ = [], [], "0" * 64, None
+        lines = raw.split(b"\n")
+        lines.pop()         # empty, or cut off by a crash and never acknowledged
+        for line in lines:
+            try:
+                e = json.loads(line)
+                if e["hash"] != self._hash({k: v for k, v in e.items() if k != "hash"}):
+                    raise ValueError
+                when(e), e["event"]
+            except (ValueError, KeyError, TypeError):
+                open_ = open_ or {"text": "", "before": None}
+                open_["text"] += line.decode("utf-8", errors="replace") + "\n"
+                gaps += [open_] * (open_ not in gaps)
+                continue
+            if any(e["hash"] == x["hash"] for x in good[-1:]):
+                continue        # the same line twice
+            if e["prev"] != prev and open_ is None:
+                gaps.append(open_ := {"text": "", "before": None})
+            if open_ is not None:
+                open_["before"], open_ = e["at"], None
+            prev = e["hash"]
+            good.append(e)
+        try:
+            head = self._head()
+            whole = head is not None and (head["count"], head["hash"]) == (len(lines), prev)
+        except (Refused, KeyError, TypeError):
+            whole = False
+        return good, gaps, whole
+
+    def repair_log(self) -> dict:
+        """The way back from a log that `entries` refuses. The damaged file stays under a dated name; a new chain starts with its hash and the reason, takes over every line whose own hash
+        still holds (what was paid, refunded and handed over stays known) and ends with a stop, so that no signature from before fits. What cannot be read counts against us:
+        the caps of the day and the month it may be from are used up, and an order named in it is paid or refunded at most by hand."""
+        with self.lock(), self.lock(".ledger.lock"):
+            try:
+                self.entries()
+            except Refused as exc:
+                reason = str(exc).split(": ")[0]
+            else:
+                raise Refused("the log is intact: nothing to repair")
+            good, gaps, whole = self._salvage()
+            at = self.clock().astimezone(dt.timezone.utc)
+            if not whole:       # the last lines may be missing: they can be from this minute
+                gaps = [g for g in gaps if g["before"]] + [{"text": "".join(g["text"] for g in gaps if not g["before"]), "before": None}]
+            until = [at if g["before"] is None else dt.datetime.fromisoformat(g["before"]).astimezone(dt.timezone.utc) for g in gaps]
+            doubt = sorted({(kind, order_key(o)) for g in gaps for line in g["text"].split("\n") for kind in ONCE if kind in line
+                            for o in re.findall(r"""["']once["']\s*:\s*["']([^"']+)["']""", line)})
+            stamp, old = at.strftime("%Y-%m-%dT%H%M%S"), self.ledger.read_bytes() if self.ledger.exists() else b""
+            self._write_stop(f"the log of approvals was damaged ({reason}) and a new one was started on {at.date()}")       # first: whatever fails below, the store stays stopped
+            kept = f"ledger.broken-{stamp}.jsonl"
+            self._keep(kept, old)
+            for box in ("approvals", "mandates", "requests"):       # none of them fits the new chain
+                if (self.state / box).exists():
+                    os.replace(self.state / box, self.state / f"{box}.broken-{stamp}")
+            chain, new = [], {}
+
+            def add(body: dict) -> dict:
+                body = {k: v for k, v in body.items() if k not in ("prev", "hash")} | {"prev": chain[-1]["hash"] if chain else "0" * 64}
+                chain.append({**body, "hash": self._hash(body)})
+                return chain[-1]
+            first = add({"at": at.isoformat(), "event": "repair", "old_file": kept, "old_sha256": hashlib.sha256(old).hexdigest(), "why": reason, "kept_lines": len(good), "gaps": len(gaps),
+                         "day_used_up": at.date().isoformat() if any(t.date() >= at.date() for t in until) else "",
+                         "month_used_up": at.date().isoformat()[:7] if any(t.date() >= at.date().replace(day=1) for t in until) else "", "doubt": doubt})
+            for e in good:
+                new[e["hash"]] = add({**e, "carried": True, **({"start": new.get(e["start"], e["start"])} if "start" in e else {})})["hash"]
+            add({"at": at.isoformat(), "event": "stop", "why": "log repaired", "text": self.stopped, "made": self._stop_time()})
+            self._keep("ledger.new", "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in chain).encode())
+            os.replace(self.state / "ledger.new", self.ledger)
+            self._keep("ledger.head.tmp", json.dumps({"count": len(chain), "hash": chain[-1]["hash"]}).encode())
+            os.replace(self.state / "ledger.head.tmp", self.state / "ledger.head")
+        return first
+
+    def _keep(self, name: str, raw: bytes) -> None:
+        with open(self.state / name, "wb") as fh:
+            fh.write(raw)
+            fh.flush()
+            os.fsync(fh.fileno())
+
+    def used_up(self, what: str) -> bool:
+        """After a repair: lines that nobody can read may be from this day ("day") or month, so its caps count as used."""
+        now_ = self._today().isoformat()[:10 if what == "day" else 7]
+        return any(e["event"] == "repair" and e[f"{what}_used_up"] == now_ for e in self.entries())
 
     # --- owner approvals
 
@@ -636,6 +736,12 @@ class Guard:
             raise Refused(f"{a.id} was started before and nobody knows if it happened: read the platform, then `ops resolve`")
         if a.kind in ONCE and any(e["kind"] == a.kind and order_key(e.get("once")) == order_key(a.params["order"]) for e in exposed):
             raise Refused(f"{a.kind} for {a.params['order']} already ran")
+        if a.kind in ONCE and any(e["event"] == "repair" and [a.kind, order_key(a.params["order"])] in e["doubt"] for e in self.entries()):
+            raise Refused(f"{a.kind} for {a.params['order']} stands in a damaged line of the old log and may have run: look at the platform, and if it did not, do it there by hand")
+        if a.kind in SPENDING and a.kind not in OWED and self.used_up("day"):
+            raise Refused("lines of the log were lost today: today's caps count as used up")
+        if a.kind in SPENDING and a.kind not in OWED and self.used_up("month"):
+            raise Refused("lines of the log were lost this month: this month's caps count as used up")
         if any(e["id"] == a.id and when(e).date() == self._today() for e in exposed):
             raise Refused("the same action already ran today")
         caps = self.policy["caps_usd"]
@@ -678,7 +784,7 @@ class Guard:
             done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and when(e).date() == self._today())
             if done + a.cost_usd > caps["supplier_per_day"]:
                 raise Refused("daily supplier cap reached")
-        if a.kind == "refund" and a.cost_usd <= caps["refund_auto"] and not self.stopped:
+        if a.kind == "refund" and a.cost_usd <= caps["refund_auto"] and not self.stopped and not self.used_up("day"):
             done = sum(e["cost_usd"] for e in exposed if e["kind"] == a.kind and e.get("by") == "auto" and when(e).date() == self._today())
             if done + a.cost_usd <= caps.get("refund_auto_per_day", 5 * caps["refund_auto"]):
                 return "auto"

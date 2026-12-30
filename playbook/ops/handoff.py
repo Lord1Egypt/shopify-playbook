@@ -374,7 +374,8 @@ def gone_out(guard: Guard) -> dict[str, str]:
 
 def today(guard: Guard) -> float:
     """Goods handed over since midnight, against supplier_per_day."""
-    return sum(e.get("goods_usd", 0.0) for e in guard.entries() if e["event"] == "handed" and when(e).date() == guard.clock().date())
+    out = sum(e.get("goods_usd", 0.0) for e in guard.entries() if e["event"] == "handed" and when(e).date() == guard.clock().date())
+    return max(out, guard.policy["caps_usd"]["supplier_per_day"]) if guard.used_up("day") else out
 
 
 def _has_parcel(shop, gid: str) -> bool:

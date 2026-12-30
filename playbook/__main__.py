@@ -1603,6 +1603,18 @@ def _ops(a):
             g.resolve(ident, ans == "happened", "checked on the platform")
             print("resolved")
         return 0
+    if a.what == "log" and a.arg == "repair":
+        e = g.repair_log()
+        print(f"a new log was started. The damaged one is kept as {g.state / e['old_file']} ({e['why']}). {e['kept_lines']} of its lines are readable and count as before"
+              + (f", {e['gaps']} gap{'s' * (e['gaps'] > 1)} could not be read" if e["gaps"] else "") + ". Every signature from before is void.")
+        for what in ("day", "month"):
+            if e[f"{what}_used_up"]:
+                print(f"lines of this {what} may be lost: its caps count as used up" + (", so no ad is started or raised by a command before next month" if what == "month" else ", so no goods are ordered and no refund goes out unsigned today"))
+        if e["doubt"]:
+            print("look on the platform whether these ran, they are refused here: " + ", ".join(f"{k} {o}" for k, o in e["doubt"]))
+        return print("The store is stopped. Next: rb.log step 3.")
+    if a.what == "log" and a.arg:
+        raise SystemExit("ops log [--days n] | repair")
     if a.what == "log":
         since = g.clock() - dt.timedelta(days=a.days)
         for e in (e for e in g.entries() if dt.datetime.fromisoformat(e["at"]) >= since):
@@ -1756,7 +1768,7 @@ def main(argv=None) -> int:
     q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic", "robust", "caps", "win"])
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
-    q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")
+    q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log (`log repair` after damage)")
     q.add_argument("what", choices=["rehearse", "practice", "connect", "day", "live", "stop", "pause-all", "requests", "approve", "accept", "restart", "mandate", "resolve", "log", "total", "launch", "track", "by-hand", "handoff", "handed", "refund", "answer", "price", "publish", "unpublish"])
     q.add_argument("--limit", type=float, help="ops total: the loss over all stores that stops them all")
     q.add_argument("arg", nargs="?", help="new/check/tiktok for connect, read/dry/write for live, request id, stop reason, kind,per_day,total,days, or new/next/ship/hit/mend/hand/buy/sign/truth for practice")

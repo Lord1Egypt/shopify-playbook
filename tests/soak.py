@@ -76,8 +76,6 @@ class World(practice.Practice):
                 if (o := by.get(str(x.get("id", "")).removeprefix("gid://shopify/Order/"))) and str(x["id"]).startswith("gid://shopify/Order/"):
                     if "cancelledAt" in x:
                         x["cancelledAt"] = o.get("cancelled")
-                    if "displayFinancialStatus" in x:
-                        x["displayFinancialStatus"] = "REFUNDED" if o["refunded"] >= o["total"] else "PARTIALLY_REFUNDED" if o["refunded"] else "PAID"
                     if n := (x.get("lineItems") or {}).get("nodes"):
                         n[0]["quantity"] = o.get("pieces", 1)
                         if o.get("second"):
@@ -123,7 +121,7 @@ def _write_text(self, data, *a, **k):
 
 TROUBLES = ("meta_token tiktok_token google_token shopify_token runaway wrong_price stockout refunds disputes payout_late untagged bad_day fraud "
             "damage damage lose killed killed killed two_at_once two_at_once skip clock partial full_refund cancelled edited two_products two_products outside_budget "
-            "stop pause_all dry mandate torn ledger hand_stop twice").split()
+            "stop pause_all dry mandate torn ledger ledger hand_stop twice start_in_stop start_in_stop").split()
 FILES = ("products.toml processed.txt ops/last.json ops/blind ops/ledger.head handoff/held.json desk/promises.csv tracking_sent.csv desk.toml handoff/*.csv handoff/*.cost handoff/*.marks "
          "ops/requests/*.json ops/approvals/*.json").split()
 
@@ -149,6 +147,7 @@ class Soak:
         self.hand_end: dict | None = None
         self.excused: dict[str, int] = {}       # invariant -> day until which a trouble of this driver explains it
         self.seen_done = 0
+        self.repaired = ""      # the month whose caps count as used up since a repair
         self.count = {"signed": 0, "ran": 0, "stops": 0, "orders": 0, "restarts": 0, "launches": 0}
 
     # --- plumbing
@@ -446,6 +445,13 @@ class Soak:
                 n = raw.count(b"\n") // 2
                 f.write_bytes(b"\n".join(x if i != n else x.replace(b'"', b"'", 3) for i, x in enumerate(raw.split(b"\n"))))
                 self.mend_on["ledger"] = self.loop_ + r.randint(0, 2)
+        elif what == "start_in_stop":       # the price is right again, the stop is still on, and somebody starts the ads
+            (self.dir / "ops").mkdir(exist_ok=True)
+            if not self.stop_text():
+                self.ops("stop", r.choice(("price of 8000000001 is 4.90 but the approved price is 49.00", "total loss -301.00 USD reached the limit", "ad spend 90.00 USD in a day against a cap of 20")))
+            with self.world() as p:
+                for a in r.sample(sorted((x for x in p.w["ads"].values() if x["product"]), key=lambda x: x["name"]), 2):
+                    a["active"] = True
         elif what == "hand_stop":
             (self.dir / "ops").mkdir(exist_ok=True)
             (self.dir / "ops" / "STOP").write_bytes(r.choice((b"", "\ufeffwait".encode("utf-16"), "وقف كل الإعلانات".encode(), b"\xff\x00\x81")))
@@ -473,7 +479,22 @@ class Soak:
             f = self.dir / "ops" / "ledger.jsonl"
             if f.read_bytes().count(b"\n") != self.ledger.count(b"\n"):
                 self.wrong("a broken log was written to")
-            return f.write_bytes(self.ledger) and None
+            if self.r.random() < 0.4:       # a good copy was there
+                return f.write_bytes(self.ledger) and None
+            damaged = f.read_bytes()
+            self.ops("log", "repair")
+            self.repaired = self.p.clock().date().isoformat()[:7]
+            if not self.stop_text():
+                self.wrong("a repaired log leaves the store open")
+            kept = [x for x in f.parent.glob("ledger.broken-*.jsonl") if x.read_bytes() == damaged]
+            es = self.guard().entries()
+            doubt = {tuple(x) for x in es[0]["doubt"]}
+            ran = {(e["kind"], guard.order_key(e["once"])) for e in map(json.loads, self.ledger.splitlines()) if e["event"] == "start" and e["kind"] in guard.ONCE}
+            known = {(e["kind"], guard.order_key(e["once"])) for e in es if e["event"] == "start" and e.get("once")}
+            if not kept or es[0]["event"] != "repair" or ran - known - doubt:
+                self.wrong(f"the new log forgot {ran - known - doubt or 'the old file'}")
+            self.seen_done = len(es)
+            return None
         with self.world() as p:
             if t.endswith("_token"):
                 p.w["broken"] = [x for x in p.w["broken"] if x != t.removesuffix("_token")]
@@ -968,7 +989,7 @@ class Soak:
         w = self.p.w
         ask = {e["target"] for e in es if e["event"] == "request" and e["kind"] == "raise_budget" and (self.p.clock() - dt.datetime.fromisoformat(e["at"])).days < 8}
         free = self.caps["ads_per_day"] - sum(a["budget"] * (2 if a["on"] == "google" else 1.75) for a in self.running().values())
-        trouble = blind or self.stop_text() or self.mend_on or "no budget increases" in out
+        trouble = blind or self.repaired == self.p.clock().date().isoformat()[:7] or self.stop_text() or self.mend_on or "no budget increases" in out
         for i, a in self.running().items():
             pid = a["product"]
             if pid is None:
