@@ -1,0 +1,1062 @@
+[[fact]]
+id = "eg.return.days"
+market = "EG"
+claim_ar = "المستهلك يقدر يرجّع أو يبدّل خلال كام يوم من الاستلام (قاعدة عامة)"
+value = 14
+unit = "days"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "Consumers have the right to exchange or return goods and recover the price within 14 days of receipt"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 17. ترجمة Andersen، مش النص الرسمي. مستثنى: اللي بيتلف بسرعة، المفصّل بالطلب، الكتب والـ software، واللي العميل غيّر حالته"
+
+[[fact]]
+id = "eg.return.defect.days"
+market = "EG"
+claim_ar = "لو المنتج فيه عيب أو مش مطابق، الإرجاع أو الاستبدال خلال كام يوم"
+value = 30
+unit = "days"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "Consumers may return or exchange goods within 30 days of receipt if defective, nonconforming, or unsuitable"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 21، والمورد ملزم من غير تكلفة إضافية على العميل"
+
+[[fact]]
+id = "eg.return.distance.days"
+market = "EG"
+claim_ar = "البيع أونلاين (تعاقد عن بُعد): حق الرجوع في العقد من يوم الاستلام"
+value = 14
+unit = "days"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "within fourteen (14) days from the date of receiving the product"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "fourteen (14) days"
+notes = "المادة 40"
+
+[[fact]]
+id = "eg.refund.deadline.days"
+market = "EG"
+claim_ar = "لازم ترجّع الفلوس للعميل خلال كام يوم من رجوع البضاعة"
+value = 7
+unit = "days"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "within seven days of the date of product return for goods"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "seven days = 7"
+notes = "المادة 40، وبنفس طريقة الدفع إلا لو اتفقتوا على غير كده"
+
+[[fact]]
+id = "eg.return.shipping.who_pays"
+market = "EG"
+claim_ar = "مين بيدفع شحن المرتجع لو العميل غيّر رأيه"
+value = "consumer"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "The consumer shall bear the cost of shipping and product return, unless otherwise specified in the contract."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 40. لو التأخير منك أنت، شحن المرتجع عليك. اكتبها واضحة في سياسة المتجر"
+
+[[fact]]
+id = "eg.delivery.late.days"
+market = "EG"
+claim_ar = "لو مفيش معاد متفق عليه، أقصى مدة للتسليم قبل ما العميل يلغي ببلاش"
+value = 30
+unit = "days"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "fails to deliver within thirty days in the absence of a specific agreement"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "thirty days = 30"
+notes = "مهمة جدا للشحن من الصين: اكتب مدة التوصيل في الـ checkout"
+
+[[fact]]
+id = "eg.penalty.return.max"
+market = "EG"
+claim_ar = "أقصى غرامة لو رفضت الإرجاع حسب القانون (أو قيمة المنتج لو أكبر)"
+value = 500000
+unit = "EGP"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "A fine of not less than EGP 10,000 and not more than EGP 500,000, or an amount equal to the value of the product."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 64"
+
+[[fact]]
+id = "eg.penalty.late_delivery.max"
+market = "EG"
+claim_ar = "أقصى غرامة على مخالفة قواعد التأخير في التسليم والاسترداد"
+value = 1000000
+unit = "EGP"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "A fine of not less than EGP 30,000 and not more than EGP 1,000,000, or twice the product's value."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 65"
+
+[[fact]]
+id = "eg.penalty.misleading_ads.max"
+market = "EG"
+claim_ar = "أقصى غرامة على الإعلان المضلل"
+value = 2000000
+unit = "EGP"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "A fine of not less than EGP 50,000 and not more than EGP 2,000,000, or twice the value of the product."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 66 مع المادة 9. يعني العدّاد المزيف والريفيوهات المزيفة مخاطرة حقيقية"
+
+[[fact]]
+id = "eg.invoice.required"
+market = "EG"
+claim_ar = "لازم تدي العميل فاتورة"
+value = "required"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "Suppliers must provide consumers with an invoice confirming the transaction"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 10، والمادة 5 بتطلب إن الفواتير تكون بالعربي"
+
+[[fact]]
+id = "eg.contest.notice"
+market = "EG"
+claim_ar = "عايز تعمل مسابقة أو giveaway؟ لازم تبلغ جهاز حماية المستهلك الأول"
+value = "agency notice required"
+unit = "text"
+source_url = "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf"
+source_type = "secondary"
+quote = "No contest may be advertised by any means without first notifying the Agency"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 14"
+
+[[fact]]
+id = "eg.sme_tax.turnover_cap"
+market = "EG"
+claim_ar = "أقصى حجم أعمال سنوي عشان تدخل النظام الضريبي المبسط (قانون 6 لسنة 2025)"
+value = 20000000
+unit = "EGP/year"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "لا يتجاوز حجم أعمالها السنوى عشرين مليون جنيه"
+accessed = 2026-12-30
+confidence = "high"
+derived = "عشرين مليون = 20,000,000"
+notes = "سواء مسجل أو مش مسجل ضريبيا، والنشاط المهني داخل"
+
+[[fact]]
+id = "eg.sme_tax.rate.under_500k"
+market = "EG"
+claim_ar = "نسبة ضريبة الدخل في النظام المبسط لو حجم الأعمال أقل من 500 ألف جنيه"
+value = 0.4
+unit = "percent of turnover"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "(٪٠,٤) من حجم الأعمال للمشروعات التى يقل حجم أعمالها السنوى عن خمسمائة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "النسبة على المبيعات مش على الربح، فاحسبها على هامشك قبل ما تختار"
+
+[[fact]]
+id = "eg.sme_tax.rate.500k_2m"
+market = "EG"
+claim_ar = "نسبة ضريبة الدخل في النظام المبسط لو حجم الأعمال من 500 ألف لأقل من 2 مليون جنيه"
+value = 0.5
+unit = "percent of turnover"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "(٪٠,٥) من حجم الأعمال للمشروعات التى يبلغ حجم أعمالها السنوى خمسمائة ألف"
+accessed = 2026-12-30
+confidence = "high"
+notes = "النسبة على المبيعات مش على الربح، فاحسبها على هامشك قبل ما تختار"
+
+[[fact]]
+id = "eg.sme_tax.rate.2m_3m"
+market = "EG"
+claim_ar = "نسبة ضريبة الدخل في النظام المبسط لو حجم الأعمال من 2 مليون لأقل من 3 مليون جنيه"
+value = 0.75
+unit = "percent of turnover"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "(٪٠,٧٥) من حجم الأعمال للمشروعات التى يبلغ حجم أعمالها السنوى مليوني جنيه"
+accessed = 2026-12-30
+confidence = "high"
+notes = "النسبة على المبيعات مش على الربح، فاحسبها على هامشك قبل ما تختار"
+
+[[fact]]
+id = "eg.sme_tax.rate.3m_10m"
+market = "EG"
+claim_ar = "نسبة ضريبة الدخل في النظام المبسط لو حجم الأعمال من 3 مليون لأقل من 10 مليون جنيه"
+value = 1
+unit = "percent of turnover"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "(٪١) من حجم الأعمال للمشروعات التى يبلغ حجم أعمالها السنوى ثلاثة ملايين"
+accessed = 2026-12-30
+confidence = "high"
+notes = "النسبة على المبيعات مش على الربح، فاحسبها على هامشك قبل ما تختار"
+
+[[fact]]
+id = "eg.sme_tax.rate.10m_20m"
+market = "EG"
+claim_ar = "نسبة ضريبة الدخل في النظام المبسط لو حجم الأعمال من 10 مليون لحد 20 مليون جنيه"
+value = 1.5
+unit = "percent of turnover"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "(٪١,٥) من حجم الأعمال للمشروعات التي يبلغ حجم أعمالها السنوى عشرة ملايين"
+accessed = 2026-12-30
+confidence = "high"
+notes = "النسبة على المبيعات مش على الربح، فاحسبها على هامشك قبل ما تختار"
+
+[[fact]]
+id = "eg.sme_tax.lock_in_years"
+market = "EG"
+claim_ar = "بعد ما تدخل النظام المبسط ما ينفعش تخرج منه قبل كام سنة"
+value = 5
+unit = "years"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "لا يجوز للمشروعات الخاضعة لأحكام هذا القانون العدول عن طلب الاستفادة من أحكامه قبل مضى خمس سنوات"
+accessed = 2026-12-30
+confidence = "high"
+derived = "خمس سنوات = 5"
+
+[[fact]]
+id = "eg.sme_tax.first_audit_years"
+market = "EG"
+claim_ar = "الفحص الضريبي في النظام المبسط بييجي بعد كام سنة من الطلب"
+value = 5
+unit = "years"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "بعد مضى خمس سنوات من تاريخ طلب الاستفادة من أحكام هذا القانون"
+accessed = 2026-12-30
+confidence = "high"
+derived = "خمس سنوات = 5"
+notes = "المادة 12"
+
+[[fact]]
+id = "eg.sme_tax.vat_filing"
+market = "EG"
+claim_ar = "إقرار ضريبة القيمة المضافة في النظام المبسط كل كام شهر"
+value = 3
+unit = "months"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "أما بالنسبة إلى الإقرار الضريبي الخاص بالضريبة على القيمة المضافة فيتم تقديمه عن كل ثلاثة أشهر"
+accessed = 2026-12-30
+confidence = "high"
+derived = "ثلاثة أشهر = 3"
+
+[[fact]]
+id = "eg.sme_tax.einvoice"
+market = "EG"
+claim_ar = "شرط النظام المبسط: تنضم للفاتورة أو الإيصال الإلكتروني"
+value = "required"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "الانضمام إلى المنظومات الإلكترونية للمصلحة بما فى ذلك الفاتورة الإلكترونية أو الإيصال الإلكترونى"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 3"
+
+[[fact]]
+id = "eg.ecom.income_tax.register_days"
+market = "EG"
+claim_ar = "أي حد بيبيع أونلاين لازم يسجل ضريبة دخل خلال كام يوم من بداية النشاط"
+value = 30
+unit = "days"
+source_url = "https://www.maspero.eg/economy/2025/09/17/890765/الضرائب-تصدر-إنفوجرافا-حول-التجارة-الإلكترونية"
+source_type = "secondary"
+quote = "يلتزم بالتسجيل بضريبة الدخل خلال 30 يوما من تاريخ بدء مزاولة النشاط"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-17"
+notes = "نقلا عن إنفوجراف مصلحة الضرائب على موقع ماسبيرو"
+
+[[fact]]
+id = "eg.vat.threshold"
+market = "EG"
+claim_ar = "حد التسجيل في ضريبة القيمة المضافة للتجارة الإلكترونية في السنة"
+value = 500000
+unit = "EGP/year"
+source_url = "https://www.maspero.eg/economy/2025/09/17/890765/الضرائب-تصدر-إنفوجرافا-حول-التجارة-الإلكترونية"
+source_type = "secondary"
+quote = "حد التسجيل مبلغ 500 ألف جنيه في السنة أو جزء منها"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-17"
+derived = "500 ألف = 500,000"
+
+[[fact]]
+id = "eg.vat.export_register"
+market = "EG"
+claim_ar = "لو بتبيع برّه مصر (تصدير) لازم تسجل قيمة مضافة من أول يوم من غير حد"
+value = "register from day one"
+unit = "text"
+source_url = "https://www.maspero.eg/economy/2025/09/17/890765/الضرائب-تصدر-إنفوجرافا-حول-التجارة-الإلكترونية"
+source_type = "secondary"
+quote = "التسجيل منذ بداية النشاط حال التعامل في سلع وخدمات الجدول أو سلع وخدمات مصدرة"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09-17"
+
+[[fact]]
+id = "tr.import.simplified.end_date"
+market = "TR"
+claim_ar = "من إمتى تركيا وقفت التخليص المبسط لكل مشتريات منصات e-commerce الأجنبية"
+value = "2026-02-01"
+unit = "date"
+source_url = "https://ticaret.gov.tr/haberler/e-ithalatta-basitlestirilmis-gumruk-beyannamesi-kapsaminin-degistirilmesine-iliskin-yeni-duzenleme-hakkinda-basin-aciklamasi"
+source_type = "government"
+quote = "1 Şubat 2026 tarihinden itibaren geçerli olmak üzere"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-07"
+notes = "يعني dropshipping من AliExpress أو Temu لعميل في تركيا بقى محتاج تخليص استيراد عادي"
+
+[[fact]]
+id = "tr.import.deminimis.eur30"
+market = "TR"
+claim_ar = "إعفاء الـ 30 يورو على الطرود الداخلة تركيا: السلعة دي بقت بإجراء استيراد عادي"
+value = 30
+unit = "EUR"
+source_url = "https://ticaret.gov.tr/haberler/e-ithalatta-basitlestirilmis-gumruk-beyannamesi-kapsaminin-degistirilmesine-iliskin-yeni-duzenleme-hakkinda-basin-aciklamasi"
+source_type = "government"
+quote = "kıymeti 30 Avro’ya kadar ticari miktar ve mahiyet arz etmeyen eşyanın"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-07"
+notes = "الرقم ده الحد القديم اللي اتلغى، مش إعفاء ساري"
+
+[[fact]]
+id = "tr.import.any_value"
+market = "TR"
+claim_ar = "إلغاء التخليص المبسط في تركيا مهما كانت قيمة الطلب"
+value = "regardless of value"
+unit = "text"
+source_url = "https://ticaret.gov.tr/haberler/e-ithalatta-basitlestirilmis-gumruk-beyannamesi-kapsaminin-degistirilmesine-iliskin-yeni-duzenleme-hakkinda-basin-aciklamasi"
+source_type = "government"
+quote = "sipariş edilen eşyanın değerine bakılmaksızın"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-07"
+
+[[fact]]
+id = "tr.import.medicine.limit"
+market = "TR"
+claim_ar = "الاستثناء الباقي للأفراد: دوا أو مكمل بروشتة أو تقرير لحد كام"
+value = 1500
+unit = "EUR"
+source_url = "https://ticaret.gov.tr/haberler/e-ithalatta-basitlestirilmis-gumruk-beyannamesi-kapsaminin-degistirilmesine-iliskin-yeni-duzenleme-hakkinda-basin-aciklamasi"
+source_type = "government"
+quote = "kıymeti 1.500 Avro’yu geçmemek üzere"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-07"
+
+[[fact]]
+id = "tr.import.unsafe_share"
+market = "TR"
+claim_ar = "نسبة المنتجات غير المطابقة في عينة وزارة التجارة التركية من المنصات الأجنبية"
+value = 81
+unit = "percent"
+source_url = "https://ticaret.gov.tr/haberler/e-ithalatta-basitlestirilmis-gumruk-beyannamesi-kapsaminin-degistirilmesine-iliskin-yeni-duzenleme-hakkinda-basin-aciklamasi"
+source_type = "government"
+quote = "uygunsuz ürün oranı %81 olarak tespit edilmiştir"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-07"
+notes = "182 منتج، ودي عينة فحص مش كل السوق"
+
+[[fact]]
+id = "sa.return.days"
+market = "SA"
+claim_ar = "العميل في السعودية يقدر يفسخ العقد خلال كام يوم من الاستلام"
+value = 7
+unit = "days"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "within seven days following the date of receipt of the product or the date of the service contract"
+accessed = 2026-12-30
+confidence = "high"
+derived = "seven days = 7"
+notes = "المادة 13، بشرط المنتج ما اتستخدمش، والتكلفة على العميل إلا لو اتفقتوا على غير كده. مستثنى المفصّل بالطلب والكتب والـ software"
+
+[[fact]]
+id = "sa.delivery.late.days"
+market = "SA"
+claim_ar = "لو التسليم اتأخر أكتر من كام يوم العميل يلغي وياخد فلوسه"
+value = 15
+unit = "days"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "delays delivery or execution for more than 15 days from the date of concluding the contract or the agreed date"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 14. لو الشحن بياخد أكتر من كده، لازم معاد التسليم يكون مكتوب ومتفق عليه قبل الدفع"
+
+[[fact]]
+id = "sa.penalty.max"
+market = "SA"
+claim_ar = "أقصى غرامة في نظام التجارة الإلكترونية السعودي"
+value = 1000000
+unit = "SAR"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "A fine not exceeding 1,000,000 riyals"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 18، وكمان ممكن حجب المتجر"
+
+[[fact]]
+id = "sa.store.commercial_register"
+market = "SA"
+claim_ar = "التاجر في السعودية لازم يقيد المتجر الإلكتروني في السجل التجاري"
+value = "required"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "A merchant shall register his e-shop in the Commercial Register pursuant to the Law of Commercial Register."
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 15"
+
+[[fact]]
+id = "sa.invoice.required"
+market = "SA"
+claim_ar = "لازم فاتورة مفصلة بالسعر الكلي شامل الضرايب والرسوم"
+value = "required"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "an itemized invoice stating the total price, including all charges and taxes"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 8"
+
+[[fact]]
+id = "sa.ads.binding"
+market = "SA"
+claim_ar = "الإعلان الإلكتروني في السعودية جزء ملزم من العقد"
+value = "binding"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "An electronic advertisement shall be deemed an integral part of the contract, and shall be legally binding."
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 10: أي وعد في الإعلان محسوب عليك"
+
+[[fact]]
+id = "eg.customs.aci.air.exempt_kg"
+market = "EG"
+claim_ar = "الطرود الجوية السريعة معفاة من التسجيل المسبق ACI لحد كام كيلو"
+value = 50
+unit = "kg"
+source_url = "https://www.maspero.eg/economy/2025/12/24/915714/رئيس-الجمارك-5-حالات-للشحن-الجوي-لا-تخضع-لنظام-ACI"
+source_type = "secondary"
+quote = "على ألا تزيد الشحنة عن 50 كيلوجراما"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12-24"
+notes = "تصريح رئيس مصلحة الجمارك. نظام ACI إلزامي على الشحن الجوي من 1 يناير 2026"
+
+[[fact]]
+id = "eg.customs.courier.informal_usd"
+market = "EG"
+claim_ar = "حسب Aramex: الشحنات تحت كام دولار ما بتتحجزش لتخليص رسمي"
+value = 2000
+unit = "USD"
+source_url = "https://www.aramex.com/us/en/support/customs-clearance/country-search-results?country=EG"
+source_type = "official"
+quote = "All imported goods valued below USD 2,000 as stated on the Commercial Invoice, will not be held for formal clearance"
+accessed = 2026-12-30
+confidence = "low"
+notes = "صفحة Aramex من غير تاريخ وفيها كلام قديم (بتقول sales tax). ده مش إعفاء من الجمارك"
+
+[[fact]]
+id = "eg.import.phones.ntra"
+market = "EG"
+claim_ar = "أجهزة الاتصالات والموبايل والراوتر محتاجة موافقة NTRA عشان تدخل"
+value = "NTRA approval"
+unit = "text"
+source_url = "https://www.aramex.com/us/en/support/customs-clearance/country-search-results?country=EG"
+source_type = "official"
+quote = "Routers, mobiles, internet equipment, and communication electronic devices require approval from"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "باقي الجملة بيسمي National Telecommunication Regulatory Authority"
+
+[[fact]]
+id = "eg.import.cosmetics_supplements"
+market = "EG"
+claim_ar = "المكملات والكوزمتكس والأكل محتاجين موافقة صحية قبل الدخول"
+value = "approval required"
+unit = "text"
+source_url = "https://www.aramex.com/us/en/support/customs-clearance/country-search-results?country=EG"
+source_type = "official"
+quote = "Supplements, cosmetics, food require approval from"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "صفحة Aramex بتقول إن الموافقة من وزارة الصحة، والصفحة من غير تاريخ. دور هيئة الدواء المصرية لسه متأكدناش منه (شوف الـ gaps)"
+
+[[fact]]
+id = "eg.phones.exemption.end"
+market = "EG"
+claim_ar = "إعفاء الموبايل الشخصي اللي داخل مع الراكب انتهى إمتى"
+value = "2026-01-21"
+unit = "date"
+source_url = "https://gate.ahram.org.eg/News/5474203.aspx"
+source_type = "secondary"
+quote = "اعتبارًا من الساعة 12 ظهرًا يوم الأربعاء الموافق 21 يناير 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-20"
+
+[[fact]]
+id = "eg.sme_tax.no_withholding"
+market = "EG"
+claim_ar = "في النظام المبسط مفيش خصم من المنبع ولا دفعات مقدمة"
+value = "exempt"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "لا تخضع المشروعات الخاضعة لأحكام هذا القانون لنظام الخصم أو الدفعات المقدمة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 11، وده بيحسّن السيولة"
+
+[[fact]]
+id = "eg.sme_tax.stamp_duty"
+market = "EG"
+claim_ar = "في النظام المبسط: إعفاء من ضريبة الدمغة ورسم التنمية"
+value = "exempt"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "تعفى المشروعات الخاضعة لأحكام هذا القانون من رسم تنمية الموارد المالية للدولة وضريبة الدمغة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 7"
+
+[[fact]]
+id = "eg.sme_tax.dividends"
+market = "EG"
+claim_ar = "توزيعات الأرباح من نشاط النظام المبسط مش عليها ضريبة"
+value = "exempt"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "لا تخضع توزيعات الأرباح الناتجة عن نشاط المشروعات الخاضعة"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 9"
+
+[[fact]]
+id = "eg.sme_tax.consulting_exclusion"
+market = "EG"
+claim_ar = "مين برّه النظام المبسط: استشارات مهنية لشخص أو اتنين بالنسبة دي من حجم الأعمال"
+value = 90
+unit = "percent of turnover"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "يتحقق (٪٩٠) على الأقل من حجم أعمالهـا السنوى من تقديم استشارات مهنية لشخص أو شخصين"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 4. مهم لو عندك عقد remote مع عميل واحد وعايز تجمعه مع المتجر: اسأل محاسب"
+
+[[fact]]
+id = "eg.sme_tax.anti_split"
+market = "EG"
+claim_ar = "ممنوع تقسّم النشاط على أكتر من كيان بس عشان تدخل النظام المبسط"
+value = "excluded"
+unit = "text"
+source_url = "https://fra.gov.eg/wp-content/uploads/2025/05/alamiria_2025_6.pdf"
+source_type = "government"
+quote = "المشروعات التي تقوم بأي فعل أو سلوك بقصد الدخول تحت مظلة هذا القانون بغير وجه حق"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 4. مهم لو هتعمل 5 متاجر"
+
+[[fact]]
+id = "eg.ecom.nonresident_register"
+market = "EG"
+claim_ar = "الشركات والمنصات الأجنبية اللي بتبيع في مصر مطلوب منها تسجل ضريبيا"
+value = "required"
+unit = "text"
+source_url = "https://eta.gov.eg/en/node/771"
+source_type = "government"
+quote = "على الشركات والمنصات غير المُقيمة سرعة الالتزام بالتسجيل على منظومة الضرائب المصرية."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مصلحة الضرائب المصرية"
+
+[[fact]]
+id = "eg.customs.duty_range.aramex"
+market = "EG"
+claim_ar = "نطاق الجمارك في مصر حسب Aramex على قيمة CIF"
+value = "5% to 40%"
+unit = "percent"
+source_url = "https://www.aramex.com/us/en/support/customs-clearance/country-search-results?country=EG"
+source_type = "official"
+quote = "Customs duties vary from 5% to 40% levied on CIF value"
+accessed = 2026-12-30
+confidence = "low"
+notes = "صفحة من غير تاريخ. راجع بند التعريفة لكل منتج قبل ما تسعّر"
+
+[[fact]]
+id = "ae.vat.rate"
+market = "AE"
+claim_ar = "ضريبة القيمة المضافة في الإمارات"
+value = 5
+unit = "percent"
+source_url = "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/"
+source_type = "government"
+quote = "at a standard rate of 5%"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.vat.threshold"
+market = "AE"
+claim_ar = "حد التسجيل الإجباري في الـ VAT في الإمارات"
+value = 375000
+unit = "AED/year"
+source_url = "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/"
+source_type = "government"
+quote = "mandatory registration threshold of AED 375,000"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.vat.threshold.voluntary"
+market = "AE"
+claim_ar = "حد التسجيل الاختياري في الـ VAT في الإمارات"
+value = 187500
+unit = "AED/year"
+source_url = "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/"
+source_type = "government"
+quote = "voluntary registration threshold of AED 187,500"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.vat.exports"
+market = "AE"
+claim_ar = "التصدير برّه الخليج في قايمة القطاعات اللي عليها VAT صفر"
+value = "zero-rated"
+unit = "text"
+source_url = "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/"
+source_type = "government"
+quote = "Exports of goods and services to outside the GCC"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ae.corptax.sbr.revenue_cap"
+market = "AE"
+claim_ar = "أقصى إيراد سنوي عشان تستفيد من Small Business Relief في ضريبة الشركات"
+value = 3000000
+unit = "AED/year"
+source_url = "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/"
+source_type = "government"
+quote = "annual revenue not exceeding AED 3 million"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-07"
+
+[[fact]]
+id = "ae.corptax.sbr.end"
+market = "AE"
+claim_ar = "Small Business Relief في الإمارات اتمدت لحد إمتى"
+value = "2029-12-31"
+unit = "date"
+source_url = "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/"
+source_type = "government"
+quote = "tax periods ending on or before 31 December 2029"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-07"
+notes = "أي مقال بيقول إنها بتخلص آخر 2026 بقى قديم"
+
+[[fact]]
+id = "ae.ads.permit.enforced"
+market = "AE"
+claim_ar = "تصريح المعلن لأي influencer أو صانع محتوى في الإمارات بيتطبق من إمتى"
+value = "2026-01-31"
+unit = "date"
+source_url = "https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms"
+source_type = "secondary"
+quote = "from 31 January 2026 or risk campaign disruptions"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "مقال Pinsent Masons. الشركات اللي بتدفع للمحتوى لازم تلتزم كمان حسب نفس المقال"
+
+[[fact]]
+id = "ae.ads.permit.scope"
+market = "AE"
+claim_ar = "مين محتاج تصريح المعلن في الإمارات"
+value = "influencers, creators, digital marketers"
+unit = "text"
+source_url = "https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms"
+source_type = "secondary"
+quote = "any influencer, content creator or digital marketer in the UAE"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.vat.threshold"
+market = "SA"
+claim_ar = "حد التسجيل الإجباري في الـ VAT في السعودية"
+value = 375000
+unit = "SAR/year"
+source_url = "https://zatca.gov.sa/en/eServices/Pages/eservices-002.aspx"
+source_type = "government"
+quote = "Individuals whose annual revenues exceed SAR 375,000."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.vat.threshold.voluntary"
+market = "SA"
+claim_ar = "حد التسجيل الاختياري في الـ VAT في السعودية"
+value = 187500
+unit = "SAR/year"
+source_url = "https://zatca.gov.sa/en/eServices/Pages/eservices-002.aspx"
+source_type = "government"
+quote = "Registration is optional for those whose annual revenues exceed SAR 187,500 and less than SAR 375,000."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "sa.vat.rate"
+market = "SA"
+claim_ar = "ضريبة القيمة المضافة في السعودية"
+value = 15
+unit = "percent"
+source_url = "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/%28SMEs%29%20Guidelines%20%E2%80%93%20Zatca%201.pdf"
+source_type = "government"
+quote = "15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من دليل المنشآت الصغيرة بتاع ZATCA، والاقتباس هو الرقم بس زي ما ظهر"
+
+[[fact]]
+id = "sa.freelance.nationality"
+market = "SA"
+claim_ar = "وثيقة العمل الحر لمين (بديل السجل التجاري للمتجر)"
+value = "Saudi citizens only"
+unit = "text"
+source_url = "https://help.salla.sa/article/x/mhrpn4kbq412pw2uuckli9la"
+source_type = "vendor"
+quote = "وثيقة العمل الحر مخصصة للمواطنين السعوديين فقط."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "حسب سلة. يعني المصري محتاج طريق تاني زي سجل تجاري أو شركة"
+
+[[fact]]
+id = "sa.freelance.fee"
+market = "SA"
+claim_ar = "رسوم وثيقة العمل الحر في السعودية"
+value = "free"
+unit = "text"
+source_url = "https://help.salla.sa/article/x/mhrpn4kbq412pw2uuckli9la"
+source_type = "vendor"
+quote = "بدون أي رسوم إصدار أو تجديد"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.store.auth.issuer"
+market = "SA"
+claim_ar = "شهادة توثيق المتجر بتطلع من المركز السعودي للأعمال"
+value = "Saudi Business Center"
+unit = "text"
+source_url = "https://help.salla.sa/article/x/poppbr8akg1iqlr2798u8gfz"
+source_type = "vendor"
+quote = "شهادة رسمية صادرة من المركز السعودي للأعمال بالتعاون مع وزارة التجارة"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.store.auth.requirement"
+market = "SA"
+claim_ar = "التوثيق محتاج سجل تجاري ساري أو وثيقة عمل حر"
+value = "commercial register or freelance document"
+unit = "text"
+source_url = "https://help.salla.sa/article/x/poppbr8akg1iqlr2798u8gfz"
+source_type = "vendor"
+quote = "وجود وثيقة رسمية سارية: إما سجل تجاري ساري المفعول أو وثيقة عمل حر"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.store.auth.fee"
+market = "SA"
+claim_ar = "رسوم توثيق المتجر"
+value = "free"
+unit = "text"
+source_url = "https://help.salla.sa/article/x/poppbr8akg1iqlr2798u8gfz"
+source_type = "vendor"
+quote = "خدمة إصدار شهادة التوثيق عبر منصة الأعمال مجانية 100% وبدون أي رسوم حكومية."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.ads.false_claims"
+market = "SA"
+claim_ar = "ممنوع أي عرض أو ادعاء كاذب في الإعلان الإلكتروني"
+value = "prohibited"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "a false offer, statement, or claim, or a misrepresentation that directly or indirectly deceives or misleads a consumer."
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 11"
+
+[[fact]]
+id = "sa.return.exception.custom"
+market = "SA"
+claim_ar = "المنتج المتفصّل بطلب العميل مالوش حق إرجاع"
+value = "excluded"
+unit = "text"
+source_url = "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+source_type = "government"
+quote = "If the subject of the contract is a customized product or a product manufactured at the consumer's request"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 13. ميزة للـ print on demand"
+
+[[fact]]
+id = "tr.export.micro.weight"
+market = "TR"
+claim_ar = "حد الوزن للتصدير المبسط (micro-export / ETGB) من تركيا بعد التعديل"
+value = 600
+unit = "kg"
+source_url = "https://ticaret.gov.tr/data/695e56a213b8762ee8546909/2026-4%20Sayılı%20Genelge%202022_9%20Sayılı%20Genelgede%20Değişiklik_Ustyazi.pdf"
+source_type = "government"
+quote = "“600 kilogramı”, “15.000 Avro’yu” ifadesi “30.000 Avro’yu” şeklinde değiştirilmiştir."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "كان 300 كيلو قبل كده"
+
+[[fact]]
+id = "tr.export.micro.value"
+market = "TR"
+claim_ar = "حد القيمة للتصدير المبسط (micro-export / ETGB) من تركيا بعد التعديل"
+value = 30000
+unit = "EUR"
+source_url = "https://ticaret.gov.tr/data/695e56a213b8762ee8546909/2026-4%20Sayılı%20Genelge%202022_9%20Sayılı%20Genelgede%20Değişiklik_Ustyazi.pdf"
+source_type = "government"
+quote = "“600 kilogramı”, “15.000 Avro’yu” ifadesi “30.000 Avro’yu” şeklinde değiştirilmiştir."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "كان 15,000 يورو. مقالات كتير لسه كاتبة القديم"
+
+[[fact]]
+id = "tr.export.micro.effective"
+market = "TR"
+claim_ar = "تعديل حدود التصدير المبسط في تركيا ساري من إمتى"
+value = "2026-02-06"
+unit = "date"
+source_url = "https://ticaret.gov.tr/data/695e56a213b8762ee8546909/2026-4%20Sayılı%20Genelge%202022_9%20Sayılı%20Genelgede%20Değişiklik_Ustyazi.pdf"
+source_type = "government"
+quote = "Bu Genelge 6/2/2026 tarihinde yürürlüğe girer."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tr.return.days"
+market = "TR"
+claim_ar = "حق الرجوع في الشراء أونلاين في تركيا كام يوم"
+value = 14
+unit = "days"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi"
+source_type = "secondary"
+quote = "on dört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "on dört = 14"
+notes = "نص اللائحة من موقع Lexpera القانوني، مش من الجريدة الرسمية نفسها"
+
+[[fact]]
+id = "tr.return.no_notice_years"
+market = "TR"
+claim_ar = "لو ما بلّغتش العميل بحق الرجوع، المدة بتطول لحد كام سنة بعد الـ 14 يوم"
+value = 1
+unit = "years"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi"
+source_type = "secondary"
+quote = "Bu süre her halükarda cayma süresinin bittiği tarihten itibaren bir yıl sonra sona erer."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "bir yıl = 1"
+notes = "نص اللائحة من موقع Lexpera القانوني، مش من الجريدة الرسمية نفسها"
+
+[[fact]]
+id = "tr.delivery.max_days"
+market = "TR"
+claim_ar = "أقصى مدة لتسليم البضاعة في البيع أونلاين في تركيا"
+value = 30
+unit = "days"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi"
+source_type = "secondary"
+quote = "mal satışlarında bu süre her halükarda otuz günü geçemez."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "otuz = 30"
+notes = "مستثنى المنتج المتفصّل بالطلب. نص اللائحة من Lexpera"
+
+[[fact]]
+id = "tr.return.shipping"
+market = "TR"
+claim_ar = "شحن المرتجع في تركيا لو العميل رجّع مع شركة الشحن اللي أنت محددها"
+value = "consumer not liable"
+unit = "text"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi"
+source_type = "secondary"
+quote = "tüketici iadeye ilişkin masraflardan sorumlu tutulamaz."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المادة 12(5) بتقول كده، بس الصفحة فيها كمان مادة 13(3) بتسمح تحمّل العميل لو اتكتب في الإخطار المسبق. لازم مراجعة النص الساري في الجريدة الرسمية"
+
+[[fact]]
+id = "tr.return.hygiene"
+market = "TR"
+claim_ar = "مستحضرات أو منتجات النظافة بعد فتح الغلاف مالهاش حق رجوع في تركيا"
+value = "excluded once opened"
+unit = "text"
+source_url = "https://www.lexpera.com.tr/mevzuat/yonetmelikler/mesafeli-sozlesmeler-yonetmeligi"
+source_type = "secondary"
+quote = "iadesi sağlık ve hijyen açısından uygun olmayanların teslimine ilişkin sözleşmeler."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نص اللائحة من موقع Lexpera القانوني، مش من الجريدة الرسمية نفسها"
+
+[[fact]]
+id = "tr.creator.withholding"
+market = "TR"
+claim_ar = "دخل صانع المحتوى في تركيا: البنك بيخصم ضريبة نسبتها كام"
+value = 15
+unit = "percent"
+source_url = "https://www.alomaliye.com/2026/02/21/sosyal-icerik-ureticilerine-yapilan-odemelerden-gelir-vergisi-ve-kdv-uygulamasi/"
+source_type = "secondary"
+quote = "%15 oranında gelir vergisi tevkifatı yapmak"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-21"
+notes = "ده لخدمات المحتوى والترويج. الصفحة مابتقولش إنه يشمل بيع منتجات"
+
+[[fact]]
+id = "tr.creator.bank_account"
+market = "TR"
+claim_ar = "شرط إعفاء صانع المحتوى في تركيا: كل الدخل يعدي على الحساب البنكي المخصص"
+value = "required"
+unit = "text"
+source_url = "https://www.alomaliye.com/2026/02/21/sosyal-icerik-ureticilerine-yapilan-odemelerden-gelir-vergisi-ve-kdv-uygulamasi/"
+source_type = "secondary"
+quote = "bu faaliyetlere ilişkin tüm hasılatın münhasıran bu hesap aracılığıyla tahsil edilmesi şarttır."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-21"
+
+[[gap]]
+question = "نسبة ضريبة القيمة المضافة العامة 14% في مصر من مصدر رسمي"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتقرتش صفحة رسمية بالنسبة دي"
+
+[[gap]]
+question = "نسبة رسوم الموبايلات المستوردة في مصر (عناوين الأخبار بتقول 38.5%)"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. اتقرت مقالتين الأهرام ومصراوي ومفيهمش نسبة. لسه: https://www.egypttelegraph.com/article/213838/ و https://al-ain.com/article/details-of-egypt-s-imposition-fees-imported-phones"
+
+[[gap]]
+question = "حد إعفاء الطرود الشخصية في مصر بالبريد أو الكوريير، وتعديل لائحة الجمارك بالقرار 548 لسنة 2025"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ملف PwC مابيذكرش الطرود الشخصية. لسه: https://www.dhl.com/discover/en-eg/logistics-advice/essential-guides/egypt-customs-explained--duties--clearance-and-the-documents"
+
+[[gap]]
+question = "متطلبات السجل التجاري لمتجر أونلاين في مصر"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+
+[[gap]]
+question = "موافقات هيئة الدواء المصرية للكوزمتكس والمكملات"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+
+[[gap]]
+question = "قانون حماية البيانات الشخصية المصري 151 لسنة 2020 ولائحته"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+
+[[gap]]
+question = "ترخيص موثوق للإعلانات في السعودية: الرسوم والغرامات"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://www.okaz.com.sa/news/local/2212992 و https://almaal.org/mawthooq-license-saudi"
+
+[[gap]]
+question = "نظام حماية البيانات الشخصية السعودي PDPL: الغرامة والموافقة على التسويق"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://www.uqn.gov.sa/details?p=18347 و https://uqn.gov.sa/details?p=23595"
+
+[[gap]]
+question = "SABER/SASO و SFDA للمنتجات الداخلة السعودية"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+
+[[gap]]
+question = "جمارك الخليج الموحدة 5% وحد الإعفاء de minimis لكل دولة"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+
+[[gap]]
+question = "معدل ضريبة الشركات 9% وحد 375,000 درهم في الإمارات"
+tried = "صفحة mof.gov.ae لضريبة الشركات اتقرت ومفيهاش النسبة ولا الحد"
+
+[[gap]]
+question = "رخصة التجارة الإلكترونية وحق الإرجاع في الإمارات"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+
+[[gap]]
+question = "رسوم وغرامات تصريح المعلن في الإمارات"
+tried = "مقال Pinsent Masons اتقرى والأرقام رجعت معاد صياغتها مش حرفية، فما اتسجلتش"
+
+[[gap]]
+question = "نسب KDV في تركيا"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://taxsummaries.pwc.com/turkiye/corporate/other-taxes"
+
+[[gap]]
+question = "التسجيل في ETBİS وغراماته"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/elektronik-ticaret و https://ikas.com/tr/blog/2027-e-ticaret-cezalari"
+
+[[gap]]
+question = "حد إعفاء esnaf muaflığı للبيع أونلاين في تركيا 2026"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. لسه: https://www.alomaliye.com/2026/10/13/evlerde-uretilen-urunlerin-internetten-satisinda-esnaf-muafligi/"
+
+[[gap]]
+question = "هل استثناء الإلكترونيات من حق الرجوع في تركيا اتلغى، ومين بيدفع شحن المرتجع دلوقتي"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. نص Lexpera فيه علامة Mülga بعد البند ومادتين مختلفتين. لسه: https://www.alomaliye.com/2025/05/24/mesafeli-sozlesmeler-yonetmeliginde-degisiklik-24-05-2025/"
+
+[[gap]]
+question = "نسبة الجمارك على الطرود الفردية الداخلة تركيا بعد 1 فبراير 2026"
+tried = "بيان وزارة التجارة اتقرى ومفيهوش نسب"
+
+[[gap]]
+question = "كود HK30 و HK60 في التعميم التركي 2026/4 (22 يورو و30 كيلو): بيغطي إيه بالظبط"
+tried = "التعميم اتقرى بس معنى الكود مش واضح، فما اتسجلش كإعفاء"
+
+[[gap]]
+question = "VAT وقواعد الإرجاع في الكويت وقطر والبحرين وعُمان والمغرب والأردن"
+tried = "رصيد WebFetch المشترك خلص (403: 400 طلب في الساعة لكل الـ agents) قبل ما نكمّل. ما اتبحثش فيها"
+

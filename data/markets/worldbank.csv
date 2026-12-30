@@ -1,0 +1,289 @@
+iso2,country,indicator,year,value,source_url,accessed
+US,United States,SP.POP.TOTL,2025,341784857,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,SP.POP.TOTL,2025,69502000,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+DE,Germany,SP.POP.TOTL,2025,83522129,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+FR,France,SP.POP.TOTL,2025,68997455,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+IT,Italy,SP.POP.TOTL,2025,58943146,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+ES,Spain,SP.POP.TOTL,2025,49359198,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+NL,Netherlands,SP.POP.TOTL,2025,18087118,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+PL,Poland,SP.POP.TOTL,2025,36415130,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+SE,Sweden,SP.POP.TOTL,2025,10596620,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+CA,Canada,SP.POP.TOTL,2025,41651653,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+AU,Australia,SP.POP.TOTL,2025,27611026,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,SP.POP.TOTL,2025,5324700,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+JP,Japan,SP.POP.TOTL,2025,123366734,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+SG,Singapore,SP.POP.TOTL,2025,6111175,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+IN,India,SP.POP.TOTL,2025,1463865525,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+BR,Brazil,SP.POP.TOTL,2025,212812405,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+MX,Mexico,SP.POP.TOTL,2025,131946900,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+ZA,South Africa,SP.POP.TOTL,2025,64747319,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+NG,Nigeria,SP.POP.TOTL,2025,237527782,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+MA,Morocco,SP.POP.TOTL,2025,38430770,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+DZ,Algeria,SP.POP.TOTL,2025,47435312,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+TN,Tunisia,SP.POP.TOTL,2025,12348573,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+JO,Jordan,SP.POP.TOTL,2025,11520684,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+KW,Kuwait,SP.POP.TOTL,2025,4865298,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+QA,Qatar,SP.POP.TOTL,2025,2873401,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+BH,Bahrain,SP.POP.TOTL,2025,1603260,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+OM,Oman,SP.POP.TOTL,2025,5494691,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,SP.POP.TOTL,2025,36973555,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,SP.POP.TOTL,2025,11513149,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+EG,Egypt,SP.POP.TOTL,2025,118365995,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+TR,Turkiye,SP.POP.TOTL,2025,85878556,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+IQ,Iraq,SP.POP.TOTL,2025,47020774,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.POP.TOTL?format=json&mrnev=1,2026-12-30
+US,United States,IT.NET.USER.ZS,2024,94.69380188,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,IT.NET.USER.ZS,2024,95.4720993,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+DE,Germany,IT.NET.USER.ZS,2025,94.58132765,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+FR,France,IT.NET.USER.ZS,2025,89.58614784,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+IT,Italy,IT.NET.USER.ZS,2025,90.31610826,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+ES,Spain,IT.NET.USER.ZS,2025,96.30618568,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+NL,Netherlands,IT.NET.USER.ZS,2024,97.00679779,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+PL,Poland,IT.NET.USER.ZS,2025,89.65309231,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+SE,Sweden,IT.NET.USER.ZS,2025,95.76629783,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+CA,Canada,IT.NET.USER.ZS,2024,94.353302,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+AU,Australia,IT.NET.USER.ZS,2024,96.13140106,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,IT.NET.USER.ZS,2024,93.51930237,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+JP,Japan,IT.NET.USER.ZS,2024,85.54153081,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+SG,Singapore,IT.NET.USER.ZS,2025,97.36776388,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+IN,India,IT.NET.USER.ZS,2025,70,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+BR,Brazil,IT.NET.USER.ZS,2025,84.92315026,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+MX,Mexico,IT.NET.USER.ZS,2024,83.12233799,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+ZA,South Africa,IT.NET.USER.ZS,2024,78.35759735,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+NG,Nigeria,IT.NET.USER.ZS,2024,41.21139908,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+MA,Morocco,IT.NET.USER.ZS,2024,91.18130964,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+DZ,Algeria,IT.NET.USER.ZS,2024,77.4178009,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+TN,Tunisia,IT.NET.USER.ZS,2025,77.7,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+JO,Jordan,IT.NET.USER.ZS,2024,95.62244985,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+KW,Kuwait,IT.NET.USER.ZS,2025,100,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+QA,Qatar,IT.NET.USER.ZS,2024,98.08540344,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+BH,Bahrain,IT.NET.USER.ZS,2024,100,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+OM,Oman,IT.NET.USER.ZS,2024,95.25174678,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,IT.NET.USER.ZS,2024,100,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,IT.NET.USER.ZS,2025,100,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+EG,Egypt,IT.NET.USER.ZS,2024,74.64839935,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+TR,Turkiye,IT.NET.USER.ZS,2025,89.77024003,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+IQ,Iraq,IT.NET.USER.ZS,2024,81.47450256,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.NET.USER.ZS?format=json&mrnev=1,2026-12-30
+US,United States,NY.GDP.PCAP.CD,2025,90026.5163005744,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,NY.GDP.PCAP.CD,2025,57679.1960941668,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+DE,Germany,NY.GDP.PCAP.CD,2025,61283.111169914,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+FR,France,NY.GDP.PCAP.CD,2025,48985.0347318866,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+IT,Italy,NY.GDP.PCAP.CD,2025,43421.7513744548,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+ES,Spain,NY.GDP.PCAP.CD,2025,38689.5480303069,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+NL,Netherlands,NY.GDP.PCAP.CD,2025,73131.3043252498,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+PL,Poland,NY.GDP.PCAP.CD,2025,28591.9121819256,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+SE,Sweden,NY.GDP.PCAP.CD,2025,63844.9321215908,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+CA,Canada,NY.GDP.PCAP.CD,2025,55728.4366779295,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+AU,Australia,NY.GDP.PCAP.CD,2025,65368.7568025769,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,NY.GDP.PCAP.CD,2025,49591.0405731713,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+JP,Japan,NY.GDP.PCAP.CD,2025,35951.0449549304,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+SG,Singapore,NY.GDP.PCAP.CD,2025,98813.9788172877,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+IN,India,NY.GDP.PCAP.CD,2025,2670.30209540351,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+BR,Brazil,NY.GDP.PCAP.CD,2025,10713.2856869511,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+MX,Mexico,NY.GDP.PCAP.CD,2025,13907.4082015559,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+ZA,South Africa,NY.GDP.PCAP.CD,2025,6944.81717032243,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+NG,Nigeria,NY.GDP.PCAP.CD,2025,1224.25410237743,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+MA,Morocco,NY.GDP.PCAP.CD,2025,4713.423828125,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+DZ,Algeria,NY.GDP.PCAP.CD,2025,6051.00322704182,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+TN,Tunisia,NY.GDP.PCAP.CD,2025,4638.5075810843,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+JO,Jordan,NY.GDP.PCAP.CD,2025,5347.77731384797,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+KW,Kuwait,NY.GDP.PCAP.CD,2025,32312.3119953634,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+QA,Qatar,NY.GDP.PCAP.CD,2025,75018.9726110839,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+BH,Bahrain,NY.GDP.PCAP.CD,2025,30541.3504558929,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+OM,Oman,NY.GDP.PCAP.CD,2025,19969.6369316036,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,NY.GDP.PCAP.CD,2025,34445.0152728529,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,NY.GDP.PCAP.CD,2025,53364.9276893252,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+EG,Egypt,NY.GDP.PCAP.CD,2025,3085.80713059139,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+TR,Turkiye,NY.GDP.PCAP.CD,2025,18664.2583349925,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+IQ,Iraq,NY.GDP.PCAP.CD,2025,4874.9774066192,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.CD?format=json&mrnev=1,2026-12-30
+US,United States,NY.GDP.PCAP.PP.CD,2025,90026.5163005744,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,NY.GDP.PCAP.PP.CD,2025,64693.1213125728,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+DE,Germany,NY.GDP.PCAP.PP.CD,2025,76387.2530191675,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+FR,France,NY.GDP.PCAP.PP.CD,2025,63974.4445461468,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+IT,Italy,NY.GDP.PCAP.PP.CD,2025,62966.5349003183,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+ES,Spain,NY.GDP.PCAP.PP.CD,2025,59964.2534152477,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+NL,Netherlands,NY.GDP.PCAP.PP.CD,2025,86665.2662550985,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+PL,Poland,NY.GDP.PCAP.PP.CD,2025,54591.4476747123,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+SE,Sweden,NY.GDP.PCAP.PP.CD,2025,73346.5289623872,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+CA,Canada,NY.GDP.PCAP.PP.CD,2025,66782.7016278094,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+AU,Australia,NY.GDP.PCAP.PP.CD,2025,72198.4114019884,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,NY.GDP.PCAP.PP.CD,2025,57350.3627657523,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+JP,Japan,NY.GDP.PCAP.PP.CD,2025,55421.8797530313,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+SG,Singapore,NY.GDP.PCAP.PP.CD,2025,163353.990260152,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+IN,India,NY.GDP.PCAP.PP.CD,2025,11825.2492582842,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+BR,Brazil,NY.GDP.PCAP.PP.CD,2025,23433.2897595431,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+MX,Mexico,NY.GDP.PCAP.PP.CD,2025,25902.3279843904,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+ZA,South Africa,NY.GDP.PCAP.PP.CD,2025,16539.5630557608,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+NG,Nigeria,NY.GDP.PCAP.PP.CD,2025,9531.61073275047,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+MA,Morocco,NY.GDP.PCAP.PP.CD,2025,11215.3251953125,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+DZ,Algeria,NY.GDP.PCAP.PP.CD,2025,18586.2607479946,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+TN,Tunisia,NY.GDP.PCAP.PP.CD,2025,15233.4885842317,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+JO,Jordan,NY.GDP.PCAP.PP.CD,2025,12631.6299394746,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+KW,Kuwait,NY.GDP.PCAP.PP.CD,2025,56467.7272075433,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+QA,Qatar,NY.GDP.PCAP.PP.CD,2025,133382.873063495,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+BH,Bahrain,NY.GDP.PCAP.PP.CD,2025,70868.6278102284,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+OM,Oman,NY.GDP.PCAP.PP.CD,2025,42248.0953927661,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,NY.GDP.PCAP.PP.CD,2025,73848.6157471889,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,NY.GDP.PCAP.PP.CD,2025,84729.8921548128,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+EG,Egypt,NY.GDP.PCAP.PP.CD,2025,20204.0130500465,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+TR,Turkiye,NY.GDP.PCAP.PP.CD,2025,45446.2984020255,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+IQ,Iraq,NY.GDP.PCAP.PP.CD,2025,12856.6428441559,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1,2026-12-30
+US,United States,FP.CPI.TOTL.ZG,2024,2.94952520485207,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,FP.CPI.TOTL.ZG,2025,3.88306881625999,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+DE,Germany,FP.CPI.TOTL.ZG,2025,2.17178770949721,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+FR,France,FP.CPI.TOTL.ZG,2025,0.943824761520197,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+IT,Italy,FP.CPI.TOTL.ZG,2025,1.5316735709312,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+ES,Spain,FP.CPI.TOTL.ZG,2025,2.67326741144651,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+NL,Netherlands,FP.CPI.TOTL.ZG,2025,3.20363967869003,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+PL,Poland,FP.CPI.TOTL.ZG,2025,3.81419531520146,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+SE,Sweden,FP.CPI.TOTL.ZG,2025,0.679015259300199,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+CA,Canada,FP.CPI.TOTL.ZG,2025,2.07232411149103,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+AU,Australia,FP.CPI.TOTL.ZG,2025,2.87403791660173,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,FP.CPI.TOTL.ZG,2025,2.8397963180572,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+JP,Japan,FP.CPI.TOTL.ZG,2025,3.17253034260247,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+SG,Singapore,FP.CPI.TOTL.ZG,2025,0.902998495002676,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+IN,India,FP.CPI.TOTL.ZG,2025,2.39884954182294,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+BR,Brazil,FP.CPI.TOTL.ZG,2025,5.01675279604836,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+MX,Mexico,FP.CPI.TOTL.ZG,2025,3.80957950037393,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+ZA,South Africa,FP.CPI.TOTL.ZG,2025,3.20550474112603,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+NG,Nigeria,FP.CPI.TOTL.ZG,2025,23.0101235833333,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+MA,Morocco,FP.CPI.TOTL.ZG,2025,0.701902154839544,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+DZ,Algeria,FP.CPI.TOTL.ZG,2025,1.41835151429016,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+TN,Tunisia,FP.CPI.TOTL.ZG,2025,5.15100197572676,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+JO,Jordan,FP.CPI.TOTL.ZG,2025,1.76646490894205,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+KW,Kuwait,FP.CPI.TOTL.ZG,2025,2.36195936682045,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+QA,Qatar,FP.CPI.TOTL.ZG,2024,1.26734310292375,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+BH,Bahrain,FP.CPI.TOTL.ZG,2025,-0.137708855447901,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+OM,Oman,FP.CPI.TOTL.ZG,2025,0.967741935483927,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,FP.CPI.TOTL.ZG,2025,2.03559944812264,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,FP.CPI.TOTL.ZG,2025,1.250865245598,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+EG,Egypt,FP.CPI.TOTL.ZG,2025,14.0735136645933,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+TR,Turkiye,FP.CPI.TOTL.ZG,2025,34.8811700293777,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+IQ,Iraq,FP.CPI.TOTL.ZG,2025,0.303454715219381,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FP.CPI.TOTL.ZG?format=json&mrnev=1,2026-12-30
+US,United States,PA.NUS.FCRF,2025,1,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,PA.NUS.FCRF,2025,0.759473957338607,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+DE,Germany,PA.NUS.FCRF,2025,0.88496895841236,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+FR,France,PA.NUS.FCRF,2025,0.88496895841236,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+IT,Italy,PA.NUS.FCRF,2025,0.88496895841236,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+ES,Spain,PA.NUS.FCRF,2025,0.88496895841236,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+NL,Netherlands,PA.NUS.FCRF,2025,0.88496895841236,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+PL,Poland,PA.NUS.FCRF,2025,3.76054166666666,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+SE,Sweden,PA.NUS.FCRF,2025,9.82070570950185,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+CA,Canada,PA.NUS.FCRF,2025,1.39810565893901,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+AU,Australia,PA.NUS.FCRF,2025,1.5519978866485,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,PA.NUS.FCRF,2025,1.72010833333333,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+JP,Japan,PA.NUS.FCRF,2025,149.657926890951,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+SG,Singapore,PA.NUS.FCRF,2025,1.30745,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+IN,India,PA.NUS.FCRF,2025,87.1584483507393,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+BR,Brazil,PA.NUS.FCRF,2025,5.58728623856661,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+MX,Mexico,PA.NUS.FCRF,2025,19.2375083333333,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+ZA,South Africa,PA.NUS.FCRF,2025,17.8887489855833,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+NG,Nigeria,PA.NUS.FCRF,2025,1518.38094813367,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+MA,Morocco,PA.NUS.FCRF,2025,9.35027697089946,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+DZ,Algeria,PA.NUS.FCRF,2025,131.605925,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+TN,Tunisia,PA.NUS.FCRF,2025,2.99736666666666,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+JO,Jordan,PA.NUS.FCRF,2025,0.71,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+KW,Kuwait,PA.NUS.FCRF,2025,0.306454776364577,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+QA,Qatar,PA.NUS.FCRF,2025,3.64,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+BH,Bahrain,PA.NUS.FCRF,2025,0.376,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+OM,Oman,PA.NUS.FCRF,2025,0.3845,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,PA.NUS.FCRF,2025,3.75,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,PA.NUS.FCRF,2025,3.6725,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+EG,Egypt,PA.NUS.FCRF,2025,49.2277558333333,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+TR,Turkiye,PA.NUS.FCRF,2025,39.4548130977982,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+IQ,Iraq,PA.NUS.FCRF,2025,1300,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/PA.NUS.FCRF?format=json&mrnev=1,2026-12-30
+US,United States,SP.URB.TOTL.IN.ZS,2025,80.1921733027869,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,SP.URB.TOTL.IN.ZS,2025,83.323608078271,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+DE,Germany,SP.URB.TOTL.IN.ZS,2025,82.13822205362,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+FR,France,SP.URB.TOTL.IN.ZS,2025,78.8449650563584,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+IT,Italy,SP.URB.TOTL.IN.ZS,2025,69.680861801678,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+ES,Spain,SP.URB.TOTL.IN.ZS,2025,80.5149251039138,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+NL,Netherlands,SP.URB.TOTL.IN.ZS,2025,95.9385903481191,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+PL,Poland,SP.URB.TOTL.IN.ZS,2025,60.0853330309371,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+SE,Sweden,SP.URB.TOTL.IN.ZS,2025,89.0778677789555,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+CA,Canada,SP.URB.TOTL.IN.ZS,2025,82.8757020253886,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+AU,Australia,SP.URB.TOTL.IN.ZS,2025,87.7192672666333,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,SP.URB.TOTL.IN.ZS,2025,83.9978515774731,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+JP,Japan,SP.URB.TOTL.IN.ZS,2025,92.3001449420786,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+SG,Singapore,SP.URB.TOTL.IN.ZS,2025,100,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+IN,India,SP.URB.TOTL.IN.ZS,2025,35.689155772396,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+BR,Brazil,SP.URB.TOTL.IN.ZS,2025,88.1772996487898,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+MX,Mexico,SP.URB.TOTL.IN.ZS,2025,80.0408930629723,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+ZA,South Africa,SP.URB.TOTL.IN.ZS,2025,63.8154011002522,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+NG,Nigeria,SP.URB.TOTL.IN.ZS,2025,63.7754180467872,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+MA,Morocco,SP.URB.TOTL.IN.ZS,2025,63.1278612260269,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+DZ,Algeria,SP.URB.TOTL.IN.ZS,2025,75.8187358069877,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+TN,Tunisia,SP.URB.TOTL.IN.ZS,2025,70.7029326009864,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+JO,Jordan,SP.URB.TOTL.IN.ZS,2025,93.2085150119551,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+KW,Kuwait,SP.URB.TOTL.IN.ZS,2025,100,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+QA,Qatar,SP.URB.TOTL.IN.ZS,2025,99.3593427696312,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+BH,Bahrain,SP.URB.TOTL.IN.ZS,2025,100,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+OM,Oman,SP.URB.TOTL.IN.ZS,2025,79.4781383307689,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,SP.URB.TOTL.IN.ZS,2025,84.6123121062185,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,SP.URB.TOTL.IN.ZS,2025,85.9617641324017,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+EG,Egypt,SP.URB.TOTL.IN.ZS,2025,42.9043204925248,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+TR,Turkiye,SP.URB.TOTL.IN.ZS,2025,89.494060002186,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+IQ,Iraq,SP.URB.TOTL.IN.ZS,2025,69.9396739468105,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1,2026-12-30
+US,United States,FX.OWN.TOTL.ZS,2024,97.0230983290589,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,FX.OWN.TOTL.ZS,2024,99.2843092777584,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+DE,Germany,FX.OWN.TOTL.ZS,2024,98.2983235670699,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+FR,France,FX.OWN.TOTL.ZS,2024,99.1902372350206,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+IT,Italy,FX.OWN.TOTL.ZS,2024,86.0191093278992,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+ES,Spain,FX.OWN.TOTL.ZS,2024,98.3807416463989,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+NL,Netherlands,FX.OWN.TOTL.ZS,2024,99.171512250031,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+PL,Poland,FX.OWN.TOTL.ZS,2024,86.1367117566539,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+SE,Sweden,FX.OWN.TOTL.ZS,2024,98.5654945145745,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+CA,Canada,FX.OWN.TOTL.ZS,2024,98.4047126063262,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+AU,Australia,FX.OWN.TOTL.ZS,2024,98.0103778290099,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,FX.OWN.TOTL.ZS,2024,97.8647563722742,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+JP,Japan,FX.OWN.TOTL.ZS,2024,98.5235592091779,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+SG,Singapore,FX.OWN.TOTL.ZS,2024,97.9718288419762,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+IN,India,FX.OWN.TOTL.ZS,2024,89.0248224502547,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+BR,Brazil,FX.OWN.TOTL.ZS,2024,86.3811782311541,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+MX,Mexico,FX.OWN.TOTL.ZS,2024,53.0320833316729,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+ZA,South Africa,FX.OWN.TOTL.ZS,2024,81.1259662052011,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+NG,Nigeria,FX.OWN.TOTL.ZS,2024,63.2613514491542,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+MA,Morocco,FX.OWN.TOTL.ZS,2024,44.3863291468524,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+DZ,Algeria,FX.OWN.TOTL.ZS,2024,35.2901069097173,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+TN,Tunisia,FX.OWN.TOTL.ZS,2024,37.8444860328559,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+JO,Jordan,FX.OWN.TOTL.ZS,2024,46.4573138115455,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+KW,Kuwait,FX.OWN.TOTL.ZS,2024,74.4578561430281,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+QA,Qatar,FX.OWN.TOTL.ZS,2011,65.8753853266331,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+BH,Bahrain,FX.OWN.TOTL.ZS,2024,82.3220521049445,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+OM,Oman,FX.OWN.TOTL.ZS,2024,69.5361597212358,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,FX.OWN.TOTL.ZS,2024,78.8409517231945,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,FX.OWN.TOTL.ZS,2021,85.7421930087712,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+EG,Egypt,FX.OWN.TOTL.ZS,2024,43.1134368034247,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+TR,Turkiye,FX.OWN.TOTL.ZS,2024,81.5545478352063,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+IQ,Iraq,FX.OWN.TOTL.ZS,2024,30.1610517779513,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/FX.OWN.TOTL.ZS?format=json&mrnev=1,2026-12-30
+US,United States,IT.CEL.SETS.P2,2025,114.309431293035,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+GB,United Kingdom,IT.CEL.SETS.P2,2025,123.242787068405,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+DE,Germany,IT.CEL.SETS.P2,2025,126.553559422932,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+FR,France,IT.CEL.SETS.P2,2025,116.778786344422,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+IT,Italy,IT.CEL.SETS.P2,2025,133.380817316259,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+ES,Spain,IT.CEL.SETS.P2,2025,133.509306898953,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+NL,Netherlands,IT.CEL.SETS.P2,2025,134.8680662299,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+PL,Poland,IT.CEL.SETS.P2,2025,141.155218897504,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+SE,Sweden,IT.CEL.SETS.P2,2025,140.353299208108,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+CA,Canada,IT.CEL.SETS.P2,2025,96.1952462452515,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+AU,Australia,IT.CEL.SETS.P2,2025,112.67135280436,https://api.worldbank.org/v2/country/US;GB;DE;FR;IT;ES;NL;PL;SE;CA;AU/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+NZ,New Zealand,IT.CEL.SETS.P2,2025,130.924071464436,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+JP,Japan,IT.CEL.SETS.P2,2025,190.186339087947,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+SG,Singapore,IT.CEL.SETS.P2,2025,167.46582634246,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+IN,India,IT.CEL.SETS.P2,2025,84.9941458932848,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+BR,Brazil,IT.CEL.SETS.P2,2025,101.709112774699,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+MX,Mexico,IT.CEL.SETS.P2,2025,110.762343033447,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+ZA,South Africa,IT.CEL.SETS.P2,2025,181.191035879029,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+NG,Nigeria,IT.CEL.SETS.P2,2025,75.533082273298,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+MA,Morocco,IT.CEL.SETS.P2,2025,153.947149640769,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+DZ,Algeria,IT.CEL.SETS.P2,2025,113.305785782541,https://api.worldbank.org/v2/country/NZ;JP;SG;IN;BR;MX;ZA;NG;MA;DZ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+TN,Tunisia,IT.CEL.SETS.P2,2025,121.772977331064,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+JO,Jordan,IT.CEL.SETS.P2,2025,74.0944114082115,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+KW,Kuwait,IT.CEL.SETS.P2,2025,162.92735608162,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+QA,Qatar,IT.CEL.SETS.P2,2025,152.71291756542,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+BH,Bahrain,IT.CEL.SETS.P2,2025,141.506463696927,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+OM,Oman,IT.CEL.SETS.P2,2024,120.611050874019,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+SA,Saudi Arabia,IT.CEL.SETS.P2,2025,161.780869521344,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+AE,United Arab Emirates,IT.CEL.SETS.P2,2025,214.00383395029,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+EG,Egypt,IT.CEL.SETS.P2,2025,103.968180219327,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+TR,Turkiye,IT.CEL.SETS.P2,2025,113.692052998636,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30
+IQ,Iraq,IT.CEL.SETS.P2,2025,99.8826603747526,https://api.worldbank.org/v2/country/TN;JO;KW;QA;BH;OM;SA;AE;EG;TR;IQ/indicator/IT.CEL.SETS.P2?format=json&mrnev=1,2026-12-30

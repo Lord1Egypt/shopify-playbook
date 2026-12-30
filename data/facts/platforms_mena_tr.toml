@@ -1,0 +1,1871 @@
+[[fact]]
+id = "salla.basic.monthly.sa"
+market = "SA"
+claim_ar = "باقة سلة بيسك مجانية، بس من غير دفع إلكتروني ولا COD ولا ربط دروب شيبينج"
+value = "free"
+unit = "text"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "مجانية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "جدول المقارنة في نفس الصفحة بيقول إن الدفع الإلكتروني والدفع عند الاستلام وتطبيقات الدروب شيبينج مش متاحة في بيسك، يعني عمليًا البداية الحقيقية من بلس"
+
+[[fact]]
+id = "salla.plus.monthly.sa"
+market = "SA"
+claim_ar = "سعر باقة سلة بلس بالشهر"
+value = 99
+unit = "SAR/month"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "99 ر.س"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أول باقة فيها دفع إلكتروني و COD وربط تطبيقات دروب شيبينج"
+
+[[fact]]
+id = "salla.plus.annual.sa"
+market = "SA"
+claim_ar = "سعر باقة سلة بلس لو دفعت سنة مقدم"
+value = 990
+unit = "SAR/year"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "990 ر.س بدل 1,188 ر.س"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salla.pro.monthly.sa"
+market = "SA"
+claim_ar = "سعر باقة سلة برو بالشهر"
+value = 299
+unit = "SAR/month"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "299 ر.س"
+accessed = 2026-12-30
+confidence = "high"
+notes = "تفعيل ضريبة القيمة المضافة والربط مع هيئة الزكاة موجود في برو مش في بلس"
+
+[[fact]]
+id = "salla.pro.annual.sa"
+market = "SA"
+claim_ar = "سعر باقة سلة برو لو دفعت سنة مقدم"
+value = 2990
+unit = "SAR/year"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "2,990 ر.س بدل 3,588 ر.س"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salla.commission.sales.sa"
+market = "SA"
+claim_ar = "سلة مش بتاخد عمولة على مبيعاتك في أي باقة"
+value = 0
+unit = "percent"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "سلة لا تأخذ أي عمولة على مبيعات متجرك في كل الباقات"
+accessed = 2026-12-30
+confidence = "high"
+derived = "الصفحة بتقول لا تأخذ أي عمولة، يعني صفر"
+notes = "رسوم بوابة الدفع حاجة تانية غير العمولة"
+
+[[fact]]
+id = "salla.dropshipping.policy.sa"
+market = "SA"
+claim_ar = "ربط تطبيقات الدروب شيبينج ميزة رسمية في سلة من باقة بلس وطالع"
+value = "allowed-from-plus"
+unit = "text"
+source_url = "https://salla.com/pricing"
+source_type = "official"
+quote = "الربط بتطبيقات دروب شيبينج"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السطر ده في جدول المقارنة: غير متاح في بيسك، ومتاح في بلس وبرو"
+
+[[fact]]
+id = "salla.kyc.documents.sa"
+market = "SA"
+claim_ar = "عشان تفعّل متجر سلة لازم سجل تجاري أو وثيقة عمل حر"
+value = "commercial-register-or-freelance-document"
+unit = "text"
+source_url = "https://salla.com/terms"
+source_type = "official"
+quote = "أن يكون لديها سجل تجاري قائم أو وثيقة عمل حر"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 4 بند 13"
+
+[[fact]]
+id = "salla.kyc.saudi-accounts.sa"
+market = "SA"
+claim_ar = "شروط سلة بتطلب حساب أبشر وحساب بنكي سعودي ورقم جوال سعودي، وده بيقفل الباب على مصري مش مقيم"
+value = "absher-saudi-bank-saudi-mobile"
+unit = "text"
+source_url = "https://salla.com/terms"
+source_type = "official"
+quote = "حساب أبشر وحساب بنكي في أحد البنوك السعودية ورقم جوال سعودي"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المادة 4 بند 13. الحل الواقعي: شريك أو شركة سعودية، أو منصة تانية"
+
+[[fact]]
+id = "salla.payout.withdrawal-fee.sa"
+market = "SA"
+claim_ar = "رسوم تحويل رصيد محفظة سلة لحسابك البنكي"
+value = 8.05
+unit = "SAR/withdrawal"
+source_url = "https://salla.com/terms"
+source_type = "official"
+quote = "في حال سحب رصيد من المحفظة، سيتم احتساب رسوم تحويل لحسابكم البنكي والبالغة 8.05 ريال شاملة الضريبة"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salla.payout.cycle.sa"
+market = "SA"
+claim_ar = "سلة بتحول المبالغ المطلوبة للبنك مرة في الأسبوع"
+value = "weekly"
+unit = "text"
+source_url = "https://salla.com/terms"
+source_type = "official"
+quote = "ويتم تحويل المبالغ المطلوبة إلى حسابك البنكي مرة واحدة أسبوعيًا."
+accessed = 2026-12-30
+confidence = "high"
+notes = "احسبها في الكاش فلو: إعلانات النهارده وفلوسك بعد أسبوع على الأقل"
+
+[[fact]]
+id = "salla.payout.daily-cap.sa"
+market = "SA"
+claim_ar = "أقصى مبلغ تسحبه من محفظة سلة في اليوم"
+value = 5000
+unit = "SAR/day"
+source_url = "https://salla.com/terms"
+source_type = "official"
+quote = "على ألا يتجاوز مبلغ السحب (5000) خمسة آلاف ريال سعودي في اليوم"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سقف مهم لو بتـ scale بسرعة"
+
+[[fact]]
+id = "salla.api.auth"
+market = "SA"
+claim_ar = "ربط API سلة عن طريق OAuth 2.0 والتاجر لازم يوافق على التطبيق"
+value = "oauth2"
+unit = "text"
+source_url = "https://docs.salla.dev/421118m0"
+source_type = "official"
+quote = "The OAuth 2.0 authorization flow is the initial step in installing an App on the Salla platform."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salla.api.access-token.ttl"
+market = "SA"
+claim_ar = "الـ access token بتاع سلة بيعيش أسبوعين"
+value = 2
+unit = "weeks"
+source_url = "https://docs.salla.dev/421118m0"
+source_type = "official"
+quote = "as the life validity of access tokens with Salla is 2 weeks"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salla.api.refresh-token.ttl"
+market = "SA"
+claim_ar = "الـ refresh token بتاع سلة بينتهي بعد شهر، ولو استخدمت القديم ممكن الربط يقع"
+value = 1
+unit = "months"
+source_url = "https://docs.salla.dev/421118m0"
+source_type = "official"
+quote = "Refresh tokens expire after 1 month."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الأتمتة لازم تجدد وتحفظ آخر refresh token كل مرة"
+
+[[fact]]
+id = "salla.api.easy-mode"
+market = "SA"
+claim_ar = "التطبيقات المنشورة على متجر سلة لازم تستخدم Easy Mode بس"
+value = "easy-mode-only"
+unit = "text"
+source_url = "https://docs.salla.dev/421118m0"
+source_type = "official"
+quote = "Easy Mode is the only way allowed for published apps on the"
+accessed = 2026-12-30
+confidence = "high"
+notes = "التوكن بيوصلك على webhook مش عن طريق callback"
+
+[[fact]]
+id = "zid.starter.monthly.sa"
+market = "SA"
+claim_ar = "زد عنده باقة بداية مجانية"
+value = "free"
+unit = "text"
+source_url = "https://zid.sa/en/pricing"
+source_type = "official"
+quote = "Free forever"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.rise.monthly.sa"
+market = "SA"
+claim_ar = "سعر باقة الانطلاقة (Rise) في زد بالشهر"
+value = 99
+unit = "SAR/month"
+source_url = "https://zid.sa/ar/pricing/"
+source_type = "official"
+quote = "99 ريال/شهرياً"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.growth.monthly.sa"
+market = "SA"
+claim_ar = "سعر باقة النمو في زد بالشهر"
+value = 299
+unit = "SAR/month"
+source_url = "https://zid.sa/ar/pricing/"
+source_type = "official"
+quote = "299 ريال/شهرياً"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.pay.fee.growth.low.sa"
+market = "SA"
+claim_ar = "أقل رسوم زد باي في باقة النمو (نسبة) وفوقها 1 ريال ثابت على العملية"
+value = 1
+unit = "percent"
+source_url = "https://zid.sa/ar/solutions/payments/"
+source_type = "official"
+quote = "1% + 1 ريال"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة مش كاتبة اسم الشبكة جنب الرقم في النص؛ مصدر ثانوي بيقول إنها مدى. الأسعار من غير ضريبة"
+
+[[fact]]
+id = "zid.pay.fee.growth.mid.sa"
+market = "SA"
+claim_ar = "رسوم زد باي الوسط في باقة النمو (نسبة) وفوقها 1 ريال ثابت"
+value = 2.3
+unit = "percent"
+source_url = "https://zid.sa/ar/solutions/payments/"
+source_type = "official"
+quote = "2.3% + 1 ريال"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "مصدر ثانوي بيقول إنها فيزا وماستركارد. من غير ضريبة"
+
+[[fact]]
+id = "zid.pay.fee.growth.high.sa"
+market = "SA"
+claim_ar = "أعلى رسوم زد باي في باقة النمو (نسبة) وفوقها 1 ريال ثابت"
+value = 3.3
+unit = "percent"
+source_url = "https://zid.sa/ar/solutions/payments/"
+source_type = "official"
+quote = "3.3% + 1 ريال"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "مصدر ثانوي بيقول إنها أمريكان إكسبريس. من غير ضريبة"
+
+[[fact]]
+id = "zid.payout.cycle.sa"
+market = "SA"
+claim_ar = "زد باي بيحصّل ويحول 3 مرات في الأسبوع بحد أدنى 100 ريال"
+value = 3
+unit = "times/week"
+source_url = "https://zid.sa/ar/legal/terms-conditions/"
+source_type = "official"
+quote = "تُحصّل المبالغ ثلاث مرات أسبوعيًا."
+accessed = 2026-12-30
+confidence = "high"
+derived = "ثلاث مرات أسبوعيًا"
+
+[[fact]]
+id = "zid.payout.transfer-fee.domestic.sa"
+market = "SA"
+claim_ar = "رسوم التحويل من محفظة زد جوه السعودية"
+value = 9
+unit = "SAR/transfer"
+source_url = "https://zid.sa/ar/legal/terms-conditions/"
+source_type = "official"
+quote = "تفرض زد رسوم تحويل من المحفظة وقدرها 9 ريال شاملة ضريبة القيمة المضافة، في حال كانت الحوالة داخل السعودية."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.payout.transfer-fee.abroad.sa"
+market = "SA"
+claim_ar = "زد بيحول برا السعودية كمان، بس الرسوم 50 ريال للحوالة"
+value = 50
+unit = "SAR/transfer"
+source_url = "https://zid.sa/ar/legal/terms-conditions/"
+source_type = "official"
+quote = "تفرض زد رسوم تحويل من المحفظة وقدرها 50 ريال، في حال كانت الحوالة خارج السعودية."
+accessed = 2026-12-30
+confidence = "high"
+notes = "معلومة مهمة لحد مش مقيم في السعودية: التحويل للخارج مذكور في الشروط"
+
+[[fact]]
+id = "zid.kyc.individual.sa"
+market = "SA"
+claim_ar = "زد بيقبل التاجر الفرد بصورة هوية، والشركة بسجل تجاري"
+value = "individual-id-or-commercial-register"
+unit = "text"
+source_url = "https://zid.sa/ar/legal/terms-conditions/"
+source_type = "official"
+quote = "إذا كان التاجر فرد عليه إرفاق المستندات التالية"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الشركات ليها بند منفصل بيطلب صورة من السجل التجاري. نوع الهوية المقبولة لغير السعوديين محتاج تأكيد من زد"
+
+[[fact]]
+id = "zid.freelance.certificate.sa"
+market = "SA"
+claim_ar = "في زد تقدر تبدأ بوثيقة عمل حر من غير سجل تجاري"
+value = "freelance-document-enough"
+unit = "text"
+source_url = "https://zid.sa/en/freelance"
+source_type = "official"
+quote = "Without a commercial registration or complicated procedures"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.pay.dropshipping.kw"
+market = "KW"
+claim_ar = "زد باي الكويت بيمنع الدروب شيبينج ومتحط ضمن الأنشطة المحظورة"
+value = "prohibited"
+unit = "text"
+source_url = "https://zid.sa/ar/legal/terms-conditions/"
+source_type = "official"
+quote = "الدروب شيبينج"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بند في قائمة بدايتها: لا يجوز للتاجر استخدام زد باي في أي نشاط محظور. قائمة زد باي السعودية مفيهاش الدروب شيبينج"
+
+[[fact]]
+id = "zid.api.auth"
+market = "SA"
+claim_ar = "API زد شغال بـ OAuth 2.0 وتوكن للشريك وتوكن للمتجر (X-Manager-Token)"
+value = "oauth2"
+unit = "text"
+source_url = "https://docs.zid.sa/authorization"
+source_type = "official"
+quote = "This token allows access to a specific store on the Zid platform."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.api.token.ttl"
+market = "SA"
+claim_ar = "توكن المتجر في زد بينتهي بعد سنة"
+value = 1
+unit = "years"
+source_url = "https://docs.zid.sa/authorization"
+source_type = "official"
+quote = "Please consider that the manager token expires in 1 year."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "easyorders.regular.per-order.eg"
+market = "EG"
+claim_ar = "إيزي أوردرز الباقة العادية: من غير اشتراك، 4 سنت على كل طلب"
+value = 0.04
+unit = "USD/order"
+source_url = "https://www.easyorders.eg/pricing/"
+source_type = "official"
+quote = "$0.04 /4 سنت لكل طلب"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أرخص بداية لقيناها لمتجر COD في مصر؛ وبتدفع بالجنيه حسب الصفحة الرئيسية"
+
+[[fact]]
+id = "easyorders.pro.monthly.eg"
+market = "EG"
+claim_ar = "إيزي أوردرز الباقة الاحترافية بالشهر وطلبات من غير عمولة"
+value = 100
+unit = "USD/month"
+source_url = "https://www.easyorders.eg/pricing/"
+source_type = "official"
+quote = "$100 / شهرياً"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "easyorders.breakeven.orders.eg"
+market = "EG"
+claim_ar = "الاحترافية في إيزي أوردرز تستاهل بس لو عديت 2500 طلب في الشهر"
+value = 2500
+unit = "orders/month"
+source_url = "https://www.easyorders.eg/pricing/"
+source_type = "official"
+quote = "ادفع مبلغ رمزي فقط 4 سنتات لكل طلب"
+accessed = 2026-12-30
+confidence = "high"
+derived = "100 USD / 0.04 USD = 2500 طلب"
+
+[[fact]]
+id = "easyorders.billing.local-currency.eg"
+market = "EG"
+claim_ar = "تدفع اشتراك إيزي أوردرز بعملتك من غير كارت دولي"
+value = "local-currency"
+unit = "text"
+source_url = "https://www.easyorders.eg/"
+source_type = "official"
+quote = "تدفع بعملتك المحلية، دون الحاجة إلى بطاقة دولية أو الدفع بالدولار."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "easyorders.gateways.count.eg"
+market = "EG"
+claim_ar = "عدد بوابات الدفع المربوطة على إيزي أوردرز"
+value = 15
+unit = "gateways"
+source_url = "https://www.easyorders.eg/"
+source_type = "official"
+quote = "ربط مباشر مع +15 بوابات"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المذكور بالاسم: Paymob و Kashier و Stripe و Moyasar و MyFatoorah و Paylink و Fawaterak و X-Pay و Tap"
+
+[[fact]]
+id = "easyorders.api.auth"
+market = "EG"
+claim_ar = "إيزي أوردرز عنده Public API بـ Bearer token للمتجر"
+value = "bearer-api-key"
+unit = "text"
+source_url = "https://public-api-docs.easy-orders.net/"
+source_type = "official"
+quote = "Include your token in the Authorization header."
+accessed = 2026-12-30
+confidence = "high"
+notes = "فيه products و orders و webhooks، فالأتمتة ممكنة من غير موافقة app store"
+
+[[fact]]
+id = "noon.effective.fbp.eg"
+market = "EG"
+claim_ar = "جدول عمولات نون مصر الحالي ساري من 1 فبراير 2026"
+value = "2026-02-01"
+unit = "date"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "Starting from February 1, 2026"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.shipping.reimbursement.max.eg"
+market = "EG"
+claim_ar = "أقصى تعويض شحن نون بترجعه للبائع في مصر على الأوردر"
+value = 25
+unit = "EGP/order"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "up to a maximum of 25 EGP per order."
+accessed = 2026-12-30
+confidence = "high"
+notes = "للأوردرات الأقل من 400 جنيه؛ 12.5 جنيه من 400 لـ 800؛ صفر بعد 800"
+
+[[fact]]
+id = "noon.min-referral-fee.ae"
+market = "AE"
+claim_ar = "أقل عمولة نون بتاخدها على القطعة في الإمارات"
+value = 1
+unit = "AED/item"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "A minimum referral fee of 1 AED will be charged for each item you sell on noon."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "taager.countries.2026"
+market = "EG"
+claim_ar = "تاجر لسه شغالة وبتخدم مصر والسعودية والخليج"
+value = "egypt-saudi-gcc-morocco"
+unit = "text"
+source_url = "https://www.wamda.com/2026/04/taager-moves-china-fix-sourcing-bottlenecks-mena-sellers"
+source_type = "secondary"
+quote = "for the thousands of social e-commerce merchants across Egypt, Saudi Arabia, and the GCC."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-30"
+
+[[fact]]
+id = "taager.morocco.launch"
+market = "MA"
+claim_ar = "تاجر دخلت المغرب في آخر 2025"
+value = "late-2025"
+unit = "text"
+source_url = "https://www.wamda.com/2026/04/taager-moves-china-fix-sourcing-bottlenecks-mena-sellers"
+source_type = "secondary"
+quote = "In late 2025, Taager launched operations in Casablanca, marking its official entry into Morocco."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04-30"
+
+[[fact]]
+id = "ikas.scale.monthly.tr"
+market = "TR"
+claim_ar = "باقة ikas Scale محسوبة بالشهر بس بتتدفع سنة مقدم"
+value = 6998
+unit = "TRY/month"
+source_url = "https://ikas.com/tr/fiyatlandirma"
+source_type = "official"
+quote = "₺6.998"
+accessed = 2026-12-30
+confidence = "high"
+notes = "/ay · yıllık ödenir يعني لازم سنة كاملة"
+
+[[fact]]
+id = "ikas.scale.annual.tr"
+market = "TR"
+claim_ar = "باقة ikas Scale بالسنة"
+value = 83983
+unit = "TRY/year"
+source_url = "https://ikas.com/tr/fiyatlandirma"
+source_type = "official"
+quote = "₺83.983/yıl"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ikas.lift.annual.tr"
+market = "TR"
+claim_ar = "أرخص باقة ikas ظاهرة (Lift) بالسنة"
+value = 55927
+unit = "TRY/year"
+source_url = "https://ikas.com/tr/fiyatlandirma"
+source_type = "official"
+quote = "₺55.927/yıl"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ikas.scale-plus.annual.tr"
+market = "TR"
+claim_ar = "باقة ikas Scale Plus بالسنة"
+value = 139423
+unit = "TRY/year"
+source_url = "https://ikas.com/tr/fiyatlandirma"
+source_type = "official"
+quote = "₺139.423/yıl"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ikas.pos.fast-payout.tr"
+market = "TR"
+claim_ar = "عمولة POS بتاع ikas لو عاوز فلوسك في 7 أيام بتبدأ من"
+value = 3.19
+unit = "percent"
+source_url = "https://ikas.com/tr/fiyatlandirma"
+source_type = "official"
+quote = "Ödemenizi 7 gün içinde almak isterseniz, %3.19'dan başlayan sanal POS oranları uygulanmaktadır."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ikas.pos.zero-cap.tr"
+market = "TR"
+claim_ar = "عرض صفر عمولة POS في ikas سقفه 75 ألف ليرة ودفعة واحدة بس"
+value = 75000
+unit = "TRY"
+source_url = "https://ikas.com/tr/fiyatlandirma"
+source_type = "official"
+quote = "%0 sanal POS oranı, 75.000 TL'ye kadar tek çekim işlemlerde geçerlidir."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "trendyol.commission.range.tr"
+market = "TR"
+claim_ar = "عمولة ترينديول في تركيا بشكل عام من 5 لـ 30 في المية حسب الفئة"
+value = "5-30"
+unit = "percent"
+source_url = "https://ikas.com/tr/trendyol-komisyon-hesaplama"
+source_type = "secondary"
+quote = "Genel aralık, %5 ile %30 arasındadır."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12-16"
+
+
+[[fact]]
+id = "noon.commission.apparel.ae"
+market = "AE"
+claim_ar = "عمولة نون الإمارات على الملابس والأحذية (FBP)"
+value = 27
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "Apparel, Footwear | All | 27%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ساري من 10 سبتمبر 2026، من غير VAT، وفيه استثناءات لبعض البراندات. النسبة دي لوحدها بتقتل هامش الملابس"
+
+[[fact]]
+id = "noon.commission.home.ae"
+market = "AE"
+claim_ar = "عمولة نون الإمارات على البيت والمطبخ والديكور (FBP)"
+value = 15
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "Bath, Bedding, Home Decor, Home Improvement, Gardening, Kitchen & Dining | All | 15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "noon.commission.other.ae"
+market = "AE"
+claim_ar = "عمولة نون الإمارات على باقي الفئات (FBP)"
+value = 14
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "All Other Categories | All | 14%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "noon.effective.fbp.ae"
+market = "AE"
+claim_ar = "جدول عمولات نون الإمارات الحالي ساري من 10 سبتمبر 2026"
+value = "2026-09-10"
+unit = "date"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-uae"
+source_type = "official"
+quote = "The following fee structure is applicable from 10th September 2026 onwards."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.commission.apparel.eg"
+market = "EG"
+claim_ar = "عمولة نون مصر على الملابس (FBP)"
+value = 15
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "Fashion | Apparel | 15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT. تقريبًا نص نسبة الإمارات"
+
+[[fact]]
+id = "noon.commission.kitchen.eg"
+market = "EG"
+claim_ar = "عمولة نون مصر على المطبخ والسفرة (FBP)"
+value = 12
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "Home & Kitchen | Kitchen & Dining | 12%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "noon.commission.cosmetics.eg"
+market = "EG"
+claim_ar = "عمولة نون مصر على المكياج (FBP)"
+value = 15
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "Health & Beauty | Color Cosmetics | 15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "noon.commission.other.eg"
+market = "EG"
+claim_ar = "عمولة نون مصر على الفئات التانية (FBP)"
+value = 10
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "Other Categories | 10%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "noon.commission.jewelry.eg"
+market = "EG"
+claim_ar = "عمولة نون مصر على الاكسسوارات والمجوهرات العادية لحد 5000 جنيه"
+value = 19
+unit = "percent"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "19% for the portion of the total sales price up to 5000 EGP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أعلى نسبة في الجدول"
+
+[[fact]]
+id = "noon.directship.min.eg"
+market = "EG"
+claim_ar = "أقل رسوم شحن Direct Ship من نون مصر للأوردر (استلام من عندك لحد 250 جرام)"
+value = 45
+unit = "EGP/order"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "Standard Parcel | <=0.25 kg | 45 | 43"
+accessed = 2026-12-30
+confidence = "high"
+notes = "43 جنيه لو بتسلم للهَب بنفسك. من غير VAT. قارنها بـ FBN اللي بيبدأ من 19 جنيه"
+
+[[fact]]
+id = "noon.cancellation-fee.eg"
+market = "EG"
+claim_ar = "لو لغيت أوردر FBP في نون مصر بتدفع نفس نسبة العمولة كغرامة"
+value = "equals-referral-fee"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fulfilled-by-partner-fbp-fees-in-egypt"
+source_type = "official"
+quote = "The cancellation fee for each category will match the FBP referral fee for that category."
+accessed = 2026-12-30
+confidence = "high"
+notes = "خطر مباشر على الدروب شيبينج: مورد خلص استوك = غرامة عليك"
+
+[[fact]]
+id = "noon.fbn.effective.eg"
+market = "EG"
+claim_ar = "رسوم FBN في مصر سارية من 1 فبراير 2026"
+value = "2026-02-01"
+unit = "date"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/fulfilled-by-noon-fbn-fees-in-egypt"
+source_type = "official"
+quote = "Starting February 1, 2026, the following fees will apply to all your Fulfilled by noon (FBN) items."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.fbn.long-storage.eg"
+market = "EG"
+claim_ar = "بضاعة قعدت أكتر من 180 يوم في مخزن نون مصر بيتحسب عليها تخزين طويل"
+value = 180
+unit = "days"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/fulfilled-by-noon-fbn-fees-in-egypt"
+source_type = "official"
+quote = "A fee applicable to each item stored in a noon fulfillment center in the aging bucket of more than 180 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الرسوم 35 جنيه للقدم المكعب حسب نفس الصفحة"
+
+[[fact]]
+id = "noon.fbn.effective.sa"
+market = "SA"
+claim_ar = "جدول FBN السعودية الحالي ساري من 10 سبتمبر 2026"
+value = "2026-09-10"
+unit = "date"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/fulfilled-by-noon-fbn-fees-in-ksa"
+source_type = "official"
+quote = "The following fee structure is applicable from 10th September 2026 onwards."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.kyc.business.ae"
+market = "AE"
+claim_ar = "نون الإمارات: لازم رخصة تجارية سارية"
+value = "trade-license"
+unit = "text"
+source_url = "https://help.noon.com/portal/en/kb/articles/seller-onboarding-faq"
+source_type = "official"
+quote = "To sell in the UAE, a valid Trade License is mandatory for sellers."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.kyc.bank"
+market = "GCC"
+claim_ar = "نون بيقبل حساب بنكي باسم الشركة بس، حساب شخصي لأ"
+value = "company-account-only"
+unit = "text"
+source_url = "https://help.noon.com/portal/en/kb/articles/seller-onboarding-faq"
+source_type = "official"
+quote = "Personal bank details will not be accepted."
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني مفيش بيع كفرد من غير كيان"
+
+[[fact]]
+id = "noon.signup.fee"
+market = "GCC"
+claim_ar = "التسجيل وعرض المنتجات على نون مجاني"
+value = 0
+unit = "USD"
+source_url = "https://help.noon.com/portal/en/kb/articles/seller-onboarding-faq"
+source_type = "official"
+quote = "The registration and listing process on the noon platform is FREE."
+accessed = 2026-12-30
+confidence = "high"
+derived = "مجاني يعني صفر"
+
+[[fact]]
+id = "noon.fbp.processing-time"
+market = "GCC"
+claim_ar = "أقصى وقت تجهيز مسموح لأوردر FBP في نون من يوم لـ 10 أيام، وبعدها بيتلغي لوحده"
+value = 10
+unit = "days"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fbp-order-cancellation-and-rejection-policy"
+source_type = "official"
+quote = "The permissible processing time is from 1 day to 10 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الشحن المباشر من الصين مش هيلحق المهلة دي في أغلب الحالات"
+
+[[fact]]
+id = "noon.fbp.cancellation-charges"
+market = "GCC"
+claim_ar = "رفض أو إلغاء أوردر من عندك في نون عليه رسوم وبينزّل تقييمك"
+value = "charged"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-partner-fbp/fbp-order-cancellation-and-rejection-policy"
+source_type = "official"
+quote = "Cancellation charges will apply to any orders rejected/cancelled by you and will negatively impact your performance."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.terms.eligibility.ae"
+market = "AE"
+claim_ar = "شروط نون الإمارات: البائع لازم كيان قانوني مسجل في الدولة"
+value = "legal-entity"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/program-policies/uae-seller-terms-and-conditions-tandcs"
+source_type = "official"
+quote = "legal entities registered in the Territory with appropriate authorities"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بند 2.1(b). كلمة dropshipping مش موجودة في الاتفاقية لا بالسماح ولا بالمنع"
+
+[[fact]]
+id = "amazon.eg.subscription.waiver"
+market = "EG"
+claim_ar = "أمازون مصر: الحساب الاحترافي من غير اشتراك شهري لفترة محدودة"
+value = "waived"
+unit = "text"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "لفترة محدودة فقط، أصبحت الحسابات الاحترافية متاحة الآن بدون رسوم اشتراك شهرية."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مفيش تاريخ نهاية معلن"
+
+[[fact]]
+id = "amazon.eg.vat-note"
+market = "EG"
+claim_ar = "كل رسوم أمازون مصر المعلنة من غير ضريبة القيمة المضافة"
+value = "excluded"
+unit = "text"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "جميع الرسوم المدرجة لا تشمل ضريبة القيمة المضافة المطبقة"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.eg.fba.start"
+market = "EG"
+claim_ar = "رسوم FBA في أمازون مصر بتبدأ من"
+value = 15.5
+unit = "EGP/unit"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "يبدأ من 15.5 جنيه مصري للوحدة"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الجدول المفصل في نفس الصفحة بيبدأ من 19.5 جنيه، فاحسب على 19.5"
+
+[[fact]]
+id = "amazon.eg.kyc.company"
+market = "EG"
+claim_ar = "أمازون مصر: الشركات بتقدم سجل تجاري، والأفراد هوية وكشف حساب أو فاتورة خدمات"
+value = "national-id-or-commercial-register"
+unit = "text"
+source_url = "https://sell.amazon.eg/ar/beginners-guide"
+source_type = "official"
+quote = "الهوية الوطنية المصرية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أسهل باب ماركت بليس لفرد في مصر من غير سجل تجاري في البداية حسب الصفحة؛ الصفحة مش بتذكر البطاقة الضريبية"
+
+[[fact]]
+id = "amazon.eg.payout.cycle"
+market = "EG"
+claim_ar = "أمازون مصر بيحول الرصيد المتاح كل أسبوعين"
+value = "biweekly"
+unit = "text"
+source_url = "https://sell.amazon.eg/ar/beginners-guide"
+source_type = "official"
+quote = "كل أسبوعين"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "مكتوبة في جزء FBA من الدليل"
+
+[[fact]]
+id = "amazon.sa.subscription.waiver"
+market = "SA"
+claim_ar = "أمازون السعودية: الحساب الاحترافي من غير اشتراك شهري لفترة محدودة"
+value = "waived"
+unit = "text"
+source_url = "https://sell.amazon.sa/en/pricing"
+source_type = "official"
+quote = "For a limited time only, Professional accounts are now available with no monthly subscription fee"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.sa.fba.start"
+market = "SA"
+claim_ar = "رسوم FBA في أمازون السعودية بتبدأ من"
+value = 5.5
+unit = "SAR/unit"
+source_url = "https://sell.amazon.sa/en/pricing"
+source_type = "official"
+quote = "Starts at 5.5 SAR per unit, varies by size of unit"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "amazon.tr.subscription"
+market = "TR"
+claim_ar = "اشتراك أمازون تركيا الشهري الرسمي (معفى حاليًا للمسجلين من 2018)"
+value = 99
+unit = "TRY/month"
+source_url = "https://satis.amazon.com.tr/satici-blogu/amazonda-satis-yapmanin-maliyeti"
+source_type = "official"
+quote = "aylık 99 TL + KDV tutarındaki üyelik ücretinden muaftır"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-03-20"
+notes = "الصفحة قديمة من 2023، راجع صفحة الأسعار قبل القرار"
+
+[[fact]]
+id = "amazon.tr.individual.no-company"
+market = "TR"
+claim_ar = "أمازون تركيا: ممكن تبيع بالخطة الفردية من غير شركة"
+value = "allowed"
+unit = "text"
+source_url = "https://satis.amazon.com.tr/satici-blogu/amazona-giris"
+source_type = "official"
+quote = "Bireysel Satış Planı ile şirket kurmadan satış yapmak mümkündür."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لأقل من 40 منتج في الشهر؛ الخطة الاحترافية لازم كيان تجاري تركي"
+
+[[fact]]
+id = "amazon.tr.professional.entity"
+market = "TR"
+claim_ar = "أمازون تركيا الاحترافي لازم كيان تجاري متأسس بالقانون التركي"
+value = "turkish-business"
+unit = "text"
+source_url = "https://satis.amazon.com.tr/satici-blogu/amazona-giris"
+source_type = "official"
+quote = "Türkiye Cumhuriyeti yasalarına uygun olarak kurulmuş bir ticari işletmeye"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.tr.payout.cycle"
+market = "TR"
+claim_ar = "أمازون تركيا بيحول أرباحك عادة كل 14 يوم"
+value = 14
+unit = "days"
+source_url = "https://satis.amazon.com.tr/satici-blogu/amazona-giris"
+source_type = "official"
+quote = "Genellikle, Amazon satıcılarının kazançları her 14 günde bir olmak üzere"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "trendyol.api.auth"
+market = "TR"
+claim_ar = "API ترينديول بـ Basic Auth (رقم البائع + API key + secret) من لوحة البائع نفسها"
+value = "basic-auth"
+unit = "text"
+source_url = "https://developers.trendyol.com/v2.0/docs/authorization"
+source_type = "official"
+quote = "Requests to integration services should be authorized with basic authentication method."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لازم User-Agent وإلا 403؛ لو البرنامج بتاعك اكتب Self Integration. مفيش app review للاستخدام الذاتي في الصفحة دي"
+
+[[fact]]
+id = "trendyol.commission.apparel.tr"
+market = "TR"
+claim_ar = "عمولة ترينديول تركيا على الملابس شاملة KDV"
+value = 21.36
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/trendyol-komisyon-oranlari/"
+source_type = "secondary"
+quote = "%21,36"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-12"
+notes = "صف الملابس (Üst Giyim, Alt Giyim, Çocuk...). النسبة الرسمية بتظهر جوه لوحة البائع بس"
+
+[[fact]]
+id = "trendyol.commission.kitchen.tr"
+market = "TR"
+claim_ar = "عمولة ترينديول تركيا على أدوات المطبخ شاملة KDV"
+value = 19.32
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/trendyol-komisyon-oranlari/"
+source_type = "secondary"
+quote = "%19,32"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-12"
+
+[[fact]]
+id = "trendyol.commission.home-textile.tr"
+market = "TR"
+claim_ar = "عمولة ترينديول تركيا على منسوجات البيت شاملة KDV"
+value = 20.34
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/trendyol-komisyon-oranlari/"
+source_type = "secondary"
+quote = "%20,34"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-12"
+
+[[fact]]
+id = "trendyol.commission.phone.tr"
+market = "TR"
+claim_ar = "عمولة ترينديول تركيا على الموبايلات شاملة KDV"
+value = 7
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/trendyol-komisyon-oranlari/"
+source_type = "secondary"
+quote = "%7,00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-12"
+
+[[fact]]
+id = "n11.commission.marketing-fee.tr"
+market = "TR"
+claim_ar = "n11: رسوم خدمة تسويق فوق العمولة"
+value = 1
+unit = "percent"
+source_url = "https://www.parasut.com/blog/n11-komisyon-oranlari"
+source_type = "secondary"
+quote = "%1 + KDV"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-09"
+
+[[fact]]
+id = "n11.commission.marketplace-fee.tr"
+market = "TR"
+claim_ar = "n11: رسوم خدمة الماركت بليس فوق العمولة"
+value = 0.67
+unit = "percent"
+source_url = "https://www.parasut.com/blog/n11-komisyon-oranlari"
+source_type = "secondary"
+quote = "%0.67 + KDV"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-09"
+
+[[fact]]
+id = "n11.payout.max-days.tr"
+market = "TR"
+claim_ar = "n11 بيحول الفلوس خلال 15 يوم بحد أقصى من تسليم الأوردر"
+value = 15
+unit = "days"
+source_url = "https://www.parasut.com/blog/n11-komisyon-oranlari"
+source_type = "secondary"
+quote = "maksimum 15 gün içinde"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-03-09"
+notes = "نفس الصفحة فيها جدول بيقول 24 يوم عمل، فالرقم متعارض"
+
+[[fact]]
+id = "hepsiburada.commission.apparel.tr"
+market = "TR"
+claim_ar = "عمولة هبسي بورادا على الملابس"
+value = 18
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/pazaryerleri-komisyon-oranlari"
+source_type = "secondary"
+quote = "Giyim | %18"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-20"
+notes = "الصفحة فيها عناوين 2022 جنب الجداول، فالرقم ممكن يكون قديم"
+
+
+[[fact]]
+id = "amazon.ae.subscription.waiver"
+market = "AE"
+claim_ar = "أمازون الإمارات: الحساب الاحترافي من غير اشتراك شهري لفترة محدودة"
+value = "waived"
+unit = "text"
+source_url = "https://sell.amazon.ae/pricing"
+source_type = "official"
+quote = "For a limited time only, Professional accounts are now available with no monthly subscription fee"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مفيش تاريخ نهاية معلن"
+
+[[fact]]
+id = "amazon.ae.fba.start"
+market = "AE"
+claim_ar = "رسوم FBA في أمازون الإمارات بتبدأ من"
+value = 7.5
+unit = "AED/unit"
+source_url = "https://sell.amazon.ae/pricing"
+source_type = "official"
+quote = "Starts at 7.5 AED per unit, varies by size of unit"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير VAT"
+
+[[fact]]
+id = "amazon.ae.referral.beauty.over50"
+market = "AE"
+claim_ar = "عمولة أمازون الإمارات على الجمال لو السعر فوق 50 درهم"
+value = 15
+unit = "percent"
+source_url = "https://sell.amazon.ae/pricing"
+source_type = "official"
+quote = "15% for products with a total sales price greater than 50 AED"
+accessed = 2026-12-30
+confidence = "high"
+notes = "8% لو السعر 50 درهم أو أقل"
+
+[[fact]]
+id = "amazon.ae.referral.beauty.under50"
+market = "AE"
+claim_ar = "عمولة أمازون الإمارات على الجمال لو السعر 50 درهم أو أقل"
+value = 8
+unit = "percent"
+source_url = "https://sell.amazon.ae/pricing"
+source_type = "official"
+quote = "8% for products with a total sales price of 50 AED or less"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.ae.referral.jewelry"
+market = "AE"
+claim_ar = "عمولة أمازون الإمارات على المجوهرات لحد 1000 درهم"
+value = 16
+unit = "percent"
+source_url = "https://sell.amazon.ae/pricing"
+source_type = "official"
+quote = "16% for the portion of the total sales price up to 1000 AED"
+accessed = 2026-12-30
+confidence = "high"
+notes = "5% على الجزء اللي فوق 1000 درهم"
+
+[[fact]]
+id = "amazon.ae.referral.apparel"
+market = "AE"
+claim_ar = "عمولة أمازون الإمارات على الملابس"
+value = 15
+unit = "percent"
+source_url = "https://sell.amazon.ae/pricing"
+source_type = "official"
+quote = "15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صف Apparel في الجدول، حد أدنى 1 درهم، من غير VAT. قارنها بـ 27% في نون الإمارات"
+
+[[fact]]
+id = "amazon.sa.referral.apparel"
+market = "SA"
+claim_ar = "عمولة أمازون السعودية على الملابس"
+value = 15
+unit = "percent"
+source_url = "https://sell.amazon.sa/en/pricing"
+source_type = "official"
+quote = "15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صف Apparel في الجدول، حد أدنى 1 ريال، من غير VAT"
+
+[[fact]]
+id = "amazon.sa.referral.home"
+market = "SA"
+claim_ar = "عمولة أمازون السعودية على البيت والمطبخ"
+value = 14
+unit = "percent"
+source_url = "https://sell.amazon.sa/en/pricing"
+source_type = "official"
+quote = "14%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صفين Home و Kitchen، حد أدنى 1 ريال، من غير VAT"
+
+[[fact]]
+id = "amazon.eg.referral.apparel"
+market = "EG"
+claim_ar = "عمولة أمازون مصر على الملابس في جدول الأسعار الحالي"
+value = 12
+unit = "percent"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "12%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "صف الملابس، حد أدنى 5 جنيه. الصفحة كمان بتقول إن 12% عرض (بدل 15%) من 15 ديسمبر 2025 لـ 30 يونيو 2026، فراجع Seller Central إن كانت رجعت 15%"
+
+[[fact]]
+id = "amazon.eg.referral.home"
+market = "EG"
+claim_ar = "عمولة أمازون مصر على منتجات المنزل"
+value = 13
+unit = "percent"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "13%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صف منتجات المنزل، حد أدنى 5 جنيه، من غير VAT"
+
+[[fact]]
+id = "amazon.eg.referral.kitchen"
+market = "EG"
+claim_ar = "عمولة أمازون مصر على المطبخ"
+value = 11.5
+unit = "percent"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "11.5%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صف المطبخ، حد أدنى 5 جنيه، من غير VAT"
+
+[[fact]]
+id = "amazon.eg.referral.other"
+market = "EG"
+claim_ar = "عمولة أمازون مصر على باقي الفئات"
+value = 10
+unit = "percent"
+source_url = "https://sell.amazon.eg/ar/pricing"
+source_type = "official"
+quote = "10%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صف جميع الفئات الأخرى، حد أدنى 5 جنيه، من غير VAT"
+
+[[fact]]
+id = "youcan.commission.ma"
+market = "MA"
+claim_ar = "يوكان من غير اشتراك: عمولة على مبيعات Stripe و PayPal"
+value = 0.5
+unit = "percent"
+source_url = "https://youcan.shop/ar/prices?lang=en"
+source_type = "official"
+quote = "deducts only 0.5% of revenues"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "النسخة المخزنة من الصفحة من غير تاريخ"
+
+[[fact]]
+id = "youcan.commission.cod.ma"
+market = "MA"
+claim_ar = "يوكان بتاخد نص العمولة بس على الدفع عند الاستلام"
+value = 0.25
+unit = "percent"
+source_url = "https://youcan.shop/ar/prices?lang=en"
+source_type = "official"
+quote = "50% of the commission rate deducted from each sale."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "50% x 0.5% = 0.25%"
+notes = "النسخة المخزنة من الصفحة من غير تاريخ"
+
+[[fact]]
+id = "youcan.fixed-fees.ma"
+market = "MA"
+claim_ar = "يوكان في نظام العمولة مفيهاش اشتراك شهري ولا رسوم استضافة"
+value = 0
+unit = "USD/month"
+source_url = "https://youcan.shop/ar/prices?lang=en"
+source_type = "official"
+quote = "no monthly fees, no hidden fees and no hosting fees."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "مفيش رسوم شهرية يعني صفر"
+
+[[fact]]
+id = "noon.api.platform"
+market = "GCC"
+claim_ar = "نون عنده API رسمي للكتالوج والأوردرات والشحن والإشعارات"
+value = "available"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/global-selling/noon-api-platform"
+source_type = "official"
+quote = "a consistent, production-grade interface for working with catalogs, orders, fulfillment, and event notifications."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ikas.api.auth"
+market = "TR"
+claim_ar = "ikas: تعمل Private App من لوحة التحكم وتربط بـ OAuth client_credentials من غير موافقة متجر تطبيقات"
+value = "client-credentials"
+unit = "text"
+source_url = "https://ikas.dev/docs/api/getting-started/authentication"
+source_type = "official"
+quote = "ikas uses client_credentials OAuth flow for private app authentication."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الـ API نوعه GraphQL"
+
+[[fact]]
+id = "ikas.api.token.ttl"
+market = "TR"
+claim_ar = "توكن ikas بيعيش 4 ساعات (14400 ثانية)"
+value = 14400
+unit = "seconds"
+source_url = "https://ikas.dev/docs/api/getting-started/authentication"
+source_type = "official"
+quote = "\"expires_in\": 14400"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ticimax.advantage.annual.tr"
+market = "TR"
+claim_ar = "أرخص باقة Ticimax معروضة (Advantage) بالسنة شاملة KDV"
+value = 46000
+unit = "TRY/year"
+source_url = "https://www.ticimax.com/fiyatlar"
+source_type = "official"
+quote = "46.000 ₺ / Yıllık"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سعر بعد خصم معلن 60%، فاسأل على سعر التجديد"
+
+[[fact]]
+id = "ticimax.premier.annual.tr"
+market = "TR"
+claim_ar = "باقة Ticimax Premier بالسنة شاملة KDV"
+value = 78900
+unit = "TRY/year"
+source_url = "https://www.ticimax.com/fiyatlar"
+source_type = "official"
+quote = "78.900 ₺ / Yıllık"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سعر بعد خصم معلن"
+
+
+[[fact]]
+id = "jumia.commission.minimum.eg"
+market = "EG"
+claim_ar = "أقل عمولة جوميا مصر لو البضاعة في مخزنك (جنيه)"
+value = 10
+unit = "EGP/item"
+source_url = "https://vendorhub.jumia.com.eg/?p=205"
+source_type = "official"
+quote = "The minimum commission rate is 10 EGP if Your goods are stored at your warehouse."
+accessed = 2026-12-30
+confidence = "low"
+notes = "الصفحة من غير تاريخ والقراية من نسخة مخزنة؛ راجع Vendor Hub قبل التسعير"
+
+[[fact]]
+id = "trendyol.dropshipping.policy.tr"
+market = "TR"
+claim_ar = "الدروب شيبينج على ترينديول مش ممنوع رسميًا بس الأداء متراقب بشدة"
+value = "tolerated-with-performance-rules"
+unit = "text"
+source_url = "https://www.worldfirst.com/tr/blog/online-seller/trendyolda-dropshipping-mumkun-mu/"
+source_type = "secondary"
+quote = "resmi olarak yasaklanmamış ama sıkı bir performans takibiyle sınırlandırılmış bir model"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-29"
+notes = "ده كلام WorldFirst مش ترينديول؛ العقد الرسمي جوه لوحة البائع"
+
+[[fact]]
+id = "trendyol.dropshipping.supplier-delay.tr"
+market = "TR"
+claim_ar = "لو المورد اتأخر على ترينديول الغرامة عليك إنت"
+value = "seller-pays"
+unit = "text"
+source_url = "https://www.worldfirst.com/tr/blog/online-seller/trendyolda-dropshipping-mumkun-mu/"
+source_type = "secondary"
+quote = "tedarikçi gecikirse cezası size yazılır"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-29"
+
+[[fact]]
+id = "trendyol.service-fee.tr"
+market = "TR"
+claim_ar = "ترينديول: رسوم خدمة منصة ثابتة على الأوردر فوق العمولة (قبل KDV)"
+value = 8.49
+unit = "TRY/order"
+source_url = "https://www.faturaport.com/blog/on-muhasebe/2026-trendyol-kar-hesaplama-komisyon-kargo-kdv-ve-net-kazanc-rehberi"
+source_type = "secondary"
+quote = "8,49 TL + KDV"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+notes = "رقم أبريل 2026، وزاد بعدها: شوف trendyol.service-fee.2026-11.tr"
+
+[[fact]]
+id = "trendyol.kyc.company.tr"
+market = "TR"
+claim_ar = "ترينديول تركيا لازم شركة مسجلة ضريبيًا (فردية أو محدودة أو مساهمة)"
+value = "turkish-taxpayer-company"
+unit = "text"
+source_url = "https://www.ideasoft.com.tr/trendyol-magaza-acmak-rehberi/"
+source_type = "secondary"
+quote = "vergi mükellefi bir şahıs, limited veya anonim şirketinizin bulunması."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-29"
+
+[[fact]]
+id = "ideasoft.starter.annual.tr"
+market = "TR"
+claim_ar = "أرخص باقة IdeaSoft (Starter) شاملة KDV بسعر الحملة"
+value = 49900
+unit = "TRY/year"
+source_url = "https://ideasoft.com.tr/e-ticaret-paketleri/"
+source_type = "official"
+quote = "49.900₺"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر قبل الخصم 71.286 ليرة، احسب التجديد عليه"
+
+[[fact]]
+id = "ideasoft.starter.list-price.tr"
+market = "TR"
+claim_ar = "سعر IdeaSoft Starter قبل الخصم"
+value = 71286
+unit = "TRY/year"
+source_url = "https://ideasoft.com.tr/e-ticaret-paketleri/"
+source_type = "official"
+quote = "71.286₺"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ideasoft.booster.annual.tr"
+market = "TR"
+claim_ar = "باقة IdeaSoft Booster شاملة KDV بسعر الحملة"
+value = 79000
+unit = "TRY/year"
+source_url = "https://ideasoft.com.tr/e-ticaret-paketleri/"
+source_type = "official"
+quote = "79.000₺"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ideasoft.commission.sales.tr"
+market = "TR"
+claim_ar = "IdeaSoft مش بتاخد عمولة على مبيعات موقعك"
+value = 0
+unit = "percent"
+source_url = "https://ideasoft.com.tr/e-ticaret-paketleri/"
+source_type = "official"
+quote = "ideasoft, siteniz üzerinden yapılan satışlardan komisyon ya da benzeri bir ücret talep etmez."
+accessed = 2026-12-30
+confidence = "high"
+derived = "مفيش عمولة يعني صفر"
+
+
+[[fact]]
+id = "jumia.commission.on-delivery.eg"
+market = "EG"
+claim_ar = "جوميا مصر بتخصم العمولة بس لما الأوردر يتسلم فعلًا"
+value = "on-delivery-only"
+unit = "text"
+source_url = "https://vendorhub.jumia.com.eg/?p=205"
+source_type = "official"
+quote = "JUMIA only deducts the commission when the order has successfully been delivered to the customer."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نقطة قوية في سوق COD: المرتجع مش بيتحسب عليه عمولة. الصفحة من غير تاريخ"
+
+[[fact]]
+id = "jumia.fees.vat-included.eg"
+market = "EG"
+claim_ar = "رسوم جوميا مصر المعلنة شاملة ضريبة القيمة المضافة 14%"
+value = 14
+unit = "percent"
+source_url = "https://vendorhub.jumia.com.eg/?p=205"
+source_type = "official"
+quote = "All fees include 14% VAT."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "عكس نون وأمازون اللي رسومهم من غير الضريبة، فخد بالك وانت بتقارن. الصفحة من غير تاريخ"
+
+[[fact]]
+id = "noon.payout.day.eg"
+market = "EG"
+claim_ar = "نون مصر بيدفع يوم التلات من الأسبوع اللي بعد كشف الحساب"
+value = "weekly-tuesday"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/finance-and-payments/payments-processing-policy"
+source_type = "official"
+quote = "Payouts are processed on Tuesday of the following week."
+accessed = 2026-12-30
+confidence = "high"
+notes = "أسرع من أمازون مصر (كل أسبوعين)"
+
+[[fact]]
+id = "noon.payout.day.gulf"
+market = "GCC"
+claim_ar = "نون الإمارات والسعودية بيدفع يوم الخميس من الأسبوع اللي بعد كشف الحساب"
+value = "weekly-thursday"
+unit = "text"
+source_url = "https://helpcenter.noon.partners/en/category/finance-and-payments/payments-processing-policy"
+source_type = "official"
+quote = "Payouts are processed on Thursday of the following week."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.payout.min.local"
+market = "GCC"
+claim_ar = "أقل مبلغ نون بيحوله لحساب بنكي محلي (درهم أو ريال أو جنيه)"
+value = 100
+unit = "local-currency"
+source_url = "https://helpcenter.noon.partners/en/category/finance-and-payments/payments-processing-policy"
+source_type = "official"
+quote = "100 AED / SAR / EGP"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "noon.payout.min.international"
+market = "GCC"
+claim_ar = "نون الإمارات والسعودية بيحول لحساب بنكي برا البلد بحد أدنى"
+value = 1000
+unit = "AED-or-SAR"
+source_url = "https://helpcenter.noon.partners/en/category/finance-and-payments/payments-processing-policy"
+source_type = "official"
+quote = "1,000 AED / SAR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مش متاح لنون مصر حسب نفس الجدول"
+
+[[fact]]
+id = "wuilt.personal.annual.eg"
+market = "EG"
+claim_ar = "ويلت: أرخص باقة موقع (Personal) محسوبة بالسنة"
+value = 1250
+unit = "EGP/year"
+source_url = "https://wuilt.com/en/pricing"
+source_type = "official"
+quote = "EGP 1,250"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "دي باقة موقع مش متجر، والصفحة نفسها فيها جدول تاني بأسعار مختلفة، فاتأكد قبل الدفع"
+
+[[fact]]
+id = "wuilt.stores.free.eg"
+market = "EG"
+claim_ar = "ويلت ستورز بيتعلن عنه إنه مجاني للأبد"
+value = "free"
+unit = "text"
+source_url = "https://wuilt.com/en/pricing"
+source_type = "official"
+quote = "Start Selling Online 100% Free. Forever"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة مش بتقول إيه الرسوم على الأوردر أو الدفع"
+
+[[fact]]
+id = "ciceksepeti.commission.range.tr"
+market = "TR"
+claim_ar = "عمولة Çiçeksepeti من 4 لـ 35 في المية حسب الفئة"
+value = "4-35"
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/ciceksepeti-komisyon-oranlari-hesaplama-araci/"
+source_type = "secondary"
+quote = "Paylaşılan resmi komisyon tarifesinde **%4 ile %35** arasında oranlar bulunur."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+
+[[fact]]
+id = "ciceksepeti.payout.range.tr"
+market = "TR"
+claim_ar = "Çiçeksepeti بيدفع بعد 14 لـ 40 يوم حسب الفئة"
+value = "14-40"
+unit = "days"
+source_url = "https://www.ideasoft.com.tr/ciceksepeti-komisyon-oranlari-hesaplama-araci/"
+source_type = "secondary"
+quote = "Paylaşılan resmi tabloda **14, 15, 21, 22, 25, 28, 30, 35 ve 40 gün** ödeme süresi bulunan ürün grupları yer alır."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+
+[[fact]]
+id = "ciceksepeti.commission.gift-sets.tr"
+market = "TR"
+claim_ar = "عمولة Çiçeksepeti على أطقم الهدايا، والدفع بعد 40 يوم"
+value = 27
+unit = "percent"
+source_url = "https://www.ideasoft.com.tr/ciceksepeti-komisyon-oranlari-hesaplama-araci/"
+source_type = "secondary"
+quote = "Hediye Setleri | Hediye setleri | %27 | 40"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+
+[[fact]]
+id = "hepsiburada.payout.range.tr"
+market = "TR"
+claim_ar = "هبسي بورادا بيدفع بعد 28 لـ 45 يوم من التسليم حسب الفئة"
+value = "28-45"
+unit = "days"
+source_url = "https://www.parasut.com/blog/hepsiburada-komisyon-oranlari"
+source_type = "secondary"
+quote = "Ödemeler, teslimat tarihinden itibaren kategoriye göre 28 ila 45 gün içinde satıcı hesabına aktarılır."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-29"
+notes = "جزء تاني في نفس الصفحة بيقول 14 لـ 45 يوم. خنقة كاش فلو لو رأس المال صغير"
+
+[[fact]]
+id = "hepsiburada.fixed-fee.tr"
+market = "TR"
+claim_ar = "هبسي بورادا فيها رسوم خدمة ومعاملة ثابتة على كل شحنة غير العمولة"
+value = "fixed-per-shipment"
+unit = "text"
+source_url = "https://www.parasut.com/blog/hepsiburada-komisyon-oranlari"
+source_type = "secondary"
+quote = "Her gönderi için kategoriden bağımsız sabit hizmet ve işlem bedeli uygulanır."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-29"
+notes = "المبلغ نفسه مش مكتوب"
+
+[[fact]]
+id = "salla.api.rate-limit.plus"
+market = "SA"
+claim_ar = "حد طلبات API سلة في الدقيقة لباقة بلس"
+value = 120
+unit = "requests/minute"
+source_url = "https://docs.salla.dev/rate-limiting.md"
+source_type = "official"
+quote = "| **Plus**    | 120              | 1 minute             | 1 request per second     |"
+accessed = 2026-12-30
+confidence = "high"
+notes = "برو 360 وسبيشل 720 حسب نفس الصفحة. القيمة من جدول"
+
+[[fact]]
+id = "expandcart.standard.monthly"
+market = "EG"
+claim_ar = "إكسباند كارت باقة Standard بالشهر"
+value = 19
+unit = "USD/month"
+source_url = "https://expandcart.com/en/pricing-2/"
+source_type = "official"
+quote = "19 USD /month"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2023-12-11"
+notes = "الصفحة آخر تعديل ليها ديسمبر 2023، فالسعر ده للاسترشاد بس"
+
+[[fact]]
+id = "expandcart.professional.monthly"
+market = "EG"
+claim_ar = "إكسباند كارت باقة Professional بالشهر"
+value = 39
+unit = "USD/month"
+source_url = "https://expandcart.com/en/pricing-2/"
+source_type = "official"
+quote = "39 USD /month"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2023-12-11"
+notes = "الصفحة قديمة من 2023"
+
+[[fact]]
+id = "expandcart.dropshipping.apps"
+market = "EG"
+claim_ar = "إكسباند كارت بيسمح بربط دروب شيبينج علي إكسبريس في باقة Professional"
+value = "allowed"
+unit = "text"
+source_url = "https://expandcart.com/en/pricing-2/"
+source_type = "official"
+quote = "Ability to install Ali Express drop shipping for free"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2023-12-11"
+
+
+[[fact]]
+id = "trendyol.service-fee.2026-11.tr"
+market = "TR"
+claim_ar = "ترينديول: رسوم المنصة الثابتة على كل شحنة ناجحة (قبل KDV)، آخر رقم لقيناه"
+value = 10.99
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-magaza-komisyon-oranlari"
+source_type = "secondary"
+quote = "Bu bedel standart gönderilerde 10,99 TL + KDV'dir (KDV dahil 13,19 TL)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-05"
+notes = "استخدم الرقم ده مش رقم أبريل (8.49)"
+
+[[fact]]
+id = "trendyol.api.rate-limit"
+market = "TR"
+claim_ar = "حد API ترينديول: 50 طلب لنفس الـ endpoint كل 10 ثواني"
+value = 50
+unit = "requests/10s"
+source_url = "https://developers.trendyol.com/v2.0/docs/authorization"
+source_type = "official"
+quote = "You can send a maximum of 50 requests to the same endpoint within 10 seconds"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الطلب رقم 51 بيرجع 429"
+
+[[fact]]
+id = "salla.dropshipping.app.autodrop"
+market = "SA"
+claim_ar = "سلة عندها شرح رسمي لربط علي إكسبريس بتطبيق أوتو دروب"
+value = "autodrop-aliexpress"
+unit = "text"
+source_url = "https://help.salla.sa/topics/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%A8-%D8%B4%D9%8A%D8%A8%D9%8A%D9%86%D8%BA-dropshipping/u8gj2hmxcms2on9amppckruu"
+source_type = "official"
+quote = "الربط مع علي اكسبريس باستخدام تطبيق أوتو دروب"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-14"
+notes = "سعر التطبيق مش مكتوب"
+
+[[fact]]
+id = "salla.dropshipping.app.masfufat"
+market = "SA"
+claim_ar = "مصفوفات تطبيق توريد منتجات لمتجر سلة (بديل محلي لموردين الصين)"
+value = "masfufat"
+unit = "text"
+source_url = "https://help.salla.sa/topics/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%A8-%D8%B4%D9%8A%D8%A8%D9%8A%D9%86%D8%BA-dropshipping/u8gj2hmxcms2on9amppckruu"
+source_type = "official"
+quote = "تطبيق مصفوفات: توريد منتجات لمتجرك في سلة"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-30"
+notes = "سعر التطبيق مش مكتوب"
+
+
+[[fact]]
+id = "taager.model.no-inventory"
+market = "EG"
+claim_ar = "موديل تاجر: تبيع من غير ما تشتري بضاعة أو تدفع مقدم، وهم على المنتجات والشحن والتحصيل"
+value = "no-inventory-no-upfront"
+unit = "text"
+source_url = "https://www.wamda.com/2025/12/taager-enters-morocco-new-casablanca-operations"
+source_type = "secondary"
+quote = "without carrying inventory or paying any upfront costs."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12"
+notes = "ميزانية الإعلانات لسه عليك"
+
+[[fact]]
+id = "taager.countries.2025-12"
+market = "EG"
+claim_ar = "تاجر كانت شغالة في مصر والسعودية والإمارات قبل دخول المغرب"
+value = "egypt-saudi-uae"
+unit = "text"
+source_url = "https://www.wamda.com/2025/12/taager-enters-morocco-new-casablanca-operations"
+source_type = "secondary"
+quote = "after establishing its presence in Egypt, Saudi Arabia, and the UAE."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-12"
+
+[[fact]]
+id = "taager.woocommerce.plugin.closed"
+market = "EG"
+claim_ar = "إضافة تاجر الرسمية على WordPress اتقفلت بسبب مشكلة أمان"
+value = "closed"
+unit = "text"
+source_url = "https://wordpress.org/plugins/taager"
+source_type = "official"
+quote = "This plugin has been closed as of August 28, 2024 and is not available for download. Reason: Security Issue."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024-08-28"
+notes = "ماتبنيش الأتمتة عليها؛ فيه إضافة تانية اسمها Taager Addon ماتراجعتش"
+
+[[gap]]
+question = "شروط تاجر Taager الرسمية: حد السحب الأدنى، مدة الدفع، المستندات، وهل فيه API رسمي للتاجر"
+tried = "بحث عربي وإنجليزي عن taager.com ماطلعش صفحة شروط أو مساعدة رسمية؛ اللي اتقرا أخبار Wamda وصفحة الإضافة على WordPress بس"
+
+[[gap]]
+question = "منصات أفلييت COD مصرية تانية (Angel وغيرها): العمولة والسحب والاستمرار"
+tried = "بحثين عربي/إنجليزي ماطلعوش أي صفحة رسمية؛ مقال eGrow عن إيزي أوردرز اتقرا ومفيهوش أسماء موردين"
+
+[[gap]]
+question = "نسب عمولة جوميا مصر لكل فئة ودورة الدفع والمستندات"
+tried = "صفحة vendorhub.jumia.com.eg اتقرت: فيها رسوم معالجة وحد أدنى للعمولة بس، ومن غير تاريخ"
+
+[[gap]]
+question = "أسعار اشتراكات YouCan الشهرية بالدرهم ورسوم YouCan Pay"
+tried = "صفحة الأسعار اتقرت من نسخة مخزنة من غير تاريخ، وفيها أسماء الباقات من غير أسعار"
+
+[[gap]]
+question = "أسعار Matjrah و T-Soft"
+tried = "البحث المقيد على دوميناتهم ماطلعش صفحة أسعار رسمية"
+
+[[gap]]
+question = "أسعار ExpandCart الحالية بالجنيه"
+tried = "الصفحة الرسمية اللي طلعت آخر تعديل ليها ديسمبر 2023 وبالدولار؛ الأسعار متسجلة بثقة low"
+
+[[gap]]
+question = "رسوم مدى وفيزا الفعلية في مدفوعات سلة"
+tried = "صفحة الأسعار والشروط مافيهمش النسبة، ومركز المساعدة بيحيل على حاسبة جوه لوحة التحكم"
+
+[[gap]]
+question = "هل غير السعودي (مصري مش مقيم) يقدر يفتح متجر سلة أو زد"
+tried = "شروط سلة بتطلب أبشر وبنك وجوال سعودي من غير استثناء مكتوب؛ شروط زد بتقول هوية المالك من غير تحديد جنسية. محتاج سؤال للدعم"
+
+[[gap]]
+question = "سياسة نون وأمازون مصر/السعودية/الإمارات من الدروب شيبينج بالنص"
+tried = "اتفاقية نون الإمارات وسياسة إلغاء FBP اتقروا ومفيهمش كلمة dropshipping؛ سياسة أمازون المحلية جوه Seller Central ماتقرتش"
+
+[[gap]]
+question = "عمولات ترينديول وهبسي بورادا و n11 من مصدرهم الرسمي ومدة دفع ترينديول"
+tried = "النسب الرسمية جوه لوحة البائع. الأرقام من IdeaSoft و Paraşüt و Ticimax. صفحة IdeaSoft لهبسي بورادا رجعت client_error، ومدة دفع ترينديول مش موجودة في الصفحات المقروءة"
+
+[[gap]]
+question = "توثيق API هبسي بورادا و n11 الرسمي"
+tried = "البحث ماطلعش بوابة المطورين الرسمية، والدليل المجتمعي المقروء مش بيوصف طريقة المصادقة"
+
+[[gap]]
+question = "طريقة مصادقة API نون وموافقة المطورين"
+tried = "صفحة noon API platform اتقرت وبتحيل على noon-docs.noonpartners.dev اللي ماتقرتش بسبب ميزانية القراية"
+
+[[gap]]
+question = "صفحة رسوم أمازون تركيا الحالية"
+tried = "اللي اتقرا مقال رسمي بتاريخ مارس 2023؛ جدول العمولات في صفحة تانية ماتقرتش"
+

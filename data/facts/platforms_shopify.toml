@@ -10,3 +10,1699 @@ source_type = "official"
 quote = "$39 USD/mo"
 accessed = 2026-12-30
 confidence = "high"
+
+# Plans, US
+
+[[fact]]
+id = "shopify.basic.yearly.us"
+market = "US"
+claim_ar = "سعر Basic في الشهر لو دفعت سنة مقدم"
+value = 29
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$29/mo $39/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "29 × 12 = 348 دولار في السنة"
+
+[[fact]]
+id = "shopify.grow.monthly.us"
+market = "US"
+claim_ar = "سعر خطة Grow بالشهر، دفع شهري"
+value = 105
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$79/mo $105/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.grow.yearly.us"
+market = "US"
+claim_ar = "سعر Grow في الشهر لو دفعت سنة مقدم"
+value = 79
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$79/mo $105/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.advanced.monthly.us"
+market = "US"
+claim_ar = "سعر خطة Advanced بالشهر، دفع شهري"
+value = 399
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$299/mo $399/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.advanced.yearly.us"
+market = "US"
+claim_ar = "سعر Advanced في الشهر لو دفعت سنة مقدم"
+value = 299
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$299/mo $399/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.plus.monthly.from.us"
+market = "US"
+claim_ar = "أقل سعر لخطة Plus في الشهر"
+value = 2300
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "from $2,300/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده سعر عقد 3 سنين؛ عقد السنة أغلى (shopify.plus.1y)"
+
+[[fact]]
+id = "shopify.agentic.monthly.us"
+market = "US"
+claim_ar = "خطة Agentic للبيع جوه قنوات الـ AI بس، من غير اشتراك شهري"
+value = 0
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "$0/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مكتوب عنها في الصفحة: For selling in AI channels، والعمولة على الكارت من 2.9% + 30¢"
+
+[[fact]]
+id = "shopify.pos_pro.monthly.us"
+market = "US"
+claim_ar = "إضافة POS Pro للمحل الفعلي، بالشهر"
+value = 89
+unit = "USD/month"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "+$89/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.trial.offer"
+market = "global"
+claim_ar = "عرض البداية: 3 أيام مجانًا وبعدها دولار في الشهر لمدة 3 شهور"
+value = "3 days free, then $1/month for 3 months"
+unit = "text"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Try 3 days free, then $1/month for 3 months."
+accessed = 2026-12-30
+confidence = "high"
+notes = "العرض ده بيتغير كتير؛ راجعه وقت التسجيل"
+
+[[fact]]
+id = "shopify.credits.earnback.pct"
+market = "US"
+claim_ar = "بيرجعلك 1% من المبيعات كرصيد على الاشتراك"
+value = 1
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Earn 1% back on all sales as subscription credits (0.5% on non-Shopify Payments)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "رصيد اشتراك مش كاش، وله سقف: 5,000 دولار Basic و7,500 Grow و10,000 Advanced. ماقريناش الشروط الكاملة"
+
+[[fact]]
+id = "shopify.credits.earnback.non_sp.pct"
+market = "US"
+claim_ar = "نسبة الرصيد اللي بترجع لو بتستخدم بوابة دفع تانية غير Shopify Payments"
+value = 0.5
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Earn 1% back on all sales as subscription credits (0.5% on non-Shopify Payments)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.basic.card.online.pct.us"
+market = "US"
+claim_ar = "نسبة عمولة الكارت أونلاين على خطة Basic مع Shopify Payments (وعليها 30 سنت لكل عملية)"
+value = 2.9
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Card rates from 2.9% + 30¢ USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.grow.card.online.pct.us"
+market = "US"
+claim_ar = "نسبة عمولة الكارت أونلاين على خطة Grow مع Shopify Payments (وعليها 30 سنت لكل عملية)"
+value = 2.7
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Card rates from 2.7% + 30¢ USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.advanced.card.online.pct.us"
+market = "US"
+claim_ar = "نسبة عمولة الكارت أونلاين على خطة Advanced مع Shopify Payments (وعليها 30 سنت لكل عملية)"
+value = 2.5
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Card rates from 2.5% + 30¢ USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.plus.card.online.pct.us"
+market = "US"
+claim_ar = "نسبة عمولة الكارت أونلاين على خطة Plus مع Shopify Payments (وعليها 30 سنت لكل عملية)"
+value = 2.25
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Card rates from 2.25% + 30¢ USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.card.online.fixed.us"
+market = "US"
+claim_ar = "المبلغ الثابت على كل عملية كارت أونلاين في أمريكا"
+value = 0.3
+unit = "USD/transaction"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Card rates from 2.9% + 30¢ USD"
+accessed = 2026-12-30
+confidence = "high"
+derived = "30 cents = 0.30 USD"
+
+[[fact]]
+id = "shopify.basic.card.premium.pct.us"
+market = "US"
+claim_ar = "عمولة الكروت الـ premium أونلاين على Basic في أمريكا"
+value = 3.5
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "3.5% + 30¢"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.card.international.addon.pct.us"
+market = "US"
+claim_ar = "زيادة على العمولة لو كارت العميل من بره أمريكا"
+value = 1
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "+ 1%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Online international rates، على كل الخطط"
+
+[[fact]]
+id = "shopify.paypal.rate.us"
+market = "US"
+claim_ar = "عمولة PayPal Wallet من جوه Shopify في أمريكا"
+value = 3.49
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Starting at 3.49% + 49¢"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.basic.third_party_fee.pct"
+market = "global"
+claim_ar = "رسوم Shopify على كل أوردر لو بتستخدم بوابة دفع خارجية على خطة Basic"
+value = 2
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "2%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Third-party transaction fees. بتتدفع فوق عمولة البوابة نفسها (Paymob، Tap، إلخ)"
+
+[[fact]]
+id = "shopify.grow.third_party_fee.pct"
+market = "global"
+claim_ar = "رسوم Shopify على كل أوردر لو بتستخدم بوابة دفع خارجية على خطة Grow"
+value = 1
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "1%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Third-party transaction fees. بتتدفع فوق عمولة البوابة نفسها (Paymob، Tap، إلخ)"
+
+[[fact]]
+id = "shopify.advanced.third_party_fee.pct"
+market = "global"
+claim_ar = "رسوم Shopify على كل أوردر لو بتستخدم بوابة دفع خارجية على خطة Advanced"
+value = 0.6
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "0.6%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Third-party transaction fees. بتتدفع فوق عمولة البوابة نفسها (Paymob، Tap، إلخ)"
+
+[[fact]]
+id = "shopify.plus.third_party_fee.pct"
+market = "global"
+claim_ar = "رسوم Shopify على كل أوردر لو بتستخدم بوابة دفع خارجية على خطة Plus"
+value = 0.2
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "0.2%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Third-party transaction fees. بتتدفع فوق عمولة البوابة نفسها (Paymob، Tap، إلخ)"
+
+[[fact]]
+id = "shopify.basic.staff"
+market = "global"
+claim_ar = "عدد حسابات الموظفين الإضافية على Basic"
+value = "none"
+unit = "text"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Not included"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Additional staff accounts: صاحب المتجر بس"
+
+[[fact]]
+id = "shopify.grow.staff"
+market = "global"
+claim_ar = "عدد حسابات الموظفين على Grow"
+value = 5
+unit = "accounts"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Up to 5 staff accounts"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.advanced.staff"
+market = "global"
+claim_ar = "عدد حسابات الموظفين على Advanced"
+value = 15
+unit = "accounts"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "Up to 15 staff accounts"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.tax.calc_fee.pct"
+market = "US"
+claim_ar = "رسوم حساب الضريبة Shopify Tax بعد فترة الخصم على Basic وGrow وAdvanced"
+value = 0.35
+unit = "percent"
+source_url = "https://www.shopify.com/pricing"
+source_type = "official"
+quote = "0.35%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سطر Tax calculation fee (after introductory discount)؛ Plus عليها 0.25%"
+
+# Plus
+
+[[fact]]
+id = "shopify.plus.1y"
+market = "global"
+claim_ar = "سعر Plus في الشهر على عقد سنة"
+value = 2500
+unit = "USD/month"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan"
+source_type = "official"
+quote = "$2,500 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "لأمريكا وأي بلد ملهاش عملة محلية مدعومة؛ عقد 3 سنين 2,300"
+
+[[fact]]
+id = "shopify.plus.expansion_stores.included"
+market = "global"
+claim_ar = "عدد المتاجر الإضافية اللي جوه Plus من غير زيادة"
+value = 9
+unit = "stores"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan"
+source_type = "official"
+quote = "The Shopify Plus plan supports 9 expansion stores"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني متجر أساسي + 9. الصفحة بتقول إنها للتوسع لبلاد تانية أو فروع أو أغراض مرتبطة"
+
+[[fact]]
+id = "shopify.plus.expansion_theme_license"
+market = "global"
+claim_ar = "كل متجر إضافي شغال محتاج رخصة theme لوحده"
+value = "one theme license per live expansion store"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan"
+source_type = "official"
+quote = "Expansion stores need to have a theme license for each live expansion store."
+accessed = 2026-12-30
+confidence = "high"
+
+# Regional prices: Egypt, Saudi, UAE, Turkey, UK, DE
+
+[[fact]]
+id = "shopify.basic.monthly.eg"
+market = "EG"
+claim_ar = "سعر Basic في مصر بالشهر، دفع شهري"
+value = 27
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "$ 27 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.basic.yearly.eg"
+market = "EG"
+claim_ar = "سعر Basic في مصر في الشهر لو دفعت سنة"
+value = 19
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "$ 19 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.basic.monthly.sa"
+market = "SA"
+claim_ar = "سعر Basic في السعودية بالشهر، دفع شهري"
+value = 27
+unit = "USD/month"
+source_url = "https://www.shopify.com/sa/pricing"
+source_type = "official"
+quote = "$ 27 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-17"
+
+[[fact]]
+id = "shopify.basic.yearly.sa"
+market = "SA"
+claim_ar = "سعر Basic في السعودية في الشهر لو دفعت سنة"
+value = 19
+unit = "USD/month"
+source_url = "https://www.shopify.com/sa/pricing"
+source_type = "official"
+quote = "$ 19 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-17"
+
+[[fact]]
+id = "shopify.basic.monthly.tr"
+market = "TR"
+claim_ar = "سعر Basic في تركيا بالشهر، دفع شهري"
+value = 27
+unit = "USD/month"
+source_url = "https://www.shopify.com/tr/pricing"
+source_type = "official"
+quote = "Aylık ödeyin $27 USD/ay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.basic.yearly.tr"
+market = "TR"
+claim_ar = "سعر Basic في تركيا في الشهر لو دفعت سنة"
+value = 19
+unit = "USD/month"
+source_url = "https://www.shopify.com/tr/pricing"
+source_type = "official"
+quote = "Yıllık ödeyin $19 USD/ay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.grow.monthly.eg"
+market = "EG"
+claim_ar = "سعر Grow في مصر بالشهر، دفع شهري"
+value = 72
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "$ 72 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.grow.yearly.eg"
+market = "EG"
+claim_ar = "سعر Grow في مصر في الشهر لو دفعت سنة"
+value = 54
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "$ 54 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.grow.monthly.sa"
+market = "SA"
+claim_ar = "سعر Grow في السعودية بالشهر، دفع شهري"
+value = 72
+unit = "USD/month"
+source_url = "https://www.shopify.com/sa/pricing"
+source_type = "official"
+quote = "$ 72 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-17"
+
+[[fact]]
+id = "shopify.grow.yearly.sa"
+market = "SA"
+claim_ar = "سعر Grow في السعودية في الشهر لو دفعت سنة"
+value = 54
+unit = "USD/month"
+source_url = "https://www.shopify.com/sa/pricing"
+source_type = "official"
+quote = "$ 54 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-17"
+
+[[fact]]
+id = "shopify.grow.monthly.tr"
+market = "TR"
+claim_ar = "سعر Grow في تركيا بالشهر، دفع شهري"
+value = 72
+unit = "USD/month"
+source_url = "https://www.shopify.com/tr/pricing"
+source_type = "official"
+quote = "Aylık ödeyin $72 USD/ay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.grow.yearly.tr"
+market = "TR"
+claim_ar = "سعر Grow في تركيا في الشهر لو دفعت سنة"
+value = 54
+unit = "USD/month"
+source_url = "https://www.shopify.com/tr/pricing"
+source_type = "official"
+quote = "Yıllık ödeyin $54 USD/ay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.advanced.monthly.eg"
+market = "EG"
+claim_ar = "سعر Advanced في مصر بالشهر، دفع شهري"
+value = 399
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "$ 399 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.advanced.yearly.eg"
+market = "EG"
+claim_ar = "سعر Advanced في مصر في الشهر لو دفعت سنة"
+value = 299
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "$ 299 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.advanced.monthly.sa"
+market = "SA"
+claim_ar = "سعر Advanced في السعودية بالشهر، دفع شهري"
+value = 399
+unit = "USD/month"
+source_url = "https://www.shopify.com/sa/pricing"
+source_type = "official"
+quote = "$ 399 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-17"
+
+[[fact]]
+id = "shopify.advanced.yearly.sa"
+market = "SA"
+claim_ar = "سعر Advanced في السعودية في الشهر لو دفعت سنة"
+value = 299
+unit = "USD/month"
+source_url = "https://www.shopify.com/sa/pricing"
+source_type = "official"
+quote = "$ 299 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-17"
+
+[[fact]]
+id = "shopify.advanced.monthly.tr"
+market = "TR"
+claim_ar = "سعر Advanced في تركيا بالشهر، دفع شهري"
+value = 399
+unit = "USD/month"
+source_url = "https://www.shopify.com/tr/pricing"
+source_type = "official"
+quote = "Aylık ödeyin $399 USD/ay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.advanced.yearly.tr"
+market = "TR"
+claim_ar = "سعر Advanced في تركيا في الشهر لو دفعت سنة"
+value = 299
+unit = "USD/month"
+source_url = "https://www.shopify.com/tr/pricing"
+source_type = "official"
+quote = "Yıllık ödeyin $299 USD/ay"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.basic.third_party_fee.eg"
+market = "EG"
+claim_ar = "رسوم Shopify في مصر على Basic لما تقبل الدفع من بوابة خارجية (Shopify Payments مش متاح في مصر)"
+value = 2
+unit = "percent"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "%2 لمزودي دفع من جهات خارجية"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-16"
+
+[[fact]]
+id = "shopify.basic.monthly.ae"
+market = "AE"
+claim_ar = "سعر Basic في الإمارات بالشهر، دفع شهري"
+value = 32
+unit = "USD/month"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "$32 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.basic.yearly.ae"
+market = "AE"
+claim_ar = "سعر Basic في الإمارات في الشهر لو دفعت سنة"
+value = 24
+unit = "USD/month"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "$24 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.basic.card.online.pct.ae"
+market = "AE"
+claim_ar = "عمولة الكارت أونلاين في الإمارات على Basic مع Shopify Payments (وعليها 1 درهم)"
+value = 2.9
+unit = "percent"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "2.9% + AED1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.basic.card.international.pct.ae"
+market = "AE"
+claim_ar = "عمولة الكروت الدولية وAmex في الإمارات على Basic (وعليها 1 درهم)"
+value = 3.9
+unit = "percent"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "3.9% + AED1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.grow.monthly.ae"
+market = "AE"
+claim_ar = "سعر Grow في الإمارات بالشهر، دفع شهري"
+value = 92
+unit = "USD/month"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "$92 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.grow.yearly.ae"
+market = "AE"
+claim_ar = "سعر Grow في الإمارات في الشهر لو دفعت سنة"
+value = 69
+unit = "USD/month"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "$69 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.grow.card.online.pct.ae"
+market = "AE"
+claim_ar = "عمولة الكارت أونلاين في الإمارات على Grow مع Shopify Payments (وعليها 1 درهم)"
+value = 2.8
+unit = "percent"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "2.8% + AED1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.grow.card.international.pct.ae"
+market = "AE"
+claim_ar = "عمولة الكروت الدولية وAmex في الإمارات على Grow (وعليها 1 درهم)"
+value = 3.8
+unit = "percent"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "3.8% + AED1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.advanced.monthly.ae"
+market = "AE"
+claim_ar = "سعر Advanced في الإمارات بالشهر، دفع شهري"
+value = 399
+unit = "USD/month"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "$399 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.advanced.yearly.ae"
+market = "AE"
+claim_ar = "سعر Advanced في الإمارات في الشهر لو دفعت سنة"
+value = 299
+unit = "USD/month"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "$299 USD/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.advanced.card.online.pct.ae"
+market = "AE"
+claim_ar = "عمولة الكارت أونلاين في الإمارات على Advanced مع Shopify Payments (وعليها 1 درهم)"
+value = 2.7
+unit = "percent"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "2.7% + AED1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.advanced.card.international.pct.ae"
+market = "AE"
+claim_ar = "عمولة الكروت الدولية وAmex في الإمارات على Advanced (وعليها 1 درهم)"
+value = 3.7
+unit = "percent"
+source_url = "https://www.shopify.com/ae/pricing"
+source_type = "official"
+quote = "3.7% + AED1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-21"
+
+[[fact]]
+id = "shopify.basic.monthly.uk"
+market = "GB"
+claim_ar = "سعر Basic في بريطانيا بالشهر، دفع شهري"
+value = 25
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "£25 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.basic.yearly.uk"
+market = "GB"
+claim_ar = "سعر Basic في بريطانيا في الشهر لو دفعت سنة"
+value = 19
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "£19 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.basic.card.online.pct.uk"
+market = "GB"
+claim_ar = "عمولة الكارت أونلاين في بريطانيا على Basic (وعليها 25 بنس)"
+value = 2
+unit = "percent"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "2% + 25p GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.basic.card.international.pct.uk"
+market = "GB"
+claim_ar = "عمولة الكروت الدولية في بريطانيا على Basic (وعليها 25 بنس)"
+value = 3.1
+unit = "percent"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "3.1% + 25p GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.grow.monthly.uk"
+market = "GB"
+claim_ar = "سعر Grow في بريطانيا بالشهر، دفع شهري"
+value = 65
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "£65 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.grow.yearly.uk"
+market = "GB"
+claim_ar = "سعر Grow في بريطانيا في الشهر لو دفعت سنة"
+value = 49
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "£49 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.grow.card.online.pct.uk"
+market = "GB"
+claim_ar = "عمولة الكارت أونلاين في بريطانيا على Grow (وعليها 25 بنس)"
+value = 1.7
+unit = "percent"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "1.7% + 25p GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.grow.card.international.pct.uk"
+market = "GB"
+claim_ar = "عمولة الكروت الدولية في بريطانيا على Grow (وعليها 25 بنس)"
+value = 2.7
+unit = "percent"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "2.7% + 25p GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.advanced.monthly.uk"
+market = "GB"
+claim_ar = "سعر Advanced في بريطانيا بالشهر، دفع شهري"
+value = 344
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "£344 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.advanced.yearly.uk"
+market = "GB"
+claim_ar = "سعر Advanced في بريطانيا في الشهر لو دفعت سنة"
+value = 259
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "£259 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.advanced.card.online.pct.uk"
+market = "GB"
+claim_ar = "عمولة الكارت أونلاين في بريطانيا على Advanced (وعليها 25 بنس)"
+value = 1.5
+unit = "percent"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "1.5% + 25p GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.advanced.card.international.pct.uk"
+market = "GB"
+claim_ar = "عمولة الكروت الدولية في بريطانيا على Advanced (وعليها 25 بنس)"
+value = 2.5
+unit = "percent"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "2.5% + 25p GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+# Shopify Payments: countries, payouts, chargebacks
+
+[[fact]]
+id = "shopify.payments.eg.supported"
+market = "EG"
+claim_ar = "هل Shopify Payments متاح لشركة مصرية؟"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "اتراجعت القايمة كلها (41 بلد ومنطقة) والبلد دي مش فيها. الحل: بوابة خارجية ومعاها رسوم 0.6% لـ 2%، أو شركة حقيقية في بلد مدعومة"
+
+[[fact]]
+id = "shopify.payments.sa.supported"
+market = "SA"
+claim_ar = "هل Shopify Payments متاح لشركة سعودية؟"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "اتراجعت القايمة كلها (41 بلد ومنطقة) والبلد دي مش فيها"
+
+[[fact]]
+id = "shopify.payments.tr.supported"
+market = "TR"
+claim_ar = "هل Shopify Payments متاح لشركة تركية؟"
+value = "no"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "If your country isn't listed, or if Shopify Payments doesn't support your business category"
+accessed = 2026-12-30
+confidence = "high"
+notes = "اتراجعت القايمة كلها (41 بلد ومنطقة) والبلد دي مش فيها"
+
+[[fact]]
+id = "shopify.payments.ae.supported"
+market = "AE"
+claim_ar = "هل Shopify Payments متاح لشركة إماراتية؟"
+value = "yes"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "Shopify Payments for the United Arab Emirates"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.payments.countries.count"
+market = "global"
+claim_ar = "عدد البلاد والمناطق اللي فيها Shopify Payments"
+value = 41
+unit = "countries"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
+source_type = "official"
+quote = "if your business is located in one of the supported countries listed on this page"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "counted from the list on the page, 2026-12-30"
+notes = "منها أغلب الاتحاد الأوروبي وUK وUS وكندا وأستراليا والإمارات"
+
+[[fact]]
+id = "shopify.payments.ae.advanced_plan"
+market = "AE"
+claim_ar = "تاريخ فتح Shopify Payments في الإمارات لخطة Advanced بعد ما كان Plus بس"
+value = "2026-08-26"
+unit = "date"
+source_url = "https://changelog.shopify.com/posts/shopify-payments-in-the-united-arab-emirates-available-on-shopify-advanced-plan"
+source_type = "official"
+quote = "Merchants on the Advanced plan in the United Arab Emirates can now accept payments through Shopify Payments"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-26"
+notes = "صفحة الأسعار الإماراتية في ديسمبر بتعرض عمولات لـ Basic وGrow كمان، بس ماقريناش إعلان صريح بفتحهم؛ اسأل الدعم قبل ما تختار الخطة"
+
+[[fact]]
+id = "shopify.payments.ae.licence"
+market = "AE"
+claim_ar = "لازم رخصة تجارية صادرة من الإمارات عشان تفعل Shopify Payments هناك"
+value = "UAE trade licence required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-arab-emirates/requirements"
+source_type = "official"
+quote = "must be issued in the UAE and display the full legal company name"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+[[fact]]
+id = "shopify.payments.ae.bank"
+market = "AE"
+claim_ar = "لازم حساب بنكي جاري بالدرهم في بنك جوه الإمارات"
+value = "UAE AED bank account required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-arab-emirates/requirements"
+source_type = "official"
+quote = "The bank account is a checking account with a bank based in the UAE, in AED currency."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+[[fact]]
+id = "shopify.payments.ae.nonresident"
+market = "AE"
+claim_ar = "صاحب الشركة اللي مش عايش في الإمارات يقدر يقدم بالباسبور"
+value = "passport accepted for non-residents"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-arab-emirates/requirements"
+source_type = "official"
+quote = "If you live outside of the UAE, then provide your passport number instead."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مهم للمصري: الشركة والبنك لازم إماراتي، بس الإقامة مش شرط في الصفحة دي. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+[[fact]]
+id = "shopify.payout.days.us"
+market = "US"
+claim_ar = "أقل مدة لحد ما فلوس المبيعات تبقى جاهزة للتحويل في أمريكا"
+value = 3
+unit = "business days"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+source_type = "official"
+quote = "United States (U.S) | USD ($) | 3 business days | None"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.payout.days.uk"
+market = "GB"
+claim_ar = "أقل مدة للتحويل في بريطانيا"
+value = 3
+unit = "business days"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+source_type = "official"
+quote = "United Kingdom (UK) | GBP (£) | 3 business days | £1 GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.payout.days.ae"
+market = "AE"
+claim_ar = "أقل مدة للتحويل في الإمارات"
+value = 5
+unit = "business days"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+source_type = "official"
+quote = "United Arab Emirates | AED | 5 business days | 20 AED"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.payout.highrisk.max_days"
+market = "global"
+claim_ar = "الحساب اللي Shopify شايفاه خطر ممكن تتأخر فلوسه لحد"
+value = 20
+unit = "business days"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+source_type = "official"
+quote = "extended payout periods ranging from 5 to 20 business days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "حط ده في حسابات الـ cash flow: الإعلانات بتتدفع كل يوم والفلوس ممكن تيجي بعد شهر. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.payout.reserve"
+market = "global"
+claim_ar = "Shopify ممكن تحجز جزء من فلوسك كـ reserve"
+value = "a portion can be held"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+source_type = "official"
+quote = "a portion of your funds might be held as a reserve to cover potential losses from disputes or refunds"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.payout.hold"
+market = "global"
+claim_ar = "التحويلات ممكن تقف كلها مؤقتًا وقت مراجعة الحساب"
+value = "payouts can be held during review"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+source_type = "official"
+quote = "Payouts can be temporarily held while your account undergoes review."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.chargeback.fee.us"
+market = "US"
+claim_ar = "رسوم كل chargeback في أمريكا"
+value = 15
+unit = "USD"
+source_url = "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process"
+source_type = "official"
+quote = "$15 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بترجع لو كسبت النزاع حسب الصفحة، غير قيمة الأوردر اللي بتتسحب. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-28"
+
+[[fact]]
+id = "shopify.chargeback.fee.uk"
+market = "GB"
+claim_ar = "رسوم كل chargeback في بريطانيا"
+value = 10
+unit = "GBP"
+source_url = "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process"
+source_type = "official"
+quote = "£10 GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بترجع لو كسبت النزاع حسب الصفحة، غير قيمة الأوردر اللي بتتسحب. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-28"
+
+[[fact]]
+id = "shopify.chargeback.fee.de"
+market = "DE"
+claim_ar = "رسوم كل chargeback في ألمانيا وأغلب بلاد اليورو"
+value = 15
+unit = "EUR"
+source_url = "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process"
+source_type = "official"
+quote = "€15 EUR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بترجع لو كسبت النزاع حسب الصفحة، غير قيمة الأوردر اللي بتتسحب. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-28"
+
+[[fact]]
+id = "shopify.chargeback.fee.ae"
+market = "AE"
+claim_ar = "رسوم كل chargeback في الإمارات"
+value = 60
+unit = "AED"
+source_url = "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process"
+source_type = "official"
+quote = "60 AED + 5% value-added tax (VAT)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بترجع لو كسبت النزاع حسب الصفحة، غير قيمة الأوردر اللي بتتسحب. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-28"
+
+[[fact]]
+id = "shopify.chargeback.respond.days"
+market = "global"
+claim_ar = "المدة اللي قدامك ترد فيها على الـ chargeback"
+value = "7-21 days"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process"
+source_type = "official"
+quote = "usually 7–21 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-28"
+
+[[fact]]
+id = "shopify.chargeback.resolve.days"
+market = "global"
+claim_ar = "قرار البنك في النزاع ممكن ياخد لحد"
+value = 75
+unit = "days"
+source_url = "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process"
+source_type = "official"
+quote = "can take up to 75 days after you submit."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-28"
+
+# Currency conversion, duties, Managed Markets
+
+[[fact]]
+id = "shopify.fx.fee.us"
+market = "US"
+claim_ar = "رسوم تحويل العملة لما تبيع بعملة غير عملة المتجر، متجر أمريكي"
+value = 1.5
+unit = "percent"
+source_url = "https://help.shopify.com/en/manual/international/pricing/fees"
+source_type = "official"
+quote = "| Currency conversion fee | 1.5%          | 2%     | 2%                                 |"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أعمدة الجدول: أمريكا، فرنسا، باقي المناطق. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.fx.fee.other"
+market = "global"
+claim_ar = "رسوم تحويل العملة في باقي البلاد غير أمريكا"
+value = 2
+unit = "percent"
+source_url = "https://help.shopify.com/en/manual/international/pricing/fees"
+source_type = "official"
+quote = "| Currency conversion fee | 1.5%          | 2%     | 2%                                 |"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.fx.fee.paypal"
+market = "US"
+claim_ar = "رسوم تحويل العملة على PayPal Wallet جوه Shopify Payments (أمريكا وفرنسا بس)"
+value = 3
+unit = "percent"
+source_url = "https://help.shopify.com/en/manual/international/pricing/fees"
+source_type = "official"
+quote = "| Currency conversion fee | 3%            | 3%     | Not available                      |"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-25"
+
+[[fact]]
+id = "shopify.duties.fee.sp"
+market = "global"
+claim_ar = "رسوم حساب وتحصيل الجمارك في الـ checkout مع Shopify Payments (السعر العادي)"
+value = 0.85
+unit = "percent"
+source_url = "https://www.shopify.com/international/pricing"
+source_type = "official"
+quote = "The regular fee is 0.85% with Shopify Payments and 1.5% without Shopify Payments."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة عارضة سعر مؤقت 0.5%. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+[[fact]]
+id = "shopify.duties.fee.non_sp"
+market = "global"
+claim_ar = "رسوم حساب الجمارك من غير Shopify Payments"
+value = 1.5
+unit = "percent"
+source_url = "https://www.shopify.com/international/pricing"
+source_type = "official"
+quote = "The regular fee is 0.85% with Shopify Payments and 1.5% without Shopify Payments."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+[[fact]]
+id = "shopify.managed_markets.fee"
+market = "US"
+claim_ar = "رسوم Managed Markets على كل عملية دولية"
+value = 3.5
+unit = "percent"
+source_url = "https://www.shopify.com/international/pricing"
+source_type = "official"
+quote = "3.5% (or 3.25% on Shopify Plus) per transaction"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+# Collective
+
+[[fact]]
+id = "shopify.collective.retailer.country"
+market = "global"
+claim_ar = "Collective للتاجر: لازم شركتك في بلد مدعومة وعملة مدعومة"
+value = "supported countries only"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/shopify-collective/retailers/requirements-and-considerations"
+source_type = "official"
+quote = "Your business must be based in a supported country and must use a supported currency."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ومحتاج Shopify Payments شغال، يعني متجر مصري بره الموضوع. والمورد لازم في نفس البلد والعملة. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.collective.retailer.payments"
+market = "global"
+claim_ar = "Collective للتاجر محتاج Shopify Payments مفعّل"
+value = "Shopify Payments required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/shopify-collective/retailers/requirements-and-considerations"
+source_type = "official"
+quote = "You need to complete the Shopify Payments account setup process for your store"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.collective.supplier.payouts"
+market = "global"
+claim_ar = "Collective للمورد محتاج Shopify Payments وتحويلات شغالة"
+value = "active payouts required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/online-sales-channels/shopify-collective/suppliers/requirements-and-considerations"
+source_type = "official"
+quote = "your Shopify Payments account must have active payouts."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-22"
+
+# Messaging, partners
+
+[[fact]]
+id = "shopify.email.free.monthly"
+market = "global"
+claim_ar = "عدد الإيميلات المجانية كل شهر في Shopify Messaging"
+value = 10000
+unit = "emails/month"
+source_url = "https://www.shopify.com/email-marketing"
+source_type = "official"
+quote = "Every month, you can send up to 10,000 manual or automated emails for free."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-15"
+
+[[fact]]
+id = "shopify.email.per_1000"
+market = "global"
+claim_ar = "سعر كل 1,000 إيميل زيادة"
+value = 1
+unit = "USD/1000 emails"
+source_url = "https://www.shopify.com/email-marketing"
+source_type = "official"
+quote = "$1 USD per 1,000 additional emails sent (or $0.001 USD per additional email)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-15"
+
+[[fact]]
+id = "shopify.apps.revshare.free_tier"
+market = "global"
+claim_ar = "مطور التطبيق بياخد 100% من أول كام دولار إيراد عمر كامل"
+value = 1000000
+unit = "USD lifetime"
+source_url = "https://shopify.dev/docs/apps/launch/distribution/revenue-share"
+source_type = "official"
+quote = "You keep 100% of your first $1,000,000 USD in lifetime gross app revenue, and 85% of earnings above that."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.apps.revshare.above.pct"
+market = "global"
+claim_ar = "نصيب المطور بعد أول مليون دولار"
+value = 85
+unit = "percent"
+source_url = "https://shopify.dev/docs/apps/launch/distribution/revenue-share"
+source_type = "official"
+quote = "You keep 100% of your first $1,000,000 USD in lifetime gross app revenue, and 85% of earnings above that."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.apps.billing.processing.pct"
+market = "global"
+claim_ar = "رسوم معالجة على كل فواتير التطبيقات"
+value = 2.9
+unit = "percent"
+source_url = "https://shopify.dev/docs/apps/launch/distribution/revenue-share"
+source_type = "official"
+quote = "All billing is subject to a 2.9% processing fee and applicable sales tax."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.apps.registration.fee"
+market = "global"
+claim_ar = "رسوم تسجيل مرة واحدة لنشر تطبيقات في App Store"
+value = 19
+unit = "USD"
+source_url = "https://shopify.dev/docs/apps/launch/distribution/revenue-share"
+source_type = "official"
+quote = "a one-time fee of $19 USD per Partner account."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-29"
+
+[[fact]]
+id = "shopify.partners.store_build.share.pct"
+market = "global"
+claim_ar = "نصيب الـ Partner من اشتراك متجر بناه وسلمه للعميل"
+value = 20
+unit = "percent"
+source_url = "https://help.shopify.com/en/partners/partner-program/how-to-earn"
+source_type = "official"
+quote = "20% of monthly base platform fee or subscription fee"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة: ومعاه 0.1% من الـ GMV المؤهل، ولمدة 4 سنين. مصدر دخل تاني لمهندس بيبني متاجر لغيره. نسخة الصفحة اللي اتقرت مخزنة يوم 2026-12-27"
+
+[[fact]]
+id = "shopify.plus.monthly.from.uk"
+market = "GB"
+claim_ar = "أقل سعر لخطة Plus في بريطانيا"
+value = 1800
+unit = "GBP/month"
+source_url = "https://www.shopify.com/uk/pricing"
+source_type = "official"
+quote = "Starts at £1,800 GBP/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.plus.monthly.from.eg"
+market = "EG"
+claim_ar = "أقل سعر لخطة Plus في مصر"
+value = 2300
+unit = "USD/month"
+source_url = "https://www.shopify.com/eg/pricing"
+source_type = "official"
+quote = "يبدأ من $ 2,300 USD/شهريًا"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مفيش خصم لمصر على Advanced ولا Plus، الخصم على Basic وGrow بس"
+
+# API, tokens, custom apps
+
+[[fact]]
+id = "shopify.api.custom_apps.admin_creation"
+market = "global"
+claim_ar = "من 1 يناير 2026 مينفعش تعمل custom app جديد من لوحة المتجر"
+value = "ended 2026-01-01"
+unit = "text"
+source_url = "https://changelog.shopify.com/posts/legacy-custom-apps-can-t-be-created-after-january-1-2026"
+source_type = "official"
+quote = "Starting January 1, 2026, you can no longer create new custom apps in the Shopify admin."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-30"
+notes = "أي شرح قديم بيقولك Settings > Apps > Develop apps مش هينفع مع متجر جديد"
+
+[[fact]]
+id = "shopify.api.custom_apps.new_route"
+market = "global"
+claim_ar = "الطريقة الجديدة: تعمل التطبيق من Dev Dashboard وتسطبه على متجرك"
+value = "Dev Dashboard"
+unit = "text"
+source_url = "https://changelog.shopify.com/posts/legacy-custom-apps-can-t-be-created-after-january-1-2026"
+source_type = "official"
+quote = "To create a new custom app after this date, use the Dev Dashboard to build the app, then install it on your store."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-30"
+
+[[fact]]
+id = "shopify.api.custom_apps.existing"
+market = "global"
+claim_ar = "التطبيقات القديمة اللي اتعملت قبل كده لسه شغالة"
+value = "still work"
+unit = "text"
+source_url = "https://changelog.shopify.com/posts/legacy-custom-apps-can-t-be-created-after-january-1-2026"
+source_type = "official"
+quote = "Existing custom apps aren’t affected and will continue to work."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-10-30"
+
+[[fact]]
+id = "shopify.api.client_credentials.hours"
+market = "global"
+claim_ar = "توكن client credentials بيعيش كام ساعة، والأتمتة لازم تجدده"
+value = 24
+unit = "hours"
+source_url = "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+source_type = "official"
+quote = "the access token from this grant is valid for 24 hours."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مفيش refresh token للنوع ده حسب الصفحة: بتطلب توكن جديد. اعمل تجديد تلقائي قبل ما يخلص"
+
+[[fact]]
+id = "shopify.api.client_credentials.use"
+market = "global"
+claim_ar = "إمتى تستخدم client credentials: سيرفر شغال على متاجرك إنت"
+value = "own stores, server-side"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+source_type = "official"
+quote = "Server-side integrations acting on your own stores use this grant"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده المسار المناسب لأتمتة كذا متجر تحت نفس الـ organization"
+
+# Agents and MCP
+
+[[fact]]
+id = "shopify.mcp.shop.no_key"
+market = "global"
+claim_ar = "Shop MCP بيشتغل من غير API key"
+value = "no API key needed"
+unit = "text"
+source_url = "https://shopify.dev/docs/agents"
+source_type = "official"
+quote = "You don't need an API key or a custom UCP profile."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.mcp.catalog.scope"
+market = "global"
+claim_ar = "Global Catalog وStorefront Catalog: بحث منتجات في متاجر Shopify كلها"
+value = "cross-merchant product discovery"
+unit = "text"
+source_url = "https://shopify.dev/docs/agents"
+source_type = "official"
+quote = "MCP servers for product discovery across Shopify merchants."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مفيد لبحث السوق والأسعار، بس ماقريناش شروط الاستخدام ولا حدود الطلبات"
+
+[[fact]]
+id = "shopify.mcp.checkout.permission"
+market = "global"
+claim_ar = "إن الـ agent يكمل الدفع بنفسه محتاج إذن من Shopify"
+value = "Shopify permission required"
+unit = "text"
+source_url = "https://shopify.dev/docs/agents"
+source_type = "official"
+quote = "Completing checkout within your agent requires Shopify's permission."
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير الإذن العميل بيكمل على صفحة checkout بتاعة التاجر"
+
+[[fact]]
+id = "shopify.mcp.checkout.token"
+market = "global"
+claim_ar = "أدوات Checkout MCP مفتوحة من غير تسجيل ما عدا إتمام الأوردر"
+value = "complete_checkout needs Bearer token"
+unit = "text"
+source_url = "https://shopify.dev/docs/agents/carts-and-checkout/checkout-mcp"
+source_type = "official"
+quote = "Checkout tools accept unauthenticated requests except `complete_checkout`, which requires a Bearer token."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.mcp.ucp"
+market = "global"
+claim_ar = "UCP: بروتوكول مفتوح للـ agents عشان تشتري بالنيابة عن العميل"
+value = "open standard"
+unit = "text"
+source_url = "https://shopify.dev/docs/agents"
+source_type = "official"
+quote = "an open standard for agents to shop on behalf of buyers."
+accessed = 2026-12-30
+confidence = "high"
+
+# Shopify company data
+
+[[fact]]
+id = "shopify.company.q2_2026.growth.pct"
+market = "global"
+claim_ar = "نمو GMV والإيراد ومجمل الربح والـ free cash flow في الربع التاني 2026 أكتر من"
+value = 30
+unit = "percent"
+source_url = "https://www.sec.gov/Archives/edgar/data/0001594805/000159480526000046/exhibit991pressreleaseq220.htm"
+source_type = "official"
+quote = "more than 30% growth in GMV AND revenue AND gross profit AND free cash flow."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده نمو Shopify ككل، مش دليل إن متجر جديد هيكسب"
+
+[[fact]]
+id = "shopify.company.q2_2026.fcf_margin.pct"
+market = "global"
+claim_ar = "هامش الـ free cash flow لـ Shopify في الربع التاني 2026"
+value = 18
+unit = "percent"
+source_url = "https://www.sec.gov/Archives/edgar/data/0001594805/000159480526000046/exhibit991pressreleaseq220.htm"
+source_type = "official"
+quote = "18% free cash flow margins"
+accessed = 2026-12-30
+confidence = "high"
+
+# Gaps
+
+[[gap]]
+question = "هل رسوم البوابة الخارجية (2%/1%/0.6%) بتتحسب على أوردرات الدفع عند الاستلام COD والدفع اليدوي؟ دي أهم نقطة لمصر والخليج"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview و .../pricing-plans/FAQ"
+
+[[gap]]
+question = "هل كل متجر محتاج اشتراك لوحده، وكام تكلفة تشغيل 5 متاجر؟"
+tried = "صفحة الأسعار مفيهاش كلام عن كذا متجر. نتايج بحث من community بس ومش مصدر. ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/FAQ"
+
+[[gap]]
+question = "سعر المتجر الإضافي في Plus بعد الـ 9 المجانية"
+tried = "صفحة خطة Plus في Help Center وصفحة shopify.com/plus/pricing اتقروا، والسعر مش مكتوب في أي واحدة"
+
+[[gap]]
+question = "سعر خطة Starter وعمولتها، وهل لسه متاحة للجديد؟"
+tried = "shopify.com/pricing وshopify.com/starter اتقروا ومفيهمش أي ذكر لسعر Starter. ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-starter-plan"
+
+[[gap]]
+question = "أسعار الخطط باليورو في الاتحاد الأوروبي"
+tried = "shopify.com/de/pricing رجعت أسعار بالدولار زي أمريكا (39/105/399) والإجابة ما كانتش نص حرفي، فما اتسجلتش. السعر الفعلي باليورو لتاجر ألماني مش مؤكد"
+
+[[gap]]
+question = "هل Shopify Payments في الإمارات متاح لـ Basic وGrow؟"
+tried = "الـ changelog (26 أغسطس 2026) بيقول Advanced وكان Plus بس. صفحة shopify.com/ae/pricing عارضة عمولات لـ Basic وGrow. صفحات الـ Help Center للإمارات ما ذكرتش خطة. مفيش نص صريح"
+
+[[gap]]
+question = "سياسة الاستخدام المقبول AUP وقواعد الدروب شيبنج عند Shopify وشروط Shopify Payments (الحجز والأنشطة الممنوعة)"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.shopify.com/legal/aup و https://help.shopify.com/en/manual/compliance/legal/dropshipping و https://www.shopify.com/legal/terms-shopify-payments و https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/eligibility"
+
+[[gap]]
+question = "حدود GraphQL Admin API (نقاط في الثانية لكل خطة) وحد الـ variants اليومي"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.dev/docs/api/usage/limits"
+
+[[gap]]
+question = "دورة إصدارات الـ API ومدة دعم كل نسخة"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.dev/docs/api/usage/versioning"
+
+[[gap]]
+question = "إعادة محاولات الـ webhooks والـ timeout وإلغاء الاشتراك"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.dev/docs/apps/build/webhooks/troubleshoot"
+
+[[gap]]
+question = "Dev MCP وStorefront MCP: الأدوات والحدود، وهل الـ agent يقدر يعدل المتجر بيهم"
+tried = "اتقرت صفحة Agentic commerce وCheckout MCP بس. صفحة Dev MCP ما اتقرتش، وميزانية WebFetch خلصت"
+
+[[gap]]
+question = "رسوم وإمكانيات Shopify Magic وSidekick"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/shopify-admin/productivity-tools/shopify-magic"
+
+[[gap]]
+question = "سعر الدومين من Shopify"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.shopify.com/blog/shopify-domain-cost"
+
+[[gap]]
+question = "سعر Pause and Build"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://help.shopify.com/en/manual/your-account/manage-orgs-and-stores/manage-pricing-plan/pause-store"
+
+[[gap]]
+question = "سعر SMS وWhatsApp في Shopify Messaging"
+tried = "shopify.com/email-marketing بتقول الـ SMS بيتحاسب لوحده ومن غير سعر، وWhatsApp مش مذكور فيها"
+
+[[gap]]
+question = "الحد الأدنى للمبيعات ورسوم Shopify Collective"
+tried = "صفحتين الشروط للتاجر والمورد اتقروا ومفيهمش حد مبيعات ولا رسوم"
+
+[[gap]]
+question = "الـ development stores: مجانية وحدودها"
+tried = "صفحة how-to-earn ما ذكرتهاش، وما اتقرتش صفحة تانية قبل ما الميزانية تخلص"
+
+[[gap]]
+question = "رقم GMV بالدولار لـ Q2 وQ3 2026"
+tried = "بيان Q2 على sec.gov اتقري والأداة ذكرت 115,567 مليون دولار بس من غير نص حرفي، فما اتسجلش كـ fact. بيان Q3: ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm"
+
+[[gap]]
+question = "مبيعات Black Friday Cyber Monday 2026 ومتوسط السلة وعدد المتاجر"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://shopify.com/news/bfcm-data-2026 (عناوين البحث بتقول 18.1 مليار دولار، والعنوان مش مصدر)"
+
+[[gap]]
+question = "متوسط معدل التحويل المنشور من Shopify"
+tried = "ميزانية WebFetch المشتركة خلصت (400 طلب في الساعة) والـ proxy رفض الطلب بـ 403 قبل ما الصفحة تتقري. الصفحة دي لسه ما اتقرتش: https://www.shopify.com/blog/ecommerce-conversion-rate"

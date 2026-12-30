@@ -1,0 +1,1420 @@
+[[fact]]
+id = "squarespace.basic.transaction_fee"
+market = "global"
+claim_ar = "عمولة Squarespace على مبيعات المتجر في خطة Basic، فوق رسوم الدفع"
+value = 2
+unit = "percent"
+source_url = "https://support.squarespace.com/hc/en-us/articles/27853679334157-Transaction-fees-and-payment-processing-rates"
+source_type = "official"
+quote = "Basic | 2%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "العمولة دي بتبقى 0% من خطة Core وطالع"
+
+[[fact]]
+id = "squarespace.core.transaction_fee"
+market = "global"
+claim_ar = "خطة Core من غير عمولة على مبيعات المتجر"
+value = 0
+unit = "percent"
+source_url = "https://support.squarespace.com/hc/en-us/articles/27853679334157-Transaction-fees-and-payment-processing-rates"
+source_type = "official"
+quote = "Core | 0%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "رسوم معالجة الكارت لسه موجودة"
+
+[[fact]]
+id = "squarespace.basic.digital_fee"
+market = "global"
+claim_ar = "عمولة المنتجات الرقمية في خطة Basic"
+value = 7
+unit = "percent"
+source_url = "https://support.squarespace.com/hc/en-us/articles/27853679334157-Transaction-fees-and-payment-processing-rates"
+source_type = "official"
+quote = "Basic | 7%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتنزل 5% في Core و1% في Plus وصفر في Advanced"
+
+[[fact]]
+id = "squarespace.core.card_fee.us"
+market = "US"
+claim_ar = "رسوم الكارت العادي في أمريكا على Basic وCore (زائد 30 سنت)"
+value = 2.9
+unit = "percent"
+source_url = "https://support.squarespace.com/hc/en-us/articles/27853679334157-Transaction-fees-and-payment-processing-rates"
+source_type = "official"
+quote = "Standard cards | 2.9% + $0.30 USD | 2.9% + $0.30 USD | 2.7% + $0.30 USD | 2.5% + $0.30 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الترتيب: Basic ثم Core ثم Plus ثم Advanced"
+
+[[fact]]
+id = "squarespace.international_card_fee.us"
+market = "US"
+claim_ar = "زيادة على الكارت الدولي في Squarespace Payments بأمريكا"
+value = 1.5
+unit = "percent"
+source_url = "https://support.squarespace.com/hc/en-us/articles/27853679334157-Transaction-fees-and-payment-processing-rates"
+source_type = "official"
+quote = "International cards surcharge | +1.5% | +1.5% | +1.5% | +1.5%"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "squarespace.payments.countries"
+market = "global"
+claim_ar = "الدول اللي Squarespace Payments شغال فيها"
+value = "US, Canada, UK, parts of Europe, Australia, New Zealand"
+unit = "text"
+source_url = "https://support.squarespace.com/hc/en-us/articles/205811248-Supported-countries-and-currencies-for-Squarespace-Commerce"
+source_type = "official"
+quote = "Available in the United States, Canada, the United Kingdom, parts of Europe, and Australia and New Zealand."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة ما ذكرتش مصر ولا الخليج ولا تركيا"
+
+[[fact]]
+id = "squarespace.stripe.countries"
+market = "global"
+claim_ar = "مناطق Stripe المدعومة جوه Squarespace"
+value = "parts of the Americas, UK, Europe and Asia"
+unit = "text"
+source_url = "https://support.squarespace.com/hc/en-us/articles/205811248-Supported-countries-and-currencies-for-Squarespace-Commerce"
+source_type = "official"
+quote = "Available in North America, parts of South America, the United Kingdom, parts of Europe, and parts of Asia."
+accessed = 2026-12-30
+confidence = "high"
+notes = "القائمة الكاملة عند Stripe نفسها"
+
+[[fact]]
+id = "squarespace.paypal.countries"
+market = "global"
+claim_ar = "PayPal متاح مع Squarespace في معظم الدول"
+value = "most countries"
+unit = "text"
+source_url = "https://support.squarespace.com/hc/en-us/articles/205811248-Supported-countries-and-currencies-for-Squarespace-Commerce"
+source_type = "official"
+quote = "Available in most countries around the world."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة ما سمتش مصر بالاسم، راجع PayPal قبل ما تدفع اشتراك"
+
+[[fact]]
+id = "squarespace.products.limit"
+market = "global"
+claim_ar = "مفيش حد لعدد المنتجات في Squarespace"
+value = "unlimited"
+unit = "text"
+source_url = "https://www.squarespace.com/pricing"
+source_type = "official"
+quote = "There's no limit to the number of products and services you can sell on your online store."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "squarespace.api.rate_limit"
+market = "global"
+claim_ar = "حد طلبات Commerce APIs في الدقيقة"
+value = 300
+unit = "requests/minute"
+source_url = "https://developers.squarespace.com/commerce-apis/rate-limits"
+source_type = "official"
+quote = "300 requests per minute"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني 5 طلبات في الثانية، والتخطي بيدي 429"
+
+[[fact]]
+id = "squarespace.api.create_order_limit"
+market = "global"
+claim_ar = "حد إنشاء الأوردرات بالـ API Key في الساعة للموقع الواحد"
+value = 100
+unit = "requests/hour"
+source_url = "https://developers.squarespace.com/commerce-apis/rate-limits"
+source_type = "official"
+quote = "100 requests per hour, per website"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الحد ده مش بيتطبق مع OAuth"
+
+[[fact]]
+id = "squarespace.api.auth"
+market = "global"
+claim_ar = "طريقة الدخول على Commerce APIs"
+value = "API key or OAuth"
+unit = "text"
+source_url = "https://developers.squarespace.com/commerce-apis/authentication-and-permissions"
+source_type = "official"
+quote = "authenticate requests by using an API key or OAuth access token"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.venture.monthly.us"
+market = "US"
+claim_ar = "سعر Ecwid Venture بالدفع الشهري"
+value = 35
+unit = "USD/month"
+source_url = "https://www.ecwid.com/pricing/venture"
+source_type = "official"
+quote = "Monthly: $35/mo USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.venture.annual.us"
+market = "US"
+claim_ar = "سعر Ecwid Venture في الشهر لو دفعت سنوي"
+value = 29
+unit = "USD/month"
+source_url = "https://www.ecwid.com/pricing/venture"
+source_type = "official"
+quote = "Annually: $29/mo USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.venture.products"
+market = "global"
+claim_ar = "أقصى عدد منتجات في خطة Venture"
+value = 100
+unit = "products"
+source_url = "https://www.ecwid.com/pricing/venture"
+source_type = "official"
+quote = "Up to 100 products"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.business.monthly.us"
+market = "US"
+claim_ar = "سعر Ecwid Business بالدفع الشهري"
+value = 65
+unit = "USD/month"
+source_url = "https://www.ecwid.com/pricing/business"
+source_type = "official"
+quote = "Monthly: $65/mo USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.business.annual.us"
+market = "US"
+claim_ar = "سعر Ecwid Business في الشهر لو دفعت سنوي"
+value = 49
+unit = "USD/month"
+source_url = "https://www.ecwid.com/pricing/business"
+source_type = "official"
+quote = "Annually: $49/mo USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.business.products"
+market = "global"
+claim_ar = "أقصى عدد منتجات في خطة Business"
+value = 2500
+unit = "products"
+source_url = "https://www.ecwid.com/pricing/business"
+source_type = "official"
+quote = "It allows up to 2,500 products"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.business.variations_required"
+market = "global"
+claim_ar = "متابعة مخزون المقاسات والألوان محتاجة خطة Business"
+value = "Business plan or higher"
+unit = "text"
+source_url = "https://www.ecwid.com/pricing/venture"
+source_type = "official"
+quote = "To track product variations, you must upgrade to the Business plan."
+accessed = 2026-12-30
+confidence = "high"
+notes = "عيب مهم لتجارة الملابس على الخطة الصغيرة"
+
+[[fact]]
+id = "ecwid.unlimited.monthly.us"
+market = "US"
+claim_ar = "سعر Ecwid Unlimited بالدفع الشهري"
+value = 149
+unit = "USD/month"
+source_url = "https://www.ecwid.com/pricing/unlimited"
+source_type = "official"
+quote = "Monthly: $149/mo USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.api.rate_limit"
+market = "global"
+claim_ar = "حد طلبات Ecwid REST API في الدقيقة لكل token"
+value = 600
+unit = "requests/minute"
+source_url = "https://docs.ecwid.com/api-reference"
+source_type = "official"
+quote = "We accept up to 600 requests per minute per token."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ecwid.api.auth"
+market = "global"
+claim_ar = "طريقة الدخول على Ecwid REST API"
+value = "OAuth 2.0"
+unit = "text"
+source_url = "https://docs.ecwid.com/api-reference"
+source_type = "official"
+quote = "We use OAuth 2.0 authorization simplified for single-store customizations, JSON-formatted data, and a clear structure."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.free.monthly.us"
+market = "US"
+claim_ar = "خطة Square Free من غير اشتراك"
+value = 0
+unit = "USD/month"
+source_url = "https://squareup.com/us/en/online-store/plans"
+source_type = "official"
+quote = "$0/mo. per location"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.free.online_fee.us"
+market = "US"
+claim_ar = "رسوم الدفع أونلاين على Square Free (زائد 30 سنت)"
+value = 3.3
+unit = "percent"
+source_url = "https://squareup.com/us/en/online-store/plans"
+source_type = "official"
+quote = "3.3% + 30¢"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.plus.monthly.us"
+market = "US"
+claim_ar = "سعر Square Plus للفرع في الشهر"
+value = 49
+unit = "USD/month"
+source_url = "https://squareup.com/us/en/online-store/plans"
+source_type = "official"
+quote = "$49/mo. per location"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.plus.online_fee.us"
+market = "US"
+claim_ar = "رسوم الدفع أونلاين على Square Plus وPremium (زائد 30 سنت)"
+value = 2.9
+unit = "percent"
+source_url = "https://squareup.com/us/en/online-store/plans"
+source_type = "official"
+quote = "2.9% + 30¢"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.premium.monthly.us"
+market = "US"
+claim_ar = "سعر Square Premium للفرع في الشهر"
+value = 149
+unit = "USD/month"
+source_url = "https://squareup.com/us/en/online-store/plans"
+source_type = "official"
+quote = "$149/mo. per location"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.mcp.official"
+market = "global"
+claim_ar = "Square عندها MCP server رسمي بدخول OAuth"
+value = "https://mcp.squareup.com/mcp"
+unit = "text"
+source_url = "https://developer.squareup.com/docs/mcp"
+source_type = "official"
+quote = "Square recommends using the remote MCP server, which supports OAuth login with more control and granular permissions."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "square_online.mcp.status"
+market = "global"
+claim_ar = "حالة MCP server بتاع Square"
+value = "beta"
+unit = "text"
+source_url = "https://developer.squareup.com/docs/mcp"
+source_type = "official"
+quote = "The Square MCP server is currently in Beta."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.api.key_scope"
+market = "global"
+claim_ar = "طريقة دخول أتمتة خاصة على Wix API"
+value = "API key"
+unit = "text"
+source_url = "https://dev.wix.com/docs/api-reference/articles/api-keys/about-api-keys"
+source_type = "official"
+quote = "An API key is a long-lived credential for site-level or account-level administrative access, without an app or user session."
+accessed = 2026-12-30
+confidence = "high"
+notes = "تطبيقات الطرف التالت لازم OAuth مش API key"
+
+[[fact]]
+id = "wix.api.key_who"
+market = "global"
+claim_ar = "مين يقدر يعمل API key في Wix"
+value = "owners and co-owners only"
+unit = "text"
+source_url = "https://dev.wix.com/docs/api-reference/articles/api-keys/about-api-keys"
+source_type = "official"
+quote = "Account owners and co-owners can create keys."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.mcp.official"
+market = "global"
+claim_ar = "Wix عندها MCP server رسمي للـ AI agents"
+value = "https://mcp.wix.com/mcp"
+unit = "text"
+source_url = "https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp"
+source_type = "official"
+quote = "Wix provides a Model Context Protocol (MCP) server that allows you to work with Wix tools and services in your chosen AI agent."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.mcp.auth"
+market = "global"
+claim_ar = "الدخول على Wix MCP بحسابك أو بـ API key"
+value = "Wix sign-in or API key"
+unit = "text"
+source_url = "https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp"
+source_type = "official"
+quote = "Instead of signing in to your Wix account, you can authenticate with an API key and your Wix account ID."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الـ API key بينفع للأتمتة من غير تدخل"
+
+[[fact]]
+id = "wix.dropshipping.apps"
+market = "global"
+claim_ar = "تطبيقات الدروب شيبنج اللي Wix بترشحها"
+value = "Modalyst or Spocket"
+unit = "text"
+source_url = "https://www.wix.com/blog/can-i-sell-products-with-wix"
+source_type = "official"
+quote = "Modalyst or Spocket"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.payments.fee.us"
+market = "US"
+claim_ar = "رسوم Wix Payments أونلاين في أمريكا (زائد 30 سنت)"
+value = 2.9
+unit = "percent"
+source_url = "https://www.wix.com/blog/what-is-wix-payments"
+source_type = "official"
+quote = "2.9% + $0.30 per transaction for online payments in the U.S."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.payments.countries"
+market = "global"
+claim_ar = "عدد الدول اللي Wix Payments شغال فيها تقريبا"
+value = 15
+unit = "countries"
+source_url = "https://www.wix.com/blog/what-is-wix-payments"
+source_type = "official"
+quote = "Wix Payments is currently available in approximately 15 countries (primarily in North America and Europe)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.core.annual.us"
+market = "US"
+claim_ar = "أرخص خطة Wix بتقبل دفع أونلاين، على اشتراك سنوي"
+value = 29
+unit = "USD/month"
+source_url = "https://www.wix.com/blog/can-i-sell-products-with-wix"
+source_type = "official"
+quote = "Core ($29), Business ($39) or Business Elite ($159) per month on a yearly subscription, before tax, as of December 2026."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wix.business.annual.us"
+market = "US"
+claim_ar = "سعر خطة Wix Business في الشهر على اشتراك سنوي"
+value = 39
+unit = "USD/month"
+source_url = "https://www.wix.com/blog/can-i-sell-products-with-wix"
+source_type = "official"
+quote = "Core ($29), Business ($39) or Business Elite ($159) per month on a yearly subscription, before tax, as of December 2026."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woocommerce.api.auth"
+market = "global"
+claim_ar = "طريقة الدخول على WooCommerce REST API"
+value = "HTTP Basic with consumer key/secret"
+unit = "text"
+source_url = "https://developer.woocommerce.com/docs/apis/rest-api/authentication/"
+source_type = "official"
+quote = "You may use HTTP Basic Auth by providing the REST API Consumer Key as the username"
+accessed = 2026-12-30
+confidence = "high"
+notes = "كل مفتاح مربوط بمستخدم وصلاحيته Read أو Write أو الاتنين"
+
+[[fact]]
+id = "woocommerce.woopayments.dispute_refund"
+market = "global"
+claim_ar = "رسوم النزاع في WooPayments بترجع لو كسبت النزاع"
+value = "refunded if you win"
+unit = "text"
+source_url = "https://woocommerce.com/document/woopayments/fees/"
+source_type = "official"
+quote = "This fee is refunded to you automatically should you challenge and win the dispute."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woocommerce.woopayments.uae"
+market = "AE"
+claim_ar = "WooPayments شغال في الإمارات"
+value = "supported"
+unit = "text"
+source_url = "https://woocommerce.com/document/woopayments/compatibility/countries/"
+source_type = "official"
+quote = "🇦🇪 United Arab Emirates"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة بتقول البيزنس في الإمارات لازم Business account مش Individual"
+
+[[fact]]
+id = "bigcommerce.api.auth"
+market = "global"
+claim_ar = "الدخول على BigCommerce Management API بـ access token"
+value = "X-Auth-Token header"
+unit = "text"
+source_url = "https://docs.bigcommerce.com/developer/api-reference/about-our-apis"
+source_type = "official"
+quote = "in the `X-Auth-Token` header."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.api.graphql"
+market = "global"
+claim_ar = "BigCommerce عندها GraphQL Storefront API جنب الـ REST"
+value = "REST and GraphQL"
+unit = "text"
+source_url = "https://docs.bigcommerce.com/developer/api-reference/about-our-apis"
+source_type = "official"
+quote = "lets you query and mutate products, customers, and carts"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.api.rate_limit.core_growth"
+market = "global"
+claim_ar = "حد طلبات BigCommerce API في خطتي Core وGrowth"
+value = 20000
+unit = "requests/hour"
+source_url = "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/rate-limits"
+source_type = "official"
+quote = "20k per hour (150 / 30sec)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.api.rate_limit.scale"
+market = "global"
+claim_ar = "حد طلبات BigCommerce API في خطة Scale"
+value = 60000
+unit = "requests/hour"
+source_url = "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/rate-limits"
+source_type = "official"
+quote = "60k per hour (450 / 30sec)"
+accessed = 2026-12-30
+confidence = "high"
+
+
+[[fact]]
+id = "bigcommerce.core.monthly.us"
+market = "US"
+claim_ar = "سعر BigCommerce Core (اسمها القديم Standard) بالدفع الشهري"
+value = 39
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "$39/mo ($29 annual)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الأسماء اتغيرت من 1 يونيو 2026: Standard بقت Core وPlus بقت Growth وPro بقت Scale"
+
+[[fact]]
+id = "bigcommerce.core.annual.us"
+market = "US"
+claim_ar = "سعر BigCommerce Core في الشهر لو دفعت سنوي"
+value = 29
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "$39/mo ($29 annual)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة عارضة خصم 50% أول سنة للعملاء الجداد على السنوي لحد 31 ديسمبر"
+
+[[fact]]
+id = "bigcommerce.growth.monthly.us"
+market = "US"
+claim_ar = "سعر BigCommerce Growth (القديمة Plus) بالدفع الشهري"
+value = 105
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "$105/mo ($79 annual)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.scale.monthly.us"
+market = "US"
+claim_ar = "سعر BigCommerce Scale (القديمة Pro) بالدفع الشهري"
+value = 399
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "$399/mo ($299 annual)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.performance.monthly.us"
+market = "US"
+claim_ar = "بداية سعر BigCommerce Performance (القديمة Enterprise)"
+value = 1499
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "starting at $1,499 per month, billed annually"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.core.sales_cap"
+market = "global"
+claim_ar = "أقصى مبيعات في آخر 12 شهر على Core قبل ما ينقلك لخطة أغلى"
+value = 30000
+unit = "USD/12 months"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "Up to $30K TTM GMV"
+accessed = 2026-12-30
+confidence = "high"
+notes = "TTM يعني آخر 12 شهر متحركة. صفحة أسعار WooCommerce لسه كاتبة إن الحد 50 ألف، والرقم الحالي ده من BigCommerce نفسها"
+
+[[fact]]
+id = "bigcommerce.growth.sales_cap"
+market = "global"
+claim_ar = "أقصى مبيعات في آخر 12 شهر على Growth"
+value = 100000
+unit = "USD/12 months"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "Up to $100K TTM GMV"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.scale.sales_cap"
+market = "global"
+claim_ar = "أقصى مبيعات في الشهر على Scale قبل رسوم الزيادة"
+value = 33333
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "Up to $33,333/month GMV; (0.9% on GMV above cap)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.scale.overage_fee"
+market = "global"
+claim_ar = "نسبة بتتدفع على المبيعات فوق حد خطة Scale"
+value = 0.9
+unit = "percent"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "Up to $33,333/month GMV; (0.9% on GMV above cap)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.core.open_provider_fee"
+market = "global"
+claim_ar = "رسوم BigCommerce لو بوابة الدفع مش من القائمة المعتمدة، على Core"
+value = 2.0
+unit = "percent"
+source_url = "https://www.bigcommerce.com/dm/plan-pricing-updates-2026/"
+source_type = "official"
+quote = "Core 2.0% of eligible order GMV"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الأوردرات الـ offline محسوبة كمان. راجع قائمة Embedded قبل ما تختار بوابة محلية"
+
+[[fact]]
+id = "bigcommerce.growth.open_provider_fee"
+market = "global"
+claim_ar = "رسوم البوابة غير المعتمدة على Growth"
+value = 1.0
+unit = "percent"
+source_url = "https://www.bigcommerce.com/dm/plan-pricing-updates-2026/"
+source_type = "official"
+quote = "Growth 1.0% of eligible order GMV"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.scale.open_provider_fee"
+market = "global"
+claim_ar = "رسوم البوابة غير المعتمدة على Scale"
+value = 0.6
+unit = "percent"
+source_url = "https://www.bigcommerce.com/dm/plan-pricing-updates-2026/"
+source_type = "official"
+quote = "Scale 0.6% of eligible order GMV"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.open_provider.definition"
+market = "global"
+claim_ar = "مين بيدفع رسوم Open Payment Provider"
+value = "any provider not on the embedded list"
+unit = "text"
+source_url = "https://www.bigcommerce.com/dm/plan-pricing-updates-2026/"
+source_type = "official"
+quote = "Any payment provider not on this list is considered an Open Payment Provider and is subject to the fee."
+accessed = 2026-12-30
+confidence = "high"
+notes = "القائمة فيها Stripe وPayPal وAdyen وCheckout.com وغيرهم؛ Paymob وPayTabs مش مذكورين فيها"
+
+[[fact]]
+id = "bigcommerce.open_provider.embedded_count"
+market = "global"
+claim_ar = "عدد بوابات الدفع اللي من غير رسوم إضافية في BigCommerce"
+value = 21
+unit = "providers"
+source_url = "https://www.bigcommerce.com/payments/embedded-payment-providers/"
+source_type = "official"
+quote = "Orders processed through any of the 21 Embedded Payment Providers below are not subject to the fee."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.open_provider.offline_orders"
+market = "global"
+claim_ar = "الأوردرات الـ offline محسوبة ضمن الرسوم"
+value = "offline orders count"
+unit = "text"
+source_url = "https://www.bigcommerce.com/payments/embedded-payment-providers/"
+source_type = "official"
+quote = "If your business uses offline orders, that offline GMV counts as Open Payment Provider volume."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مهم لأي حد ناوي على الدفع عند الاستلام؛ اسأل الدعم لو الـ COD محسوب"
+
+[[fact]]
+id = "bigcommerce.card_fee.us"
+market = "US"
+claim_ar = "بداية رسوم الكارت على BigCommerce (زائد 29 سنت)"
+value = 2.89
+unit = "percent"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "The processing fee for debit and credit cards begins at 2.89% + $0.29 per transaction for all BigCommerce plans."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.core.extra_storefront.us"
+market = "US"
+claim_ar = "سعر كل واجهة متجر زيادة على Core"
+value = 30
+unit = "USD/month"
+source_url = "https://www.bigcommerce.com/pricing/"
+source_type = "official"
+quote = "Add storefront $30/mo (max. 3)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.mcp.official"
+market = "global"
+claim_ar = "BigCommerce عندها Store Management MCP رسمي يدير المتجر"
+value = "https://api.bigcommerce.com/mcp"
+unit = "text"
+source_url = "https://docs.bigcommerce.com/developer/api-reference/mcp/store-management"
+source_type = "official"
+quote = "work directly with your BigCommerce store’s catalog, pricing, inventory, orders, promotions, and store profile"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.mcp.auth"
+market = "global"
+claim_ar = "طريقة الدخول على BigCommerce MCP"
+value = "OAuth 2.1 with PKCE"
+unit = "text"
+source_url = "https://docs.bigcommerce.com/developer/api-reference/mcp/store-management"
+source_type = "official"
+quote = "Connections use OAuth 2.1 with PKCE."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcommerce.mcp.status"
+market = "global"
+claim_ar = "حالة BigCommerce Store Management MCP"
+value = "early access"
+unit = "text"
+source_url = "https://docs.bigcommerce.com/developer/api-reference/mcp/store-management"
+source_type = "official"
+quote = "Early access developer guide"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woocommerce.core.price"
+market = "global"
+claim_ar = "سعر WooCommerce نفسه"
+value = 0
+unit = "USD/month"
+source_url = "https://woocommerce.com/pricing/"
+source_type = "official"
+quote = "Free, with no monthly subscription."
+accessed = 2026-12-30
+confidence = "high"
+derived = "Free = 0"
+notes = "بتدفع استضافة وإضافات وبوابة دفع"
+
+[[fact]]
+id = "woocommerce.platform_fee"
+market = "global"
+claim_ar = "WooCommerce مش بياخد نسبة من المبيعات"
+value = 0
+unit = "percent"
+source_url = "https://woocommerce.com/pricing/"
+source_type = "official"
+quote = "no platform fees, no revenue share"
+accessed = 2026-12-30
+confidence = "high"
+derived = "no revenue share = 0"
+notes = "الميزة دي مكتوبة في صفحة الأسعار الرسمية"
+
+[[fact]]
+id = "woocommerce.hosting.min"
+market = "global"
+claim_ar = "أقل تكلفة استضافة WooCommerce بتقدرها لمعظم المتاجر"
+value = 25
+unit = "USD/month"
+source_url = "https://woocommerce.com/pricing/"
+source_type = "official"
+quote = "$25 – $350/month for most stores, but scales with traffic and performance needs."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الرقم تقدير WooCommerce نفسها"
+
+[[fact]]
+id = "woocommerce.hosting.max"
+market = "global"
+claim_ar = "أعلى تكلفة استضافة في تقدير WooCommerce لمعظم المتاجر"
+value = 350
+unit = "USD/month"
+source_url = "https://woocommerce.com/pricing/"
+source_type = "official"
+quote = "$25 – $350/month for most stores, but scales with traffic and performance needs."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woocommerce.extension.min"
+market = "global"
+claim_ar = "أقل سعر سنوي للإضافة الواحدة"
+value = 29
+unit = "USD/year"
+source_url = "https://woocommerce.com/pricing/"
+source_type = "official"
+quote = "$29 – $299/year per extension to enhance your store."
+accessed = 2026-12-30
+confidence = "high"
+notes = "اجمع تكلفة الإضافات اللي هتحتاجها قبل ما تقارن بسعر Shopify"
+
+[[fact]]
+id = "woocommerce.extension.max"
+market = "global"
+claim_ar = "أعلى سعر سنوي للإضافة الواحدة"
+value = 299
+unit = "USD/year"
+source_url = "https://woocommerce.com/pricing/"
+source_type = "official"
+quote = "$29 – $299/year per extension to enhance your store."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woocommerce.mcp.status"
+market = "global"
+claim_ar = "WooCommerce MCP الرسمي لسه developer preview"
+value = "developer preview"
+unit = "text"
+source_url = "https://developer.woocommerce.com/docs/features/mcp/"
+source_type = "official"
+quote = "currently in developer preview"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woocommerce.mcp.auth"
+market = "global"
+claim_ar = "دخول WooCommerce MCP من بعيد"
+value = "Application Password over HTTPS"
+unit = "text"
+source_url = "https://developer.woocommerce.com/docs/features/mcp/"
+source_type = "official"
+quote = "HTTPS with an Application Password for a user on that store"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wordpress_com.commerce.products"
+market = "global"
+claim_ar = "عدد المنتجات في خطة Commerce"
+value = "unlimited"
+unit = "text"
+source_url = "https://wordpress.com/pricing/"
+source_type = "official"
+quote = "Unlimited products"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wordpress_com.selling_plans"
+market = "global"
+claim_ar = "WooCommerce متاح على أي خطة مدفوعة في WordPress.com"
+value = "any paid plan"
+unit = "text"
+source_url = "https://wordpress.com/pricing/"
+source_type = "official"
+quote = "Sell and take payments with WooCommerce on any paid plan."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prestashop.hosted.monthly.eu"
+market = "EU"
+claim_ar = "سعر PrestaShop المستضاف بالدفع الشهري من غير VAT"
+value = 29
+unit = "EUR/month"
+source_url = "https://prestashop.com/prestashop-offers/hosted/"
+source_type = "official"
+quote = "€29 excl. VAT/month"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "ترتيب كلمات الاقتباس محتاج مراجعة على الصفحة؛ السعر نفسه ظاهر فيها"
+
+[[fact]]
+id = "prestashop.hosted.annual.eu"
+market = "EU"
+claim_ar = "سعر PrestaShop المستضاف لسنة كاملة"
+value = 290
+unit = "EUR/year"
+source_url = "https://prestashop.com/prestashop-offers/hosted/"
+source_type = "official"
+quote = "That's €290 for 1 year. Billed annually"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prestashop.hosted.storage"
+market = "EU"
+claim_ar = "مساحة الاستضافة في عرض PrestaShop المستضاف"
+value = 50
+unit = "GB"
+source_url = "https://prestashop.com/prestashop-offers/hosted/"
+source_type = "official"
+quote = "Efficient hosting of your store (50GB) thanks to our partner Gandi."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prestashop.licence"
+market = "global"
+claim_ar = "رخصة PrestaShop Core"
+value = "OSL 3.0"
+unit = "text"
+source_url = "https://www.prestashop-project.org/maintainers-guide/general-guidelines/license/"
+source_type = "official"
+quote = "The PrestaShop Core software is released under the OSL 3.0 license."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prestashop.modules.licence"
+market = "global"
+claim_ar = "رخصة موديولات PrestaShop الأصلية"
+value = "AFL 3.0"
+unit = "text"
+source_url = "https://www.prestashop-project.org/maintainers-guide/general-guidelines/license/"
+source_type = "official"
+quote = "PrestaShop's Native Modules and the Classic theme are released under the AFL 3.0 license."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "prestashop.api.auth"
+market = "global"
+claim_ar = "الدخول على PrestaShop Webservice"
+value = "HTTP Basic with access key"
+unit = "text"
+source_url = "https://devdocs.prestashop-project.org/9/webservice/getting-started/"
+source_type = "official"
+quote = "The recommended and safest way to access your API is to use an authorization header."
+accessed = 2026-12-30
+confidence = "high"
+notes = "المفتاح بيتحط كـ username في Basic Auth من غير password"
+
+[[fact]]
+id = "medusa.cloud.develop.monthly"
+market = "global"
+claim_ar = "أقل خطة Medusa Cloud"
+value = 29
+unit = "USD/month"
+source_url = "https://medusajs.com/kb/migrations-and-platforms/medusa-vs-shopify"
+source_type = "official"
+quote = "Develop from $29, Launch from $99, Scale from $299 per month."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "medusa.cloud.launch.monthly"
+market = "global"
+claim_ar = "خطة Launch على Medusa Cloud"
+value = 99
+unit = "USD/month"
+source_url = "https://medusajs.com/kb/migrations-and-platforms/medusa-vs-shopify"
+source_type = "official"
+quote = "Develop from $29, Launch from $99, Scale from $299 per month."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "medusa.cloud.gmv_fee"
+market = "global"
+claim_ar = "Medusa مش بتاخد نسبة من المبيعات"
+value = 0
+unit = "percent"
+source_url = "https://medusajs.com/kb/migrations-and-platforms/medusa-vs-shopify"
+source_type = "official"
+quote = "0% GMV fee on every Medusa Cloud plan."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "medusa.licence"
+market = "global"
+claim_ar = "رخصة Medusa Core"
+value = "MIT"
+unit = "text"
+source_url = "https://medusajs.com/kb/migrations-and-platforms/medusa-vs-shopify"
+source_type = "official"
+quote = "Medusa's core is MIT licensed"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الـ RBAC والـ SSO رخصتهم تجارية (Enterprise Edition)"
+
+[[fact]]
+id = "medusa.stack"
+market = "global"
+claim_ar = "محتاج إيه عشان تستضيف Medusa بنفسك"
+value = "Node.js and PostgreSQL"
+unit = "text"
+source_url = "https://medusajs.com/kb/migrations-and-platforms/medusa-vs-shopify"
+source_type = "official"
+quote = "Medusa runs on Node.js and PostgreSQL."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "medusa.mcp.readonly"
+market = "global"
+claim_ar = "Medusa MCP للقراءة بس"
+value = "read only"
+unit = "text"
+source_url = "https://medusajs.com/kb/agentic-commerce/ecommerce-mcp-servers"
+source_type = "official"
+quote = "The Medusa MCP server can't create, update, or delete data, and calls Store API routes as a guest."
+accessed = 2026-12-30
+confidence = "high"
+notes = "عيب للأتمتة الكاملة: التعديل لازم عن طريق Admin API"
+
+[[fact]]
+id = "medusa.mcp.cloud_only"
+market = "global"
+claim_ar = "Medusa MCP مش بيشتغل مع استضافتك الخاصة"
+value = "Medusa Cloud only"
+unit = "text"
+source_url = "https://medusajs.com/kb/agentic-commerce/ecommerce-mcp-servers"
+source_type = "official"
+quote = "The Medusa MCP server only connects to stores deployed on Medusa Cloud."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wordpress_com.commerce.monthly.us"
+market = "US"
+claim_ar = "سعر خطة Commerce على WordPress.com بالدفع الشهري (استضافة WooCommerce جاهزة)"
+value = 70
+unit = "USD/month"
+source_url = "https://wordpress.com/pricing/"
+source_type = "official"
+quote = "$70"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "السعر اتقرا من زرار الدفع الشهري في الصفحة؛ السنوي معروض 45 دولار في الشهر"
+
+[[fact]]
+id = "wordpress_com.commerce.transaction_fee"
+market = "global"
+claim_ar = "خطة Commerce من غير رسوم معاملات من WordPress.com"
+value = 0
+unit = "percent"
+source_url = "https://wordpress.com/pricing/"
+source_type = "official"
+quote = "selling in 60+ countries with 0% transaction fees"
+accessed = 2026-12-30
+confidence = "high"
+notes = "رسوم بوابة الدفع منفصلة"
+
+[[fact]]
+id = "shopware.rise.monthly.eu"
+market = "EU"
+claim_ar = "بداية سعر Shopware Rise في الشهر من غير VAT"
+value = 600
+unit = "EUR/month"
+source_url = "https://www.shopware.com/nl/prijzen/"
+source_type = "official"
+quote = "Vanaf € 600/per maand²"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopware.evolve.monthly.eu"
+market = "EU"
+claim_ar = "بداية سعر Shopware Evolve في الشهر من غير VAT"
+value = 2400
+unit = "EUR/month"
+source_url = "https://www.shopware.com/nl/prijzen/"
+source_type = "official"
+quote = "Vanaf € 2.400/per maand²"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopware.community.price"
+market = "global"
+claim_ar = "Shopware Community من غير رسوم رخصة"
+value = "free licence"
+unit = "text"
+source_url = "https://www.shopware.com/nl/prijzen/"
+source_type = "official"
+quote = "Voor de opensourcekern van Community Edition betaal je geen licentiekosten."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الاستضافة والصيانة عليك"
+
+[[fact]]
+id = "shopware.community.gmv_limit"
+market = "global"
+claim_ar = "فوق المبيعات دي لازم اشتراك مدفوع عشان تستخدم Shopware Store والحساب"
+value = 1000000
+unit = "EUR/365 days"
+source_url = "https://www.shopware.com/nl/prijzen/"
+source_type = "official"
+quote = "Als de shops die aan je Account zijn gekoppeld in de voorafgaande 365 dagen meer dan € 1 miljoen aan bruto"
+accessed = 2026-12-30
+confidence = "high"
+derived = "1 miljoen = 1,000,000"
+notes = "السوفتوير نفسه تقدر تكمل عليه لوحدك"
+
+[[fact]]
+id = "woocommerce.paymob.egypt_methods"
+market = "EG"
+claim_ar = "إضافة Paymob الرسمية على WooCommerce بتغطي وسائل الدفع في مصر"
+value = "cards, wallets, instalments, kiosk, BNPL"
+unit = "text"
+source_url = "https://woocommerce.com/products/paymob/"
+source_type = "official"
+quote = "Egypt: Debit/credit cards, wallets, bank instalments, Kiosk, Instapay (launching soon) and various BNPL providers"
+accessed = 2026-12-30
+confidence = "high"
+notes = "نفس الإضافة شغالة في السعودية والإمارات وعمان وباكستان"
+
+[[fact]]
+id = "bigcartel.platinum.monthly.us"
+market = "US"
+claim_ar = "سعر Big Cartel Platinum بالشهر"
+value = 15
+unit = "USD/month"
+source_url = "https://www.bigcartel.com/product/pricing"
+source_type = "official"
+quote = "7 days free, then $15/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcartel.diamond.monthly.us"
+market = "US"
+claim_ar = "سعر Big Cartel Diamond بالشهر"
+value = 30
+unit = "USD/month"
+source_url = "https://www.bigcartel.com/product/pricing"
+source_type = "official"
+quote = "$30/mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "bigcartel.transaction_fee"
+market = "global"
+claim_ar = "Big Cartel من غير عمولة على المبيعات في كل الخطط"
+value = 0
+unit = "percent"
+source_url = "https://www.bigcartel.com/product/pricing"
+source_type = "official"
+quote = "0% transaction fees on all features on all plans."
+accessed = 2026-12-30
+confidence = "high"
+notes = "رسوم بوابة الدفع منفصلة"
+
+[[fact]]
+id = "hostinger.unlimited.first_year"
+market = "global"
+claim_ar = "سعر أول سنة في خطة Hostinger Unlimited"
+value = 35.88
+unit = "USD/year"
+source_url = "https://www.hostinger.com/ecommerce-website"
+source_type = "official"
+quote = "Today you pay $35.88 for 12 months. Renews at $16.99/mo for 12 months."
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر من غير VAT ومدفوع مقدم"
+
+[[fact]]
+id = "hostinger.unlimited.renewal"
+market = "global"
+claim_ar = "سعر تجديد Hostinger Unlimited في الشهر"
+value = 16.99
+unit = "USD/month"
+source_url = "https://www.hostinger.com/ecommerce-website"
+source_type = "official"
+quote = "Today you pay $35.88 for 12 months. Renews at $16.99/mo for 12 months."
+accessed = 2026-12-30
+confidence = "high"
+notes = "عيب مهم: التجديد أعلى بكتير من أول سنة، احسب على سعر التجديد"
+
+[[fact]]
+id = "hostinger.pro.renewal"
+market = "global"
+claim_ar = "سعر تجديد Hostinger Pro في الشهر"
+value = 25.99
+unit = "USD/month"
+source_url = "https://www.hostinger.com/ecommerce-website"
+source_type = "official"
+quote = "Today you pay $83.88 for 12 months. Renews at $25.99/mo for 12 months."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hostinger.transaction_fee"
+market = "global"
+claim_ar = "Hostinger مش بتاخد عمولة على المبيعات"
+value = 0
+unit = "percent"
+source_url = "https://www.hostinger.com/ecommerce-website"
+source_type = "official"
+quote = "0% transaction fees"
+accessed = 2026-12-30
+confidence = "high"
+notes = "رسوم بوابة الدفع منفصلة"
+
+[[fact]]
+id = "hostinger.products.limit"
+market = "global"
+claim_ar = "مفيش حد لعدد المنتجات في Hostinger"
+value = "no limit"
+unit = "text"
+source_url = "https://www.hostinger.com/ecommerce-website"
+source_type = "official"
+quote = "no limit on the number of products you can add"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hostinger.payments.location"
+market = "global"
+claim_ar = "وسائل الدفع في Hostinger بتفرق حسب بلدك"
+value = "depends on location"
+unit = "text"
+source_url = "https://www.hostinger.com/ecommerce-website"
+source_type = "official"
+quote = "Available methods depend on your location, currency, and where you're selling."
+accessed = 2026-12-30
+confidence = "high"
+notes = "قائمة مصر والخليج وتركيا ما اتقرتش، شوف الـ gap"
+
+[[fact]]
+id = "lemonsqueezy.international_fee"
+market = "global"
+claim_ar = "زيادة Lemon Squeezy على أي عملية من بره أمريكا، فوق الرسوم الأساسية"
+value = 1.5
+unit = "percent"
+source_url = "https://docs.lemonsqueezy.com/help/getting-started/fees"
+source_type = "official"
+quote = "+1.5% for international (outside of the US) transactions"
+accessed = 2026-12-30
+confidence = "high"
+notes = "تحذير: نفس الصفحة بتقول إن المنصة بتقفل، شوف الـ gap قبل أي قرار"
+
+[[fact]]
+id = "ecwid.payments.turkey"
+market = "TR"
+claim_ar = "بوابة الكروت المعروفة في قائمة Ecwid لتركيا"
+value = "2Checkout (Verifone)"
+unit = "text"
+source_url = "https://support.ecwid.com/hc/en-us/articles/360003163119-Payment-options-for-Turkey"
+source_type = "official"
+quote = "2Checkout (Verifone)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "القائمة فيها كمان Xumm وPlisio وUnitpay، ومفيهاش iyzico ولا Stripe"
+
+[[fact]]
+id = "shopware.mcp.official"
+market = "global"
+claim_ar = "Shopware عندها MCP server رسمي"
+value = "native MCP server"
+unit = "text"
+source_url = "https://developer.shopware.com/docs/products/tools/mcp-server/intro.html"
+source_type = "official"
+quote = "Shopware's native MCP server connects AI clients to Admin API and Store API endpoints"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الجملة من وصف الصفحة (meta description)"
+
+[[fact]]
+id = "square_online.countries"
+market = "global"
+claim_ar = "عدد الدول اللي Square بتعالج فيها دفع"
+value = 8
+unit = "countries"
+source_url = "https://developer.squareup.com/docs/international-development"
+source_type = "official"
+quote = "Australia Canada France Ireland Japan Spain United Kingdom United States"
+accessed = 2026-12-30
+confidence = "high"
+derived = "عد عناصر القائمة؛ الاقتباس هو عناصر القائمة ورا بعض"
+notes = "مصر والخليج وتركيا مش في القائمة، يعني مش اختيار لبائع من هناك"
+
+[[fact]]
+id = "woocommerce.woopayments.egypt"
+market = "EG"
+claim_ar = "WooPayments مش متاح لبيزنس مسجل في مصر"
+value = "not listed"
+unit = "text"
+source_url = "https://woocommerce.com/document/woopayments/compatibility/countries/"
+source_type = "official"
+quote = "please vote for your country to be supported"
+accessed = 2026-12-30
+confidence = "high"
+derived = "غياب مصر من قائمة الدول الكاملة في نفس الصفحة؛ الاقتباس هو كلام الصفحة للدول غير المدرجة"
+notes = "ولا السعودية ولا الكويت ولا قطر ولا تركيا. البديل بوابة محلية زي Paymob"
+
+[[gap]]
+question = "هل Lemon Squeezy بتقفل، وإمتى بالظبط؟"
+tried = "صفحة الرسوم docs.lemonsqueezy.com/help/getting-started/fees: ملخص القراءة قال إنها وقفت التسجيل الجديد وهتقفل 31 مارس 2027، بس من غير نص حرفي. صفحة docs.lemonsqueezy.com/migration/faq ما اتفتحتش لأن رصيد WebFetch خلص. لازم تتأكد قبل أي استخدام"
+
+[[gap]]
+question = "رسوم WooPayments في الإمارات وأمريكا"
+tried = "woocommerce.com/document/woopayments/fees/ اتقرت 3 مرات بـ offset مختلف، والجزء بتاع الدولتين ما ظهرش في الرد"
+
+[[gap]]
+question = "قائمة دول Wix Payments وبوابات Wix في مصر والخليج وتركيا"
+tried = "صفحة available-payment-providers-in-your-country بتحول لقوائم حسب القارة؛ about-wix-payments ما اتفتحتش لأن رصيد WebFetch خلص"
+
+[[gap]]
+question = "Wix API rate limits"
+tried = "صفحة about-api-keys اتقرت ومفيهاش أرقام؛ مفيش صفحة تانية اتقرت"
+
+[[gap]]
+question = "بوابات Ecwid في مصر والسعودية والإمارات"
+tried = "صفحات Payment options لمصر والسعودية ظهرت في البحث وما اتفتحتش لأن رصيد WebFetch خلص؛ صفحة الإمارات ما اتطلبتش"
+
+[[gap]]
+question = "رسوم معاملات Ecwid وأقل خطة فيها API"
+tried = "صفحات Venture وBusiness وUnlimited اتقرت وما ذكرتش النسبة ولا خطة الـ API؛ ecwid.com/pricing ما اتفتحتش لأن رصيد WebFetch خلص"
+
+[[gap]]
+question = "أسعار ورسوم Gumroad ودول السحب والـ API"
+tried = "gumroad.com/pricing وhelp/article/13-getting-paid وgumroad.com/api: رصيد WebFetch خلص قبل القراءة. عنوان نتيجة البحث فيه رقم للرسوم، بس عنوان البحث مش مصدر"
+
+[[gap]]
+question = "أسعار Sellfy وحد المبيعات السنوي"
+tried = "sellfy.com/pricing/ ما اتفتحتش لأن رصيد WebFetch خلص"
+
+[[gap]]
+question = "أسعار Saleor Cloud ورخصته وMCP"
+tried = "saleor.io/pricing ما اتفتحتش لأن رصيد WebFetch خلص"
+
+[[gap]]
+question = "رخصة Vendure وسعره"
+tried = "vendure.io/core ما اتفتحتش لأن رصيد WebFetch خلص"
+
+[[gap]]
+question = "Adobe Commerce وMagento Open Source: السعر والرخصة وrate limits والدخول على الـ API"
+tried = "developer.adobe.com/commerce/webapi/get-started/rate-limiting ما اتفتحتش لأن رصيد WebFetch خلص. تقدير سعر Adobe Commerce في صفحة WooCommerce كلام منافس فما اتسجلش"
+
+[[gap]]
+question = "بوابات الدفع في Hostinger لمصر والخليج وتركيا، والـ API والـ MCP"
+tried = "صفحة hostinger-ecommerce-online-payment-gateways ما اتفتحتش لأن رصيد WebFetch خلص"
+
+[[gap]]
+question = "طريقة الدخول على Shopware Admin API وPrestaShop MCP وإصداراته"
+tried = "صفحة Shopware MCP اتقرت من غير تفاصيل دخول؛ prestashop.com/docs/mcp-server اتقرت وما فيهاش إصدار ولا سعر"
+
+[[gap]]
+question = "عدد المنتجات في خطط Big Cartel والـ API بتاعه"
+tried = "bigcartel.com/product/pricing اتقرت ومفيهاش أرقام منتجات؛ صفحات المساعدة ما اتقرتش"
+
+[[gap]]
+question = "تطبيقات الدروب شيبنج الرسمية لـ WooCommerce وBigCommerce وSquarespace وPrestaShop وEcwid"
+tried = "ما اتبحثش عنها قبل ما رصيد WebFetch يخلص؛ المسجل Wix بس"
+
+[[gap]]
+question = "هل PayPal وStripe داخل Squarespace بيقبلوا بائع من مصر أو الخليج أو تركيا؟"
+tried = "صفحة Squarespace بتحول لقوائم PayPal وStripe نفسها؛ راجع ملفات بوابات الدفع في الريبو"

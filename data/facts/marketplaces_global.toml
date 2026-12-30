@@ -1,0 +1,1142 @@
+# Global marketplaces: fees, policies, seller countries, payouts, APIs.
+[[fact]]
+id = "etsy.listing.fee"
+market = "global"
+claim_ar = "رسوم نشر المنتج الواحد على Etsy"
+value = 0.20
+unit = "USD/listing"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "You will be charged a listing fee of $0.20 USD for each item that you list for sale on Etsy.com or Etsy's mobile apps."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتدفع سواء المنتج اتباع أو لأ"
+
+[[fact]]
+id = "etsy.transaction.fee"
+market = "global"
+claim_ar = "عمولة Etsy على كل عملية بيع"
+value = 6.5
+unit = "percent"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "you will be charged a transaction fee of 6.5% of the price you display for each listing"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على إجمالي الأوردر بما فيه الشحن وتغليف الهدايا لو بتاخد عليهم فلوس"
+
+[[fact]]
+id = "etsy.offsite-ads.fee.standard"
+market = "global"
+claim_ar = "عمولة Offsite Ads على Etsy للمحلات الصغيرة، على البيعة اللي جت من إعلان بس"
+value = 15
+unit = "percent"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "The standard fee you will pay is 15% on Attributed Orders, unless the 12% fee applies as described below."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.offsite-ads.fee.reduced"
+market = "global"
+claim_ar = "عمولة Offsite Ads المخفّضة للمحلات الأكبر على Etsy"
+value = 12
+unit = "percent"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "The standard fee you will pay is 15% on Attributed Orders, unless the 12% fee applies as described below."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.offsite-ads.threshold"
+market = "global"
+claim_ar = "حد المبيعات السنوي اللي بيحدد نسبة Offsite Ads على Etsy"
+value = 10000
+unit = "USD/year"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "If your shop has made less than $10,000 USD in sales over the prior 365 days"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.currency-conversion.fee"
+market = "global"
+claim_ar = "رسوم تحويل العملة على Etsy لو عملة العرض غير عملة حساب الدفع"
+value = 2.5
+unit = "percent"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "you will be charged a 2.5% currency conversion fee on the sale amount to send funds to your payment account."
+accessed = 2026-12-30
+confidence = "high"
+notes = "سعّر بنفس عملة حساب الدفع عشان توفرها"
+
+[[fact]]
+id = "etsy.plus.monthly"
+market = "global"
+claim_ar = "اشتراك Etsy Plus، اختياري"
+value = 10
+unit = "USD/month"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "The fee for an Etsy Plus subscription is $10 USD per month."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.pattern.monthly"
+market = "global"
+claim_ar = "اشتراك Pattern، الموقع المستقل من Etsy"
+value = 15
+unit = "USD/month"
+source_url = "https://www.etsy.com/legal/fees/"
+source_type = "official"
+quote = "After the 30-day free trial, you’ll be charged a monthly subscription fee of $15.00 USD."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.policy.dropship"
+market = "global"
+claim_ar = "الدروب شيبنج وإعادة البيع ممنوعين على Etsy"
+value = "not allowed"
+unit = "text"
+source_url = "https://www.etsy.com/legal/sellers/"
+source_type = "official"
+quote = "Dropshipping and reselling are not allowed on Etsy"
+accessed = 2026-12-30
+confidence = "high"
+notes = "فيه استثناءات زي craft supplies. الـ print on demand بتصميمك مع production partner معلن عنه نموذج مختلف"
+page_date = "2026-10-05"
+
+[[fact]]
+id = "etsy.policy.creativity"
+market = "global"
+claim_ar = "شرط أي منتج يتعرض على Etsy"
+value = "made, designed, handpicked, or sourced by a seller"
+unit = "text"
+source_url = "https://www.etsy.com/legal/sellers/"
+source_type = "official"
+quote = "everything listed for sale on Etsy must be made, designed, handpicked, or sourced by a seller."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-05"
+
+[[fact]]
+id = "etsy.policy.production-partner"
+market = "global"
+claim_ar = "لو حد بينفذلك المنتج (زي شركة POD) لازم تعلن عنه في الـ listing"
+value = "disclosure required"
+unit = "text"
+source_url = "https://www.etsy.com/legal/sellers/"
+source_type = "official"
+quote = "If you work with a production partner, you must disclose that production partner in your relevant listings."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-05"
+
+[[fact]]
+id = "etsy.policy.photos"
+market = "global"
+claim_ar = "صور المنتج على Etsy لازم تكون صورك انت، مش صور المورد"
+value = "own photos only"
+unit = "text"
+source_url = "https://www.etsy.com/legal/sellers/"
+source_type = "official"
+quote = "not stock photos, artistic renderings, or photos used by other sellers or sites."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-05"
+
+[[fact]]
+id = "etsy.regulatory-fee.tr"
+market = "TR"
+claim_ar = "رسوم Regulatory Operating Fee للبائع في تركيا على Etsy"
+value = 1.67
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee"
+source_type = "official"
+quote = "1.67%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول: Türkiye"
+
+[[fact]]
+id = "etsy.regulatory-fee.uk"
+market = "GB"
+claim_ar = "رسوم Regulatory Operating Fee للبائع في بريطانيا على Etsy"
+value = 0.48
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee"
+source_type = "official"
+quote = "0.48%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول: United Kingdom. مصر والسعودية والإمارات مش في الجدول"
+
+[[fact]]
+id = "etsy.payments.country.eg"
+market = "EG"
+claim_ar = "البائع من مصر يقدر يفتح محل Etsy ويقبض عن طريق Payoneer"
+value = "eligible via Payoneer"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/360002120927-What-is-Etsy-Payments"
+source_type = "official"
+quote = "Sellers in Argentina, Brazil, Chile, Egypt, Georgia"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الجملة بتكمل بـ can sign up for Etsy Payments with a Payoneer Payment Account. الدول الـ15 في صفحة How to Open an Etsy Shop: Argentina, Brazil, Chile, Egypt, Georgia, India, Japan, Kazakhstan, Pakistan, Peru, Serbia, South Korea, Thailand, Ukraine, United Arab Emirates"
+
+[[fact]]
+id = "etsy.payments.country.ae"
+market = "AE"
+claim_ar = "البائع من الإمارات يقدر يستخدم Etsy Payments بحساب Payoneer"
+value = "eligible via Payoneer"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/360002120927-What-is-Etsy-Payments"
+source_type = "official"
+quote = "the United Arab Emirates can sign up for Etsy Payments with a Payoneer Payment Account."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.payments.country.tr"
+market = "TR"
+claim_ar = "تركيا مدعومة في Etsy Payments، بس من غير PayPal للمشتري"
+value = "eligible"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/360002120927-What-is-Etsy-Payments"
+source_type = "official"
+quote = "As PayPal does not operate in Türkiye, PayPal is not available to Etsy Payments sellers located in Türkiye."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.country.requirement"
+market = "global"
+claim_ar = "ماتقدرش تفتح محل Etsy غير من دولة فيها Etsy Payments"
+value = "Etsy Payments country only"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015672808-How-to-Open-an-Etsy-Shop"
+source_type = "official"
+quote = "You can only open an Etsy shop in a country where Etsy Payments is available."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.setup.fee"
+market = "global"
+claim_ar = "رسوم فتح محل جديد على Etsy، مرة واحدة ومابترجعش"
+value = "one-time, amount not published"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015672808-How-to-Open-an-Etsy-Shop"
+source_type = "official"
+quote = "a one-time, non-refundable shop set-up fee must be paid."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة مش كاتبة المبلغ"
+
+[[fact]]
+id = "etsy.identity"
+market = "global"
+claim_ar = "لازم توثيق هوية قبل فتح محل Etsy"
+value = "government ID and selfie before opening"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015672808-How-to-Open-an-Etsy-Shop"
+source_type = "official"
+quote = "You need to verify your identity before setting up your storefront."
+accessed = 2026-12-30
+confidence = "high"
+notes = "عن طريق Persona: صورة إثبات شخصية حكومي وسيلفي"
+
+[[fact]]
+id = "etsy.processing.us"
+market = "US"
+claim_ar = "رسوم معالجة الدفع على Etsy لبائع أمريكي"
+value = 3
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+source_type = "official"
+quote = "3% + 0.25 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زائد 0.25 دولار على الأوردر"
+
+[[fact]]
+id = "etsy.processing.uk"
+market = "GB"
+claim_ar = "رسوم معالجة الدفع على Etsy لبائع بريطاني"
+value = 4
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+source_type = "official"
+quote = "4% + 0.20 GBP"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زائد 0.20 جنيه إسترليني"
+
+[[fact]]
+id = "etsy.processing.de"
+market = "DE"
+claim_ar = "رسوم معالجة الدفع على Etsy لبائع ألماني"
+value = 4
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+source_type = "official"
+quote = "4% + 0.30 EUR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زائد 0.30 يورو"
+
+[[fact]]
+id = "etsy.processing.tr"
+market = "TR"
+claim_ar = "رسوم معالجة الدفع على Etsy لبائع تركي"
+value = 6.5
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+source_type = "official"
+quote = "6.5% + 14 TRY"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زائد 14 ليرة"
+
+[[fact]]
+id = "etsy.processing.ae"
+market = "AE"
+claim_ar = "رسوم معالجة الدفع على Etsy لبائع إماراتي"
+value = 6.5
+unit = "percent"
+source_url = "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+source_type = "official"
+quote = "6.5% + 0.30 USD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زائد 0.30 دولار"
+
+[[fact]]
+id = "ebay.policy.dropship.allowed"
+market = "global"
+claim_ar = "الدروب شيبنج من مورد جملة مسموح على eBay"
+value = "allowed from wholesale supplier"
+unit = "text"
+source_url = "https://www.ebay.com/help/Selling/-/Drop_shipping?id=4176"
+source_type = "official"
+quote = "Dropshipping, where you fulfill orders directly from a wholesale supplier, is allowed on eBay."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.policy.dropship.banned"
+market = "global"
+claim_ar = "ممنوع تبيع على eBay وتشتري المنتج من Amazon أو AliExpress أو أي retailer يشحنه للعميل"
+value = "not allowed from retailer or marketplace"
+unit = "text"
+source_url = "https://www.ebay.com/help/Selling/-/Drop_shipping?id=4176"
+source_type = "official"
+quote = "listing an item on eBay and then purchasing the item from another retailer or marketplace"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الجملة بتكمل بـ is not allowed on eBay"
+
+[[fact]]
+id = "ebay.policy.dropship.responsibility"
+market = "global"
+claim_ar = "البائع مسؤول عن التسليم في الميعاد حتى لو المورد هو اللي بيشحن"
+value = "seller responsible for delivery"
+unit = "text"
+source_url = "https://www.ebay.com/help/Selling/-/Drop_shipping?id=4176"
+source_type = "official"
+quote = "you’re still responsible for the safe delivery of the item within the time frame stated in your listing"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.fvf.us.starter-store"
+market = "US"
+claim_ar = "عمولة eBay أمريكا لأغلب الفئات مع Starter Store"
+value = 13.6
+unit = "percent"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "13.6% on total amount of the sale up to $7,500 calculated per item"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة بتقول Starter؛ والجزء فوق 7,500 دولار عليه 2.35%"
+
+[[fact]]
+id = "ebay.fvf.us.basic-store"
+market = "US"
+claim_ar = "عمولة eBay أمريكا لأغلب الفئات مع Basic Store وأعلى"
+value = 12.7
+unit = "percent"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "All other categories - 12.7% on total amount of the sale up to $2,500 calculated per item"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الجزء فوق 2,500 دولار عليه 2.35%"
+
+[[fact]]
+id = "ebay.order.fee.us"
+market = "US"
+claim_ar = "رسوم ثابتة لكل أوردر فوق 10 دولار على eBay"
+value = 0.40
+unit = "USD/order"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "For orders $10.00 or less the per order fee is $0.30, for orders over $10.00 the per order fee is $0.40."
+accessed = 2026-12-30
+confidence = "high"
+notes = "0.30 دولار لو الأوردر 10 دولار أو أقل"
+
+[[fact]]
+id = "ebay.international.fee.us"
+market = "US"
+claim_ar = "رسوم eBay على البيع الدولي"
+value = 1.65
+unit = "percent"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "This fee is calculated as 1.65% of the total amount of the sale and is automatically deducted from your sales."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.below-standard.fee"
+market = "US"
+claim_ar = "غرامة eBay لو الأداء Below Standard"
+value = 6
+unit = "percent"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "you'll be charged an additional 6% on the final value fees applicable to sales in the following calendar month."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتزيد لـ7% بعد 4 شهور متواصلة"
+
+[[fact]]
+id = "ebay.store.starter.monthly"
+market = "US"
+claim_ar = "اشتراك eBay Starter Store، شهري"
+value = 7.95
+unit = "USD/month"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "Starter $7.95 $4.95"
+accessed = 2026-12-30
+confidence = "high"
+notes = "4.95 دولار بالشهر مع التجديد السنوي"
+
+[[fact]]
+id = "ebay.store.basic.monthly"
+market = "US"
+claim_ar = "اشتراك eBay Basic Store، شهري"
+value = 27.95
+unit = "USD/month"
+source_url = "https://www.ebay.com/help/selling/fees-credits-invoices/fees-business-sellers?id=4809"
+source_type = "official"
+quote = "Basic $27.95 $21.95"
+accessed = 2026-12-30
+confidence = "high"
+notes = "21.95 دولار بالشهر مع التجديد السنوي"
+
+[[fact]]
+id = "amazon.plan.professional.us"
+market = "US"
+claim_ar = "خطة Amazon Professional بالشهر"
+value = 39.99
+unit = "USD/month"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "$39.99"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.plan.individual.us"
+market = "US"
+claim_ar = "خطة Amazon Individual، رسوم على كل قطعة تتباع"
+value = 0.99
+unit = "USD/item"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "$0.99"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.referral.home.us"
+market = "US"
+claim_ar = "عمولة Amazon لفئة Home and Kitchen"
+value = 15
+unit = "percent"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول: Home and Kitchen"
+
+[[fact]]
+id = "amazon.referral.beauty.us"
+market = "US"
+claim_ar = "عمولة Amazon لفئة Beauty فوق 10 دولار"
+value = 15
+unit = "percent"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "15% for items with a total sales price greater than $10.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "8% لو السعر 10 دولار أو أقل"
+
+[[fact]]
+id = "amazon.referral.clothing.us"
+market = "US"
+claim_ar = "عمولة Amazon للملابس فوق 20 دولار"
+value = 17
+unit = "percent"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "17% for products with a total sales price greater than $20.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "5% لو السعر 15 دولار أو أقل"
+
+[[fact]]
+id = "amazon.referral.electronics.us"
+market = "US"
+claim_ar = "عمولة Amazon لفئة Consumer Electronics"
+value = 8
+unit = "percent"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "8%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول"
+
+[[fact]]
+id = "amazon.referral.minimum.us"
+market = "US"
+claim_ar = "أقل عمولة Amazon على القطعة في أغلب الفئات"
+value = 0.30
+unit = "USD/item"
+source_url = "https://sell.amazon.com/pricing"
+source_type = "official"
+quote = "$0.30"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.policy.dropship"
+market = "global"
+claim_ar = "ممنوع على Amazon تشتري من retailer تاني يشحن للعميل من غير ما تكون انت الظاهر كبائع"
+value = "restricted"
+unit = "text"
+source_url = "https://sellercentral.amazon.com/seller-forums/discussions/t/673fc46fa652feabf550e10375452fbc"
+source_type = "official"
+quote = "purchase products from another retailer and have that retailer ship directly to customers"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "إعلان رسمي من حساب Amazon في منتدى البائعين، عمره حوالي 6 سنين. الصفحة الأصلية جوه Seller Central"
+
+[[fact]]
+id = "amazon.policy.seller-of-record"
+market = "global"
+claim_ar = "لازم تكون انت seller of record على الفاتورة والتغليف في Amazon"
+value = "required"
+unit = "text"
+source_url = "https://sellercentral.amazon.com/seller-forums/discussions/t/673fc46fa652feabf550e10375452fbc"
+source_type = "official"
+quote = "You must always be the seller of record of your products"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "amazon.policy.packing-slip"
+market = "global"
+claim_ar = "ممنوع فاتورة أو تغليف عليه اسم بائع غيرك في Amazon"
+value = "banned third-party branding"
+unit = "text"
+source_url = "https://sellercentral.amazon.com/seller-forums/discussions/t/673fc46fa652feabf550e10375452fbc"
+source_type = "official"
+quote = "ship orders with packing slips, invoices, external packaging, or other information indicating a seller name"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "walmart.fee.monthly"
+market = "US"
+claim_ar = "Walmart Marketplace من غير اشتراك شهري ولا رسوم فتح"
+value = "zero"
+unit = "text"
+source_url = "https://marketplace.walmart.com/pricing/"
+source_type = "official"
+quote = "zero setup, monthly, or hidden fees."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.referral.home"
+market = "US"
+claim_ar = "عمولة Walmart لفئة Home, Kitchen, Decor & Garden"
+value = 15
+unit = "percent"
+source_url = "https://marketplace.walmart.com/pricing/"
+source_type = "official"
+quote = "15%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول"
+
+[[fact]]
+id = "walmart.referral.apparel"
+market = "US"
+claim_ar = "عمولة Walmart للملابس فوق 20 دولار"
+value = 15
+unit = "percent"
+source_url = "https://marketplace.walmart.com/pricing/"
+source_type = "official"
+quote = "15% for items with a total sales price greater than $20."
+accessed = 2026-12-30
+confidence = "high"
+notes = "5% لحد 15 دولار، و10% بين 15 و20"
+
+[[fact]]
+id = "walmart.referral.electronics"
+market = "US"
+claim_ar = "عمولة Walmart لفئة Consumer Electronics"
+value = 8
+unit = "percent"
+source_url = "https://marketplace.walmart.com/pricing/"
+source_type = "official"
+quote = "8%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول"
+
+[[fact]]
+id = "walmart.policy.dropship"
+market = "US"
+claim_ar = "ممنوع على Walmart تشتري من retailer تاني يشحن للعميل مباشرة"
+value = "not allowed from another retailer"
+unit = "text"
+source_url = "https://marketplacelearn.walmart.com/guides/Policies%20&%20standards/Shipping%20&%20fulfillment/Shipping-and-fulfillment-policy"
+source_type = "official"
+quote = "You may not purchase products from another retailer and have that retailer ship the order directly to the customer"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.policy.packaging"
+market = "US"
+claim_ar = "ممنوع كرتونة منافس (زي Amazon) في أوردر Walmart"
+value = "no competitor boxes"
+unit = "text"
+source_url = "https://marketplacelearn.walmart.com/guides/Policies%20&%20standards/Shipping%20&%20fulfillment/Shipping-and-fulfillment-policy"
+source_type = "official"
+quote = "You may not ship orders in competitor boxes or packaging."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.sla.shipping"
+market = "US"
+claim_ar = "لازم تشحن أوردر Walmart خلال يوم عمل واحد"
+value = 1
+unit = "operational day"
+source_url = "https://marketplacelearn.walmart.com/guides/Policies%20&%20standards/Shipping%20&%20fulfillment/Shipping-and-fulfillment-policy"
+source_type = "official"
+quote = "Walmart Marketplace requires sellers to ship orders within one operational day after receiving an order"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده لوحده بيقفل باب الشحن من الصين بالأوردر"
+derived = "one = 1"
+
+[[fact]]
+id = "walmart.sla.on-time-delivery"
+market = "US"
+claim_ar = "أقل نسبة تسليم في الميعاد على Walmart"
+value = 90
+unit = "percent"
+source_url = "https://marketplacelearn.walmart.com/guides/Policies%20&%20standards/Shipping%20&%20fulfillment/Shipping-and-fulfillment-policy"
+source_type = "official"
+quote = "You must maintain an On-time Delivery rate of 90% or higher to meet the Seller Performance Standards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.sla.valid-tracking"
+market = "US"
+claim_ar = "أقل نسبة tracking صحيح على Walmart"
+value = 99
+unit = "percent"
+source_url = "https://marketplacelearn.walmart.com/guides/Policies%20&%20standards/Shipping%20&%20fulfillment/Shipping-and-fulfillment-policy"
+source_type = "official"
+quote = "maintain a Valid Tracking Rate of 99% or greater"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.requirement.history"
+market = "US"
+claim_ar = "Walmart بيطلب سابقة بيع ناجحة أونلاين"
+value = "marketplace or eCommerce history required"
+unit = "text"
+source_url = "https://marketplacelearn.walmart.com/guides/Getting%20started/Onboarding/Before-you-start-selling-on-Walmart-Marketplace"
+source_type = "official"
+quote = "History of Marketplace or eCommerce success."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مش مناسب كأول قناة لمبتدئ"
+
+[[fact]]
+id = "walmart.requirement.tax-id"
+market = "US"
+claim_ar = "لازم رقم ضريبي لشركة أو رخصة عشان تبيع على Walmart"
+value = "business tax ID or license"
+unit = "text"
+source_url = "https://marketplacelearn.walmart.com/guides/Getting%20started/Onboarding/Before-you-start-selling-on-Walmart-Marketplace"
+source_type = "official"
+quote = "Business Tax ID(s) or Business License Number (SSN is not accepted)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktokshop.us.referral.fee"
+market = "US"
+claim_ar = "عمولة TikTok Shop أمريكا لأغلب الفئات"
+value = 6
+unit = "percent"
+source_url = "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en"
+source_type = "official"
+quote = "6%"
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلية جدول؛ بعض فئات المستعمل والمجوهرات 5%"
+page_date = "2026-12-01"
+
+[[fact]]
+id = "tiktokshop.us.new-seller.settlement"
+market = "US"
+claim_ar = "البائع الجديد على TikTok Shop أمريكا له فترة تسوية خاصة بيه"
+value = "introductory settlement period"
+unit = "text"
+source_url = "https://seller-us.tiktok.com/university/essay?knowledge_id=3995852763531009&lang=en"
+source_type = "official"
+quote = "An introductory settlement period is for newly onboarded sellers or sellers on probation."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-31"
+
+[[fact]]
+id = "etsy.payout.new-seller.schedule"
+market = "global"
+claim_ar = "ميعاد تحويل الفلوس للبائع الجديد على Etsy"
+value = "weekly, Monday"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit?segment=selling"
+source_type = "official"
+quote = "If you're a new seller, by default your funds will be sent to your bank account weekly, every Monday."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.payout.bank-change.hold"
+market = "global"
+claim_ar = "حجز الفلوس بعد تغيير بيانات البنك على Etsy"
+value = 5
+unit = "days"
+source_url = "https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit?segment=selling"
+source_type = "official"
+quote = "Whenever you update your bank details, a 5-day hold will apply on funds in your Payment account on Etsy."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.reserve.max-duration"
+market = "global"
+claim_ar = "مدة الـ reserve على حساب Etsy لأغلب البائعين"
+value = 90
+unit = "days"
+source_url = "https://help.etsy.com/hc/en-us/articles/360058722214-What-is-a-Payment-Account-Reserve"
+source_type = "official"
+quote = "the reserve will be removed within 90 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ممكن تتمدد لو فيه مشاكل شحن أو سياسات. النسبة المحجوزة مش منشورة وبتظهر في حسابك"
+
+[[fact]]
+id = "etsy.reserve.first-sale-trigger"
+market = "global"
+claim_ar = "أول بيعة ليك من أسباب حجز جزء من الفلوس على Etsy"
+value = "first sale can trigger a reserve"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/360058722214-What-is-a-Payment-Account-Reserve"
+source_type = "official"
+quote = "You recently made your first sale on Etsy."
+accessed = 2026-12-30
+confidence = "high"
+notes = "سيب كاش يغطي تكلفة أول أوردرات"
+
+[[fact]]
+id = "etsy.reserve.tracking"
+market = "global"
+claim_ar = "الـ tracking الصحيح بيفك حجز فلوس Etsy أسرع"
+value = "valid tracking releases funds earlier"
+unit = "text"
+source_url = "https://help.etsy.com/hc/en-us/articles/360058722214-What-is-a-Payment-Account-Reserve"
+source_type = "official"
+quote = "Add valid tracking to help release funds earlier."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.auth"
+market = "global"
+claim_ar = "طريقة الدخول على Etsy Open API v3"
+value = "OAuth 2.0 authorization code"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation/essentials/authentication"
+source_type = "official"
+quote = "supports OAuth 2.0"
+accessed = 2026-12-30
+confidence = "high"
+notes = "access token عمره ساعة"
+
+[[fact]]
+id = "etsy.api.refresh-token.days"
+market = "global"
+claim_ar = "عمر الـ refresh token في Etsy API"
+value = 90
+unit = "days"
+source_url = "https://developer.etsy.com/documentation/essentials/authentication"
+source_type = "official"
+quote = "has a longer functional lifetime (90 days)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الأوتوميشن لازم يجدده قبل ما يخلص"
+
+[[fact]]
+id = "etsy.api.scope.listings-write"
+market = "global"
+claim_ar = "الـ API بتاع Etsy يقدر يعمل ويعدّل listings"
+value = "listings_w"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation/essentials/authentication"
+source_type = "official"
+quote = "Create and edit a member's listings."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.capability"
+market = "global"
+claim_ar = "اللي ممكن يتأتمت على Etsy بالـ API الرسمي"
+value = "inventory, sales orders, shop management"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation"
+source_type = "official"
+quote = "a REST API that extends support for inventory, sales orders, and shop management on the Etsy platform."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.seller-app.approval"
+market = "global"
+claim_ar = "موافقة Etsy Seller App لمحلك انت"
+value = "minutes, no manual review"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation"
+source_type = "official"
+quote = "Eligible sellers are approved within minutes, with no manual review queue."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.seller-app.scope"
+market = "global"
+claim_ar = "الـ Seller App على Etsy بيشتغل على محلك المسجل بس"
+value = "one own shop only"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation"
+source_type = "official"
+quote = "scoped only to your registered shop"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.commercial-access"
+market = "global"
+claim_ar = "لو عايز تدير أكتر من محل بالـ API محتاج Commercial Access بمراجعة يدوية"
+value = "manual review"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation"
+source_type = "official"
+quote = "Commercial Access requests are reviewed manually."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.personal-app"
+market = "global"
+claim_ar = "الـ Personal Apps الجديدة اتقفلت على Etsy"
+value = "closed to new apps"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation"
+source_type = "official"
+quote = "Creating new Personal Apps is no longer available."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.hold.new-seller.max"
+market = "global"
+claim_ar = "أقصى حجز لفلوس البائع الجديد على eBay"
+value = 21
+unit = "days"
+source_url = "https://export.ebay.com/in/fees-regulations-policies/transactions/payment-holds/"
+source_type = "official"
+quote = "In limited circumstances, new sellers may experience holds for up to 21 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة eBay للهند"
+
+[[fact]]
+id = "ebay.hold.transaction"
+market = "global"
+claim_ar = "مدة حجز معاملة عليها hold على eBay"
+value = 30
+unit = "days"
+source_url = "https://export.ebay.com/in/fees-regulations-policies/transactions/payment-holds/"
+source_type = "official"
+quote = "it will usually be resolved within 30 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "نسخة eBay للهند"
+
+[[fact]]
+id = "ebay.payout.availability"
+market = "global"
+claim_ar = "الفلوس بتبقى متاحة على eBay بعد تأكيد الدفع"
+value = 2
+unit = "business days"
+source_url = "https://export.ebay.com/en/fees-and-payments/payments/introducing-managed-payments"
+source_type = "official"
+quote = "within 2 business days after confirming the buyer's payment."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لو مافيش حجز"
+
+[[fact]]
+id = "ebay.payout.schedule"
+market = "global"
+claim_ar = "مواعيد السحب المتاحة على eBay"
+value = "daily, weekly, fortnightly, or monthly"
+unit = "text"
+source_url = "https://export.ebay.com/en/fees-and-payments/payments/introducing-managed-payments"
+source_type = "official"
+quote = "You may choose to receive payouts of available funds daily, weekly, fortnightly, or monthly."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ebay.payout.payoneer"
+market = "global"
+claim_ar = "السحب من eBay للبائع الدولي عن طريق Payoneer"
+value = "bank account via Payoneer"
+unit = "text"
+source_url = "https://export.ebay.com/en/fees-and-payments/payments/introducing-managed-payments"
+source_type = "official"
+quote = "your checking account via your linked Payoneer account"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة مش كاتبة قايمة دول، فأهلية مصر لسه مش مؤكدة"
+
+[[fact]]
+id = "ebay.mcp.official"
+market = "global"
+claim_ar = "الـ MCP الرسمي بتاع eBay قراءة بس"
+value = "read-only"
+unit = "text"
+source_url = "https://github.com/eBay/npm-public-api-mcp"
+source_type = "official"
+quote = "Only GET requests are supported (read operations only)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مش هينشر listings ولا يعدّل أسعار. التشغيل: npx -y @ebay/npm-public-api-mcp"
+
+[[fact]]
+id = "ebay.mcp.tokens"
+market = "global"
+claim_ar = "أنواع الـ tokens في MCP بتاع eBay"
+value = "application and user tokens"
+unit = "text"
+source_url = "https://github.com/eBay/npm-public-api-mcp"
+source_type = "official"
+quote = "Application tokens for public data, User tokens for private data."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.api.third-party.annual"
+market = "global"
+claim_ar = "رسوم SP-API السنوية على المطورين اللي بيعملوا apps لبائعين تانيين"
+value = 1400
+unit = "USD/year"
+source_url = "https://developer.amazonservices.com/spp-announcement"
+source_type = "official"
+quote = "an annual fee of $1400 USD"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة نفسها بتقول إن التطبيق متأجل"
+
+[[fact]]
+id = "amazon.api.third-party.delay"
+market = "global"
+claim_ar = "رسوم SP-API الجديدة متأجلة ومواعيدها مش نهائية"
+value = "fees delayed"
+unit = "text"
+source_url = "https://developer.amazonservices.com/spp-announcement"
+source_type = "official"
+quote = "we will share updated timelines with you in the fall."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "اتأكد من الصفحة قبل ما تبني عليها"
+
+[[fact]]
+id = "amazon.api.own-business.fee"
+market = "global"
+claim_ar = "استخدام SP-API لمحلك انت بس من غير رسوم إضافية"
+value = "no additional SP-API fees"
+unit = "text"
+source_url = "https://developer.amazonservices.com/spp-announcement"
+source_type = "official"
+quote = "Sellers and vendors using SP-API directly for only their business will not incur additional SP-API fees."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "amazon.api.private-developer"
+market = "global"
+claim_ar = "نوع التسجيل المناسب لأتمتة حساب Amazon بتاعك"
+value = "own company only"
+unit = "text"
+source_url = "https://developer-docs.amazon/sp-api/docs/register-as-a-private-developer"
+source_type = "official"
+quote = "Private developers build applications that integrate only their company with Amazon Services APIs."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.payout.cycle"
+market = "US"
+claim_ar = "دورة الدفع على Walmart"
+value = 14
+unit = "days"
+source_url = "https://marketplacelearn.walmart.com/guides/Payment-processing"
+source_type = "official"
+quote = "payout occurs biweekly (every 14 days)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "walmart.payout.new-seller-hold"
+market = "US"
+claim_ar = "البائع الجديد على Walmart فلوسه بتتأخر"
+value = "rolling delay for new sellers"
+unit = "text"
+source_url = "https://marketplacelearn.walmart.com/guides/Payment-processing"
+source_type = "official"
+quote = "New sellers are subject to a payment hold, also known as a rolling delay of payments,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "عدد الأيام مش في الصفحة دي"
+
+[[fact]]
+id = "walmart.payout.typical-lag"
+market = "US"
+claim_ar = "الفلوس بتوصل بعد حوالي كام يوم من الشحن على Walmart"
+value = 28
+unit = "days"
+source_url = "https://marketplacelearn.walmart.com/guides/Payment-processing"
+source_type = "official"
+quote = "(about 28 days after order ships or is delivered)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "احسب كاش يغطي المدة دي"
+
+[[fact]]
+id = "walmart.payout.payoneer.tr"
+market = "TR"
+claim_ar = "تركيا مذكورة في دول Payoneer على Walmart"
+value = "listed Payoneer country"
+unit = "text"
+source_url = "https://marketplacelearn.walmart.com/guides/Payment-processing"
+source_type = "official"
+quote = "Turkey, Germany, Japan, Taiwan, Chile and other eligible countries"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مصر والسعودية والإمارات ما ظهروش بالاسم في الجزء اللي اتقرا. ده عن الدفع، مش موافقة على التسجيل"
+
+[[gap]]
+question = "هل Amazon بيقبل تسجيل بائع من مصر أو السعودية أو الإمارات أو تركيا على Amazon.com وأوروبا؟"
+tried = "sellercentral.amazon.com G201468460 و sellercentral-europe 200405020 اتفتحوا بس رجعوا من غير قايمة الدول"
+
+[[gap]]
+question = "هل البائع من مصر أو السعودية أو الإمارات أو تركيا مؤهل يبيع ويقبض من eBay؟"
+tried = "export.ebay.com/en introducing-managed-payments اتقرت ومافيهاش قايمة دول"
+
+[[gap]]
+question = "قايمة دول Etsy Payments كاملة، وهل السعودية فيها؟"
+tried = "help.etsy.com 360002120927 و115015672808 اتقروا: السعودية مش مذكورة، والقايمة الكاملة في مقال تاني ما اتفتحش"
+
+[[gap]]
+question = "مبلغ رسوم فتح محل Etsy (shop set-up fee) ونسبة الـ payment reserve"
+tried = "صفحات Etsy الرسمية بتقول إن الرسوم موجودة من غير رقم، والنسبة بتظهر جوه الحساب بس"
+
+[[gap]]
+question = "سياسة TikTok Shop عن الدروب شيبنج بالنص، وعدد أيام التسوية للبائع الجديد"
+tried = "seller-us knowledge_id 1331308753078058 مافيهاش كلمة dropshipping، و3995852763531009 بتسمّي الفترات من غير أيام، و1167036928444174 ومقال settlement-periods رجعوا فاضيين. seller-my 6837754772457217 (Platform Abuse Policy) اتطلب واترفض: ميزانية WebFetch خلصت"
+
+[[gap]]
+question = "TikTok Shop: الدول المتاحة للبائعين، وهل فيها السعودية أو تركيا أو مصر، والـ API والموافقة"
+tried = "ads.tiktok.com requirements-to-register-as-a-seller-on-tiktok-shop اتطلب واترفض: ميزانية WebFetch المشتركة خلصت (HTTP 403)"
+
+[[gap]]
+question = "Amazon Selling Partner MCP: مين يقدر يستخدمه وإيه اللي بيكتبه؟"
+tried = "سجل الـ connectors بيعرضه بأدوات call_read_only_tool وcall_write_tool، بس صفحة claude.com/marketplace/connectors/amazon-selling-partner اتطلبت واترفضت: ميزانية WebFetch خلصت"
+
+[[gap]]
+question = "Kaufland وbol وOnBuy وAllegro: الاشتراك والعمولة ودول البائعين وسياسة الدروب شيبنج"
+tried = "kauflandglobalmarketplace.com/en/conditions/ و /en/seller-registration/، partnerplatform.bol.com/de/idp/dropshipping و /en/idp/commission، onbuy.com/sell/ اتطلبوا واترفضوا: ميزانية WebFetch خلصت. allegro.pl/regulamin/en طلع في البحث وما اتطلبش"
+
+[[gap]]
+question = "Mercado Libre Global Selling وFaire: العمولة ودول البائعين وطريقة القبض"
+tried = "global-selling.mercadolibre.com/landing/pricing وfaire.com/support/articles/360040446591 و360015893392 اتطلبوا واترفضوا: ميزانية WebFetch خلصت"
+
+[[gap]]
+question = "Temu للبائعين: الدول والرسوم وشرط المخزون المحلي"
+tried = "digitalcommerce360.com 2026-04-30 (مصدر ثانوي) اتطلب واترفض: ميزانية WebFetch خلصت. مافيش صفحة رسمية من Temu اتلقت"
+
+[[gap]]
+question = "AliExpress وAlibaba للبائعين، Facebook/Instagram Shops، Shopee، Lazada، Redbubble، Amazon Merch: الرسوم والدول والسياسات"
+tried = "ما اتبحثش فيهم: ميزانية WebFetch المشتركة خلصت قبل ما يوصلهم الدور"
+
+[[gap]]
+question = "Walmart: هل بيقبل تسجيل شركة من مصر أو السعودية أو الإمارات، وكام يوم حجز البائع الجديد، وتفاصيل الـ API؟"
+tried = "صفحة Payment-processing بتذكر تركيا ودول تانية في Payoneer بس، ومحيلة على Payment activities guide اللي ما اتفتحش"
+
+[[gap]]
+question = "رسوم eBay من غير Store، وeBay بريطانيا وأوروبا، وAmazon بريطانيا وأوروبا، وTikTok Shop بريطانيا وأوروبا"
+tried = "اتقرت صفحات أمريكا بس. صفحة eBay 4809 بتاعة أصحاب الـ Store"
+
+
+[[gap]]
+question = "نسبة payment processing على Etsy لبائع من مصر كام؟"
+tried = "help.etsy.com 115015628847 اتقرت، بس السؤال كان عن أمريكا وبريطانيا وألمانيا وتركيا والإمارات؛ سطر مصر ما اتسحبش قبل ما ميزانية WebFetch تخلص"

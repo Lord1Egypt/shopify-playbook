@@ -1,0 +1,1657 @@
+
+# أرقام السوق (benchmarks): متوسطات ناس تانية، مش وعد بنتيجة
+
+[[fact]]
+id = "meta.cpm.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط (median) CPM على Meta للتجارة الإلكترونية"
+value = 15.93
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "Median cost per mille (CPM) rose 13.5% to $15.93"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط (median) تكلفة الأوردر CPA على Meta"
+value = 40.1
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "median cost per acquisition (CPA) increased 4.68% to $40.10"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.ctr.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط (median) CTR على Meta"
+value = 2.51
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "Click-through rate was up 17.6% to 2.51%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cvr.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط (median) نسبة التحويل من إعلانات Meta"
+value = 1.52
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "conversion rate fell 6.67% to 1.52%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط (median) ROAS على Meta"
+value = 1.89
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "return on ad spend (ROAS) stayed roughly the same as last year at 1.89"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.apparel.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Meta في الملابس والإكسسوارات"
+value = 37.97
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Apparel and Accessories | $37.97 | +2.69% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.apparel.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Meta في الملابس والإكسسوارات"
+value = 2.27
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Apparel and Accessories | 2.27 | +4.19% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.beauty.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Meta في التجميل"
+value = 41.06
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Beauty | $41.06 | +8.23% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.beauty.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Meta في التجميل"
+value = 1.52
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Beauty | 1.52 | -4.01% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.home.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Meta في البيت والجنينة"
+value = 48.99
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Home and Garden | $48.99 | +4.97% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.home.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Meta في البيت والجنينة"
+value = 2.3
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Home and Garden | 2.30 | +6.12% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.electronics.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Meta في الإلكترونيات"
+value = 51.01
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Electronics | $51.01 | +1.69% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.electronics.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Meta في الإلكترونيات"
+value = 1.99
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Electronics | 1.99 | +3.38% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.pets.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Meta في الحيوانات الأليفة"
+value = 40.19
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Pets and Animals | $40.19 | +3.15% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.pets.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Meta في الحيوانات الأليفة"
+value = 1.57
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Pets and Animals | 1.57 | -0.33% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpa.toys.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Meta في الألعاب والهوايات"
+value = 35.06
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Toys, Art, and Collectibles | $35.06 | -0.78% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.roas.toys.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Meta في الألعاب والهوايات"
+value = 2.0
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/facebook-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| Toys, Art, and Collectibles | 2.00 | +3.72% |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "العينة 36,532 براند عندهم حساب إعلانات نشط، من ديسمبر 2025 لنوفمبر 2026. دول عملاء أداة تحليل مدفوعة، مش عينة من المبتدئين. الصفحة مش بتقسم حسب البلد."
+
+[[fact]]
+id = "meta.cpm.ecom.us.2026"
+market = "US"
+claim_ar = "CPM على فيسبوك للمتاجر في أمريكا"
+value = 16.08
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "United States | $16.08"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.gb.2026"
+market = "GB"
+claim_ar = "CPM على فيسبوك للمتاجر في بريطانيا"
+value = 11.81
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "United Kingdom | $11.81"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.de.2026"
+market = "DE"
+claim_ar = "CPM على فيسبوك للمتاجر في ألمانيا"
+value = 9.05
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Germany | $9.05"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.fr.2026"
+market = "FR"
+claim_ar = "CPM على فيسبوك للمتاجر في فرنسا"
+value = 6.95
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "France | $6.95"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.au.2026"
+market = "AU"
+claim_ar = "CPM على فيسبوك للمتاجر في أستراليا"
+value = 11.63
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Australia | $11.63"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.ca.2026"
+market = "CA"
+claim_ar = "CPM على فيسبوك للمتاجر في كندا"
+value = 11.47
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Canada | $11.47"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.sa.2026"
+market = "SA"
+claim_ar = "CPM على فيسبوك للمتاجر في السعودية"
+value = 12.01
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Saudi Arabia | $12.01"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.ae.2026"
+market = "AE"
+claim_ar = "CPM على فيسبوك للمتاجر في الإمارات"
+value = 10.0
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "United Arab Emirates | $10.00"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.eg.2026"
+market = "EG"
+claim_ar = "CPM على فيسبوك للمتاجر في مصر"
+value = 1.81
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Egypt | $1.81"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.kw.2026"
+market = "KW"
+claim_ar = "CPM على فيسبوك للمتاجر في الكويت"
+value = 8.07
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Kuwait | $8.07"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.qa.2026"
+market = "QA"
+claim_ar = "CPM على فيسبوك للمتاجر في قطر"
+value = 12.67
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Qatar | $12.67"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.it.2026"
+market = "IT"
+claim_ar = "CPM على فيسبوك للمتاجر في إيطاليا"
+value = 6.06
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Italy | $6.06"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.es.2026"
+market = "ES"
+claim_ar = "CPM على فيسبوك للمتاجر في إسبانيا"
+value = 6.65
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Spain | $6.65"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "meta.cpm.ecom.in.2026"
+market = "IN"
+claim_ar = "CPM على فيسبوك للمتاجر في الهند"
+value = 1.36
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "India | $1.36"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-27"
+notes = "بيانات متاجر إلكترونية عند Lebesgue لسنة 2026، وحجم العينة لكل بلد مش مكتوب. وصف الصفحة (meta description) فيه أرقام مختلفة عن الجدول، وإحنا خدنا الجدول."
+
+[[fact]]
+id = "tiktok.cpm.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط CPM على TikTok للتجارة الإلكترونية"
+value = 4.08
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "CPM | $4.08 | $5.04 | -19.05%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.cpa.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على TikTok"
+value = 15.78
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "CPA | $15.78 | $22.42 | -29.64%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.cvr.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط نسبة التحويل من إعلانات TikTok"
+value = 1.35
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "CVR | 1.35% | 2.33% | -42.19%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.ctr.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط CTR على TikTok"
+value = 0.61
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "CTR | 0.61% | 0.70% | -12.50%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.roas.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على TikTok"
+value = 1.46
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "ROAS | 1.46 | 1.52 | -3.68%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.roas.beauty.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على TikTok في التجميل"
+value = 0.34
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "Beauty | 0.34 | -54.43%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.roas.apparel.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على TikTok في الملابس"
+value = 2.76
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "Apparel and Accessories | 2.76 | +16.86%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.roas.home.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على TikTok في البيت والجنينة"
+value = 1.97
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "Home and Garden | 1.97 | +2.65%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+# حدود الميزانية الرسمية
+
+[[fact]]
+id = "tiktok.budget.min.campaign"
+market = "global"
+claim_ar = "أقل ميزانية للحملة على TikTok (يومية أو إجمالية)"
+value = 50
+unit = "USD/day"
+source_url = "https://ads.tiktok.com/help/article/budget?lang=en"
+source_type = "official"
+quote = "Budget must exceed $50"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+notes = "الصفحة بتقول لازم الميزانية تزيد عن الرقم ده على مستوى الحملة."
+
+[[fact]]
+id = "tiktok.budget.min.adgroup"
+market = "global"
+claim_ar = "أقل ميزانية يومية للـ ad group على TikTok"
+value = 20
+unit = "USD/day"
+source_url = "https://ads.tiktok.com/help/article/budget?lang=en"
+source_type = "official"
+quote = "Budget must exceed $20"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+notes = "يعني اختبار 3 ad groups بيبدأ من حوالي 60 دولار في اليوم."
+
+[[fact]]
+id = "tiktok.budget.min.adgroup.31days"
+market = "global"
+claim_ar = "أقل ميزانية إجمالية (lifetime) لـ ad group شغال 31 يوم على TikTok"
+value = 620
+unit = "USD"
+source_url = "https://ads.tiktok.com/help/article/budget?lang=en"
+source_type = "official"
+quote = "the minimum Lifetime Budget for an ad group in a campaign that runs for 31 days would need to be at least $20 x 31 = $620."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+
+# رسوم زيادة حسب البلد والضريبة
+
+[[fact]]
+id = "google.ads.surcharge.fr"
+market = "FR"
+claim_ar = "رسوم Google Ads الزيادة على الإعلانات المعروضة في فرنسا (من 1 يناير 2027)"
+value = 3
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/9750227?hl=en"
+source_type = "official"
+quote = "As of January 1, 2027, a 3% France Regulatory Operating Cost will be added."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على الإعلانات اللي بتظهر في البلد دي."
+
+[[fact]]
+id = "google.ads.surcharge.es"
+market = "ES"
+claim_ar = "رسوم Google Ads الزيادة على الإعلانات المعروضة في إسبانيا"
+value = 3
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/9750227?hl=en"
+source_type = "official"
+quote = "As of July 1, 2024, a 3% Spain Regulatory Operating Cost will be added."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على الإعلانات اللي بتظهر في البلد دي."
+
+[[fact]]
+id = "google.ads.surcharge.at"
+market = "AT"
+claim_ar = "رسوم Google Ads الزيادة على الإعلانات المعروضة في النمسا"
+value = 5
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/9750227?hl=en"
+source_type = "official"
+quote = "As of November 1, 2020, a 5% Austria DST Fee will be added."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على الإعلانات اللي بتظهر في البلد دي."
+
+[[fact]]
+id = "google.ads.surcharge.gb"
+market = "GB"
+claim_ar = "رسوم Google Ads الزيادة على الإعلانات المعروضة في بريطانيا"
+value = 2
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/9750227?hl=en"
+source_type = "official"
+quote = "As of November 1, 2020, a 2% UK DST Fee will be added."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على الإعلانات اللي بتظهر في البلد دي."
+
+[[fact]]
+id = "google.ads.surcharge.tr"
+market = "TR"
+claim_ar = "رسوم Google Ads الزيادة على الإعلانات المعروضة في تركيا (من 1 يناير 2027)"
+value = 2.25
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/9750227?hl=en"
+source_type = "official"
+quote = "As of January 1, 2027, the Turkey Regulatory Operating Cost has been reduced from 4.5% to 2.25%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على الإعلانات اللي بتظهر في البلد دي."
+
+[[fact]]
+id = "google.ads.surcharge.it"
+market = "IT"
+claim_ar = "رسوم Google Ads الزيادة على الإعلانات المعروضة في إيطاليا (من 1 يناير 2027)"
+value = 3
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/9750227?hl=en"
+source_type = "official"
+quote = "As of January 1, 2027, a 3% Italy Regulatory Operating Cost will be added."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتحسب على الإعلانات اللي بتظهر في البلد دي."
+
+[[fact]]
+id = "google.ads.vat.eg"
+market = "EG"
+claim_ar = "ضريبة القيمة المضافة على حسابات Google Ads بعنوان في مصر"
+value = 14
+unit = "percent"
+source_url = "https://support.google.com/google-ads/answer/2375370?hl=en"
+source_type = "official"
+quote = "Beginning July 1, 2024 a Value Added Tax (VAT) of 14% will be charged to Google Ads accounts with an Egypt business address"
+accessed = 2026-12-30
+confidence = "high"
+notes = "لو سجلت رقم التسجيل الضريبي والـ Unique Identification Number، جوجل مش بتضيفها."
+
+[[fact]]
+id = "meta.location.fee.range"
+market = "global"
+claim_ar = "رسوم الموقع اللي Meta بتضيفها على الإعلانات في دول فيها ضريبة رقمية"
+value = "2-5"
+unit = "percent"
+source_url = "https://finance.yahoo.com/news/meta-charge-advertisers-fee-offset-182506077.html"
+source_type = "secondary"
+quote = "Meta Platforms will charge advertisers a location fee ranging from 2% to 5% to cover digital service taxes"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-10"
+notes = "الخبر من Reuters: ست دول، والتطبيق من 1 يوليو 2026، على إعلانات الصور والفيديو. صفحة Meta نفسها ما ظهرتش في البحث."
+
+[[fact]]
+id = "meta.location.fee.gb"
+market = "GB"
+claim_ar = "رسوم الموقع من Meta على الإعلانات في بريطانيا"
+value = 2
+unit = "percent"
+source_url = "https://finance.yahoo.com/news/meta-charge-advertisers-fee-offset-182506077.html"
+source_type = "secondary"
+quote = "ranging from 2% in the United Kingdom to 3% in France"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-10"
+
+[[fact]]
+id = "meta.location.fee.fr"
+market = "FR"
+claim_ar = "رسوم الموقع من Meta على الإعلانات في فرنسا"
+value = 3
+unit = "percent"
+source_url = "https://finance.yahoo.com/news/meta-charge-advertisers-fee-offset-182506077.html"
+source_type = "secondary"
+quote = "ranging from 2% in the United Kingdom to 3% in France"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-10"
+
+[[fact]]
+id = "meta.location.fee.tr"
+market = "TR"
+claim_ar = "رسوم الموقع من Meta على الإعلانات في تركيا"
+value = 5
+unit = "percent"
+source_url = "https://finance.yahoo.com/news/meta-charge-advertisers-fee-offset-182506077.html"
+source_type = "secondary"
+quote = "and 5% in Austria and Turkey"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-10"
+
+# واتساب
+
+[[fact]]
+id = "whatsapp.marketing.eg.2027"
+market = "EG"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في مصر من يناير 2027"
+value = 0.0741
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Egypt | 7.1076 | 0.3973 | 0.0741 | 0.0041 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.eg.2027"
+market = "EG"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في مصر من يناير 2027"
+value = 0.0041
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Egypt | 7.1076 | 0.3973 | 0.0741 | 0.0041 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.marketing.sa.2027"
+market = "SA"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في السعودية من يناير 2027"
+value = 0.0662
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Saudi Arabia | 6.3571 | 1.1809 | 0.0662 | 0.0123 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.sa.2027"
+market = "SA"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في السعودية من يناير 2027"
+value = 0.0123
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Saudi Arabia | 6.3571 | 1.1809 | 0.0662 | 0.0123 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.marketing.ae.2027"
+market = "AE"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في الإمارات من يناير 2027"
+value = 0.0662
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| United Arab Emirates | 6.3571 | 1.7327 | 0.0662 | 0.0181 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.ae.2027"
+market = "AE"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في الإمارات من يناير 2027"
+value = 0.0181
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| United Arab Emirates | 6.3571 | 1.7327 | 0.0662 | 0.0181 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.marketing.tr.2027"
+market = "TR"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في تركيا من يناير 2027"
+value = 0.0125
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Turkey | 1.2030 | 0.0994 | 0.0125 | 0.0010 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.tr.2027"
+market = "TR"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في تركيا من يناير 2027"
+value = 0.001
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Turkey | 1.2030 | 0.0994 | 0.0125 | 0.0010 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.marketing.gb.2027"
+market = "GB"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في بريطانيا من يناير 2027"
+value = 0.073
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| United Kingdom | 7.0082 | 2.4280 | 0.0730 | 0.0253 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.gb.2027"
+market = "GB"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في بريطانيا من يناير 2027"
+value = 0.0253
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| United Kingdom | 7.0082 | 2.4280 | 0.0730 | 0.0253 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.marketing.de.2027"
+market = "DE"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في ألمانيا من يناير 2027"
+value = 0.157
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Germany | 15.0649 | 6.0702 | 0.1570 | 0.0633 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.de.2027"
+market = "DE"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في ألمانيا من يناير 2027"
+value = 0.0633
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| Germany | 15.0649 | 6.0702 | 0.1570 | 0.0633 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.marketing.us.2027"
+market = "US"
+claim_ar = "سعر رسالة واتساب التسويقية الواحدة في أمريكا من يناير 2027"
+value = 0.0288
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| United States | 2.7592 | 0.3752 | 0.0288 | 0.0039 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.utility.us.2027"
+market = "US"
+claim_ar = "سعر رسالة واتساب الخدمية (utility / OTP / service) في أمريكا من يناير 2027"
+value = 0.0039
+unit = "USD/message"
+source_url = "https://docs.gallabox.com/pricing-and-billing/whatsapp-pricing/rate-card.md"
+source_type = "secondary"
+quote = "| United States | 2.7592 | 0.3752 | 0.0288 | 0.0039 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2027-01-01"
+notes = "تعريفة Meta من 1 يناير 2027 زي ما ناشرها مزود الخدمة Gallabox (الأعمدة: marketing بالروبية، utility بالروبية، marketing بالدولار، utility بالدولار). ممكن مزودك يضيف عمولة فوقها."
+
+[[fact]]
+id = "whatsapp.charge.on.delivery"
+market = "global"
+claim_ar = "بتدفع على الرسالة اللي وصلت بس"
+value = "delivered"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+source_type = "official"
+quote = "Businesses are only charged when a message is delivered."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "whatsapp.service.free.monthly"
+market = "global"
+claim_ar = "عدد رسائل الخدمة (الرد على العميل) المجانية في الشهر لكل رقم"
+value = 1000
+unit = "messages/month"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+source_type = "official"
+quote = "Meta provides every business phone number with a free tier of 1,000 service messages per month."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده تغيير مهم من أكتوبر 2026: الرد على العميل ما بقاش مجاني من غير حد."
+
+[[fact]]
+id = "whatsapp.fep.window"
+market = "global"
+claim_ar = "أقصى مدة للمحادثة المجانية اللي بتبدأ من إعلان Click-to-WhatsApp"
+value = 7
+unit = "days"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+source_type = "official"
+quote = "The FEP window may remain open for up to 7 days."
+accessed = 2026-12-30
+confidence = "high"
+
+# Google Ads: أرقام السوق
+
+[[fact]]
+id = "google.cpa.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على Google Ads للتجارة الإلكترونية"
+value = 29.74
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/google-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| CPA | $29.74 | $26.08 | +14.05% |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "العينة 19,981 براند، والعمود التاني هو السنة اللي قبلها. الصفحة مش بتفصل Search عن Shopping عن PMax."
+
+[[fact]]
+id = "google.cpm.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط CPM على Google Ads"
+value = 16.66
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/google-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| CPM | $16.66 | $14.10 | +18.20% |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "العينة 19,981 براند، والعمود التاني هو السنة اللي قبلها. الصفحة مش بتفصل Search عن Shopping عن PMax."
+
+[[fact]]
+id = "google.cvr.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط نسبة التحويل من Google Ads"
+value = 3.03
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/google-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| CVR | 3.03% | 3.33% | -9.01% |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "العينة 19,981 براند، والعمود التاني هو السنة اللي قبلها. الصفحة مش بتفصل Search عن Shopping عن PMax."
+
+[[fact]]
+id = "google.ctr.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط CTR على Google Ads"
+value = 1.74
+unit = "percent"
+source_url = "https://www.triplewhale.com/blog/google-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| CTR | 1.74% | 1.50% | +15.94% |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "العينة 19,981 براند، والعمود التاني هو السنة اللي قبلها. الصفحة مش بتفصل Search عن Shopping عن PMax."
+
+[[fact]]
+id = "google.roas.ecom.global.2026"
+market = "global"
+claim_ar = "متوسط ROAS على Google Ads"
+value = 3.15
+unit = "ratio"
+source_url = "https://www.triplewhale.com/blog/google-ads-benchmarks.md"
+source_type = "benchmark"
+quote = "| ROAS | 3.15 | 3.38 | -6.83% |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "العينة 19,981 براند، والعمود التاني هو السنة اللي قبلها. الصفحة مش بتفصل Search عن Shopping عن PMax."
+
+[[fact]]
+id = "google.search.cpc.all.us.2026"
+market = "US"
+claim_ar = "متوسط سعر النقرة في Google Search لكل المجالات"
+value = 5.42
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "The average cost per click in Google Ads in 2026 is $5.42."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس."
+
+[[fact]]
+id = "google.search.cvr.all.us.2026"
+market = "US"
+claim_ar = "متوسط نسبة التحويل في Google Search لكل المجالات"
+value = 8.18
+unit = "percent"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "The average conversion rate in Google Ads in 2026 is 8.18%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. التحويل هنا ممكن يكون lead مش بيعة."
+
+[[fact]]
+id = "google.search.cpc.shopping.us.2026"
+market = "US"
+claim_ar = "سعر النقرة في Google Search لمجال الهدايا والمقتنيات"
+value = 4.14
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "| Shopping, Collectibles & Gifts | 8.28% | $4.14 | 4.01% | $49.40 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. ترتيب الأعمدة: CTR ثم CPC ثم CVR ثم CPL."
+
+[[fact]]
+id = "google.search.cpl.shopping.us.2026"
+market = "US"
+claim_ar = "تكلفة التحويل في Google Search لمجال الهدايا والمقتنيات"
+value = 49.4
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "| Shopping, Collectibles & Gifts | 8.28% | $4.14 | 4.01% | $49.40 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. ترتيب الأعمدة: CTR ثم CPC ثم CVR ثم CPL."
+
+[[fact]]
+id = "google.search.cpc.fashion.us.2026"
+market = "US"
+claim_ar = "سعر النقرة في Google Search لمجال الأزياء والمجوهرات"
+value = 4.44
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "| Apparel / Fashion & Jewelry | 6.64% | $4.44 | 4.50% | $97.51 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. ترتيب الأعمدة: CTR ثم CPC ثم CVR ثم CPL."
+
+[[fact]]
+id = "google.search.cpl.fashion.us.2026"
+market = "US"
+claim_ar = "تكلفة التحويل في Google Search لمجال الأزياء والمجوهرات"
+value = 97.51
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "| Apparel / Fashion & Jewelry | 6.64% | $4.44 | 4.50% | $97.51 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. ترتيب الأعمدة: CTR ثم CPC ثم CVR ثم CPL."
+
+[[fact]]
+id = "google.search.cpc.furniture.us.2026"
+market = "US"
+claim_ar = "سعر النقرة في Google Search لمجال الأثاث"
+value = 3.97
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "| Furniture | 6.57% | $3.97 | 2.99% | $106.70 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. ترتيب الأعمدة: CTR ثم CPC ثم CVR ثم CPL."
+
+[[fact]]
+id = "google.search.cpl.furniture.us.2026"
+market = "US"
+claim_ar = "تكلفة التحويل في Google Search لمجال الأثاث"
+value = 106.7
+unit = "USD"
+source_url = "https://www.wordstream.com/blog/2026-google-ads-benchmarks"
+source_type = "benchmark"
+quote = "| Furniture | 6.57% | $3.97 | 2.99% | $106.70 |"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03"
+notes = "13,474 حملة Search في أمريكا من أبريل 2025 لمارس 2026، والرقم median. Search بس، مش Shopping، وفيه شركات خدمات و leads مش متاجر بس. ترتيب الأعمدة: CTR ثم CPC ثم CVR ثم CPL."
+
+[[fact]]
+id = "google.shopping.cpc.eu.2026"
+market = "EU"
+claim_ar = "سعر النقرة في Google Shopping في أوروبا"
+value = 0.37
+unit = "EUR"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/metrics/cpc/"
+source_type = "benchmark"
+quote = "The median ecommerce CPC accross Europe currently sits at €0.42 for PMax, €0.37 for Shopping."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "median لمتاجر أوروبا، محسوب على 650 مليون يورو إنفاق."
+
+[[fact]]
+id = "google.pmax.cpc.eu.2026"
+market = "EU"
+claim_ar = "سعر النقرة في Performance Max في أوروبا"
+value = 0.42
+unit = "EUR"
+source_url = "https://smarter-ecommerce.com/en/smec-market-observer/metrics/cpc/"
+source_type = "benchmark"
+quote = "The median ecommerce CPC accross Europe currently sits at €0.42 for PMax, €0.37 for Shopping."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "median لمتاجر أوروبا، محسوب على 650 مليون يورو إنفاق."
+
+# نسبة التحويل في المتجر وترك السلة
+
+[[fact]]
+id = "store.cvr.shopify.median.2026"
+market = "global"
+claim_ar = "نسبة التحويل عند المتجر المتوسط (median) على Shopify"
+value = 1.5
+unit = "percent"
+source_url = "https://www.littledata.io/ecommerce-conversion-rate"
+source_type = "benchmark"
+quote = "Median 1.5% across 530 Shopify stores, December 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "530 متجر Shopify، بيانات 90 يوم من 21 سبتمبر لـ 19 ديسمبر 2026 (يعني فيها Black Friday)."
+
+[[fact]]
+id = "store.cvr.shopify.mean.2026"
+market = "global"
+claim_ar = "المتوسط الحسابي لنسبة التحويل على Shopify"
+value = 2.2
+unit = "percent"
+source_url = "https://www.littledata.io/ecommerce-conversion-rate"
+source_type = "benchmark"
+quote = "The mean is 2.2%: higher than the median because a minority of stores convert far above the rest."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-23"
+notes = "530 متجر Shopify، بيانات 90 يوم من 21 سبتمبر لـ 19 ديسمبر 2026 (يعني فيها Black Friday). احسب خطتك على الـ median مش على الرقم ده."
+
+[[fact]]
+id = "store.cvr.irp.uk.2026-11"
+market = "GB"
+claim_ar = "متوسط نسبة تحويل المتاجر في نوفمبر 2026 (IRP Commerce)"
+value = 2.12
+unit = "percent"
+source_url = "https://www.irpcommerce.com/ecommercemarketdata.aspx"
+source_type = "benchmark"
+quote = "The average conversion rate in the eCommerce Market decreased by 6.18% from 2.25% to 2.12% in November 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "الأرقام بالإسترليني، بس الصفحة مش كاتبة البلد ولا عدد المتاجر، فاعتبار السوق بريطانيا استنتاج من العملة."
+
+[[fact]]
+id = "store.aov.irp.uk.2026-11"
+market = "GB"
+claim_ar = "متوسط قيمة الأوردر في نوفمبر 2026 (IRP Commerce)"
+value = 130.1
+unit = "GBP"
+source_url = "https://www.irpcommerce.com/ecommercemarketdata.aspx"
+source_type = "benchmark"
+quote = "Average Order Values in the eCommerce Market decreased by 1.86% from £132.57 to £130.10 in November 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "الأرقام بالإسترليني، بس الصفحة مش كاتبة البلد ولا عدد المتاجر، فاعتبار السوق بريطانيا استنتاج من العملة."
+
+[[fact]]
+id = "store.cpa.irp.uk.2026-11"
+market = "GB"
+claim_ar = "تكلفة اكتساب الأوردر كنسبة من قيمته (IRP Commerce)"
+value = 8.86
+unit = "percent"
+source_url = "https://www.irpcommerce.com/ecommercemarketdata.aspx"
+source_type = "benchmark"
+quote = "The average CPA in the eCommerce Market increased by 16.11% from 7.63% to 8.86% in November 2026 compared to November 2025."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "الأرقام بالإسترليني، بس الصفحة مش كاتبة البلد ولا عدد المتاجر، فاعتبار السوق بريطانيا استنتاج من العملة. الرقم نسبة مئوية، مش مبلغ."
+
+[[fact]]
+id = "store.cvr.desktop.2026"
+market = "global"
+claim_ar = "متوسط نسبة التحويل من الكمبيوتر"
+value = 3.4
+unit = "percent"
+source_url = "https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates"
+source_type = "secondary"
+quote = "Contentsquare's 2026 report found that desktop conversion rates averaged 3.4%, compared to 2% for mobile shoppers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-10"
+notes = "Shopify ناقلة عن Contentsquare."
+
+[[fact]]
+id = "store.cvr.mobile.2026"
+market = "global"
+claim_ar = "متوسط نسبة التحويل من الموبايل"
+value = 2
+unit = "percent"
+source_url = "https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates"
+source_type = "secondary"
+quote = "Contentsquare's 2026 report found that desktop conversion rates averaged 3.4%, compared to 2% for mobile shoppers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-10"
+notes = "Shopify ناقلة عن Contentsquare. عينة Littledata طالع فيها الموبايل أعلى من الكمبيوتر، فالمصادر مش متفقة."
+
+[[fact]]
+id = "store.cvr.dynamicyield.global"
+market = "global"
+claim_ar = "متوسط نسبة التحويل العالمي عند Dynamic Yield"
+value = 2.69
+unit = "percent"
+source_url = "https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates"
+source_type = "secondary"
+quote = "the average global ecommerce conversion rate is 2.69%"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-08-10"
+notes = "Shopify ناقلة عن Dynamic Yield، والصفحة الأصلية ما فتحتش."
+
+[[fact]]
+id = "cart.abandonment.avg"
+market = "global"
+claim_ar = "متوسط نسبة ترك السلة من غير شرا"
+value = 70.22
+unit = "percent"
+source_url = "https://baymard.com/lists/cart-abandonment-rate"
+source_type = "benchmark"
+quote = "Based on the data we collected, we’ve calculated the average cart abandonment rate of 70.22%."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+notes = "متوسط 50 دراسة مختلفة."
+
+[[gap]]
+question = "نسب أسباب ترك السلة عند Baymard بالنص الحرفي"
+tried = "https://baymard.com/lists/cart-abandonment-rate اتقرت مرتين. الأسباب ظهرت (التكاليف الزيادة أول سبب)، بس النسبة والنص ما رجعوش مع بعض حرفي، فما اتكتبتش كحقيقة."
+
+[[gap]]
+question = "نسب التحويل حسب البلد والجهاز من Dynamic Yield"
+tried = "https://marketing.dynamicyield.com/benchmarks بتحول على صفحة تسويقية في Mastercard من غير أرقام."
+
+[[gap]]
+question = "نسبة تحويل المتاجر في مصر والسعودية والإمارات وتركيا"
+tried = "Littledata و IRP Commerce مش بيقسموا حسب البلد، ومفيش مصدر بعينة واضحة ظهر في البحث."
+
+# ميزانيات ومرحلة التعلم
+
+[[fact]]
+id = "snapchat.budget.min.daily"
+market = "global"
+claim_ar = "أقل صرف يومي على إعلانات Snapchat"
+value = 5
+unit = "USD/day"
+source_url = "https://forbusiness.snapchat.com/advertising/pricing"
+source_type = "official"
+quote = "The minimum spend per day is $5, although we recommend $20-50 per day."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Snapchat نفسها بتنصح بـ 20 لـ 50 دولار في اليوم."
+
+[[fact]]
+id = "pinterest.bid.floor.cpc.us"
+market = "US"
+claim_ar = "أقل عرض سعر للنقرة على Pinterest في أمريكا"
+value = 0.1
+unit = "USD"
+source_url = "https://help.pinterest.com/en/business/article/set-your-bid"
+source_type = "official"
+quote = "if you have a CPC campaign targeting US, UK, Canada, the bid floors are $0.10, £0.07, and $0.10 respectively."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الرقم جاي في مثال شرح جوه الصفحة، مش جدول أسعار."
+
+[[gap]]
+question = "أقل ميزانية يومية على Pinterest"
+tried = "صفحة set-your-bid في مساعدة Pinterest مش كاتبة رقم للميزانية."
+
+[[fact]]
+id = "meta.budget.daily.overspend"
+market = "global"
+claim_ar = "أقصى نسبة ممكن Meta تصرفها زيادة عن الميزانية اليومية في يوم واحد"
+value = 25
+unit = "percent"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/budgets"
+source_type = "official"
+quote = "On those days, up to 25% more than your daily budget may be spent."
+accessed = 2026-12-30
+confidence = "high"
+notes = "سيب هامش على الكارت."
+
+[[fact]]
+id = "meta.learning.events.secondary"
+market = "global"
+claim_ar = "عدد التحويلات المطلوب في 7 أيام عشان الـ ad set يخرج من مرحلة التعلم"
+value = 50
+unit = "events/week"
+source_url = "https://www.jonloomer.com/learning-phase/"
+source_type = "secondary"
+quote = "But now I'm back to 50 optimized events in seven days."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-07-14"
+notes = "صفحة Meta الرسمية رفضت القراءة. Jon Loomer كاتب إن بعض الحسابات شافت 10 تحويلات في 3 أيام فترة. يعني لو الـ CPA عندك 20 دولار، محتاج حوالي 1000 دولار في الأسبوع لكل ad set."
+
+[[fact]]
+id = "meta.learning.fail.status"
+market = "global"
+claim_ar = "معنى حالة FAIL في مرحلة التعلم"
+value = "learning limited"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-learning-stage-info/"
+source_type = "official"
+quote = "The ad set isn’t generating enough results to exit the learning phase."
+accessed = 2026-12-30
+confidence = "high"
+
+# الإيميل والرسائل: النتائج
+
+[[fact]]
+id = "klaviyo.cart.rpr.email.2026"
+market = "global"
+claim_ar = "متوسط الإيراد لكل مستلم من إيميلات السلة المتروكة"
+value = 6.77
+unit = "USD/recipient"
+source_url = "https://www.klaviyo.com/blog/abandoned-cart-benchmarks?isVariant=b"
+source_type = "benchmark"
+quote = "Abandoned cart flows average $6.77 in revenue per recipient for email and $4.48 for text messaging."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-02"
+notes = "أكتر من 110,000 عميل عند Klaviyo. Klaviyo بتبيع الأداة، فخد الرقم بحذر."
+
+[[fact]]
+id = "klaviyo.cart.rpr.sms.2026"
+market = "global"
+claim_ar = "متوسط الإيراد لكل مستلم من رسائل السلة المتروكة"
+value = 4.48
+unit = "USD/recipient"
+source_url = "https://www.klaviyo.com/blog/abandoned-cart-benchmarks?isVariant=b"
+source_type = "benchmark"
+quote = "Abandoned cart flows average $6.77 in revenue per recipient for email and $4.48 for text messaging."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-02"
+notes = "أكتر من 110,000 عميل عند Klaviyo. Klaviyo بتبيع الأداة، فخد الرقم بحذر."
+
+[[fact]]
+id = "klaviyo.cart.rpr.email.top10.2026"
+market = "global"
+claim_ar = "إيراد إيميل السلة المتروكة عند أحسن 10%"
+value = 13.7
+unit = "USD/recipient"
+source_url = "https://www.klaviyo.com/blog/abandoned-cart-benchmarks?isVariant=b"
+source_type = "benchmark"
+quote = "The top 10% of brands reach $13.70 in email revenue per recipient and $8.69 for text messaging."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-02"
+notes = "أكتر من 110,000 عميل عند Klaviyo. Klaviyo بتبيع الأداة، فخد الرقم بحذر."
+
+[[fact]]
+id = "klaviyo.flows.vs.campaigns.orders"
+market = "global"
+claim_ar = "الإيميلات الأوتوماتيك بتجيب أوردرات قد إيه مقارنة بالحملات العادية"
+value = 13
+unit = "x"
+source_url = "https://klaviyo.com/au/products/email-marketing/benchmarks"
+source_type = "benchmark"
+quote = "13× higher placed order rates than campaigns."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-03"
+notes = "أكتر من 183,000 عميل عند Klaviyo. اعمل الـ flows الأول قبل ما تبعت حملات."
+
+[[fact]]
+id = "klaviyo.flows.vs.campaigns.rpr"
+market = "global"
+claim_ar = "إيراد الإيميل الأوتوماتيك لكل مستلم مقارنة بالحملات"
+value = 18
+unit = "x"
+source_url = "https://klaviyo.com/au/products/email-marketing/benchmarks"
+source_type = "benchmark"
+quote = "average revenue per recipient (RPR) that’s nearly 18× higher than campaigns."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-03"
+notes = "أكتر من 183,000 عميل عند Klaviyo."
+
+# TikTok حسب المجال
+
+[[fact]]
+id = "tiktok.cpa.apparel.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على TikTok في الملابس"
+value = 20.52
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "Apparel and Accessories | $20.52 | -9.81%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.cpa.beauty.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على TikTok في التجميل"
+value = 7.7
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "Beauty | $7.70 | -63.74%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد. الـ CPA رخيص بس الـ ROAS في نفس الصفحة 0.34، فالرقم لوحده مضلل."
+
+[[fact]]
+id = "tiktok.cpa.home.global.2026"
+market = "global"
+claim_ar = "متوسط CPA على TikTok في البيت والجنينة"
+value = 16.99
+unit = "USD"
+source_url = "https://www.triplewhale.com/blog/tiktok-benchmarks.md"
+source_type = "benchmark"
+quote = "Home and Garden | $16.99 | -26.21%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من 6,000 براند، من نوفمبر 2025 لأكتوبر 2026. مفيش تقسيم حسب البلد."
+
+[[fact]]
+id = "tiktok.learning.results"
+market = "global"
+claim_ar = "بعد كام نتيجة التذبذب بيقل في مرحلة التعلم على TikTok"
+value = 25
+unit = "results"
+source_url = "https://ads.tiktok.com/help/article/learning-phase?q=learning+phase&redirected=2"
+source_type = "official"
+quote = "starts to decline after about 25 campaign results or 7 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة مش بتدي رقم خروج قاطع، بس بتنصح ما توقفش الحملة ولا تعدلها في الفترة دي."
+
+# سياسات بتوقف متاجر الدروب شيبنج
+
+[[fact]]
+id = "google.merchant.suspension.egregious"
+market = "global"
+claim_ar = "إيه اللي بيحصل في المخالفات الجسيمة في Merchant Center (زي التسعير المضلل)"
+value = "suspended without warning"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "your Google Merchant Center accounts will be suspended upon detection and without prior warning."
+accessed = 2026-12-30
+confidence = "high"
+notes = "المخالفات الجسيمة زي ممارسات تجارية غير مقبولة وتسعير فيه رسوم مخفية."
+
+[[fact]]
+id = "google.merchant.unavailable.offers"
+market = "global"
+claim_ar = "الإعلان عن منتج أو عرض مش متاح فعلا في Merchant Center"
+value = "not allowed"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "Promising products or promotional offers that aren't available for users is not allowed."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة ضاربة مثال بإنك توحي إن الشحن محلي وسريع والمنتج جاي من مكان تاني. دي أخطر نقطة على الدروب شيبنج."
+
+[[fact]]
+id = "google.merchant.warning.days"
+market = "global"
+claim_ar = "مهلة التحذير قبل إيقاف حساب Merchant Center في المخالفات غير الجسيمة"
+value = 7
+unit = "days"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "A warning will be issued at least 7 days prior to any suspension of your account."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده للعروض غير المتاحة والادعاءات غير الموثوقة، مش للمخالفات الجسيمة."
+
+[[fact]]
+id = "google.merchant.hidden.costs"
+market = "global"
+claim_ar = "إخفاء التكلفة الكاملة عن العميل في Merchant Center"
+value = "not allowed"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/6150127?hl=en"
+source_type = "official"
+quote = "Failure to clearly and conspicuously disclose the payment model or full expense that a user will bear"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زي ضرايب أو رسوم مخفية، أو اشتراك متكرر مش مكتوب."
+
+# واتساب: قواعد
+
+[[fact]]
+id = "whatsapp.service.window"
+market = "global"
+claim_ar = "مدة نافذة خدمة العميل بعد آخر رسالة منه"
+value = 24
+unit = "hours"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+source_type = "official"
+quote = "When a WhatsApp user messages you or calls you, a 24-hour timer called a customer service window starts."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بره النافذة لازم تبعت template مدفوع."
+
+[[fact]]
+id = "whatsapp.service.charged.from"
+market = "global"
+claim_ar = "تاريخ بداية الدفع على رسائل الرد على العميل"
+value = "2026-10-01"
+unit = "date"
+source_url = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md"
+source_type = "official"
+quote = "Meta will stop delivering service messages as of when they become charged on October 1, 2026."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لو مفيش وسيلة دفع على الحساب، الرسائل بتقف. ورسائل utility جوه النافذة بقت بفلوس كمان من نفس التاريخ."
+
+[[gap]]
+question = "نص سياسات إعلانات Meta: الادعاءات المضللة، الصفات الشخصية، قبل وبعد، التخسيس، التقليد، والممارسات غير المقبولة"
+tried = "ميزانية القراءة المشتركة (web-fetch) خلصت قبل ما الصفحة تتقرى. الصفحات اللي ظهرت في البحث: transparency.meta.com تحت /policies/ad-standards/ (unacceptable-business-practices و privacy-violations-personal-attributes و health-wellness)."
+
+[[gap]]
+question = "تأثير درجة تقييم العملاء (feedback score) على الإعلانات عند Meta، وتقييد الحسابات"
+tried = "ميزانية القراءة المشتركة (web-fetch) خلصت قبل ما الصفحة تتقرى. ظهر about.fb.com (2018) ومقالات طرف تالت، وما اتقروش."
+
+[[gap]]
+question = "أقل ميزانية يومية رسمية على Meta"
+tried = "صفحة budgets في developers.facebook.com مفيهاش أرقام الحد الأدنى. وصفحة minimum_budgets (Ad Account Minimum Budgets) ظهرت في البحث وما اتقرتش."
+
+[[gap]]
+question = "عدد الأحداث الرسمي لمرحلة التعلم من Meta"
+tried = "صفحة About learning limited على facebook.com رفضت القراءة (robots_disallowed). متسجل مصدر ثانوي بس."
+
+[[gap]]
+question = "رسوم الموقع من Meta في إيطاليا وإسبانيا، وتاريخ التطبيق النهائي"
+tried = "خبر Reuters قال ست دول ومن 1 يوليو 2026، والمقتطف المقروء سمّى بريطانيا وفرنسا والنمسا وتركيا بس. عناوين LinkedIn في البحث بتقول 1 أكتوبر، وما اتقرتش."
+
+[[gap]]
+question = "ضريبة القيمة المضافة في مصر على إعلانات Meta و TikTok، وضريبة السعودية والإمارات على Google"
+tried = "صفحة ضرايب Google اتقرت لأول 100,000 حرف بس، والسعودية والإمارات ما ظهروش في الجزء ده. ضريبة Meta و TikTok ما اتبحثش فيها."
+
+[[gap]]
+question = "سياسات إعلانات TikTok (ادعاءات مضللة، إدارة الوزن، ملكية فكرية) وسياسة Misrepresentation في Google Ads"
+tried = "ميزانية القراءة المشتركة (web-fetch) خلصت قبل ما الصفحة تتقرى. الصفحات الرسمية ظهرت في البحث على ads.tiktok.com و support.google.com/adspolicy."
+
+[[gap]]
+question = "CPM على Meta في تركيا"
+tried = "جدول Lebesgue (50 بلد) مفيهوش تركيا، وصفحة get-ryze كاتبة إن مفيش رقم منشور."
+
+[[gap]]
+question = "CPM و CPC على TikTok حسب البلد، و CPC على Meta"
+tried = "Triple Whale بتنشر رقم عام من غير بلد ومن غير CPC. Lebesgue عندها CPC حسب المجال، بس النص الحرفي ما رجعش."
+
+[[gap]]
+question = "أرقام CPM و CPC على Pinterest و Snapchat"
+tried = "ما اتبحثش عنها قبل ما ميزانية القراءة تخلص."
+
+[[gap]]
+question = "أسعار المؤثرين ونسب عمولة الأفلييت"
+tried = "ما اتبحثش عنها قبل ما ميزانية القراءة تخلص."
+
+[[gap]]
+question = "قاعدة الموافقة المسبقة (opt-in) في واتساب، و CAN-SPAM، وقواعد رسائل SMS"
+tried = "ما اتبحثش عنها قبل ما ميزانية القراءة تخلص."
+
+[[gap]]
+question = "أسعار Klaviyo و Omnisend و Brevo، ونسب Omnisend للإيميل الأوتوماتيك"
+tried = "تقرير Omnisend 2026 رجع client_error. صفحات الأسعار ما اتقرتش."
+
+[[gap]]
+question = "ملف أسعار واتساب الرسمي من Meta بالدولار"
+tried = "صفحة Meta بتشاور على ملفات CSV و PDF من غير لينكات، وجدول whatsappbusiness.com تفاعلي وما حملش. الأسعار المسجلة من مزود الخدمة Gallabox، ونسب Salesforce بين البلاد متسقة معاها."

@@ -1,0 +1,1923 @@
+# Market size and buyer behaviour facts. Country base data (population, income, FX) is in data/markets/worldbank.csv.
+
+[[fact]]
+id = "us.ecom.share.2026q3"
+market = "US"
+claim_ar = "نصيب الأونلاين من مبيعات التجزئة في أمريكا، الربع التالت 2026"
+value = 17.9
+unit = "percent"
+source_url = "https://www.census.gov/retail/ecommerce.html"
+source_type = "government"
+quote = "E-commerce sales in the third quarter of 2026 accounted for 17.9 percent of total sales."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-19"
+notes = "رقم معدّل موسميا. من غير تعديل موسمي 17.2%."
+
+[[fact]]
+id = "us.ecom.sales.2026q3"
+market = "US"
+claim_ar = "مبيعات التجزئة الأونلاين في أمريكا في الربع التالت 2026"
+value = 347.3
+unit = "billion USD/quarter"
+source_url = "https://www.census.gov/retail/ecommerce.html"
+source_type = "government"
+quote = "was $347.3 billion, an increase of 1.6 percent (±0.4 percent) from the second quarter of 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-19"
+notes = "معدّل موسميا ومش معدّل بالتضخم."
+
+[[fact]]
+id = "us.ecom.growth.2026q3"
+market = "US"
+claim_ar = "نمو الأونلاين في أمريكا سنة على سنة، الربع التالت 2026"
+value = 10.4
+unit = "percent"
+source_url = "https://www.census.gov/retail/ecommerce.html"
+source_type = "government"
+quote = "The third quarter 2026 e-commerce estimate increased 10.4 percent (±0.9 percent) from the third quarter of 2025"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-19"
+
+[[fact]]
+id = "us.ecom.share_nsa.2026q3"
+market = "US"
+claim_ar = "نصيب الأونلاين في أمريكا من غير تعديل موسمي، الربع التالت 2026"
+value = 17.2
+unit = "percent"
+source_url = "https://www.census.gov/retail/mrts/www/data/pdf/ec_current.pdf"
+source_type = "government"
+quote = "Ecommerce sales in the third quarter of 2026 accounted for 17.2 percent of total sales."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-19"
+
+[[fact]]
+id = "gb.ecom.share.2026-11"
+market = "GB"
+claim_ar = "نصيب الأونلاين من التجزئة في بريطانيا، نوفمبر 2026"
+value = 29.8
+unit = "percent"
+source_url = "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026"
+source_type = "government"
+quote = "the proportion of sales made online rose from 29.2% in October 2026 to 29.8% in November 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-18"
+notes = "أعلى من أمريكا بكتير، بس الرقم لشهر Black Friday وماراجعتش فرق تعريف التجزئة عن الأمريكي، فالمقارنة تقريبية."
+
+[[fact]]
+id = "gb.ecom.growth.2026-11"
+market = "GB"
+claim_ar = "نمو قيمة الأونلاين في بريطانيا في نوفمبر 2026 عن نوفمبر 2025"
+value = 11.6
+unit = "percent"
+source_url = "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026"
+source_type = "government"
+quote = "were 11.6% higher compared with November 2025."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-18"
+
+[[fact]]
+id = "eu.buyers.share.2025"
+market = "EU"
+claim_ar = "نسبة مستخدمي الإنترنت في الاتحاد الأوروبي اللي اشتروا أونلاين في 2025"
+value = 78
+unit = "percent"
+source_url = "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/46776.pdf"
+source_type = "government"
+quote = "with 78% among them having bought or ordered goods or services."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+
+[[fact]]
+id = "eu.buyers.no_problem.2025"
+market = "EU"
+claim_ar = "نسبة المشترين الأونلاين في أوروبا اللي ماقابلوش أي مشكلة"
+value = 63
+unit = "percent"
+source_url = "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/46776.pdf"
+source_type = "government"
+quote = "In 2025, 63% of e-shoppers reported having encountered no problem when purchasing online."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-02"
+notes = "يعني أكتر من التلت قابلتهم مشكلة. خدمة العملاء والشحن ميزة تنافسية."
+
+[[fact]]
+id = "tr.ecom.volume.2025"
+market = "TR"
+claim_ar = "حجم التجارة الإلكترونية في تركيا 2025 (كل الأنواع، مش تجزئة بس)"
+value = 4567
+unit = "billion TRY/year"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "yüzde 52,2 artarak 4 trilyon 567 milyar liraya ulaştığını"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+derived = "4 trilyon 567 milyar = 4567 billion"
+notes = "الرقم فيه سفر وخدمات وكل حاجة. للمنتجات استخدم tr.ecom.retail.2025. النمو اسمي وفيه تضخم كبير."
+
+[[fact]]
+id = "tr.ecom.retail.2025"
+market = "TR"
+claim_ar = "حجم التجزئة الأونلاين في تركيا 2025"
+value = 2457
+unit = "billion TRY/year"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "Perakende e-ticaret ise 2025'te bir önceki yıla göre yüzde 51,8 artışla 2 trilyon 457 milyar liraya yükseldi."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+derived = "2 trilyon 457 milyar = 2457 billion"
+
+[[fact]]
+id = "tr.ecom.retail_growth.2025"
+market = "TR"
+claim_ar = "نمو التجزئة الأونلاين في تركيا 2025 (اسمي)"
+value = 51.8
+unit = "percent"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "Perakende e-ticaret ise 2025'te bir önceki yıla göre yüzde 51,8 artışla 2 trilyon 457 milyar liraya yükseldi."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+notes = "التضخم في تركيا في 2025 كان حوالي 35% حسب ملف worldbank.csv، يعني النمو الحقيقي أقل بكتير."
+
+[[fact]]
+id = "tr.ecom.volume_usd.2025"
+market = "TR"
+claim_ar = "حجم التجارة الإلكترونية في تركيا 2025 بالدولار"
+value = 115.5
+unit = "billion USD/year"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "Yaklaşık 115,5 milyar dolara geliyor"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+
+[[fact]]
+id = "tr.ecom.share.2025"
+market = "TR"
+claim_ar = "نصيب التجارة الإلكترونية من إجمالي التجارة في تركيا 2025"
+value = 19.5
+unit = "percent"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "e-Ticaretin toplam ticaretteki payı da yüzde 19,5 civarında."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-12"
+notes = "الوزير قال حوالي. في صحف نقلت عن التقرير نفسه 19.3%."
+
+[[fact]]
+id = "tr.ecom.businesses.2025"
+market = "TR"
+claim_ar = "عدد الأنشطة اللي بتبيع أونلاين في تركيا"
+value = 634
+unit = "thousand businesses"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "634 bin işletmenin e-ticaret yaptığını"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+
+[[fact]]
+id = "tr.ecom.top_category.fashion.2025"
+market = "TR"
+claim_ar = "أكبر قطاع في تجارة تركيا الإلكترونية: لبس وجزم وإكسسوارات"
+value = 428
+unit = "billion TRY/year"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "bu sektörün 428 milyar lira ile ilk sırada yer aldığını"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+
+[[fact]]
+id = "tr.ecom.category.electronics.2025"
+market = "TR"
+claim_ar = "حجم الإلكترونيات أونلاين في تركيا 2025"
+value = 304
+unit = "billion TRY/year"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "304 milyar lira ile elektronik"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+
+[[fact]]
+id = "tr.ecom.women_share.2025"
+market = "TR"
+claim_ar = "نصيب الستات من قيمة الإنفاق الأونلاين في تركيا"
+value = 56
+unit = "percent"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "e-Ticaret harcamalarının hacim bazında yüzde 56'sını kadınlar yapıyor."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+
+[[fact]]
+id = "tr.payment.card_share.2025"
+market = "TR"
+claim_ar = "نصيب الكروت من مدفوعات التجارة الإلكترونية في تركيا"
+value = 66.7
+unit = "percent"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "ödemelerin 3'te 2'sinin kartlı sistemlerle yapıldığını"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-12"
+derived = "تلتين = 2/3 = 66.7%"
+notes = "الباقي تحويل بنكي ودفع عند الاستلام، والصفحة مافصلتش كل واحد لوحده."
+
+[[fact]]
+id = "tr.export.ecom.2025"
+market = "TR"
+claim_ar = "إيراد التصدير الإلكتروني من تركيا 2025"
+value = 5.1
+unit = "billion USD/year"
+source_url = "https://ticaret.gov.tr/haberler/turkiyede-e-ticaret-hacmi-2025te-4-6-trilyon-liraya-ulasti"
+source_type = "government"
+quote = "e-İhracatta geçen yıl 5,1 milyar dolar döviz kazancı sağlandığını"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-12"
+
+[[fact]]
+id = "sa.ecom.mada.2026-07"
+market = "SA"
+claim_ar = "مبيعات التجارة الإلكترونية بكروت مدى في السعودية، يوليو 2026"
+value = 37.6
+unit = "billion SAR/month"
+source_url = "https://saudigazette.com.sa/article/664413"
+source_type = "secondary"
+quote = "surged 11.8 percent, reaching SR37.6 billion during July 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-08"
+notes = "الأصل نشرة البنك المركزي السعودي. الرقم مدى بس، من غير Visa/Mastercard الائتمانية والمحافظ والـ COD."
+
+[[fact]]
+id = "sa.ecom.mada.2026q2"
+market = "SA"
+claim_ar = "مبيعات التجارة الإلكترونية بمدى في السعودية، الربع التاني 2026"
+value = 101.4
+unit = "billion SAR/quarter"
+source_url = "https://saudigazette.com.sa/article/664413"
+source_type = "secondary"
+quote = "SR101.4 billion in the second quarter of 2026, compared to SR98.3 billion in the first quarter of 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-08"
+
+[[fact]]
+id = "sa.ecom.mada_growth.2026q2"
+market = "SA"
+claim_ar = "نمو مبيعات مدى الأونلاين في السعودية سنة على سنة، الربع التاني 2026"
+value = 32.3
+unit = "percent"
+source_url = "https://saudigazette.com.sa/article/664413"
+source_type = "secondary"
+quote = "increased by 32.3 percent in the second quarter of 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-08"
+
+[[fact]]
+id = "sa.payment.electronic_share.2025"
+market = "SA"
+claim_ar = "نصيب المدفوعات الإلكترونية من مدفوعات التجزئة في السعودية 2025"
+value = 85
+unit = "percent"
+source_url = "https://www.sama.gov.sa/en-us/mediacenter/news/pages/news-1139.aspx"
+source_type = "official"
+quote = "electronic payments accounted for 85% of total retail payments in 2025, up from 79% in 2024"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-04-12"
+notes = "كل التجزئة مش الأونلاين بس، بس بيقول إن الدفع بالكارت هناك عادي جدا."
+
+[[fact]]
+id = "eg.ecom.volume.2025.economist"
+market = "EG"
+claim_ar = "حجم التجارة الإلكترونية في مصر 2025 حسب أستاذ اقتصاد في التلفزيون"
+value = 170
+unit = "billion EGP/year"
+source_url = "https://www.maspero.eg/tv/2026/11/22/1007816/الشافعي-170-مليار-جنيه-حجم-التجارة-الإلكترونية-في-مصر"
+source_type = "secondary"
+quote = "حجم التجارة الإلكترونية في مصر وصل عام 2025 إلى 170 مليار جنيه"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-22"
+notes = "تصريح تلفزيوني من غير مصدر منشور. شركات أبحاث بتقول أرقام أكبر منه بمرتين أو أكتر. ماتبنيش عليه دراسة جدوى."
+
+[[fact]]
+id = "eg.ecom.clothing_share.economist"
+market = "EG"
+claim_ar = "نصيب اللبس من التجارة الإلكترونية في مصر حسب نفس التصريح"
+value = 78
+unit = "percent"
+source_url = "https://www.maspero.eg/tv/2026/11/22/1007816/الشافعي-170-مليار-جنيه-حجم-التجارة-الإلكترونية-في-مصر"
+source_type = "secondary"
+quote = "تجارة الملابس تستحوذ على نحو 78% من حجم التجارة الإلكترونية"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-22"
+notes = "رقم عالي بشكل مريب ومن غير مصدر."
+
+[[fact]]
+id = "eg.wallets.count.2026h1"
+market = "EG"
+claim_ar = "عدد محافظ الموبايل في مصر، النص الأول 2026"
+value = 57.01
+unit = "million wallets"
+source_url = "https://almalnews.com/2134347/تنظيم-الاتصالات-2-96-تريليون-جنيه-حجم/"
+source_type = "secondary"
+quote = "بلغ إجمالي عدد المحافظ الإلكترونية 57.01 مليون محفظة على مستوى الجمهورية"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+notes = "الأصل تقرير الجهاز القومي لتنظيم الاتصالات. محفظة مش شخص."
+
+[[fact]]
+id = "eg.wallets.value.2026h1"
+market = "EG"
+claim_ar = "قيمة عمليات محافظ الموبايل في مصر، النص الأول 2026"
+value = 2.96
+unit = "trillion EGP/half-year"
+source_url = "https://almalnews.com/2134347/تنظيم-الاتصالات-2-96-تريليون-جنيه-حجم/"
+source_type = "secondary"
+quote = "بلغ عدد العمليات المالية المنفذة 2.22 مليار عملية بقيمة إجمالية تبلغ 2.96 تريليون جنيه"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+notes = "أغلبها تحويلات بين أفراد، مش شراء أونلاين."
+
+[[fact]]
+id = "eg.wallets.value_growth.2026h1"
+market = "EG"
+claim_ar = "نمو قيمة عمليات المحافظ في مصر سنة على سنة"
+value = 56
+unit = "percent"
+source_url = "https://almalnews.com/2134347/تنظيم-الاتصالات-2-96-تريليون-جنيه-حجم/"
+source_type = "secondary"
+quote = "زيادة القيمة الإجمالية للعمليات المالية المنفذة بنسبة 56%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+
+[[fact]]
+id = "eg.ecom.gmv_claim.2028"
+market = "EG"
+claim_ar = "توقع شركة أبحاث لحجم التجارة الإلكترونية في مصر 2028"
+value = 14.9
+unit = "billion USD/year"
+source_url = "https://egyptianstreets.com/2026/06/24/the-rise-of-online-shopping-how-e-commerce-became-one-of-egypts-fastest-growing-industries/"
+source_type = "secondary"
+quote = "could rise from roughly USD 9.1 billion (EGP 453 billion) in 2023 to about USD 14.9 billion (EGP 743 billion) by 2028"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-06-24"
+notes = "توقع من شركة بتبيع تقارير. قارنه بـ 170 مليار جنيه في eg.ecom.volume.2025.economist عشان تشوف قد إيه الأرقام متضاربة."
+
+[[fact]]
+id = "eg.social.identities.2026-10"
+market = "EG"
+claim_ar = "حسابات السوشيال ميديا في مصر، أكتوبر 2026"
+value = 57.5
+unit = "million identities"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "Egypt had 57.5 million social media user identities in October 2026, equating to 47.7 percent of the total population."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "حسابات مش أشخاص، ومبني على أرقام أدوات الإعلانات."
+
+[[fact]]
+id = "eg.internet.users.2026"
+market = "EG"
+claim_ar = "مستخدمين الإنترنت في مصر آخر 2026"
+value = 99.0
+unit = "million people"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "99.0 million individuals using the internet in Egypt at the end of 2026"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "eg.social.facebook.2026"
+market = "EG"
+claim_ar = "وصول إعلانات فيسبوك في مصر"
+value = 51.0
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "Data published in Meta's advertising resources indicate that Facebook had 51.0 million users in Egypt in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "eg.social.instagram.2026"
+market = "EG"
+claim_ar = "وصول إعلانات انستجرام في مصر"
+value = 22.0
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "Numbers published in Meta's advertising tools indicate that Instagram had 22.0 million users in Egypt in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "eg.social.tiktok.2026"
+market = "EG"
+claim_ar = "وصول إعلانات تيك توك في مصر (18 سنة وأكتر)"
+value = 57.5
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "TikTok had 57.5 million users aged 18 and above in Egypt in late 2026"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "تيك توك بقى أكبر من فيسبوك في أدوات الإعلانات."
+
+[[fact]]
+id = "eg.social.snapchat.2026"
+market = "EG"
+claim_ar = "وصول إعلانات سناب شات في مصر"
+value = 22.0
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "Snapchat had 22.0 million users in Egypt in late 2026"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "eg.social.youtube.2026"
+market = "EG"
+claim_ar = "وصول إعلانات يوتيوب في مصر"
+value = 53.1
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-egypt"
+source_type = "dataset"
+quote = "YouTube had 53.1 million users in Egypt in late 2026"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "tr.fx.usd.2026-12-25"
+market = "TR"
+claim_ar = "سعر الدولار بالليرة التركية (بيع، البنك المركزي التركي) 25 ديسمبر 2026"
+value = 51.5492
+unit = "TRY per USD"
+source_url = "https://www.foreks.com/haber/detay/6b2e61cd02cc4f6e734a8a60/FRKS/tr/tcmb-doviz-ve-efektif-kurlari-25-12-26/"
+source_type = "secondary"
+quote = "51,5492₺"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-25"
+notes = "ناقل عن TCMB. متوسط 2025 في ملف worldbank.csv كان حوالي 39.45، يعني الليرة نزلت كتير."
+
+[[fact]]
+id = "season.ramadan.2027.start"
+market = "GCC"
+claim_ar = "بداية رمضان 2027 المتوقعة فلكيا"
+value = "2027-02-08"
+unit = "date"
+source_url = "https://www.thenationalnews.com/news/uae/2026/09/09/ramadan-2027-dates-eid-al-fitr-holiday/"
+source_type = "secondary"
+quote = "the holy month is predicted to begin on February 8, 2027"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+notes = "متوقفة على رؤية الهلال، يوم زيادة أو نقص."
+
+[[fact]]
+id = "season.eid_fitr.2027"
+market = "GCC"
+claim_ar = "عيد الفطر 2027 المتوقع"
+value = "2027-03-09/10"
+unit = "date"
+source_url = "https://www.thenationalnews.com/news/uae/2026/09/09/ramadan-2027-dates-eid-al-fitr-holiday/"
+source_type = "secondary"
+quote = "Eid Al Fitr is expected to start on March 9 or March 10, 2027, subject to official moon-sighting confirmation."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-09"
+
+[[fact]]
+id = "season.eid_adha.2027"
+market = "GCC"
+claim_ar = "عيد الأضحى 2027 المتوقع"
+value = "2027-05-16/17"
+unit = "date"
+source_url = "https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates"
+source_type = "secondary"
+quote = "Eid Al Adha likely on Sunday, May 16 or Monday, May 17, 2027."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "sa.buyers.share.2025"
+market = "SA"
+claim_ar = "نسبة اللي بيشتروا أونلاين في السعودية"
+value = 76.9
+unit = "percent"
+source_url = "https://saudigazette.com.sa/article/663452/saudi-arabia/local-retailers-account-for-953-of-online-purchases-in-saudi-arabia"
+source_type = "secondary"
+quote = "with 76.9 percent purchasing products or services online, including 85.6 percent of women and 70.2 percent of men"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-03"
+notes = "الأصل تقرير Saudi Internet من هيئة الاتصالات CST. الستات بيشتروا أكتر من الرجالة بـ 15 نقطة."
+
+[[fact]]
+id = "sa.buyers.local_share.2025"
+market = "SA"
+claim_ar = "نسبة الشرا من متاجر محلية في السعودية"
+value = 95.3
+unit = "percent"
+source_url = "https://saudigazette.com.sa/article/663452/saudi-arabia/local-retailers-account-for-953-of-online-purchases-in-saudi-arabia"
+source_type = "secondary"
+quote = "Around 95.3 percent of online purchases in Saudi Arabia were made through local retailers"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-03"
+notes = "الأصل تقرير Saudi Internet من هيئة الاتصالات CST. السؤال متعدد الإجابات، فالرقم مع 55.4% عالمي بيعدي 100%. اقراها: أغلب الناس بتشتري محلي، ونصهم كمان بيشتري من بره."
+
+[[fact]]
+id = "sa.buyers.crossborder_share.2025"
+market = "SA"
+claim_ar = "نسبة الشرا من مواقع عالمية في السعودية"
+value = 55.4
+unit = "percent"
+source_url = "https://saudigazette.com.sa/article/663452/saudi-arabia/local-retailers-account-for-953-of-online-purchases-in-saudi-arabia"
+source_type = "secondary"
+quote = "compared with 55.4 percent through international shopping websites"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-03"
+notes = "الأصل تقرير Saudi Internet من هيئة الاتصالات CST."
+
+[[fact]]
+id = "sa.category.fashion.2025"
+market = "SA"
+claim_ar = "أكتر حاجة بتتشري أونلاين في السعودية: لبس وجزم"
+value = 87.7
+unit = "percent"
+source_url = "https://saudigazette.com.sa/article/663452/saudi-arabia/local-retailers-account-for-953-of-online-purchases-in-saudi-arabia"
+source_type = "secondary"
+quote = "Clothing and footwear were the most purchased online products at 87.7 percent"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-03"
+notes = "الأصل تقرير Saudi Internet من هيئة الاتصالات CST."
+
+[[fact]]
+id = "sa.category.cosmetics.2025"
+market = "SA"
+claim_ar = "نسبة شرا مستحضرات التجميل أونلاين في السعودية"
+value = 46.2
+unit = "percent"
+source_url = "https://saudigazette.com.sa/article/663452/saudi-arabia/local-retailers-account-for-953-of-online-purchases-in-saudi-arabia"
+source_type = "secondary"
+quote = "followed by cosmetics at 46.2 percent, groceries at 41.8 percent"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-03"
+notes = "الأصل تقرير Saudi Internet من هيئة الاتصالات CST."
+
+[[fact]]
+id = "eg.fx.usd.cbe.2026-12-28"
+market = "EG"
+claim_ar = "سعر الدولار الرسمي من البنك المركزي المصري (بيع) 28 ديسمبر 2026"
+value = 53.96
+unit = "EGP per USD"
+source_url = "https://www.bankygate.com/en/204169"
+source_type = "secondary"
+quote = "USD Buy 53.82 Sell 53.96"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-28"
+notes = "شريط أسعار في موقع Banky منسوب للبنك المركزي، مش صفحة البنك نفسه."
+
+[[fact]]
+id = "eg.fx.usd.nbe.2026-12-17"
+market = "EG"
+claim_ar = "سعر بيع الدولار في البنك الأهلي المصري 17 ديسمبر 2026"
+value = 54.25
+unit = "EGP per USD"
+source_url = "https://www.bankygate.com/en/204169"
+source_type = "secondary"
+quote = "The dollar price at the National Bank of Egypt was EGP 54.15 for buying and EGP 54.25 for selling."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-17"
+
+[[fact]]
+id = "eg.fx.usd.peak.2026-10-26"
+market = "EG"
+claim_ar = "الدولار عدى 56 جنيه في أكتوبر 2026"
+value = 56.18
+unit = "EGP per USD"
+source_url = "https://english.ahram.org.eg/News/580952.aspx"
+source_type = "secondary"
+quote = "The US dollar has breached the EGP 56 mark in Egypt, reaching EGP 56.18 in interbank and market transactions"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-26"
+notes = "السعر بيتهز 4 أو 5 جنيه في شهور. اللي بيدفع إعلانات بالدولار وبيحصّل بالجنيه لازم يسيب هامش للعملة."
+
+[[fact]]
+id = "eg.fx.monthly_drop.2026-10"
+market = "EG"
+claim_ar = "خسارة الجنيه قدام الدولار في أكتوبر 2026 لوحده"
+value = 5
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/580952.aspx"
+source_type = "secondary"
+quote = "The Egyptian pound has lost more than 5 percent of its value against the dollar this month"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-26"
+notes = "أكتر من 5% في أقل من شهر."
+
+[[fact]]
+id = "global.payment.wallets.2025"
+market = "global"
+claim_ar = "نصيب المحافظ الرقمية من التجارة الإلكترونية في العالم 2025"
+value = 56
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "Digital wallets accounted for 56% of global e-com and 33% of POS value in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "تقرير Worldpay السنوي، شركة مدفوعات. الرقم متأثر بالصين جدا."
+
+[[fact]]
+id = "global.payment.cards.2025"
+market = "global"
+claim_ar = "نصيب الكروت المباشرة من التجارة الإلكترونية في العالم 2025"
+value = 31
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "Direct use of cards represented 48% of POS and 31% of e-com transaction value globally in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "تقرير Worldpay السنوي، شركة مدفوعات."
+
+[[fact]]
+id = "global.payment.bnpl.2025"
+market = "global"
+claim_ar = "نصيب تطبيقات اشتري دلوقتي وادفع بعدين من الأونلاين في العالم 2025"
+value = 4
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "BNPL apps accounted for 4% of global e-com value in 2025 ($300b)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "تقرير Worldpay السنوي، شركة مدفوعات."
+
+[[fact]]
+id = "global.payment.a2a.2025"
+market = "global"
+claim_ar = "نصيب التحويل البنكي المباشر من الأونلاين في العالم 2025"
+value = 7
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "Direct A2A payments accounted for 7% of e-com and 4% of POS global value in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "تقرير Worldpay السنوي، شركة مدفوعات."
+
+[[fact]]
+id = "global.crossborder.temu_penetration.2025"
+market = "global"
+claim_ar = "وصول Temu بين مشترين الـ cross-border في 2025"
+value = 24
+unit = "percent"
+source_url = "https://www.ipc.be/news-portal/e-commerce/2026/01/13/08/38/ipc-cross-border-e-commerce-shopper-survey"
+source_type = "benchmark"
+quote = "from less than 1% in 2022 to 24% in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-13"
+notes = "استبيان IPC (اتحاد شركات البريد)، سبتمبر 2025، 30,970 مشارك من 37 دولة. كلهم مشترين من بره بلدهم. ده المنافس الحقيقي لأي دروب شيبر بيبيع نفس منتجات AliExpress."
+
+[[fact]]
+id = "global.crossborder.slow_delivery.2025"
+market = "global"
+claim_ar = "نسبة طرود الـ cross-border اللي بتاخد 15 يوم أو أكتر"
+value = 7
+unit = "percent"
+source_url = "https://www.ipc.be/news-portal/e-commerce/2026/01/13/08/38/ipc-cross-border-e-commerce-shopper-survey"
+source_type = "benchmark"
+quote = "The proportion of parcels taking 15+ days decreased sharply from 29% in 2020 to 7% in 2025."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-13"
+notes = "استبيان IPC (اتحاد شركات البريد)، سبتمبر 2025، 30,970 مشارك من 37 دولة. كلهم مشترين من بره بلدهم. العميل مابقاش بيستحمل شحن 3 أسابيع، والمعيار اتغير."
+
+[[fact]]
+id = "global.crossborder.fast_delivery.2025"
+market = "global"
+claim_ar = "مدة التوصيل لأكتر من نص طلبات الـ cross-border"
+value = "2-7 days"
+unit = "days"
+source_url = "https://www.ipc.be/news-portal/e-commerce/2026/01/13/08/38/ipc-cross-border-e-commerce-shopper-survey"
+source_type = "benchmark"
+quote = "Delivery took 2-7 days for over half of all cross-border orders."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-13"
+notes = "استبيان IPC (اتحاد شركات البريد)، سبتمبر 2025، 30,970 مشارك من 37 دولة. كلهم مشترين من بره بلدهم."
+
+[[fact]]
+id = "ae.ecom.volume.2025"
+market = "AE"
+claim_ar = "حجم التجارة الإلكترونية في الإمارات 2025"
+value = 42.2
+unit = "billion AED/year"
+source_url = "https://www.zawya.com/en/press-release/research-studies/ezdubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42-2bln-in-2025-1286875"
+source_type = "secondary"
+quote = "market reached AED 42.2 billion (USD 11.5 billion) in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "بيان EZDubai مع Euromonitor، مش إحصاء حكومي."
+
+[[fact]]
+id = "ae.ecom.share.2025"
+market = "AE"
+claim_ar = "نصيب الأونلاين من تجزئة الإمارات 2025"
+value = 15.7
+unit = "percent"
+source_url = "https://www.zawya.com/en/press-release/research-studies/ezdubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42-2bln-in-2025-1286875"
+source_type = "secondary"
+quote = "accounting for approximately 15.7% of total retail sales in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "بيان EZDubai مع Euromonitor، مش إحصاء حكومي."
+
+[[fact]]
+id = "ae.ecom.cagr.2020_2025"
+market = "AE"
+claim_ar = "متوسط نمو الأونلاين السنوي في الإمارات 2020 لـ 2025"
+value = 19
+unit = "percent/year"
+source_url = "https://www.zawya.com/en/press-release/research-studies/ezdubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42-2bln-in-2025-1286875"
+source_type = "secondary"
+quote = "a compound annual growth rate (CAGR) of 19% over the five-year period"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "بيان EZDubai مع Euromonitor، مش إحصاء حكومي."
+
+[[fact]]
+id = "ae.ecom.forecast.2030"
+market = "AE"
+claim_ar = "توقع حجم الأونلاين في الإمارات 2030"
+value = 67.2
+unit = "billion AED/year"
+source_url = "https://www.zawya.com/en/press-release/research-studies/ezdubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42-2bln-in-2025-1286875"
+source_type = "secondary"
+quote = "reaching approximately AED 67.2 billion (USD 18.3 billion) by 2030"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "بيان EZDubai مع Euromonitor، مش إحصاء حكومي. توقع مش رقم متحقق، ومعناه إن النمو بيهدى لحوالي 10% في السنة."
+
+[[fact]]
+id = "us.season.black_friday.2026"
+market = "US"
+claim_ar = "إنفاق الأمريكان أونلاين يوم Black Friday 2026"
+value = 13.1
+unit = "billion USD/day"
+source_url = "https://business.adobe.com/resources/holiday-shopping-report.html?RewriteStatus=1"
+source_type = "benchmark"
+quote = "spending climbed to $13.1 billion (+11.1% YoY) on Black Friday"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Adobe Analytics على مواقع أمريكية. تاريخ الصفحة 25 نوفمبر بس محتواها اتحدث بعد كده."
+
+[[fact]]
+id = "us.season.bnpl_increase.2026"
+market = "US"
+claim_ar = "زيادة الإنفاق بالتقسيط BNPL في موسم 2026 عن 2025 في أمريكا"
+value = 1.3
+unit = "billion USD"
+source_url = "https://business.adobe.com/resources/holiday-shopping-report.html?RewriteStatus=1"
+source_type = "benchmark"
+quote = "Shoppers spent $1.3 billion more through Buy Now, Pay Later (BNPL) than in 2025"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Adobe Analytics على مواقع أمريكية. تاريخ الصفحة 25 نوفمبر بس محتواها اتحدث بعد كده."
+
+[[fact]]
+id = "season.white_friday.amazon_ae.2026"
+market = "AE"
+claim_ar = "مواعيد White Friday 2026 على Amazon الإمارات"
+value = "2026-11-19/30"
+unit = "date"
+source_url = "https://gulfnews.com/uae/white-friday-2026-is-almost-here-what-to-expect-and-how-to-get-ready-1.500751805"
+source_type = "secondary"
+quote = "White Friday 2026 sale is scheduled to run from 19 to 30 November 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "الموسم 12 يوم مش يوم واحد. جهز الستوك والإعلانات قبل نص نوفمبر."
+
+[[fact]]
+id = "ie.buyers.share.2025"
+market = "IE"
+claim_ar = "نسبة مستخدمي الإنترنت اللي بيشتروا أونلاين في أيرلندا، الأعلى في أوروبا"
+value = 95.3
+unit = "percent"
+source_url = "https://ecommercenews.eu/78-of-european-internet-users-bought-online-in-2025/"
+source_type = "secondary"
+quote = "95.3 percent of the country's internet users buy online."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نسبة من مستخدمي الإنترنت. المقال بينقل عن Eurostat، وصفحة Eurostat نفسها كانت واقفة للصيانة لحد 4 يناير."
+
+[[fact]]
+id = "nl.buyers.share.2025"
+market = "NL"
+claim_ar = "نسبة مستخدمي الإنترنت اللي بيشتروا أونلاين في هولندا"
+value = 94.4
+unit = "percent"
+source_url = "https://ecommercenews.eu/78-of-european-internet-users-bought-online-in-2025/"
+source_type = "secondary"
+quote = "The Netherlands follows with an adoption rate of 94.4 percent"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نسبة من مستخدمي الإنترنت. المقال بينقل عن Eurostat، وصفحة Eurostat نفسها كانت واقفة للصيانة لحد 4 يناير."
+
+[[fact]]
+id = "dk.buyers.share.2025"
+market = "DK"
+claim_ar = "نسبة مستخدمي الإنترنت اللي بيشتروا أونلاين في الدنمارك"
+value = 91.2
+unit = "percent"
+source_url = "https://ecommercenews.eu/78-of-european-internet-users-bought-online-in-2025/"
+source_type = "secondary"
+quote = "Denmark ranks third in the EU, with a share of 91.2 percent."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نسبة من مستخدمي الإنترنت. المقال بينقل عن Eurostat، وصفحة Eurostat نفسها كانت واقفة للصيانة لحد 4 يناير."
+
+[[fact]]
+id = "it.buyers.share.2025"
+market = "IT"
+claim_ar = "نسبة مستخدمي الإنترنت اللي بيشتروا أونلاين في إيطاليا"
+value = 61.7
+unit = "percent"
+source_url = "https://ecommercenews.eu/78-of-european-internet-users-bought-online-in-2025/"
+source_type = "secondary"
+quote = "At the bottom of the EU ranking are Romania (63.6 percent), Italy (61.7 percent) and Bulgaria (57.0 percent)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نسبة من مستخدمي الإنترنت. المقال بينقل عن Eurostat، وصفحة Eurostat نفسها كانت واقفة للصيانة لحد 4 يناير. إيطاليا سوق كبير بس متأخر أونلاين."
+
+[[fact]]
+id = "ro.buyers.share.2025"
+market = "RO"
+claim_ar = "نسبة مستخدمي الإنترنت اللي بيشتروا أونلاين في رومانيا"
+value = 63.6
+unit = "percent"
+source_url = "https://ecommercenews.eu/78-of-european-internet-users-bought-online-in-2025/"
+source_type = "secondary"
+quote = "At the bottom of the EU ranking are Romania (63.6 percent), Italy (61.7 percent) and Bulgaria (57.0 percent)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نسبة من مستخدمي الإنترنت. المقال بينقل عن Eurostat، وصفحة Eurostat نفسها كانت واقفة للصيانة لحد 4 يناير."
+
+[[fact]]
+id = "bg.buyers.share.2025"
+market = "BG"
+claim_ar = "نسبة مستخدمي الإنترنت اللي بيشتروا أونلاين في بلغاريا، الأقل في الاتحاد"
+value = 57.0
+unit = "percent"
+source_url = "https://ecommercenews.eu/78-of-european-internet-users-bought-online-in-2025/"
+source_type = "secondary"
+quote = "At the bottom of the EU ranking are Romania (63.6 percent), Italy (61.7 percent) and Bulgaria (57.0 percent)."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "نسبة من مستخدمي الإنترنت. المقال بينقل عن Eurostat، وصفحة Eurostat نفسها كانت واقفة للصيانة لحد 4 يناير."
+
+[[fact]]
+id = "global.dropshipping.size_claim.mordor.2026"
+market = "global"
+claim_ar = "ادعاء حجم سوق الدروب شيبنج في العالم 2026 (Mordor)"
+value = 107.2
+unit = "billion USD/year"
+source_url = "https://www.mordorintelligence.com/ru/industry-reports/global-dropshipping-market"
+source_type = "secondary"
+quote = "The dropshipping market size is USD 107.2 billion in 2026"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "رقم من شركة بتبيع تقارير، والطريقة مش منشورة. الصفحة نفسها بتقول إن ناشرين تانيين كاتبين 518 و583 مليار لنفس السنة، يعني الفرق حوالي 5 مرات. مايتبنيش عليه قرار."
+
+[[fact]]
+id = "global.dropshipping.cagr_claim.mordor"
+market = "global"
+claim_ar = "ادعاء نمو سوق الدروب شيبنج السنوي 2027 لـ 2032 (Mordor)"
+value = 5.6
+unit = "percent/year"
+source_url = "https://www.mordorintelligence.com/ru/industry-reports/global-dropshipping-market"
+source_type = "secondary"
+quote = "a 5.6% CAGR over 2027-2032"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026"
+notes = "لو صح يبقى أبطأ من نمو الأونلاين في أمريكا نفسها (us.ecom.growth.2026q3)، وده عكس كلام الكورسات."
+
+[[fact]]
+id = "sa.social.identities.2026-10"
+market = "SA"
+claim_ar = "حسابات السوشيال ميديا في السعودية، أكتوبر 2026"
+value = 44.8
+unit = "million identities"
+source_url = "https://datareportal.com/reports/digital-2027-saudi-arabia"
+source_type = "dataset"
+quote = "Saudi Arabia had 44.8 million social media user identities in October 2026, equating to 127 percent of the total population."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من عدد السكان، يعني حسابات مكررة أو غير حقيقية. ماتحسبش بيه حجم السوق."
+
+[[fact]]
+id = "sa.social.tiktok.2026"
+market = "SA"
+claim_ar = "وصول إعلانات تيك توك في السعودية (18 سنة وأكتر)"
+value = 44.8
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-saudi-arabia"
+source_type = "dataset"
+quote = "TikTok had 44.8 million users aged 18 and above"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين. الصفحة بتقول إنه 175.4% من البالغين، فالرقم منفوخ."
+
+[[fact]]
+id = "sa.social.snapchat.2026"
+market = "SA"
+claim_ar = "وصول إعلانات سناب شات في السعودية"
+value = 26.6
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-saudi-arabia"
+source_type = "dataset"
+quote = "Snapchat had 26.6 million users in Saudi Arabia in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين. أكبر من فيسبوك وانستجرام هناك."
+
+[[fact]]
+id = "sa.social.instagram.2026"
+market = "SA"
+claim_ar = "وصول إعلانات انستجرام في السعودية"
+value = 18.3
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-saudi-arabia"
+source_type = "dataset"
+quote = "Instagram had 18.3 million users in Saudi Arabia in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "sa.social.facebook.2026"
+market = "SA"
+claim_ar = "وصول إعلانات فيسبوك في السعودية"
+value = 17.6
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-saudi-arabia"
+source_type = "dataset"
+quote = "Facebook had 17.6 million users in Saudi Arabia in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "ae.social.identities.2026-10"
+market = "AE"
+claim_ar = "حسابات السوشيال ميديا في الإمارات، أكتوبر 2026"
+value = 13.7
+unit = "million identities"
+source_url = "https://datareportal.com/reports/digital-2027-united-arab-emirates"
+source_type = "dataset"
+quote = "The UAE had 13.7 million social media user identities in October 2026, equating to 117 percent of the total population."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "أكتر من عدد السكان، فيه حسابات مكررة."
+
+[[fact]]
+id = "ae.social.facebook.2026"
+market = "AE"
+claim_ar = "وصول إعلانات فيسبوك في الإمارات"
+value = 10.2
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-united-arab-emirates"
+source_type = "dataset"
+quote = "Facebook had 10.2 million users in the United Arab Emirates in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "ae.social.instagram.2026"
+market = "AE"
+claim_ar = "وصول إعلانات انستجرام في الإمارات"
+value = 8.9
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-united-arab-emirates"
+source_type = "dataset"
+quote = "Instagram had 8.90 million users in the United Arab Emirates in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "ae.social.snapchat.2026"
+market = "AE"
+claim_ar = "وصول إعلانات سناب شات في الإمارات"
+value = 5.09
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-united-arab-emirates"
+source_type = "dataset"
+quote = "Snapchat had 5.09 million users in the United Arab Emirates in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "eg.buyers.regular_share"
+market = "EG"
+claim_ar = "نسبة المصريين اللي بيشتروا أونلاين بانتظام"
+value = 8.3
+unit = "percent"
+source_url = "https://trade.gov/country-commercial-guides/egypt-ecommerce"
+source_type = "government"
+quote = "only 8.3 percent of Egyptians make regular online purchases, with most transactions concentrated in electronics, entertainment, food delivery, airline tickets, and fashion."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-11-21"
+notes = "دليل وزارة التجارة الأمريكية. يعني السوق لسه صغير جدا قصاد 74.6% بيستخدموا الإنترنت."
+
+[[fact]]
+id = "eg.payment.cardholders"
+market = "EG"
+claim_ar = "عدد المصريين اللي معاهم كارت بنكي"
+value = "10-12 million"
+unit = "people"
+source_url = "https://trade.gov/country-commercial-guides/egypt-ecommerce"
+source_type = "government"
+quote = "only 10–12 million Egyptians hold credit or debit cards—less than 10 percent of the population."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-11-21"
+notes = "الرقم أقل من نسبة امتلاك حساب في worldbank.csv (43% من البالغين، فيها محافظ). في كل الأحوال من غير COD هتخسر أغلب العملا."
+
+[[fact]]
+id = "ae.fx.usd.peg"
+market = "AE"
+claim_ar = "سعر الدولار بالدرهم من البنك المركزي الإماراتي"
+value = 3.6725
+unit = "AED per USD"
+source_url = "https://centralbank.ae/media/lufbjnxr/fx_oct26_en.pdf"
+source_type = "official"
+quote = "30-Oct-2026 US Dollar 3.6725"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-30"
+notes = "ثابت في كل أيام أكتوبر 2026. مافيش مخاطرة عملة لو بتبيع في الإمارات وبتدفع بالدولار."
+
+[[fact]]
+id = "in.ecom.retail_forecast.2026"
+market = "IN"
+claim_ar = "توقع حجم التجزئة الأونلاين في الهند 2026"
+value = 90
+unit = "billion USD/year"
+source_url = "https://www.ibef.org/news/india-s-online-retail-to-cross-us-90-billion-in-2026-redseer"
+source_type = "secondary"
+quote = "Rs. 8.41 lakh crore (US$ 90 billion)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "IBEF جهة ترويج حكومية بتنقل عن Redseer. توقع للسنة كلها."
+
+[[fact]]
+id = "in.ecom.retail.2026h1"
+market = "IN"
+claim_ar = "حجم التجزئة الأونلاين في الهند، النص الأول 2026"
+value = 38
+unit = "billion USD/half-year"
+source_url = "https://www.ibef.org/news/india-s-online-retail-to-cross-us-90-billion-in-2026-redseer"
+source_type = "secondary"
+quote = "Rs. 3.55 lakh crore (US$ 38 billion)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "IBEF جهة ترويج حكومية بتنقل عن Redseer."
+
+[[fact]]
+id = "in.category.home_beauty_grocery.2026"
+market = "IN"
+claim_ar = "نصيب البقالة والتجميل والبيت من الأونلاين في الهند 2026"
+value = 40
+unit = "percent"
+source_url = "https://www.ibef.org/news/india-s-online-retail-to-cross-us-90-billion-in-2026-redseer"
+source_type = "secondary"
+quote = "about 40% of online retail gross merchandise value (GMV) in 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-21"
+notes = "IBEF جهة ترويج حكومية بتنقل عن Redseer."
+
+[[fact]]
+id = "br.ecom.volume.2025"
+market = "BR"
+claim_ar = "حجم التجارة الإلكترونية في البرازيل 2025"
+value = 235.5
+unit = "billion BRL/year"
+source_url = "https://mundodomarketing.com.br/e-commerce-brasileiro-cresce-15-3-e-fatura-r-235-5-bilhoes-em-2025"
+source_type = "secondary"
+quote = "O setor alcançou R$ 235,5 bilhões no período"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-19"
+notes = "بيانات جمعية ABIACOM منقولة في مجلة متخصصة. شركة Confi بتقول أرقام أكبر بكتير لأن تعريفها أوسع."
+
+[[fact]]
+id = "br.ecom.growth.2025"
+market = "BR"
+claim_ar = "نمو التجارة الإلكترونية في البرازيل 2025"
+value = 15.3
+unit = "percent"
+source_url = "https://mundodomarketing.com.br/e-commerce-brasileiro-cresce-15-3-e-fatura-r-235-5-bilhoes-em-2025"
+source_type = "secondary"
+quote = "alta de aproximadamente 15,3% em relação ao ano anterior"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-19"
+notes = "بيانات جمعية ABIACOM منقولة في مجلة متخصصة."
+
+[[fact]]
+id = "br.ecom.aov.2025"
+market = "BR"
+claim_ar = "متوسط قيمة الطلب أونلاين في البرازيل 2025"
+value = 536.6
+unit = "BRL/order"
+source_url = "https://mundodomarketing.com.br/e-commerce-brasileiro-cresce-15-3-e-fatura-r-235-5-bilhoes-em-2025"
+source_type = "secondary"
+quote = "com ticket médio de R$ 536,60"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-19"
+notes = "بيانات جمعية ABIACOM منقولة في مجلة متخصصة."
+
+[[fact]]
+id = "br.buyers.count.2025"
+market = "BR"
+claim_ar = "عدد المشترين الأونلاين في البرازيل 2025"
+value = 94.2
+unit = "million people"
+source_url = "https://mundodomarketing.com.br/e-commerce-brasileiro-cresce-15-3-e-fatura-r-235-5-bilhoes-em-2025"
+source_type = "secondary"
+quote = "O número de compradores online chegou a 94,2 milhões"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-02-19"
+notes = "بيانات جمعية ABIACOM منقولة في مجلة متخصصة."
+
+[[fact]]
+id = "sa.fx.usd.peg"
+market = "SA"
+claim_ar = "سعر الدولار الرسمي بالريال السعودي"
+value = 3.75
+unit = "SAR per USD"
+source_url = "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx"
+source_type = "official"
+quote = "SAMA remains committed to maintaining the exchange rate at the official rate of 3.75 riyals to the dollar"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2020"
+notes = "بيان قديم من 2020، بس متوسط 2025 في ملف worldbank.csv لسه 3.75."
+
+[[fact]]
+id = "eg.payment.cod_share.claim"
+market = "EG"
+claim_ar = "ادعاء: نسبة عملا مصر اللي بيختاروا الدفع عند الاستلام"
+value = 70
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bnpl-passed-cod-gulf-mena-hybrid-payment-shopify-2026"
+source_type = "vendor"
+quote = "In Egypt, that number is closer to 70%."
+accessed = 2026-12-30
+confidence = "low"
+notes = "كلام شركة بتبيع تطبيق COD ومن غير مصدر. خده كاتجاه بس، وقيس على متجرك."
+
+[[fact]]
+id = "ae.payment.cod_share.claim"
+market = "AE"
+claim_ar = "ادعاء: نسبة طلبات الإمارات اللي بتتدفع كاش"
+value = 30
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bnpl-passed-cod-gulf-mena-hybrid-payment-shopify-2026"
+source_type = "vendor"
+quote = "30% of UAE orders and up to 50% of Saudi orders still pay cash."
+accessed = 2026-12-30
+confidence = "low"
+notes = "كلام شركة بتبيع تطبيق COD ومن غير مصدر. خده كاتجاه بس، وقيس على متجرك."
+
+[[fact]]
+id = "sa.payment.cod_share.claim"
+market = "SA"
+claim_ar = "ادعاء: أقصى نسبة طلبات في السعودية بتتدفع كاش"
+value = 50
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bnpl-passed-cod-gulf-mena-hybrid-payment-shopify-2026"
+source_type = "vendor"
+quote = "30% of UAE orders and up to 50% of Saudi orders still pay cash."
+accessed = 2026-12-30
+confidence = "low"
+notes = "كلام شركة بتبيع تطبيق COD ومن غير مصدر. خده كاتجاه بس، وقيس على متجرك. ومش متسق مع إن 85% من مدفوعات التجزئة هناك إلكترونية (sa.payment.electronic_share.2025)."
+
+[[fact]]
+id = "ae.cod.rto_rate.claim"
+market = "AE"
+claim_ar = "ادعاء: نسبة مرتجع طلبات الـ COD في الإمارات"
+value = 20
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bnpl-passed-cod-gulf-mena-hybrid-payment-shopify-2026"
+source_type = "vendor"
+quote = "COD orders in the UAE carry a roughly 20% return-to-origin rate."
+accessed = 2026-12-30
+confidence = "low"
+notes = "كلام شركة بتبيع تطبيق COD ومن غير مصدر. خده كاتجاه بس، وقيس على متجرك."
+
+[[fact]]
+id = "gcc.payment.bnpl_adoption.claim"
+market = "GCC"
+claim_ar = "ادعاء: انتشار التقسيط BNPL في السعودية والإمارات"
+value = 31
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/bnpl-passed-cod-gulf-mena-hybrid-payment-shopify-2026"
+source_type = "vendor"
+quote = "BNPL adoption in Saudi Arabia and the UAE just hit 31%, overtaking credit cards by roughly 10 percentage points."
+accessed = 2026-12-30
+confidence = "low"
+notes = "كلام شركة بتبيع تطبيق COD ومن غير مصدر. خده كاتجاه بس، وقيس على متجرك."
+
+[[fact]]
+id = "sa.payment.preferred_method.2026"
+market = "SA"
+claim_ar = "نسبة السعوديين اللي طريقة الدفع المفضلة أولوية عندهم في الشرا أونلاين"
+value = 36
+unit = "percent"
+source_url = "https://www.checkout.com/blog/mastering-payments-saudi-arabia"
+source_type = "vendor"
+quote = "One in three (36%) of consumers in KSA said being able to use their preferred payment method"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-06-19"
+notes = "استبيان شركة مدفوعات. اعرض مدى و Apple Pay على الأقل."
+
+[[fact]]
+id = "mena.season.ramadan_gmv.2026"
+market = "MENA"
+claim_ar = "نمو قيمة المبيعات الأونلاين في المنطقة في رمضان 2026"
+value = 21
+unit = "percent"
+source_url = "https://www.moroccoworldnews.com/2026/03/283427/morocco-sees-13-e-commerce-growth-during-ramadan/"
+source_type = "benchmark"
+quote = "The region recorded an overall 21% increase in GMV and an 18% rise in online transactions"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "بيانات Flowwow و Admitad (شبكة أفلييت)، مش السوق كله."
+
+[[fact]]
+id = "sa.season.ramadan_growth.2026"
+market = "SA"
+claim_ar = "نمو الإنفاق الأونلاين في السعودية في رمضان 2026"
+value = 29
+unit = "percent"
+source_url = "https://www.moroccoworldnews.com/2026/03/283427/morocco-sees-13-e-commerce-growth-during-ramadan/"
+source_type = "benchmark"
+quote = "Saudi Arabia (+29%) and the United Arab Emirates (+24%) are leading in overall spending"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "بيانات Flowwow و Admitad (شبكة أفلييت)، مش السوق كله."
+
+[[fact]]
+id = "ae.season.ramadan_growth.2026"
+market = "AE"
+claim_ar = "نمو الإنفاق الأونلاين في الإمارات في رمضان 2026"
+value = 24
+unit = "percent"
+source_url = "https://www.moroccoworldnews.com/2026/03/283427/morocco-sees-13-e-commerce-growth-during-ramadan/"
+source_type = "benchmark"
+quote = "Saudi Arabia (+29%) and the United Arab Emirates (+24%) are leading in overall spending"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "بيانات Flowwow و Admitad (شبكة أفلييت)، مش السوق كله."
+
+[[fact]]
+id = "eg.season.ramadan_growth.2026"
+market = "EG"
+claim_ar = "نمو الإنفاق الأونلاين في مصر في رمضان 2026"
+value = 19
+unit = "percent"
+source_url = "https://www.moroccoworldnews.com/2026/03/283427/morocco-sees-13-e-commerce-growth-during-ramadan/"
+source_type = "benchmark"
+quote = "Egypt (+19%) and Pakistan (+15%) are also experiencing growth, largely fueled by strong mobile commerce adoption."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "بيانات Flowwow و Admitad (شبكة أفلييت)، مش السوق كله."
+
+[[fact]]
+id = "ma.ecom.aov.ramadan.2026"
+market = "MA"
+claim_ar = "متوسط قيمة الطلب أونلاين في المغرب في رمضان 2026"
+value = 72
+unit = "USD/order"
+source_url = "https://www.moroccoworldnews.com/2026/03/283427/morocco-sees-13-e-commerce-growth-during-ramadan/"
+source_type = "benchmark"
+quote = "The average order value reached $72, marking a 2.9% increase compared to previous periods."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "بيانات Flowwow و Admitad (شبكة أفلييت)، مش السوق كله."
+
+[[fact]]
+id = "ma.ecom.mobile_share.2026"
+market = "MA"
+claim_ar = "نسبة الشرا من الموبايل في المغرب"
+value = 75
+unit = "percent"
+source_url = "https://www.moroccoworldnews.com/2026/03/283427/morocco-sees-13-e-commerce-growth-during-ramadan/"
+source_type = "benchmark"
+quote = "75% of online purchases made via smartphones"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-19"
+notes = "بيانات Flowwow و Admitad (شبكة أفلييت)، مش السوق كله."
+
+[[fact]]
+id = "ae.season.1111_multiple.namshi"
+market = "AE"
+claim_ar = "مضاعف مبيعات Namshi في موسم 11.11 قصاد الشهر العادي"
+value = "3-4x"
+unit = "multiple"
+source_url = "https://www.alkhaleej.ae/2026-11-11/اقتصاد/أسواق-الإمارات/تخفيضات-1111-تضاعف-مبيعات-التسوق-الإلكتروني-في-الإمارات"
+source_type = "vendor"
+quote = "إن مبيعات موسم «11/11» تصل عادة إلى 3 و4 أضعاف مستويات الأشهر الاعتيادية،"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-11"
+notes = "كلام الشركة عن نفسها، ومنصة كبيرة بخصومات قوية. متجر جديد مش هيشوف نفس المضاعف."
+
+[[fact]]
+id = "tr.payment.credit_card.2025"
+market = "TR"
+claim_ar = "نصيب الكريدت كارد من الأونلاين في تركيا 2025"
+value = 52
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "13% 14% 1% 52% 12% 4% 5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "صف الجدول اتطابق مع الدولة بالترتيب لأن الـ PDF فاصل الأسماء عن الأرقام. الترتيب: محافظ، A2A، BNPL، كريدت، ديبت، مسبق الدفع، كاش (فيه COD). الأتراك بيقسطوا على الكارت نفسه، فلازم taksit."
+
+[[fact]]
+id = "tr.payment.cash.2025"
+market = "TR"
+claim_ar = "نصيب الكاش والـ COD من الأونلاين في تركيا 2025"
+value = 5
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "13% 14% 1% 52% 12% 4% 5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "صف الجدول اتطابق مع الدولة بالترتيب لأن الـ PDF فاصل الأسماء عن الأرقام. الترتيب: محافظ، A2A، BNPL، كريدت، ديبت، مسبق الدفع، كاش (فيه COD). تركيا مش سوق COD زي مصر."
+
+[[fact]]
+id = "de.payment.bnpl.2025"
+market = "DE"
+claim_ar = "نصيب BNPL من الأونلاين في ألمانيا 2025"
+value = 18
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "52% 15% 18% 11% 1% 1% 2%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "صف الجدول اتطابق مع الدولة بالترتيب لأن الـ PDF فاصل الأسماء عن الأرقام. الترتيب: محافظ، A2A، BNPL، كريدت، ديبت، مسبق الدفع، كاش (فيه COD). الأعلى بين الصفوف الأربعة اللي اتقرت، من غير Klarna أو فاتورة هتخسر مبيعات."
+
+[[fact]]
+id = "de.payment.wallets.2025"
+market = "DE"
+claim_ar = "نصيب المحافظ (زي PayPal) من الأونلاين في ألمانيا 2025"
+value = 52
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "52% 15% 18% 11% 1% 1% 2%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "صف الجدول اتطابق مع الدولة بالترتيب لأن الـ PDF فاصل الأسماء عن الأرقام. الترتيب: محافظ، A2A، BNPL، كريدت، ديبت، مسبق الدفع، كاش (فيه COD)."
+
+[[fact]]
+id = "gb.payment.wallets.2025"
+market = "GB"
+claim_ar = "نصيب المحافظ من الأونلاين في بريطانيا 2025"
+value = 40
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "40% 6% 8% 23% 22% 1% 1%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "صف الجدول اتطابق مع الدولة بالترتيب لأن الـ PDF فاصل الأسماء عن الأرقام. الترتيب: محافظ، A2A، BNPL، كريدت، ديبت، مسبق الدفع، كاش (فيه COD)."
+
+[[fact]]
+id = "pl.payment.a2a.2025"
+market = "PL"
+claim_ar = "نصيب التحويل المباشر من الأونلاين في بولندا 2025"
+value = 72
+unit = "percent"
+source_url = "https://wp-contentful-test-static-content.worldpay.com/gpr/GPR2026-Digital-Medium.pdf"
+source_type = "benchmark"
+quote = "11% 72% 3% 3% 5% 1% 4%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "صف الجدول اتطابق مع الدولة بالترتيب لأن الـ PDF فاصل الأسماء عن الأرقام. الترتيب: محافظ، A2A، BNPL، كريدت، ديبت، مسبق الدفع، كاش (فيه COD). من غير طريقة تحويل محلية زي BLIK السوق ده مقفول عليك."
+
+[[fact]]
+id = "us.season.cyber_monday.2026"
+market = "US"
+claim_ar = "إنفاق الأمريكان أونلاين يوم Cyber Monday 2026"
+value = 15.6
+unit = "billion USD/day"
+source_url = "https://www.rttnews.com/3721045/u-s-online-cyber-monday-spending-hits-record-15-6-bln-up-9-5.aspx?type=corp"
+source_type = "secondary"
+quote = "U.S. consumers spent a record $15.6 billion online on Cyber Monday, up 9.5% from a year earlier"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "الأصل Adobe Analytics."
+
+[[fact]]
+id = "us.season.cyber5.2026"
+market = "US"
+claim_ar = "إنفاق الأمريكان أونلاين في 5 أيام من Thanksgiving لـ Cyber Monday 2026"
+value = 48.6
+unit = "billion USD"
+source_url = "https://www.rttnews.com/3721045/u-s-online-cyber-monday-spending-hits-record-15-6-bln-up-9-5.aspx?type=corp"
+source_type = "secondary"
+quote = "Total online spending over the five days from Thanksgiving through Cyber Monday reached $48.6 billion, up 9.9%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "الأصل Adobe Analytics."
+
+[[fact]]
+id = "us.season.cyber_monday_bnpl.2026"
+market = "US"
+claim_ar = "مشتريات BNPL يوم Cyber Monday 2026 في أمريكا"
+value = 1.1
+unit = "billion USD/day"
+source_url = "https://www.rttnews.com/3721045/u-s-online-cyber-monday-spending-hits-record-15-6-bln-up-9-5.aspx?type=corp"
+source_type = "secondary"
+quote = "Buy now, pay later purchases reached a record $1.10 billion on Cyber Monday, up 6.0%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "حوالي 7% من إنفاق اليوم."
+
+[[fact]]
+id = "global.season.shopify_bfcm.2026"
+market = "global"
+claim_ar = "مبيعات متاجر Shopify كلها في Black Friday-Cyber Monday 2026"
+value = 18.1
+unit = "billion USD"
+source_url = "https://www.rttnews.com/3721045/u-s-online-cyber-monday-spending-hits-record-15-6-bln-up-9-5.aspx?type=corp"
+source_type = "secondary"
+quote = "merchants on its platform generated $18.1 billion in sales"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-07"
+notes = "زيادة 24% عن 2025. مجموع كل المتاجر، ومابيقولش حاجة عن متجر جديد."
+
+[[fact]]
+id = "global.dropshipping.size_claim.gvr.2025"
+market = "global"
+claim_ar = "ادعاء حجم سوق الدروب شيبنج في العالم 2025 (Grand View)"
+value = 464.4
+unit = "billion USD/year"
+source_url = "https://grandviewresearch.com/industry-analysis/dropshipping-market"
+source_type = "secondary"
+quote = "The global dropshipping market size was valued at USD 464.4 billion in 2025"
+accessed = 2026-12-30
+confidence = "low"
+notes = "شركة بتبيع تقارير. الصفحة نفسها فيها رقمين مختلفين لـ 2026 (583.5 و538.4)، وMordor كاتب 107.2 لنفس السنة."
+
+[[fact]]
+id = "global.dropshipping.cagr_claim.gvr"
+market = "global"
+claim_ar = "ادعاء نمو سوق الدروب شيبنج السنوي 2026 لـ 2033 (Grand View)"
+value = 20.7
+unit = "percent/year"
+source_url = "https://grandviewresearch.com/industry-analysis/dropshipping-market"
+source_type = "secondary"
+quote = "growing at a CAGR of 20.7% from 2026 to 2033"
+accessed = 2026-12-30
+confidence = "low"
+notes = "قصاد 5.6% عند Mordor. الفرق ده لوحده كفاية إنك ماتعتمدش على أي واحد فيهم."
+
+[[fact]]
+id = "eg.channel.facebook.2022_23"
+market = "EG"
+claim_ar = "نسبة المشترين الأونلاين في مصر اللي بيشتروا من صفحات فيسبوك"
+value = 61.7
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "Facebook pages were the most-used channel, at 61.7 percent, followed by WhatsApp groups at 31.8 percent"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*). دي نسبة مشترين مش نسبة مبيعات، والسؤال متعدد الإجابات. Egyptian Streets كتبتها غلط كأنها نصيب من السوق."
+
+[[fact]]
+id = "eg.channel.whatsapp.2022_23"
+market = "EG"
+claim_ar = "نسبة المشترين الأونلاين في مصر اللي بيشتروا من جروبات واتساب"
+value = 31.8
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "Facebook pages were the most-used channel, at 61.7 percent, followed by WhatsApp groups at 31.8 percent"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*)."
+
+[[fact]]
+id = "eg.channel.amazon.2022_23"
+market = "EG"
+claim_ar = "نسبة المشترين الأونلاين في مصر اللي بيشتروا من Amazon"
+value = 11.3
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "OLX stood at 15.9 percent, Jumia at 13.1 percent, other mobile applications at 12.2 percent, Amazon at 11.3 percent"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*). ونسبة اللي بيشتروا من مواقع الشركات نفسها كانت 3.7% بس، يعني متجر Shopify لوحده من غير فيسبوك وواتساب صعب."
+
+[[fact]]
+id = "eg.payment.cash.2022_23"
+market = "EG"
+claim_ar = "نسبة المشترين الأونلاين في مصر اللي بيدفعوا كاش"
+value = 98.4
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "Cash dominated, at 98.4 percent of online buyers."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*). متعدد الإجابات. ده أقوى رقم رسمي عن COD في مصر."
+
+[[fact]]
+id = "eg.payment.credit_card.2022_23"
+market = "EG"
+claim_ar = "نسبة المشترين الأونلاين في مصر اللي بيدفعوا بالكريدت كارد"
+value = 2
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "Mobile payments followed at 7.2 percent, electronic networks such as Fawry at 3.3 percent, and credit cards at 2 percent."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*)."
+
+[[fact]]
+id = "eg.buyers.share.2022_23"
+market = "EG"
+claim_ar = "نسبة مستخدمي الإنترنت في مصر اللي اشتروا أونلاين"
+value = 50.1
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "About 50.1 percent of internet users bought goods or services online in 2022/2023, up from 17.8 percent in 2019/2020."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*). اشتروا ولو مرة. اللي بيشتروا بانتظام أقل بكتير حسب eg.buyers.regular_share."
+
+[[fact]]
+id = "eg.category.fashion.2022_23"
+market = "EG"
+claim_ar = "أكتر حاجة بتتشري أونلاين في مصر: لبس وجزم ورياضة وإكسسوارات"
+value = 48.8
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "Clothing, shoes, sports equipment, and accessories were the most common purchases, at 48.8 percent."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*)."
+
+[[fact]]
+id = "eg.buyers.men_share.2022_23"
+market = "EG"
+claim_ar = "نسبة الرجالة من المشترين الأونلاين في مصر"
+value = 57.1
+unit = "percent"
+source_url = "https://english.ahram.org.eg/News/586766.aspx"
+source_type = "secondary"
+quote = "Men accounted for 57.1 percent of online buyers and women 42.9 percent."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-27"
+notes = "الأصل نشرة وزارة الاتصالات، ديسمبر 2026، بس مسح الأسر نفسه عن 2022/2023. يعني قديم 3 سنين أو أكتر، والمحافظ كبرت جدا من ساعتها (eg.wallets.*). عكس السعودية، هناك الستات بيشتروا أكتر."
+
+[[fact]]
+id = "mena.payment.cod_preference.2024"
+market = "MENA"
+claim_ar = "نسبة تفضيل الدفع عند الاستلام في المنطقة"
+value = 20
+unit = "percent"
+source_url = "https://www.checkout.com/ja-jp/newsroom/checkout-coms-4th-annual-mena-report-finds-cash-on-delivery-usage-halved-amongst-maturing-digital-economy"
+source_type = "vendor"
+quote = "the preference for cash on delivery in the region has halved from 41% to 20%."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2024-05-14"
+notes = "استبيان شركة مدفوعات، قديم (2024)، والصفحة ماذكرتش مصر."
+
+[[fact]]
+id = "gcc.payment.cash_preference_floor.2024"
+market = "GCC"
+claim_ar = "أقل نسبة تفضيل للكاش في السعودية والإمارات والكويت"
+value = 10
+unit = "percent"
+source_url = "https://www.checkout.com/ja-jp/newsroom/checkout-coms-4th-annual-mena-report-finds-cash-on-delivery-usage-halved-amongst-maturing-digital-economy"
+source_type = "vendor"
+quote = "the preference for cash has dropped to as low as 10% among the population."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2024-05-14"
+notes = "عكس ادعاء شركات تطبيقات COD إن نص طلبات السعودية كاش (sa.payment.cod_share.claim)."
+
+[[fact]]
+id = "tr.social.identities.2026-10"
+market = "TR"
+claim_ar = "حسابات السوشيال ميديا في تركيا، أكتوبر 2026"
+value = 61.0
+unit = "million identities"
+source_url = "https://datareportal.com/reports/digital-2027-turkey"
+source_type = "dataset"
+quote = "Turkey had 61.0 million social media user identities in October 2026, equating to 69.3 percent of the total population."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+
+[[fact]]
+id = "tr.social.instagram.2026"
+market = "TR"
+claim_ar = "وصول إعلانات انستجرام في تركيا"
+value = 60.2
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-turkey"
+source_type = "dataset"
+quote = "Instagram had 60.2 million users in Turkey in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين. انستجرام ضعف فيسبوك تقريبا هناك."
+
+[[fact]]
+id = "tr.social.facebook.2026"
+market = "TR"
+claim_ar = "وصول إعلانات فيسبوك في تركيا"
+value = 33.2
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-turkey"
+source_type = "dataset"
+quote = "Facebook had 33.2 million users in Turkey in late 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "tr.social.tiktok.2026"
+market = "TR"
+claim_ar = "وصول إعلانات تيك توك في تركيا (18 سنة وأكتر)"
+value = 51.5
+unit = "million users"
+source_url = "https://datareportal.com/reports/digital-2027-turkey"
+source_type = "dataset"
+quote = "TikTok had 51.5 million users aged 18 and above in Turkey in late 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10"
+notes = "ده ad reach مش مستخدمين نشطين."
+
+[[fact]]
+id = "de.marketplace.share.2025"
+market = "DE"
+claim_ar = "نصيب الـ marketplaces من المبيعات الأونلاين في ألمانيا 2025"
+value = 56.7
+unit = "percent"
+source_url = "https://einzelhandel.de/images/presse/Pressekonferenz/2026/onlinemonitor26/PM_HDE-OnlineMonitor.pdf"
+source_type = "benchmark"
+quote = "56,7 Prozent der Online-Umsätze in Deutschland wurden im Jahr 2025 über diese Plattformen erzielt."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-03"
+notes = "اتحاد التجزئة الألماني HDE. أكتر من نص السوق مش هتوصله بمتجر لوحده."
+
+[[fact]]
+id = "de.crossborder.temu_shein.2025"
+market = "DE"
+claim_ar = "مبيعات Temu و Shein في ألمانيا 2025"
+value = 4.7
+unit = "billion EUR/year"
+source_url = "https://einzelhandel.de/images/presse/Pressekonferenz/2026/onlinemonitor26/PM_HDE-OnlineMonitor.pdf"
+source_type = "benchmark"
+quote = "davon entfallen rund 4,7 Milliarden Euro auf Temu und Shein."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-03"
+
+[[fact]]
+id = "de.crossborder.ever_ordered.2025"
+market = "DE"
+claim_ar = "نسبة الألمان اللي طلبوا قبل كده من بره ألمانيا"
+value = 65
+unit = "percent"
+source_url = "https://einzelhandel.de/images/presse/Pressekonferenz/2026/onlinemonitor26/PM_HDE-OnlineMonitor.pdf"
+source_type = "benchmark"
+quote = "bereits 65 Prozent der Deutschen schon einmal im Ausland bestellt haben, 49 Prozent davon in China."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-03"
+
+[[fact]]
+id = "de.ecom.growth_forecast.2026"
+market = "DE"
+claim_ar = "توقع نمو الأونلاين في ألمانيا 2026 (اسمي)"
+value = 4.3
+unit = "percent"
+source_url = "https://einzelhandel.de/images/presse/Pressekonferenz/2026/onlinemonitor26/PM_HDE-OnlineMonitor.pdf"
+source_type = "benchmark"
+quote = "seine Umsätze um nominal 4,3 Prozent im Vergleich zum Vorjahr steigern."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-06-03"
+notes = "أبطأ من أمريكا وبريطانيا."
+
+[[fact]]
+id = "ca.ecom.share.2026-10"
+market = "CA"
+claim_ar = "نصيب الأونلاين من التجزئة في كندا، أكتوبر 2026"
+value = 7.5
+unit = "percent"
+source_url = "https://retail-insider.com/retail-insider/2026/12/canadian-retail-sales-fall-1-in-october-as-weakness-broadens/"
+source_type = "secondary"
+quote = "Canadian retail e-commerce sales fell 2.0% in October to approximately $5.5 billion, representing 7.5% of total retail trade"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "الأصل Statistics Canada. أقل من نص نسبة أمريكا. ماراجعتش فرق التعريف بين الاتنين."
+
+[[fact]]
+id = "ca.ecom.sales.2026-10"
+market = "CA"
+claim_ar = "مبيعات التجزئة الأونلاين في كندا، أكتوبر 2026"
+value = 5.5
+unit = "billion CAD/month"
+source_url = "https://retail-insider.com/retail-insider/2026/12/canadian-retail-sales-fall-1-in-october-as-weakness-broadens/"
+source_type = "secondary"
+quote = "Canadian retail e-commerce sales fell 2.0% in October to approximately $5.5 billion, representing 7.5% of total retail trade"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "eu.category.fashion.2024"
+market = "EU"
+claim_ar = "نسبة المشترين الأونلاين في أوروبا اللي اشتروا لبس وجزم وإكسسوارات"
+value = 70
+unit = "percent"
+source_url = "https://ecommercegermany.com/blog/top-e-commerce-statistics-for-individuals-eurostat-statistics-explained/"
+source_type = "secondary"
+quote = "In 2024, 70% of people who had purchased online during the previous three months bought clothes, shoes or accessories."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تلخيص لأرقام Eurostat."
+
+[[fact]]
+id = "eu.buyers.slow_delivery.2025"
+market = "EU"
+claim_ar = "نسبة المشترين الأونلاين في أوروبا اللي الشحن اتأخر عليهم"
+value = 20
+unit = "percent"
+source_url = "https://ecommercegermany.com/blog/top-e-commerce-statistics-for-individuals-eurostat-statistics-explained/"
+source_type = "secondary"
+quote = "Around 20% of recent EU online shoppers experienced it in 2025."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "it = delivery slower than promised, from the sentence before"
+notes = "أكتر مشكلة ليها علاقة بالدروب شيبنج."
+
+[[gap]]
+question = "نصيب المشترين الأوروبيين من بائعين بره الاتحاد الأوروبي (cross-border) من Eurostat"
+tried = "صفحة Statistics Explained واقفة من 23 ديسمبر لـ 4 يناير، والنسخة PDF مافيهاش الرقم. جدول isoc_ec_ibos ماتقراش. حل مؤقت: de.crossborder.* و global.crossborder.*"
+
+[[gap]]
+question = "حجم التجارة الإلكترونية الرسمي في مصر بالجنيه (CBE أو MCIT أو جهاز تنمية التجارة الداخلية)"
+tried = "مالقيتش رقم رسمي منشور. الموجود 170 مليار جنيه من تصريح تلفزيوني و9.1 مليار دولار من شركة أبحاث، والاتنين متضاربين جدا."
+
+[[gap]]
+question = "سعر الدولار من صفحة البنك المركزي المصري والبنك المركزي التركي نفسهم"
+tried = "ماجربتش افتح صفحة cbe.org.eg ولا صفحة أسعار TCMB اليومية. الأرقام جاية من مواقع ناقلة عنهم، فلازم تتراجع قبل أي حساب."
+
+[[gap]]
+question = "نسبة الـ COD ونسبة المرتجع الحقيقية في مصر والسعودية دلوقتي"
+tried = "آخر مسح رسمي لمصر 2022/2023. أرقام المرتجع كلها من شركات بتبيع تطبيقات ومن غير مصدر."
+
+[[gap]]
+question = "مبيعات مدى الأونلاين في السعودية بعد يوليو 2026 (White Friday 2026)"
+tried = "البحث طلع لحد يوليو 2026 بس. نشرات SAMA بعد كده ماتلاقتش."
+
+[[gap]]
+question = "مقارنة نصيب الأونلاين بين الدول"
+tried = "أمريكا وبريطانيا وكندا وتركيا والإمارات كل واحدة من جهة مختلفة، وماراجعتش تعريف التجزئة عند كل جهة. ماترتبش الدول على الرقم ده لوحده."
+
+[[gap]]
+question = "طرق الدفع في مصر والسعودية والإمارات من Worldpay GPR 2026"
+tried = "نص الـ PDF اللي اتقرا فيه أوروبا بس من الدول المطلوبة، وجزء الشرق الأوسط ماظهرش."
+

@@ -1,0 +1,1333 @@
+# Payments: taking money, getting it out, companies and card-scheme monitoring.
+
+[[fact]]
+id = "stripe.card.fee.us"
+market = "US"
+claim_ar = "رسوم Stripe على الكارت المحلي في أمريكا (زائد 0.30 دولار)"
+value = 2.9
+unit = "percent"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "2.9% + $0.30per successful transaction for domestic cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.fixed.us"
+market = "US"
+claim_ar = "الجزء الثابت من رسوم Stripe على كل عملية في أمريكا"
+value = 0.3
+unit = "USD/transaction"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "2.9% + $0.30per successful transaction for domestic cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.intl.us"
+market = "US"
+claim_ar = "زيادة Stripe لو كارت العميل من بره أمريكا"
+value = 1.5
+unit = "percent"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "+ 1.5% for international card transactions"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتجمع فوق الـ 2.9%"
+
+[[fact]]
+id = "stripe.fx.us"
+market = "US"
+claim_ar = "رسوم تحويل العملة في Stripe أمريكا"
+value = 1
+unit = "percent"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "+ 1% if currency conversion is required"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.dispute.fee.us"
+market = "US"
+claim_ar = "رسوم كل dispute بتوصلك على Stripe أمريكا، ومش بترجع"
+value = 15
+unit = "USD"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "$15.00for each dispute you receive"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.dispute.counter.us"
+market = "US"
+claim_ar = "رسوم إضافية لو رديت على الـ dispute بنفسك، وبترجع لو كسبت"
+value = 15
+unit = "USD"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "$15.00for each dispute you respond to manually"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني الـ dispute اللي تعترض عليه وتخسره بيكلفك 30 دولار غير قيمة الأوردر"
+
+[[fact]]
+id = "stripe.klarna.fee.us"
+market = "US"
+claim_ar = "أقل رسوم Klarna عن طريق Stripe في أمريكا (زائد 0.30 دولار)"
+value = 5.99
+unit = "percent"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "Starts at 5.99% + $0.30per successful transaction"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.instant.payout.us"
+market = "US"
+claim_ar = "رسوم السحب الفوري من Stripe في أمريكا"
+value = 1.5
+unit = "percent"
+source_url = "https://stripe.com/us/payments/pricing"
+source_type = "official"
+quote = "1.5%of Instant Payouts volume"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.fee.uk"
+market = "GB"
+claim_ar = "رسوم Stripe على كروت بريطانيا العادية (زائد 0.20 جنيه إسترليني)"
+value = 1.5
+unit = "percent"
+source_url = "https://stripe.com/en-gb/payments/pricing"
+source_type = "official"
+quote = "1.5% + £0.20for standard UK cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.eea.uk"
+market = "GB"
+claim_ar = "رسوم Stripe UK على كروت أوروبا (زائد 0.20 إسترليني)"
+value = 2.5
+unit = "percent"
+source_url = "https://stripe.com/en-gb/payments/pricing"
+source_type = "official"
+quote = "2.5% + £0.20for European Economic Area cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.intl.uk"
+market = "GB"
+claim_ar = "رسوم Stripe UK على الكروت الدولية (زائد 0.20 إسترليني)"
+value = 3.15
+unit = "percent"
+source_url = "https://stripe.com/en-gb/payments/pricing"
+source_type = "official"
+quote = "3.15% + £0.20for international cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.fx.uk"
+market = "GB"
+claim_ar = "رسوم تحويل العملة في Stripe UK"
+value = 2
+unit = "percent"
+source_url = "https://stripe.com/en-gb/payments/pricing"
+source_type = "official"
+quote = "+ 2% if currency conversion is required"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ضعف أمريكا، فخلي حساب البنك بنفس عملة البيع"
+
+[[fact]]
+id = "stripe.dispute.fee.uk"
+market = "GB"
+claim_ar = "رسوم كل dispute على Stripe UK"
+value = 20
+unit = "GBP"
+source_url = "https://stripe.com/en-gb/payments/pricing"
+source_type = "official"
+quote = "£20.00for each dispute you receive"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.fee.eu"
+market = "EU"
+claim_ar = "رسوم Stripe على كروت أوروبا العادية (زائد 0.25 يورو)"
+value = 1.5
+unit = "percent"
+source_url = "https://stripe.com/ie/pricing"
+source_type = "official"
+quote = "1.5% + €0.25for standard European Economic Area cards"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من صفحة أيرلندا"
+
+[[fact]]
+id = "stripe.card.premium.eu"
+market = "EU"
+claim_ar = "رسوم Stripe على كروت أوروبا الـ premium (زائد 0.25 يورو)"
+value = 2.8
+unit = "percent"
+source_url = "https://stripe.com/ie/pricing"
+source_type = "official"
+quote = "2.8% + €0.25for premium European Economic Area cards"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الرقم ده ظاهر في قسم Link في صفحة أيرلندا"
+
+[[fact]]
+id = "stripe.card.uk.eu"
+market = "EU"
+claim_ar = "رسوم Stripe أوروبا على كروت بريطانيا (زائد 0.25 يورو)"
+value = 2.5
+unit = "percent"
+source_url = "https://stripe.com/ie/pricing"
+source_type = "official"
+quote = "2.5% + €0.25for UK cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.fee.ae"
+market = "AE"
+claim_ar = "رسوم Stripe على كروت الإمارات (زائد 1 درهم)"
+value = 2.9
+unit = "percent"
+source_url = "https://stripe.com/en-ae/payments/pricing"
+source_type = "official"
+quote = "2.9% + AED 1.00per successful transaction for domestic cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.card.intl.ae"
+market = "AE"
+claim_ar = "زيادة Stripe الإمارات على الكروت الدولية"
+value = 1
+unit = "percent"
+source_url = "https://stripe.com/en-ae/payments/pricing"
+source_type = "official"
+quote = "+ 1% for international cards"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.fx.ae"
+market = "AE"
+claim_ar = "رسوم تحويل العملة في Stripe الإمارات"
+value = 1
+unit = "percent"
+source_url = "https://stripe.com/en-ae/payments/pricing"
+source_type = "official"
+quote = "+ 1% if [currency conversion](https://docs.stripe.com/currencies) is required"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.dispute.fee.ae"
+market = "AE"
+claim_ar = "رسوم كل dispute على Stripe الإمارات"
+value = 60
+unit = "AED"
+source_url = "https://stripe.com/en-ae/payments/pricing"
+source_type = "official"
+quote = "AED 60.00for each dispute you receive"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.dispute.partial"
+market = "global"
+claim_ar = "لو كسبت جزء بس من الـ dispute رسوم الـ dispute مش بترجع"
+value = "not returned"
+unit = "text"
+source_url = "https://support.stripe.com/questions/june-2025-pricing-updates-for-disputes"
+source_type = "official"
+quote = "The $15 fees to receive the dispute and to counter the dispute will not be returned."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.countries.unsupported.eg"
+market = "EG"
+claim_ar = "مصر وتركيا والسعودية والكويت وقطر والبحرين مش في لستة دول Stripe، والإمارات موجودة"
+value = "not supported"
+unit = "text"
+source_url = "https://stripe.com/global"
+source_type = "official"
+quote = "Stripe is currently supported in the following countries/regions, with more to come."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "اللستة اللي تحت الجملة دي في الصفحة مفيهاش Egypt ولا Turkey ولا Saudi Arabia ولا Kuwait ولا Qatar ولا Bahrain، وفيها United Arab Emirates"
+notes = "عشان تفتح Stripe لازم شركة في دولة مدعومة"
+
+[[fact]]
+id = "stripe.payout.first"
+market = "global"
+claim_ar = "أول سحب من Stripe بياخد من 7 لـ 14 يوم"
+value = "7-14"
+unit = "days"
+source_url = "https://docs.stripe.com/payouts"
+source_type = "official"
+quote = "Stripe typically schedules your initial payout to complete within 7–14 days, depending on your industry, country of operation, and risk level."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.payout.risk"
+market = "global"
+claim_ar = "Stripe ممكن يسيبك على مواعيد السحب البطيئة لو شايفك risk"
+value = "may stay on slow schedule"
+unit = "text"
+source_url = "https://docs.stripe.com/payouts"
+source_type = "official"
+quote = "In some cases, risk criteria might prevent your account from changing to the default settlement timing."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.restricted.deceptive"
+market = "global"
+claim_ar = "Stripe بيمنع الـ negative option والـ trials اللي سعرها مش واضح"
+value = "restricted"
+unit = "text"
+source_url = "https://stripe.com/legal/restricted-businesses"
+source_type = "official"
+quote = "Negative option marketing, negative option membership clubs, and reduced price trials with unclear or hidden pricing"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-22"
+
+[[fact]]
+id = "stripe.restricted.claims"
+market = "global"
+claim_ar = "Stripe بيمنع الادعاءات المبالغ فيها والـ testimonials المضللة والـ upsell بالضغط"
+value = "restricted"
+unit = "text"
+source_url = "https://stripe.com/legal/restricted-businesses"
+source_type = "official"
+quote = "Businesses that make outrageous claims, use deceptive testimonials, use high-pressure upselling"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-22"
+
+[[fact]]
+id = "stripe.restricted.counterfeit"
+market = "global"
+claim_ar = "البضاعة المقلدة ممنوعة على Stripe"
+value = "prohibited"
+unit = "text"
+source_url = "https://stripe.com/legal/restricted-businesses"
+source_type = "official"
+quote = "Counterfeit goods"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-22"
+
+[[fact]]
+id = "stripe.restricted.nutra"
+market = "global"
+claim_ar = "المكملات اللي مش آمنة أو بادعاءات مضرة ممنوعة على Stripe"
+value = "prohibited"
+unit = "text"
+source_url = "https://stripe.com/legal/restricted-businesses"
+source_type = "official"
+quote = "Pseudo-pharmaceuticals or nutraceuticals that are not safe or make harmful claims"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-22"
+
+[[fact]]
+id = "stripe.restricted.dropshipping.jp"
+market = "JP"
+claim_ar = "كلمة dropshipping في لستة Stripe الممنوعة ظهرت في قايمة اليابان، على الاستشارات مش على البيع نفسه"
+value = "restricted (Japan, advisory services)"
+unit = "text"
+source_url = "https://stripe.com/legal/restricted-businesses"
+source_type = "official"
+quote = "Advisory services related to drop shipping and the resale of goods"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-22"
+notes = "مالقيناش في القايمة منع عام للدروب شيبنج نفسه"
+
+[[fact]]
+id = "stripe.atlas.price"
+market = "US"
+claim_ar = "سعر Stripe Atlas لفتح شركة Delaware، شامل رسوم الولاية وأول سنة registered agent"
+value = 500
+unit = "USD"
+source_url = "https://stripe.com/atlas"
+source_type = "official"
+quote = "Atlas costs $500, including Delaware filing fees and your first year of registered agent service."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.atlas.agent.annual"
+market = "US"
+claim_ar = "الـ registered agent في Atlas بعد أول سنة"
+value = 100
+unit = "USD/year"
+source_url = "https://stripe.com/atlas"
+source_type = "official"
+quote = "After the first year, registered agent service costs $100 per year."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.atlas.nonresident"
+market = "global"
+claim_ar = "ينفع أي حد من أي دولة يفتح شركة أمريكية بـ Atlas"
+value = "allowed"
+unit = "text"
+source_url = "https://stripe.com/atlas"
+source_type = "official"
+quote = "Founders from anywhere in the world can use Atlas to form a US company in Delaware."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.atlas.no_ssn"
+market = "US"
+claim_ar = "مش محتاج عنوان أمريكي ولا SSN عشان تأسس بـ Atlas"
+value = "not required"
+unit = "text"
+source_url = "https://stripe.com/atlas"
+source_type = "official"
+quote = "You also don’t need a US address or Social Security number to incorporate"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بس من غيرهم الـ EIN ممكن ياخد كذا أسبوع حسب نفس الصفحة"
+
+[[fact]]
+id = "paypal.commercial.domestic.eg"
+market = "EG"
+claim_ar = "رسوم PayPal على البيع المحلي في الأسواق اللي زي مصر (زائد رسم ثابت)"
+value = 3.4
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "All other markets 3.40% + fixed fee"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+notes = "مصر مش مذكورة بالاسم، داخلة في All other markets"
+
+[[fact]]
+id = "paypal.commercial.intl.eg"
+market = "EG"
+claim_ar = "رسوم PayPal لما العميل من بره (زائد رسم ثابت)، والبايع في سوق زي مصر"
+value = 4.4
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "All other markets All markets 4.40% + fixed fee"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+notes = "مصر مش مذكورة بالاسم، داخلة في All other markets. وفي نفس الجدول سطر تاني بـ 5.39% ماقدرناش نحدد بيخص إيه، فراجع حسابك"
+
+[[fact]]
+id = "paypal.fixed.usd"
+market = "global"
+claim_ar = "الرسم الثابت في PayPal على البيع بالدولار"
+value = 0.3
+unit = "USD/transaction"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "Mexican peso 4.00 MXN US dollar 0.30 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "paypal.dispute.standard.eg"
+market = "EG"
+claim_ar = "رسوم الـ dispute العادية في PayPal بالدولار (مصر في الجروب)"
+value = 8
+unit = "USD"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "Malaysian ringgit 35.00 MYR US dollar 8.00 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "paypal.dispute.high.eg"
+market = "EG"
+claim_ar = "رسوم الـ dispute في PayPal لو نسبة المشاكل عندك عالية"
+value = 16
+unit = "USD"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "Malaysian ringgit 70.00 MYR US dollar 16.00 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "paypal.chargeback.other"
+market = "global"
+claim_ar = "رسوم الـ chargeback في PayPal للأسواق التانية ومنها مصر"
+value = 10
+unit = "USD"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "Mexican peso 110.00 MXN US dollar 10.00 USD"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "paypal.fx.receive.eg"
+market = "EG"
+claim_ar = "هامش PayPal فوق سعر الصرف لما تحول رصيدك أو تسحب بعملة تانية"
+value = 3
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "3.0%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+notes = "الرقم تحت عنوان Conversions in all other cases في سطر Middle East & Africa. ولما بتدفع أو بترجع فلوس بيبقى 4%"
+
+[[fact]]
+id = "paypal.withdraw.bank.eg"
+market = "EG"
+claim_ar = "سحب PayPal على بنك في مصر بيتخصم منه مبلغ ثابت بالجنيه"
+value = 125
+unit = "EGP/withdrawal"
+source_url = "https://www.paypalobjects.com/marketing/ua/OA/merchant-fees/en-ROW-102826.pdf"
+source_type = "official"
+quote = "EG 125.00 EGP (per EGP withdrawal)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+notes = "معناها إن السحب لبنك مصري بالجنيه موجود رسميًا في جدول الرسوم"
+
+[[fact]]
+id = "payoneer.annual.fee"
+market = "global"
+claim_ar = "رسم Payoneer السنوي لو دخلك قليل"
+value = 29.95
+unit = "USD/year"
+source_url = "https://www.payoneer.com/about/fees/"
+source_type = "official"
+quote = "29.95 USD"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة بتقول إن الرسوم بتختلف حسب البلد ونوع الحساب"
+
+[[fact]]
+id = "payoneer.annual.threshold"
+market = "global"
+claim_ar = "لو استقبلت المبلغ ده في 12 شهر مفيش رسم سنوي"
+value = 6000
+unit = "USD/12 months"
+source_url = "https://www.payoneer.com/about/fees/"
+source_type = "official"
+quote = "Only applies if account receives less than 6,000.00 USD or equivalent in any 12 consecutive months."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "payoneer.receive.card"
+market = "global"
+claim_ar = "لو العميل دفعلك على Payoneer بكارت (زائد 0.49 دولار)"
+value = 3.99
+unit = "percent"
+source_url = "https://www.payoneer.com/about/fees/"
+source_type = "official"
+quote = "Up to 3.99% + 0.49 USD or equivalent"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "حد أقصى"
+
+[[fact]]
+id = "payoneer.receive.nonlocal"
+market = "global"
+claim_ar = "استقبال على حساب بعملة غير محلية في Payoneer"
+value = 1
+unit = "percent"
+source_url = "https://www.payoneer.com/about/fees/"
+source_type = "official"
+quote = "1% (minimum fee of 1.00 USD or equivalent)"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "payoneer.withdraw.fx"
+market = "global"
+claim_ar = "سحب من Payoneer لبنك مع تحويل عملة"
+value = "1.2-4"
+unit = "percent"
+source_url = "https://www.payoneer.com/about/fees/"
+source_type = "official"
+quote = "1.2% – 4%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "النسبة الفعلية بتبان جوه حسابك"
+
+[[fact]]
+id = "payoneer.card.fx"
+market = "global"
+claim_ar = "استخدام كارت Payoneer مع تحويل عملة"
+value = 3.5
+unit = "percent"
+source_url = "https://www.payoneer.com/about/fees/"
+source_type = "official"
+quote = "Up to 3.5%"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "paymob.card.fee.eg"
+market = "EG"
+claim_ar = "رسوم Paymob على كل عملية في مصر (زائد 3 جنيه)"
+value = 2.75
+unit = "percent"
+source_url = "https://paymob.com/en/pricing"
+source_type = "official"
+quote = "Standard pricing: 2.75% + 3 EGP per transaction"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paymob.monthly.eg"
+market = "EG"
+claim_ar = "مفيش اشتراك شهري في Paymob"
+value = 0
+unit = "EGP/month"
+source_url = "https://paymob.com/en/pricing"
+source_type = "official"
+quote = "There are no monthly or subscription fees."
+accessed = 2026-12-30
+confidence = "high"
+derived = "no monthly fees = 0"
+
+[[fact]]
+id = "paymob.settlement.eg"
+market = "EG"
+claim_ar = "Paymob بينزل فلوسك البنك كل أسبوع"
+value = "weekly"
+unit = "text"
+source_url = "https://paymob.com/en/pricing"
+source_type = "official"
+quote = "Your money will be settled in your bank account weekly."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "kashier.card.fee.eg"
+market = "EG"
+claim_ar = "رسوم Kashier على كل عملية كارت أونلاين (زائد 2 جنيه)"
+value = 2.75
+unit = "percent"
+source_url = "https://kashier.io/pricing"
+source_type = "official"
+quote = "2.75% + EGP 2.00"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "kashier.setup.eg"
+market = "EG"
+claim_ar = "مفيش رسوم تأسيس ولا اشتراك في Kashier"
+value = 0
+unit = "EGP"
+source_url = "https://kashier.io/pricing"
+source_type = "official"
+quote = "No setup fee, no monthly fee."
+accessed = 2026-12-30
+confidence = "high"
+derived = "no fee = 0"
+
+[[fact]]
+id = "kashier.settlement.eg"
+market = "EG"
+claim_ar = "Kashier بيحول لأي بنك مصري في 3 أيام عمل"
+value = 3
+unit = "working days"
+source_url = "https://kashier.io/pricing"
+source_type = "official"
+quote = "Settlement in 3 working days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الكروت الدولية في Kashier سعرها عن طريق المبيعات مش الرقم المعلن"
+
+[[fact]]
+id = "us.boi.domestic"
+market = "US"
+claim_ar = "الشركات الأمريكية بقت معفية من تقرير BOI"
+value = "exempt"
+unit = "text"
+source_url = "https://fincen.gov/boi?refID=renew"
+source_type = "government"
+quote = "U.S. companies are exempt from BOI reporting requirements and therefore, are no longer required to file BOI reports."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-11"
+notes = "النص بيعفي الشركات الأمريكية. فهمنا إن ده يشمل LLC أمريكية صاحبها أجنبي، بس الصفحة ماقالتهاش بالحرف، راجعها مع محاسب"
+
+[[fact]]
+id = "us.boi.effective"
+market = "US"
+claim_ar = "تاريخ سريان القاعدة النهائية للـ BOI"
+value = "2026-08-14"
+unit = "date"
+source_url = "https://fincen.gov/boi?refID=renew"
+source_type = "government"
+quote = "The final rule became effective on August 14, 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-08-11"
+
+[[fact]]
+id = "wise.send.egp.limit"
+market = "EG"
+claim_ar = "أقصى تحويل Wise لحساب بنك في مصر في المرة"
+value = 5000000
+unit = "EGP/transfer"
+source_url = "https://wise.com/help/articles/2932365/guide-to-egp-transfers"
+source_type = "official"
+quote = "You can send up to 5 million EGP per transfer."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wise.send.egp.who"
+market = "EG"
+claim_ar = "Wise بيبعت لحسابات أفراد وشركات في مصر"
+value = "allowed"
+unit = "text"
+source_url = "https://wise.com/help/articles/2932365/guide-to-egp-transfers"
+source_type = "official"
+quote = "You can send EGP to individual and business bank accounts in Egypt."
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني تطلع فلوس شركتك الأجنبية لبنكك في مصر بـ Wise، لو معاك حساب Wise في دولة مدعومة"
+
+[[fact]]
+id = "cib.fx.markup.eg"
+market = "EG"
+claim_ar = "هامش CIB على الدفع بعملة أجنبية"
+value = 5
+unit = "percent"
+source_url = "https://www.cibeg.com/-/media/project/downloads/fees-and-charges/personal-english/new-international-limits-for-debit-and-credit-cards---e.pdf"
+source_type = "official"
+quote = "Foreign exchange markup fees are 5% for all cards"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-06-24"
+notes = "ملف قديم من 2024، راجع التعريفة الحالية"
+
+[[fact]]
+id = "nbe.fx.markup.credit.eg"
+market = "EG"
+claim_ar = "رسوم تدبير العملة على كروت ائتمان البنك الأهلي بعد التخفيض"
+value = 3
+unit = "percent"
+source_url = "https://www.bnok24.com/?p=223516"
+source_type = "secondary"
+quote = "خفض رسوم تدبير العملة للبطاقات الائتمانية لتصبح 3% بدلًا من 5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-08-29"
+
+[[fact]]
+id = "banquemisr.fx.markup.credit.eg"
+market = "EG"
+claim_ar = "عمولة بنك مصر على استخدام الكريدت بره مصر"
+value = 3
+unit = "percent"
+source_url = "https://www.banquemisr.com/-/media/Usage-limits-and-fees/Usage-limits-and-fees-Ar.pdf"
+source_type = "official"
+quote = "عمولة الاستخدام خارج الجمهورية (شراء – سحب نقدي) %3 من قيمة العملية"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-01"
+
+[[fact]]
+id = "banquemisr.fx.markup.debit.eg"
+market = "EG"
+claim_ar = "عمولة بنك مصر على الدفع بره بكارت الخصم أو المدفوع مقدمًا"
+value = 10
+unit = "percent"
+source_url = "https://www.banquemisr.com/-/media/Usage-limits-and-fees/Usage-limits-and-fees-Ar.pdf"
+source_type = "official"
+quote = "عمولة الاستخدام الخارجي (شراء – سحب نقدي) %10 من قيمة العملية (فيزا-ماستركارد)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-01"
+notes = "الكريدت 3% والديبت 10%: فرق 7% على كل جنيه إعلانات"
+
+[[fact]]
+id = "us.form5472.penalty"
+market = "US"
+claim_ar = "غرامة عدم تقديم Form 5472 لشركة LLC صاحبها أجنبي"
+value = 25000
+unit = "USD"
+source_url = "https://irs.gov/instructions/i5472"
+source_type = "government"
+quote = "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتطبق حتى لو مفيش ضريبة عليك، دي أغلى غلطة في موضوع الـ LLC"
+
+[[fact]]
+id = "us.form5472.penalty.extra"
+market = "US"
+claim_ar = "غرامة إضافية لو فضلت مقدمتش بعد إخطار IRS بـ 90 يوم"
+value = 25000
+unit = "USD"
+source_url = "https://irs.gov/instructions/i5472"
+source_type = "government"
+quote = "If the failure continues for more than 90 days after notification by the IRS, an additional penalty of $25,000 will apply."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.form5472.proforma"
+market = "US"
+claim_ar = "الـ LLC اللي مالكها واحد أجنبي لازم تقدم Form 1120 شكلي ومعاه 5472"
+value = "required"
+unit = "text"
+source_url = "https://irs.gov/instructions/i5472"
+source_type = "government"
+quote = "will now be required to file a pro forma Form 1120"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.form5472.noefile"
+market = "US"
+claim_ar = "Form 5472 للـ LLC الأجنبية بيتبعت فاكس أو بريد، مش إلكتروني"
+value = "no e-file"
+unit = "text"
+source_url = "https://irs.gov/instructions/i5472"
+source_type = "government"
+quote = "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "visa.vamp.formula"
+market = "global"
+claim_ar = "نسبة VAMP = (بلاغات الاحتيال + الـ disputes) على عدد العمليات"
+value = "count ratio"
+unit = "text"
+source_url = "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf"
+source_type = "official"
+quote = "VAMP Ratio = Count of [Fraud (TC40) + Disputes (TC15)] ÷ Count of Settled Transactions (TC05)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "العملية الواحدة ممكن تتحسب مرتين لو جالها بلاغ احتيال و dispute"
+
+[[fact]]
+id = "visa.vamp.count.cemea"
+market = "global"
+claim_ar = "أقل عدد شهري (احتيال + disputes) يدخلك VAMP في منطقة CEMEA"
+value = 150
+unit = "cases/month"
+source_url = "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf"
+source_type = "official"
+quote = "≥150 and amount ≥ USD 75,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الشرطين مع بعض، ومعاهم نسبة 220bps. في أمريكا وأوروبا العدد 1500"
+
+[[fact]]
+id = "visa.vamp.count.us_eu"
+market = "global"
+claim_ar = "أقل عدد شهري (احتيال + disputes) يدخلك VAMP في أمريكا وأوروبا"
+value = 1500
+unit = "cases/month"
+source_url = "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf"
+source_type = "official"
+quote = "≥1,500"
+accessed = 2026-12-30
+confidence = "high"
+notes = "تحت الرقم ده مش هتتصنف excessive عند Visa، بس Stripe أو PayPal ممكن يوقفوك قبلها بكتير"
+
+[[fact]]
+id = "us.delaware.llc.tax"
+market = "US"
+claim_ar = "ضريبة Delaware السنوية على الـ LLC"
+value = 400
+unit = "USD/year"
+source_url = "https://corp.delaware.gov/alt-entitytaxinstructions"
+source_type = "government"
+quote = "required to pay an annual tax of $400.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أغلب المقالات لسه كاتبة 300، والصفحة الرسمية 400"
+
+[[fact]]
+id = "us.delaware.llc.due"
+market = "US"
+claim_ar = "ميعاد دفع ضريبة Delaware للـ LLC"
+value = "June 1"
+unit = "date"
+source_url = "https://corp.delaware.gov/alt-entitytaxinstructions"
+source_type = "government"
+quote = "due on or before June 1st"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.delaware.llc.late"
+market = "US"
+claim_ar = "غرامة التأخير في Delaware (زائد 1.5% في الشهر)"
+value = 200
+unit = "USD"
+source_url = "https://corp.delaware.gov/alt-entitytaxinstructions"
+source_type = "government"
+quote = "a penalty of $200.00 plus 1.5% interest per month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "visa.vamp.ratio.2026"
+market = "global"
+claim_ar = "حد VAMP للتاجر من 1 أبريل 2026: 1.5% احتيال + disputes"
+value = 1.5
+unit = "percent"
+source_url = "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf"
+source_type = "official"
+quote = "Excessive Merchant threshold reduced to >=150bps in AP, Canada, EU, and U.S. regions on 1 April 2026."
+accessed = 2026-12-30
+confidence = "high"
+derived = "150 bps = 1.5%"
+notes = "لازم معاها العدد الشهري كمان"
+
+[[fact]]
+id = "visa.vamp.ratio.cemea"
+market = "global"
+claim_ar = "حد VAMP للتاجر في CEMEA (الشرق الأوسط وأفريقيا)"
+value = 2.2
+unit = "percent"
+source_url = "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf"
+source_type = "official"
+quote = "≥220bps"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "220 bps = 2.2%"
+notes = "من سطر CEMEA في الجدول، والتخفيض لـ 150bps في الحاشية ماذكرش CEMEA"
+
+[[fact]]
+id = "mastercard.ecm.count"
+market = "global"
+claim_ar = "أقل عدد chargebacks في الشهر يدخلك برنامج ECM من Mastercard"
+value = 100
+unit = "cases/month"
+source_url = "https://developer.paypal.com/braintree/articles/risk-and-security/card-brand-monitoring-programs/mastercard-programs/excessive-chargeback-program"
+source_type = "official"
+quote = "100 to 299"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة بتقول السريان من أكتوبر 2019. لازم العدد والنسبة مع بعض"
+
+[[fact]]
+id = "mastercard.ecm.ratio"
+market = "global"
+claim_ar = "أقل نسبة chargebacks تدخلك برنامج ECM من Mastercard"
+value = 1.5
+unit = "percent"
+source_url = "https://developer.paypal.com/braintree/articles/risk-and-security/card-brand-monitoring-programs/mastercard-programs/excessive-chargeback-program"
+source_type = "official"
+quote = "1.50% to 2.99%"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "mastercard.hecm.ratio"
+market = "global"
+claim_ar = "نسبة الـ chargebacks اللي تدخلك المستوى العالي HECM"
+value = 3
+unit = "percent"
+source_url = "https://developer.paypal.com/braintree/articles/risk-and-security/card-brand-monitoring-programs/mastercard-programs/excessive-chargeback-program"
+source_type = "official"
+quote = "3.00% or more"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "ومعاها 300 حالة أو أكتر في الشهر"
+
+[[fact]]
+id = "mastercard.ecm.both"
+market = "global"
+claim_ar = "Mastercard بيحسب العدد والنسبة مع بعض، واحد لوحده مش كفاية"
+value = "both required"
+unit = "text"
+source_url = "https://developer.paypal.com/braintree/articles/risk-and-security/card-brand-monitoring-programs/mastercard-programs/excessive-chargeback-program"
+source_type = "official"
+quote = "Both chargeback count and chargeback ratio must be met or exceeded in order to be flagged."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paddle.physical"
+market = "global"
+claim_ar = "Paddle ممنوع عليه المنتجات اللي بتتشحن"
+value = "prohibited"
+unit = "text"
+source_url = "https://paddle.com/support/aup/"
+source_type = "official"
+quote = "Physical products or products that require physical delivery"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني مش حل لدروب شيبنج، ينفع للمنتجات الرقمية بس"
+
+[[fact]]
+id = "uae.etrader.price"
+market = "AE"
+claim_ar = "رخصة e-Trader في دبي بتبدأ من"
+value = 1070
+unit = "AED"
+source_url = "https://www.emirates247.com/uae-guide/dubai-e-trader-licence-how-to-legally-start-a-home-based-business-in-dubai-from-dh1070/5992"
+source_type = "secondary"
+quote = "from Dh1,070"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-24"
+
+[[fact]]
+id = "uae.etrader.eligibility"
+market = "AE"
+claim_ar = "رخصة e-Trader للمواطنين والمقيمين في الإمارات"
+value = "UAE nationals and residents"
+unit = "text"
+source_url = "https://www.emirates247.com/uae-guide/dubai-e-trader-licence-how-to-legally-start-a-home-based-business-in-dubai-from-dh1070/5992"
+source_type = "secondary"
+quote = "UAE nationals and residents can apply online via the Invest in Dubai portal and receive their licence by email in minutes."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09-24"
+notes = "لو قاعد في مصر من غير إقامة إماراتية الرخصة دي مش ليك"
+
+[[gap]]
+question = "رسوم Wyoming الرسمية للـ LLC (التأسيس والتقرير السنوي)"
+tried = "sos.wyo.gov BusinessFees.pdf: ملف robots.txt ماقدرناش نقراه فالصفحة ماتفتحتش"
+
+[[fact]]
+id = "uk.ltd.incorporation"
+market = "GB"
+claim_ar = "رسم تأسيس شركة UK Ltd أونلاين من فبراير 2026"
+value = 100
+unit = "GBP"
+source_url = "https://www.gov.uk/government/news/companies-house-fees-are-changing-from-1-february-2026"
+source_type = "government"
+quote = "incorporation digital filing fee will change to £100"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.ltd.confirmation"
+market = "GB"
+claim_ar = "رسم الـ confirmation statement السنوي لشركة UK Ltd"
+value = 50
+unit = "GBP/year"
+source_url = "https://www.gov.uk/government/news/companies-house-fees-are-changing-from-1-february-2026"
+source_type = "government"
+quote = "confirmation statement digital filing fee will change to £50"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.wyoming.llc.filing"
+market = "US"
+claim_ar = "رسم تأسيس LLC في Wyoming"
+value = 100
+unit = "USD"
+source_url = "https://www.wolterskluwer.com/en/solutions/bizfilings/state-guides/wyoming-llc-requirements"
+source_type = "secondary"
+quote = "The cost to file Articles of Organization with the Secretary of State to from a Wyoming LLC is $100."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة الرسمية ماتفتحتش"
+
+[[fact]]
+id = "us.wyoming.llc.annual"
+market = "US"
+claim_ar = "رسم Wyoming السنوي للـ LLC الصغيرة"
+value = 60
+unit = "USD/year"
+source_url = "https://www.wolterskluwer.com/en/solutions/bizfilings/state-guides/wyoming-llc-requirements"
+source_type = "secondary"
+quote = "LLCs with $300,000 or less in assets located and employed in Wyoming pay a flat $60."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "أرخص بكتير من Delaware اللي بقت 400 في السنة"
+
+[[fact]]
+id = "lemonsqueezy.physical"
+market = "global"
+claim_ar = "Lemon Squeezy بيمنع أي منتج مادي"
+value = "prohibited"
+unit = "text"
+source_url = "https://docs.lemonsqueezy.com/help/getting-started/prohibited-products"
+source_type = "official"
+quote = "Physical goods of any kind"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eg.fx.markup.credit.trend"
+market = "EG"
+claim_ar = "البنوك الكبيرة نزلت رسوم العملة على الكريدت من 5% لـ 3%"
+value = 3
+unit = "percent"
+source_url = "https://www.nsave.com/article/pay-for-facebook-google-ads-from-egypt"
+source_type = "vendor"
+quote = "Major banks cut their credit card FX fee from 5% to 3% in August 2025."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-04"
+notes = "الموقع بيبيع كارت منافس، بس الرقم متوافق مع البنك الأهلي وبنك مصر"
+
+[[fact]]
+id = "tiktok.ads.pay.eg"
+market = "EG"
+claim_ar = "المعلن المصري يقدر يفتح حساب TikTok Ads بنفسه ويدفع بالدولار بالكارت"
+value = "allowed"
+unit = "text"
+source_url = "https://www.nsave.com/article/pay-for-facebook-google-ads-from-egypt"
+source_type = "vendor"
+quote = "Egyptian advertisers can create ad accounts themselves and pay in USD by card."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-11-04"
+
+[[fact]]
+id = "qnb.fx.markup.credit.eg"
+market = "EG"
+claim_ar = "هامش QNB مصر على الكريدت بالعملة الأجنبية"
+value = 2
+unit = "percent"
+source_url = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/en/encardslimits.html"
+source_type = "official"
+quote = "2%"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "سطر Markup Fees في جدول الكريدت فيه 2% لكل الفئات"
+notes = "أقل نسبة لقيناها، بس اتأكد من البنك"
+
+[[fact]]
+id = "qnb.debit.intl.stopped.eg"
+market = "EG"
+claim_ar = "كروت الخصم والمدفوعة مقدمًا بالجنيه في QNB واقفة على الدفع الدولي"
+value = "stopped"
+unit = "text"
+source_url = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/en/encardslimits.html"
+source_type = "official"
+quote = "Kindly note that the international spending has been stopped for the EGP Debit cards and Prepaid cards."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لازم كريدت كارت عشان الإعلانات"
+
+[[fact]]
+id = "paytabs.card.fee.gcc"
+market = "GCC"
+claim_ar = "رسوم PayTabs في السعودية والإمارات، خطة Flexi (زائد 1 درهم أو ريال)"
+value = 2.9
+unit = "percent"
+source_url = "https://support.paytabs.com/en/support/solutions/articles/60000848540-pricing-plan-starting-of-22-feb-2023-"
+source_type = "official"
+quote = "2.90% + 1 AED/SAR per transaction"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-02"
+
+[[fact]]
+id = "paytabs.standard.monthly.gcc"
+market = "GCC"
+claim_ar = "اشتراك PayTabs Standard الشهري"
+value = 50
+unit = "USD/month"
+source_url = "https://support.paytabs.com/en/support/solutions/articles/60000848540-pricing-plan-starting-of-22-feb-2023-"
+source_type = "official"
+quote = "Standard flat rate of USD 50 per month"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2023-02"
+
+[[fact]]
+id = "moyasar.requirement.sa"
+market = "SA"
+claim_ar = "Moyasar بيطلب سجل تجاري سعودي أو وثيقة عمل حر"
+value = "CR or freelance licence"
+unit = "text"
+source_url = "https://www.moyasar.com/en/resources/faqs"
+source_type = "official"
+quote = "You need a valid Saudi commercial registration (CR) or freelance license."
+accessed = 2026-12-30
+confidence = "high"
+notes = "وكمان حساب بنكي سعودي حسب نفس الصفحة، يعني مش لمصري من بره"
+
+[[gap]]
+question = "رسوم Moyasar (مدى والكريدت)"
+tried = "صفحة الـ FAQ الرسمية بتقول المبيعات هي اللي بتدي السعر"
+
+[[gap]]
+question = "رسوم PayTabs في مصر"
+tried = "صفحة أسعار PayTabs بتقول كلم فريق مصر ومفيش أرقام"
+
+[[fact]]
+id = "iyzico.card.fee.tr"
+market = "TR"
+claim_ar = "عمولة iyzico بتبدأ من (زائد 0.25 ليرة)"
+value = 4.29
+unit = "percent"
+source_url = "https://www.iyzico.com/en/help-center/general/pricing"
+source_type = "official"
+quote = "the commission rate is starting from 4,29% and the transaction fee is 0.25 Turkish Liras"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة الإنجليزي ممكن تكون متأخرة عن التركي، اتأكد قبل التعاقد"
+
+[[fact]]
+id = "iyzico.payout.tr"
+market = "TR"
+claim_ar = "iyzico بينزل فلوسك أول أربع بعد 21 يوم من العملية"
+value = 21
+unit = "days"
+source_url = "https://www.iyzico.com/en/help-center/general/pricing"
+source_type = "official"
+quote = "will be paid into your account in the first Wednesday 21 days after the transaction is processed."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "قسم تاني في نفس الصفحة بيقول الأربع اللي بعده لمبيعات الشركات بالـ Link، فالميعاد حسب نوع الحساب"
+
+[[fact]]
+id = "paypal.hold.days"
+market = "global"
+claim_ar = "PayPal بيحجز فلوس البايع الجديد لحد"
+value = 21
+unit = "days"
+source_url = "https://www.paypal.com/us/brc/article/funds-availability"
+source_type = "official"
+quote = "Your funds are usually held for up to 21 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "صفحة أمريكا. المورد لازم يتدفعله قبل ما الفلوس تفك، احسبها في الـ cash flow"
+
+[[fact]]
+id = "paypal.reserve.rolling"
+market = "global"
+claim_ar = "PayPal ممكن يحجز نسبة من كل عملية ويفكها بعدين"
+value = "rolling reserve"
+unit = "text"
+source_url = "https://www.paypal.com/us/brc/article/funds-availability"
+source_type = "official"
+quote = "This is when a percentage of every transaction you receive is held and then released later, on a scheduled basis."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tabby.fee.variable"
+market = "AE"
+claim_ar = "عمولة Tabby مش معلنة وبتختلف حسب نشاطك"
+value = "not published"
+unit = "text"
+source_url = "https://tabby.ai/en-AE/help-business/about-tabby/pricing"
+source_type = "official"
+quote = "This rate may differ from one merchant to another based on factors such as industry and business profile."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "2checkout.physical"
+market = "global"
+claim_ar = "2Checkout (Verifone) بيقبل بيع منتجات مادية"
+value = "allowed"
+unit = "text"
+source_url = "https://2checkout.com/solutions/physical-goods"
+source_type = "official"
+quote = "We enable retailers to accept mobile and online payments from buyers worldwide."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "عنوان الصفحة Sell Physical Products Online. ده عكس Paddle و Lemon Squeezy، بس مش واضح هو merchant of record في المادي ولا لأ"
+
+[[gap]]
+question = "رقم عمولة Tabby للتاجر"
+tried = "الصفحة الرسمية بتقول النسبة في العقد بس"
+
+[[gap]]
+question = "حجز PayPal لمدة 180 يوم عند تقييد الحساب: النص الرسمي"
+tried = "صفحة funds-availability مفيهاش الرقم. ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: paypal.com/hk/legalhub/useragreement-full"
+
+[[gap]]
+question = "هل حساب PayPal مصري بيستقبل فلوس من غير قيود؟"
+tried = "جدول الرسوم فيه سحب لبنك مصري بـ 125 جنيه، لكن جدول PayPal Payouts للمطورين (نسخة أكتوبر 2026) مصر مش ظاهرة فيه، وصفحة paypal.com/eg طلعت security check ووقفنا عندها"
+
+[[gap]]
+question = "رسوم PayPal لحساب أمريكي"
+tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: paypal.com/webapps/mpp/merchant-fees"
+
+[[gap]]
+question = "الـ reserves في Stripe: النسبة والمدة وهل بتتأثر بتأخير الشحن"
+tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: support.stripe.com/questions/reserves-faq"
+
+[[gap]]
+question = "هل Stripe بيمنع الدروب شيبنج عمومًا؟"
+tried = "قايمة Restricted Businesses (2026-09-22) الكلمة ظهرت فيها في جزء اليابان بس وعن الاستشارات. مالقيناش جملة بتسمح ولا بتمنع عمومًا"
+
+[[gap]]
+question = "هل ينفع تفتح Wise وتستقبل بيه وأنت مقيم في مصر؟"
+tried = "مقال Wise عن EGP بيتكلم عن الإرسال لمصر بس، ومفيهوش شروط فتح الحساب للمقيم في مصر"
+
+[[gap]]
+question = "رسوم Payoneer الفعلية للحساب المصري"
+tried = "الصفحة العامة بتقول الرسوم بتختلف حسب البلد ونوع الحساب، والرقم الأكيد جوه الحساب"
+
+[[gap]]
+question = "رسوم PayTR"
+tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: مقال ticimax.com عن عمولات PayTR (مصدر ثانوي)"
+
+[[gap]]
+question = "رسوم Geidea في مصر"
+tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: geidea.net/merchants/en/payment-gateway"
+
+[[gap]]
+question = "رسوم Tap Payments و KNET"
+tried = "البحث ماطلعش صفحة أسعار رسمية. ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: codingclave.com (مصدر ثانوي)"
+
+[[gap]]
+question = "رسوم Checkout.com والحد الأدنى للحجم"
+tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: checkout.com/ar-ae/pricing"
+
+[[gap]]
+question = "رسوم Fawry Pay و HyperPay و Tamara للتاجر"
+tried = "البحث ماطلعش صفحة أسعار رسمية من أصحابها، وماخدناش أرقام من مواقع المقارنات"
+
+[[gap]]
+question = "أسعار 2Checkout"
+tried = "صفحة المنتجات المادية مفيهاش أسعار، وماقريناش صفحة الأسعار نفسها"
+
+[[gap]]
+question = "أسعار رخص المناطق الحرة و freelance permit في الإمارات، والتفصيل الكامل لرسوم e-Trader"
+tried = "مقال emirates247 نصه المتاح فيه سعر البداية بس، وماقريناش صفحة حكومية"
+
+[[gap]]
+question = "قرار البنك المركزي المصري نفسه عن حدود الكروت بالعملة الأجنبية"
+tried = "قرينا صفحات بنوك وأخبار، مش منشور البنك المركزي"
+
+[[gap]]
+question = "هامش CIB الحالي على العملة الأجنبية"
+tried = "الملف الرسمي اللي قريناه بتاريخ 24 يونيو 2024 وبيقول 5%، ومالقيناش نسخة أحدث"
+
+[[gap]]
+question = "دفع إعلانات Meta بكارت مصري من مصدر Meta نفسها"
+tried = "اللي قريناه مقال تجاري من nsave، مش صفحة Meta"

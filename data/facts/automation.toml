@@ -1,0 +1,835 @@
+# What an AI agent can officially automate, plus lawful product-research data. Read on 2026-12-30.
+
+[[fact]]
+id = "meta.mcp.capability"
+market = "global"
+claim_ar = "سيرفر MCP الرسمي بتاع Meta بيعمل ويعدّل حملات وad sets وإعلانات من الـ agent مباشرة"
+value = "create and edit"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview"
+source_type = "official"
+quote = "Create and edit ads, ad sets, and campaigns."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-14"
+notes = "السيرفر مستضاف عند Meta نفسها على mcp.facebook.com/ads"
+
+[[fact]]
+id = "meta.mcp.paused_default"
+market = "global"
+claim_ar = "أي حملة الـ agent يعملها عن طريق Meta MCP بتتعمل PAUSED، والتشغيل محتاج تأكيد"
+value = "paused"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-tools-ad-creation-and-management"
+source_type = "official"
+quote = "Write tools create entities in a paused state; your AI client asks for confirmation before activation."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده بالظبط نقطة الأمان: الـ agent يجهّز، وإنت اللي تفتح الصرف"
+
+[[fact]]
+id = "meta.mcp.app_not_required"
+market = "global"
+claim_ar = "مش لازم يكون عندك Meta app عشان تستخدم الـ MCP"
+value = "no app needed"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started"
+source_type = "official"
+quote = "Owning a Meta app is not a prerequisite on using the ads MCP server."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.mcp.system_user_token"
+market = "global"
+claim_ar = "لو هتشغّله أوتوماتيك بـ system user token لازم يكون دوره Employee مش Admin"
+value = "employee role only"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started"
+source_type = "official"
+quote = "Only Employee-role system user access tokens are supported."
+accessed = 2026-12-30
+confidence = "high"
+notes = "توكن الـ Admin بيترفض"
+
+[[fact]]
+id = "meta.mcp.rollout"
+market = "global"
+claim_ar = "أدوات الـ MCP بتتفتح لحسابات الإعلانات بالتدريج، فممكن حسابك لسه ما وصلوش"
+value = "gradual rollout"
+unit = "text"
+source_url = "https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/"
+source_type = "official"
+quote = "we'll be gradually rolling out access to tools available to ad accounts."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-16"
+
+[[fact]]
+id = "meta.mcp.app_review_clients"
+market = "global"
+claim_ar = "الـ App Review مطلوب بس لو بتدير إعلانات بيزنس ناس تانية"
+value = "review only for third-party data"
+unit = "text"
+source_url = "https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/"
+source_type = "official"
+quote = "you need to submit your app for review."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-16"
+notes = "السياق: لو بتدير داتا نيابة عن شركات تانية (وكالة مثلا)"
+
+[[fact]]
+id = "meta.mcp.guardrail_rules"
+market = "global"
+claim_ar = "تقدر تحط Rules تحدد الـ agent مسموح له يعمل إيه على حساب الإعلانات"
+value = "rules per account"
+unit = "text"
+source_url = "https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/"
+source_type = "official"
+quote = "Rules define the actions an AI agent can and cannot take on a given ad account or catalog."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-16"
+
+[[fact]]
+id = "meta.cli.paused_default"
+market = "global"
+claim_ar = "الـ Ads CLI الرسمي برضه بيعمل كل حاجة PAUSED الأول"
+value = "paused"
+unit = "text"
+source_url = "https://developers.facebook.com/blog/post/2026/04/29/introducing-ads-cli"
+source_type = "official"
+quote = "Resources are created in PAUSED status by default, so nothing goes live until you are ready."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-04-29"
+notes = "محتاج Python 3.12 أو أحدث؛ مناسب لـ cron وCI"
+
+[[fact]]
+id = "meta.api.access"
+market = "global"
+claim_ar = "لو بتدير حسابك إنت بس، standard access كفاية من غير App Review"
+value = "standard access sufficient"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+source_type = "official"
+quote = "standard access to the ads_read and ads_management permissions are sufficient."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الكلام ده على حساب إعلانات مملوك ليك"
+
+[[fact]]
+id = "meta.api.advanced_calls"
+market = "global"
+claim_ar = "عدد مكالمات الـ API المطلوبة في آخر 15 يوم عشان تطلب Advanced access"
+value = 500
+unit = "calls/15 days"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+source_type = "official"
+quote = "Have successfully made at least 500 Marketing API calls in the last 15 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "راجع الصفحة قبل التقديم، الشرط ده بيتغير"
+
+[[fact]]
+id = "meta.api.advanced_error_rate"
+market = "global"
+claim_ar = "أقصى نسبة أخطاء في آخر 500 مكالمة عشان تاخد Advanced access"
+value = 15
+unit = "percent"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+source_type = "official"
+quote = "Have made Marketing API calls with an error rate of less than 15% in the last 500 calls."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.connectors.account_risk"
+market = "global"
+claim_ar = "في معلنين اشتكوا إن حساباتهم اتقفلت بعد ربط أدوات AI غير معتمدة"
+value = "reported shutdowns"
+unit = "text"
+source_url = "https://www.jonloomer.com/meta-ads-ai-connectors-claude/"
+source_type = "secondary"
+quote = "unexplained account shutdowns"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الكاتب نفسه بيقول غالبا كانت غلطة من Meta؛ استخدم الـ connector الرسمي بس"
+
+[[fact]]
+id = "tiktok.mcp.capability"
+market = "global"
+claim_ar = "TikTok عندها MCP رسمي بيعمل حملات واستهداف كامل من الـ agent"
+value = "campaign creation"
+unit = "text"
+source_url = "https://ads.tiktok.com/resources/help/article/about-tiktok-for-business-mcp-server?lang=en"
+source_type = "official"
+quote = "AI agents can execute complete advertising workflows — from campaign creation and audience targeting"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktok.mcp.no_dev_credentials"
+market = "global"
+claim_ar = "MCP بتاع TikTok مش محتاج حساب developer ولا API key"
+value = "no developer credential"
+unit = "text"
+source_url = "https://ads.tiktok.com/resources/help/article/about-tiktok-for-business-mcp-server?lang=en"
+source_type = "official"
+quote = "No developer credential, API key management, or custom coding is required."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktok.mcp.tool_count"
+market = "global"
+claim_ar = "عدد الأدوات في السيرفر الكامل حوالي 400 أداة"
+value = 400
+unit = "tools"
+source_url = "https://ads.tiktok.com/resources/help/article/about-tiktok-for-business-mcp-server?lang=en"
+source_type = "official"
+quote = "All around 400 tools load at connection time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "في نسخة أخف بتحمّل حوالي 40 أداة بس، وفّر بيها tokens"
+
+[[fact]]
+id = "googleads.api.token_sunset"
+market = "global"
+claim_ar = "Google لغت الـ developer token، والصلاحية بقت على مشروع Google Cloud"
+value = "sunset 2026-09-09"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "Developer tokens were sunset on September 9, 2026, and API access levels are now managed per Google Cloud project."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-14"
+notes = "أي شرح قديم بيقولك اطلب developer token بقى باطل"
+
+[[fact]]
+id = "googleads.api.explorer_ops"
+market = "global"
+claim_ar = "حد العمليات في اليوم على حسابات حقيقية بمستوى Explorer"
+value = 2880
+unit = "operations/day"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "2,880 operations / day for production accounts"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-14"
+notes = "كفاية جدا لمتجر واحد"
+
+[[fact]]
+id = "googleads.api.basic_ops"
+market = "global"
+claim_ar = "حد العمليات في اليوم بمستوى Basic"
+value = 15000
+unit = "operations/day"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "15,000 operations / day for both test and production accounts"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-14"
+
+[[fact]]
+id = "googleads.api.basic_prereq"
+market = "global"
+claim_ar = "Basic access محتاج brand verification لمشروع Google Cloud الأول"
+value = "brand verification"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "Completing brand verification for your Google Cloud project is a prerequisite to apply for Basic access level."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-14"
+
+[[fact]]
+id = "googleads.keyword_planner.explorer_blocked"
+market = "global"
+claim_ar = "Keyword Planner عن طريق الـ API مقفول على مستوى Explorer"
+value = "restricted"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+source_type = "official"
+quote = "The Explorer access level restricts access to the following features."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-14"
+notes = "القايمة تحت الجملة فيها Planning: KeywordPlanIdeaService وأخواته. يعني لازم Basic على الأقل"
+
+[[fact]]
+id = "googleads.mcp.no_campaigns"
+market = "global"
+claim_ar = "الـ MCP الرسمي بتاع Google Ads ما يقدرش يعمل حملة ولا يوقفها ولا يغيّر ميزانية"
+value = "cannot create or edit campaigns"
+unit = "text"
+source_url = "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server"
+source_type = "official"
+quote = "or create, modify, pause, or enable campaigns, ad groups, ads, budgets, or bids."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-16"
+notes = "الجملة أولها It also can't manage. لعمل الحملات استخدم الـ API نفسه بالـ client library"
+
+[[fact]]
+id = "googletrends.api.status"
+market = "global"
+claim_ar = "Google Trends API لسه alpha وبطلب قبول، مش مفتوح للكل"
+value = "alpha, by application"
+unit = "text"
+source_url = "https://developers.google.com/search/apis/trends"
+source_type = "official"
+quote = "We're now accepting applications for alpha testers."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ما تبنيش الخطة عليه إلا لما تتقبل"
+
+[[fact]]
+id = "googletrends.api.window"
+market = "global"
+claim_ar = "الـ Trends API بيدي داتا آخر 5 سنين"
+value = 5
+unit = "years"
+source_url = "https://developers.google.com/search/apis/trends"
+source_type = "official"
+quote = "The Google Trends API provides access to a rolling window of the last 5 years of data."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.adlibrary.eu_ads"
+market = "EU"
+claim_ar = "Ad Library API بيغطي كل الإعلانات اللي وصلت الاتحاد الأوروبي، مش السياسية بس"
+value = "EU-delivered ads"
+unit = "text"
+source_url = "https://transparency.meta.com/researchtools/ad-library-tools"
+source_type = "official"
+quote = "ads that deliver to the EU and associated territories."
+accessed = 2026-12-30
+confidence = "high"
+notes = "برة أوروبا الـ API للإعلانات السياسية والاجتماعية؛ الإعلانات التجارية تتشاف يدوي من موقع Ad Library"
+
+[[fact]]
+id = "meta.api.budget_changes_hour"
+market = "global"
+claim_ar = "أقصى عدد مرات تغيير ميزانية الـ ad set في الساعة عن طريق الـ API"
+value = 4
+unit = "changes/hour"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "For each ad set, the budget is only allowed to change 4 times per hour,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "لو عدّيتها، تعديل الميزانية بيتقفل ساعة. الـ agent يعدّل مرة في اليوم مش كل شوية"
+
+[[fact]]
+id = "meta.api.dev_tier_hourly"
+market = "global"
+claim_ar = "حصة ads_management في الساعة للحساب الواحد على المستوى المبدئي (زائد 40 لكل إعلان شغال)"
+value = 300
+unit = "calls/hour"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+source_type = "official"
+quote = "(100000 if your app is in the Marketing API Full access or 300 if your app is in the Dev tier)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "كفاية لمتجر واحد لو الـ agent بيشتغل كام مرة في اليوم"
+
+[[fact]]
+id = "meta.adlibrary.non_eu"
+market = "global"
+claim_ar = "برة الاتحاد الأوروبي، الـ Ad Library API بيرجّع إعلانات السياسة والقضايا بس"
+value = "political/issue only"
+unit = "text"
+source_url = "https://developers.facebook.com/docs/graph-api/reference/ads_archive/"
+source_type = "official"
+quote = "Ads that did not reach any location in the EU will only return if they are about social issues, elections or politics."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الحيلة القانونية: ابحث عن منافسين بيعلنوا في أي دولة أوروبية، إعلاناتهم التجارية بترجع"
+
+[[fact]]
+id = "shopify.connector.claude_can"
+market = "global"
+claim_ar = "الـ connector الرسمي بين Shopify وClaude بيضيف منتجات وcollections ويعدّل أسعار ووصف من الشات"
+value = "write access"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude"
+source_type = "official"
+quote = "add products, create collections, update prices and descriptions"
+accessed = 2026-12-30
+confidence = "high"
+notes = "كمان أكواد خصم وتحليلات ومخزون حسب نفس الصفحة"
+
+[[fact]]
+id = "shopify.connector.claude_cannot"
+market = "global"
+claim_ar = "الـ connector ما بيغيّرش الخطة ولا الدفع ولا الضرايب ولا الدومين"
+value = "blocked"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude"
+source_type = "official"
+quote = "can't change settings such as your plan, payments, taxes, or domains."
+accessed = 2026-12-30
+confidence = "high"
+notes = "وكمان ما يعملش refund ولا يلغي أوردر؛ يعني 100% أوتوماتيك مش متاح بالـ connector ده لوحده"
+
+[[fact]]
+id = "shopify.connector.theme_confirm"
+market = "global"
+claim_ar = "نشر theme من الـ connector محتاج موافقتك كل مرة"
+value = "confirmation required"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude"
+source_type = "official"
+quote = "The connector always asks you to confirm before it publishes a theme."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.ai_tools.liability"
+market = "global"
+claim_ar = "أي غلطة يعملها الـ AI في المتجر مسؤوليتك إنت مش Shopify"
+value = "merchant responsible"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/considerations"
+source_type = "official"
+quote = "If an AI tool makes an incorrect change to your store, then you're responsible for that change."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.ai_toolkit.capability"
+market = "global"
+claim_ar = "Shopify AI Toolkit الرسمي بيدي الـ agent البرمجي docs وschemas وإدارة المتجر بالـ CLI"
+value = "official toolkit"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/ai-toolkit"
+source_type = "official"
+quote = "Shopify AI Toolkit gives your AI coding tool a Shopify-aware starting point."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بيشتغل مع Claude Code وCodex وCursor"
+
+[[fact]]
+id = "shopify.agentic.plan_price"
+market = "global"
+claim_ar = "خطة Agentic من Shopify من غير اشتراك شهري: كتالوجك يظهر جوه ChatGPT وGemini وCopilot"
+value = 0
+unit = "USD/month"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-agentic-plan"
+source_type = "official"
+quote = "The Agentic plan has no monthly subscription fee."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتدفع عمولة الدفع بس. المتجر نفسه بيفضل مقفول بباسورد لحد ما ترقّي"
+derived = "no monthly subscription fee = 0"
+
+[[fact]]
+id = "shopify.agentic.card_rate"
+market = "US"
+claim_ar = "عمولة الكارت على خطة Agentic (زائد 30 سنت)"
+value = 2.9
+unit = "percent"
+source_url = "https://shopify.com/agentic-plan"
+source_type = "official"
+quote = "Card rates from 2.9% + 30¢ USD online."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.agentic.no_storefront"
+market = "global"
+claim_ar = "خطة Agentic مش بتفتح متجر عام، الموقع بيفضل بباسورد"
+value = "online store locked"
+unit = "text"
+source_url = "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-agentic-plan"
+source_type = "official"
+quote = "Your online store stays password protected"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني مش بديل لمتجر بتشغّل عليه إعلانات"
+
+[[fact]]
+id = "shopify.agentic.fee_terms"
+market = "global"
+claim_ar = "شروط Shopify بتقول إن في fee على مبيعات قنوات الـ AI"
+value = "fee applies"
+unit = "text"
+source_url = "https://www.shopify.com/legal/agentic-storefronts-supplemental-terms"
+source_type = "official"
+quote = "Shopify will assess a fee on transactions that occur as a result of your participation in Agentic Storefronts."
+accessed = 2026-12-30
+confidence = "high"
+notes = "النسبة مش مكتوبة في الشروط"
+
+[[fact]]
+id = "shopify.agentic.seller_of_record"
+market = "global"
+claim_ar = "في بيع الـ AI إنت البائع الرسمي ومسؤول عن كل حاجة في العملية"
+value = "merchant"
+unit = "text"
+source_url = "https://www.shopify.com/legal/agentic-storefronts-supplemental-terms"
+source_type = "official"
+quote = "You remain the seller of record, and are responsible for all aspects of the transactions between you and your customer(s)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "openai.instant_checkout.status"
+market = "US"
+claim_ar = "OpenAI رجعت لورا عن الشراء جوه ChatGPT، والتاجر بيستخدم checkout بتاعه"
+value = "deprioritized"
+unit = "text"
+source_url = "https://techcrunch.com/2026/03/24/openais-plans-to-make-chatgpt-more-like-amazon-arent-going-so-well"
+source_type = "secondary"
+quote = "deprioritizing the development of Instant Checkout as a stand-alone feature."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-03-24"
+notes = "يعني ChatGPT قناة اكتشاف وترافيك، مش كاشير. ما تحسبش عليه مبيعات في الخطة"
+
+[[fact]]
+id = "openai.instant_checkout.fee"
+market = "US"
+claim_ar = "OpenAI عند الإطلاق قالت التاجر بيدفع عمولة صغيرة من غير ما تعلن الرقم"
+value = "small fee, undisclosed"
+unit = "text"
+source_url = "https://openai.com/index/buy-it-in-chatgpt/"
+source_type = "official"
+quote = "Merchants pay a small fee on completed purchases"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أي نسبة محددة بتتقال في المقالات مش موجودة على صفحة OpenAI دي"
+
+[[fact]]
+id = "google.ucp.availability"
+market = "global"
+claim_ar = "زرار الشراء من Google UCP متاح لتجار مختارين بس دلوقتي"
+value = "select merchants"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/16837055?hl=en"
+source_type = "official"
+quote = "available for select merchants at this time"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "google.ucp.countries"
+market = "global"
+claim_ar = "الـ onboarding بتاع UCP بيتفتح تدريجي في أمريكا، وأستراليا وكندا بعدها"
+value = "US first"
+unit = "text"
+source_url = "https://support.google.com/merchants/answer/16837055?hl=en"
+source_type = "official"
+quote = "rolling out gradually in the U.S., with Australia and Canada to follow next year."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مصر والخليج مش مذكورين"
+
+[[fact]]
+id = "google.ucp.merchant_of_record"
+market = "global"
+claim_ar = "مع UCP إنت بتفضل Merchant of Record"
+value = "merchant"
+unit = "text"
+source_url = "https://developers.google.com/merchant/ucp/faq"
+source_type = "official"
+quote = "you remain the Merchant of Record, maintaining full control over your customer relationships and data."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "klaviyo.mcp.capability"
+market = "global"
+claim_ar = "Klaviyo عندها MCP رسمي بيساعد من عمل الحملة لحد تقارير الـ flows"
+value = "official MCP"
+unit = "text"
+source_url = "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+source_type = "official"
+quote = "can help with a variety of tasks from campaign creation to flow performance reports"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "pinterest.api.trial_ads"
+market = "global"
+claim_ar = "Pinterest API عنده مستويين Trial وStandard، والـ Standard حدوده أعلى"
+value = "trial then standard"
+unit = "text"
+source_url = "https://developers.pinterest.com/docs/key-concepts/access-tiers/"
+source_type = "official"
+quote = "As a general rule, Standard access offers higher rate limits than Trial access."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الترقية لـ Standard محتاجة فيديو يوضّح الـ OAuth حتى لو إنت المستخدم الوحيد"
+
+[[fact]]
+id = "pinterest.mcp.status"
+market = "global"
+claim_ar = "MCP بتاع Pinterest لسه بدعوة بس"
+value = "invite-only"
+unit = "text"
+source_url = "https://community.pinterest.biz/t/pinterest-mcp-access-invitation-and-feedback-request/52939.md"
+source_type = "official"
+quote = "We are granting access to developers on an invite-basis to use our Pinterest MCP, currently built for ads workflows."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "snap.mcp.read_only"
+market = "global"
+claim_ar = "MCP الرسمي بتاع Snapchat قراءة بس، ما بيعملش حملات"
+value = "read-only"
+unit = "text"
+source_url = "https://developers.snap.com/marketing-api/Ads-MCP/Introduction"
+source_type = "official"
+quote = "an agent can read your Snapchat Ads data but cannot create, update, or delete anything."
+accessed = 2026-12-30
+confidence = "high"
+notes = "مهم لأسواق الخليج: التقارير أوتوماتيك، الحملات يدوي أو بالـ Marketing API"
+
+[[fact]]
+id = "snap.mcp.access"
+market = "global"
+claim_ar = "الدخول لـ MCP بتاع Snapchat self-service من غير موافقة"
+value = "self-service"
+unit = "text"
+source_url = "https://developers.snap.com/marketing-api/Ads-MCP/Introduction"
+source_type = "official"
+quote = "Access is self-service. No Snap allowlist or Account Manager setup is required for read-only access."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "woo.mcp.status"
+market = "global"
+claim_ar = "الـ MCP بتاع WooCommerce لسه developer preview"
+value = "developer preview"
+unit = "text"
+source_url = "https://developer.woocommerce.com/docs/features/mcp/"
+source_type = "official"
+quote = "The MCP implementation in WooCommerce is currently in developer preview."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ممكن يتغير؛ الـ REST API العادي أثبت للإنتاج"
+
+[[fact]]
+id = "stripe.mcp.key_cutoff"
+market = "global"
+claim_ar = "من 11 يناير 2027 Stripe MCP مش هيقبل المفاتيح السرية العادية، لازم OAuth أو agent API key"
+value = "2027-01-11"
+unit = "date"
+source_url = "https://docs.stripe.com/mcp"
+source_type = "official"
+quote = "Starting January 11, 2027, Stripe MCP will no longer accept full-access secret keys or non-agent restricted API keys."
+accessed = 2026-12-30
+confidence = "high"
+notes = "بعد 12 يوم من تاريخ البحث، جهّز agent key من الأول"
+
+[[fact]]
+id = "stripe.mcp.oauth_expiry"
+market = "global"
+claim_ar = "جلسة OAuth مع Stripe MCP بتخلص بعد 14 يوم، يعني الأتمتة الدايمة محتاجة agent API key"
+value = 14
+unit = "days"
+source_url = "https://docs.stripe.com/mcp"
+source_type = "official"
+quote = "OAuth refresh tokens expire after 14 days, and refreshing tokens doesn’t extend the session beyond 14 days from your initial authorization."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.mcp.human_confirmation"
+market = "global"
+claim_ar = "الـ refund عن طريق Stripe MCP محتاج موافقة بني آدم من الـ Dashboard"
+value = "human confirmation"
+unit = "text"
+source_url = "https://docs.stripe.com/mcp"
+source_type = "official"
+quote = "Stripe can require you to review and approve the request in the Dashboard."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لو ما وافقتش في 24 ساعة الطلب بيسقط"
+
+[[fact]]
+id = "paypal.mcp.remote"
+market = "global"
+claim_ar = "PayPal عندها MCP رسمي مستضاف"
+value = "official MCP"
+unit = "text"
+source_url = "https://developer.paypal.com/ai-tools/mcp-server"
+source_type = "official"
+quote = "https://mcp.paypal.com"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بيشتغل بـ client id/secret أو تسجيل دخول PayPal"
+
+[[fact]]
+id = "ebay.api.inventory_limit"
+market = "global"
+claim_ar = "حد مكالمات eBay Inventory API في اليوم"
+value = 2000000
+unit = "calls/day"
+source_url = "https://developer.ebay.com/develop/get-started/api-call-limits"
+source_type = "official"
+quote = "2 Million API calls per day"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.api.rate_limit_scope"
+market = "global"
+claim_ar = "حدود Etsy API بالثانية وباليوم على مستوى الـ API key، والرقم بتاعك بيظهر في الـ Developer Portal"
+value = "per key"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation/essentials/rate-limits/"
+source_type = "official"
+quote = "Rate limits are applied at the API key level for both public auth and private auth."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "etsy.mcp.docs_only"
+market = "global"
+claim_ar = "الـ MCP الرسمي بتاع Etsy للـ docs بس، ما بيلمسش متجرك"
+value = "docs only"
+unit = "text"
+source_url = "https://developer.etsy.com/documentation/mcp_server/devmcpserver"
+source_type = "official"
+quote = "does not call the Etsy API directly."
+accessed = 2026-12-30
+confidence = "high"
+notes = "أتمتة Etsy محتاجة Open API v3 بـ OAuth"
+
+[[gap]]
+question = "نسبة عمولة OpenAI على ChatGPT checkout"
+tried = "openai.com/index/buy-it-in-chatgpt: مكتوب small fee من غير رقم"
+
+[[gap]]
+question = "نسبة الـ fee بتاعة Shopify على مبيعات Agentic Storefronts"
+tried = "الشروط وصفحة المساعدة: مكتوب إن في fee من غير رقم"
+
+[[fact]]
+id = "tiktok.ads.ai_disclosure"
+market = "global"
+claim_ar = "إعلان TikTok معمول أو متعدّل جامد بالـ AI ومش متعلّم عليه بيترفض أو يتقيّد"
+value = "disclosure required"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "If we identify AI-generated content that has not been disclosed, your ad will be rejected or restricted."
+accessed = 2026-12-30
+confidence = "high"
+notes = "خلّي الـ agent يحط علامة AI على كل creative قبل الرفع"
+
+[[fact]]
+id = "tiktok.ads.ai_label_methods"
+market = "global"
+claim_ar = "تقدر تعلن عن الـ AI بنفسك بـ disclaimer أو caption أو watermark أو sticker"
+value = "own label accepted"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "or by adding a clear disclaimer, caption, watermark, or sticker of your own."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "tiktok.ads.ai_voice_clone"
+market = "global"
+claim_ar = "صوت مستنسخ بالـ AI يخلّي الشخص يقول حاجة ما قالهاش بيتحسب تعديل كبير ولازم إفصاح"
+value = "counts as AI-edited"
+unit = "text"
+source_url = "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content"
+source_type = "official"
+quote = "Making the primary subject say something they didn't actually say, using AI voice-cloning."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dataset.uci_retail2.licence"
+market = "GB"
+claim_ar = "داتا Online Retail II رخصتها CC BY 4.0، يعني ينفع استخدام تجاري مع ذكر المصدر"
+value = "CC BY 4.0"
+unit = "text"
+source_url = "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
+source_type = "dataset"
+quote = "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+accessed = 2026-12-30
+confidence = "high"
+notes = "أنضف اختيار لموديل repeat purchase وLTV"
+
+[[fact]]
+id = "dataset.uci_retail2.rows"
+market = "GB"
+claim_ar = "عدد صفوف داتا Online Retail II"
+value = 1067371
+unit = "rows"
+source_url = "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
+source_type = "dataset"
+quote = "1067371"
+accessed = 2026-12-30
+confidence = "high"
+notes = "معاملات حقيقية من 2009 لـ 2011، قديمة: خد منها شكل السلوك مش الأسعار"
+
+[[gap]]
+question = "سعر Keepa API وعدد الـ tokens في الدقيقة"
+tried = "keepa.com/#!api وrevenuegeeks.com/software/keepa/api: ميزانية الـ fetch المشتركة خلصت (403) قبل ما تتقرا. تتقرا تاني"
+
+[[gap]]
+question = "هل Amazon لغت رسوم SP-API السنوية فعلا (عناوين البحث بتقول اتلغت مايو 2026)"
+tried = "ppc.land/amazon-drops-sp-api-fees-after-developer-pushback وdeveloper.amazonservices.com/spp-announcement: ما اتقروش، ميزانية الـ fetch خلصت. ما تعتمدش على أي رقم رسوم قبل القراءة"
+
+[[gap]]
+question = "حالة PA-API وشروط Creators API (عدد المبيعات المطلوب)"
+tried = "affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation: اترفضت بسبب الميزانية"
+
+[[gap]]
+question = "حد eBay Browse API في اليوم"
+tried = "صفحة get-started/api-call-limits اتقرت ومفيهاش Browse؛ develop/api/buy/api_call_limits اترفضت بسبب الميزانية"
+
+[[gap]]
+question = "حدود UN Comtrade API المجانية"
+tried = "comtradewiki.azurewebsites.net/?p=78: اترفضت بسبب الميزانية"
+
+[[gap]]
+question = "رخصة وحجم Olist وCriteo وعينة Google Merchandise Store على BigQuery"
+tried = "اتعمل بحث بس. الصفحات المطلوبة: kaggle (Olist)، ailab.criteo.com/?p=859، developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset. ما تستخدمش Olist تجاري قبل قراءة الرخصة"
+
+[[gap]]
+question = "قواعد Meta لعلامة AI info على الإعلانات"
+tried = "meta.com/en-gb/help/artificial-intelligence/355108217670024: الصفحة رجعت عنوان من غير نص"
+
+[[gap]]
+question = "هل حملات TikTok MCP بتتعمل متوقفة بشكل افتراضي"
+tried = "صفحة ads.tiktok.com وصفحة الـ blog ما ذكروش؛ business-api.tiktok.com/portal/docs/tiktok-ads-mcp-server/v1.3 رجعت من غير محتوى. افترض إنها ممكن تصرف على طول لحد ما تتأكد"
+
+[[gap]]
+question = "موعد قفل Google Content API وMCP بتاع Merchant API وصلاحياته"
+tried = "اتعمل بحث بس. الصفحات: developers.google.com/shopping-content/guides/sunset وdevelopers.google.com/merchant/api/latest-updates"
+
+[[gap]]
+question = "أسعار n8n وZapier وMake وMCP بتاع Wix وSquare وeBay"
+tried = "اتعمل بحث لأسعار Zapier بس (zapier.com/pricing.md)؛ مفيش صفحة اتقرت"
+
+[[gap]]
+question = "شروط Shopify API الخاصة بالأتمتة، وشروط TikTok Creative Center وAliExpress open platform"
+tried = "ما اتجربوش، الميزانية خلصت قبلهم"
+
+[[gap]]
+question = "Agentic Commerce Protocol بتاع OpenAI/Stripe بعد تراجع مارس 2026، وتفاصيل AP2"
+tried = "اتقرت مقالة TechCrunch وصفحة إطلاق OpenAI وUCP FAQ بس؛ مواصفات ACP وAP2 نفسها ما اتقرتش"
+
+[[gap]]
+question = "أسعار LLM وأدوات الصور والفيديو من الصفحات الرسمية"
+tried = "ما اتجربتش، الميزانية خلصت"
+
+[[gap]]
+question = "هل Klaviyo MCP بيبعت حملة أو بيسيبها draft"
+tried = "صفحة الـ overview ما بتقولش؛ لازم صفحة Available tools"

@@ -1,0 +1,2051 @@
+[[fact]]
+id = "us.deminimis.status"
+market = "US"
+claim_ar = "إعفاء الـ de minimis (Section 321) لأي شحنة 800 دولار أو أقل موقوف لأجل غير مسمى، من كل البلاد"
+value = "suspended"
+unit = "text"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm"
+source_type = "government"
+quote = "implement an indefinite suspension of the de minimis administrative exemption"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+notes = "يعني مفيش طرد من الصين أو غيرها بيدخل أمريكا من غير جمرك دلوقتي. القاعدة دي لغير البريد، والبريد له قاعدة تانية في نفس اليوم."
+
+[[fact]]
+id = "us.deminimis.old_limit"
+market = "US"
+claim_ar = "الحد القديم للإعفاء كان 800 دولار للشحنة، ومبقاش شغال"
+value = 800
+unit = "USD"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm"
+source_type = "government"
+quote = "in the country of shipment not exceeding $800"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+
+[[fact]]
+id = "us.deminimis.repeal_date"
+market = "US"
+claim_ar = "الإلغاء النهائي للإعفاء بقانون بيبدأ أول يوليو 2027، فمفيش رجوع متوقع"
+value = "2027-07-01"
+unit = "date"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm"
+source_type = "government"
+quote = "enacted the termination of the de minimis exemption effective July 1, 2027."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+notes = "حتى لو الإيقاف الإداري اترفع، الكونجرس لغى الإعفاء نفسه من التاريخ ده."
+
+[[fact]]
+id = "us.deminimis.entry_type"
+market = "US"
+claim_ar = "الشحنات الصغيرة لازم تدخل بإقرار جمركي رسمي أو مبسط، وغالبا Entry Type 11"
+value = "Entry Type 11"
+unit = "text"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm"
+source_type = "government"
+quote = "This leaves Entry Type 11 as the main appropriate informal entry method for these shipments"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+notes = "يعني لازم حد يخلص الجمرك (شركة الشحن أو broker) وده ليه رسوم فوق الجمرك نفسه."
+
+[[fact]]
+id = "us.ieepa.status"
+market = "US"
+claim_ar = "جمارك IEEPA القديمة (الطوارئ) اتلغت، واللي شغال دلوقتي أساسه Section 301 و232"
+value = "terminated"
+unit = "text"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm"
+source_type = "government"
+quote = "terminated the additional duties that had been imposed under IEEPA in certain Executive Orders"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+
+[[fact]]
+id = "us.deminimis.postal.status"
+market = "US"
+claim_ar = "الإعفاء موقوف كمان على شحنات البريد (زي ePacket وEMS)"
+value = "suspended"
+unit = "text"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm"
+source_type = "government"
+quote = "this rule amends 19 CFR 145.31 to announce the indefinite suspension of the de minimis exemption"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+
+[[fact]]
+id = "us.deminimis.postal.new_entry_limit"
+market = "US"
+claim_ar = "نظام دخول البريد الجديد بيغطي البضاعة لحد 2500 دولار"
+value = 2500
+unit = "USD"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm"
+source_type = "government"
+quote = "a new process for merchandise valued at $2,500 or less entering the United States through the mail environment."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+
+[[fact]]
+id = "us.deminimis.postal.effective"
+market = "US"
+claim_ar = "نظام البريد الجديد بدأ يوم 24 يوليو 2026"
+value = "2026-07-24"
+unit = "date"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm"
+source_type = "government"
+quote = "This interim final rule is effective on July 24, 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+
+[[fact]]
+id = "us.deminimis.postal.bond"
+market = "US"
+claim_ar = "اللي بيخلص طرد البريد لازم يكون معاه ضمان جمركي (bond)"
+value = "required"
+unit = "text"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm"
+source_type = "government"
+quote = "the party making entry must obtain a basic importation and entry bond."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-24"
+notes = "البائع الصغير مش هيعمل ده بنفسه، بيعتمد على شركة شحن DDP."
+
+[[fact]]
+id = "us.tariff.s301_forced_labor.rate_nonadopters"
+market = "US"
+claim_ar = "جمارك 301 الجديدة: 12.5% على الدول اللي معندهاش حظر للعمل القسري (الصين منهم)"
+value = 12.5
+unit = "percent"
+source_url = "https://www.ustr.gov/about/policy-offices/press-office/fact-sheets/2026/july/fact-sheet-ustr-section-301-action-response-failure-60-economies-ban-imports-produced-forced-labor"
+source_type = "government"
+quote = "Trading partners that have failed to adopt a forced labor import prohibition will have a 12.5% tariff rate."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+notes = "قائمة الدول نفسها قريناها من GT Law وZonos، صفحة USTR مش بتسرد الدول."
+
+[[fact]]
+id = "us.tariff.s301_forced_labor.scope"
+market = "US"
+claim_ar = "الجمارك دي 10% أو 12.5% على 60 شريك تجاري"
+value = 60
+unit = "economies"
+source_url = "https://www.ustr.gov/about/policy-offices/press-office/fact-sheets/2026/july/fact-sheet-ustr-section-301-action-response-failure-60-economies-ban-imports-produced-forced-labor"
+source_type = "government"
+quote = "a 10% or 12.5% tariff on 60 trading partners, subject to certain product exemptions."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+
+[[fact]]
+id = "us.tariff.s301_forced_labor.start"
+market = "US"
+claim_ar = "جمارك 301 الجديدة بدأت 24 يوليو 2026 ومكانها كان جمارك Section 122"
+value = "2026-07-24"
+unit = "date"
+source_url = "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301"
+source_type = "secondary"
+quote = "on or after 12:01 am ET on July 24, 2026."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+
+[[fact]]
+id = "us.tariff.china.s301_forced_labor"
+market = "US"
+claim_ar = "الصين: 12.5% إضافية بتتجمع فوق الجمرك العادي"
+value = 12.5
+unit = "percent"
+source_url = "https://zonos.com/docs/guides/section-301-forced-labor"
+source_type = "vendor"
+quote = "12.5% flat additive."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Zonos حاطة الصين في Tier 4. نفس الكلام عند GT Law."
+
+[[fact]]
+id = "us.tariff.china.s301_stacks"
+market = "US"
+claim_ar = "الـ 12.5% بتتجمع كمان فوق جمارك 301 القديمة على الصين"
+value = "additive"
+unit = "text"
+source_url = "https://zonos.com/docs/guides/section-301-forced-labor"
+source_type = "vendor"
+quote = "the new 12.5% Tier 4 duty is additional to both the existing China 301 rate (List 1–4A) and MFN"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "us.tariff.china.s301_list1_3"
+market = "US"
+claim_ar = "جمارك 301 القديمة على الصين: 25% على منتجات القوائم 1 و2 و3"
+value = 25
+unit = "percent"
+source_url = "https://ecovadis.com/blog/section-301-china-tariffs/"
+source_type = "secondary"
+quote = "Lists 1, 2, and 3 carry 25%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+notes = "لازم تطلع HTS code بتاع المنتج وتشوفه في أنهي قائمة قبل ما تحسب الهامش."
+
+[[fact]]
+id = "us.tariff.china.s301_list4a"
+market = "US"
+claim_ar = "منتجات القائمة 4A من الصين عليها 7.5%"
+value = 7.5
+unit = "percent"
+source_url = "https://ecovadis.com/blog/section-301-china-tariffs/"
+source_type = "secondary"
+quote = "List 4A carries 7.5%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+
+[[fact]]
+id = "us.tariff.china.stack_example_list3"
+market = "US"
+claim_ar = "مثال: منتج صيني في القوائم 1 لـ 3 بيدفع 37.5% غير الجمرك العادي MFN"
+value = 37.5
+unit = "percent"
+source_url = "https://ecovadis.com/blog/section-301-china-tariffs/"
+source_type = "secondary"
+quote = "The forced labor duty of 12.5% applies on top of the 2018 tariffs, not instead of them."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+derived = "25% (Lists 1-3) + 12.5% (forced labor 301) = 37.5%، من غير MFN أو Section 232 أو antidumping"
+notes = "لمنتج 4A الحسبة 7.5 + 12.5 = 20%."
+
+[[fact]]
+id = "us.tariff.china.stack_example_list4a"
+market = "US"
+claim_ar = "مثال: منتج صيني في القائمة 4A بيدفع 20% غير الجمرك العادي MFN"
+value = 20
+unit = "percent"
+source_url = "https://ecovadis.com/blog/section-301-china-tariffs/"
+source_type = "secondary"
+quote = "The forced labor duty of 12.5% applies on top of the 2018 tariffs, not instead of them."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-14"
+derived = "7.5% (List 4A) + 12.5% (forced labor 301) = 20%، من غير MFN"
+
+[[fact]]
+id = "us.tariff.china.proposed_overcapacity"
+market = "US"
+claim_ar = "مقترح لسه مش نهائي: جمارك 20% على الصين بسبب فائض التصنيع"
+value = 20
+unit = "percent"
+source_url = "https://www.foley.com/insights/publications/2026/12/tariff-ied-ustr-proposes-wide-ranging-section-301-manufacturing-overcapacity-tariffs-2/"
+source_type = "secondary"
+quote = "China generally facing 20% plus MFN duties and applicable first-term Section 301 tariffs."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+notes = "مقترح مش قانون. المقال بيقول إنها محسوبة صافي من جمارك العمل القسري، مش فوقها كلها. جلسة الاستماع 25 يناير 2027، فاعمل حساب زيادة في 2027."
+
+[[fact]]
+id = "us.tariff.proposed_overcapacity.hearing"
+market = "US"
+claim_ar = "جلسة الاستماع على الجمارك المقترحة يوم 25 يناير 2027"
+value = "2027-01-25"
+unit = "date"
+source_url = "https://www.foley.com/insights/publications/2026/12/tariff-ied-ustr-proposes-wide-ranging-section-301-manufacturing-overcapacity-tariffs-2/"
+source_type = "secondary"
+quote = "Both are preparing responses ahead of USTR's January 25, 2027, public hearing."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-01"
+
+[[fact]]
+id = "us.tariff.egypt.s301_forced_labor"
+market = "US"
+claim_ar = "مصر في مجموعة الـ 12.5%: أي تصدير مصري لأمريكا عليه الجمرك ده فوق العادي"
+value = 12.5
+unit = "percent"
+source_url = "https://www.gtlaw.com/en/insights/2026/7/ustr-imposes-new-section-301-forced-labor-tariffs-on-imports-from-60-economies"
+source_type = "secondary"
+quote = "generally subject to an additional 12.5% Section 301 duty, which stacks on to applicable MFN duties"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+notes = "مصر مذكورة بالاسم في قائمة المقال. Zonos بتقول فيه استثناءات لبعض أكواد HTS لـ 13 دولة منها مصر، فراجع كود منتجك."
+
+[[fact]]
+id = "us.tariff.india.s301_forced_labor"
+market = "US"
+claim_ar = "الهند 10% بدل 12.5%، فرق صغير لصالحها عن الصين"
+value = 10
+unit = "percent"
+source_url = "https://zonos.com/docs/guides/section-301-forced-labor"
+source_type = "vendor"
+quote = "10% flat additive."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "us.tariff.eu.s301_forced_labor"
+market = "US"
+claim_ar = "بضاعة الاتحاد الأوروبي: MFN + الجمرك الجديد سقفهم مع بعض 10%"
+value = 10
+unit = "percent"
+source_url = "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301"
+source_type = "secondary"
+quote = "the combined most-favored-nation (MFN) tariff rate and Section 301 duty generally will not exceed 10%."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07"
+
+[[fact]]
+id = "us.ftc.shipping_rule.default_days"
+market = "US"
+claim_ar = "لو مكتبتش مدة شحن، لازم تكون قادر تشحن خلال 30 يوم"
+value = "30-day Rule"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+source_type = "government"
+quote = "That is why direct marketers sometimes call this the \"30-day Rule.\""
+accessed = 2026-12-30
+confidence = "high"
+notes = "المقصود وقت الشحن مش التوصيل. لو كتبت مدة على الصفحة، المدة اللي كتبتها هي الملزمة."
+
+[[fact]]
+id = "us.ftc.shipping_rule.delay_consent"
+market = "US"
+claim_ar = "لو هتتأخر لازم تاخد موافقة العميل على التأخير"
+value = "consent required"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+source_type = "government"
+quote = "you must seek the customer's consent to the delay."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ftc.shipping_rule.refund"
+market = "US"
+claim_ar = "لو العميل موافقش على التأخير، ترجع الفلوس كلها من غير ما يطلب"
+value = "refund without being asked"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+source_type = "government"
+quote = "without being asked, promptly refund all the money the customer paid you for the unshipped merchandise."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ftc.shipping_rule.refund_days"
+market = "US"
+claim_ar = "الـ refund لازم يتم خلال 7 أيام شغل من الإلغاء"
+value = "seven working days"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+source_type = "government"
+quote = "you must refund the correct amount within seven working days after the order is cancelled."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده للكاش والشيك والكارت من طرف تالت."
+
+[[fact]]
+id = "us.ftc.shipping_rule.dropshipper_liable"
+market = "US"
+claim_ar = "في الدروب شيبنج إنت البائع والمسؤول، مش المورد"
+value = "seller liable"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+source_type = "government"
+quote = "the person soliciting the order, not the agent fulfilling it, is the seller under the Rule."
+accessed = 2026-12-30
+confidence = "high"
+notes = "عذر المورد اتأخر مش مقبول قانونا."
+
+[[fact]]
+id = "us.ftc.shipping_rule.penalty"
+market = "US"
+claim_ar = "غرامة مخالفة قاعدة الشحن لحد 53,088 دولار للمخالفة"
+value = 53088
+unit = "USD/violation"
+source_url = "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+source_type = "government"
+quote = "monetary civil penalties of up to $53,088 per violation."
+accessed = 2026-12-30
+confidence = "high"
+notes = "FTC قالت في سبتمبر 2026 إنها مكملة بمستويات 2025."
+
+[[fact]]
+id = "us.ftc.penalty_2026_status"
+market = "US"
+claim_ar = "غرامات FTC في 2026 فضلت على مستوى 2025 من غير زيادة"
+value = "2025 levels kept"
+unit = "text"
+source_url = "https://public-inspection.federalregister.gov/2026-18853.pdf"
+source_type = "government"
+quote = "The FTC will continue to apply the 2025 penalty levels."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09-15"
+
+[[fact]]
+id = "us.ftc.fake_reviews.penalty"
+market = "US"
+claim_ar = "الريفيوهات المزيفة أو المشتراة: لحد 53,088 دولار للمخالفة الواحدة"
+value = 53088
+unit = "USD/violation"
+source_url = "https://search.ftc.gov/system/files/ftc_gov/pdf/2025-Fake-Review-Warning-Template.pdf"
+source_type = "government"
+quote = "could impose civil penalties of up to $53,088 per violation."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-12-22"
+notes = "استيراد ريفيوهات AliExpress لمنتج مش هو نفس اللي بتبيعه، أو شراء ريفيوهات، بيدخل في الخطر ده."
+
+[[fact]]
+id = "us.inform.threshold_sales"
+market = "US"
+claim_ar = "قانون INFORM: البائع يبقى high-volume من 200 عملية بيع في 12 شهر"
+value = 200
+unit = "transactions"
+source_url = "https://www.ftc.gov/business-guidance/resources/INFORMAct"
+source_type = "government"
+quote = "200 or more separate sales or transactions of new or unused consumer products."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لازم الشرطين مع بعض: 200 عملية و5000 دولار. ده للماركت بليس (Amazon, eBay, TikTok Shop)."
+
+[[fact]]
+id = "us.inform.threshold_revenue"
+market = "US"
+claim_ar = "والشرط التاني: 5000 دولار مبيعات في نفس الـ 12 شهر"
+value = 5000
+unit = "USD"
+source_url = "https://www.ftc.gov/business-guidance/resources/INFORMAct"
+source_type = "government"
+quote = "$5,000 or more in gross revenues."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.inform.disclosure_threshold"
+market = "US"
+claim_ar = "من 20 ألف دولار في السنة على منصة واحدة، اسمك وعنوانك بيظهروا للمشتري"
+value = 20000
+unit = "USD/year"
+source_url = "https://www.ftc.gov/business-guidance/resources/INFORMAct"
+source_type = "government"
+quote = "annual gross revenues of $20,000 or more on a particular online marketplace."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.inform.collect_days"
+market = "US"
+claim_ar = "المنصة قدامها 10 أيام تجمع بياناتك، ولو مردتش حسابك بيتوقف"
+value = 10
+unit = "days"
+source_url = "https://www.ftc.gov/business-guidance/resources/INFORMAct"
+source_type = "government"
+quote = "the online marketplace has 10 days to collect the following information from them."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.click_to_cancel.status"
+market = "US"
+claim_ar = "قاعدة click-to-cancel بتاعة 2024 المحكمة لغتها ومش سارية"
+value = "vacated"
+unit = "text"
+source_url = "https://public-inspection.federalregister.gov/2026-20971.pdf"
+source_type = "government"
+quote = "On July 8, 2025, the U.S. Court of Appeals for the Eighth Circuit vacated the 2024 Rule."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-14"
+notes = "FTC بدأت تجهز قاعدة جديدة في مارس 2026. وقانون ROSCA لسه بيتطبق على الاشتراكات."
+
+[[fact]]
+id = "us.click_to_cancel.current_rule"
+market = "US"
+claim_ar = "الموجود دلوقتي النسخة القديمة من 1973 بس"
+value = "1973 rule"
+unit = "text"
+source_url = "https://www.govinfo.gov/content/pkg/FR-2026-03-13/html/2026-04952.htm"
+source_type = "government"
+quote = "The Eighth Circuit's vacatur reinstated the prior version of the Rule which was first promulgated in 1973."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-03-13"
+
+[[fact]]
+id = "us.subscriptions.amazon_settlement"
+market = "US"
+claim_ar = "مثال على خطر الاشتراكات المخادعة: تسوية Amazon بـ 2.5 مليار دولار"
+value = 2500000000.0
+unit = "USD"
+source_url = "https://jonesday.com/fr/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses"
+source_type = "secondary"
+quote = "record $2.5 billion settlement."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05"
+
+[[fact]]
+id = "us.cpsc.efiling.who"
+market = "US"
+claim_ar = "أي مستورد لمنتج عليه شهادة CPSC لازم يقدم الشهادة إلكتروني"
+value = "mandatory"
+unit = "text"
+source_url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Certificates"
+source_type = "government"
+quote = "electronically file (eFile)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة بتحدد 8 يوليو 2026 للشحنات العادية."
+
+[[fact]]
+id = "us.cpsc.efiling.status"
+market = "US"
+claim_ar = "نظام eFiling شغال فعلا من يوليو 2026"
+value = "in effect"
+unit = "text"
+source_url = "https://cpsc.gov/Newsroom/News-Releases/2026/CPSC-Implements-Mandatory-eFiling-for-Certificates-of-Compliance-Targeting-Dangerous-Foreign-Imports"
+source_type = "government"
+quote = "is now in effect."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-08"
+
+[[fact]]
+id = "us.cpsc.efiling.ftz_date"
+market = "US"
+claim_ar = "البضاعة الداخلة من منطقة حرة FTZ عليها النظام من 8 يناير 2027"
+value = "2027-01-08"
+unit = "date"
+source_url = "https://cpsc.gov/Newsroom/News-Releases/2026/CPSC-Implements-Mandatory-eFiling-for-Certificates-of-Compliance-Targeting-Dangerous-Foreign-Imports"
+source_type = "government"
+quote = "will take effect on January 8, 2027."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-08"
+
+[[fact]]
+id = "eu.customs.flat_duty"
+market = "EU"
+claim_ar = "جمرك ثابت 3 يورو على كل صنف (مش كل طرد) في الشحنات لحد 150 يورو"
+value = 3
+unit = "EUR/item"
+source_url = "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"
+source_type = "government"
+quote = "a temporary €3 customs duty per item on low-value consignments (up to €150)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-08"
+notes = "طرد فيه 3 أصناف مختلفة = 9 يورو. ده بيقتل المنتجات الرخيصة 5 لـ 15 يورو."
+
+[[fact]]
+id = "eu.customs.flat_duty.start"
+market = "EU"
+claim_ar = "الجمرك الثابت بدأ أول يوليو 2026"
+value = "2026-07-01"
+unit = "date"
+source_url = "https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng"
+source_type = "government"
+quote = "It shall apply from 1 July 2026."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.customs.flat_duty.end"
+market = "EU"
+claim_ar = "الـ 3 يورو مؤقتة لحد أول يوليو 2028، وبعدها جمارك عادية حسب المنتج"
+value = "2028-07-01"
+unit = "date"
+source_url = "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"
+source_type = "government"
+quote = "will apply until 1 July 2028, after which normal customs duties will apply"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-08"
+
+[[fact]]
+id = "eu.customs.flat_duty.basis"
+market = "EU"
+claim_ar = "الحساب على الصنف مش على الطرد"
+value = "per item"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"
+source_type = "government"
+quote = "a fixed duty applied per item (not per parcel) for consignments with a value up to €150."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-08"
+
+[[fact]]
+id = "eu.customs.150_exemption.status"
+market = "EU"
+claim_ar = "إعفاء الـ 150 يورو من الجمارك اتلغى، ومكانه الـ 3 يورو"
+value = "eliminated"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng"
+source_type = "government"
+quote = "instead of the relief eliminated pursuant to Article 1."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ضريبة VAT أصلا على كل الطرود المستوردة، وده جمرك فوقها."
+
+[[fact]]
+id = "eu.customs.flat_duty.non_ioss"
+market = "EU"
+claim_ar = "اللي مش مسجل IOSS بيرجع للتعريفة الجمركية العادية (ما عدا البريد)"
+value = "normal tariff"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng"
+source_type = "government"
+quote = "should continue to apply to all other operators not registered for the IOSS scheme"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "من مقدمة اللائحة Recital 6، والمقصود Common Customs Tariff. المادة 2 بتدي الـ 3 يورو كمان لشحنات البريد."
+
+[[fact]]
+id = "de.vat.standard"
+market = "DE"
+claim_ar = "ضريبة VAT العادية في ألمانيا"
+value = 19
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "DE | Germany | 19"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "fr.vat.standard"
+market = "FR"
+claim_ar = "ضريبة VAT العادية في فرنسا"
+value = 20
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "FR | France | 20"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "it.vat.standard"
+market = "IT"
+claim_ar = "ضريبة VAT العادية في إيطاليا"
+value = 22
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "IT | Italy | 22"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "es.vat.standard"
+market = "ES"
+claim_ar = "ضريبة VAT العادية في إسبانيا"
+value = 21
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "ES | Spain | 21"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "nl.vat.standard"
+market = "NL"
+claim_ar = "ضريبة VAT العادية في هولندا"
+value = 21
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "NL | Netherlands | 21"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "pl.vat.standard"
+market = "PL"
+claim_ar = "ضريبة VAT العادية في بولندا"
+value = 23
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "PL | Poland | 23"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "ie.vat.standard"
+market = "IE"
+claim_ar = "ضريبة VAT العادية في أيرلندا"
+value = 23
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "IE | Ireland | 23"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "ro.vat.standard"
+market = "RO"
+claim_ar = "ضريبة VAT العادية في رومانيا"
+value = 21
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "RO | Romania | 21"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "se.vat.standard"
+market = "SE"
+claim_ar = "ضريبة VAT العادية في السويد"
+value = 25
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "SE | Sweden | 25"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "be.vat.standard"
+market = "BE"
+claim_ar = "ضريبة VAT العادية في بلجيكا"
+value = 21
+unit = "percent"
+source_url = "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+source_type = "government"
+quote = "BE | Belgium | 21"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "صف من جدول الصفحة. السعر اللي بتكتبه للعميل الأوروبي لازم يكون شامل الضريبة، فاخصمها قبل حساب الهامش."
+
+[[fact]]
+id = "eu.vat.oss_threshold"
+market = "EU"
+claim_ar = "حد البيع بين دول الاتحاد: 10,000 يورو في السنة وبعدها VAT بلد العميل عن طريق OSS"
+value = 10000
+unit = "EUR/year"
+source_url = "https://vat-one-stop-shop.ec.europa.eu/index_en"
+source_type = "government"
+quote = "a new EU-wide threshold of EUR 10 000."
+accessed = 2026-12-30
+confidence = "high"
+notes = "راجع محاسب لو مقرك بره الاتحاد: الحد ده معمول للبيع بين دول الاتحاد، مش للبضاعة المستوردة من الصين."
+
+[[fact]]
+id = "eu.vat.import_exemption_22.status"
+market = "EU"
+claim_ar = "مفيش إعفاء VAT على الطرود الصغيرة: إعفاء الـ 22 يورو اتلغى"
+value = "removed"
+unit = "text"
+source_url = "https://vat-one-stop-shop.ec.europa.eu/index_en"
+source_type = "government"
+quote = "The VAT exemption at importation of small consignments of a value up to EUR 22 is removed."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.vat.ioss_limit"
+market = "EU"
+claim_ar = "نظام IOSS بيغطي الشحنات لحد 150 يورو"
+value = 150
+unit = "EUR"
+source_url = "https://vat-one-stop-shop.ec.europa.eu/index_en"
+source_type = "government"
+quote = "consignments not exceeding EUR 150"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مع IOSS العميل بيدفع VAT وقت الشراء ومفيش مفاجأة عند الباب."
+
+[[fact]]
+id = "eu.vat.ioss_limit.future"
+market = "EU"
+claim_ar = "الاتحاد وافق مبدئيا يشيل حد الـ 150 يورو من IOSS، والتطبيق مش قبل يوليو 2028"
+value = "general approach"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/news/commission-welcomes-council-agreement-removing-eur150-threshold-vat-import-one-stop-shop-2026-11-09_en"
+source_type = "government"
+quote = "Online sellers and marketplaces will be able to declare and pay VAT on all goods sold online from outside the EU"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-09"
+notes = "لسه مش قانون نهائي، البرلمان هيتشاور تاني."
+
+[[fact]]
+id = "eu.vat.platform_liability.future"
+market = "EU"
+claim_ar = "المنصات هتبقى مسؤولة عن VAT لكل المبيعات اللي بتتم عليها"
+value = "platforms liable"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/news/commission-welcomes-council-agreement-removing-eur150-threshold-vat-import-one-stop-shop-2026-11-09_en"
+source_type = "government"
+quote = "Platforms will be responsible for the VAT on all the sales they facilitate."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-09"
+notes = "ده للمستقبل (مخطط 2028)، ومش بيشمل متجر Shopify بتاعك: إنت اللي مسؤول."
+
+[[fact]]
+id = "eu.customs.reform.penalty"
+market = "EU"
+claim_ar = "عدم الالتزام الخطير في إصلاح الجمارك الجديد: غرامة لحد 6% من قيمة استيراد الشركة السنوية"
+value = 6
+unit = "percent"
+source_url = "https://www.lawsociety.ie/gazette/top-stories/2026/september/eu-member-states-back-customs-overhaul/"
+source_type = "secondary"
+quote = "fines of up to 6% of the company’s annual import value"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09"
+
+[[fact]]
+id = "eu.customs.platform_importer"
+market = "EU"
+claim_ar = "المنصات من بره الاتحاد هتتحسب هي المستورد وتدفع الجمارك بدل العميل"
+value = "platform is importer"
+unit = "text"
+source_url = "https://www.lawsociety.ie/gazette/top-stories/2026/september/eu-member-states-back-customs-overhaul/"
+source_type = "secondary"
+quote = "will be considered the goods’ importer"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09"
+
+[[fact]]
+id = "ro.customs.parcel_fee"
+market = "RO"
+claim_ar = "رومانيا عندها رسم محلي 25 ليو (حوالي 5 يورو) على الطرد من بره الاتحاد تحت 150 يورو"
+value = 25
+unit = "RON/parcel"
+source_url = "https://www.vatcalc.com/eu/eu-e2-customs-fee-states-go-early/"
+source_type = "secondary"
+quote = "a fixed customs/handling fee of 25 lei on non-EU B2C parcels below €150."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "راجع لو لسه شغال جنب الرسوم الأوروبية الجديدة قبل ما تستهدف رومانيا."
+
+[[fact]]
+id = "it.customs.parcel_fee"
+market = "IT"
+claim_ar = "إيطاليا عندها رسم إداري 2 يورو على الطرد لحد 150 يورو"
+value = 2
+unit = "EUR/parcel"
+source_url = "https://www.vatcalc.com/eu/eu-e2-customs-fee-states-go-early/"
+source_type = "secondary"
+quote = "€2 administration charge"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-12"
+notes = "الصفحة بتقول اتأجل لنص 2026 وبعدين تحديث ديسمبر بيقول اشتغل. لازم تأكيد من الجمارك الإيطالية."
+
+[[fact]]
+id = "be.customs.parcel_fee.status"
+market = "BE"
+claim_ar = "بلجيكا سحبت مقترح الرسم المحلي"
+value = "withdrawn"
+unit = "text"
+source_url = "https://www.vatcalc.com/eu/eu-e2-customs-fee-states-go-early/"
+source_type = "secondary"
+quote = "Belgium has withdrawn its unilateral proposal."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+
+[[fact]]
+id = "eu.consumer.legal_guarantee"
+market = "EU"
+claim_ar = "ضمان قانوني سنتين على الأقل على أي منتج، والبائع هو المسؤول"
+value = "2 years"
+unit = "text"
+source_url = "https://europa.eu/youreurope/business/dealing-with-customers/consumer-contracts-guarantees/consumer-guarantees/index_en.htm"
+source_type = "government"
+quote = "minimum 2-year guarantee (legal guarantee)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مينفعش تكتب ضمان 30 يوم وخلاص. حط نسبة استبدال في الهامش."
+
+[[fact]]
+id = "uk.customs.135_relief.removal_latest_plan"
+market = "GB"
+claim_ar = "بريطانيا أعلنت في ميزانية 2025 إلغاء إعفاء الجمارك تحت 135 جنيه، مارس 2029 كحد أقصى"
+value = "2029-03"
+unit = "date"
+source_url = "https://www.gov.uk/government/consultations/reforming-the-customs-treatment-of-low-value-imports-into-the-united-kingdom"
+source_type = "government"
+quote = "At Autumn Budget 2025, the Chancellor announced the removal of the relief from March 2029 at the latest."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+notes = "الميعاد اتقدم بعد كده لأكتوبر 2028، بص على uk.customs.135_relief.removal_date."
+
+[[fact]]
+id = "uk.customs.135_relief.decision"
+market = "GB"
+claim_ar = "القرار الرسمي: إعفاء الـ 135 جنيه هيتلغى"
+value = "to be removed"
+unit = "text"
+source_url = "https://www.gov.uk/government/consultations/reforming-the-customs-treatment-of-low-value-imports-into-the-united-kingdom"
+source_type = "government"
+quote = "announces the removal of the £135 customs duty relief for low-value imports."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07-13"
+
+[[fact]]
+id = "eu.customs.handling_fee"
+market = "EU"
+claim_ar = "رسم مناولة أوروبي 2 يورو على كل صنف (item) في مبيعات الأونلاين من بره الاتحاد"
+value = 2
+unit = "EUR/item"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202602152"
+source_type = "government"
+quote = "shall be EUR 2 per item."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده فوق الـ 3 يورو جمرك وفوق VAT. يعني لحد 5 يورو على كل صنف مختلف قبل أي هامش."
+
+[[fact]]
+id = "eu.customs.handling_fee.start"
+market = "EU"
+claim_ar = "رسم المناولة بدأ أول نوفمبر 2026"
+value = "2026-11-01"
+unit = "date"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202602152"
+source_type = "government"
+quote = "It shall apply from 1 November 2026."
+accessed = 2026-12-30
+confidence = "high"
+notes = "صفحة المفوضية نفسها بتأكد: From 1 November 2026, the EU will apply the €2 Union handling fee."
+
+[[fact]]
+id = "eu.customs.per_item_total"
+market = "EU"
+claim_ar = "إجمالي الرسوم الثابتة على الصنف الواحد: 5 يورو (3 جمرك + 2 مناولة) لشحنة لحد 150 يورو"
+value = 5
+unit = "EUR/item"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202602152"
+source_type = "government"
+quote = "shall be EUR 2 per item."
+accessed = 2026-12-30
+confidence = "medium"
+derived = "3 (eu.customs.flat_duty) + 2 (eu.customs.handling_fee) = 5 يورو، من غير VAT ورسوم شركة الشحن"
+notes = "استنتاج حسابي مننا. اتأكد من شركة الشحن إنها بتحصل الاتنين."
+
+[[fact]]
+id = "eu.customs.data_hub.ecommerce_date"
+market = "EU"
+claim_ar = "الـ Customs Data Hub بيبقى إجباري للتجارة الإلكترونية أول يوليو 2028"
+value = "2028-07-01"
+unit = "date"
+source_url = "https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en?prefLang=de"
+source_type = "government"
+quote = "will become mandatory for e-commerce on 1 July 2028"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.gpsr.responsible_person"
+market = "EU"
+claim_ar = "ممنوع تبيع منتج في الاتحاد من غير شخص مسؤول (responsible person) مقره جوه الاتحاد"
+value = "required"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52025XC06233"
+source_type = "government"
+quote = "you can only place a product on the EU market if there is a responsible person for it established in the EU."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-11"
+notes = "الشحن المباشر من الصين غالبا من غير الشرط ده. لازم مورد عنده EU rep أو تدفع لخدمة."
+
+[[fact]]
+id = "eu.gpsr.listing_info"
+market = "EU"
+claim_ar = "صفحة المنتج لازم يظهر فيها اسم وعنوان وإيميل الشخص المسؤول"
+value = "required on offer"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52025XC06233"
+source_type = "government"
+quote = "the name, postal and electronic address of the responsible person within the meaning of Article 16(1)"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-11"
+notes = "مطلوب لما المصنع يكون بره الاتحاد. ومعاه صورة المنتج وتحذيرات السلامة."
+
+[[fact]]
+id = "eu.consumer.withdrawal_days"
+market = "EU"
+claim_ar = "العميل يقدر يرجع أي طلب أونلاين خلال 14 يوم من الاستلام من غير سبب"
+value = 14
+unit = "days"
+source_url = "https://eur-lex.europa.eu/EN/legal-content/summary/consumer-information-right-of-withdrawal-and-other-consumer-rights.html"
+source_type = "government"
+quote = "within 14 days of the delivery of the goods or the conclusion of the service contract"
+accessed = 2026-12-30
+confidence = "high"
+notes = "فيه استثناءات. لو مبلغتش العميل بحقه، المدة بتزيد 12 شهر حسب نفس الصفحة."
+
+[[fact]]
+id = "eu.consumer.withdrawal_button"
+market = "EU"
+claim_ar = "لازم زرار إلغاء سهل يتلاقى على الموقع لكل عقود الأونلاين، من 19 يونيو 2026"
+value = "required"
+unit = "text"
+source_url = "https://eur-lex.europa.eu/EN/legal-content/summary/consumer-information-right-of-withdrawal-and-other-consumer-rights.html"
+source_type = "government"
+quote = "easy-to-find withdrawal function"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من Directive 2023/2673. محتاج تطبيق أو صفحة على Shopify لو بتبيع لأوروبا."
+
+[[fact]]
+id = "uk.customs.135_relief.removal_date"
+market = "GB"
+claim_ar = "إعفاء الجمارك البريطاني تحت 135 جنيه هينتهي في أكتوبر 2028 بالكتير"
+value = "2028-10"
+unit = "date"
+source_url = "https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports/reforming-the-customs-treatment-of-low-value-imports-into-the-uk"
+source_type = "government"
+quote = "will come into force on a day appointed by the Treasury in regulations made by October 2028 at the latest."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لحد وقتها بريطانيا أرخص من أوروبا وأمريكا في الطرود الصغيرة: VAT بس من غير جمرك."
+
+[[fact]]
+id = "uk.customs.lvi_reform.tariff"
+market = "GB"
+claim_ar = "بعد الإلغاء مفيش جمرك مبسط: كل صنف هيدفع تعريفته العادية"
+value = "standard UK Global Tariff"
+unit = "text"
+source_url = "https://assets.publishing.service.gov.uk/media/6a511a7b1228eb26a4cab7c6/LVI_Consultation_Response.pdf"
+source_type = "government"
+quote = "the government has decided not to introduce a simplified tariff schedule"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+
+[[fact]]
+id = "uk.customs.lvi_reform.fee"
+market = "GB"
+claim_ar = "وهيتضاف رسم زيادة على الشحنات الصغيرة، المبلغ لسه متحددش"
+value = "fee planned"
+unit = "text"
+source_url = "https://assets.publishing.service.gov.uk/media/6a511a7b1228eb26a4cab7c6/LVI_Consultation_Response.pdf"
+source_type = "government"
+quote = "the government will introduce an additional fee in relation to LVIs"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+
+[[fact]]
+id = "uk.customs.lvi_reform.fiscal_rep"
+market = "GB"
+claim_ar = "البائع من بره بريطانيا هيحتاج ممثل مالي بريطاني في النظام الجديد"
+value = "planned"
+unit = "text"
+source_url = "https://assets.publishing.service.gov.uk/media/6a511a7b1228eb26a4cab7c6/LVI_Consultation_Response.pdf"
+source_type = "government"
+quote = "require sellers and online marketplaces without a UK presence to appoint a fiscal representative"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-07"
+notes = "تكلفة ثابتة جديدة على البائع المصري من 2028."
+
+[[fact]]
+id = "uk.vat.registration_threshold"
+market = "GB"
+claim_ar = "حد التسجيل في VAT لشركة بريطانية: 90,000 جنيه في 12 شهر"
+value = 90000
+unit = "GBP/year"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "total taxable turnover for the last 12 months goes over £90,000."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.vat.overseas_seller"
+market = "GB"
+claim_ar = "البائع اللي مقره بره بريطانيا يسجل VAT من أول بيعة، مهما كان حجمه"
+value = "no threshold"
+unit = "text"
+source_url = "https://www.gov.uk/register-for-vat"
+source_type = "government"
+quote = "regardless of taxable turnover"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني بائع من مصر مش بيستفيد من حد الـ 90 ألف."
+
+[[fact]]
+id = "uk.vat.135_rule"
+market = "GB"
+claim_ar = "للشحنات لحد 135 جنيه، البائع الأجنبي بيحصل VAT وقت البيع ويسجل في بريطانيا"
+value = "seller charges VAT"
+unit = "text"
+source_url = "https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg37210"
+source_type = "government"
+quote = "must charge UK VAT at the point of sale and register for VAT in the UK"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.vat.marketplace"
+market = "GB"
+claim_ar = "لو البيع عن طريق marketplace، المنصة هي اللي بتدفع VAT"
+value = "marketplace liable"
+unit = "text"
+source_url = "https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg37210"
+source_type = "government"
+quote = "the online marketplace is deemed to have made the supply to the non-business customer."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ميزة لـ Amazon وeBay وTikTok Shop في بريطانيا قصاد متجر Shopify."
+
+[[fact]]
+id = "uk.consumer.cancel_days"
+market = "GB"
+claim_ar = "العميل البريطاني يلغي طلب الأونلاين خلال 14 يوم من الاستلام"
+value = 14
+unit = "days"
+source_url = "https://www.gov.uk/accepting-returns-and-giving-refunds"
+source_type = "government"
+quote = "You must offer a refund to customers if they’ve told you within 14 days of receiving their item."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.consumer.return_days"
+market = "GB"
+claim_ar = "وبعد ما يبلغك عنده 14 يوم كمان يرجع المنتج"
+value = 14
+unit = "days"
+source_url = "https://www.gov.uk/accepting-returns-and-giving-refunds"
+source_type = "government"
+quote = "They have another 14 days to return the item once they’ve told you."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.consumer.refund_days"
+market = "GB"
+claim_ar = "وإنت ترجع الفلوس خلال 14 يوم من وصول المرتجع"
+value = 14
+unit = "days"
+source_url = "https://www.gov.uk/accepting-returns-and-giving-refunds"
+source_type = "government"
+quote = "You must refund the customer within 14 days of receiving the item back."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ca.nexus_threshold"
+market = "US"
+claim_ar = "كاليفورنيا: تسجل sales tax من 500 ألف دولار مبيعات في السنة"
+value = 500000
+unit = "USD/year"
+source_url = "https://cdtfa.ca.gov/industry/wayfair/general-information.htm"
+source_type = "government"
+quote = "$500,000 sales threshold in the preceding or current calendar year is a retailer engaged in business in the state."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ny.nexus_revenue"
+market = "US"
+claim_ar = "نيويورك: التسجيل لو عديت 500 ألف دولار في آخر 4 أرباع"
+value = 500000
+unit = "USD/4 quarters"
+source_url = "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm"
+source_type = "government"
+quote = "exceeded $500,000,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "لازم الشرطين مع بعض: المبلغ وأكتر من 100 عملية."
+
+[[fact]]
+id = "us.ny.nexus_transactions"
+market = "US"
+claim_ar = "والشرط التاني في نيويورك: أكتر من 100 عملية بيع"
+value = 100
+unit = "sales/4 quarters"
+source_url = "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm"
+source_type = "government"
+quote = "made more than 100 sales of tangible personal property delivered in the state."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "eu.customs.item_definition"
+market = "EU"
+claim_ar = "الصنف (item) = بضاعة بنفس التصنيف الجمركي والوصف في نفس الشحنة"
+value = "same tariff classification"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs+Guidance+on+EUR+3+customs+duty.pdf"
+source_type = "government"
+quote = "one or more goods in a consignment sharing the same tariff classification, description"
+accessed = 2026-12-30
+confidence = "high"
+notes = "10 قطع من نفس المنتج = صنف واحد. 3 منتجات مختلفة = 3 أصناف."
+
+[[fact]]
+id = "eu.customs.flat_duty.quantity_rule"
+market = "EU"
+claim_ar = "الـ 3 يورو على سطر الإقرار مهما كانت الكمية، فزود الكمية من نفس المنتج مش أنواع مختلفة"
+value = "per declaration line"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs+Guidance+on+EUR+3+customs+duty.pdf"
+source_type = "government"
+quote = "will automatically apply per declaration line irrespective of the quantity"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده بيخلي bundle من نفس المنتج أوفر بكتير من bundle منتجات مختلفة."
+
+[[fact]]
+id = "eu.customs.handling_fee.in_vat_base"
+market = "EU"
+claim_ar = "رسم المناولة بيدخل في الوعاء اللي بيتحسب عليه VAT"
+value = "included in VAT base"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs+Guidance+on+EUR+3+customs+duty.pdf"
+source_type = "government"
+quote = "the UHF must form part of the taxable amount on which the VAT is charged"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني 2 يورو بتبقى 2.4 تقريبا بعد ضريبة 20%."
+
+[[fact]]
+id = "eu.customs.handling_fee.refundable"
+market = "EU"
+claim_ar = "رسم المناولة مبيرجعش حتى لو العميل رجع المنتج"
+value = "non-refundable"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs+Guidance+on+EUR+3+customs+duty.pdf"
+source_type = "government"
+quote = "the UHF is non-refundable."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.lucid.required"
+market = "DE"
+claim_ar = "لازم تسجيل في LUCID قبل ما تشحن أي طرد لعميل في ألمانيا"
+value = "required"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/mail-order-companies-and-online-retailers"
+source_type = "government"
+quote = "you must be registered with the LUCID Packaging Register"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.system_participation"
+market = "DE"
+claim_ar = "عبوات الشحن لازم اشتراك في نظام تدوير بدون أي استثناء"
+value = "no exception"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/mail-order-companies-and-online-retailers"
+source_type = "government"
+quote = "Packaging intended for shipment is always subject to system participation, without exception."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.authorised_rep"
+market = "DE"
+claim_ar = "لو شركتك مش في ألمانيا لازم تعين ممثل معتمد هناك للتغليف"
+value = "required"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/mail-order-companies-and-online-retailers"
+source_type = "government"
+quote = "if your company is not established in Germany, you are required to appoint an authorised representative."
+accessed = 2026-12-30
+confidence = "high"
+notes = "تكلفة سنوية ثابتة قبل أول بيعة. الممثل بياخد التزاماتك ما عدا تسجيل LUCID نفسه. فيه تعليق في ديسمبر 2026 لشركات الاتحاد الصغيرة بس، بص على eu.packaging.authorised_rep.suspension."
+
+[[fact]]
+id = "de.packaging.platform_block"
+market = "DE"
+claim_ar = "المنصات لازم تمنع بيع منتجك لو مفيش إثبات التغليف"
+value = "listing blocked"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/knowledge-bases/mail-order-companies-and-online-retailers"
+source_type = "government"
+quote = "the packaged products may not be offered on the online platform."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.fine.no_registration"
+market = "DE"
+claim_ar = "غرامة عدم التسجيل في LUCID لحد 100 ألف يورو"
+value = 100000
+unit = "EUR"
+source_url = "https://www.verpackungsregister.org/en/foundation-authority/monitoring-of-packaging-law-obligations"
+source_type = "government"
+quote = "up to 100,000 euros"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.fine.no_system"
+market = "DE"
+claim_ar = "غرامة عدم الاشتراك في نظام التدوير لحد 200 ألف يورو"
+value = 200000
+unit = "EUR"
+source_url = "https://www.verpackungsregister.org/en/foundation-authority/monitoring-of-packaging-law-obligations"
+source_type = "government"
+quote = "up to 200,000 euros"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "de.packaging.sales_ban"
+market = "DE"
+claim_ar = "وكمان حظر بيع للمنتج نفسه في ألمانيا"
+value = "distribution ban"
+unit = "text"
+source_url = "https://www.verpackungsregister.org/en/foundation-authority/monitoring-of-packaging-law-obligations"
+source_type = "government"
+quote = "distribution ban for the packaging or packaged goods."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.gst.threshold"
+market = "CA"
+claim_ar = "كندا: البائع الأجنبي يسجل GST/HST لو بضاعته اللي جوه كندا عدت 30,000 دولار كندي في 12 شهر"
+value = 30000
+unit = "CAD/12 months"
+source_url = "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy-gsthst/find-out-need-register/sales-goods-threshold-amounts.html"
+source_type = "government"
+quote = "exceeds $30,000 CAD (Canadian dollars) over any 12-month period beginning on or after that date"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بيتحسب على البضاعة المخزنة في كندا زي مخزن fulfillment، مش على الشحن المباشر من الصين."
+
+[[fact]]
+id = "ca.gst.qualifying_goods"
+market = "CA"
+claim_ar = "البضاعة اللي بتتحسب: اللي موجودة في مخزن جوه كندا"
+value = "located in Canada"
+unit = "text"
+source_url = "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy-gsthst/find-out-need-register/sales-goods-threshold-amounts.html"
+source_type = "government"
+quote = "Located in Canada, such as in a fulfillment warehouse."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.deminimis.standard"
+market = "CA"
+claim_ar = "الإعفاء الكندي للبريد 20 دولار كندي بس، وفوقها ضريبة وجمرك على القيمة كلها"
+value = 20
+unit = "CAD"
+source_url = "https://www.cbsa-asfc.gc.ca/import/courier/menu-eng.html"
+source_type = "government"
+quote = "if someone mails you an item worth CAN$20 or less, there is no duty or tax payable."
+accessed = 2026-12-30
+confidence = "high"
+notes = "أي منتج دروب شيبنج من الصين غالبا فوق 20 دولار، فالعميل هيدفع عند الاستلام لو مش DDP."
+
+[[fact]]
+id = "ca.casl.penalty.business"
+market = "CA"
+claim_ar = "قانون CASL للإيميل والـ SMS: غرامة الشركة لحد 10 مليون دولار كندي للمخالفة"
+value = 10000000.0
+unit = "CAD/violation"
+source_url = "https://crtc.gc.ca/eng/com500/faq500.htm"
+source_type = "government"
+quote = "For a business, it is $10 million."
+accessed = 2026-12-30
+confidence = "high"
+notes = "أقوى قانون إيميلات في القائمة: لازم موافقة مسبقة، مش زي أمريكا."
+
+[[fact]]
+id = "ca.casl.requirements"
+market = "CA"
+claim_ar = "أي إيميل تسويقي لكندا: موافقة + بيانات المرسل + زرار إلغاء"
+value = "consent, ID, unsubscribe"
+unit = "text"
+source_url = "https://crtc.gc.ca/eng/com500/faq500.htm"
+source_type = "government"
+quote = "(1) obtain consent, (2) provide identification information, and (3) provide an unsubscribe mechanism."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.casl.unsubscribe_days"
+market = "CA"
+claim_ar = "إلغاء الاشتراك يتنفذ خلال 10 أيام شغل"
+value = 10
+unit = "business days"
+source_url = "https://crtc.gc.ca/eng/com500/faq500.htm"
+source_type = "government"
+quote = "no later than 10 business days after receiving it."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "ca.casl.abandoned_cart"
+market = "CA"
+claim_ar = "السلة المتروكة مش بتدي موافقة ضمنية في كندا، فإيميل abandoned cart خطر من غير opt-in"
+value = "no implied consent"
+unit = "text"
+source_url = "https://crtc.gc.ca/eng/com500/faq500.htm"
+source_type = "government"
+quote = "An abandoned online shopping cart is not a purchase and does not trigger the two-year implied consent period"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.gst.low_value_limit"
+market = "AU"
+claim_ar = "أستراليا: GST على البضاعة المستوردة بقيمة 1000 دولار أسترالي أو أقل"
+value = 1000
+unit = "AUD"
+source_url = "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods"
+source_type = "government"
+quote = "Australian goods and services tax (GST) on low value imported goods (A$1,000 or less)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.gst.who_collects"
+market = "AU"
+claim_ar = "البائع الأجنبي هو اللي بيحصل GST من العميل ويوردها"
+value = "seller collects"
+unit = "text"
+source_url = "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods"
+source_type = "government"
+quote = "will have to collect this from your customer and send the GST to us."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ده لو عديت حد التسجيل، ولو البيع على marketplace المنصة غالبا بتتولاها."
+
+[[fact]]
+id = "au.consumer.overseas_sellers"
+market = "AU"
+claim_ar = "قانون المستهلك الأسترالي بينطبق على المتجر الأجنبي كمان"
+value = "applies"
+unit = "text"
+source_url = "https://www.accc.gov.au/consumers/buying-products-and-services/buying-online"
+source_type = "government"
+quote = "the business must follow the Australian Consumer Law."
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني ضمانات المستهلك والـ refund ملزمة ليك وإنت في مصر."
+
+[[fact]]
+id = "au.consumer.reviews"
+market = "AU"
+claim_ar = "قواعد الادعاءات المضللة بتشمل الريفيوهات على متجرك"
+value = "applies"
+unit = "text"
+source_url = "https://www.accc.gov.au/consumers/buying-products-and-services/buying-online"
+source_type = "government"
+quote = "These rules also apply to what the business does with their online product reviews."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.dmcc.max_penalty_pct"
+market = "GB"
+claim_ar = "غرامة CMA على مخالفة حماية المستهلك: لحد 10% من مبيعاتك العالمية"
+value = 10
+unit = "percent"
+source_url = "https://www.gov.uk/government/publications/how-the-cma-uses-its-direct-consumer-enforcement-powers/how-the-cma-uses-its-direct-consumer-enforcement-powers"
+source_type = "government"
+quote = "The penalty can be up to 10% of your business’ global turnover or £300,000 (whichever is greater)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.dmcc.max_penalty_fixed"
+market = "GB"
+claim_ar = "أو 300,000 جنيه، الأكبر فيهم، من غير محكمة"
+value = 300000
+unit = "GBP"
+source_url = "https://www.gov.uk/government/publications/how-the-cma-uses-its-direct-consumer-enforcement-powers/how-the-cma-uses-its-direct-consumer-enforcement-powers"
+source_type = "government"
+quote = "The penalty can be up to 10% of your business’ global turnover or £300,000 (whichever is greater)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني متجر صغير ممكن نظريا يتغرم 300 ألف."
+
+[[fact]]
+id = "uk.dmcc.fake_reviews"
+market = "GB"
+claim_ar = "الريفيوهات المزيفة أو المدفوعة ممنوعة تماما في بريطانيا"
+value = "banned"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/what-businesses-need-to-know-about-unfair-commercial-practices/what-businesses-need-to-know-about-unfair-commercial-practices"
+source_type = "government"
+quote = "pretend to be a consumer leaving a review, or commission fake reviews."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.dmcc.false_urgency"
+market = "GB"
+claim_ar = "ممنوع تكتب إن العرض بيخلص قريب وهو مش بيخلص (countdown وهمي)"
+value = "banned"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/what-businesses-need-to-know-about-unfair-commercial-practices/what-businesses-need-to-know-about-unfair-commercial-practices"
+source_type = "government"
+quote = "You must not use bait advertising or bait and switch or pretend that a special offer will finish soon"
+accessed = 2026-12-30
+confidence = "high"
+notes = "العداد التنازلي الوهمي على صفحة المنتج داخل هنا (تفسيرنا، الصفحة مش بتذكر العدادات بالاسم)."
+
+[[fact]]
+id = "uk.ni.gpsr.start"
+market = "GB"
+claim_ar = "أيرلندا الشمالية ماشية بقواعد GPSR الأوروبية من 13 ديسمبر 2024"
+value = "2024-12-13"
+unit = "date"
+source_url = "https://www.gov.uk/government/publications/general-product-safety-regulations-northern-ireland/eu-regulation-2023988-on-general-product-safety-factsheet"
+source_type = "government"
+quote = "Certain new obligations therefore apply with respect to NI from 13 December 2024."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.ni.gpsr.reo"
+market = "GB"
+claim_ar = "للبيع في أيرلندا الشمالية لازم مشغل اقتصادي مسؤول (REO)"
+value = "required"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/general-product-safety-regulations-northern-ireland/eu-regulation-2023988-on-general-product-safety-factsheet"
+source_type = "government"
+quote = "there must be a ‘responsible economic operator’ (REO) in place to ensure compliance tasks are fulfilled"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أسهل حل لمتجر صغير: استبعد أيرلندا الشمالية (BT postcodes) من الشحن لحد ما تجهز."
+
+[[fact]]
+id = "au.gst.rate"
+market = "AU"
+claim_ar = "نسبة GST في أستراليا 10%"
+value = 10
+unit = "percent"
+source_url = "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/how-australian-gst-works"
+source_type = "government"
+quote = "The GST rate in Australia is 10%"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.gst.threshold"
+market = "AU"
+claim_ar = "البائع الأجنبي يسجل GST لما مبيعاته لأستراليا توصل 75,000 دولار أسترالي في السنة"
+value = 75000
+unit = "AUD/year"
+source_url = "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/how-australian-gst-works"
+source_type = "government"
+quote = "registration turnover threshold of A$75,000."
+accessed = 2026-12-30
+confidence = "high"
+notes = "تحت الحد ده ميزة سعر 10% عن المنافس المسجل. قارنها ببريطانيا اللي مفيهاش حد للأجنبي."
+
+[[fact]]
+id = "us.tx.nexus_threshold"
+market = "US"
+claim_ar = "تكساس: معفي من التسجيل طول ما إيرادك من الولاية تحت 500 ألف دولار في آخر 12 شهر"
+value = 500000
+unit = "USD/12 months"
+source_url = "https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php"
+source_type = "government"
+quote = "total Texas revenue is less than $500,000 in the previous 12 calendar months"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.tx.nexus_marketplace_counts"
+market = "US"
+claim_ar = "تكساس بتحسب مبيعات الماركت بليس كمان في الحد"
+value = "included"
+unit = "text"
+source_url = "https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php"
+source_type = "government"
+quote = "you must include all sales in the safe harbor calculation, including marketplace sales"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.fl.nexus_threshold"
+market = "US"
+claim_ar = "فلوريدا أقل بكتير: التسجيل من 100 ألف دولار مبيعات في السنة اللي فاتت"
+value = 100000
+unit = "USD/year"
+source_url = "https://floridarevenue.com/taxes/tips/Documents/TIP_21A01-03.pdf"
+source_type = "government"
+quote = "exceeds $100,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "كل ولاية ليها حد مختلف، فراقب المبيعات لكل ولاية لوحدها."
+
+[[fact]]
+id = "us.canspam.penalty"
+market = "US"
+claim_ar = "CAN-SPAM: لحد 53,088 دولار على كل إيميل مخالف"
+value = 53088
+unit = "USD/email"
+source_url = "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+source_type = "government"
+quote = "Each separate email in violation of the CAN-SPAM Act is subject to penalties of up to $53,088."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.canspam.optout_days"
+market = "US"
+claim_ar = "لازم تنفذ إلغاء الاشتراك خلال 10 أيام شغل"
+value = 10
+unit = "business days"
+source_url = "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+source_type = "government"
+quote = "You must honor a recipient’s opt-out request within 10 business days."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.canspam.address"
+market = "US"
+claim_ar = "كل إيميل تسويقي لازم فيه عنوان بريدي حقيقي"
+value = "required"
+unit = "text"
+source_url = "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+source_type = "government"
+quote = "Your message must include your valid physical postal address."
+accessed = 2026-12-30
+confidence = "high"
+notes = "فكر في عنوان تجاري بدل عنوان البيت، وراجع دليل FTC في الأنواع المقبولة."
+
+[[fact]]
+id = "us.ip.seizures.china_share"
+market = "US"
+claim_ar = "90% تقريبا من كمية البضاعة المقلدة اللي أمريكا صادرتها في 2024 من الصين وهونج كونج"
+value = 90
+unit = "percent"
+source_url = "https://cbp.gov/sites/default/files/2025-01/intellectualpropertyrightsseizurestatisticsfiscalyear2024_pbrb_approved_with_publication_number_508.pdf"
+source_type = "government"
+quote = "seizures from China and Hong Kong accounted for approximately 90% of the total quantity seized."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-01"
+
+[[fact]]
+id = "us.ip.seizures.channel"
+market = "US"
+claim_ar = "أغلب المصادرات في الشحن السريع والبريد، يعني نفس طريق الدروب شيبنج"
+value = "express and mail"
+unit = "text"
+source_url = "https://cbp.gov/sites/default/files/2025-01/intellectualpropertyrightsseizurestatisticsfiscalyear2024_pbrb_approved_with_publication_number_508.pdf"
+source_type = "government"
+quote = "The vast majority of IPR seizures continue to take place within the express consignment and mail shipping methods."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-01"
+
+[[fact]]
+id = "eu.ip.detentions_2025"
+market = "EU"
+claim_ar = "جمارك أوروبا حجزت رقم قياسي 196 مليون قطعة مقلدة في 2025"
+value = 196000000.0
+unit = "items"
+source_url = "https://taxation-customs.ec.europa.eu/news/eu-detains-record-196-million-counterfeit-items-worth-eur-63-billion-2025-2026-10-22_en?prefLang=fi"
+source_type = "government"
+quote = "more than 196 million counterfeit items"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-22"
+notes = "قيمتها 6.3 مليار يورو حسب عنوان الصفحة."
+
+[[fact]]
+id = "eu.ip.detentions_channel"
+market = "EU"
+claim_ar = "أغلب حالات الحجز في طرود البريد والشحن السريع"
+value = "express and postal"
+unit = "text"
+source_url = "https://taxation-customs.ec.europa.eu/news/eu-detains-record-196-million-counterfeit-items-worth-eur-63-billion-2025-2026-10-22_en?prefLang=fi"
+source_type = "government"
+quote = "express courier and postal consignments"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-22"
+
+[[fact]]
+id = "us.cpsc.mail.importer"
+market = "US"
+claim_ar = "المستورد المسؤول عن شهادة CPSC هو أي طرف يحق له يعمل الدخول الجمركي"
+value = "entry-eligible party"
+unit = "text"
+source_url = "https://www.cpsc.gov/s3fs-public/CPSC-Guidance-for-Mail-Shipments-6B-Cleared.pdf?VersionId=gj5nC3wM7dO6zEcXZJbQr2sYKCBX4zPi"
+source_type = "government"
+quote = "a party eligible to make entry for the merchandise."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الدليل بيقول إن شحنات البريد مطلوب منها شهادة إلكترونية من 22 أكتوبر 2026. لعب الأطفال من الصين بقت عالية الخطر."
+
+[[fact]]
+id = "eu.packaging.authorised_rep.suspension"
+market = "EU"
+claim_ar = "تعليق شرط ممثل التغليف، بس لشركات الاتحاد اللي بتحط أقل من طن في السنة في دولة تانية"
+value = "EU businesses only"
+unit = "text"
+source_url = "https://environment.ec.europa.eu/news/suspension-authorised-representative-requirement-under-packaging-rules-published-official-journal-2026-12-23_en"
+source_type = "government"
+quote = "EU businesses placing less than one tonne of packaging on the market annually in another Member State"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-23"
+notes = "الصفحة مش بتذكر الشركات من بره الاتحاد، فاعتبر إن البائع المصري لسه محتاج ممثل لحد ما يتأكد. شركة أوروبية (زي إستونيا) بتستفيد."
+
+[[fact]]
+id = "eu.packaging.authorised_rep.suspension_law"
+market = "EU"
+claim_ar = "التعليق على المادة 45(3) من لائحة التغليف PPWR"
+value = "Article 45(3) suspended"
+unit = "text"
+source_url = "https://environment.ec.europa.eu/news/suspension-authorised-representative-requirement-under-packaging-rules-published-official-journal-2026-12-23_en"
+source_type = "government"
+quote = "targeted suspension of Article 45(3) of the PPWR."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-23"
+
+[[fact]]
+id = "uk.vat.marketplace_extension"
+market = "GB"
+claim_ar = "بريطانيا هتخلي المنصات تدفع VAT عن البائعين البريطانيين كمان لو البضاعة جوه بريطانيا"
+value = "planned extension"
+unit = "text"
+source_url = "https://www.gov.uk/government/publications/vat-online-marketplace-liability-extension"
+source_type = "government"
+quote = "will be extended to UK businesses where the goods are in the UK at the time of sale"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+notes = "البدء أكتوبر 2027، شوف uk.vat.marketplace_extension.date."
+
+[[fact]]
+id = "eu.dac7.threshold_transactions"
+market = "EU"
+claim_ar = "DAC7: المنصة بتبلغ الضرايب عنك لو عديت 30 عملية بيع في السنة"
+value = 30
+unit = "transactions/year"
+source_url = "https://www.belastingdienst.nl/wps/wcm/connect/en/business/content/information-for-sellers-dac7"
+source_type = "government"
+quote = "more than 30 transactions or received a higher consideration than € 2,000 per year"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مقروء من مصلحة ضرايب هولندا. أي شرط من الاتنين يكفي."
+
+[[fact]]
+id = "eu.dac7.threshold_revenue"
+market = "EU"
+claim_ar = "أو لو قبضت أكتر من 2000 يورو في السنة على المنصة"
+value = 2000
+unit = "EUR/year"
+source_url = "https://www.belastingdienst.nl/wps/wcm/connect/en/business/content/information-for-sellers-dac7"
+source_type = "government"
+quote = "more than 30 transactions or received a higher consideration than € 2,000 per year"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.ip.counterfeit.damages_standard_max"
+market = "US"
+claim_ar = "بيع ماركة مقلدة في أمريكا: تعويض من 1000 لحد 200 ألف دولار لكل علامة"
+value = 200000
+unit = "USD/mark"
+source_url = "https://uscode.house.gov/us/usc/t15/s1117/"
+source_type = "government"
+quote = "not less than $1,000 or more than $200,000 per counterfeit mark"
+accessed = 2026-12-30
+confidence = "high"
+notes = "صاحب الماركة يقدر يختار التعويض ده بدل ما يثبت خسارته الفعلية."
+
+[[fact]]
+id = "us.ip.counterfeit.damages_willful_max"
+market = "US"
+claim_ar = "ولو متعمد لحد 2 مليون دولار لكل علامة"
+value = 2000000
+unit = "USD/mark"
+source_url = "https://uscode.house.gov/us/usc/t15/s1117/"
+source_type = "government"
+quote = "not more than $2,000,000 per counterfeit mark"
+accessed = 2026-12-30
+confidence = "high"
+notes = "ممنوع أي منتج عليه لوجو أو شخصية مشهورة من AliExpress."
+
+[[fact]]
+id = "eu.pricing.discount_30_days"
+market = "EU"
+claim_ar = "السعر المشطوب لازم يكون أقل سعر بعت بيه في آخر 30 يوم"
+value = "30-day lowest price"
+unit = "text"
+source_url = "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-pricing/index_en.htm"
+source_type = "government"
+quote = "the lowest price that they charged for the discounted item in the last 30 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "compare-at price الوهمي على Shopify مخالفة في أوروبا."
+
+[[fact]]
+id = "eu.pricing.total_price"
+market = "EU"
+claim_ar = "السعر المعروض لازم يكون شامل الضرايب والرسوم"
+value = "all-in price"
+unit = "text"
+source_url = "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-pricing/index_en.htm"
+source_type = "government"
+quote = "Taxes and charges must be included in the total price"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "au.acl.max_penalty"
+market = "AU"
+claim_ar = "أقصى غرامة للشركات في أستراليا 50 مليون دولار أسترالي أو أكتر"
+value = 50000000.0
+unit = "AUD"
+source_url = "https://www.accc.gov.au/media-release/accc-welcomes-new-penalties-and-expansion-of-the-unfair-contract-terms-laws"
+source_type = "government"
+quote = "$50 million"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-11-01"
+notes = "الأكبر من: 50 مليون، أو 3 أضعاف المكسب من المخالفة، أو 30% من المبيعات المعدلة."
+
+[[fact]]
+id = "au.acl.max_penalty_turnover"
+market = "AU"
+claim_ar = "أو 30% من مبيعاتك المعدلة في فترة المخالفة"
+value = 30
+unit = "percent"
+source_url = "https://www.accc.gov.au/media-release/accc-welcomes-new-penalties-and-expansion-of-the-unfair-contract-terms-laws"
+source_type = "government"
+quote = "30 per cent of adjusted turnover during the breach period."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2022-11-01"
+
+[[fact]]
+id = "au.consumer.major_problem"
+market = "AU"
+claim_ar = "لو المنتج فيه عيب كبير، العميل الأسترالي هو اللي يختار refund أو استبدال"
+value = "consumer chooses"
+unit = "text"
+source_url = "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel"
+source_type = "government"
+quote = "When a product has a major problem, consumers can choose between a refund or replacement."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "us.customs.mpf.informal"
+market = "US"
+claim_ar = "رسم CBP على الدخول المبسط الإلكتروني 2.77 دولار للإقرار من أكتوبر 2026"
+value = 2.77
+unit = "USD/entry"
+source_url = "https://public-inspection.federalregister.gov/2026-15530.pdf"
+source_type = "government"
+quote = "Fee: Informal Entry or Release; Automated and Not Prepared by CBP Personnel $2.77"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-01"
+notes = "رسوم التخليص بتاعة شركة الشحن نفسها فوقه ومختلفة من شركة للتانية."
+
+[[fact]]
+id = "us.customs.dutiable_mail_fee"
+market = "US"
+claim_ar = "رسم CBP على طرد البريد اللي عليه جمرك 7.61 دولار"
+value = 7.61
+unit = "USD/item"
+source_url = "https://public-inspection.federalregister.gov/2026-15530.pdf"
+source_type = "government"
+quote = "Fee: Dutiable Mail Fee $7.61"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-01"
+
+[[fact]]
+id = "us.lowvalue.proposed_rule"
+market = "US"
+claim_ar = "مقترح CBP في أكتوبر 2026 يشدد بيانات وضمانات الشحنات لحد 2500 دولار"
+value = "proposed"
+unit = "text"
+source_url = "https://seatrade-maritime.com/regulations/us-customs-proposes-low-value-shipment-rule-change"
+source_type = "secondary"
+quote = "Comments on the NPRM are due on 7 December."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-08"
+notes = "لسه مقترح: بيانات أكتر وضمان وتقديم إلكتروني أبدر. ممكن يزود تكلفة التخليص في 2027."
+
+[[fact]]
+id = "au.accc.ghost_stores.reports"
+market = "AU"
+claim_ar = "هيئة ACCC جالها 360 بلاغ على الأقل عن 60 متجر أونلاين بيتظاهر إنه محلي"
+value = 360
+unit = "reports"
+source_url = "https://www.accc.gov.au/media-release/consumers-warned-about-ghost-stores-imitating-australian-businesses"
+source_type = "government"
+quote = "it has received at least 360 reports about 60 online retailers"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الحملة ماسكة متاجر دروب شيبنج بتكتب إنها محل أسترالي بيقفل. ممنوع القصة الوهمية."
+
+[[fact]]
+id = "au.accc.ghost_stores.platforms"
+market = "AU"
+claim_ar = "ACCC كتبت رسميا لـ Meta وShopify يتصرفوا مع المتاجر دي"
+value = "contacted Meta and Shopify"
+unit = "text"
+source_url = "https://www.accc.gov.au/media-release/consumers-warned-about-ghost-stores-imitating-australian-businesses"
+source_type = "government"
+quote = "We have written to both Meta Platforms (as the owner of Facebook and Instagram) and Shopify"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني الخطر على حساب الإعلانات والمتجر، مش بس غرامة."
+
+[[fact]]
+id = "au.accc.ghost_stores.conduct"
+market = "AU"
+claim_ar = "السلوك المستهدف: بيع منتجات رديئة دروب شيبنج تحت اسم محل محلي"
+value = "enforcement target"
+unit = "text"
+source_url = "https://www.accc.gov.au/media-release/consumers-warned-about-ghost-stores-imitating-australian-businesses"
+source_type = "government"
+quote = "are drop-shipping low-quality products"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "uk.vat.marketplace_extension.date"
+market = "GB"
+claim_ar = "التوسع ده بيبدأ أكتوبر 2027"
+value = "2027-10"
+unit = "date"
+source_url = "https://www.gov.uk/government/publications/factsheet-on-extending-vat-online-marketplace-liability-rules/extending-vat-online-marketplace-liability-rules-factsheet"
+source_type = "government"
+quote = "These rules will apply from October 2027."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "uk.vat.marketplace_extension.threshold"
+market = "GB"
+claim_ar = "بينطبق على البائع البريطاني المسجل VAT أو اللي بيبيع فوق 90 ألف جنيه على منصة واحدة"
+value = 90000
+unit = "GBP/year"
+source_url = "https://www.gov.uk/government/publications/factsheet-on-extending-vat-online-marketplace-liability-rules/extending-vat-online-marketplace-liability-rules-factsheet"
+source_type = "government"
+quote = "UK businesses that are VAT registered or make sales of more than £90,000 on an individual online marketplace."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-28"
+
+[[fact]]
+id = "ca.deminimis.cusma_duty"
+market = "CA"
+claim_ar = "لو الشحن كوريير من أمريكا أو المكسيك: مفيش جمرك لحد 150 دولار كندي"
+value = 150
+unit = "CAD"
+source_url = "https://www.cbsa-asfc.gc.ca/services/cusma-aceum/overview-survol-eng.html"
+source_type = "government"
+quote = "at least $150 for customs duties, and $40 for taxes."
+accessed = 2026-12-30
+confidence = "high"
+notes = "ميزة كبيرة لمخزن في أمريكا بيشحن لكندا كوريير، قصاد 20 دولار بس من الصين."
+
+[[fact]]
+id = "ca.deminimis.cusma_tax"
+market = "CA"
+claim_ar = "ومفيش ضريبة لحد 40 دولار كندي في نفس الحالة"
+value = 40
+unit = "CAD"
+source_url = "https://www.cbsa-asfc.gc.ca/services/cusma-aceum/overview-survol-eng.html"
+source_type = "government"
+quote = "at least $150 for customs duties, and $40 for taxes."
+accessed = 2026-12-30
+confidence = "high"
+
+[[gap]]
+question = "نص قرار USTR الرسمي لجمارك 301 الجديدة (قائمة الدول والاستثناءات وكود HTS)"
+tried = "صفحة federalregister.gov 2026-15181 رجعت client_error. استخدمنا Zonos وGT Law وصفحة USTR بدلها، فأرقام الصين medium."
+
+[[gap]]
+question = "نص مقترح CBP الكامل عن Low-Value Shipments (أكتوبر 2026)"
+tried = "صفحة federalregister.gov 2026-20650 رجعت client_error، فقرينا ملخص Seatrade بس."
+
+[[gap]]
+question = "معدل الجمرك العادي MFN لكل منتج (HTS) وهل عليه Section 232"
+tried = "مبحثناش فيه لكل منتج. لازم HTS code لكل SKU قبل أي قرار ميزانية، وhts.usitc.gov ما اتفتحتش."
+
+[[gap]]
+question = "هل القائمة 4A بتشمل الهدوم والإلكترونيات اللي بنبيعها"
+tried = "مقال EcoVadis بيدي النسبة بس من غير قائمة منتجات."
+
+[[gap]]
+question = "هل تعليق ممثل التغليف في الاتحاد (ديسمبر 2026) بيشمل بائع من بره الاتحاد زي مصر"
+tried = "صفحة المفوضية بتتكلم عن EU businesses بس. البيان الصحفي ip_26_2610 حول لصفحة تانية ومتقراش."
+
+[[gap]]
+question = "رسوم التخليص (disbursement) بتاعة شركات الشحن في أوروبا وأمريكا على الطرد"
+tried = "دليل FedEx رفض الفتح (no permission)، وفي أسعار DHL وUPS مدورناش."
+
+[[gap]]
+question = "نص تعريف Excluded Seller في DAC7 الأصلي"
+tried = "نص 2021/514 على EUR-Lex اتقطع قبل Annex V. الأرقام مأخوذة من مصلحة ضرايب هولندا."
+
+[[gap]]
+question = "فرض رسم 2 يورو محلي في إيطاليا وفرنسا وهولندا، هل لسه شغال بعد الرسم الأوروبي"
+tried = "vatcalc بس، والصفحة متناقضة في حالة إيطاليا. صفحة المجلس الأوروبي رجعت client_error."
+
+[[gap]]
+question = "مسؤولية المنتج (product liability) في أمريكا: تكلفة التأمين والقواعد لكل ولاية"
+tried = "مدخلناش في الموضوع ده، اكتفينا بقواعد CPSC. محتاج بحث لوحده."
+
+[[gap]]
+question = "قواعد المنتجات عالية الخطر: مكملات، تجميل، أجهزة طبية، بطاريات (FDA وغيرها)"
+tried = "بره القائمة المطلوبة وما اتبحثتش. ممكن تقفل المتجر، فلازم بحث منفصل قبل اختيار النيش."
+

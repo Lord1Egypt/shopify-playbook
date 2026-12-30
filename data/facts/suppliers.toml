@@ -1,0 +1,2130 @@
+# Suppliers, sourcing apps, print on demand and wholesale. Read 2026-12-30.
+
+# --- Printful shipping
+[[fact]]
+id = "printful.shipping.tshirt.us"
+market = "US"
+claim_ar = "شحن Printful لأول تيشيرت جوه أمريكا، وكل قطعة زيادة بـ 2.2 دولار"
+value = 4.95
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $4.95 +$2.20 Europe $4.99 +$1.45"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.tshirt.eu"
+market = "EU"
+claim_ar = "شحن Printful لأول تيشيرت لأوروبا، وكل قطعة زيادة بـ 1.45 دولار"
+value = 4.99
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $4.95 +$2.20 Europe $4.99 +$1.45"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.tshirt.uk"
+market = "GB"
+claim_ar = "شحن Printful لأول تيشيرت لبريطانيا، وكل قطعة زيادة بـ 1.5 دولار"
+value = 4.79
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "UK $4.79 +$1.50"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.tshirt.worldwide"
+market = "global"
+claim_ar = "شحن Printful لأول تيشيرت لباقي العالم (Worldwide)، وكل قطعة زيادة بـ 6.0 دولار"
+value = 12.49
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "Brazil $12.49 +$6.00 Worldwide $12.49 +$6.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.hoodie.us"
+market = "US"
+claim_ar = "شحن Printful لأول هودي جوه أمريكا، وكل قطعة زيادة بـ 2.5 دولار"
+value = 8.79
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $8.79 +$2.50 Europe $7.29 +$2.40"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.hoodie.eu"
+market = "EU"
+claim_ar = "شحن Printful لأول هودي لأوروبا، وكل قطعة زيادة بـ 2.4 دولار"
+value = 7.29
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $8.79 +$2.50 Europe $7.29 +$2.40"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.hoodie.worldwide"
+market = "global"
+claim_ar = "شحن Printful لأول هودي لباقي العالم (Worldwide)، وكل قطعة زيادة بـ 8.0 دولار"
+value = 17.69
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "Worldwide $17.69 +$8.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.mug.us"
+market = "US"
+claim_ar = "شحن Printful لأول مج 11oz جوه أمريكا، وكل قطعة زيادة بـ 3.5 دولار"
+value = 6.69
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "White mugs, Black Mugs (11oz) Region Single product Additional product USA $6.69 +$3.50"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.mug.eu"
+market = "EU"
+claim_ar = "شحن Printful لأول مج 11oz لأوروبا، وكل قطعة زيادة بـ 2.05 دولار"
+value = 5.39
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "Europe $5.39 +$2.05 UK $5.19 +$1.25"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.mug.uk"
+market = "GB"
+claim_ar = "شحن Printful لأول مج 11oz لبريطانيا، وكل قطعة زيادة بـ 1.25 دولار"
+value = 5.19
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "Europe $5.39 +$2.05 UK $5.19 +$1.25"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.poster.us"
+market = "US"
+claim_ar = "شحن Printful لأول بوستر صغير جوه أمريكا، وكل قطعة زيادة بـ 0.4 دولار"
+value = 4.99
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $4.99 +$0.40 Europe $5.79 +$0.30 UK $5.79 +$0.30"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.poster.eu"
+market = "EU"
+claim_ar = "شحن Printful لأول بوستر صغير لأوروبا، وكل قطعة زيادة بـ 0.3 دولار"
+value = 5.79
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $4.99 +$0.40 Europe $5.79 +$0.30 UK $5.79 +$0.30"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.phonecase.us"
+market = "US"
+claim_ar = "شحن Printful لأول جراب موبايل جوه أمريكا، وكل قطعة زيادة بـ 1.0 دولار"
+value = 5.19
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $5.19 +$1.00 Europe $7.29 +$3.00 UK $2.59 +$0.90"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.phonecase.eu"
+market = "EU"
+claim_ar = "شحن Printful لأول جراب موبايل لأوروبا، وكل قطعة زيادة بـ 3.0 دولار"
+value = 7.29
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $5.19 +$1.00 Europe $7.29 +$3.00 UK $2.59 +$0.90"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.phonecase.uk"
+market = "GB"
+claim_ar = "شحن Printful لأول جراب موبايل لبريطانيا، وكل قطعة زيادة بـ 0.9 دولار"
+value = 2.59
+unit = "USD/order"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "USA $5.19 +$1.00 Europe $7.29 +$3.00 UK $2.59 +$0.90"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.fulfillment.days"
+market = "global"
+claim_ar = "وقت تجهيز الطلب عند Printful قبل الشحن"
+value = "2-5"
+unit = "business days"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "It takes 2–5 business days to create a product and fulfill an order"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة نسختها المقروءة بتاريخ 2026-10-27، راجعها قبل ما تعتمد عليها"
+
+[[fact]]
+id = "printful.shipping.us.days"
+market = "US"
+claim_ar = "مدة الشحن العادي جوه أمريكا بعد التجهيز"
+value = "3-4"
+unit = "business days"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "3–4 business days after fulfillment"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زود عليها وقت التجهيز 2-5 أيام عمل"
+
+[[fact]]
+id = "printful.shipping.international.days"
+market = "global"
+claim_ar = "مدة الشحن الدولي العادي بعد التجهيز"
+value = "5-20"
+unit = "business days"
+source_url = "https://www.printful.com/shipping"
+source_type = "official"
+quote = "5–20 business days after fulfillment"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زود عليها وقت التجهيز"
+
+# --- CJdropshipping
+[[fact]]
+id = "cj.stocking.us.air.per-kg"
+market = "US"
+claim_ar = "نقل بضاعتك من الصين جوي لمخزن أمريكا عند CJ، المدة 10-15 يوم"
+value = 7.5
+unit = "USD/kg"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "CN US Air Ordinary | 10 - 15 Days | $7.5/kg"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر مكتوب إنه reference only وبيتغير"
+
+[[fact]]
+id = "cj.stocking.us.sea.per-kg"
+market = "US"
+claim_ar = "نقل بضاعتك من الصين بحري لمخزن أمريكا عند CJ، المدة 25-30 يوم"
+value = 4.5
+unit = "USD/kg"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "CN US Sea Ordinary | 25 - 30 Days | $4.5/kg"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر مكتوب إنه reference only وبيتغير"
+
+[[fact]]
+id = "cj.stocking.uk.air.per-kg"
+market = "GB"
+claim_ar = "نقل بضاعتك من الصين جوي لمخزن بريطانيا عند CJ، المدة 13-18 يوم"
+value = 8.5
+unit = "USD/kg"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "CN GB Air Ordinary | 13 - 18 Days | $8.5/kg"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر مكتوب إنه reference only وبيتغير"
+
+[[fact]]
+id = "cj.stocking.uk.sea.per-kg"
+market = "GB"
+claim_ar = "نقل بضاعتك من الصين بحري لمخزن بريطانيا عند CJ، المدة 60-65 يوم"
+value = 4
+unit = "USD/kg"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "CN GB Sea Ordinary | 60 - 65 Days | $4/kg"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر مكتوب إنه reference only وبيتغير"
+
+[[fact]]
+id = "cj.stocking.de.air.per-kg"
+market = "DE"
+claim_ar = "نقل بضاعتك من الصين جوي لمخزن ألمانيا عند CJ، المدة 13-18 يوم"
+value = 10
+unit = "USD/kg"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "CN DE Air Ordinary | 13 - 18 Days | $10/kg"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر مكتوب إنه reference only وبيتغير"
+
+[[fact]]
+id = "cj.stocking.de.sea.per-kg"
+market = "DE"
+claim_ar = "نقل بضاعتك من الصين بحري لمخزن ألمانيا عند CJ، المدة 60-65 يوم"
+value = 4
+unit = "USD/kg"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "CN DE Sea Ordinary | 60 - 65 Days | $4/kg"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السعر مكتوب إنه reference only وبيتغير"
+
+[[fact]]
+id = "cj.stocking.moq.variant"
+market = "global"
+claim_ar = "أقل كمية لكل variant عشان CJ تنقل بضاعتك لمخزن بره"
+value = 10
+unit = "pcs"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "the MOQ is no less than 10pcs for a variant and no less than 100pcs for a total"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "cj.stocking.moq.total"
+market = "global"
+claim_ar = "أقل إجمالي كمية عشان CJ تنقل بضاعتك لمخزن بره"
+value = 100
+unit = "pcs"
+source_url = "https://cjdropshipping.com/service-fee"
+source_type = "official"
+quote = "the MOQ is no less than 10pcs for a variant and no less than 100pcs for a total"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "cj.subscription.monthly"
+market = "global"
+claim_ar = "CJ من غير اشتراك شهري ولا رسوم تخزين ولا حد أدنى"
+value = "no monthly fee"
+unit = "text"
+source_url = "https://cjdropshipping.com/ouroffers"
+source_type = "official"
+quote = "No Setup Fee. No Monthly Fee. No Storage Fee. No Minimum Order."
+accessed = 2026-12-30
+confidence = "high"
+notes = "كلام الصفحة الدعائية؛ تطبيق Shopify بيقول إن فيه service fees تانية بتتحسب"
+
+[[fact]]
+id = "cj.shipping.us.days"
+market = "US"
+claim_ar = "متوسط مدة التوصيل لأمريكا حسب كلام CJ"
+value = "less than 8"
+unit = "days"
+source_url = "https://cjdropshipping.com/ouroffers"
+source_type = "vendor"
+quote = "The average delivery time to the USA is less than 8 days."
+accessed = 2026-12-30
+confidence = "low"
+notes = "رقم تسويقي؛ مدونة CJ نفسها بتقول CJPacket من 7 لـ 17 يوم"
+
+[[fact]]
+id = "cj.shipping.local-warehouse.days"
+market = "global"
+claim_ar = "التوصيل من مخازن CJ اللي بره الصين"
+value = "2-4"
+unit = "days"
+source_url = "https://cjdropshipping.com/ouroffers"
+source_type = "vendor"
+quote = "has a delivery time of 2-4 days normally."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "cj.cjpacket.us.days"
+market = "US"
+claim_ar = "مدة CJPacket من الصين لأمريكا"
+value = "7-17"
+unit = "days"
+source_url = "https://cjdropshipping.com/blogs/dropshipping-knowledge/Shipping-Method-for-Dropshipping"
+source_type = "vendor"
+quote = "shipments to the US average about 7–17 days."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09"
+
+[[fact]]
+id = "carrier.yunexpress.us.500g"
+market = "US"
+claim_ar = "تكلفة طرد 500 جرام لأمريكا مع YunExpress"
+value = "4-8"
+unit = "USD/parcel"
+source_url = "https://cjdropshipping.com/blogs/dropshipping-knowledge/Shipping-Method-for-Dropshipping"
+source_type = "vendor"
+quote = "roughly $4–$8 for a 500 g package to the US."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-09"
+
+[[fact]]
+id = "aliexpress.standard.us.days"
+market = "US"
+claim_ar = "مدة شحن AliExpress Standard لأمريكا حسب CJ"
+value = "2-5+ weeks"
+unit = "text"
+source_url = "https://cjdropshipping.com/blogs/dropshipping-knowledge/Shipping-Method-for-Dropshipping"
+source_type = "vendor"
+quote = "expect delivery in 2–5+ weeks for standard AliExpress shipping to the US."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-09"
+notes = "كلام منافس، مش AliExpress نفسها"
+
+[[fact]]
+id = "cj.warehouses.us.count"
+market = "US"
+claim_ar = "عدد مخازن CJ جوه أمريكا"
+value = 4
+unit = "warehouses"
+source_url = "https://www.cjdropshipping.com/blogs/cj-news/CJ-s-Global-Warehouses"
+source_type = "vendor"
+quote = "four fulfillment centers across the United States"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2025-11"
+derived = "four = 4"
+notes = "كاليفورنيا ونيوجيرسي وتكساس وإنديانا"
+
+[[fact]]
+id = "cj.shopify-app.fee"
+market = "global"
+claim_ar = "تطبيق CJ على Shopify مجاني بس فيه رسوم خدمة"
+value = "free to install"
+unit = "text"
+source_url = "https://apps.shopify.com/cucheng"
+source_type = "official"
+quote = "Free to install, but product fees among other service fees will be charged accordingly."
+accessed = 2026-12-30
+confidence = "high"
+
+# --- DSers
+[[fact]]
+id = "dsers.basic.monthly"
+market = "global"
+claim_ar = "خطة DSers Basic مجانية وفيها طلبات بالجملة لـ AliExpress"
+value = 0
+unit = "USD/month"
+source_url = "https://apps.shopify.com/dsers"
+source_type = "official"
+quote = "Free"
+accessed = 2026-12-30
+confidence = "high"
+derived = "Free = 0"
+
+[[fact]]
+id = "dsers.advanced.monthly"
+market = "global"
+claim_ar = "سعر DSers Advanced بالشهر"
+value = 19.9
+unit = "USD/month"
+source_url = "https://apps.shopify.com/dsers"
+source_type = "official"
+quote = "$19.90 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dsers.pro.monthly"
+market = "global"
+claim_ar = "سعر DSers Pro بالشهر، ودي اللي فيها AliExpress dropshipping center"
+value = 49.9
+unit = "USD/month"
+source_url = "https://apps.shopify.com/dsers"
+source_type = "official"
+quote = "$49.90 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+# --- Zendrop
+[[fact]]
+id = "zendrop.pro.monthly"
+market = "global"
+claim_ar = "سعر Zendrop Pro بالشهر"
+value = 49
+unit = "USD/month"
+source_url = "https://www.zendrop.com/pricing/"
+source_type = "official"
+quote = "$49 / mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.plus.monthly"
+market = "global"
+claim_ar = "سعر Zendrop Plus بالشهر"
+value = 79
+unit = "USD/month"
+source_url = "https://www.zendrop.com/pricing/"
+source_type = "official"
+quote = "$79 / mo"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.plus.yearly"
+market = "global"
+claim_ar = "سعر Zendrop Plus بالسنة"
+value = 549
+unit = "USD/year"
+source_url = "https://www.zendrop.com/pricing/"
+source_type = "official"
+quote = "$549 / year"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zendrop.beginner.monthly"
+market = "global"
+claim_ar = "فاتورة Zendrop بالاستخدام: من 1 لـ 20 منتج مربوط"
+value = 29
+unit = "USD/month"
+source_url = "https://support.zendrop.com/en/articles/12088812-what-is-zendrop-s-usage-based-billing-plan-and-how-does-it-work"
+source_type = "official"
+quote = "1–20 linked products: Beginner Plan – $29/month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الفاتورة بتزيد لوحدها مع عدد المنتجات المربوطة"
+
+# --- Spocket
+[[fact]]
+id = "spocket.starter.monthly"
+market = "global"
+claim_ar = "سعر Spocket Starter بالشهر"
+value = 39.99
+unit = "USD/month"
+source_url = "https://apps.shopify.com/spocket"
+source_type = "official"
+quote = "$39.99 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spocket.pro.monthly"
+market = "global"
+claim_ar = "سعر Spocket Pro بالشهر (250 منتج)"
+value = 59.99
+unit = "USD/month"
+source_url = "https://apps.shopify.com/spocket"
+source_type = "official"
+quote = "$59.99 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spocket.empire.monthly"
+market = "global"
+claim_ar = "سعر Spocket Empire بالشهر (10,000 منتج)"
+value = 99.99
+unit = "USD/month"
+source_url = "https://apps.shopify.com/spocket"
+source_type = "official"
+quote = "$99.99 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "spocket.shopify-app.rating"
+market = "global"
+claim_ar = "تقييم Spocket على Shopify App Store من 5 (616 مراجعة)"
+value = 3.5
+unit = "stars"
+source_url = "https://apps.shopify.com/spocket"
+source_type = "official"
+quote = "3.5"
+accessed = 2026-12-30
+confidence = "high"
+notes = "أضعف من CJ وDSers وAutoDS في نفس المتجر"
+
+# --- AutoDS
+[[fact]]
+id = "autods.import200.monthly"
+market = "global"
+claim_ar = "سعر AutoDS Import 200 بالشهر"
+value = 26.9
+unit = "USD/month"
+source_url = "https://apps.shopify.com/autods"
+source_type = "official"
+quote = "$26.90 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "autods.starter500.monthly"
+market = "global"
+claim_ar = "سعر AutoDS Starter 500 بالشهر (مراقبة سعر ومخزون)"
+value = 39.9
+unit = "USD/month"
+source_url = "https://apps.shopify.com/autods"
+source_type = "official"
+quote = "$39.90 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "autods.advanced1k.monthly"
+market = "global"
+claim_ar = "سعر AutoDS Advanced 1K بالشهر (3 متاجر)"
+value = 66.9
+unit = "USD/month"
+source_url = "https://apps.shopify.com/autods"
+source_type = "official"
+quote = "$66.90 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "autods.credit.price.pack100"
+market = "global"
+claim_ar = "سعر credit الطلب الأوتوماتيك في باقة 100"
+value = 0.4
+unit = "USD/credit"
+source_url = "https://help.autods.com/en/articles/12700458-auto-order-credits-for-order-automation-and-tracking-conversion"
+source_type = "official"
+quote = "100 credits | $0.40 | $39.90"
+accessed = 2026-12-30
+confidence = "high"
+notes = "زيادة على الاشتراك، والطلب الواحد credit أو أكتر"
+
+[[fact]]
+id = "autods.credit.price.pack2500"
+market = "global"
+claim_ar = "سعر credit الطلب الأوتوماتيك في باقة 2,500"
+value = 0.2
+unit = "USD/credit"
+source_url = "https://help.autods.com/en/articles/12700458-auto-order-credits-for-order-automation-and-tracking-conversion"
+source_type = "official"
+quote = "2,500 credits | $0.20 | $499"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "autods.credit.refund"
+market = "global"
+claim_ar = "الـ credits مابترجعش لو الطلب اتلغى أو رجع"
+value = "not returned"
+unit = "text"
+source_url = "https://help.autods.com/en/articles/12700458-auto-order-credits-for-order-automation-and-tracking-conversion"
+source_type = "official"
+quote = "Auto-Order Credits are not returned for canceled or returned orders."
+accessed = 2026-12-30
+confidence = "high"
+
+# --- Syncee
+[[fact]]
+id = "syncee.basic.monthly"
+market = "global"
+claim_ar = "سعر Syncee Basic بالشهر، لحد 100 منتج"
+value = 39.99
+unit = "USD/month"
+source_url = "https://help.syncee.com/en/articles/8885830-pricing-and-plans"
+source_type = "official"
+quote = "| **Basic** | 100 | 39.99 USD | 25 |"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "syncee.pro.monthly"
+market = "global"
+claim_ar = "سعر Syncee Pro بالشهر، لحد 250 منتج"
+value = 59.99
+unit = "USD/month"
+source_url = "https://help.syncee.com/en/articles/8885830-pricing-and-plans"
+source_type = "official"
+quote = "| **Pro** | 250 | 59.99 USD | 50 |"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "syncee.business.monthly"
+market = "global"
+claim_ar = "سعر Syncee Business بالشهر، لحد 10,000 منتج"
+value = 99.99
+unit = "USD/month"
+source_url = "https://help.syncee.com/en/articles/8885830-pricing-and-plans"
+source_type = "official"
+quote = "| **Business** | 10,000 | 99.99 USD | 75 |"
+accessed = 2026-12-30
+confidence = "high"
+
+# --- Avasam
+[[fact]]
+id = "avasam.starter.monthly.uk"
+market = "GB"
+claim_ar = "سعر Avasam Starter بالشهر قبل الـ VAT"
+value = 24.99
+unit = "GBP/month"
+source_url = "https://www.avasam.com/pricing/"
+source_type = "official"
+quote = "£24.99"
+accessed = 2026-12-30
+confidence = "high"
+notes = "فيه عرض أقل على نفس الصفحة، والـ VAT بتتضاف"
+
+[[fact]]
+id = "avasam.advanced.monthly.uk"
+market = "GB"
+claim_ar = "سعر Avasam Advanced بالشهر قبل الـ VAT"
+value = 49.99
+unit = "GBP/month"
+source_url = "https://www.avasam.com/pricing/"
+source_type = "official"
+quote = "£49.99"
+accessed = 2026-12-30
+confidence = "high"
+notes = "السنوي £299 + VAT"
+
+[[fact]]
+id = "avasam.transaction-fee.uk"
+market = "GB"
+claim_ar = "رسوم Avasam على كل طلب"
+value = 0
+unit = "percent"
+source_url = "https://www.avasam.com/pricing/"
+source_type = "official"
+quote = "0% Transaction Fees"
+accessed = 2026-12-30
+confidence = "high"
+
+# --- Doba
+[[fact]]
+id = "doba.limited.monthly.us"
+market = "US"
+claim_ar = "سعر Doba Limited في الشهر لما تدفع ربع سنوي"
+value = 28.67
+unit = "USD/month"
+source_url = "https://www.doba.com/pricing"
+source_type = "official"
+quote = "$28 USD .67 /mo"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "28 + .67 (الصفحة بتقسم السعر حتتين)"
+notes = "محسوب على دفع quarterly؛ الدفع الشهري أغلى"
+
+[[fact]]
+id = "doba.basic.monthly.us"
+market = "US"
+claim_ar = "سعر Doba Basic في الشهر لما تدفع ربع سنوي"
+value = 57
+unit = "USD/month"
+source_url = "https://www.doba.com/pricing"
+source_type = "official"
+quote = "$57 USD .00 /mo"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "57 + .00 (الصفحة بتقسم السعر حتتين)"
+notes = "محسوب على دفع quarterly؛ الدفع الشهري أغلى"
+
+[[fact]]
+id = "doba.standard.monthly.us"
+market = "US"
+claim_ar = "سعر Doba Standard في الشهر لما تدفع ربع سنوي"
+value = 142.67
+unit = "USD/month"
+source_url = "https://www.doba.com/pricing"
+source_type = "official"
+quote = "$142 USD .67 /mo"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "142 + .67 (الصفحة بتقسم السعر حتتين)"
+notes = "محسوب على دفع quarterly؛ الدفع الشهري أغلى"
+
+[[fact]]
+id = "doba.api.plan"
+market = "US"
+claim_ar = "الـ API في Doba بيبدأ من خطة Standard"
+value = "3 req/s"
+unit = "text"
+source_url = "https://www.doba.com/pricing"
+source_type = "official"
+quote = "Doba Retailer API Access - 3 req/s"
+accessed = 2026-12-30
+confidence = "high"
+
+# --- SaleHoo / Worldwide Brands
+[[fact]]
+id = "salehoo.dropship.basic.monthly"
+market = "global"
+claim_ar = "سعر SaleHoo Dropship Basic بالشهر"
+value = 27
+unit = "USD/month"
+source_url = "https://apps.shopify.com/salehoo-dropship"
+source_type = "official"
+quote = "$27 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salehoo.dropship.premium.monthly"
+market = "global"
+claim_ar = "سعر SaleHoo Dropship Premium بالشهر"
+value = 97
+unit = "USD/month"
+source_url = "https://apps.shopify.com/salehoo-dropship"
+source_type = "official"
+quote = "$97 / month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salehoo.directory.monthly"
+market = "global"
+claim_ar = "دليل SaleHoo للموردين، بيتدفع سنوي"
+value = 9
+unit = "USD/month"
+source_url = "https://www.salehoo.com/salehoo-vs-worldwide-brands"
+source_type = "official"
+quote = "$9 USD/month (billed annually)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "salehoo.directory.lifetime"
+market = "global"
+claim_ar = "دليل SaleHoo مدى الحياة"
+value = 299
+unit = "USD"
+source_url = "https://www.salehoo.com/salehoo-vs-worldwide-brands"
+source_type = "official"
+quote = "$299 USD"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "worldwidebrands.lifetime"
+market = "global"
+claim_ar = "سعر Worldwide Brands مرة واحدة حسب SaleHoo المنافس"
+value = 299
+unit = "USD"
+source_url = "https://www.salehoo.com/salehoo-vs-worldwide-brands"
+source_type = "secondary"
+quote = "$299 USD"
+accessed = 2026-12-30
+confidence = "low"
+notes = "صفحة Worldwide Brands نفسها ممنوعة على القراءة الآلية"
+
+[[gap]]
+question = "سعر Worldwide Brands من موقعهم"
+tried = "worldwidebrands.com/wwb/order-now: robots_disallowed، ومقريتهاش من مكان تاني غير صفحة SaleHoo"
+
+# --- HyperSKU
+[[fact]]
+id = "hypersku.monthly"
+market = "global"
+claim_ar = "HyperSKU من غير اشتراك شهري"
+value = 0
+unit = "USD/month"
+source_url = "https://www.hypersku.com/pricing/"
+source_type = "official"
+quote = "$0"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hypersku.free-storage.days"
+market = "CN"
+claim_ar = "تخزين مجاني في مخازن الصين للخطة المجانية"
+value = 30
+unit = "days"
+source_url = "https://www.hypersku.com/pricing/"
+source_type = "official"
+quote = "Free Storage: Up to 30 days in China warehouses."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "hypersku.shipping.days"
+market = "global"
+claim_ar = "مدة الشحن السريع عند HyperSKU"
+value = "5-12"
+unit = "days"
+source_url = "https://www.hypersku.com/pricing/"
+source_type = "vendor"
+quote = "Express Shipping: 5-12 days delivery."
+accessed = 2026-12-30
+confidence = "medium"
+
+# --- CJ API + MCP
+[[fact]]
+id = "cj.api.rate.free"
+market = "global"
+claim_ar = "حد CJ API للحساب المجاني"
+value = 1
+unit = "requests/second"
+source_url = "https://developers.cjdropshipping.com/en/api/start/limit.html"
+source_type = "official"
+quote = "For Free users or the sales level is 0 or 1, it is limited to 1 request/second;"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "cj.api.rate.prime"
+market = "global"
+claim_ar = "حد CJ API لحساب Prime"
+value = 4
+unit = "requests/second"
+source_url = "https://developers.cjdropshipping.com/en/api/start/limit.html"
+source_type = "official"
+quote = "For Prime users or the sales level is 3, it is limited to 4 requests/second;"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "cj.api.token.days"
+market = "global"
+claim_ar = "عمر الـ access token في CJ API"
+value = 180
+unit = "days"
+source_url = "https://developers.cjdropshipping.com/en/api/api2/api/auth.html"
+source_type = "official"
+quote = "the life of an access-token is 180 days"
+accessed = 2026-12-30
+confidence = "high"
+notes = "اعمل refresh أوتوماتيك قبل ما يخلص"
+
+[[fact]]
+id = "cj.mcp.price"
+market = "global"
+claim_ar = "CJ عندها MCP server لـ Claude، والاتصال الأساسي مجاني"
+value = "free"
+unit = "text"
+source_url = "https://cjdropshipping.com/ai/claude"
+source_type = "official"
+quote = "the basic MCP server connection is free for all registered CJdropshipping users."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "cj.mcp.scope"
+market = "global"
+claim_ar = "الـ MCP بتاع CJ بيدور على منتجات ويعمل طلبات ويتابع الشحن"
+value = "search, order, track"
+unit = "text"
+source_url = "https://cjdropshipping.com/ai/claude"
+source_type = "vendor"
+quote = "Search products, place orders, track shipments and manage your dropshipping business through AI conversation."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الدفع نفسه مش مكتوب إنه متاح من الـ MCP، لازم يتأكد"
+
+[[fact]]
+id = "cj.warehouse.gulf"
+market = "GCC"
+claim_ar = "CJ بتقول إن عندها مخزن في السعودية والإمارات، ومصر مش في القايمة"
+value = "listed"
+unit = "text"
+source_url = "https://blog.cjdropshipping.com/detail/1334727489640955906"
+source_type = "vendor"
+quote = "Saudi Arabia Warehouse"
+accessed = 2026-12-30
+confidence = "low"
+notes = "صفحة مدونة قديمة ومن غير مدد توصيل ولا رسوم؛ نفس القايمة فيها UAE Warehouse"
+
+[[fact]]
+id = "zambeel.uae.delivery.days"
+market = "AE"
+claim_ar = "توصيل Zambeel المعلن جوه الإمارات لشحنة لحد 3 كيلو"
+value = "1-2"
+unit = "days"
+source_url = "https://cjdropshipping.com/blogs/supplier-&-sourcing-guides/best-uae-dropshipping-suppliers"
+source_type = "secondary"
+quote = "estimated delivery time of 1–2 days for qualifying shipments weighing up to 3 kg"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+
+[[gap]]
+question = "مدة فتح dispute عند CJ وشروط الـ refund والـ resend"
+tried = "cjdropshipping.com/dispute-policy.html: الصفحة رجعت Human verification، فوقفنا ومدورناش على نسخة تانية منها"
+
+[[gap]]
+question = "سعر ومدة شحن CJ لمصر والسعودية والإمارات"
+tried = "صفحة shippingpolicy جدولها فاضي وبتحول على calculator تفاعلي، ومدونة CJ مابتذكرش مصر"
+
+# --- Printify
+[[fact]]
+id = "printify.free.monthly"
+market = "global"
+claim_ar = "خطة Printify المجانية (لحد 5 متاجر)"
+value = 0
+unit = "USD/month"
+source_url = "https://printify.com/pricing/"
+source_type = "official"
+quote = "$0 a month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printify.premium.monthly"
+market = "global"
+claim_ar = "سعر Printify Premium بالشهر"
+value = 39
+unit = "USD/month"
+source_url = "https://printify.com/pricing/"
+source_type = "official"
+quote = "The Printify Premium plan costs $39/month, or $24.99/month on the yearly plan, billed at $299/year."
+accessed = 2026-12-30
+confidence = "high"
+notes = "أغلى من رقم 29 دولار المنتشر في الشروحات القديمة"
+
+[[fact]]
+id = "printify.premium.yearly"
+market = "global"
+claim_ar = "سعر Printify Premium بالسنة"
+value = 299
+unit = "USD/year"
+source_url = "https://printify.com/pricing/"
+source_type = "official"
+quote = "The Printify Premium plan costs $39/month, or $24.99/month on the yearly plan, billed at $299/year."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printify.premium.discount"
+market = "global"
+claim_ar = "أقصى خصم على سعر المنتجات مع Printify Premium"
+value = 20
+unit = "percent"
+source_url = "https://printify.com/pricing/"
+source_type = "official"
+quote = "The Premium plan takes up to 20% off most products in the Printify Catalog."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printify.tshirt.bc3001.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ تيشيرت Bella+Canvas 3001 عند Printify من غير شحن"
+value = 11.29
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Bella+Canvas 3001 ($11.29) – Retail fit with soft, ringspun cotton."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.tshirt.gildan5000.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ تيشيرت Gildan 5000 عند Printify من غير شحن"
+value = 9.68
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Gildan 5000 ($9.68 – Heavier cotton, classic fit, works for all body types."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.tshirt.cc1717.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ تيشيرت Comfort Colors 1717 عند Printify من غير شحن"
+value = 12.65
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Comfort Colors 1717 ($12.65) – Relaxed fit, 100% ring-spun cotton."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.hoodie.gildan18500.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ هودي Gildan 18500 عند Printify من غير شحن"
+value = 21.58
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Gildan 18500 ($21.58) – Classic fit, 50/50 cotton-poly blend, popular for bulk orders."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.mug.white.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ مج سيراميك أبيض عند Printify من غير شحن"
+value = 5.02
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "White Ceramic Mug ($5.02) – Classic shape, crisp print quality, top seller."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.poster.rolled.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ بوستر ملفوف عند Printify من غير شحن"
+value = 2.86
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Rolled Poster ($2.86) – Budget-friendly, optimized for artwork."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.poster.matte.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ بوستر Matte Vertical عند Printify من غير شحن"
+value = 4.96
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Matte Vertical Poster ($4.96) – High-end feel with rich color depth."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+[[fact]]
+id = "printify.canvas.stretched.base"
+market = "global"
+claim_ar = "السعر الأساسي لـ كانفاس مشدود 1.25 بوصة عند Printify من غير شحن"
+value = 10.63
+unit = "USD/item"
+source_url = "https://printify.com/blog/cheapest-print-on-demand-products/"
+source_type = "official"
+quote = "Matte Canvas, Stretched, 1.25″ ($10.63) – Polyester-based canvas stretched on a pine wood frame."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-09"
+notes = "سعر الخطة المجانية وبيبدأ من كده؛ بيختلف حسب المطبعة والمقاس، والشحن لوحده"
+
+# --- Gelato
+[[fact]]
+id = "gelato.plus.monthly"
+market = "global"
+claim_ar = "اشتراك Gelato+ بالشهر"
+value = 29.99
+unit = "USD/month"
+source_url = "https://support.gelato.com/en/articles/8996313-how-much-does-gelato-subscription-cost"
+source_type = "official"
+quote = "Monthly Subscription: $29.99/month"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gelato.plus.yearly"
+market = "global"
+claim_ar = "اشتراك Gelato+ بالسنة"
+value = 239.88
+unit = "USD/year"
+source_url = "https://support.gelato.com/en/articles/8996313-how-much-does-gelato-subscription-cost"
+source_type = "official"
+quote = "Annual Subscription: $19.99/month ($239.88 per year, billed at the beginning of the subscription)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gelato.tshirt.base.plus"
+market = "global"
+claim_ar = "أرخص تيشيرت عند Gelato بسعر المشتركين"
+value = 7.67
+unit = "USD/item"
+source_url = "https://www.gelato.com/custom-t-shirts"
+source_type = "official"
+quote = "T-shirts from $7.67 with Gelato+"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير شحن ولا ضريبة، ولازم اشتراك Gelato+"
+
+# --- Gooten
+[[fact]]
+id = "gooten.shipping.international.days"
+market = "global"
+claim_ar = "أقصى مدة شحن دولي عند Gooten"
+value = 30
+unit = "business days"
+source_url = "https://help.gooten.com/hc/en-us/articles/360047287832-All-about-shipping"
+source_type = "official"
+quote = "International shipments may take up to 30 business days in transit"
+accessed = 2026-12-30
+confidence = "high"
+
+[[gap]]
+question = "أسعار منتجات وشحن Gooten"
+tried = "صفحات المنتجات والـ help من غير أي رقم؛ قايمة الأسعار جوه الـ Admin بعد تسجيل الدخول"
+
+# --- Printful Growth
+[[fact]]
+id = "printful.growth.monthly"
+market = "global"
+claim_ar = "اشتراك Printful Growth بالشهر"
+value = 24.99
+unit = "USD/month"
+source_url = "https://help.printful.com/hc/en-us/articles/10720462952988-What-should-I-know-about-Printful-Growth-and-Printful-Business-memberships"
+source_type = "official"
+quote = "It costs USD 24.99/month."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printful.growth.free-threshold"
+market = "global"
+claim_ar = "مبيعات سنوية بعدها Growth يبقى مجاني لمدة سنة"
+value = 12000
+unit = "USD/year"
+source_url = "https://help.printful.com/hc/en-us/articles/10720462952988-What-should-I-know-about-Printful-Growth-and-Printful-Business-memberships"
+source_type = "official"
+quote = "Once your yearly sales hit USD 12,000, you'll get the Growth plan for free for a whole year."
+accessed = 2026-12-30
+confidence = "high"
+notes = "لازم تكون مشترك في Growth أصلاً عشان تترقى أوتوماتيك"
+
+[[fact]]
+id = "printful.growth.discount.max"
+market = "global"
+claim_ar = "أقصى خصم على المنتجات مع Growth"
+value = 33
+unit = "percent"
+source_url = "https://help.printful.com/hc/en-us/articles/10720462952988-What-should-I-know-about-Printful-Growth-and-Printful-Business-memberships"
+source_type = "official"
+quote = "Up to 33% off custom products"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printful.growth.discount.samples"
+market = "global"
+claim_ar = "خصم العينات مع Growth"
+value = 25
+unit = "percent"
+source_url = "https://help.printful.com/hc/en-us/articles/10720462952988-What-should-I-know-about-Printful-Growth-and-Printful-Business-memberships"
+source_type = "official"
+quote = "25% off sample orders"
+accessed = 2026-12-30
+confidence = "high"
+
+# --- Returns and disputes
+[[fact]]
+id = "printful.claim.window.days"
+market = "global"
+claim_ar = "مهلة الشكوى عند Printful من يوم التسليم (عيب أو طرد ضايع)"
+value = 30
+unit = "days"
+source_url = "https://help.printful.com/hc/en-us/articles/50263870468753-What-is-Printful-s-return-and-refund-policy"
+source_type = "official"
+quote = "within 30 days of the delivery date"
+accessed = 2026-12-30
+confidence = "high"
+notes = "لو الطرد موصلش تتحسب من تاريخ التسليم المتوقع"
+
+[[fact]]
+id = "printful.returns.size"
+market = "global"
+claim_ar = "Printful مابيرجعش فلوس لو العميل غلط في المقاس أو اللون أو غيّر رأيه"
+value = "not accepted"
+unit = "text"
+source_url = "https://help.printful.com/hc/en-us/articles/50263870468753-What-is-Printful-s-return-and-refund-policy"
+source_type = "official"
+quote = "buyer's remorse, wrong size, or wrong color"
+accessed = 2026-12-30
+confidence = "high"
+notes = "يعني تكلفة المرتجع ده عليك انت، حطها في الحسبة"
+
+[[fact]]
+id = "printify.claim.window.days"
+market = "global"
+claim_ar = "مهلة الشكوى عند Printify من يوم التسليم"
+value = 30
+unit = "days"
+source_url = "https://help.printify.com/hc/en-us/articles/4483630299025-How-does-Printify-handle-refunds-and-returns"
+source_type = "official"
+quote = "contact us within 30 calendar days of product delivery"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "printify.returns.size"
+market = "global"
+claim_ar = "Printify مابيقبلش مرتجع مقاس غلط أو تغيير رأي"
+value = "not supported"
+unit = "text"
+source_url = "https://help.printify.com/hc/en-us/articles/4483630299025-How-does-Printify-handle-refunds-and-returns"
+source_type = "official"
+quote = "Returns and exchanges are not supported if your customer ordered the wrong size, color, or simply changed their mind."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gelato.mug.base.plus"
+market = "global"
+claim_ar = "أرخص مج عند Gelato بسعر المشتركين"
+value = 5.01
+unit = "USD/item"
+source_url = "https://www.gelato.com/custom-mugs"
+source_type = "official"
+quote = "Mugs from $5.01 with Gelato+"
+accessed = 2026-12-30
+confidence = "high"
+notes = "من غير شحن ولا ضريبة"
+
+[[fact]]
+id = "gelato.delivery.days"
+market = "global"
+claim_ar = "نسبة 90% من طلبات Gelato بتوصل في 5 أيام حسب كلامهم"
+value = 5
+unit = "days"
+source_url = "https://www.gelato.com/custom-mugs"
+source_type = "vendor"
+quote = "90%of orders arrive within 5 days"
+accessed = 2026-12-30
+confidence = "low"
+
+# --- Alibaba
+[[fact]]
+id = "alibaba.trade-assurance.refund.days"
+market = "global"
+claim_ar = "مهلة طلب الـ refund في Trade Assurance من يوم التسليم للحساب العادي"
+value = 30
+unit = "days"
+source_url = "https://tradeassurance.alibaba.com/ta/MoneyBackPolicy.htm"
+source_type = "official"
+quote = "You are entitled to refunds within 30 or 60 days from the delivery date."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الـ 60 يوم لمشترين Enterprise وEnterprise Pro بس"
+
+[[fact]]
+id = "alibaba.easy-return.max-order"
+market = "global"
+claim_ar = "Easy Return المجاني على Alibaba للطلبات الأقل من المبلغ ده"
+value = 3000
+unit = "USD"
+source_url = "https://tradeassurance.alibaba.com/ta/MoneyBackPolicy.htm"
+source_type = "official"
+quote = "Available for orders under USD 3,000"
+accessed = 2026-12-30
+confidence = "high"
+notes = "لدول معينة بس، اتأكد إن بلد التسليم في القايمة"
+
+# --- Faire
+[[fact]]
+id = "faire.commission.marketplace"
+market = "global"
+claim_ar = "عمولة Faire على البراند اللي بيبيع جملة"
+value = 15
+unit = "percent"
+source_url = "https://www.faire.com/how-faire-works"
+source_type = "official"
+quote = "The commission is 15% on all marketplace orders, plus a $10 fee on the retailer's first order."
+accessed = 2026-12-30
+confidence = "high"
+notes = "دي على البراند مش على المشتري"
+
+[[fact]]
+id = "faire.commission.first-order-fee"
+market = "global"
+claim_ar = "رسم إضافي على البراند في أول طلب من كل تاجر"
+value = 10
+unit = "USD/order"
+source_url = "https://www.faire.com/how-faire-works"
+source_type = "official"
+quote = "The commission is 15% on all marketplace orders, plus a $10 fee on the retailer's first order."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.returns.first-order.days"
+market = "global"
+claim_ar = "مرتجع مجاني في Faire لأول طلب من براند جديد"
+value = 60
+unit = "days"
+source_url = "https://www.faire.com/how-faire-works"
+source_type = "official"
+quote = "Faire offers free returns within 60 days on a retailer's first order from any new brand."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.payment-terms.days"
+market = "global"
+claim_ar = "التاجر المؤهل في Faire بيدفع بعد المدة دي"
+value = 60
+unit = "days"
+source_url = "https://www.faire.com/how-faire-works"
+source_type = "official"
+quote = "order now and pay 60 days later"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "faire.countries"
+market = "global"
+claim_ar = "الدول اللي Faire شغالة فيها، ومفيش مصر ولا الخليج"
+value = "US, CA, UK, Europe, AU, NZ"
+unit = "text"
+source_url = "https://www.faire.com/how-faire-works"
+source_type = "official"
+quote = "Faire operates across the United States, Canada, the U.K., Europe, Australia, and New Zealand."
+accessed = 2026-12-30
+confidence = "high"
+
+# --- BigBuy
+[[fact]]
+id = "bigbuy.b2b-pack.api"
+market = "EU"
+claim_ar = "باقة B2B في BigBuy من غير API ولا CSV/XML"
+value = "not included"
+unit = "text"
+source_url = "https://bigbuy.eu/en/wholesaler-packs.html"
+source_type = "official"
+quote = "does not include API or CSV/XML synchronisation tools."
+accessed = 2026-12-30
+confidence = "high"
+notes = "للأوتوماتيك لازم Ecommerce Pack أو Marketplace Pack"
+
+[[fact]]
+id = "bigbuy.commitment"
+market = "EU"
+claim_ar = "باقات BigBuy من غير التزام بمدة"
+value = "no fixed commitment"
+unit = "text"
+source_url = "https://bigbuy.eu/en/wholesaler-packs.html"
+source_type = "official"
+quote = "There is no fixed commitment, so you can pause or cancel the pack whenever you need."
+accessed = 2026-12-30
+confidence = "high"
+
+[[gap]]
+question = "أسعار باقات BigBuy ورسم التسجيل"
+tried = "صفحتين رسميتين (wholesaler-packs وsolutions) من غير أي سعر؛ مواقع تانية بتذكر أرقام بس متقريتش ومش مصدر رسمي"
+
+[[gap]]
+question = "أسعار تكلفة منتجات عامة من CJ (فرشة شعر حيوانات مثلاً)"
+tried = "صفحة المنتج على cjdropshipping.com رجعت Human verification فوقفنا؛ الأسعار ممكن تتجاب رسمي من CJ API بمفتاح صاحب المشروع"
+
+# --- Printify Choice shipping
+[[fact]]
+id = "printify.shipping.tshirt.us"
+market = "US"
+claim_ar = "شحن Printify Choice لأول تيشيرت جوه أمريكا، وكل قطعة زيادة بـ 2.40 دولار"
+value = 4.95
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "United States* Shipping up to 2–5 business days Standard USD 4.95 USD 2.40"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 2-5 أيام عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.tshirt.worldwide"
+market = "global"
+claim_ar = "شحن Printify Choice لأول تيشيرت لباقي العالم، وكل قطعة زيادة بـ 4.00 دولار"
+value = 10.39
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "Rest of the World Shipping up to 10–30 business days Standard USD 10.39 USD 4.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 10-30 يوم عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.hoodie.us"
+market = "US"
+claim_ar = "شحن Printify Choice لأول هودي Champion جوه أمريكا، وكل قطعة زيادة بـ 2.09 دولار"
+value = 8.79
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "United States* Shipping up to 2–5 business days Standard USD 8.79 USD 2.09"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 2-5 أيام عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.hoodie.worldwide"
+market = "global"
+claim_ar = "شحن Printify Choice لأول هودي Champion لباقي العالم، وكل قطعة زيادة بـ 10.00 دولار"
+value = 15.59
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "Rest of the World Shipping up to 10–30 business days Standard USD 15.59 USD 10.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 10-30 يوم عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.mug.us"
+market = "US"
+claim_ar = "شحن Printify Choice لأول مج أسود 11oz جوه أمريكا، وكل قطعة زيادة بـ 3.09 دولار"
+value = 7.29
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "United States* Shipping up to 2–5 business days Standard USD 7.29 USD 3.09"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 2-5 أيام عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.mug.worldwide"
+market = "global"
+claim_ar = "شحن Printify Choice لأول مج أسود 11oz لباقي العالم، وكل قطعة زيادة بـ 7.99 دولار"
+value = 22.09
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "Rest of the World Shipping up to 10–30 business days Standard USD 22.09 USD 7.99"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 10-30 يوم عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.phonecase.us"
+market = "US"
+claim_ar = "شحن Printify Choice لأول جراب موبايل شفاف جوه أمريكا، وكل قطعة زيادة بـ 1.70 دولار"
+value = 5.99
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "United States* Shipping up to 2–5 business days Standard USD 5.99 USD 1.70"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 2-5 أيام عمل بعد التصنيع"
+
+[[fact]]
+id = "printify.shipping.phonecase.worldwide"
+market = "global"
+claim_ar = "شحن Printify Choice لأول جراب موبايل شفاف لباقي العالم، وكل قطعة زيادة بـ 1.00 دولار"
+value = 8.39
+unit = "USD/order"
+source_url = "https://printify.com/shipping-rates/printify-choice/"
+source_type = "official"
+quote = "Rest of the World Shipping up to 10–30 business days Standard USD 8.39 USD 1.00"
+accessed = 2026-12-30
+confidence = "high"
+notes = "المدة 10-30 يوم عمل بعد التصنيع"
+
+# --- AliExpress
+[[fact]]
+id = "aliexpress.dispute.window.days"
+market = "global"
+claim_ar = "مهلة فتح dispute على AliExpress بعد تأكيد الاستلام"
+value = 15
+unit = "days"
+source_url = "https://www.aliexpress.com/s/spot/article/aliexpress_return_policy_028"
+source_type = "official"
+quote = "You generally have 15 days after confirming receipt to open a dispute."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "مقال على موقع AliExpress؛ المهلة الفعلية هي المكتوبة على صفحة كل طلب"
+
+[[fact]]
+id = "aliexpress.return.window.days"
+market = "global"
+claim_ar = "مهلة المرتجع لأغلب منتجات AliExpress بعد الاستلام"
+value = 15
+unit = "days"
+source_url = "https://www.aliexpress.com/s/spot/article/aliexpress_return_policy_028"
+source_type = "official"
+quote = "most items can be returned within 15 days of confirming receipt"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "aliexpress.seller.response.hours"
+market = "global"
+claim_ar = "وقت رد البائع على طلب المرتجع في AliExpress"
+value = 48
+unit = "hours"
+source_url = "https://www.aliexpress.com/s/spot/article/aliexpress_return_policy_028"
+source_type = "official"
+quote = "usually have 48 hours to respond"
+accessed = 2026-12-30
+confidence = "medium"
+
+# --- 1688 agents
+[[fact]]
+id = "superbuy.fee.other-platforms"
+market = "CN"
+claim_ar = "رسوم خدمة Superbuy على المنصات غير الأساسية"
+value = 10
+unit = "percent"
+source_url = "https://ex.superbuy.com/en/page/guide/feecomposition"
+source_type = "official"
+quote = "10% service fee based on item value"
+accessed = 2026-12-30
+confidence = "high"
+notes = "الصفحة بتقول إن Taobao وTmall وJD و1688 من غير رسوم خدمة؛ المكسب بتاعهم في الشحن الدولي والخدمات الإضافية"
+
+[[fact]]
+id = "jingsourcing.1688.fee"
+market = "CN"
+claim_ar = "عمولة وكيل Jingsourcing على طلبات 1688 لما المورد يبقى عندك"
+value = 5
+unit = "percent"
+source_url = "https://jingsourcing.com/?p=138998"
+source_type = "vendor"
+quote = "we charge 5% of the product value (min. $100)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+
+[[fact]]
+id = "jingsourcing.1688.fee.min"
+market = "CN"
+claim_ar = "أقل عمولة للوكيل على الطلب"
+value = 100
+unit = "USD/order"
+source_url = "https://jingsourcing.com/?p=138998"
+source_type = "vendor"
+quote = "we charge 5% of the product value (min. $100)."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12"
+notes = "يعني تحت 2,000 دولار بضاعة، النسبة الفعلية أعلى من 5%"
+
+# --- Generic product cost ranges (CJ blog)
+[[fact]]
+id = "cj.cogs.posture-corrector.high"
+market = "global"
+claim_ar = "تكلفة مصحح وضعية الضهر من المورد، الحد الأعلى للمدى 3-6 دولار"
+value = 6
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale cost around $3–$6, retail usually $19.99–$29.99."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.pet-hair-remover.high"
+market = "global"
+claim_ar = "تكلفة رولر إزالة شعر الحيوانات من المورد، الحد الأعلى للمدى 4-6 دولار"
+value = 6
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "around $4–$6 supply and can retail $19.99–$29.99"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.car-phone-mount.high"
+market = "global"
+claim_ar = "تكلفة حامل موبايل مغناطيس للعربية من المورد، الحد الأعلى للمدى 1-3 دولار"
+value = 3
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "These cost as little as $1–$3 and retail $9.99–$15."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.portable-blender.high"
+market = "global"
+claim_ar = "تكلفة خلاط محمول من المورد، الحد الأعلى للمدى 10-15 دولار"
+value = 15
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "These often wholesale around $10–$15, with typical retail $30–$40."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.earbuds.high"
+market = "global"
+claim_ar = "تكلفة سماعة بلوتوث من المورد، الحد الأعلى للمدى 8-15 دولار"
+value = 15
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale might be $8–$15; retail around $29.99 is a sweet spot."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.smartwatch.high"
+market = "global"
+claim_ar = "تكلفة ساعة ذكية من المورد، الحد الأعلى للمدى 10-15 دولار"
+value = 15
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale might be $10–$15; selling at $35–$50 is reasonable."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.yoga-mat.high"
+market = "global"
+claim_ar = "تكلفة مات يوجا من المورد، الحد الأعلى للمدى 5-15 دولار"
+value = 15
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale cost anywhere from $5 (basic PVC) to $15 (thick eco materials). Retail $20–$50+."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.resistance-bands.high"
+market = "global"
+claim_ar = "تكلفة طقم أحبال مقاومة من المورد، الحد الأعلى للمدى 5-8 دولار"
+value = 8
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale around $5–$8 for a full set, retail $20–$30 typically."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.water-bottle.high"
+market = "global"
+claim_ar = "تكلفة زجاجة مياه رياضية من المورد، الحد الأعلى للمدى 4-7 دولار"
+value = 7
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale $4–$7, retail $15–$25."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.massage-gun.high"
+market = "global"
+claim_ar = "تكلفة massage gun من المورد، الحد الأعلى للمدى 30-50 دولار"
+value = 50
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "wholesale $30–$50, retail $80–$150 depending on quality"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.ring-light.high"
+market = "global"
+claim_ar = "تكلفة ring light من المورد، الحد الأعلى للمدى 8-12 دولار"
+value = 12
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "which wholesales ~$8–$12 and retails $25–$40"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+[[fact]]
+id = "cj.cogs.slow-feeder-bowl.high"
+market = "global"
+claim_ar = "تكلفة طبق أكل بطيء للكلاب من المورد، الحد الأعلى للمدى 3-5 دولار"
+value = 5
+unit = "USD/item"
+source_url = "https://cjdropshipping.com/blogs/selling-strategies/50--Best-Dropshipping-Products-on-Shopify"
+source_type = "vendor"
+quote = "Wholesale cost can be $3–$5, and they retail around $15–$25."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-07"
+notes = "تقدير من مدونة CJ مش سعر SKU، ومن غير شحن. أخدنا الحد الأعلى عشان الحسبة تبقى متحفظة، وسعر البيع كلام المورد مش بيانات سوق"
+
+# --- Gulf COD supply: Zambeel
+[[fact]]
+id = "zambeel.delivery-fee.ae"
+market = "AE"
+claim_ar = "رسوم توصيل Zambeel للطلب في الإمارات"
+value = 20
+unit = "AED/order"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "20 AED"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سعر معلن شامل تأكيد الطلب والتغليف والتوصيل لحد 3 كيلو؛ المناطق البعيدة أغلى"
+
+[[fact]]
+id = "zambeel.return-fee.ae"
+market = "AE"
+claim_ar = "رسوم المرتجع عند Zambeel في الإمارات"
+value = 5
+unit = "AED/order"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "5 AED"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتدفع على الطلب اللي اترفض في COD"
+
+[[fact]]
+id = "zambeel.delivery-fee.sa"
+market = "SA"
+claim_ar = "رسوم توصيل Zambeel للطلب في السعودية"
+value = 26
+unit = "SAR/order"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "26 SAR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سعر معلن شامل تأكيد الطلب والتغليف والتوصيل لحد 3 كيلو؛ المناطق البعيدة أغلى"
+
+[[fact]]
+id = "zambeel.return-fee.sa"
+market = "SA"
+claim_ar = "رسوم المرتجع عند Zambeel في السعودية"
+value = 7.5
+unit = "SAR/order"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "7.5 SAR"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتدفع على الطلب اللي اترفض في COD"
+
+[[fact]]
+id = "zambeel.delivery-fee.kw"
+market = "KW"
+claim_ar = "رسوم توصيل Zambeel للطلب في الكويت"
+value = 2.6
+unit = "KWD/order"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "2.6 KWD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "سعر معلن شامل تأكيد الطلب والتغليف والتوصيل لحد 3 كيلو؛ المناطق البعيدة أغلى"
+
+[[fact]]
+id = "zambeel.return-fee.kw"
+market = "KW"
+claim_ar = "رسوم المرتجع عند Zambeel في الكويت"
+value = 1.26
+unit = "KWD/order"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "1.26 KWD"
+accessed = 2026-12-30
+confidence = "high"
+notes = "بتتدفع على الطلب اللي اترفض في COD"
+
+[[fact]]
+id = "zambeel.delivery.days.sa"
+market = "SA"
+claim_ar = "مدة توصيل Zambeel المعلنة جوه السعودية"
+value = "1-3"
+unit = "days"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "vendor"
+quote = "1-3 Days"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "zambeel.gold.monthly"
+market = "GCC"
+claim_ar = "سعر باقة Gold في Zambeel بالشهر"
+value = 79
+unit = "USD/month"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "$79/month"
+accessed = 2026-12-30
+confidence = "high"
+notes = "فيه باقة مجانية"
+
+[[fact]]
+id = "zambeel.low-confirmation.charge"
+market = "GCC"
+claim_ar = "غرامة على كل طلب لو نسبة تأكيد الطلبات الأسبوعية أقل من 50%"
+value = 1
+unit = "USD/lead"
+source_url = "https://www.myzambeel.com/pages/dropshipping-uae-and-ksa"
+source_type = "official"
+quote = "if your weekly confirmation rate falls below 50%, a charge of $1 per order/lead will apply."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zambeel.cogs.folding-bed.ae"
+market = "AE"
+claim_ar = "تكلفة سرير قابل للطي من Zambeel في الإمارات قبل التوصيل"
+value = 130
+unit = "AED/item"
+source_url = "https://products.myzambeel.com/products/folding-bed"
+source_type = "official"
+quote = "Zambeel PriceAED 130"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مع توصيل 20 درهم يبقى 150، والسعر المقترح منهم 330 لـ 405 درهم، وده كلام المورد"
+
+[[fact]]
+id = "taager.countries"
+market = "EG"
+claim_ar = "الدول اللي Taager شغال فيها"
+value = "EG, SA, AE"
+unit = "text"
+source_url = "https://myzambeel.com/blog/taager-vs-zambeel-which-dropshipping-model-fits-your-business-in-2026"
+source_type = "secondary"
+quote = "Taager is an Egyptian-founded platform operating in Egypt, Saudi Arabia, and the UAE."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المصدر Zambeel وهو منافس"
+
+[[gap]]
+question = "رسوم Taager وشحنه جوه مصر ومواعيد الدفع"
+tried = "taager.com/eg/info بيرجع metadata بس من غير أرقام؛ المقارنة عند Zambeel من غير رسوم. لازم حساب تاجر فعلي"
+
+[[gap]]
+question = "أسعار جملة مصرية موثقة (العتبة والموسكي وغيرها)"
+tried = "projectsegy.com/wholesalers-guide بيذكر المناطق من غير أي سعر؛ محتاجة نزول أو عروض أسعار مكتوبة"
+
+# --- Country coverage and shipping times
+[[fact]]
+id = "zendrop.shipping.us.days"
+market = "US"
+claim_ar = "متوسط توصيل Zendrop لأمريكا في الشهر اللي فات"
+value = 9.9
+unit = "days"
+source_url = "https://support.zendrop.com/en/articles/8487356-average-shipping-times-per-country"
+source_type = "vendor"
+quote = "| United States | Days = 9.9 |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "متوسط محسوب من المورد نفسه وبيتغير كل شهر؛ السعودية ومصر مش في الجدول"
+
+[[fact]]
+id = "zendrop.shipping.uk.days"
+market = "GB"
+claim_ar = "متوسط توصيل Zendrop لبريطانيا في الشهر اللي فات"
+value = 8.4
+unit = "days"
+source_url = "https://support.zendrop.com/en/articles/8487356-average-shipping-times-per-country"
+source_type = "vendor"
+quote = "| United Kingdom | Days = 8.4 |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "متوسط محسوب من المورد نفسه وبيتغير كل شهر؛ السعودية ومصر مش في الجدول"
+
+[[fact]]
+id = "zendrop.shipping.de.days"
+market = "DE"
+claim_ar = "متوسط توصيل Zendrop لألمانيا في الشهر اللي فات"
+value = 9.7
+unit = "days"
+source_url = "https://support.zendrop.com/en/articles/8487356-average-shipping-times-per-country"
+source_type = "vendor"
+quote = "| Germany | Days = 9.7 |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "متوسط محسوب من المورد نفسه وبيتغير كل شهر؛ السعودية ومصر مش في الجدول"
+
+[[fact]]
+id = "zendrop.shipping.ae.days"
+market = "AE"
+claim_ar = "متوسط توصيل Zendrop للإمارات في الشهر اللي فات"
+value = 9.3
+unit = "days"
+source_url = "https://support.zendrop.com/en/articles/8487356-average-shipping-times-per-country"
+source_type = "vendor"
+quote = "| United Arab Emirates | Days = 9.3 |"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "متوسط محسوب من المورد نفسه وبيتغير كل شهر؛ السعودية ومصر مش في الجدول"
+
+[[gap]]
+question = "هل Zendrop بيشحن لمصر والسعودية وبكام"
+tried = "جدول الدول عندهم مفيهوش البلدين، وبيقولوا مفيش بيانات شحن كفاية"
+
+[[gap]]
+question = "سعر شحن Printful وPrintify لمصر بالظبط"
+tried = "مصر مش في قايمة الدول الممنوعة عند الاتنين، بس مفيش سعر باسمها؛ أقرب رقم هو Worldwide أو Rest of the World"
+
+# --- Alibaba private label
+[[fact]]
+id = "alibaba.private-label.moq.small"
+market = "global"
+claim_ar = "أقل كمية للملابس private label عند المصانع اللي بتقبل طلبات صغيرة"
+value = "20-50"
+unit = "units/style"
+source_url = "https://seller.alibaba.com/businessblogs/private-label-and-low-moq-customization-for-boutiques-build-your-own-brand-line-px002ds39"
+source_type = "vendor"
+quote = "increasingly accept 20 to 50 units per style"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "اسأل: الرقم للموديل كله ولا لكل لون ومقاس؟"
+page_date = "2026-11"
+
+[[fact]]
+id = "alibaba.private-label.moq.oem"
+market = "global"
+claim_ar = "أقل كمية عند مصانع OEM الكبيرة"
+value = "500-2000"
+unit = "units"
+source_url = "https://seller.alibaba.com/businessblogs/private-label-and-low-moq-customization-for-boutiques-build-your-own-brand-line-px002ds39"
+source_type = "vendor"
+quote = "It usually wants 500 to 2,000 units or more."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+
+[[fact]]
+id = "private-label.neck-label.cost"
+market = "global"
+claim_ar = "تكلفة ليبل الرقبة المنسوج للقطعة"
+value = "0.15-0.35"
+unit = "USD/unit"
+source_url = "https://seller.alibaba.com/businessblogs/private-label-and-low-moq-customization-for-boutiques-build-your-own-brand-line-px002ds39"
+source_type = "vendor"
+quote = "puts common rates near $0.15 to $0.35 each, with minimum runs of 500 to 1,000 labels"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "أقل تشغيلة 500 لـ 1,000 ليبل"
+page_date = "2026-11"
+
+[[fact]]
+id = "private-label.poly-mailer.cost"
+market = "global"
+claim_ar = "تكلفة كيس الشحن المطبوع بالبراند، أقل كمية حوالي 500"
+value = "0.28-0.65"
+unit = "USD/unit"
+source_url = "https://seller.alibaba.com/businessblogs/private-label-and-low-moq-customization-for-boutiques-build-your-own-brand-line-px002ds39"
+source_type = "vendor"
+quote = "Branded poly mailer | $0.28 to $0.65 | About 500"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+
+# --- Turkey
+[[fact]]
+id = "turkey.wholesale.vendor.moq"
+market = "TR"
+claim_ar = "أغلب تجار جملة الملابس في تركيا من غير حد أدنى حسب Lonca"
+value = "mostly none"
+unit = "text"
+source_url = "https://lonca.co/blog/wholesale-clothing-from-turkey"
+source_type = "vendor"
+quote = "Most will have no minimum order so you can order as much or as little as you need."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2024"
+
+[[fact]]
+id = "turkey.wholesale.personal-shopper.min"
+market = "TR"
+claim_ar = "أقل طلب لو هتشتغل مع personal shopper في تركيا"
+value = 1000
+unit = "USD/order"
+source_url = "https://lonca.co/blog/wholesale-clothing-from-turkey"
+source_type = "vendor"
+quote = "It is around $1000."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2024"
+
+[[fact]]
+id = "turkey.xml-supplier.fee"
+market = "TR"
+claim_ar = "أغلب الموردين الأتراك بياخدوا اشتراك أو باقة شهرية مقابل الـ XML"
+value = "paid"
+unit = "text"
+source_url = "https://birfatura.com/dropshipping-site-dropshipping-tedarikcileri/"
+source_type = "vendor"
+quote = "Çoğu yerli tedarikçi, XML erişimi için üyelik veya aylık paket ücreti alır."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11"
+notes = "الصفحة من غير أي مبلغ"
+
+[[gap]]
+question = "أسعار اشتراك موردي XML في تركيا وأسعار القطعة"
+tried = "BirFatura بيقول فيه اشتراك من غير رقم؛ صفحة منتج fimkastore رجعت client_error"
+
+[[gap]]
+question = "أسعار ومينيمم منتجات بعينها على Alibaba"
+tried = "صفحات المنتج والـ showroom بترجع metadata بس من غير أسعار"
+
+[[gap]]
+question = "توثيق AliExpress DS API الرسمي وصلاحية التوكن"
+tried = "البحث رجع شروحات طرف تالت بس، ومتقريتش؛ صفحة خطوات الربط عند DSers حولت لعنوان جديد ومتقرتش"
+
+[[gap]]
+question = "سعر مجات وتيشيرتات وهوديز Printful الأساسي"
+tried = "صفحات المنتجات والكتالوج بترجع من غير أسعار؛ استخدم Printful API أو أسعار Printify هنا كبديل للحسبة"
+

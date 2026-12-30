@@ -1,0 +1,938 @@
+# Delivery, COD and fulfilment cost facts.
+
+[[fact]]
+id = "bosta.flexship.max.eg"
+market = "EG"
+claim_ar = "أقصى مبلغ بوسطة بتحاول تحصّله من العميل لو رفض يستلم (FlexShip)"
+value = 150
+unit = "EGP/order"
+source_url = "https://cdn.jsdelivr.net/wp/plugins/bosta-woocommerce/trunk/components/settings/flexship/flexship.html"
+source_type = "official"
+quote = "maximum 150 EGP"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "من كود إضافة بوسطة الرسمية لووكومرس. بيقلل خسارة الرفض بس التحصيل مش مضمون"
+
+[[fact]]
+id = "bosta.flexship.service.fee.eg"
+market = "EG"
+claim_ar = "عمولة بوسطة على FlexShip، بتتدفع بس لو الفلوس اتحصلت من اللي رفض"
+value = 10
+unit = "EGP/order"
+source_url = "https://cdn.jsdelivr.net/wp/plugins/bosta-woocommerce/trunk/components/settings/flexship/flexship.html"
+source_type = "official"
+quote = "A 10 EGP service fee is paid to Bosta for each order in case of collection only."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "bosta.refused.shipping.liability.eg"
+market = "EG"
+claim_ar = "لو العميل رفض الأوردر، التاجر بيدفع الشحن كامل لبوسطة"
+value = "seller pays"
+unit = "text"
+source_url = "https://cdn.jsdelivr.net/wp/plugins/bosta-woocommerce/trunk/components/settings/flexship/flexship.html"
+source_type = "official"
+quote = "The business shall remain fully responsible for all original shipping fees"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "احسب شحن الطلبات المرفوضة على الطلبات اللي اتسلمت"
+
+[[fact]]
+id = "ideliver.cairo.delivery.fee.eg"
+market = "EG"
+claim_ar = "سعر توصيل القاهرة عند iDeliver (شركة صغيرة معلنة أسعارها)"
+value = 75
+unit = "EGP/order"
+source_url = "https://ideliver-website-preview.amgad-deliver.duckdns.org/pricing"
+source_type = "vendor"
+quote = "Cairo | 75EGP | 24 hours"
+accessed = 2026-12-30
+confidence = "low"
+notes = "الصفحة نسخة preview من موقع الشركة، فاعتبرها مؤشر سعر مش عرض ملزم"
+
+[[fact]]
+id = "ideliver.alexandria.delivery.fee.eg"
+market = "EG"
+claim_ar = "سعر توصيل إسكندرية عند iDeliver"
+value = 95
+unit = "EGP/order"
+source_url = "https://ideliver-website-preview.amgad-deliver.duckdns.org/pricing"
+source_type = "vendor"
+quote = "Alexandria | 95EGP | 48 hours"
+accessed = 2026-12-30
+confidence = "low"
+notes = "نسخة preview"
+
+[[fact]]
+id = "ideliver.delta.delivery.fee.eg"
+market = "EG"
+claim_ar = "سعر توصيل الدلتا عند iDeliver"
+value = 95
+unit = "EGP/order"
+source_url = "https://ideliver-website-preview.amgad-deliver.duckdns.org/pricing"
+source_type = "vendor"
+quote = "The Delta Tanta, Mansoura, Mahalla, Sharqia, Qalyubia, Kafr El Sheikh, Beheira | 95EGP | 48–72 hours"
+accessed = 2026-12-30
+confidence = "low"
+notes = "نسخة preview"
+
+[[fact]]
+id = "ideliver.upper-egypt.delivery.fee.eg"
+market = "EG"
+claim_ar = "سعر توصيل الصعيد عند iDeliver"
+value = 100
+unit = "EGP/order"
+source_url = "https://ideliver-website-preview.amgad-deliver.duckdns.org/pricing"
+source_type = "vendor"
+quote = "Upper Egypt Beni Suef, Faiyum, Asyut, Minya, Sohag | 100EGP | 72 hours"
+accessed = 2026-12-30
+confidence = "low"
+notes = "نسخة preview"
+
+[[fact]]
+id = "ideliver.luxor-aswan.delivery.fee.eg"
+market = "EG"
+claim_ar = "سعر توصيل الأقصر وأسوان عند iDeliver"
+value = 140
+unit = "EGP/order"
+source_url = "https://ideliver-website-preview.amgad-deliver.duckdns.org/pricing"
+source_type = "vendor"
+quote = "Luxor & Aswan | 140EGP | 4 days"
+accessed = 2026-12-30
+confidence = "low"
+notes = "نسخة preview"
+
+[[fact]]
+id = "noon.fbn.outbound.parcel.1kg.eg"
+market = "EG"
+claim_ar = "رسوم التجهيز والتوصيل من مخزن نون (FBN) لطرد عادي من نص كيلو لكيلو في مصر"
+value = 20.5
+unit = "EGP/unit"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/how-to-calculate-the-fbn-outbound-fee-and-inventory-removal-fees-in-egy"
+source_type = "official"
+quote = "20.5"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-29"
+notes = "السعر قبل VAT وساري من 1 فبراير 2026. لازم تبيع على نون وتدفع عمولة نون فوقه"
+
+[[fact]]
+id = "noon.fbn.storage.longterm.eg"
+market = "EG"
+claim_ar = "رسوم التخزين الطويل عند نون (بضاعة أقدم من 180 يوم) لكل قدم مكعب"
+value = 35
+unit = "EGP/cubic foot"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/fulfilled-by-noon-fbn-fees-in-egypt"
+source_type = "official"
+quote = "35"
+accessed = 2026-12-30
+confidence = "high"
+notes = "قبل VAT"
+
+[[fact]]
+id = "noon.fbn.return.admin.fee.eg"
+market = "EG"
+claim_ar = "أقصى رسوم إدارية للمرتجع على نون مصر"
+value = 15
+unit = "EGP/unit"
+source_url = "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/fulfilled-by-noon-fbn-fees-in-egypt"
+source_type = "official"
+quote = "The fee will be the lesser of 15 EGP or 20% of the referral fee for the returned item."
+accessed = 2026-12-30
+confidence = "high"
+notes = "الأقل من 15 جنيه أو 20% من عمولة نون على القطعة"
+
+[[fact]]
+id = "cod.incomplete.rate.markets"
+market = "global"
+claim_ar = "تقدير صحفي: 25 لـ 30% من طلبات COD مابتكملش أو بترجع في بعض الأسواق"
+value = "25-30"
+unit = "percent"
+source_url = "https://egyptianstreets.com/2025/12/23/how-an-egyptian-app-is-tackling-cash-on-delivery-fraud-with-whatsapp/"
+source_type = "secondary"
+quote = "Estimates suggest that, in some markets, 25-30 percent of COD orders are never completed or are returned,"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-12-23"
+notes = "تقدير من غير عينة منشورة"
+
+[[fact]]
+id = "cod.rto.rate.eg"
+market = "EG"
+claim_ar = "نسبة رجوع أوردرات الدفع عند الاستلام في مصر حسب شركة تطبيق COD"
+value = "25-35"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/egypt-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "Egypt averages 25-35% return-to-origin on COD orders, driven by impulse purchases and inconsistent delivery timing."
+accessed = 2026-12-30
+confidence = "low"
+notes = "رقم شركة بتبيع تطبيق COD ومن غير عينة. استعمله كنطاق للسيناريوهات بس"
+
+[[fact]]
+id = "cod.rto.rate.sa"
+market = "SA"
+claim_ar = "نسبة رجوع أوردرات COD في السعودية حسب نفس الشركة"
+value = "15-25"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/egypt-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "Return-to-origin (RTO) rate: Egypt 25-35% vs. Saudi 15-25% vs. UAE 10-18%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "من غير عينة منشورة"
+
+[[fact]]
+id = "cod.rto.rate.ae"
+market = "AE"
+claim_ar = "نسبة رجوع أوردرات COD في الإمارات حسب نفس الشركة"
+value = "10-18"
+unit = "percent"
+source_url = "https://easysellapp.com/blogs/wiki/egypt-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "Return-to-origin (RTO) rate: Egypt 25-35% vs. Saudi 15-25% vs. UAE 10-18%"
+accessed = 2026-12-30
+confidence = "low"
+notes = "من غير عينة منشورة"
+
+[[fact]]
+id = "cod.remittance.cycle.eg"
+market = "EG"
+claim_ar = "مدة توريد فلوس COD من شركة الشحن للتاجر في مصر"
+value = "3-7"
+unit = "days"
+source_url = "https://easysellapp.com/blogs/wiki/egypt-ecommerce-cod-market-entry-shopify-2026"
+source_type = "vendor"
+quote = "Courier cash remittance cycle: Egypt 3-7 days vs. Saudi 2-5 days vs. UAE 1-3 days"
+accessed = 2026-12-30
+confidence = "low"
+notes = "مهم للكاش فلو: الفلوس بتبات عند شركة الشحن"
+
+[[fact]]
+id = "bosta.remittance.next-day.eg"
+market = "EG"
+claim_ar = "بوسطة بتورّد فلوس التحصيل في اليوم التالي حسب دليل شركات الشحن"
+value = "next day"
+unit = "text"
+source_url = "https://invest.albanknote.com/governorates-shipping-company"
+source_type = "secondary"
+quote = "بتحصّل الأموال وتورّدها في اليوم التالي"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-24"
+notes = "وصفحة تسعير بوسطة نفسها بتقول daily cash-outs في الوصف"
+
+[[fact]]
+id = "bosta.cashout.daily.eg"
+market = "EG"
+claim_ar = "باقات بوسطة فيها سحب فلوس يومي وفوري وتأمين على المنتج"
+value = "daily"
+unit = "text"
+source_url = "https://bosta.co/en-eg/pricing"
+source_type = "official"
+quote = "daily cash-outs, Fawry, & product insurance"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "الصفحة نفسها مارجعتش أي سعر بالجنيه"
+
+[[fact]]
+id = "egyptpost.express.1kg.eg"
+market = "EG"
+claim_ar = "سعر البريد السريع المصري لأول كيلو من القاهرة لأي محافظة"
+value = 74.60
+unit = "EGP/first kg"
+source_url = "https://almaal.org/egyptian-courier-rates"
+source_type = "secondary"
+quote = "نحو 74.60 جنيه للكيلوجرام الأول"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+notes = "السعر حسب المقال في 17 ديسمبر 2026"
+
+[[fact]]
+id = "egyptpost.ordinary.1kg.eg"
+market = "EG"
+claim_ar = "سعر الطرد العادي بالبريد المصري لأول كيلو"
+value = 48
+unit = "EGP/first kg"
+source_url = "https://almaal.org/egyptian-courier-rates"
+source_type = "secondary"
+quote = "نحو 48 جنيهًا للكيلوجرام الأول"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+notes = "أرخص بس أبطأ"
+
+[[fact]]
+id = "egyptpost.wassalha.2kg.eg"
+market = "EG"
+claim_ar = "سعر خدمة وصلها من البريد المصري (توصيل للباب) لحد 2 كيلو حسب المنطقة"
+value = "55-110"
+unit = "EGP/order"
+source_url = "https://almaal.org/egyptian-courier-rates"
+source_type = "secondary"
+quote = "من 55 إلى 110 جنيهات حتى 2 كيلوجرام حسب المنطقة"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-22"
+
+[[fact]]
+id = "cod.household.usage.eg"
+market = "EG"
+claim_ar = "نسبة الأسر المصرية اللي بتشتري أونلاين وبتستخدم الدفع عند الاستلام"
+value = 95
+unit = "percent"
+source_url = "https://banker.news/155789"
+source_type = "secondary"
+quote = "إذ تستخدمه 95% من الأسر المتعاملة بالتجارة الإلكترونية"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-11"
+notes = "نسبة أسر مش نسبة طلبات"
+
+[[fact]]
+id = "shipping.cost.obstacle.eg"
+market = "EG"
+claim_ar = "غلاء الشحن أول عائق قدام الشرا أونلاين في مصر"
+value = 46.7
+unit = "percent"
+source_url = "https://banker.news/155789"
+source_type = "secondary"
+quote = "تصدرها ارتفاع تكاليف الشحن بنسبة 46.7%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-11"
+
+[[fact]]
+id = "ecommerce.household.share.eg"
+market = "EG"
+claim_ar = "نسبة الأسر المصرية اللي بتشتري أونلاين"
+value = 16.8
+unit = "percent"
+source_url = "https://banker.news/155789"
+source_type = "secondary"
+quote = "16.8% فقط من الأسر المصرية تتسوق إلكترونيًا"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-11"
+
+[[fact]]
+id = "ups.export.saver.1kg.gulf.eg"
+market = "EG"
+claim_ar = "سعر UPS المعلن لتصدير طرد 1 كيلو من مصر للسعودية أو الإمارات (Zone 1)"
+value = 172.35
+unit = "USD/shipment"
+source_url = "https://assets.ups.com/adobe/assets/urn:aaid:aem:81462ac0-2ce4-4da5-b593-3f5a44dc4c76/original/as/tariff-guide-eg-gb-en.pdf"
+source_type = "official"
+quote = "172.35"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-20"
+notes = "سعر list قبل أي خصم أو VAT، ساري من 20 ديسمبر 2026. يعني الشحن الفردي express من مصر مش اقتصادي من غير عقد"
+
+[[fact]]
+id = "ups.export.saver.1kg.us.eg"
+market = "EG"
+claim_ar = "سعر UPS المعلن لتصدير طرد 1 كيلو من مصر لأمريكا (Zone 4)"
+value = 192.25
+unit = "USD/shipment"
+source_url = "https://assets.ups.com/adobe/assets/urn:aaid:aem:81462ac0-2ce4-4da5-b593-3f5a44dc4c76/original/as/tariff-guide-eg-gb-en.pdf"
+source_type = "official"
+quote = "192.25"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-20"
+notes = "سعر list قبل الخصم"
+
+[[fact]]
+id = "aircargo.rates.gulf.100kg.eg"
+market = "EG"
+claim_ar = "نولون الشحن الجوي من مصر لدول الخليج لشريحة 100 كيلو"
+value = 2.40
+unit = "USD/kg"
+source_url = "https://www.alborsaanews.com/2026/05/25/1969580"
+source_type = "secondary"
+quote = "ارتفاعاً من 2.25 دولار في 2025 إلى 2.40 دولار في 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-25"
+notes = "ده نولون شحن بضاعة لشريحة 100 كيلو، من غير تخليص ولا توصيل للعميل، فماتقارنوش مباشرة بسعر express"
+
+[[fact]]
+id = "aircargo.spot.southasia.europe"
+market = "global"
+claim_ar = "سعر الشحن الجوي الفوري من جنوب آسيا لأوروبا في مايو 2026"
+value = 4.37
+unit = "USD/kg"
+source_url = "https://www.alborsaanews.com/2026/05/25/1969580"
+source_type = "secondary"
+quote = "قفزت أسعار الشحن الفورية من جنوب آسيا إلى أوروبا بنسبة 70% إلى4.37 دولار للكيلوجرام"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-25"
+
+[[fact]]
+id = "aras.standard.1desi.city.tr"
+market = "TR"
+claim_ar = "سعر Aras المعلن لـ 1 desi/kg جوه المدينة"
+value = 149.54
+unit = "TRY/order"
+source_url = "https://www.araskargo.com.tr/assets/images/pdf/en/aras-cargo-standard-price-list-2026-en.pdf"
+source_type = "official"
+quote = "1 149.54 182.96 199.00 214.14 240.39 1157.01 60.11 32.04"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-01"
+notes = "قبل VAT، ساري من 1 يناير 2026. ده سعر الأفراد، العقود أرخص بكتير"
+
+[[fact]]
+id = "aras.standard.1desi.far.tr"
+market = "TR"
+claim_ar = "سعر Aras المعلن لـ 1 desi لأبعد مسافة برية"
+value = 240.39
+unit = "TRY/order"
+source_url = "https://www.araskargo.com.tr/assets/images/pdf/en/aras-cargo-standard-price-list-2026-en.pdf"
+source_type = "official"
+quote = "1 149.54 182.96 199.00 214.14 240.39 1157.01 60.11 32.04"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-01-01"
+notes = "قبل VAT"
+
+[[fact]]
+id = "aras.standard.5desi.city.tr"
+market = "TR"
+claim_ar = "سعر Aras المعلن لـ 5 desi جوه المدينة"
+value = 208.18
+unit = "TRY/order"
+source_url = "https://www.araskargo.com.tr/assets/images/pdf/en/aras-cargo-standard-price-list-2026-en.pdf"
+source_type = "official"
+quote = "5 208.18 252.71 290.33 322.95 382.13 1381.14 76.41 32.04"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-01-01"
+notes = "قبل VAT"
+
+[[fact]]
+id = "yurtici.standard.1desi.city.tr"
+market = "TR"
+claim_ar = "سعر Yurtiçi للأفراد لـ 1 desi جوه المدينة (والتاني للمسافة البعيدة)"
+value = 226.50
+unit = "TRY/order"
+source_url = "https://www.ideasoft.com.tr/e-ticaret-kargo-ucretleri/"
+source_type = "secondary"
+quote = "226.50 / 369.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تعريفة 1 أبريل 2026، قبل KDV"
+
+[[fact]]
+id = "ptt.standard.1desi.city.tr"
+market = "TR"
+claim_ar = "سعر PTT لـ 1 desi جوه المدينة (والتاني للمسافة البعيدة)"
+value = 150
+unit = "TRY/order"
+source_url = "https://www.ideasoft.com.tr/e-ticaret-kargo-ucretleri/"
+source_type = "secondary"
+quote = "150 / 220"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تعريفة 4 فبراير 2026، شامل KDV"
+
+[[fact]]
+id = "surat.standard.1desi.city.tr"
+market = "TR"
+claim_ar = "سعر Sürat لـ 1 desi جوه المدينة (والتاني للمسافة البعيدة)"
+value = 204.32
+unit = "TRY/order"
+source_url = "https://www.ideasoft.com.tr/e-ticaret-kargo-ucretleri/"
+source_type = "secondary"
+quote = "204.32 / 455.10"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تعريفة يوليو 2026، قبل KDV"
+
+[[fact]]
+id = "dhl-ecommerce.standard.1desi.city.tr"
+market = "TR"
+claim_ar = "سعر DHL eCommerce (MNG سابقا) لـ 1 desi جوه المدينة"
+value = 157.99
+unit = "TRY/order"
+source_url = "https://www.ideasoft.com.tr/e-ticaret-kargo-ucretleri/"
+source_type = "secondary"
+quote = "157.99 / 269.99"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تعريفة 2 يناير 2026، شامل KDV"
+
+[[fact]]
+id = "ikas.contract.start.tr"
+market = "TR"
+claim_ar = "أقل سعر شحن لمتاجر ikas من خلال عقودها الجاهزة"
+value = 86.90
+unit = "TRY/order"
+source_url = "https://ikas.com/tr/ptt-kargo-fiyatlari"
+source_type = "vendor"
+quote = "86,90 TL'den başlayan"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "عقد المنصة ممكن ينزل السعر لحوالي نص تعريفة الأفراد"
+
+[[fact]]
+id = "trendyol.tex.2desi.tr"
+market = "TR"
+claim_ar = "سعر Trendyol Express لحد 2 desi للبائع على Trendyol"
+value = 81.95
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "81,95"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "قبل KDV، من 5 أكتوبر 2026"
+
+[[fact]]
+id = "trendyol.yurtici.2desi.tr"
+market = "TR"
+claim_ar = "سعر Yurtiçi لحد 2 desi بعقد Trendyol"
+value = 121.75
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "121,75"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "أغلى شركة في الجدول، والفرق حوالي 40 ليرة عن TEX"
+
+[[fact]]
+id = "trendyol.aras.2desi.tr"
+market = "TR"
+claim_ar = "سعر Aras لحد 2 desi بعقد Trendyol"
+value = 88.96
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "88,96"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+
+[[fact]]
+id = "trendyol.surat.2desi.tr"
+market = "TR"
+claim_ar = "سعر Sürat لحد 2 desi بعقد Trendyol"
+value = 95.54
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "95,54"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+
+[[fact]]
+id = "trendyol.barem.tex.under200.fast.tr"
+market = "TR"
+claim_ar = "سعر barem لـ Trendyol Express لطلب تحت 200 ليرة لو شحنت في يوم عمل واحد"
+value = 38.74
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "38,74"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "قبل KDV، من 10 أغسطس 2026. الشحن السريع بيوفر حوالي نص التكلفة"
+
+[[fact]]
+id = "trendyol.barem.tex.under200.standard.tr"
+market = "TR"
+claim_ar = "سعر barem لـ Trendyol Express لطلب تحت 200 ليرة لو الشحن standard"
+value = 73.33
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "73,33"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "قبل KDV"
+
+[[fact]]
+id = "trendyol.platform.fee.standard.tr"
+market = "TR"
+claim_ar = "رسوم المنصة لكل شحنة عادية على Trendyol"
+value = 10.99
+unit = "TRY/order"
+source_url = "https://www.parasut.com/blog/trendyol-kargo-ucretleri"
+source_type = "secondary"
+quote = "10,99 TL + KDV"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-02"
+notes = "من 15 يونيو 2026، غير الكارجو"
+
+[[fact]]
+id = "smsa.salla.15kg.sa"
+market = "SA"
+claim_ar = "سعر سمسا العادي من بوليصات سلة لحد 15 كيلو"
+value = 25.65
+unit = "SAR/order"
+source_url = "https://help.salla.sa/article/-%D8%A7%D9%84%D8%B1%D8%A8%D8%B7-%D9%85%D8%B9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%85%D8%B3%D8%A7-%D9%84%D9%84%D8%B4%D8%AD%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A/v52ykfnc2hhxf7z0f63bi7wp.md"
+source_type = "official"
+quote = "سمسا للشحن العادي، تسعيرة ثابتة 25.65 ريال لأول 15 كجم."
+accessed = 2026-12-30
+confidence = "high"
+notes = "من 15/3/2025"
+
+[[fact]]
+id = "smsa.salla.extra.kg.sa"
+market = "SA"
+claim_ar = "سعر الكيلو الزيادة عند سمسا من خلال سلة"
+value = 2.11
+unit = "SAR/kg"
+source_url = "https://help.salla.sa/article/-%D8%A7%D9%84%D8%B1%D8%A8%D8%B7-%D9%85%D8%B9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%85%D8%B3%D8%A7-%D9%84%D9%84%D8%B4%D8%AD%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A/v52ykfnc2hhxf7z0f63bi7wp.md"
+source_type = "official"
+quote = "بالإضافة لـ 2.11 ريال لكل كجم زيادة في الشحن العادي والاقتصادي."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "smsa.salla.cod.fee.sa"
+market = "SA"
+claim_ar = "رسوم COD من سمسا على سلة: 8 ريال و2% من قيمة الطلب"
+value = 8.00
+unit = "SAR/order"
+source_url = "https://help.salla.sa/article/-%D8%A7%D9%84%D8%B1%D8%A8%D8%B7-%D9%85%D8%B9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%85%D8%B3%D8%A7-%D9%84%D9%84%D8%B4%D8%AD%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A/v52ykfnc2hhxf7z0f63bi7wp.md"
+source_type = "official"
+quote = "رسوم شركة سمسا لخدمة الدفع عند الاستلام للطلب هي 8.00 ر.س + 2% من قيمة المعاملة غير شاملة للضريبة."
+accessed = 2026-12-30
+confidence = "high"
+notes = "على طلب 200 ريال يبقى حوالي 12 ريال قبل الضريبة"
+
+[[fact]]
+id = "zid.shipping.fast.sa"
+market = "SA"
+claim_ar = "سعر الشحن السريع من زد"
+value = 21
+unit = "SAR/order"
+source_url = "https://zid.sa/en/solutions/shipping"
+source_type = "official"
+quote = "21 SAR (excluding VAT)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.shipping.standard.sa"
+market = "SA"
+claim_ar = "سعر الشحن العادي من زد"
+value = 25
+unit = "SAR/order"
+source_url = "https://zid.sa/en/solutions/shipping"
+source_type = "official"
+quote = "25 SAR (excluding VAT)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "zid.branch.spl.sa"
+market = "SA"
+claim_ar = "سعر SPL لاستلام من الفرع على زد"
+value = 20
+unit = "SAR/order"
+source_url = "https://zid.sa/en/solutions/shipping"
+source_type = "official"
+quote = "20 SAR (excluding VAT)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مافيش COD مع الخيار ده"
+
+[[fact]]
+id = "zid.branch.aramex.gcc"
+market = "GCC"
+claim_ar = "سعر أرامكس لدول الخليج (استلام من الفرع) على زد"
+value = 34
+unit = "SAR/order"
+source_url = "https://zid.sa/en/solutions/shipping"
+source_type = "official"
+quote = "34 SAR (excluding VAT)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "مافيش COD"
+
+[[fact]]
+id = "zid.cod.fee.sa"
+market = "SA"
+claim_ar = "رسوم COD الإضافية على زد"
+value = 10
+unit = "SAR/order"
+source_url = "https://zid.sa/en/legal/domestic-shipping-terms"
+source_type = "official"
+quote = "Select couriers support COD with an additional charge of 10 SAR."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "oto.imile.price.sa"
+market = "SA"
+claim_ar = "سعر iMile داخلي (الرياض-جدة) من خلال OTO"
+value = 17.00
+unit = "SAR/order"
+source_url = "https://www.tryoto.com/otopedia/blog/%D8%A7%D8%B1%D8%AE%D8%B5-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D8%AD%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+source_type = "vendor"
+quote = "17.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تاريخ السعر مش مؤكد على الصفحة"
+
+[[fact]]
+id = "oto.imile.cod.fee.sa"
+market = "SA"
+claim_ar = "رسوم COD عند iMile من خلال OTO، الأرخص في الجدول"
+value = 4.00
+unit = "SAR/order"
+source_url = "https://www.tryoto.com/otopedia/blog/%D8%A7%D8%B1%D8%AE%D8%B5-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D8%AD%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+source_type = "vendor"
+quote = "4.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "تاريخ السعر مش مؤكد"
+
+[[fact]]
+id = "oto.jt.price.sa"
+market = "SA"
+claim_ar = "سعر J&T داخلي في السعودية من خلال OTO"
+value = 18.00
+unit = "SAR/order"
+source_url = "https://www.tryoto.com/otopedia/blog/%D8%A7%D8%B1%D8%AE%D8%B5-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D8%AD%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+source_type = "vendor"
+quote = "18.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "COD عندهم 8 ريال في نفس الجدول"
+
+[[fact]]
+id = "oto.aramex.price.sa"
+market = "SA"
+claim_ar = "سعر أرامكس داخلي في السعودية من خلال OTO"
+value = 19.26
+unit = "SAR/order"
+source_url = "https://www.tryoto.com/otopedia/blog/%D8%A7%D8%B1%D8%AE%D8%B5-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D8%AD%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+source_type = "vendor"
+quote = "19.26"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "COD عندهم 6 ريال في نفس الجدول"
+
+[[fact]]
+id = "oto.naqel.price.sa"
+market = "SA"
+claim_ar = "سعر ناقل داخلي في السعودية من خلال OTO"
+value = 19.80
+unit = "SAR/order"
+source_url = "https://www.tryoto.com/otopedia/blog/%D8%A7%D8%B1%D8%AE%D8%B5-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D8%AD%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+source_type = "vendor"
+quote = "19.80"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "COD عندهم 14 ريال، الأغلى في الجدول"
+
+[[fact]]
+id = "aramex.overnight.1kg.riyadh-jeddah.sa"
+market = "SA"
+claim_ar = "سعر أرامكس من غير عقد لطرد 1 كيلو الرياض-جدة"
+value = 110
+unit = "SAR/order"
+source_url = "https://www.qoyod.com/blog/online-stores/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AD%D9%86/"
+source_type = "secondary"
+quote = "110 ر.س في خدمة Overnight (Parcel) لشحنة 1 كجم من الرياض إلى جدة"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-08-05"
+notes = "مقارنة بحوالي 19 لـ 23 ريال من خلال منصة: العقد الجماعي بيفرق جدا"
+
+[[fact]]
+id = "cod.rto.rate.in"
+market = "IN"
+claim_ar = "نسبة رجوع طلبات COD في الهند على شبكة ClickPost للبراندات، السنة المالية 2026"
+value = 37.51
+unit = "percent"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+source_type = "vendor"
+quote = "37.51% of COD orders ended as RTO, compared with 5.28% of prepaid orders."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "العينة: براندات D2C شحنت 1,000 طلب COD على الأقل. أوضح رقم منشور عن فرق COD والدفع المقدم، بس للهند مش مصر"
+
+[[fact]]
+id = "prepaid.rto.rate.in"
+market = "IN"
+claim_ar = "نسبة رجوع الطلبات المدفوعة مقدما في الهند على نفس الشبكة"
+value = 5.28
+unit = "percent"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+source_type = "vendor"
+quote = "37.51% of COD orders ended as RTO, compared with 5.28% of prepaid orders."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "يعني COD بيرجع حوالي 7 أضعاف المدفوع مقدما"
+
+[[fact]]
+id = "cod.share.meesho.in"
+market = "IN"
+claim_ar = "نصيب COD من الطلبات المشحونة على Meesho في الهند، السنة المالية 2025"
+value = 76.95
+unit = "percent"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+source_type = "secondary"
+quote = "COD made up 76.95% of shipped orders in FY25."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "المقال ناقل عن نشرة طرح Meesho. Meesho سوق رخيص فالنسبة أعلى من براند عادي"
+
+[[fact]]
+id = "rto.cost.per.order.in"
+market = "IN"
+claim_ar = "تكلفة الطلب الراجع الواحد في الهند شاملة الإعلان والشحن"
+value = 350
+unit = "INR/order"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+source_type = "vendor"
+quote = "A single RTO costs about ₹350 on a ₹1,200 order"
+accessed = 2026-12-30
+confidence = "low"
+notes = "نموذج حسابي من شركة، مش قياس. حوالي 29% من قيمة الطلب"
+
+[[fact]]
+id = "mylerz.cairo.start.eg"
+market = "EG"
+claim_ar = "سعر مايلرز داخل القاهرة حسب دليل عربي"
+value = 45
+unit = "EGP/order"
+source_url = "https://projectsegy.com/shipping-companies/"
+source_type = "secondary"
+quote = "أسعار شحن مايلرز تبدأ من 45 جنيه داخل القاهرة، وتصل إلى 55–60 جنيه للمحافظات، حسب المنطقة والوزن."
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-02-24"
+notes = "المقال مش ذاكر مصدر، وأسعاره متضاربة مع بعضها في شركات تانية. اطلب عرض سعر"
+
+[[fact]]
+id = "aramex.cairo.halfkg.eg"
+market = "EG"
+claim_ar = "سعر أرامكس داخل القاهرة لأول نص كيلو حسب دليل عربي"
+value = 70
+unit = "EGP/first 0.5 kg"
+source_url = "https://projectsegy.com/shipping-companies/"
+source_type = "secondary"
+quote = "متوسط اسعار الشركة هى 70 جنية لأول نصف كيلو و 4 جنيهات لكل نصف كيلو اضافي وذلك داخل القاهرة"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-02-24"
+notes = "نفس الصفحة في مكان تاني بتقول 55 لـ 95 جنيه للمحافظات، فالرقم ضعيف"
+
+[[fact]]
+id = "aramex.governorates.halfkg.eg"
+market = "EG"
+claim_ar = "سعر أرامكس للمحافظات لأول نص كيلو حسب دليل عربي"
+value = 105
+unit = "EGP/first 0.5 kg"
+source_url = "https://projectsegy.com/shipping-companies/"
+source_type = "secondary"
+quote = "اما فى المحافظات الاخرى فالاسعار هي 105 جنية لأول نصف كيلو و 5 جنيهات لكل نصف كيلو اضافي"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-02-24"
+notes = "متضارب مع رقم تاني في نفس الصفحة"
+
+[[fact]]
+id = "spl.business.start.sa"
+market = "SA"
+claim_ar = "سعر البريد السعودي (سبل) المباشر في باقة التأسيس"
+value = 29.95
+unit = "SAR/order"
+source_url = "https://www.qoyod.com/blog/online-stores/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AD%D9%86/"
+source_type = "secondary"
+quote = "من 29.95 ر.س للشحنة في باقة التأسيس"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "المقال بيقول إن الأسعار تقريبية"
+
+[[gap]]
+question = "سعر بوسطة الرسمي بالجنيه لكل منطقة وحجم، ورسوم COD، ورسوم المرتجع، وسعر الفلايرز"
+tried = "قريت bosta.co/en-eg/pricing: مارجعش غير وصف الصفحة من غير أي رقم. دورت بالعربي والإنجليزي وماظهرش جدول أسعار رسمي. الحل: عرض سعر مكتوب من بوسطة"
+
+[[gap]]
+question = "أسعار J&T وR2S وتربو في مصر، ورسوم COD والمرتجع لكل الشركات"
+tried = "invest.albanknote.com (صفحتين، آخر تحديث 24 ديسمبر 2026) بتقول مافيش سعر موحد ومافيش أرقام. projectsegy.com مافيهوش رقم للشركات دي"
+
+[[gap]]
+question = "سعر التخزين والـ fulfilment في مصر بره نون (Bosta Fulfillment, Flextock, Khazenly)"
+tried = "بحث واحد رجع صفحات من غير ما أفتحها: racklify.com/encyclopedia/how-to-choose-a-3pl-in-egypt-costs-checklist و shipbob.com. ماتقرتش بسبب انتهاء رصيد WebFetch"
+
+[[gap]]
+question = "رسوم Directship على نون مصر: صفحتين رسميتين متضاربتين"
+tried = "صفحة how-to-calculate-the-directship-fee-in-egy بتقول طرد لحد 0.25 كيلو 38 جنيه pickup، وصفحة fulfilled-by-partner-fbp-fees-in-egypt بتقول 45 لنفس الشريحة. ماسجلتش رقم. راجع حساب البائع على نون قبل الحساب"
+
+[[gap]]
+question = "رسوم الدفع عند الاستلام (kapıda ödeme) في تركيا"
+tried = "ملف خدمات Aras 2026 بيذكر 1093,73 ليرة لكن على خدمة Aras Uçak الجوية مش الشحن البري، فماسجلتوش. ideasoft مافيهوش رسوم COD"
+
+[[gap]]
+question = "نسبة رفض COD في مصر أو السعودية أو الإمارات من دراسة بعينة معلنة"
+tried = "المتاح رقم شركة EasySell من غير عينة، وتقدير صحفي من غير مصدر في egyptianstreets. الأرقام دي للسيناريوهات بس، والرقم الصح ييجي من أول 100 طلب ليك"
+
+[[gap]]
+question = "نسبة المرتجعات ونصيب COD في المغرب وتركيا"
+tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات الجاهزة: consonews.ma/news/hightech-section5/e-commerce-marocain-jusqua-40-de-retours-dans-un-marche-encore-domine-par-le-paiement-a-la-livraison و iyzico.com/assets/uploads/pdf/iyzico_ecommerce_report_2025.pdf و ticaret.gov.tr"
+
+[[gap]]
+question = "نسبة المرتجعات أونلاين في أمريكا وأوروبا حسب الفئة"
+tried = "nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025 اترفض مرتين بسبب انتهاء رصيد WebFetch. ومعاه clickpost.ai/en-us/blog/most-returned-products-online وتقرير DHL eCommerce Trends 2026"
+
+[[gap]]
+question = "أسعار USPS Ground Advantage التجارية 2026"
+tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الجدول الرسمي: federalregister.gov/documents/full_text/html/2026/05/15/2026-09785.html، وإشعار أحدث: public-inspection.federalregister.gov/2026-23595.pdf"
+
+[[gap]]
+question = "أسعار Royal Mail Tracked 48 وDHL Paket"
+tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: royalmail.com/sending/uk/tracked-48 و royalmailtechnical.com Business_Price_Guide_May_2026_v1.pdf و dhl.de preise-national. فيه تعديل أسعار DHL من 1 يناير 2027 فاقرا بعد التاريخ ده"
+
+[[gap]]
+question = "رسوم Amazon FBA وMulti-Channel Fulfilment 2026 وزيادة يناير 2027"
+tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026 و amzprep.com/amazon-mcf-fees (اترفضت مرتين) و ppc.land عن زيادة 15 يناير 2027"
+
+[[gap]]
+question = "أسعار ShipBob أو أي 3PL في أمريكا وأوروبا (pick and pack وتخزين)"
+tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: shopify.com/blog/3pl-pricing و fulfill.com/3pl-pricing و eightx.co/blog/average-ecommerce-3pl-pick-pack-cost-by-order-size-2026"
+
+[[gap]]
+question = "سعر ومدة special line أو ePacket من الصين لأمريكا وأوروبا والخليج"
+tried = "ماتقرتش بسبب انتهاء رصيد WebFetch. الصفحات: sendfromchina.com/NewsCenter/shipping-cost-china-to-usa-2026.html و nichedropshipping.com/shipping-solution و sino-shipping.com/air-freight-from-china/destinations/air-freight-from-china-to-middle-east"
+
+[[gap]]
+question = "سعر الحاوية الحالي (Freightos FBX) وسعر CBM من الصين"
+tried = "freightwaves.com/news/ocean-freight-rates-now-pointing-downward-after-november-rise اترفض بسبب انتهاء رصيد WebFetch. البديل: container-news.com/freightos-weekly-update-ocean-rates-tick-up-to-close-the-year-as-air-peak-fades"
+
+[[gap]]
+question = "سعر DHL وFedEx وأرامكس والبريد المصري للتصدير من مصر"
+tried = "ملف FedEx (fedex-rates-export-en-eg.pdf) رجع صفحة خطأ. DHL وأرامكس ماتفتحوش. البريد المصري: almaal.org بيقول المكتب هو اللي بيحدد السعر الدولي. المتاح UPS بس"
+
+[[fact]]
+id = "returns.online.rate.us"
+market = "US"
+claim_ar = "نسبة المرتجعات من المبيعات أونلاين في أمريكا حسب NRF"
+value = 19.3
+unit = "percent"
+source_url = "https://almaal.org/ecommerce-returns-cost-saudi"
+source_type = "secondary"
+quote = "نسبة المبيعات الإلكترونية المرتجعة لدى تجار التجزئة الأمريكيين بلغت 19.3% في تقرير 2025."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-11-20"
+notes = "منقول عن NRF في مقال عربي. صفحة NRF نفسها ماتقرتش بسبب انتهاء رصيد WebFetch. من غير تقسيم فئات"
+
