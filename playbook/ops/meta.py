@@ -97,7 +97,12 @@ class Meta:
 
     def named(self, edge: str, name: str) -> list[dict]:
         """Campaigns, ad sets or ads that carry exactly this name and were not deleted."""
-        return [x for x in self._all(edge, {"fields": "id,name,status,effective_status", "limit": 200}) if x.get("name") == name and x.get("status") not in ("DELETED", "ARCHIVED")]
+        fields = "id,name,status,effective_status" + {"adsets": ",campaign_id", "ads": ",campaign_id,adset_id"}.get(edge, "")
+        return [x for x in self._all(edge, {"fields": fields, "limit": 200}) if x.get("name") == name and x.get("status") not in ("DELETED", "ARCHIVED")]
+
+    def whole(self, node_id: str, adset: bool) -> dict:
+        """Everything that decides what a campaign or ad set may spend and where."""
+        return self.call("GET", node_id, {"fields": "id,status,daily_budget,lifetime_budget" + (",campaign_id,targeting,promoted_object" if adset else "")})
 
     def upload_image(self, raw: bytes) -> str:
         images = self.call("POST", f"{self.account}/adimages", {"bytes": base64.b64encode(raw).decode()})["images"]

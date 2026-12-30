@@ -1,0 +1,35 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/product",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "publishedOnPublication(publicationId) is a field of Product through the Publishable interface.",
+ "scopes": [
+  "read_products",
+  "read_publications"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($id: ID!, $publicationId: ID!) { product(id: $id) { id status handle publishedOnPublication(publicationId: $publicationId) } }",
+   "variables": {
+    "id": "gid://shopify/Product/78",
+    "publicationId": "gid://shopify/Publication/244171671"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "product": {
+    "id": "gid://shopify/Product/78",
+    "status": "ACTIVE",
+    "handle": "fixture-mat",
+    "publishedOnPublication": true
+   }
+  }
+ }
+}

@@ -149,7 +149,14 @@ class Shopify:
     # --- a new product: always a draft first, found again by its tag, so a second run makes no second product
 
     def find_by_tag(self, tag: str) -> list[dict]:
-        return self.gql("query($q: String!) { products(first: 5, query: $q) { nodes { id title status } } }", {"q": f"tag:'{tag}'"})["products"]["nodes"]
+        """Exact matches only: the search may also return tags that begin the same way."""
+        found = self.gql("query($q: String!) { products(first: 20, query: $q) { nodes { id title status tags } } }", {"q": f"tag:'{tag}'"})["products"]["nodes"]
+        return [x for x in found if tag in x["tags"]]
+
+    def page(self, gid: str, publication: str) -> dict:
+        """What a visitor of the web shop can reach: status, address and whether that channel shows it."""
+        return self.gql("query($id: ID!, $publicationId: ID!) { product(id: $id) { id status handle publishedOnPublication(publicationId: $publicationId) } }",
+                        {"id": gid, "publicationId": publication})["product"]
 
     def location(self) -> str | None:
         """The one place stock is counted in. None when there are several: then a person says which."""
@@ -177,6 +184,7 @@ class Shopify:
     def to_ship(self, order_gid: str) -> dict | None:
         """The order's open hand-overs, or None when the store does not know the order."""
         return self.gql("""query($id: ID!) { order(id: $id) { id name cancelledAt displayFinancialStatus
+          fulfillments(first: 10) { trackingInfo(first: 10) { number } }
           fulfillmentOrders(first: 10) { edges { node { id status supportedActions { action } lineItems(first: 50) { edges { node { id remainingQuantity } } } } } } } }""",
                         {"id": order_gid})["order"]
 

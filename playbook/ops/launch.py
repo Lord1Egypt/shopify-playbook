@@ -6,73 +6,161 @@
   ads      uploads the pictures, creates campaign, ad set and ads, all PAUSED. The agent may do it alone.
   start    switches exactly this ad set on. The owner signs, and the caps of data/ops/policy.toml hold.
 
-The file is data/launch.example.toml, copied to state/launch/<id>.toml. What was created is written beside it in <id>.json, so a second run goes on where
-the first one ended. NOT YET RUN AGAINST A REAL STORE: tests/contracts and the practice store only.
+The file is data/launch.example.toml, copied to state/launch/<id>.toml. What was created is written beside it in <id>.<shop>.json, one for each store, so a
+practice run never mixes with the real one and a second run goes on where the first one ended. The store and Meta are read again before every step: what runs
+is compared with the file and with what the owner signs. NOT YET RUN AGAINST A REAL STORE: tests/contracts and the practice store only.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
+import math
 import re
 import tomllib
+import unicodedata
 import urllib.parse
 from pathlib import Path
 
+from .. import ROOT
 from ..search import EU
 from .guard import Action, Guard, Refused
 from .live import ON_SALE
-from .meta import QUIET
 from .words import for_owner
 
 STEPS = ("check", "draft", "publish", "ads", "start")
 BUTTONS = {"SHOP_NOW", "LEARN_MORE", "ORDER_NOW", "BUY_NOW", "GET_OFFER"}
 UNFINISHED = re.compile(r"\{\{|\bTODO\b|\bXXX\b|lorem ipsum", re.I)
 TESTS = (0.6, 3, 5)         # pace a day, planned spend and last stop of one product test, in break-even costs per order: docs/runbooks.md rb.adtest
+MOST_VARIANTS = 100         # what one read-back shows
+WANT = {"draft": {"write_products", "read_products"}, "publish": {"write_publications", "read_publications", "write_products"}}
+WHY = {"media_rights": "product.media_rights: say who made the pictures or who gave the right in writing. A supplier's or a rival's picture is not yours",
+       "sample_passed": "product.sample_passed: the day the sample was in hand and passed (rb.supplier). No sample, no launch",
+       "legal_read": "product.legal_read: the day `legal <country>` and the documents for this kind of goods were read"}
+
+
+def number(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def above(x) -> bool:
+    return number(x) and x > 0
+
+
+def hidden(text: str) -> bool:
+    """Characters nobody sees: they break the owner's page and tricks hide in them. Joiners inside Arabic and Persian words are normal."""
+    return any(unicodedata.category(c) in ("Cf", "Cc", "Cs", "Co") and c not in "\n\t\u200c\u200d" for c in text)
 
 
 class Launch:
-    def __init__(self, path: Path, today: dt.date, lang: str = "en"):
-        self.path, self.today, self.lang = Path(path), today, lang
+    def __init__(self, path: Path, today: dt.date, shop: str = "", lang: str = "en"):
+        self.path, self.today, self.lang, self.shop = Path(path), today, lang, shop
         self.d = tomllib.loads(self.path.read_text(encoding="utf-8"))
         self.id = str(self.d.get("id", ""))
-        self.store = self.path.with_suffix(".json")
+        self.store = self.path.with_name(f"{self.path.stem}.{shop.removesuffix('.myshopify.com') or 'store'}.json")
         self.made = json.loads(self.store.read_text(encoding="utf-8")) if self.store.exists() else {}
+        if self.made and self.made.get("id") != self.id:
+            raise Refused(f"{self.store.name} belongs to the launch {self.made.get('id')}: a copied launch file starts without that json, with an id of its own")
 
     def keep(self, **new) -> None:
-        self.made |= new
+        self.made |= {"id": self.id, **new}
         tmp = self.store.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.made, indent=1), encoding="utf-8")
         tmp.replace(self.store)
 
     # --- the file itself
 
+    @property
+    def p(self) -> dict:
+        return self.d.get("product") or {}
+
+    @property
+    def a(self) -> dict:
+        return self.d.get("ads") or {}
+
+    def options(self) -> dict[str, list[str]]:
+        return {str(k): [str(x) for x in v] for k, v in (self.p.get("options") or {"Title": ["Default Title"]}).items()}
+
+    def variants(self) -> dict[str, list[dict]]:
+        """"Grey" or "Grey/Large" -> its option values."""
+        combos: list[list[dict]] = [[]]
+        for name, values in self.options().items():
+            combos = [[*c, {"optionName": name, "name": v}] for c in combos for v in values]
+        return {"/".join(x["name"] for x in c): c for c in combos}
+
+    def prices(self) -> dict[str, float]:
+        special = {str(k): v for k, v in (self.p.get("variant_price") or {}).items()}
+        return {k: round(float(special.get(k, self.p["price"])), 2) for k in self.variants()}
+
+    @property
+    def handle(self) -> str:
+        """The page's address in the store. With ads it is the end of store_url, so that the ad and the page cannot drift apart."""
+        url = str(self.a.get("store_url") or "")
+        return urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1] if url else str(self.p.get("handle") or self.id)
+
+    def _numbers(self) -> list[str]:
+        p, bad = self.p, []
+        if not above(p.get("price")):
+            return ["product.price must be a positive number in the store's currency"]
+        opts = p.get("options")
+        if opts is not None and not (isinstance(opts, dict) and 1 <= len(opts) <= 3 and all(isinstance(v, list) and v and len({str(x) for x in v}) == len(v) and all(str(x).strip() for x in v) for v in opts.values())):
+            return ["product.options: one to three names, each with a list of different values, like { Colour = [\"Grey\", \"Black\"] }"]
+        keys = self.variants()
+        if len(keys) > MOST_VARIANTS:
+            bad.append(f"{len(keys)} variants: this tool reads back {MOST_VARIANTS} at most")
+        special, stock = p.get("variant_price") or {}, p.get("stock", "untracked")
+        if odd := [k for k in special if str(k) not in keys]:
+            bad.append(f"product.variant_price names {', '.join(map(str, odd))}, the variants are {', '.join(keys)}")
+        if odd := [k for k, v in special.items() if not above(v)]:
+            bad.append(f"product.variant_price of {', '.join(map(str, odd))} must be a positive number")
+        elif above(p.get("cost")) and (cheap := [k for k, x in self.prices().items() if x <= p["cost"]]):
+            bad.append(f"{', '.join(cheap)} would sell under cost")
+        whole = lambda n: isinstance(n, int) and not isinstance(n, bool) and n >= 0         # noqa: E731
+        if isinstance(stock, dict):
+            if {str(k) for k in stock} != set(keys) or not all(whole(n) for n in stock.values()):
+                bad.append(f"product.stock needs one whole number for each of {', '.join(keys)}")
+        elif stock != "untracked" and not whole(stock):
+            bad.append('product.stock: a whole number, "untracked", or one number per variant')
+        elif stock != "untracked" and len(keys) > 1:
+            bad.append(f"product.stock = {stock} for {len(keys)} variants does not say how many of each: write {{ {', '.join(f'\"{k}\" = 0' for k in list(keys)[:3])} }}")
+        if "compare_at" in p and not (above(p["compare_at"]) and p["compare_at"] > max(self.prices().values()) and p.get("compare_at_proof")):
+            bad.append("product.compare_at: only a price that was really charged, above today's, with compare_at_proof = where and when. EU, UK and Turkey fine invented ones")
+        return bad
+
+    def _example(self) -> list[str]:
+        """Values that nobody replaced would send paid clicks to somebody else's page."""
+        ex = tomllib.loads((ROOT / "data" / "launch.example.toml").read_text(encoding="utf-8"))
+        host = urllib.parse.urlsplit(str(self.a.get("store_url") or "")).hostname or ""
+        out = [f"ads.{k} is still the example's" for k in ("page_id", "pixel_id", "advertiser") if self.a.get(k) and str(self.a[k]) == str(ex["ads"][k])]
+        if host.endswith(("example.com", "example.org", ".invalid", ".test")):
+            out.append("ads.store_url is still the example's")
+        return out + [f"picture {x} is still the example's" for x in self.images() if "/0000/0000/" in x]
+
     def problems(self, caps: dict | None = None, overspend: float = 1.75) -> tuple[list[str], list[str]]:
         """(what stops the launch, what is worth knowing)."""
-        d, bad, say = self.d, [], []
-        p, a, m = d.get("product", {}), d.get("ads", {}), d.get("money", {})
+        p, a, m, bad, say = self.p, self.a, self.d.get("money") or {}, [], []
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,30}", self.id):
             bad.append("id: 2 to 31 of a-z, 0-9 and -")
         if self.path.stem != self.id:
             bad.append(f"the file must be called {self.id}.toml: its name is what keeps two launches apart")
         for k in ("title", "description_html", "price", "images", "media_rights", "sample_passed", "legal_read"):
             if not p.get(k):
-                bad.append({"media_rights": "product.media_rights: say who made the pictures or who gave the right in writing. A supplier's or a rival's picture is not yours",
-                            "sample_passed": "product.sample_passed: the day the sample was in hand and passed (rb.supplier). No sample, no launch",
-                            "legal_read": "product.legal_read: the day `legal <country>` and the documents for this kind of goods were read"}.get(k, f"product.{k} is missing"))
-        for k in ("sample_passed", "legal_read"):
-            if p.get(k) and not (isinstance(p[k], dt.date) and p[k] <= self.today):
+                bad.append(WHY.get(k, f"product.{k} is missing"))
+            elif k in ("sample_passed", "legal_read") and not (isinstance(p[k], dt.date) and p[k] <= self.today):
                 bad.append(f"product.{k} must be a past day like 2027-01-10")
-        texts = {"title": p.get("title"), "description_html": p.get("description_html"), **{f"creative {i}": " ".join(str(c.get(k, "")) for k in ("message", "headline")) for i, c in enumerate(a.get("creative", []), 1)}}
+        creatives = a.get("creative") if isinstance(a.get("creative"), list) else []
+        texts = {"title": p.get("title"), "description_html": p.get("description_html"), "ads.advertiser": a.get("advertiser"),
+                 **{f"creative {i}": " ".join(str(c.get(k, "")) for k in ("message", "headline")) for i, c in enumerate(creatives, 1)}}
         bad += [f"{k}: a placeholder is still in it" for k, t in texts.items() if t and UNFINISHED.search(str(t))]
-        num = lambda t, k: isinstance(t.get(k), (int, float)) and not isinstance(t.get(k), bool) and t[k] > 0        # noqa: E731
-        if p.get("price") and not num(p, "price"):
-            bad.append("product.price must be a positive number in the store's currency")
-        elif p.get("compare_at") and not (num(p, "compare_at") and p["compare_at"] > p["price"] and p.get("compare_at_proof")):
-            bad.append("product.compare_at: only a price that was really charged, above today's, with compare_at_proof = where and when. EU, UK and Turkey fine invented ones")
-        if not p.get("country_of_sale"):
-            bad.append("product.country_of_sale is missing: two letters, or a list")
-        if missing := [k for k in ("landed_cost", "breakeven_cpa", "median_cpa", "price_usd") if not num(m, k)]:
+        bad += [f"{k}: it holds an invisible character, type it again" for k, t in texts.items() if t and hidden(str(t))]
+        if p.get("price"):
+            bad += self._numbers()
+        sold_in = p.get("country_of_sale") or []
+        sold_in = [sold_in] if isinstance(sold_in, str) else sold_in
+        if not sold_in or not all(isinstance(x, str) and re.fullmatch("[A-Z]{2}", x) for x in sold_in):
+            bad.append("product.country_of_sale: two capital letters, or a list of them")
+        if missing := [k for k in ("landed_cost", "breakeven_cpa", "median_cpa", "price_usd") if not above(m.get(k))]:
             bad.append(f"money: {', '.join(missing)} must be positive numbers in USD, from `unit` with this product's own costs")
         else:
             be, med = m["breakeven_cpa"], m["median_cpa"]
@@ -80,44 +168,59 @@ class Launch:
                 bad.append("money: the goods cost more than the price")
             if be >= m["price_usd"] - m["landed_cost"]:
                 bad.append("money: break-even is not below price minus goods, so fees, tax or delivery were forgotten")
-            say.append(f"plan about {TESTS[1] * be:.0f} USD for this test, never more than {TESTS[2] * be:.0f}, about {TESTS[0] * be:.0f} a day. An order may cost {be:.2f}; a typical new store pays {med:.2f}"
-                       + (", so expect this test to fail" if med > be else ""))
-        if len(self.images()) != len({x for x in self.images()}):
+            say.append(f"plan about {TESTS[1] * be:.0f} USD for this test, about {TESTS[0] * be:.0f} a day. Without enough orders it is dropped by {TESTS[2] * be:.0f} at the latest; a product that pays runs on. "
+                       f"An order may cost {be:.2f}, a typical new store pays {med:.2f}" + (", so expect this test to fail" if med > be else ""))
+            if above(p.get("price")):
+                say.append(f"the file takes one unit of the store's currency as {m['price_usd'] / p['price']:.4f} USD")
+        if p.get("price") and not bad and p.get("stock", "untracked") != "untracked":
+            say.append(f"{sum(p['stock'].values()) if isinstance(p['stock'], dict) else p['stock']} pieces go into the store's stock")
+        if len(self.images()) != len(set(self.images())):
             bad.append("product.images holds the same picture twice")
-        for x in self.images() + self.pictures():
-            if not x.startswith("https://") and not self._file(x).is_file():
-                bad.append(f"picture {x} is not there")
+        bad += [f"picture {x} is not there" for x in [*self.images(), *(str(c.get("image")) for c in creatives if c.get("image"))] if not x.startswith("https://") and not self._file(x).is_file()]
         if a:
-            for k in ("daily_usd", "countries", "page_id", "pixel_id", "store_url", "creative"):
-                if not a.get(k):
-                    bad.append(f"ads.{k} is missing")
-            for i, c in enumerate(a.get("creative", []), 1):
-                if not all(c.get(k) for k in ("image", "message", "headline")):
-                    bad.append(f"creative {i} needs image, message and headline")
-                if str(c.get("image", "")).startswith("https://"):
-                    bad.append(f"creative {i}: the picture of an ad must be a file here, it is uploaded")
-                if c.get("button", "SHOP_NOW") not in BUTTONS:
-                    bad.append(f"creative {i}: button must be one of {', '.join(sorted(BUTTONS))}")
-            if not str(a.get("store_url", "https://")).startswith("https://"):
-                bad.append("ads.store_url must start with https://")
-            if set(a.get("countries", [])) & EU and not a.get("advertiser"):
-                bad.append("ads.advertiser: the legal name of who pays and profits is needed for ads shown in the EU")
-            if a.get("ages") and not (len(a["ages"]) == 2 and 18 <= a["ages"][0] < a["ages"][1] <= 65):
-                bad.append("ads.ages: two numbers from 18 to 65")
-            if num(a, "daily_usd") and caps and a["daily_usd"] * overspend > caps["ads_per_day"]:
-                bad.append(f"ads.daily_usd {a['daily_usd']} x {overspend} (what Meta may overspend in a day) is over ads_per_day {caps['ads_per_day']}")
+            bad += self._ads_problems(a, creatives, sold_in, caps, overspend)
         else:
             say.append("no [ads]: the product can be drafted and published, `ads` and `start` have nothing to do")
-        return bad, say
+        return bad + self._example(), say
+
+    def _ads_problems(self, a: dict, creatives: list, sold_in: list, caps: dict | None, overspend: float) -> list[str]:
+        bad = [f"ads.{k} is missing" for k in ("daily_usd", "countries", "page_id", "pixel_id", "store_url", "creative") if not a.get(k)]
+        for i, c in enumerate(creatives, 1):
+            if not all(c.get(k) for k in ("image", "message", "headline")):
+                bad.append(f"creative {i} needs image, message and headline")
+            if str(c.get("image", "")).startswith("https://"):
+                bad.append(f"creative {i}: the picture of an ad must be a file here, it is uploaded")
+            if c.get("button", "SHOP_NOW") not in BUTTONS:
+                bad.append(f"creative {i}: button must be one of {', '.join(sorted(BUTTONS))}")
+        url = urllib.parse.urlsplit(str(a.get("store_url") or "https://x.y/products/z"))
+        if url.scheme != "https" or not re.fullmatch(r"/products/[a-z0-9][a-z0-9-]*/?", url.path):
+            bad.append("ads.store_url must be this product's page: https://<your domain>/products/<name>, the name in a-z, 0-9 and -. The draft gets that name")
+        for k in ("page_id", "pixel_id"):
+            if a.get(k) and not str(a[k]).isdigit():
+                bad.append(f"ads.{k} is digits only")
+        where = a.get("countries")
+        if where and not (isinstance(where, list) and all(isinstance(x, str) and re.fullmatch("[A-Z]{2}", x) for x in where)):
+            bad.append('ads.countries is a list of two capital letters each, like ["DE", "AT"]')
+        elif where:
+            if out := [x for x in where if x not in sold_in]:
+                bad.append(f"ads.countries has {', '.join(out)}, product.country_of_sale does not: no ad where the product may not be sold yet")
+            if set(where) & EU and not a.get("advertiser"):
+                bad.append("ads.advertiser: the legal name of who pays and profits is needed for ads shown in the EU")
+        ages = a.get("ages")
+        if ages is not None and not (isinstance(ages, list) and len(ages) == 2 and all(isinstance(x, int) for x in ages) and 18 <= ages[0] < ages[1] <= 65):
+            bad.append("ads.ages: two numbers from 18 to 65")
+        if a.get("daily_usd") and not above(a["daily_usd"]):
+            bad.append("ads.daily_usd must be a positive number")
+        elif a.get("daily_usd") and caps and a["daily_usd"] * overspend > caps["ads_per_day"]:
+            bad.append(f"ads.daily_usd {a['daily_usd']} x {overspend} (what Meta may overspend in a day) is over ads_per_day {caps['ads_per_day']}")
+        return bad
 
     def _file(self, x: str) -> Path:
-        return x if (x := Path(x)).is_absolute() else self.path.parent / x
+        return Path(x) if Path(x).is_absolute() else self.path.parent / x
 
     def images(self) -> list[str]:
-        return [str(x) for x in self.d.get("product", {}).get("images", [])]
-
-    def pictures(self) -> list[str]:
-        return [str(c.get("image")) for c in self.d.get("ads", {}).get("creative", []) if c.get("image")]
+        x = self.p.get("images") or []
+        return [str(i) for i in x] if isinstance(x, list) else [str(x)]
 
     @property
     def tag(self) -> str:
@@ -128,180 +231,273 @@ class Launch:
         """The [pb:...] at the end ties the ad set to the product for the daily loop."""
         return f"{self.id} [pb:{self.made['product']}]"
 
-    # --- product
-
-    def product_input(self, location: str | None) -> dict:
-        p = self.d["product"]
-        options = p.get("options") or {"Title": ["Default Title"]}
-        combos = [[]]
-        for name, values in options.items():
-            combos = [[*c, {"optionName": name, "name": str(v)}] for c in combos for v in values]
-        stock = p.get("stock", "untracked")
-        special = {str(k): v for k, v in (p.get("variant_price") or {}).items()}
-
-        def variant(c: list[dict]) -> dict:
-            key = "/".join(x["name"] for x in c)
-            out = {"optionValues": c, "price": f"{special.get(key, p['price']):.2f}", "inventoryPolicy": "DENY",
-                   "inventoryItem": {"tracked": stock != "untracked", **({"cost": f"{p['cost']:.2f}"} if p.get("cost") else {})}}
-            if p.get("compare_at"):
-                out["compareAtPrice"] = f"{p['compare_at']:.2f}"
-            if p.get("sku"):
-                out["sku"] = str(p["sku"]) + ("" if len(combos) == 1 else "-" + re.sub(r"\W+", "-", key))
-            if stock != "untracked":
-                n = stock.get(key, 0) if isinstance(stock, dict) else stock
-                out["inventoryQuantities"] = [{"locationId": location, "name": "available", "quantity": int(n)}]
-            return out
-        return {"title": p["title"], "descriptionHtml": p["description_html"], "vendor": p.get("vendor", ""), "productType": p.get("type", ""), "tags": [*p.get("tags", []), self.tag],
-                "productOptions": [{"name": k, "position": i, "values": [{"name": str(v)} for v in vs]} for i, (k, vs) in enumerate(options.items(), 1)],
-                "variants": [variant(c) for c in combos],
-                "files": [{"originalSource": x, "alt": p.get("alt") or p["title"], "contentType": "IMAGE"} for x in self.images()]}
-
-    def draft(self, shop, guard: Guard, products: Path, dry_run: bool = False) -> str:
-        if self.made.get("product"):
-            return f"product {self.made['product']} exists already"
-        if local := [x for x in self.images() if not x.startswith("https://")]:
-            raise Refused(f"the store fetches pictures from an https address: {', '.join(local)}. Upload them in the admin under Content > Files and put their links in product.images")
-        found = shop.find_by_tag(self.tag)
-        if len(found) > 1:
-            raise Refused(f"{len(found)} products carry the tag {self.tag}: delete the extra ones in the admin")
-        if not found:
-            p = self.d["product"]
-            where = None
-            if p.get("stock", "untracked") != "untracked" and not (where := p.get("location") or shop.location()):
-                raise Refused("the store has several stock locations: put the id of one in product.location")
-            body, box = self.product_input(where), {}
-            a = Action("create_draft_product", f"shopify:launch:{self.id}", {"title": p["title"], "price": f"{p['price']:.2f}", "variants": len(body["variants"])}, 0, "new product as a draft", "delete the draft")
-
-            def do(_):
-                box["p"] = shop.create_draft(body)
-                self.keep(product=box["p"]["id"].rsplit("/", 1)[1])
-
-            def same() -> bool:
-                now = shop.product(box["p"]["id"])
-                return bool(now) and now["status"] == "DRAFT" and sorted(f"{float(v['price']):.2f}" for v in now["variants"]["nodes"]) == sorted(v["price"] for v in body["variants"])
-            guard.execute(a, do, same, dry_run=dry_run)
-            if dry_run:
-                return f"would create the draft \"{p['title']}\" with {len(body['variants'])} variants"
-        else:
-            self.keep(product=found[0]["id"].rsplit("/", 1)[1])
-        self.register(products)
-        return f"draft {self.made['product']} is in the store. Look at its preview on a phone, then `publish`"
-
-    def register(self, products: Path) -> None:
-        """The daily loop judges only products it finds here."""
-        pid, m = self.made["product"], self.d["money"]
-        text = products.read_text(encoding="utf-8") if products.exists() else ""
-        if pid in tomllib.loads(text).get("product", {}):
-            return
-        new = (f"\n[product.{pid}]        # launch {self.id}\nlanded_cost = {float(m['landed_cost'])}\nbreakeven_cpa = {float(m['breakeven_cpa'])}\nmedian_cpa = {float(m['median_cpa'])}\n"
-               f"approved_price = {float(self.d['product']['price'])}\n")
-        tomllib.loads(text + new)
-        with open(products, "a", encoding="utf-8") as fh:
-            fh.write(new)
-
-    def publish(self, shop, guard: Guard, dry_run: bool = False) -> str:
-        pid = self._need("product", "draft")
-        gid = f"gid://shopify/Product/{pid}"
-        now = shop.product(gid)
-        if not now:
-            raise Refused(f"product {pid} is not in the store any more")
-        want = float(self.d["product"]["price"])
-        shown = sorted({float(v["price"]) for v in now["variants"]["nodes"]})
-        if self.made.get("published") and now["status"] in ON_SALE:
-            return "it is on sale already"
-        where = self.d["product"].get("publication") or shop.online_store()
-        if not where:
-            raise Refused("cannot tell which sales channel is the web shop: put the id of its publication in product.publication")
-        a = Action("publish_product", f"product:{pid}", {"title": now["title"], "price": ", ".join(f"{x:.2f}" for x in shown), "planned_price": f"{want:.2f}"}, 0,
-                   for_owner(self.lang, f"يتعرض للبيع في المتجر، إطلاق {self.id}", f"goes on sale in the web shop, launch {self.id}"),
-                   for_owner(self.lang, "يرجع مسودة في أي وقت", "back to draft: allowed at any time"))
-        box = {}
-
-        def do(_):
-            box["seen"] = shop.publish(gid, where)["publishedOnPublication"]
-            shop.set_status(gid, "ACTIVE")
-        guard.execute(a, do, lambda: box.get("seen") is True and (shop.product(gid) or {}).get("status") == "ACTIVE", dry_run=dry_run)
-        if dry_run:
-            return "would publish it"
-        self.keep(published=self.today.isoformat())
-        return "on sale. Open the page logged out on a phone and place one test order before any ad (rb.open-store)"
-
-    # --- ads
-
-    def link(self, n: int) -> str:
-        base = self.d["ads"]["store_url"]
-        return base + ("&" if "?" in base else "?") + urllib.parse.urlencode({"utm_source": "meta", "utm_medium": "paid", "utm_campaign": self.id, "utm_content": f"ad-{n}"})
-
-    def minor(self, meta, info: dict, to_usd: float) -> int:
-        """to_usd: USD for one unit of the ad account's currency, tax included: what the owner signs is what leaves the bank."""
-        n = meta.money(self.d["ads"]["daily_usd"] / to_usd, info["currency"])
-        if n < int(info.get("min_daily_budget") or 0):
-            raise Refused(f"the account's smallest daily budget is {int(info['min_daily_budget']) / meta.money(1, info['currency']) * to_usd:.2f} USD")
-        return n
-
-    def ads(self, meta, guard: Guard, to_usd: float = 1.0, dry_run: bool = False) -> str:
-        self._need("product", "draft")
-        a, name, info = self.d["ads"], self.name, meta.account_info()
-        budget, want = self.minor(meta, info, to_usd), [f"{self.id} ad {i}" for i in range(1, len(a["creative"]) + 1)]
-        act = Action("create_paused_campaign", f"meta:launch:{self.id}", {"name": name, "daily_usd": a["daily_usd"], "ads": len(want)}, 0, "campaign, ad set and ads, all paused", "delete the campaign")
-
-        def one(edge: str, n: str) -> str | None:
-            found = meta.named(edge, n)
-            if len(found) > 1:
-                raise Refused(f"{len(found)} {edge} are called {n}: delete the extra ones in Ads Manager")
-            return found[0]["id"] if found else None
-
-        def do(_):
-            c = one("campaigns", name) or meta.create_paused_campaign(name)
-            self.keep(campaign=c)
-            s = one("adsets", name) or meta.create_paused_adset(name, c, budget, a["countries"], str(a["pixel_id"]), a.get("advertiser", ""), a.get("event", "PURCHASE"), tuple(a["ages"]) if a.get("ages") else None)
-            self.keep(adset=s)
-            ids = []
-            for i, (n, x) in enumerate(zip(want, a["creative"]), 1):
-                ids.append(one("ads", n) or meta.create_link_ad(n, s, str(a["page_id"]), self.link(i), meta.upload_image(self._file(str(x["image"])).read_bytes()), x["message"], x["headline"], x.get("button", "SHOP_NOW")))
-                self.keep(ads=ids)
-
-        def held() -> bool:
-            s = meta.read(self.made["adset"])
-            return s["status"] == "PAUSED" and int(s["daily_budget"]) == budget and meta.read(self.made["campaign"])["status"] == "PAUSED" and len(self.made["ads"]) == len(want)
-        if self.made.get("ads") and len(self.made["ads"]) == len(want):
-            return f"campaign {self.made['campaign']} exists already"
-        guard.execute(act, do, held, dry_run=dry_run)
-        return f"would create a paused campaign with {len(want)} ads at {a['daily_usd']} USD a day" if dry_run else f"campaign {self.made['campaign']}, ad set {self.made['adset']}, {len(want)} ads: all paused, nothing is spent. Look at each preview in Ads Manager, then `start`"
-
-    def start(self, shop, meta, guard: Guard, live: dict, to_usd: float = 1.0, dry_run: bool = False) -> str:
-        """The switch. Everything the owner cannot see on the phone is checked here first."""
-        s, pid, usd = self._need("adset", "ads"), self._need("product", "draft"), float(self.d["ads"]["daily_usd"])
-        now = shop.product(f"gid://shopify/Product/{pid}")
-        if not now or now["status"] not in ON_SALE or not self.made.get("published"):
-            raise Refused("the product is not on sale: `publish` first, an ad to a missing page is money thrown away")
-        prices = {round(float(v["price"]), 2) for v in now["variants"]["nodes"]}
-        allowed = {round(float(x), 2) for x in [self.d["product"]["price"], *(self.d["product"].get("variant_price") or {}).values()]}
-        if not prices <= allowed:
-            raise Refused(f"the store shows {sorted(prices)}, the file says {sorted(allowed)}: one of them is wrong")
-        tracked = [v for v in now["variants"]["nodes"] if v["inventoryItem"]["tracked"]]
-        if tracked and sum(max(v["inventoryQuantity"] or 0, 0) for v in tracked) < 1 and len(tracked) == len(now["variants"]["nodes"]):
-            raise Refused("no stock: nobody could buy")
-        if not self.made.get("ads"):
-            raise Refused("the ad set holds no ads yet: `ads` again")
-        rate = lambda: int(meta.read(s).get("daily_budget") or 0) / meta.money(1, meta.account_info()["currency"]) * to_usd       # noqa: E731
-        is_on = lambda: meta.read(s)["status"] == "ACTIVE" and meta.read(s).get("effective_status") not in QUIET                    # noqa: E731
-        if is_on():
-            return "it runs already"
-        be = float(self.d["money"]["breakeven_cpa"])
-        act = Action("activate_ad", f"ad:{s}", {"from": 0.0, "to": usd, "product": now["title"], "countries": ", ".join(self.d["ads"]["countries"])}, usd,
-                     for_owner(self.lang, f"أول اختبار لـ {self.id}: متخطط له {TESTS[1] * be:.0f} دولار كلهم، وبيقف عند {TESTS[2] * be:.0f}", f"first test of {self.id}: planned {TESTS[1] * be:.0f} USD in all, stops at {TESTS[2] * be:.0f}"),
-                     for_owner(self.lang, "يتوقف في أي وقت من غير موافقة", "pause: allowed at any time"))
-
-        def do(_):
-            for i in self.made["ads"]:
-                meta.set_status(i, "ACTIVE")
-            meta.set_status(self.made["campaign"], "ACTIVE")
-            meta.set_status(s, "ACTIVE")        # last: until here nothing can spend
-        guard.execute(act, do, is_on, live, dry_run=dry_run, current=rate)
-        return f"would switch it on at {usd} USD a day" if dry_run else f"on at {usd} USD a day. Meta reviews the ads first. From tomorrow `ops live write` judges it every day: do not touch it before {be:.0f} USD are spent"
+    @property
+    def gid(self) -> str:
+        return f"gid://shopify/Product/{self._need('product', 'draft')}"
 
     def _need(self, key: str, step: str) -> str:
         if not self.made.get(key):
             raise Refused(f"run `{step}` first")
         return self.made[key]
+
+    # --- product
+
+    def product_input(self, location: str | None) -> dict:
+        p, prices, stock = self.p, self.prices(), self.p.get("stock", "untracked")
+
+        def variant(key: str, c: list[dict]) -> dict:
+            out = {"optionValues": c, "price": f"{prices[key]:.2f}", "inventoryPolicy": "DENY", "inventoryItem": {"tracked": stock != "untracked", **({"cost": f"{p['cost']:.2f}"} if p.get("cost") else {})}}
+            if p.get("compare_at"):
+                out["compareAtPrice"] = f"{p['compare_at']:.2f}"
+            if p.get("sku"):
+                out["sku"] = str(p["sku"]) + ("" if len(prices) == 1 else "-" + re.sub(r"\W+", "-", key))
+            if stock != "untracked":
+                out["inventoryQuantities"] = [{"locationId": location, "name": "available", "quantity": stock[key] if isinstance(stock, dict) else stock}]
+            return out
+        return {"title": p["title"], "handle": self.handle, "descriptionHtml": p["description_html"], "vendor": p.get("vendor", ""), "productType": p.get("type", ""), "tags": [*p.get("tags", []), self.tag],
+                "productOptions": [{"name": k, "position": i, "values": [{"name": v} for v in vs]} for i, (k, vs) in enumerate(self.options().items(), 1)],
+                "variants": [variant(k, c) for k, c in self.variants().items()],
+                "files": [{"originalSource": x, "alt": p.get("alt") or p["title"], "contentType": "IMAGE"} for x in self.images()]}
+
+    def _same_product(self, now: dict) -> list[str]:
+        """What the store shows against the file."""
+        shown, want, out = sorted(round(float(v["price"]), 2) for v in now["variants"]["nodes"]), sorted(self.prices().values()), []
+        if shown != want:
+            out.append(f"the store shows the prices {', '.join(f'{x:.2f}' for x in shown)}, the file says {', '.join(f'{x:.2f}' for x in want)}")
+        if now.get("title") not in (None, self.p["title"]):
+            out.append(f"the store calls it \"{now['title']}\", the file \"{self.p['title']}\"")
+        return out
+
+    @staticmethod
+    def _scopes(shop, step: str) -> None:
+        have = getattr(shop, "scopes", set())
+        have = have | {"read_" + s.removeprefix("write_") for s in have if s.startswith("write_")}
+        if have and (miss := WANT[step] - have):
+            raise Refused(f"the store app lacks {', '.join(sorted(miss))}: add it in the Dev Dashboard, release, and have the owner accept (rb.connect)")
+
+    def draft(self, shop, guard: Guard, products: Path, dry_run: bool = False) -> str:
+        if self.made.get("product"):
+            if not shop.product(self.gid):
+                raise Refused(f"product {self.made['product']} was deleted in the store. Start over: delete {self.store.name}, end its campaign, and give the launch a new id")
+            if not dry_run:
+                self.register(products)
+            return f"product {self.made['product']} exists already. A changed file does not change it: price and text of a product in the store are changed there"
+        if local := [x for x in self.images() if not x.startswith("https://")]:
+            raise Refused(f"the store fetches pictures from an https address: {', '.join(local)}. Upload them in the admin under Content > Files and put their links in product.images")
+        self._scopes(shop, "draft")
+        target = f"shopify:launch:{self.id}"
+        if any(w["target"] == target for w in guard.open_writes()):
+            raise Refused("an earlier `draft` got no answer: look in the admin whether the product is there, then `ops resolve`")
+        if (shop.info().get("currencyCode") == "USD") and abs(self.d["money"]["price_usd"] / self.p["price"] - 1) > 0.02:
+            raise Refused(f"the store sells in USD, so money.price_usd {self.d['money']['price_usd']} and product.price {self.p['price']} must be the same")
+        found = shop.find_by_tag(self.tag)
+        if len(found) > 1:
+            raise Refused(f"{len(found)} products carry the tag {self.tag}: delete the extra ones in the admin")
+        if found:
+            now = shop.product(found[0]["id"])
+            if odd := self._same_product(now):
+                raise Refused(f"a product with the tag {self.tag} is in the store and is not this one: {'; '.join(odd)}. Give this launch an id of its own, or repair the file")
+            if not dry_run:
+                self.keep(product=found[0]["id"].rsplit("/", 1)[1])
+                self.register(products)
+            return f"found it again: product {found[0]['id'].rsplit('/', 1)[1]}, {now['status'].lower()}"
+        where = None
+        if self.p.get("stock", "untracked") != "untracked" and not (where := self.p.get("location") or shop.location()):
+            raise Refused("the store has several stock locations: put the id of one in product.location")
+        body, box = self.product_input(where), {}
+        if dry_run:
+            return f"would create the draft \"{self.p['title']}\" at /products/{self.handle}: " + ", ".join(f"{k} {x:.2f}" for k, x in self.prices().items())
+
+        def do(_):
+            box["p"] = shop.create_draft(body)
+            self.keep(product=box["p"]["id"].rsplit("/", 1)[1])
+            self.register(products)
+        guard.execute(Action("create_draft_product", target, {"title": self.p["title"], "price": f"{self.p['price']:.2f}", "variants": len(body["variants"])}, 0, "new product as a draft", "delete the draft"),
+                      do, lambda: bool(now := shop.product(box["p"]["id"])) and now["status"] == "DRAFT" and not self._same_product(now), dry_run=False)
+        return f"draft {self.made['product']} is in the store. Look at its preview on a phone, then `publish`"
+
+    def register(self, products: Path) -> None:
+        """The daily loop judges only products it finds here, and compares the store's lowest price with approved_price."""
+        pid, m = self.made["product"], self.d["money"]
+        text = products.read_text(encoding="utf-8") if products.exists() else ""
+        if pid in tomllib.loads(text).get("product", {}):
+            return
+        new = (f"\n[product.{pid}]        # launch {self.id}\nlanded_cost = {float(m['landed_cost'])}\nbreakeven_cpa = {float(m['breakeven_cpa'])}\nmedian_cpa = {float(m['median_cpa'])}\n"
+               f"approved_price = {min(self.prices().values())}\n")
+        tomllib.loads(text + new)
+        with open(products, "a", encoding="utf-8") as fh:
+            fh.write(new)
+
+    def _shop_window(self, shop) -> str:
+        where = self.p.get("publication") or shop.online_store()
+        if not where:
+            raise Refused("cannot tell which sales channel is the web shop: put the id of its publication in product.publication")
+        return where
+
+    def publish(self, shop, guard: Guard, dry_run: bool = False) -> str:
+        gid = self.gid
+        self._scopes(shop, "publish")
+        now, where = shop.product(gid), self._shop_window(shop)
+        if not now:
+            raise Refused(f"product {self.made['product']} is not in the store any more")
+        if odd := self._same_product(now):
+            raise Refused("; ".join(odd) + ": one of them is wrong, repair that before the owner is asked")
+        page = shop.page(gid, where)
+        if page["status"] in ON_SALE and page["publishedOnPublication"]:
+            return "it is on sale already"
+        prices = ", ".join(f"{k} {x:.2f}" for k, x in self.prices().items()) if len(self.prices()) > 1 else f"{self.p['price']:.2f}"
+        if dry_run:
+            return f"would ask the owner to sign: on sale at {prices}"
+
+        def do(_):
+            shop.set_status(gid, "ACTIVE")
+            shop.publish(gid, where)        # last: until here nobody can see it
+
+        def shown() -> bool:
+            page = shop.page(gid, where)
+            return page["status"] == "ACTIVE" and page["publishedOnPublication"] is True
+        guard.execute(Action("publish_product", f"product:{self.made['product']}", {"title": now["title"], "price": prices}, 0,
+                             for_owner(self.lang, f"يتعرض للبيع في المتجر، إطلاق {self.id}", f"goes on sale in the web shop, launch {self.id}"),
+                             for_owner(self.lang, "يرجع مسودة في أي وقت", "back to draft: allowed at any time")), do, shown, dry_run=False)
+        return "on sale. Open the page logged out on a phone and place one test order before any ad (rb.open-store)"
+
+    # --- ads
+
+    def link(self, n: int) -> str:
+        return self.a["store_url"].rstrip("/") + "?" + urllib.parse.urlencode({"utm_source": "meta", "utm_medium": "paid", "utm_campaign": self.id, "utm_content": f"ad-{n}"})
+
+    def texts(self) -> str:
+        """Fingerprint of what the ads say and show. Meta keeps ads as they were made: a later change in the file does not reach them."""
+        h = hashlib.sha256()
+        for i, x in enumerate(self.a["creative"], 1):
+            h.update(json.dumps([self.link(i), str(self.a["page_id"]), x["message"], x["headline"], x.get("button", "SHOP_NOW")], ensure_ascii=False).encode() + self._file(str(x["image"])).read_bytes())
+        return h.hexdigest()[:16]
+
+    def minor(self, meta, info: dict, to_usd: float) -> int:
+        """to_usd: USD for one unit of the ad account's currency, tax included: what the owner signs is what leaves the bank."""
+        n = meta.money(self.a["daily_usd"] / to_usd, info["currency"])
+        if n < int(info.get("min_daily_budget") or 0):
+            raise Refused(f"the account's smallest daily budget is {int(info['min_daily_budget']) / meta.money(1, info['currency']) * to_usd:.2f} USD")
+        return n
+
+    def _differs(self, meta, adset: str, campaign: str, budget: int) -> list[str]:
+        """What Meta would run against the file. The owner signs the file's numbers, so every difference stops here."""
+        s, c, out = meta.whole(adset, True), meta.whole(campaign, False), []
+        one = lambda k, x: int(float(x.get(k) or 0))        # noqa: E731
+        if one("daily_budget", c) or one("lifetime_budget", c):
+            out.append("the budget sits on the campaign")
+        if one("lifetime_budget", s) or one("daily_budget", s) != budget:
+            out.append(f"the ad set's daily budget is {one('daily_budget', s)}, the file's {budget} (smallest unit of the ad account's currency)" + (", and it has a lifetime budget" if one("lifetime_budget", s) else ""))
+        if str(s.get("campaign_id")) != str(campaign):
+            out.append("the ad set is in another campaign")
+        target = s.get("targeting") or {}
+        geo = target.get("geo_locations") or {}
+        if sorted(geo.get("countries") or []) != sorted(self.a["countries"]) or any(v for k, v in geo.items() if k not in ("countries", "location_types")):
+            out.append(f"the ad set shows ads in {geo}, the file says {', '.join(self.a['countries'])}")
+        if self.a.get("ages") and [target.get("age_min"), target.get("age_max")] != self.a["ages"]:
+            out.append("the ages differ")
+        if str((s.get("promoted_object") or {}).get("pixel_id")) != str(self.a["pixel_id"]):
+            out.append("the pixel differs")
+        return out
+
+    def ads(self, meta, guard: Guard, to_usd: float = 1.0, dry_run: bool = False) -> str:
+        self._need("product", "draft")
+        a, name, info = self.a, self.name, meta.account_info()
+        budget, want, texts = self.minor(meta, info, to_usd), [f"{self.id} ad {i}" for i in range(1, len(self.a["creative"]) + 1)], self.texts()
+
+        def one(edge: str, n: str, **parent) -> str | None:
+            found = [x for x in meta.named(edge, n) if all(str(x.get(k)) == str(v) for k, v in parent.items())]
+            if len(found) > 1:
+                raise Refused(f"{len(found)} {edge} are called {n}: delete the extra ones in Ads Manager")
+            return found[0]["id"] if found else None
+        c = one("campaigns", name)
+        s = one("adsets", name, campaign_id=c) if c else None
+        if s and (odd := self._differs(meta, s, c, budget)):
+            raise Refused(f"these ads exist and are not what the file says: {'; '.join(odd)}. Put the file back, or end this campaign and start a launch with a new id")
+        have = [one("ads", n, adset_id=s) for n in want] if s else []
+        if have and all(have):
+            if self.made.get("texts", texts) != texts:
+                raise Refused("text, picture or link in the file changed after the ads were made, and Meta keeps them as they were: put the file back, or use a new launch id")
+            if not dry_run:
+                self.keep(campaign=c, adset=s, ads=have, texts=texts)
+            return f"campaign {c} exists already with its {len(want)} ads"
+        if dry_run:
+            return f"would create a paused campaign with {len(want)} ads at {a['daily_usd']} USD a day in {', '.join(a['countries'])}"
+
+        def do(_):
+            camp = c or meta.create_paused_campaign(name)
+            self.keep(campaign=camp)
+            group = s or meta.create_paused_adset(name, camp, budget, a["countries"], str(a["pixel_id"]), a.get("advertiser", ""), a.get("event", "PURCHASE"), tuple(a["ages"]) if a.get("ages") else None)
+            self.keep(adset=group, texts=texts)
+            ids = []
+            for i, (n, x) in enumerate(zip(want, a["creative"]), 1):
+                ids.append((have[i - 1] if have else None) or meta.create_link_ad(n, group, str(a["page_id"]), self.link(i), meta.upload_image(self._file(str(x["image"])).read_bytes()), x["message"], x["headline"], x.get("button", "SHOP_NOW")))
+                self.keep(ads=ids)
+
+        def held() -> bool:
+            return (not self._differs(meta, self.made["adset"], self.made["campaign"], budget) and len(self.made["ads"]) == len(want)
+                    and {meta.read(x)["status"] for x in (self.made["adset"], self.made["campaign"])} == {"PAUSED"})
+        guard.execute(Action("create_paused_campaign", f"meta:launch:{self.id}", {"name": name, "daily_usd": a["daily_usd"], "ads": len(want), "done": sum(map(bool, (c, s, *have)))}, 0,
+                             "campaign, ad set and ads, all paused", "delete the campaign"), do, held, dry_run=False)
+        return f"campaign {self.made['campaign']}, ad set {self.made['adset']}, {len(want)} ads: all paused, nothing is spent. Look at each preview in Ads Manager, then `start`"
+
+    def start(self, shop, meta, guard: Guard, live: dict, economics: dict, spent: float = 0.0, orders: int = 0, to_usd: float = 1.0, dry_run: bool = False) -> str:
+        """The switch. Everything the owner cannot see on the phone is checked here first. economics: the products of state/products.toml."""
+        s, c, pid, usd = self._need("adset", "ads"), self._need("campaign", "ads"), self._need("product", "draft"), float(self.a["daily_usd"])
+        now, page = shop.product(self.gid), None
+        if now:
+            page = shop.page(self.gid, self._shop_window(shop))
+        if not page or page["status"] not in ON_SALE or not page["publishedOnPublication"]:
+            raise Refused("the product is not on sale: `publish` first, an ad to a missing page is money thrown away")
+        if page["handle"] != self.handle:
+            raise Refused(f"the ads lead to /products/{self.handle}, the store has the product at /products/{page['handle']}: correct the address in the admin (search engine listing)")
+        if odd := self._same_product(now):
+            raise Refused("; ".join(odd) + ": one of them is wrong")
+        tracked = [v for v in now["variants"]["nodes"] if v["inventoryItem"]["tracked"]]
+        if len(tracked) == len(now["variants"]["nodes"]) and sum(max(v["inventoryQuantity"] or 0, 0) for v in tracked) < 1:
+            raise Refused("no stock: nobody could buy")
+        mine = economics.get(pid)
+        if not mine:
+            raise Refused(f"state/products.toml has no [product.{pid}]: the daily loop would spend on it and judge nothing. `draft` again writes it")
+        be = float(mine["breakeven_cpa"])
+        if abs(be - float(self.d["money"]["breakeven_cpa"])) > 0.01:
+            raise Refused(f"break-even is {self.d['money']['breakeven_cpa']} in the launch file and {be} in state/products.toml: the loop uses the second, make them equal")
+        if len(self.made.get("ads") or []) != len(self.a["creative"]) or self.made.get("texts") != self.texts():
+            raise Refused("the ads are not complete, or the file changed after they were made: `ads` again says what differs")
+        budget = self.minor(meta, meta.account_info(), to_usd)
+
+        def as_signed() -> float:
+            """The budget on Meta now. Refuses when anything else than the signed ad set would start with it."""
+            if odd := self._differs(meta, s, c, budget):
+                raise Refused(f"Meta holds something else than the file: {'; '.join(odd)}")
+            if other := [x["id"] for x in meta.adsets() if str(x.get("campaign_id")) == str(c) and str(x["id"]) != str(s) and x.get("status") not in ("PAUSED", "DELETED", "ARCHIVED")]:
+                raise Refused(f"ad set {', '.join(other)} in the same campaign is on and would start too: pause or delete it")
+            return budget / meta.money(1, meta.account_info()["currency"]) * to_usd
+        on = lambda x: x["status"] == "ACTIVE" and x.get("effective_status") not in ("PAUSED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "DELETED", "ARCHIVED")       # noqa: E731
+        if on(meta.read(s)):
+            return "it runs already"
+        as_signed()
+        caps, factor = guard.policy["caps_usd"], guard.policy["platform"]["overspend_factor"]
+        if (live["ads_daily_budget_total"] + usd) * factor > caps["ads_per_day"]:
+            raise Refused(f"ads for {live['ads_daily_budget_total']:.2f} USD a day run already. With {usd:.2f} more and Meta's overspend of {factor - 1:.0%} a day could cost {(live['ads_daily_budget_total'] + usd) * factor:.2f}, "
+                          f"the cap is {caps['ads_per_day']}: {live['ads_daily_budget_total'] + usd - caps['ads_per_day'] / factor:.2f} USD a day have to go first")
+        if dry_run:
+            return f"would ask the owner to sign: on at {usd:.2f} USD a day in {', '.join(self.a['countries'])}" + (f", after {spent:.2f} USD spent and {orders} orders so far" if spent else "")
+        until = TESTS[2] * be
+        why = (for_owner(self.lang, f"أول اختبار لـ {self.id}: متخطط له حوالي {TESTS[1] * be:.0f} دولار، ولو الطلبات قليلة بيقف قبل {until:.0f}. لو كسب بيكمّل", f"first test of {self.id}: about {TESTS[1] * be:.0f} USD planned, dropped by {until:.0f} when orders stay away, runs on when it pays") if not spent else
+               for_owner(self.lang, f"تشغيل تاني لـ {self.id}: اتصرف عليه {spent:.2f} دولار وجاب {orders} طلب", f"{self.id} again: {spent:.2f} USD spent so far, {orders} orders"))
+
+        def do(_):
+            for i in self.made["ads"]:
+                meta.set_status(i, "ACTIVE")
+            meta.set_status(c, "ACTIVE")
+            meta.set_status(s, "ACTIVE")        # last: until here nothing can spend
+            for wait in (0, 5, 15, 40):         # a parent's switch takes a moment to show
+                meta.sleep(wait)
+                if on(meta.read(s)):
+                    return
+            meta.set_status(s, "PAUSED")
+            raise RuntimeError("Meta did not show the ad set as running, so it was paused again")
+        guard.execute(Action("activate_ad", f"ad:{s}", {"from": 0.0, "to": usd, "product": now["title"], "countries": ", ".join(self.a["countries"])}, usd, why,
+                             for_owner(self.lang, "يتوقف في أي وقت من غير موافقة", "pause: allowed at any time")), do, lambda: on(meta.read(s)), live, dry_run=False, current=as_signed)
+        return f"on at {usd:.2f} USD a day. Meta reviews the ads first. From tomorrow `ops live write` judges it every day: do not touch it before {be:.0f} USD are spent"

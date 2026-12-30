@@ -10,7 +10,7 @@ Nachrichten des Agenten an den Inhaber vor jeder Ausgabe, Veröffentlichung oder
 ## start_ads
 🟡 Freigabe {{approval_id}}: Anzeige starten
 **Was:** Kampagne {{campaign_name}} auf {{ad_platform}} für {{product_name}} in {{market_name}} einschalten. Sie ist fertig und pausiert. Vorschau: {{preview_url}}
-**Kosten:** {{daily_budget}} am Tag, {{test_days}} Tage, höchstens {{max_spend}}. Danach endet sie von selbst.
+**Kosten:** {{daily_budget}} am Tag, etwa {{planned_spend}} für diesen Test. Bleiben Bestellungen aus, schalte ich sie spätestens bei {{max_spend}} ab. Lohnt sie sich, läuft sie weiter, bis Sie oder ich sie stoppen.
 **Warum:** {{reason}}
 **Risiko:** Alles kann ohne eine einzige Bestellung weg sein. Ich stoppe früher, wenn {{stop_rule}}.
 **Rückgängig:** jederzeit "Stopp {{approval_id}}". Ausgegebenes Geld kommt nicht zurück.

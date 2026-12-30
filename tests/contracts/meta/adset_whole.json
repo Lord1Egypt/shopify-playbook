@@ -1,0 +1,43 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign",
+ "read": "2026-12-30",
+ "origin": "built from the documented parameters",
+ "notes": "Budgets come back as strings in the smallest unit; an unused one as 0 or left out. location_types may be added by Meta to what was sent.",
+ "request": {
+  "method": "GET",
+  "path": "https://graph.facebook.com/v27.0/120000001",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "query": {
+   "fields": "id,status,daily_budget,lifetime_budget,campaign_id,targeting,promoted_object"
+  }
+ },
+ "response": {
+  "id": "120000001",
+  "status": "PAUSED",
+  "daily_budget": "600",
+  "lifetime_budget": "0",
+  "campaign_id": "120000000",
+  "targeting": {
+   "age_min": 18,
+   "age_max": 65,
+   "geo_locations": {
+    "countries": [
+     "DE"
+    ],
+    "location_types": [
+     "home",
+     "recent"
+    ]
+   },
+   "targeting_automation": {
+    "advantage_audience": 1
+   }
+  },
+  "promoted_object": {
+   "pixel_id": "200",
+   "custom_event_type": "PURCHASE"
+  }
+ }
+}

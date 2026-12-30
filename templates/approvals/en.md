@@ -11,9 +11,9 @@ Rules:
 ## start_ads
 🟡 Approval request {{approval_id}}: start an ad
 **What:** switch on campaign {{campaign_name}} on {{ad_platform}} for {{product_name}} in {{market_name}}. It is built and paused. Preview: {{preview_url}}
-**Cost:** {{daily_budget}} a day for {{test_days}} days, {{max_spend}} at most. Then it stops by itself.
+**Cost:** {{daily_budget}} a day, about {{planned_spend}} for this test. Without enough orders I switch it off by {{max_spend}}. If it pays, it runs on until you or I stop it.
 **Why:** {{reason}}
-**Risk:** all of it can go without a single order. I stop early if {{stop_rule}}.
+**Risk:** all of it can go without a single order. I stop earlier if {{stop_rule}}.
 **Undo:** say "stop {{approval_id}}" at any time. Money already spent doesn't come back.
 **Valid until:** {{expires_at}}, then the request is cancelled.
 Reply: "approve {{approval_id}}" or "reject {{approval_id}}"

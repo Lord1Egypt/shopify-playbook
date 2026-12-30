@@ -10,20 +10,20 @@ setup,stores,capital,p_loss,p_lose_half,profit_p5,profit_p50,profit_p95,profit_m
 "5 Shopify stores, US dropship",5,100000,0.9055,0,-1.162e+04,-5903,1.715e+05,5.553e+04,-6172,-5586
 "5 Shopify stores, US dropship",5,1000000,0.9062,0,-1.159e+04,-5925,4.976e+05,1.636e+05,-6287,-5628
 "5 Shopify stores, 5 countries",5,1000,1,0.6783,-857.3,-571.3,-381.8,-590.1,-583.6,-562.4
-"5 Shopify stores, 5 countries",5,5000,0.9512,0.01233,-2354,-2032,-814.3,1336,-2050,-2002
-"5 Shopify stores, 5 countries",5,25000,0.8713,0,-9133,-5668,7.74e+04,1.462e+04,-6003,-5234
-"5 Shopify stores, 5 countries",5,100000,0.8583,0,-1.135e+04,-5624,1.137e+05,2.123e+04,-5849,-5242
-"5 Shopify stores, 5 countries",5,1000000,0.8608,0,-1.134e+04,-5653,2.938e+05,6.288e+04,-5916,-5304
-"1 store, EG cash on delivery",1,1000,0.8447,0,-424.4,-364.7,8584,1243,-366.2,-362.4
-"1 store, EG cash on delivery",1,5000,0.8038,0,-888.2,-420.9,3.138e+04,4798,-432.8,-405.7
-"1 store, EG cash on delivery",1,25000,0.8048,0,-890.1,-421.6,5.066e+04,7881,-435.8,-401
-"1 store, EG cash on delivery",1,100000,0.8043,0,-885.7,-420.1,9.826e+04,1.549e+04,-430.7,-408.4
-"1 store, EG cash on delivery",1,1000000,0.7983,0,-886,-426.8,2.548e+05,4.03e+04,-446,-408.1
-"5 stores, EG cash on delivery",5,1000,0.989,0.2895,-638,-446.9,-356,-353,-462.4,-436.4
-"5 stores, EG cash on delivery",5,5000,0.7488,0,-2090,-1794,4.202e+04,6387,-1811,-1777
-"5 stores, EG cash on delivery",5,25000,0.6953,0,-4320,-1906,1.529e+05,2.419e+04,-1964,-1777
-"5 stores, EG cash on delivery",5,100000,0.6895,0,-4329,-1897,2.483e+05,3.871e+04,-1965,-1751
-"5 stores, EG cash on delivery",5,1000000,0.6865,0,-4345,-1928,6.147e+05,1.028e+05,-1975,-1764
+"5 Shopify stores, 5 countries",5,5000,0.9508,0.01233,-2354,-2033,-610.5,1386,-2049,-2002
+"5 Shopify stores, 5 countries",5,25000,0.8718,0,-9131,-5676,7.561e+04,1.445e+04,-5942,-5246
+"5 Shopify stores, 5 countries",5,100000,0.8597,0,-1.134e+04,-5638,1.149e+05,2.103e+04,-5848,-5238
+"5 Shopify stores, 5 countries",5,1000000,0.8612,0,-1.135e+04,-5644,3.085e+05,6.33e+04,-5947,-5261
+"1 store, EG cash on delivery",1,1000,0.8457,0,-423.8,-364.1,8633,1264,-366.2,-360.6
+"1 store, EG cash on delivery",1,5000,0.807,0,-887.3,-421.6,3.207e+04,4778,-441.7,-397.9
+"1 store, EG cash on delivery",1,25000,0.8075,0,-885.6,-421.4,5.153e+04,7973,-443.5,-404.4
+"1 store, EG cash on delivery",1,100000,0.8057,0,-884.6,-419.9,1.049e+05,1.577e+04,-437.2,-400.2
+"1 store, EG cash on delivery",1,1000000,0.8013,0,-885.2,-427,2.529e+05,3.993e+04,-452.7,-410.5
+"5 stores, EG cash on delivery",5,1000,0.9883,0.2892,-638,-446.9,-355.5,-346.1,-462.4,-436.4
+"5 stores, EG cash on delivery",5,5000,0.7472,0,-2089,-1793,4.301e+04,6413,-1809,-1782
+"5 stores, EG cash on delivery",5,25000,0.6922,0,-4310,-1876,1.546e+05,2.383e+04,-1946,-1749
+"5 stores, EG cash on delivery",5,100000,0.6922,0,-4318,-1909,2.466e+05,3.905e+04,-1991,-1753
+"5 stores, EG cash on delivery",5,1000000,0.6893,0,-4360,-1937,6.223e+05,1.025e+05,-2005,-1801
 "1 store, NL approved dealer",1,1000,0.964,0.1593,-528.5,-451.8,-332,145.8,-456.1,-443.5
 "1 store, NL approved dealer",1,5000,0.8848,0,-1452,-709.2,2.024e+04,2423,-752,-678.5
 "1 store, NL approved dealer",1,25000,0.8825,0,-1441,-707.8,3.972e+04,4864,-749.7,-681.7
@@ -34,18 +34,18 @@ setup,stores,capital,p_loss,p_lose_half,profit_p5,profit_p50,profit_p95,profit_m
 "4 stores, NL approved dealer",4,25000,0.8035,0,-5721,-2651,7.892e+04,1.013e+04,-2754,-2488
 "4 stores, NL approved dealer",4,100000,0.7943,0,-5655,-2660,1.345e+05,1.945e+04,-2741,-2479
 "4 stores, NL approved dealer",4,1000000,0.8,0,-5718,-2680,3.891e+05,5.787e+04,-2765,-2521
-5 different models and platforms,5,1000,0.9975,0.7282,-670.1,-543.9,-431.5,-535.2,-551.2,-532.7
-5 different models and platforms,5,5000,0.818,0,-1836,-1629,3.127e+04,1.336e+04,-1646,-1609
-5 different models and platforms,5,25000,0.6983,0,-6166,-4732,5.11e+05,1.045e+05,-4851,-4687
-5 different models and platforms,5,100000,0.683,0,-1.635e+04,-1.169e+04,1.068e+06,1.977e+05,-1.198e+04,-1.139e+04
-5 different models and platforms,5,1000000,0.6568,0,-4.138e+04,-2.248e+04,3.094e+06,5.169e+05,-2.279e+04,-2.218e+04
+5 different models and platforms,5,1000,0.9975,0.7298,-670.1,-543.9,-434.4,-530.1,-551.2,-532.7
+5 different models and platforms,5,5000,0.8187,0,-1834,-1628,3.029e+04,1.338e+04,-1642,-1608
+5 different models and platforms,5,25000,0.7005,0,-6168,-4740,5.131e+05,1.045e+05,-4869,-4671
+5 different models and platforms,5,100000,0.6848,0,-1.635e+04,-1.173e+04,1.072e+06,1.978e+05,-1.195e+04,-1.15e+04
+5 different models and platforms,5,1000000,0.6553,0,-4.129e+04,-2.247e+04,3.091e+06,5.173e+05,-2.287e+04,-2.215e+04
 "4 European bets, one company",4,1000,1,0.9383,-832.3,-662.9,-490.1,-660.2,-667.8,-657.8
 "4 European bets, one company",4,5000,0.871,0,-2092,-1773,1.949e+04,2275,-1780,-1765
 "4 European bets, one company",4,25000,0.7917,0,-5867,-4256,6.974e+04,9044,-4359,-4161
 "4 European bets, one company",4,100000,0.7513,0,-1.228e+04,-1.049e+04,1.603e+05,1.903e+04,-1.055e+04,-1.044e+04
 "4 European bets, one company",4,1000000,0.7232,0,-1.993e+04,-1.125e+04,5.838e+05,8.716e+04,-1.159e+04,-1.096e+04
-"3 models that share one skill (US, GB, CA print on demand)",3,1000,0.9992,0.4808,-674.8,-496.1,-362.2,-487.6,-515.9,-475.5
-"3 models that share one skill (US, GB, CA print on demand)",3,5000,0.8873,0,-1967,-1748,3.773e+04,1.036e+04,-1814,-1694
-"3 models that share one skill (US, GB, CA print on demand)",3,25000,0.8703,0,-3016,-1685,1.085e+05,2.697e+04,-1795,-1634
-"3 models that share one skill (US, GB, CA print on demand)",3,100000,0.8698,0,-3007,-1678,2.181e+05,4.647e+04,-1792,-1625
-"3 models that share one skill (US, GB, CA print on demand)",3,1000000,0.8672,0,-3004,-1692,6.215e+05,1.261e+05,-1804,-1629
+"3 models that share one skill (US, GB, CA print on demand)",3,1000,0.9993,0.4808,-674.8,-496.1,-362.2,-488.7,-515.9,-475.5
+"3 models that share one skill (US, GB, CA print on demand)",3,5000,0.888,0,-1966,-1747,3.694e+04,1.032e+04,-1812,-1688
+"3 models that share one skill (US, GB, CA print on demand)",3,25000,0.871,0,-3012,-1688,1.076e+05,2.69e+04,-1797,-1638
+"3 models that share one skill (US, GB, CA print on demand)",3,100000,0.8703,0,-3009,-1681,2.175e+05,4.613e+04,-1793,-1625
+"3 models that share one skill (US, GB, CA print on demand)",3,1000000,0.8677,0,-3007,-1692,6.214e+05,1.263e+05,-1809,-1628

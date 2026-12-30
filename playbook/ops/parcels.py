@@ -2,42 +2,89 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import re
+import urllib.parse
 from pathlib import Path
 
 from .guard import Action, Guard, Refused, order_key
 
 NUMBER = re.compile(r"[A-Za-z0-9][A-Za-z0-9 -]{5,38}[A-Za-z0-9]")
+DATE = re.compile(r"(19|20)\d\d-?[01]\d-?[0-3]\d|[0-3]\d-?[01]\d-?(19|20)\d\d")
+COLUMNS = ("order", "company", "number", "url")
 
 
-def wrong(rows: list[dict]) -> dict[int, str]:
-    """Row number (from 2, as a spreadsheet shows it) -> what is wrong with it."""
-    out, orders, numbers = {}, {}, {}
+def bare(number: str) -> str:
+    return re.sub(r"[ -]", "", number or "").upper()
+
+
+def read(path: Path) -> list[dict]:
+    """Comma, semicolon or tab, whatever the spreadsheet wrote."""
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    except UnicodeDecodeError:
+        raise SystemExit(f"{path.name} is not UTF-8: save it again as \"CSV UTF-8\"") from None
+    head = text.split("\n", 1)[0]
+    rows = csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=head.count))
+    rows.fieldnames = [(x or "").strip().lower() for x in rows.fieldnames or []]
+    if miss := {"order", "company", "number"} - set(rows.fieldnames):
+        raise SystemExit(f"{path.name}: the first line must hold the columns {','.join(COLUMNS)}. Missing: {', '.join(sorted(miss))}")
+    return list(rows)
+
+
+def clean(r: dict) -> dict:
+    return {k: (r.get(k) or "").strip() if isinstance(r.get(k), str) else "" for k in COLUMNS}
+
+
+def wrong(rows: list[dict], sent: dict[str, str] | None = None) -> dict[int, str]:
+    """Row number (from 2, as a spreadsheet shows it) -> what is wrong with it. When two rows contradict each other nobody knows which is right: both stay out.
+    sent: parcel number -> order of earlier runs."""
+    out, rows = {}, [clean(r) for r in rows]
+    orders, numbers = {}, {}
+    for r in rows:
+        orders.setdefault(order_key(r["order"]), set()).add(bare(r["number"]))
+        numbers.setdefault(bare(r["number"]), set()).add(order_key(r["order"]))
     for n, r in enumerate(rows, 2):
-        r = {k: (v or "").strip() for k, v in r.items() if isinstance(k, str) and not isinstance(v, list)}
-        key, num = order_key(r.get("order", "")), re.sub(r"[ -]", "", r.get("number", "")).upper()
+        key, num = order_key(r["order"]), bare(r["number"])
+        url = urllib.parse.urlsplit(r["url"]) if r["url"] else None
         if not key.isdigit() or len(key) < 9:
             out[n] = "order must be the long digits of the Shopify order id, not the #1001 name"
-        elif not r.get("company"):
+        elif not r["company"]:
             out[n] = "no company"
-        elif not NUMBER.fullmatch(r.get("number", "")) or not any(c.isdigit() for c in num) or re.search(r"E\+\d+$", num):
-            out[n] = f"'{r.get('number', '')}' does not look like a parcel number (a spreadsheet may have rounded it: format the column as text)"
-        elif r.get("url") and not r["url"].startswith("https://"):
-            out[n] = "url must start with https://"
-        elif num in numbers and numbers[num] != key:
-            out[n] = f"the same number stands for order {numbers[num]}: two customers would follow one parcel"
-        elif key in orders and orders[key] != num:
-            out[n] = "a second number for this order: split parcels are entered by hand"
-        orders.setdefault(key, num)
-        numbers.setdefault(num, key)
+        elif re.search(r"E\+?\d+$", num) and "." in r["number"] or re.search(r"E\+\d+$", num):
+            out[n] = f"'{r['number']}': the spreadsheet rounded it. Format the column as text and copy the numbers again"
+        elif not NUMBER.fullmatch(r["number"]) or len(num) < 8 or not any(c.isdigit() for c in num):
+            out[n] = f"'{r['number']}' does not look like a parcel number: 8 to 40 letters and digits"
+        elif DATE.fullmatch(r["number"]):
+            out[n] = f"'{r['number']}' is a date"
+        elif num == key:
+            out[n] = "the parcel number is the order id"
+        elif url and (url.scheme != "https" or "." not in (url.hostname or "") or re.search(r"\s", r["url"])):
+            out[n] = "url must be a whole https:// address without spaces"
+        elif len(numbers[num]) > 1:
+            out[n] = f"the same number stands for {len(numbers[num])} orders: two customers would follow one parcel. One parcel for both is entered by hand"
+        elif (sent or {}).get(num, key) != key:
+            out[n] = f"this number already went to the customer of order {sent[num]}"
+        elif len(orders[key]) > 1:
+            out[n] = "two different numbers for this order: split parcels are entered by hand"
     return out
 
 
 def upload(shop, guard: Guard, rows: list[dict], processed: Path, dry_run: bool = False) -> tuple[list[str], list[str]]:
-    """(orders done, what was left out and why). Orders that have their number already are passed over in silence."""
-    bad, done, left, seen = wrong(rows), [], [], set()
+    """(orders done, what was left out and why). Orders that have this very number already are passed over in silence."""
+    book = processed.with_name("tracking_sent.csv")         # number,order of every parcel this tool wrote
+    sent = dict(x.split(",")[:2] for x in book.read_text(encoding="utf-8").split()) if book.exists() else {}
+    bad, done, left, seen = wrong(rows, sent), [], [], set()
     known = set(processed.read_text(encoding="utf-8").split()) if processed.exists() else set()
-    for n, r in enumerate(rows, 2):
+
+    def noted(key: str, gid: str) -> None:
+        if not dry_run and not known & {key, gid}:
+            with open(processed, "a", encoding="utf-8") as fh:
+                fh.write(key + "\n")
+            known.add(key)
+    for n, r in enumerate(map(clean, rows), 2):
         if n in bad:
             left.append(f"line {n}: {bad[n]}")
             continue
@@ -45,38 +92,57 @@ def upload(shop, guard: Guard, rows: list[dict], processed: Path, dry_run: bool 
         if key in seen:
             continue
         seen.add(key)
-        gid = f"gid://shopify/Order/{key}"
-        o = shop.to_ship(gid)
-        if not o:
-            left.append(f"line {n}: the store has no order {key}")
-            continue
-        parts = [e["node"] for e in o["fulfillmentOrders"]["edges"]]
-        open_ = [x for x in parts if any(s["action"] == "CREATE_FULFILLMENT" for s in x["supportedActions"]) and any(i["node"]["remainingQuantity"] for i in x["lineItems"]["edges"])]
-        if not open_:
-            if o["cancelledAt"] or any(x["status"] not in ("CLOSED", "CANCELLED") for x in parts):
-                left.append(f"line {n}: {o['name']} cannot be shipped (cancelled, on hold or waiting): look at it in the admin")
-            continue
-        if o["cancelledAt"] or o["displayFinancialStatus"] in ("REFUNDED", "VOIDED"):
-            left.append(f"line {n}: {o['name']} was cancelled or refunded: stop the parcel")
-            continue
-        if len(open_) > 1:
-            left.append(f"line {n}: {o['name']} ships from {len(open_)} places: enter it by hand")
-            continue
-        company, number, url = r["company"].strip(), r["number"].strip(), (r.get("url") or "").strip() or None
-
-        def left_over(gid=gid) -> bool:
-            again = shop.to_ship(gid)
-            return not any(i["node"]["remainingQuantity"] for e in again["fulfillmentOrders"]["edges"] for i in e["node"]["lineItems"]["edges"])
         try:
-            guard.execute(Action("upload_tracking", f"order:{key}", {"order": key, "company": company, "number": number}, 0, "the parcel is on its way", "correct the number in the admin; the mail is sent"),
-                          lambda _, f=open_[0]["id"]: shop.fulfil(f, company, number, url, True), left_over, dry_run=dry_run)
-        except Refused as exc:
-            left.append(f"line {n}: {exc}")
-            if "read back" in str(exc):     # one mail went out and the store does not show it: no more until somebody looked
-                break
+            why, stop = _one(shop, guard, key, r, dry_run)
+        except Exception as exc:        # a gateway error on one order is no reason to keep the others waiting
+            left.append(f"line {n}: {exc!r:.200}. Look at the order in the admin before a second try")
             continue
-        done.append(key)
-        if not dry_run and not known & {key, gid}:
-            with open(processed, "a", encoding="utf-8") as fh:
-                fh.write(key + "\n")
+        if why is None:
+            done.append(key)
+            if not dry_run:
+                with open(book, "a", encoding="utf-8") as fh:
+                    fh.write(f"{bare(r['number'])},{key}\n")
+        elif why:
+            left.append(f"line {n}: {why}")
+        if why in (None, ""):
+            noted(key, f"gid://shopify/Order/{key}")
+        if stop:
+            break
     return done, left
+
+
+def _one(shop, guard: Guard, key: str, r: dict, dry_run: bool) -> tuple[str | None, bool]:
+    """(None = written, "" = was there already, else why not; whether to stop the whole run)."""
+    gid = f"gid://shopify/Order/{key}"
+    o = shop.to_ship(gid)
+    if not o:
+        return f"the store has no order {key}", False
+    nodes = lambda x: [e["node"] for e in x["fulfillmentOrders"]["edges"]]      # noqa: E731
+    has = lambda x: {bare(t["number"]) for f in x.get("fulfillments") or [] for t in f["trackingInfo"] if t.get("number")}       # noqa: E731
+    left = [x for x in nodes(o) if x["status"] not in ("CLOSED", "CANCELLED")]
+    company, number, url = r["company"], r["number"], r["url"] or None
+    if bare(number) in has(o):
+        return "", False
+    if o["cancelledAt"] or o["displayFinancialStatus"] in ("REFUNDED", "VOIDED"):
+        return f"{o['name']} was cancelled or refunded: stop the parcel", False
+    if not left:
+        return f"{o['name']} is shipped already with {', '.join(sorted(has(o))) or 'no number'}, the file says {number}: correct it in the admin, the customer gets a new mail", False
+    if len(left) > 1:
+        return f"{o['name']} is in {len(left)} parts: enter it by hand", False
+    part = left[0]
+    if not any(s["action"] == "CREATE_FULFILLMENT" for s in part["supportedActions"]) or not any(i["node"]["remainingQuantity"] for i in part["lineItems"]["edges"]):
+        return f"{o['name']} is {part['status'].lower().replace('_', ' ')} and cannot be shipped now: look at it in the admin", False
+    a = Action("upload_tracking", f"order:{key}", {"order": key, "company": company, "number": number}, 0, "the parcel is on its way", "correct the number in the admin; the mail is sent")
+
+    def shipped() -> bool:
+        again = shop.to_ship(gid)
+        mine = next((x for x in nodes(again) if x["id"] == part["id"]), None)
+        return bare(number) in has(again) and (mine is None or not any(i["node"]["remainingQuantity"] for i in mine["lineItems"]["edges"]))
+    try:
+        if dry_run:
+            guard.check(a)
+        else:
+            guard.execute(a, lambda _: shop.fulfil(part["id"], company, number, url, True), shipped, dry_run=False)
+    except Refused as exc:
+        return str(exc), "read back" in str(exc)        # one mail went out and the store does not show it: no more until somebody looked
+    return None, False

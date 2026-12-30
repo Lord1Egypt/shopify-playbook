@@ -278,6 +278,24 @@ class Guard:
             path.write_text(json.dumps({**asdict(a), "asked": self.clock().isoformat(), "serial": serial}, ensure_ascii=False, indent=1), encoding="utf-8")
         return a.id
 
+    def waiting(self) -> tuple[list[dict], list[str]]:
+        """(requests the owner can still answer, ids of those that are void by age or by a stop)."""
+        box, fresh, old = self.state / "requests", [], []
+        es = self.entries() if box.exists() else []
+        for f in sorted(box.glob("*.json")) if box.exists() else []:
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                said = max((i for i, e in enumerate(es) if e["event"] == "request" and e.get("serial") == d["serial"]), default=-1)
+                ok = said >= 0 and not any(e["event"] in ("stop", "restart") for e in es[said:]) and self.clock() - dt.datetime.fromisoformat(d["asked"]) < dt.timedelta(hours=self.policy["platform"]["approval_hours"])
+            except (OSError, ValueError, KeyError, TypeError):
+                ok, d = False, {}
+            if ok:
+                signed = any(e["event"] == "approve" and e["id"] == f.stem for e in es[said:])
+                fresh.append({"id": f.stem, **{k: v for k, v in d.items() if k != "serial"}, "signed": signed})
+            else:
+                old.append(f.stem)
+        return fresh, old
+
     def serial(self, action_id: str) -> str:
         return json.loads((self._box("requests") / f"{action_id}.json").read_text(encoding="utf-8")).get("serial", "")
 

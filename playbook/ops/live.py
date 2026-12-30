@@ -323,7 +323,8 @@ class LiveWorld:
                 problems.append(f"product {pid} has no approved_price in state/products.toml: a wrong price in the store would go unnoticed")
             products.append(Product(pid, min((float(x["price"]) for x in v), default=0.0), e["landed_cost"], e["breakeven_cpa"], e["median_cpa"],
                                     sum(max(x["inventoryQuantity"] or 0, 0) for x in tracked) if tracked else float("inf"), count(pid, 7) / min((today - began).days + 1, 7),
-                                    p["status"] in ON_SALE, len(recent), sum(back[i] for i in recent), float(e.get("planned_refunds", 0.05))))
+                                    p["status"] in ON_SALE, len(recent), sum(back[i] for i in recent), float(e.get("planned_refunds", 0.05)),
+                                    draft=p["status"] == "DRAFT" and pid not in by_product and not any(a.product == pid and (a.active or a.spend_total) for a in ads)))
 
         day_of = lambda d: sum(r[2] for r in others if r[0] == d)        # noqa: E731
         in_month = [i for i in alive if when[i] >= month]

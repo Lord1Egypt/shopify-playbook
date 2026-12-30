@@ -269,14 +269,17 @@ class Practice:
             pid, prices = self._new_id("81000"), [float(i["price"]) for i in x["variants"]]
             stock = [sum(n["quantity"] for n in i.get("inventoryQuantities", [])) for i in x["variants"]]
             w["products"][pid] = {"title": x["title"], "price": prices[0], "list": prices[0], "stock": sum(stock) if x["variants"][0]["inventoryItem"]["tracked"] else 100000, "status": x["status"],
-                                  "tags": x["tags"], "more": prices[1:], "tracked": x["variants"][0]["inventoryItem"]["tracked"]}
+                                  "tags": x["tags"], "handle": x.get("handle") or re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"), "more": prices[1:], "tracked": x["variants"][0]["inventoryItem"]["tracked"]}
             w["cpa"][pid] = MEDIAN * prices[0] / PRICE * math.exp(random.Random(w["seed"] * 7 + int(pid)).gauss(0, SIGMA))
             self.save()
             return 200, {"data": {"productSet": {"product": {"id": f"gid://shopify/Product/{pid}", "status": x["status"], "variants": {"nodes": [
                 {"id": f"gid://shopify/ProductVariant/{pid}{n}", "price": f"{y:.2f}"} for n, y in enumerate(prices, 1)]}}, "userErrors": []}}}
         if "products(first" in q:
             tag = re.search(r"tag:'([^']+)'", v["q"])[1]
-            return 200, {"data": {"products": {"nodes": [{"id": f"gid://shopify/Product/{i}", "title": p["title"], "status": p["status"]} for i, p in w["products"].items() if tag in p.get("tags", [])]}}}
+            return 200, {"data": {"products": {"nodes": [{"id": f"gid://shopify/Product/{i}", "title": p["title"], "status": p["status"], "tags": p["tags"]} for i, p in w["products"].items() if any(t.startswith(tag) for t in p.get("tags", []))]}}}
+        if "publishedOnPublication(publicationId" in q and "product(id" in q:
+            p = w["products"].get(v["id"].rsplit("/", 1)[1])
+            return 200, {"data": {"product": p and {"id": v["id"], "status": p["status"], "handle": p.get("handle", "practice"), "publishedOnPublication": p.get("published", "tags" not in p)}}}
         if "locations(first" in q:
             return 200, {"data": {"locations": {"nodes": [{"id": "gid://shopify/Location/1", "name": "Practice shelf", "isActive": True}]}}}
         if "publications(first" in q:
@@ -296,7 +299,7 @@ class Practice:
             return 200, {"data": {"fulfillmentCreate": {"fulfillment": {"id": f"gid://shopify/Fulfillment/7{o['id']}", "status": "SUCCESS", "trackingInfo": [{"url": None, **f["trackingInfo"]}]}, "userErrors": []}}}
         if "order(id" in q:
             o = next((o for o in w["orders"] if o["id"] == v["id"].rsplit("/", 1)[1]), None)
-            return 200, {"data": {"order": o and {"id": v["id"], "name": f"#{o['id'][-4:]}", "cancelledAt": None, "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "fulfillmentOrders": {"edges": [{"node": {
+            return 200, {"data": {"order": o and {"id": v["id"], "name": f"#{o['id'][-4:]}", "cancelledAt": None, "displayFinancialStatus": "REFUNDED" if o["refunded"] else "PAID", "fulfillments": [{"trackingInfo": [{"number": o["tracking"]["number"]}]}] if o.get("tracking") else [], "fulfillmentOrders": {"edges": [{"node": {
                 "id": f"gid://shopify/FulfillmentOrder/9{o['id']}", "status": "CLOSED" if o.get("tracking") else "OPEN", "supportedActions": [] if o.get("tracking") else [{"action": "CREATE_FULFILLMENT"}],
                 "lineItems": {"edges": [{"node": {"id": f"gid://shopify/FulfillmentOrderLineItem/8{o['id']}", "remainingQuantity": 0 if o.get("tracking") else 1}}]}}}]}}}}
         if "productUpdate(" in q:
@@ -353,7 +356,7 @@ class Practice:
                 camps[new] = {"name": q["name"], "active": False}
             elif edge == "adsets":
                 new, tag = self._new_id("12200"), re.search(r"\[pb:(\d+)\]", q["name"])
-                self.w["ads"][new] = {"id": new, "on": "meta", "product": tag[1] if tag else "", "budget": int(q["daily_budget"]) / 100, "active": False, "name": q["name"], "campaign": q["campaign_id"]}
+                self.w["ads"][new] = {"id": new, "on": "meta", "product": tag[1] if tag else "", "budget": int(q["daily_budget"]) / 100, "active": False, "name": q["name"], "campaign": q["campaign_id"], "targeting": json.loads(q.get("targeting", "{}")), "promoted_object": json.loads(q.get("promoted_object", "{}"))}
             elif edge == "adimages":
                 return 200, {"images": {"bytes": {"hash": hashlib.md5(q["bytes"].encode()).hexdigest(), "url": "https://example.invalid/i"}}}
             elif edge == "adcreatives":
@@ -364,13 +367,13 @@ class Practice:
             self.save()
             return 200, {"id": new}
         if node.endswith("/campaigns") or node.endswith("/ads"):
-            return 200, {"data": [{"id": i, "name": x["name"], "status": word(x["active"]), "effective_status": word(x["active"])} for i, x in (camps if node.endswith("/campaigns") else creatives).items()]}
+            return 200, {"data": [{"id": i, "name": x["name"], "status": word(x["active"]), "effective_status": word(x["active"]), **({"adset_id": x["adset"], "campaign_id": ads[x["adset"]].get("campaign")} if "adset" in x else {})} for i, x in (camps if node.endswith("/campaigns") else creatives).items()]}
         if part := camps.get(node) or creatives.get(node):
             if method == "POST":
                 part["active"] = q["status"] == "ACTIVE"
                 self.save()
                 return 200, {"success": True}
-            return 200, {"id": node, "name": part["name"], "status": word(part["active"]), "effective_status": word(part["active"])}
+            return 200, {"id": node, "name": part["name"], "status": word(part["active"]), "effective_status": word(part["active"]), **({"daily_budget": str(round(part["budget"] * 100))} if part.get("budget") else {})}
         if node.endswith("/adsets"):
             return 200, {"data": [show(i) for i in ads]}
         if node.endswith("/insights"):
@@ -398,7 +401,7 @@ class Practice:
                 ads[i]["budget"] = int(q["daily_budget"]) / 100
             self.save()
             return 200, {"success": True}
-        return 200, show(i)
+        return 200, {**show(i), **{k: ads[i][k] for k in ("targeting", "promoted_object") if k in ads[i]}}
 
     def _tiktok(self, method, u, headers, body):
         if "tiktok" in self.w["broken"]:

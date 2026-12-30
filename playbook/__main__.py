@@ -185,7 +185,7 @@ def c_adtest(a):
     if a.ad_tax:
         out["spend_with_tax"] = round(spend, 2)
     if a.orders < 10 and out["decision"] == "scale":
-        out["note"] = "a winner so far: keep the budget. Raising waits for 10 orders and the last 7 days (`rb.scale`)"
+        out["note"] = "a winner so far. Raise by 30% only when the last 7 days cost 70% of break-even or less (`rb.scale`); the loop asks for it by itself"
     show(out)
 
 
@@ -292,6 +292,15 @@ def c_coverage(a):
 _PRACTICE = None        # the made-up store, when PRACTICE=1
 
 
+def _has_products() -> bool:
+    """`init` leaves an empty products.toml: only one with a product in it says that a real store is run from here."""
+    f = STATE / "products.toml"
+    try:
+        return f.exists() and bool(tomllib.loads(f.read_text(encoding="utf-8")).get("product"))
+    except ValueError:
+        return True
+
+
 def _practice(what: str):
     """PRACTICE=1: the same commands on a made-up store. Its folder, clock and environment replace the real ones, so nothing real can be read or changed."""
     global STATE, _PRACTICE
@@ -302,7 +311,7 @@ def _practice(what: str):
     p = Practice(STATE / "practice")
     if p.w is None:
         raise SystemExit("PRACTICE=1 but there is no practice store yet: `python3 -m playbook ops practice new`")
-    if what in ("stop", "pause-all") and ((STATE / "products.toml").exists() or os.environ.get("SHOPIFY_SHOP", SHOP) != SHOP):
+    if what in ("stop", "pause-all") and (_has_products() or os.environ.get("SHOPIFY_SHOP", SHOP) != SHOP):
         raise SystemExit("PRACTICE=1 is set, so this would stop the made-up store only, and a real one is set up here. `unset PRACTICE`, then run it again: NOTHING IS STOPPED YET")
     for k in [k for k in os.environ if k.startswith(("SHOPIFY_", "META_", "TIKTOK_", "GOOGLE_", "OWNER_", "OTHER_", "ACCOUNT_", "STORE_", "AD_TAX", "PLATFORM_"))]:
         del os.environ[k]
@@ -398,7 +407,7 @@ def _open(p: dict):
     store = dict(conf.get("store", {}))
     if store.get("count_test_orders") and not shop.info()["plan"]["partnerDevelopment"]:
         raise SystemExit("[store] count_test_orders is for a development store only: in a real store test orders are not sales")
-    world = LiveWorld(shop, p["meta"], conf["product"], p["processed"], e["STORE_STARTED_AT"], float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None,
+    world = LiveWorld(shop, p["meta"], conf.get("product", {}), p["processed"], e["STORE_STARTED_AT"], float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None,
                       p["costs"], "read_all_orders" in shop.scopes, conf.get("manual"), p["other"], paid_in, store, p["clock"])
     world.fx *= tax         # all money in the loop includes the tax the platform adds
     return world
@@ -416,7 +425,7 @@ def _live(mode: str):
         raise SystemExit("ops live read | dry | write")
     p = _parts(mode)
     e, conf, meta, others, other, clock, tax, guard = p["env"], p["conf"], p["meta"], p["others"], p["other"], p["clock"], p["tax"], _guard()
-    prices = {k: v["approved_price"] for k, v in conf["product"].items() if "approved_price" in v}
+    prices = {k: v["approved_price"] for k, v in conf.get("product", {}).items() if "approved_price" in v}
     try:
         world = _open(p)
     except Exception as exc:        # an expired token ends up here: say it, watch the spend alone, and still stop what can be stopped
@@ -445,17 +454,34 @@ def _live(mode: str):
     return 0
 
 
+def _shop():
+    """The store alone, for steps that touch no ads: a broken ad token must not keep a parcel number from a customer."""
+    import os
+
+    from .ops.shopify import Shopify
+    if miss := [k for k in ("SHOPIFY_SHOP", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET") if not os.environ.get(k)]:
+        raise SystemExit(f"missing environment variables: {', '.join(miss)}. See docs/runbooks.md rb.secrets")
+    e = os.environ
+    shop = Shopify(e["SHOPIFY_SHOP"], e["SHOPIFY_CLIENT_ID"], e["SHOPIFY_CLIENT_SECRET"], **({"transport": _PRACTICE.http, "sleep": lambda s: None} if _PRACTICE else {}))
+    shop.token()
+    return shop
+
+
 def _launch(file: str | None, step: str, dry: bool):
     import os
 
     from .ops import loop
+    from .ops.guard import Refused
     from .ops.launch import STEPS, Launch
     if not file or step not in STEPS:
         raise SystemExit(f"ops launch <file> {' | '.join(STEPS)}. The file is a copy of data/launch.example.toml")
     if not Path(file).is_file():
         raise SystemExit(f"{file} is not there. Copy data/launch.example.toml to state/launch/<id>.toml")
     g = _guard()
-    x = Launch(Path(file), g.clock().date(), os.environ.get("OWNER_LANG", "ar-EG"))
+    try:
+        x = Launch(Path(file), g.clock().date(), os.environ.get("SHOPIFY_SHOP", ""), os.environ.get("OWNER_LANG", "ar-EG"))
+    except tomllib.TOMLDecodeError as exc:
+        raise SystemExit(f"{file} is not valid TOML: {exc}") from None
     bad, say = x.problems(g.policy["caps_usd"], g.policy["platform"]["overspend_factor"])
     if step == "check" or bad:
         print(*(f"STOPS IT: {b}" for b in bad), *(f"note: {s}" for s in say), sep="\n")
@@ -464,32 +490,39 @@ def _launch(file: str | None, step: str, dry: bool):
         if not bad:
             print("nothing in the file stands against a launch. Next: draft, publish, ads, start")
         return 1 if bad else 0
-    p = _parts("write" if step == "start" and not dry else "read")
-    if step in ("ads", "start") and (not x.d.get("ads") or not p["env"].get("META_AD_ACCOUNT_ID")):
-        raise SystemExit("no [ads] in the file, or no META_AD_ACCOUNT_ID: this step works on Meta only. Google Shopping: rb.google")
-    world = _open(p)
-    if step == "draft":
-        out = x.draft(world.shop, g, STATE / "products.toml", dry)
-    elif step == "publish":
-        out = x.publish(world.shop, g, dry)
-    elif step == "ads":
-        out = x.ads(world.meta, g, world.fx, dry)
-    else:
-        out = x.start(world.shop, world.meta, g, loop.numbers(world.read()), world.fx, dry)
+    try:
+        if step == "draft":
+            out = x.draft(_shop(), g, STATE / "products.toml", dry)
+        elif step == "publish":
+            out = x.publish(_shop(), g, dry)
+        else:
+            p = _parts("write" if step == "start" and not dry else "read")
+            if not x.d.get("ads") or not p["env"].get("META_AD_ACCOUNT_ID"):
+                raise SystemExit("no [ads] in the file, or no META_AD_ACCOUNT_ID: this step works on Meta only. Google Shopping: rb.google")
+            world = _open(p)
+            if step == "ads":
+                out = x.ads(world.meta, g, world.fx, dry)
+            else:
+                snap = world.read()
+                mine = next((a for a in snap.ads if a.id == x.made.get("adset")), None)
+                out = x.start(world.shop, world.meta, g, loop.numbers(snap), p["conf"].get("product", {}), mine.spend_total if mine else 0.0, mine.orders_total if mine else 0, world.fx, dry)
+    except Refused as exc:
+        if "needs the owner" not in str(exc):
+            raise
+        ident = str(exc).rsplit(" ", 1)[-1]
+        how = f"code for the owner's approval page: {g.code_for(ident)}\nWith the answer: `ops accept <answer>`" if g.public else f"The owner types `ops approve {ident}` in a terminal"
+        print(f"waits for the owner, nothing was done yet (request {ident}).\n{how}, then the same command again within {g.policy['platform']['approval_hours']} hours")
+        return 1
     print(out)
     return 0
 
 
 def _track(path: Path, dry: bool):
     """Parcel numbers from the supplier or courier into the store: order,company,number,url. The store writes to the customer."""
-    import csv
-
-    from .ops.parcels import upload
+    from .ops import parcels
     if not path.is_file():
         raise SystemExit(f"{path} is not there. One row a parcel: order,company,number,url with order = the digits of the Shopify order id")
-    with open(path, encoding="utf-8-sig", newline="") as fh:
-        rows = list(csv.DictReader(fh))
-    done, left = upload(_open(_parts("read")).shop, _guard(), rows, STATE / "processed.txt", dry)
+    done, left = parcels.upload(_shop(), _guard(), parcels.read(path), STATE / "processed.txt", dry)
     print(f"{len(done)} orders {'would get' if dry else 'got'} their parcel number", *(f"left out: {x}" for x in left), sep="\n")
     return 1 if left else 0
 
@@ -558,6 +591,9 @@ def c_ops(a):
 
 
 def _ops(a):
+    import datetime as dt
+
+    from .ops.guard import Refused
     if a.what == "rehearse":
         from .ops import fake
         r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all, lang=a.lang)
@@ -585,16 +621,22 @@ def _ops(a):
             n = None
         return print("stopped. " + ("Every ad is paused at the next `ops live write`: run it now." if g.pause_all else
                                     f"Ads that run KEEP SPENDING ({n if n is not None else 'unknown number'} at the last run). To pause them: `ops pause-all`, then `ops live write`.")
-                     + " Only reads, pausing ads, lowering budgets and unpublishing still run. The owner deletes state/ops/STOP to restart.")
+                     + " Only reads, pausing ads, lowering budgets, unpublishing and parcel numbers still run. To restart (rb.restart): " + ("`ops restart` prints a code for the owner's phone." if g.public else "the owner deletes state/ops/STOP."))
     if a.what == "pause-all":
         g.stop("PAUSE ALL: " + (a.arg or "owner"))
         return print("the switch says PAUSE ALL. Run `ops live write` now: it pauses every ad on every platform it can reach and names the rest.")
     if a.what == "requests":
-        for f in sorted((g.state / "requests").glob("*.json")):
-            print(f.stem, f.read_text(encoding="utf-8").replace("\n", " "))
+        ask, old = g.waiting()
+        for d in ask:
+            print(d["id"], json.dumps({k: v for k, v in d.items() if k != "id"}, ensure_ascii=False))
             if g.public:
-                print(f"  code for the owner's approval page: {g.code_for(f.stem)}")
-        return None
+                try:
+                    print(f"  code for the owner's approval page: {g.code_for(d['id'])}")
+                except Refused as exc:
+                    print(f"  no code: {exc}")
+        if old:
+            print(f"{len(old)} older ones are void (too old, or there was a stop since): run their step again for a fresh one")
+        return None if ask or old else print("nothing waits for the owner")
     if a.what == "accept":
         return print(g.accept(a.arg or ""))
     if a.what == "restart":
@@ -652,7 +694,8 @@ def _ops(a):
             print("resolved")
         return 0
     if a.what == "log":
-        for e in g.entries()[-a.days:]:
+        since = g.clock() - dt.timedelta(days=a.days)
+        for e in (e for e in g.entries() if dt.datetime.fromisoformat(e["at"]) >= since):
             print(json.dumps({k: v for k, v in e.items() if k not in ("prev", "hash")}, ensure_ascii=False))
         return print(f"log intact, stop switch: {g.stopped or 'off'}")
 

@@ -14,7 +14,7 @@
    "X-Shopify-Access-Token": "<token>"
   },
   "body": {
-   "query": "query($q: String!) { products(first: 5, query: $q) { nodes { id title status } } }",
+   "query": "query($q: String!) { products(first: 20, query: $q) { nodes { id title status tags } } }",
    "variables": {
     "q": "tag:'pb-launch-fixture'"
    }
@@ -27,7 +27,19 @@
      {
       "id": "gid://shopify/Product/78",
       "title": "Fixture mat",
-      "status": "DRAFT"
+      "status": "DRAFT",
+      "tags": [
+       "felt",
+       "pb-launch-fixture"
+      ]
+     },
+     {
+      "id": "gid://shopify/Product/79",
+      "title": "Fixture mat 2",
+      "status": "DRAFT",
+      "tags": [
+       "pb-launch-fixture-2"
+      ]
      }
     ]
    }

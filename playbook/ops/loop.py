@@ -45,6 +45,7 @@ class Product:
     orders_30d: int = 0
     refunds_30d: float = 0  # by value: a full refund counts 1, a tenth of the price back 0.1
     planned_refunds: float = 0.05
+    draft: bool = False     # never on sale and never advertised yet: nothing to report about it
 
 
 @dataclass
@@ -92,6 +93,7 @@ class Report:
     running_usd: float = 0.0
     numbers: dict = field(default_factory=dict)     # what `ops total` adds up over several stores
     names: dict = field(default_factory=dict)
+    waiting: list[dict] = field(default_factory=list)    # requests of other commands that still wait for a signature
     quiet: list[str] = field(default_factory=list)  # products that sell nothing now although nothing is wrong today: off sale or out of stock
 
 
@@ -197,7 +199,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     budgets, today = live["ads_daily_budget_total"], live["ads_spent_today"]
     rep.numbers |= {"spend_today": round(today, 2), "spend_yesterday": round(yesterday, 2), "loss_limit": caps["total_loss_limit"], "disputed_usd": round(s.disputed_usd, 2)}
     cover = {p.id: p.stock / p.sells_per_day if p.sells_per_day > 0 else (float("inf") if p.stock >= 1 else 0.0) for p in s.products}
-    rep.quiet = [f"product:{p.id}" for p in s.products if not p.active or cover[p.id] < trips["stock_cover_days"]]
+    rep.quiet = [f"product:{p.id}" for p in s.products if not p.draft and (not p.active or cover[p.id] < trips["stock_cover_days"])]
 
     def act(a: Action, do, verify, current=None) -> bool:
         """True when it was done, or would have been in a dry run."""
@@ -221,6 +223,11 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
 
     def end() -> Report:
         rep.stopped = guard.stopped
+        for d in (safely(rep, guard.waiting, "read the requests") or ([], []))[0]:      # asked by another command, like a launch: the owner sees it every day until it is void
+            if d["kind"] not in ("raise_budget", "lower_budget") and not d["signed"] and d["id"] not in {a["id"] for a in rep.asks}:
+                rep.waiting.append({k: d[k] for k in ("id", "kind", "target", "cost_usd", "params", "reason", "undo")})
+        if not dry_run:
+            guard._log_safe("run", spend_today=rep.numbers.get("spend_today"), net_result_total=rep.numbers.get("net_result_total"), trips=len(rep.trips), asks=len(rep.asks) + len(rep.waiting), done=len(rep.done) + len(rep.approved))
         on = [ad for ad in s.ads if ad.active or ad.id in unpaused]
         rep.running, rep.running_usd = len(on), sum(ad.daily_budget for ad in on)
         return rep
@@ -292,7 +299,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         s.problems.append(f"{s.disputes_30d} disputes on {s.prepaid_orders_30d} card orders in 30 days{risk}: `rb.dispute` today, no budget increases")
     for p in s.products:
         old = prices.get(p.id)
-        if old and abs(p.price / old - 1) * 100 > trips["price_change_pct"]:
+        if p.active and old and abs(p.price / old - 1) * 100 > trips["price_change_pct"]:
             stop_all.append(f"price of {p.id} is {p.price} but the approved price is {old}")
             wrong_price.append(p)
     if guard.pause_all:      # the owner or `ops total` wants no spending, not only no new spending
@@ -364,10 +371,10 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
             rep.notes.append(f"{ad.id}: order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}. Its budget sits on the campaign: lower it there by hand")
         elif proven and recent_cpa > 0.8 * be:
             cuts.append((ad, round(ad.daily_budget * 0.7, 2), f"order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}"))
-        elif (proven or d["decision"] == "scale") and recent_cpa <= 0.7 * be and ad.budget_known:
+        elif (proven or d["decision"] == "scale") and recent_cpa <= 0.7 * be and ad.budget_known:       # waiting for 10 orders changes nothing measurable: docs/results.md
             raises.append((ad, round(ad.daily_budget * 1.3, 2), f"{ad.orders_recent} orders in 7 days at {recent_cpa:.2f}, break-even {be:.2f}"))
         else:
-            rep.notes.append(f"{ad.id}: keep testing, chance of a winner {d['p_profitable']:.0%}")
+            rep.notes.append(f"{ad.id}: " + ("a winner so far, a raise waits until the last 7 days cost 70% of break-even or less" if d["decision"] == "scale" else f"keep testing, chance of a winner {d['p_profitable']:.0%}"))
     for ad, new, why in cuts:
         cut = safely(rep, lambda: guard.last_cut(f"ad:{ad.id}"), "read the audit log")
         if cut and guard.clock() - cut < dt.timedelta(days=3) - dt.timedelta(hours=2):
@@ -427,6 +434,8 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         out.append(w["asks"].format(n=len(rep.asks)) + "\n" + "\n".join(
             w["ask"].format(i=i, verb=w.get(a["kind"], a["kind"]), target=name(a["target"]), cost=money(a["cost_usd"]), why=tell(a["reason"]), undo=tell(a["undo"]), id=a["id"])
             for i, a in enumerate(rep.asks, 1)))
+    if rep.waiting:
+        out.append(w["waiting"] + "\n" + "\n".join(f"- {w.get(a['kind'], a['kind'])} {name(a['params'].get('product') or a['params'].get('title') or a['target'])}: {tell(a['reason'])}" for a in rep.waiting))
     if rep.approved:
         out.append(w["approved"] + "\n" + "\n".join(nice(x, True) for x in rep.approved))
     if rep.done:
@@ -437,6 +446,6 @@ def owner_text(rep: Report, lang: str = "ar-EG", names: dict[str, str] | None = 
         out.append(w["idle"])
     if rep.quiet:
         out.append(w["quiet"].format(what="، ".join(name(q) for q in rep.quiet) if lang.startswith("ar") else ", ".join(name(q) for q in rep.quiet)))
-    if not (rep.trips or rep.by_hand or rep.stopped or rep.asks or rep.refused or rep.quiet) and (rep.running or "loss_limit" not in x):
+    if not (rep.trips or rep.by_hand or rep.stopped or rep.asks or rep.waiting or rep.refused or rep.quiet) and (rep.running or "loss_limit" not in x):
         out.append(w["fine"])
     return "\n\n".join(out)

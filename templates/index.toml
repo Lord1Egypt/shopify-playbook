@@ -1146,7 +1146,7 @@ placeholders = [
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
-  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step", "planned_spend",
   "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
   "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
   "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
@@ -1170,7 +1170,7 @@ placeholders = [
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
-  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step", "planned_spend",
   "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
   "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
   "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
@@ -1194,7 +1194,7 @@ placeholders = [
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
-  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step", "planned_spend",
   "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
   "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
   "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
@@ -1514,6 +1514,7 @@ campaign_name = "As on the platform"
 ad_platform = "Platform and account name"
 daily_budget = "With currency"
 test_days = "Days"
+planned_spend = "What the test is expected to spend, for example three times the break-even cost"
 max_spend = "Hard cap with currency, tax and fees included"
 stop_rule = "Number that stops it early"
 old_budget = "With currency"
@@ -1577,7 +1578,7 @@ placeholders = [
   "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
   "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
   "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
-  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step", "planned_spend",
   "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
   "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
   "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",

@@ -6,7 +6,7 @@ id = "wool-mat-de"                      # the file's name without .toml, never r
 [product]
 title = "Felt mat, 90 x 40 cm"
 description_html = "<p>Pressed wool felt, 4 mm thick, weighed at 610 g. Ships from Hamburg in 1 to 2 working days. Returns within 14 days.</p>"
-country_of_sale = "DE"
+country_of_sale = "DE"                  # or a list; ads may go to these countries only
 price = 45.00
 cost = 15.20                            # shown to nobody but the admin
 # compare_at = 55.00                    # only a price really charged before, with the proof beside it
@@ -14,7 +14,7 @@ cost = 15.20                            # shown to nobody but the admin
 vendor = "Own brand"
 type = "Desk mats"
 sku = "FELT90"
-stock = 40                              # a number, "untracked", or one per variant: { "Grey" = 20, "Black" = 20 }
+stock = { "Grey" = 20, "Black" = 20 }   # pieces of each variant; one number when there is only one variant; "untracked" when a supplier ships
 options = { Colour = ["Grey", "Black"] }
 # variant_price = { "Black" = 47.00 }
 images = ["https://cdn.shopify.com/s/files/1/0000/0000/files/felt-grey.jpg"]      # https links, for example from the admin under Content > Files
@@ -23,7 +23,7 @@ media_rights = "own photos, 2027-01-09"
 sample_passed = 2027-01-08
 legal_read = 2027-01-09
 
-[money]                                 # `python3 -m playbook unit DE dealer_dropship --set ...` with this product's costs
+[money]                                 # `python3 -m playbook unit DE dealer_dropship --set model.channel=meta model.base_price=48 model.goods=17.8 ...`: this product's costs, and the price of an order on Meta
 price_usd = 48.00
 landed_cost = 17.80
 breakeven_cpa = 14.60
@@ -35,7 +35,7 @@ countries = ["DE"]
 page_id = "100000000000001"
 pixel_id = "200000000000002"
 advertiser = "Example GmbH"             # legal name, shown in the EU's ad library
-store_url = "https://example.com/products/felt-mat"
+store_url = "https://example.com/products/felt-mat"     # your own domain; the draft gets the last part as its address
 # ages = [25, 55]                       # leave out: a broad audience is the default of rb.adtest
 
 [[ads.creative]]

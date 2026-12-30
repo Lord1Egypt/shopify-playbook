@@ -100,7 +100,7 @@ class Choose(unittest.TestCase):
         self.assertLess(under.unit.contribution, 1.25 * under.median_cpa)
 
     def test_measure_first_says_what_to_measure(self):
-        r = choose.choose({**self.i, "residence": "TR", "has_company_in": ["TR"], "markets": ["TR"], "capital_usd": 3000, "monthly_loss_limit_usd": 1000}, simulate=False)
+        r = choose.choose({**self.i, "residence": "TR", "has_company_in": ["TR"], "markets": ["TR"], "capital_usd": 5000, "monthly_loss_limit_usd": 1000}, simulate=False)
         self.assertEqual(r["options"][0]["verdict"], "measure first")
         self.assertIn("measure first", r["answer"])
         self.assertTrue(all(choose.MEASURE[k] in r["answer"] for k in r["options"][0]["unsourced_inputs"]))

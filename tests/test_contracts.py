@@ -88,6 +88,7 @@ class ShopifyContract(unittest.TestCase):
         """What a launch and a parcel number send, variable for variable, and what is read out of the answer."""
         runs = {"client_create_draft": (lambda s, v: s.create_draft({k: x for k, x in v["productSet"].items() if k != "status"}), lambda r: r["status"] == "DRAFT"),
                 "client_find_by_tag": (lambda s, v: s.find_by_tag("pb-launch-fixture"), lambda r: len(r) == 1),
+                "client_page": (lambda s, v: s.page(v["id"], v["publicationId"]), lambda r: r["publishedOnPublication"] and r["handle"] == "fixture-mat"),
                 "client_locations": (lambda s, v: s.location(), lambda r: r == "gid://shopify/Location/1"),
                 "client_publications": (lambda s, v: s.online_store(), lambda r: r == "gid://shopify/Publication/244171671"),
                 "client_publish": (lambda s, v: s.publish(v["id"], v["publicationId"]), lambda r: r["publishedOnPublication"]),
@@ -212,6 +213,10 @@ class MetaContract(unittest.TestCase):
         for i, n in enumerate(("adset_create_paused", "adimage_upload", "adcreative_create", "ad_create_paused")):
             self.assertEqual(form(i), want(n), n)
         self.assertEqual({form(i).get("status", "PAUSED") for i in range(4)}, {"PAUSED"})
+        for n, adset in (("adset_whole", True), ("campaign_whole", False)):
+            c = contract(f"meta/{n}")
+            self.assertEqual(self.meta(c["response"]).whole(c["response"]["id"], adset), c["response"])
+            self.assertEqual({k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(self.net.calls[0]["url"]).query).items()}, c["request"]["query"])
         m = self.meta({"id": "1"})
         m.create_paused_adset("x", "1", 600, ["US"], "2", ages=(25, 55))
         self.assertEqual(json.loads(form(0)["targeting"])["targeting_automation"], {"advantage_audience": 0})

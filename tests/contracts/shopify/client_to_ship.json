@@ -15,7 +15,7 @@
    "X-Shopify-Access-Token": "<token>"
   },
   "body": {
-   "query": "query($id: ID!) { order(id: $id) { id name cancelledAt displayFinancialStatus fulfillmentOrders(first: 10) { edges { node { id status supportedActions { action } lineItems(first: 50) { edges { node { id remainingQuantity } } } } } } } }",
+   "query": "query($id: ID!) { order(id: $id) { id name cancelledAt displayFinancialStatus fulfillments(first: 10) { trackingInfo(first: 10) { number } } fulfillmentOrders(first: 10) { edges { node { id status supportedActions { action } lineItems(first: 50) { edges { node { id remainingQuantity } } } } } } } }",
    "variables": {
     "id": "gid://shopify/Order/4057210552342"
    }
@@ -28,6 +28,15 @@
     "name": "#1007",
     "cancelledAt": null,
     "displayFinancialStatus": "PAID",
+    "fulfillments": [
+     {
+      "trackingInfo": [
+       {
+        "number": "CP1111111111"
+       }
+      ]
+     }
+    ],
     "fulfillmentOrders": {
      "edges": [
       {
