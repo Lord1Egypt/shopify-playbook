@@ -11,7 +11,7 @@ from pathlib import Path
 
 from playbook import ROOT
 from playbook.ops import ed25519
-from playbook.ops.guard import Action, Guard, Refused, b64, unb64
+from playbook.ops.guard import Action, Guard, Refused, b64, plain, unb64
 
 POLICY = tomllib.loads((ROOT / "data/ops/policy.toml").read_text(encoding="utf-8"))
 PAGE = (ROOT / "tools/approve.html").read_text(encoding="utf-8")
@@ -43,6 +43,7 @@ class Curve(unittest.TestCase):
         self.assertFalse(ed25519.verify(one, b"anything", one + bytes(32)))
         for pub in (b"", b"\xff" * 32, bytes(31)):
             self.assertFalse(ed25519.verify(pub, b"", sig))
+        self.assertIsNone(ed25519._point((ed25519.P + 3).to_bytes(32, "little")))         # the same point written a second way
         s = int.from_bytes(sig[32:], "little") + ed25519.L         # the same signature written a second way
         self.assertFalse(ed25519.verify(bytes.fromhex(VECTORS[0][0]), b"", sig[:32] + s.to_bytes(32, "little")))
 
@@ -114,7 +115,7 @@ class Phone(unittest.TestCase):
         code = self.g.code_for(self.a.id)
         token = self.sign(code)
         self.g.accept(token)
-        with self.assertRaisesRegex(Refused, "already used"):
+        with self.assertRaisesRegex(Refused, "already signed and used"):
             self.g.accept(token)
         with self.assertRaisesRegex(Refused, "not valid at this time"):
             self.g.accept(self.sign(code, self.t - dt.timedelta(hours=25)))
@@ -123,15 +124,102 @@ class Phone(unittest.TestCase):
         late = self.sign(code)
         self.t += dt.timedelta(minutes=5)
         self.g.stop("owner")
-        with self.assertRaisesRegex(Refused, "stopped after"):
+        with self.assertRaisesRegex(Refused, "already signed|is stopped"):
             self.g.accept(late)
         restart = self.sign(self.g.code_for_restart())
         self.g.accept(restart)
         self.assertIsNone(self.g.stopped)
         with self.assertRaisesRegex(Refused, "needs the owner"):       # the approval from before the stop stays void
             self.go()
-        with self.assertRaisesRegex(Refused, "stopped after"):
+        with self.assertRaisesRegex(Refused, "already signed|is stopped"):
             self.g.accept(late)
+
+    def test_a_signature_fits_one_store_one_moment_one_use(self):
+        with self.assertRaises(Refused):
+            self.go()
+        # another store with the same owner and the same request
+        with tempfile.TemporaryDirectory() as tmp:
+            other = Guard(Path(tmp), policy=POLICY, clock=lambda: self.t, public_key=self.keys["pub"], store="second.myshopify.com")
+            token = self.sign(self.g.code_for_mandate("raise_budget", 5, 50, 7))
+            with self.assertRaisesRegex(Refused, "signed for the store"):
+                other.accept(token)
+        # the same code signed twice
+        code = self.g.code_for(self.a.id)
+        one, two = self.sign(code), self.sign(code)
+        self.g.accept(one)
+        with self.assertRaisesRegex(Refused, "already signed"):
+            self.g.accept(two)
+        # an older, larger mandate held back and handed in after a smaller one
+        big = self.sign(self.g.code_for_mandate("raise_budget", 9, 90, 7))
+        self.g.accept(self.sign(self.g.code_for_mandate("raise_budget", 1, 10, 7)))
+        with self.assertRaisesRegex(Refused, "newer mandate"):
+            self.g.accept(big)
+
+    def test_a_mandate_written_by_hand_keeps_the_rules(self):
+        """Anyone may write a code. The owner may sign it, the limits of the policy still hold."""
+        base = {"type": "mandate", "kind": "raise_budget", "per_day_usd": 5, "total_usd": 50, "days": 7, "serial": "s", "after": ""}
+        for change, why in (({"days": 60}, "at most"), ({"kind": "change_price"}, "cannot be covered"), ({"total_usd": -1}, "positive")):
+            with self.assertRaisesRegex(Refused, why):
+                self.g.accept(self.sign(self.g._code({**base, **change})))
+        token = self.sign(self.g.code_for_mandate("raise_budget", 5, 50, 7))
+        (self.dir / "STOP").touch()
+        with self.assertRaisesRegex(Refused, "is stopped"):
+            self.g.accept(token)
+
+    def test_restart_lifts_only_the_stop_it_showed(self):
+        self.g.stop("read-back mismatch")
+        r = self.sign(self.g.code_for_restart())
+        self.t += dt.timedelta(minutes=5)
+        self.g.stop("total loss limit")
+        self.assertIn("read-back mismatch", self.g.stopped)
+        with self.assertRaisesRegex(Refused, "another stop"):
+            self.g.accept(r)
+        # two stops made by hand, both empty files
+        self.g.accept(self.sign(self.g.code_for_restart()))
+        (self.dir / "STOP").touch()
+        r1, r2 = self.sign(self.g.code_for_restart()), self.sign(self.g.code_for_restart())
+        self.g.accept(r2)
+        (self.dir / "STOP").touch()
+        with self.assertRaisesRegex(Refused, "another stop"):
+            self.g.accept(r1)
+        self.assertIsNotNone(self.g.stopped)
+
+    def test_a_stop_by_hand_ends_approvals_also_after_the_restart(self):
+        for _ in range(2):
+            with self.assertRaises(Refused):
+                self.go()
+            self.g.accept(self.sign(self.g.code_for(self.a.id)))
+            (self.dir / "STOP").touch()             # nobody runs the loop while the file is there
+            self.g.accept(self.sign(self.g.code_for_restart()))
+            with self.assertRaisesRegex(Refused, "needs the owner"):
+                self.go()
+
+    def test_a_fast_phone_clock_changes_nothing(self):
+        ahead = self.t + dt.timedelta(minutes=9)
+        self.g.accept(self.sign(self.g.code_for_mandate("raise_budget", 5, 17, 7), ahead))
+        self.assertEqual(self.go(), "done")                 # 2 USD a day until the end: 16 of the 17 are used up
+        self.live["ads_daily_budget_total"] = 2
+        with self.assertRaisesRegex(Refused, "needs the owner"):
+            self.go(Action("raise_budget", "ad:2", {"from": 2, "to": 3}, 1.0))
+        code = self.g.code_for_mandate("raise_budget", 4, 40, 7)
+        late = self.sign(code, self.t + dt.timedelta(minutes=9))
+        self.g.stop("owner")
+        self.g.accept(self.sign(self.g.code_for_restart()))
+        with self.assertRaisesRegex(Refused, "there was a stop"):
+            self.g.accept(late)
+
+    def test_page_and_guard_refuse_what_cannot_be_shown_exactly(self):
+        good = {"type": "action", "store": "", "kind": "raise_budget", "target": "ad:1", "params": {"from": 2, "to": 4}, "cost_usd": 2.0, "reason": "سبب\nثاني", "undo": "", "serial": "a", "after": ""}
+        ltr = chr(0x202E)
+        bad = [{**good, "target": {"a": 1}}, {**good, "target": "ad:1" + ltr}, {**good, "params": {"order": 9007199254740993}}, {**good, "params": {"x": [1]}}, {**good, "extra": 1},
+               {**good, "cost_usd": "2"}, {k: v for k, v in good.items() if k != "store"}, {**good, "params": {"price": "9" + chr(0x200B)}}, {**good, "type": "other"}]
+        code = lambda d: "pbq1." + b64(json.dumps(d, ensure_ascii=False, sort_keys=True).encode())       # noqa: E731
+        read = self.node("console.log(JSON.stringify(JSON.parse(argv[0]).map(c => { try { readRequest(c); return true; } catch (e) { return false; } })));", json.dumps([code(good), *map(code, bad)]))
+        self.assertEqual(read, [True] + [False] * len(bad))
+        plain(good)
+        for d in bad:
+            with self.subTest(d), self.assertRaises(Refused):
+                plain(d)
 
     def test_mandate(self):
         self.g.accept(self.sign(self.g.code_for_mandate("raise_budget", 5, 50, 7)))
@@ -154,7 +242,7 @@ class Phone(unittest.TestCase):
           const node = () => ({hidden: false, value: "", textContent: "", kids: [], append(...k) { this.kids.push(...k); }, replaceChildren() { this.kids = []; }, dataset: {}, select() {}});
           const els = Object.fromEntries(JSON.parse(argv[0]).map(i => [i, node()])), saved = {};
           globalThis.document = {getElementById: i => els[i], createElement: node, querySelectorAll: () => []};
-          globalThis.location = {hash: "", pathname: "/"}; globalThis.history = {replaceState() {}};
+          globalThis.localStorage = {m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = v; }}; globalThis.location = {hash: "", pathname: "/"}; globalThis.history = {replaceState() {}};
           const later = r => { setTimeout(() => r.onsuccess && r.onsuccess(), 0); return r; };
           globalThis.indexedDB = {open: () => later({result: {createObjectStore() {}, transaction: () => ({objectStore: () => ({
             put: (v, k) => { saved[k] = v; return later({}); }, get: k => later({result: saved[k]})})})}})};
@@ -172,7 +260,7 @@ class Phone(unittest.TestCase):
         """.replace(' + "\\n;globalThis.KIND = KIND;".replace("\\\\n", "")', ""), json.dumps(ids), self.core + ui, self.g.code_for(self.a.id))
         self.assertEqual(out["before"], {"first": False, "ask": True})
         self.assertEqual(out["shown"]["title"], "زيادة ميزانية إعلان")
-        self.assertIn("2.00 دولار في اليوم", out["shown"]["rows"])
+        self.assertIn("2.00 دولار زيادة في اليوم، لحد ما الميزانية تنزل", out["shown"]["rows"])
         self.assertIn("ad:1", out["shown"]["rows"])
         self.assertTrue(out["shown"]["bad"])
         self.assertFalse(out["broken"])

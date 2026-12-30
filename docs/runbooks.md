@@ -40,7 +40,7 @@ Needs: a machine with two system users: the agent's, and the executor's (example
 Steps
 1. Connect the platforms: `rb.connect`, reading rights only at first.
 2. Second limit outside the code: ad account spending limit in Ads Manager = `ads_per_month`; a card with its own limit. How Meta behaves at the limit is an open gap: test it with a small one.
-3. File readable by the executor user alone (mode 600), names only shown here:
+3. File readable by the executor user alone (mode 600), names only shown here. Load it anew in every session, and never with `PRACTICE` set:
 
 | Name | Holds |
 |---|---|
@@ -50,7 +50,7 @@ Steps
 | `STORE_STARTED_AT` | day the loop starts to count orders and ad spend: opening day of a new store, go-live day of a running one. Ads need about 7 days after it before they can be judged |
 | `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN` | leave out when the store has no Meta ads |
 | `ACCOUNT_TO_USD` | USD for one unit of the Meta account's currency, when it is not USD |
-| `OTHER_ADS` | `none`, or a list of `tiktok`, `google`, `csv` |
+| `OTHER_ADS` | TikTok asks at least 20 USD a day per ad group [F:tiktok.budget.min.adgroup]: with a cap of 20 a day for everything there is no room for it. `none`, or a list of `tiktok`, `google`, `csv` |
 | `TIKTOK_ADVERTISER_ID`, `TIKTOK_ACCESS_TOKEN`, `TIKTOK_TO_USD` | the last only when the account is not in USD |
 | `GOOGLE_ADS_CUSTOMER_ID`, `GOOGLE_ADS_KEY_FILE`, `GOOGLE_TO_USD`, `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | key file = path of the service account's JSON; the last only through a manager account |
 | `AD_TAX` | tax the platform adds and the owner cannot reclaim: `0.14` for an unregistered owner in Egypt |
@@ -82,11 +82,23 @@ Steps
 2. The executor refuses an action that needs the owner and writes a request. `python3 -m playbook ops requests` prints it with a `pbq1.` code. Send the owner one line in their language (`templates/approvals`) and the code.
 3. The owner pastes the code, the page shows cost, target, old and new value, undo and reason out of the code itself, and presses yes. It returns a `pba1.` answer, good once and for 24 hours.
 4. `python3 -m playbook ops accept <answer>`, then run the same action again. Anyone may hand the answer in: a changed or invented one is refused.
-5. Weekly allowance instead of single raises: `ops mandate raise_budget,10,100,7` prints the code (USD a day, USD in total, days). Lifting a stop: `ops restart` prints one, and `accept` removes STOP.
+5. Weekly allowance instead of single raises: `ops mandate raise_budget,10,100,7` prints the code (USD a day, USD in total, days). Lifting a stop: `rb.restart`. A signature fits this store, this request, once, and dies with the next stop. `ops requests` prints today's reason: a request is written anew when its reason changed, a day passed or something was stopped.
 Check: `ops accept` with one letter changed says "not signed with the owner's key". An approval from before a stop does nothing after it.
 Stop if: the owner says they did not press yes on something the ledger shows as approved by phone: `ops stop`, new key, `rb.breach`.
 Undo: `ops stop` voids every approval and mandate signed before it.
 Owner does: step 1, and reads the big number before each yes.
+## rb.restart The way back after a stop
+When: everything was stopped and the cause is gone.
+Needs: the reason, `python3 -m playbook ops log --days 20`; the owner.
+Steps
+1. Repair the cause at its source, by reason. Spend over the cap: set the runaway budget back in the ads app while the ad is off. Price: restore it, hold the cheap orders. Loss limit: do not restart; `rb.close` or a new limit the owner sets in writing. Disputes: `rb.dispute` first, and wait until the rate is under 0.9%. Refund wave: `rb.bad-batch`. Unreadable numbers: renew the token named in the message. Payout: money landed.
+2. `python3 -m playbook ops live dry` until the reason is gone from the text. `ops restart` warns while it is still there: a signature then is wasted, the next live run stops again.
+3. `ops restart` prints the code, the owner signs, `ops accept`. Approvals and mandates from before stay void.
+4. Ads stay off: nothing switches them on by code. In the ads app, a person turns on at most the ads that were proven (10 orders or more, last cost under 80% of break-even), at two thirds of the budget they had, never at a budget left by a runaway. Unproven tests start again as new tests. Write each into `state/log.md`.
+5. Three days with no raise. Run `live write` twice a day in that time.
+Check: the status line shows the number of ads you turned on; yesterday's spend is under their budgets x 1.75.
+Stop if: the same reason comes back within a week: stay stopped, find out why the first repair did not hold.
+Owner does: signs, turns ads on.
 ## rb.open-store Open a store, up to the first test order
 When: path chosen, product passed `rb.supplier`.
 Needs: product, policies text, domain, a payment method that pays out to the owner's country.
@@ -219,12 +231,12 @@ Needs: stage from `rb.go-live`; `state/products.toml`; `state/processed.txt` up 
 Steps
 1. `python3 -m playbook ops log --days 5`: last run finished, switch off.
 2. `docs/failures.md`, the ten first-hour lines. By hand, because the code does not see them: disputes and payouts outside Shopify Payments, payouts due against bank, COD cash with the courier, notices from platforms, test checkout, yesterday's row for every platform in `state/other_ads.csv`.
-3. Orders: hand each new paid or confirmed order to the supplier or courier, then append its Shopify id to `state/processed.txt`.
-4. Dry run, read it, then live: `python3 -m playbook ops live dry`, `python3 -m playbook ops live write`.
-5. What the loop does. Stop everything: spend over 110% of the daily cap, month cap, month or total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or when refunds are over 10% of sales with 90% certainty, the latter also unpublishes. An ad whose product is not on sale is paused. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%, or undecided after 5 x; from 10 orders on, lower by 30%, at most every 3 days, when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less, never while something is wrong. A write that crashed halfway blocks its own repeat: look at the platform, then `python3 -m playbook ops resolve <id>,happened` or `<id>,not-happened`.
+3. Dry run first: `python3 -m playbook ops live dry`. It names orders paid far under the price, a price nobody approved and a refund wave: those orders are held, not shipped. Then hand each other new paid or confirmed order to the supplier or courier, then append its Shopify id to `state/processed.txt`.
+4. `python3 -m playbook ops live write`.
+5. What the loop does. Stop everything: spend over 110% of the daily cap, month cap, month or total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or when refunds are over 10% of sales with 90% certainty, the latter also unpublishes and points to `rb.bad-batch`. Disputes: said from 3, everything stops from 10 when they are over 1.5% of card orders. An ad whose product is not on sale is paused. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%, or undecided after 5 x; from 10 orders on, lower by 30%, at most every 3 days, when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less, never while something is wrong. A write that crashed halfway blocks its own repeat: look at the platform, then `python3 -m playbook ops resolve <id>,happened` or `<id>,not-happened`.
 5a. Stop everything now: `python3 -m playbook ops pause-all`, then `python3 -m playbook ops live write`. It also works over an older stop, and with one expired token: every platform is paused on its own and the text names what is left for a person. Plain `ops stop` leaves the ads running.
 5b. Several stores: `python3 -m playbook ops total store1/state/ops,store2/state/ops --limit 2000`. At the limit it puts `PAUSE ALL` in every store; run each `live write` again and it pauses every ad.
-6. Send the owner the printed text, plus the hand checks. One message a day.
+6. Send the owner the printed text without the lines that start with `(`, plus the hand checks. One message a day. Arabic comes ready; in German and Turkish the frame is ready and the reasons are English: translate them. It opens with today's spend, the result, how much of the loss limit is used and how many ads run. Better names than the platforms' own: `[names]` in `state/products.toml`, `"123456" = "travel mat, UAE"` (the id of the ad set).
 7. Answer customers with `support.<language>`; refunds are asked with `approvals.<language>` key `refund`.
 Check: Ads Manager shows the pauses and budgets; the log has `done` for each and no `start` without an end.
 Stop if: the script raises an error. Read the platforms by hand. A line that says an ad could NOT be paused means: pause it in Ads Manager now. After any crash run `python3 -m playbook ops stop "loop error"`.
@@ -258,7 +270,7 @@ Check: opening cash + receipts - payments = closing bank balance, to the unit.
 Stop if: over 2% cannot be explained: no new spending until it can.
 Owner does: gives bank exports, signs and files returns with an accountant.
 ## rb.scale Scale a winner
-When: `adtest` says `scale`, 10 or more orders, last 7 days at 70% of break-even CPA or less, stock covers 14 days, no late payout.
+When: `adtest` says `scale` (3 orders or more and a 60% chance), last 7 days at 70% of break-even CPA or less, stock covers 14 days, no late payout.
 Needs: approval or mandate for `raise_budget`; cash for goods until the payout lands.
 Steps
 1. Cash test: daily outflow (ads + goods + delivery) x payout days must stay under 70% of free cash (`fail:cash.scaled_out_of_cash`).
@@ -322,7 +334,7 @@ Steps
 5. Upload tracking daily; ask for a release date in writing. Plan as if the money comes after 90 days or never; PayPal can hold up to 180 days [F:paypal.hold.180_days].
 Check: every open order has a real tracking scan; cash forecast without the held money stays above zero.
 Stop if: bank cash cannot fulfil or refund open orders: close the checkout, refund oldest first.
-Undo: owner deletes STOP after the first payout lands.
+Undo: `rb.restart` after the first payout lands.
 Owner does: identity documents, bank letters, appeal, all under the true name.
 ## rb.ad-ban Ad account restricted
 When: account status not active, or no spend for 3 hours with active ads. Card `fail:ads.account_ban`.
@@ -379,13 +391,13 @@ When: price over 20% off the approved one, wrong currency, 2 orders under half t
 Steps
 1. See that the product is off sale: the loop sets STOP, pauses all ads and unpublishes the product.
 2. Find the cause: price, compare-at price, stacked discount, currency, feed rule, app. Stop that app or job.
-3. Restore `approved_price`. While STOP is on, the guard refuses `change_price`: the owner types the price in the admin, or deletes STOP first (ads stay paused). By code, with a signature: `Guard.execute(Action("change_price", ...), do, verify, dry_run=False)`; `do` = `Shopify.set_prices(product_gid, {variant_gid: "39.00"})`, `verify` reads `Shopify.product(...)`. The first run prints a request id, the owner approves, the same run then writes.
+3. Restore `approved_price`. While STOP is on, the guard refuses `change_price`: the owner types the price in the admin, or the stop is lifted first (`rb.restart`, ads stay paused). By code, with a signature: `Guard.execute(Action("change_price", ...), do, verify, dry_run=False)`; `do` = `Shopify.set_prices(product_gid, {variant_gid: "39.00"})`, `verify` reads `Shopify.product(...)`. The first run prints a request id, the owner approves, the same run then writes.
 4. Hold the orders of the time window. Loss small: honour. Loss large: the owner decides with local contract law; Saudi ads are binding [F:sa.ads.binding].
 5. One message to affected buyers, one wording for all. Feed errors: fix the field, not single items, and ask for one review.
 Check: page, cart, checkout, ad and feed show one price; `read` = `approved_price`.
 Stop if: the price changes back by itself: an app still writes. Uninstall it.
 Undo: previous price from the snapshot, with a new request.
-Owner does: approves the price, decides on the held orders, deletes STOP.
+Owner does: approves the price, decides on the held orders, signs the restart.
 ## rb.peak Peak season
 When: calendar row with `demand` and `prepare_by` within 45 days.
 Steps

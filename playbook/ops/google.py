@@ -62,6 +62,7 @@ class GoogleAds:
         self.login = re.sub(r"\D", "", login_customer or "")
         self.get_token, self.transport, self.sleep, self.clock = get_token, transport, sleep, clock
         self._token, self._until, self._info = "", 0.0, None
+        self._mixed: dict[str, set] = {}
 
     def call(self, path: str, body: dict):
         for attempt in range(5):
@@ -105,15 +106,23 @@ class GoogleAds:
             total[k] = total.get(k, 0) + int(r["metrics"].get("costMicros", 0)) / 1e6
             names[k[1]] = r["campaign"].get("name", "")
         out = []
+        recent = until - dt.timedelta(days=7)
+        self._mixed = {}
         for r in self.query("SELECT segments.date, segments.product_item_id, campaign.id, metrics.cost_micros, metrics.clicks, metrics.conversions "
                             f"FROM shopping_performance_view WHERE {span}"):
             cost, k = int(r["metrics"].get("costMicros", 0)) / 1e6, (r["segments"]["date"], r["campaign"]["id"])
             m = ITEM.search(r["segments"].get("productItemId") or "")
+            if m and cost and dt.date.fromisoformat(k[0]) >= recent:
+                self._mixed.setdefault(str(k[1]), set()).add(m[1])
             if m and cost and k in total:
                 cost = min(cost, total[k])
                 total[k] -= cost
                 out.append((dt.date.fromisoformat(k[0]), f"[pb:{m[1]}]", cost))
         return out + [(dt.date.fromisoformat(d), names[c], x) for (d, c), x in total.items() if x > 0.005]
+
+    def mixed(self) -> dict[str, set]:
+        """Campaign -> products its Shopping rows named in the last week of the report read last: one campaign may sell many."""
+        return self._mixed
 
     def running(self) -> list[dict]:
         return [r["campaign"] for r in self.query("SELECT campaign.id, campaign.name, campaign.status, campaign.serving_status, campaign.primary_status, campaign.advertising_channel_type, "

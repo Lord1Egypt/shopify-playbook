@@ -277,23 +277,31 @@ def c_coverage(a):
 _PRACTICE = None        # the made-up store, when PRACTICE=1
 
 
-def _practice():
+def _practice(what: str):
     """PRACTICE=1: the same commands on a made-up store. Its folder, clock and environment replace the real ones, so nothing real can be read or changed."""
     global STATE, _PRACTICE
     import os
-    from .ops.practice import Practice
+    from .ops.practice import SHOP, Practice
+    if os.environ["PRACTICE"] != "1":
+        raise SystemExit("PRACTICE is either 1 or not set at all: `unset PRACTICE` for the real store")
     p = Practice(STATE / "practice")
     if p.w is None:
         raise SystemExit("PRACTICE=1 but there is no practice store yet: `python3 -m playbook ops practice new`")
+    if what in ("stop", "pause-all") and ((STATE / "products.toml").exists() or os.environ.get("SHOPIFY_SHOP", SHOP) != SHOP):
+        raise SystemExit("PRACTICE=1 is set, so this would stop the made-up store only, and a real one is set up here. `unset PRACTICE`, then run it again: NOTHING IS STOPPED YET")
     for k in [k for k in os.environ if k.startswith(("SHOPIFY_", "META_", "TIKTOK_", "GOOGLE_", "OWNER_", "OTHER_", "ACCOUNT_", "STORE_", "AD_TAX", "PLATFORM_"))]:
         del os.environ[k]
-    os.environ.update(x.split("=", 1) for x in (p.dir / "env").read_text(encoding="utf-8").splitlines() if "=" in x and not x.startswith("#"))
+    os.environ.update(x.split("=", 1) for x in (p.dir / "practice.env").read_text(encoding="utf-8").splitlines() if "=" in x and not x.startswith("#"))
     STATE, _PRACTICE = p.dir, p
-    print(f"PRACTICE, made-up store, day {p.w['day']} ({p.clock():%Y-%m-%d})", file=sys.stderr)
+    print(f"PRACTICE, made-up store, day {p.w['day']} ({p.clock():%Y-%m-%d}). Nothing real is read, paused or stopped.")
 
 
 def _guard():
     from .ops.guard import Guard
+    import os
+    from .ops.practice import SHOP
+    if _PRACTICE is None and os.environ.get("SHOPIFY_SHOP") == SHOP:
+        raise SystemExit("this environment belongs to the practice store: set PRACTICE=1, or load the real store's variables")
     return Guard(STATE / "ops", clock=_PRACTICE.clock) if _PRACTICE else Guard(STATE / "ops")
 
 
@@ -447,7 +455,7 @@ def _practice_store(what: str, more: str | None):
         return print(p.owner_signs(more or ""))
     if what == "truth":
         return show(p.truth())
-    raise SystemExit("ops practice new [seed] | next [days] | ship | hit <what> | mend | hand <ad>[=<budget>] | sign <pbq1 code> | truth")
+    raise SystemExit("ops practice new [seed] | next [days] | ship | hit <what> | mend | hand <ad>[=<budget>|=on] or <product>=<price> or <product>+<stock> | sign <pbq1 code> | truth")
 
 
 def c_ops(a):
@@ -457,7 +465,15 @@ def c_ops(a):
     if a.more:
         raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
     if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
-        _practice()
+        _practice(a.what)
+    from .ops.guard import Refused
+    try:
+        return _ops(a)
+    except Refused as exc:
+        raise SystemExit(f"refused: {exc}") from None
+
+
+def _ops(a):
     if a.what == "rehearse":
         from .ops import fake
         r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all, lang=a.lang)
@@ -496,6 +512,12 @@ def c_ops(a):
     if a.what == "restart":
         if not g.public:
             raise SystemExit("the owner deletes state/ops/STOP. A code for the phone needs OWNER_PUBLIC_KEY")
+        try:
+            causes = json.loads((g.state / "last.json").read_text(encoding="utf-8")).get("stop_causes") or []
+        except (OSError, ValueError):
+            causes = []
+        if causes:
+            print("CAREFUL: at the last run the cause was still there, so the next `live write` would stop everything again:\n- " + "\n- ".join(causes) + "\nRepair it, run `ops live dry` until it is gone (rb.restart), then ask the owner.")
         return print(f"code for the owner's approval page: {g.code_for_restart()}")
     if a.what == "approve" and g.public:
         raise SystemExit("approvals come from the owner's phone here: `ops requests` prints the code, `ops accept <answer>` takes the signature")

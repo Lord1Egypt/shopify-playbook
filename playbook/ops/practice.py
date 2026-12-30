@@ -7,7 +7,7 @@
   python3 -m playbook ops practice next [n]   # n selling days pass
   python3 -m playbook ops practice hit <what> # one of TROUBLE below, without telling what the loop should notice
   python3 -m playbook ops practice mend       # tokens and money flows work again
-  python3 -m playbook ops practice hand <ad>  # what a person does in the platform's own app: pause, or a budget: hand 170001=1.4
+  python3 -m playbook ops practice hand <ad>  # what a person does in the platform's own app: pause; =1.4 budget, =on start; <product>=49.00 price, <product>+50 stock
   python3 -m playbook ops practice truth      # the hidden cost per order and what the right decisions would have been
 The buyers are invented: this trains the operation, it says nothing about how a real product sells.
 """
@@ -20,6 +20,7 @@ import json
 import math
 import random
 import re
+import secrets
 import subprocess
 import time
 import urllib.parse
@@ -31,6 +32,7 @@ from .guard import b64, unb64
 UTC = dt.timezone.utc
 PRICE, LANDED, BREAKEVEN, MEDIAN, SIGMA = 49.0, 16.0, 17.0, 24.0, 0.875
 EUR = 1.17
+SHOP = "practice.myshopify.com"
 TROUBLE = {
     "meta_token": "Meta refuses the token", "tiktok_token": "TikTok refuses the token", "google_token": "Google refuses the key", "shopify_token": "Shopify refuses the app",
     "runaway": "one budget grew tenfold outside the loop", "wrong_price": "the best product sells for a tenth", "stockout": "the best product has one unit left",
@@ -80,13 +82,13 @@ class Practice:
                           "170001": {"on": "tiktok", "product": pids[3], "budget": 2.0, "active": True, "name": f"Test 4 [pb:{pids[3]}]"},
                           "190001": {"on": "google", "product": pids[4], "budget": 2.0, "active": True, "name": f"Test 5 [pb:{pids[4]}]"}},
                   "spend": [], "orders": [], "disputes": [], "payouts": []}
-        seed_bytes = hashlib.sha256(f"practice owner {seed}".encode()).digest()
+        seed_bytes = secrets.token_bytes(32)        # a new one each time: this key must never be worth anything elsewhere
         (self.dir / "practice_owner.key").write_text(b64(seed_bytes), encoding="utf-8")
         pem = subprocess.run(["openssl", "genrsa", "2048"], capture_output=True, text=True, check=True).stdout
         key = {"client_email": "practice@example.invalid", "token_uri": "https://oauth2.googleapis.com/token", "private_key": pem}
         (self.dir / "google_key.json").write_text(json.dumps(key), encoding="utf-8")
-        (self.dir / "env").write_text("\n".join((
-            "SHOPIFY_SHOP=practice.myshopify.com", "SHOPIFY_CLIENT_ID=practice", "SHOPIFY_CLIENT_SECRET=practice", f"STORE_STARTED_AT={start}",
+        (self.dir / "practice.env").write_text("\n".join((
+            f"SHOPIFY_SHOP={SHOP}", "SHOPIFY_CLIENT_ID=practice", "SHOPIFY_CLIENT_SECRET=practice", f"STORE_STARTED_AT={start}",
             "META_AD_ACCOUNT_ID=act_100", "META_SYSTEM_USER_TOKEN=practice", "OTHER_ADS=tiktok,google", "TIKTOK_ADVERTISER_ID=7000", "TIKTOK_ACCESS_TOKEN=practice",
             "GOOGLE_ADS_CUSTOMER_ID=1234567890", f"GOOGLE_ADS_KEY_FILE={self.dir / 'google_key.json'}", f"GOOGLE_TO_USD={EUR}", "OWNER_LANG=ar-EG",
             f"OWNER_PUBLIC_KEY={b64(public(seed_bytes))}", "PLATFORM_LIMITS_SET=yes")) + "\n", encoding="utf-8")
@@ -165,12 +167,23 @@ class Practice:
         self.save()
 
     def hand(self, what: str) -> str:
-        """A step in the platform's own app: `170001` pauses, `170001=1.4` sets the budget a day."""
+        """A step in the platform's own app: `170001` pauses, `170001=1.4` sets the budget a day, `170001=on` starts it; `8000000001=49.00` a price, `8000000001+50` stock."""
+        if m := re.fullmatch(r"(\d+)([=+])([\d.]+)", what):
+            if p := self.w["products"].get(m[1]):
+                if m[2] == "+":
+                    p["stock"] += int(m[3])
+                else:
+                    p["price"] = float(m[3])
+                p["status"] = "ACTIVE"
+                self.save()
+                return f"{m[1]}: price {p['price']:.2f}, stock {p['stock']}, on sale"
         i, _, budget = what.partition("=")
         a = self.w["ads"].get(i)
         if a is None:
             raise SystemExit(f"no ad {i}: " + ", ".join(f"{k} ({x['on']}, product {x['product']}, {x['budget']:.2f} a day, {'on' if x['active'] else 'off'})" for k, x in self.w["ads"].items()))
-        if budget:
+        if budget == "on":
+            a["active"] = True
+        elif budget:
             a["budget"] = float(budget)
         else:
             a["active"] = False
@@ -216,7 +229,7 @@ class Practice:
 
     def http(self, method: str, url: str, headers: dict, body: bytes | None, timeout: float = 30):
         u = urllib.parse.urlsplit(url)
-        side = {"practice.myshopify.com": self._shopify, "graph.facebook.com": self._meta, "business-api.tiktok.com": self._tiktok,
+        side = {SHOP: self._shopify, "graph.facebook.com": self._meta, "business-api.tiktok.com": self._tiktok,
                 "oauth2.googleapis.com": self._google_token, "googleads.googleapis.com": self._google}.get(u.netloc)
         if side is None:
             raise RuntimeError(f"practice mode never opens {u.netloc}")

@@ -322,12 +322,15 @@ class LoopTest(unittest.TestCase):
                 return ["pause_ad Meta: 1 paused, all of them off"], []
         for today, runs in ((500.0, 1), (float("nan"), 1), (1.0, 2)):
             with tempfile.TemporaryDirectory() as tmp:
-                g, w = Guard(Path(tmp), key=b"x", policy=POLICY), Broken(today)
+                t = [dt.datetime(2027, 1, 5, tzinfo=dt.timezone.utc)]
+                g, w = Guard(Path(tmp), key=b"x", policy=POLICY, clock=lambda t=t: t[0]), Broken(today)
                 loop.run(w, g, {}, dry_run=True)
                 self.assertFalse(g.stopped)
                 for n in range(runs):
                     self.assertEqual(w.paused, 0)
                     loop.run(w, g, {}, dry_run=False)
+                    loop.run(w, g, {}, dry_run=False) if n + 1 < runs else None         # a second try right away is the same blind run
+                    t[0] += dt.timedelta(hours=24)
                 self.assertEqual((w.paused, g.pause_all), (1, True))
 
     def test_a_number_that_is_none_is_not_good_news(self):
@@ -629,6 +632,70 @@ class LiveTest(unittest.TestCase):
         self.assertEqual((list(c.rows), rep.by_hand, rep.running), (["2"], [], 0))
         self.assertIn("pause_ad ad:other:tiktok:77", rep.done[0])
 
+    def test_a_campaign_with_several_products_is_a_persons(self):
+        """The tagged campaign also sells product 88, and an untagged one also spends on 77: pausing by code would hit a winner or miss the loser."""
+        class Client:
+            name = "Google"
+            sells: dict = {}
+
+            def daily(self, since, until):
+                return [(until - dt.timedelta(days=d), "[pb:77]", 25.0) for d in (0, 1, 2)]
+
+            def mixed(self):
+                return self.sells
+
+            def running(self):
+                return [{"id": "1", "name": "mat [pb:77]"}, {"id": "2", "name": "all products"}]
+
+            def pause(self, rows):
+                raise AssertionError("must not be paused by code")
+        for sells, by_hand in (({}, False), ({"1": {"77"}}, False), ({"1": {"77", "88"}}, True), ({"1": {"77"}, "2": {"77"}}, True)):
+            c = Client()
+            c.sells = sells
+            ad = LiveWorld(FakeShop(), NoMeta(), self.eco, set(), "2026-01-01", all_orders_scope=True, platforms=[(c, 1.0)]).read().ads[0]
+            self.assertEqual((ad.active, ad.by_hand), (True, by_hand), sells)
+
+    def test_what_the_api_does_not_see_is_never_called_paused(self):
+        """GMV Max spend from the file, on a platform that is also read by API: its own line, still running after the API has paused everything."""
+        today = dt.datetime.now(dt.timezone.utc).date()
+
+        class Client:
+            name = "TikTok"
+
+            def daily(self, since, until):
+                return []
+
+            def running(self):
+                return []
+
+            def pause_all(self):
+                return 0
+        rows = [(today - dt.timedelta(days=d), "77", 4.0, "tiktok", None) for d in (0, 1)]
+        w = LiveWorld(FakeShop(), NoMeta(), self.eco, set(), "2026-01-01", all_orders_scope=True, other_ads=rows, platforms=[(Client(), 1.0)])
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Guard(Path(tmp), key=b"x", policy=POLICY)
+            g.stop("PAUSE ALL")
+            rep = loop.run(w, g, {}, dry_run=False)
+        self.assertEqual(rep.running, 1)
+        self.assertIn("tiktok (file) / 77", rep.by_hand[0])
+        self.assertEqual(rep.done, [])
+
+    def test_an_order_far_under_the_price_is_a_loss(self):
+        shop = FakeShop()
+        s = LiveWorld(shop, FakeMeta("bottle [pb:77]"), {"77": {**self.eco["77"], "approved_price": 1.0}}, set(), "2026-01-01", all_orders_scope=True).read()
+        dear = LiveWorld(shop, FakeMeta("bottle [pb:77]"), {"77": {**self.eco["77"], "approved_price": 1000.0}}, set(), "2026-01-01", all_orders_scope=True).read()
+        self.assertLess(dear.net_result, s.net_result - 60)
+        self.assertIn("far under the approved price", " ".join(dear.problems + dear.remarks))
+
+    def test_repeated_and_mass_costs_are_stated(self):
+        g = Guard(Path(tempfile.mkdtemp()), key=b"x", policy=POLICY)
+        live = {"read_at": g.clock(), "ads_daily_budget_total": 0, "ads_spent_today": 0, "ads_spent_month": 0, "net_result_total": 0}
+        for a, why in ((Action("start_subscription", "app", {"amount": 900, "period": "month"}, 1.0), "equal to the cost"), (Action("start_subscription", "app", {"amount": 9}, 9.0), "period"),
+                       (Action("send_marketing_message", "list", {"recipients": 50000}, 0.0), "price_each"), (Action("send_marketing_message", "list", {"recipients": 50000, "price_each": 0.08}, 4000.0), "per-action cap"),
+                       (Action("start_subscription", "app", {"amount": 9, "period": "month"}, 9.0), "needs the owner"), (Action("send_marketing_message", "list", {"recipients": 50, "price_each": 0}, 0.0), "needs the owner")):
+            with self.subTest(a.params), self.assertRaisesRegex(Refused, why):
+                g.check(a, live)
+
     def test_a_few_disputes_on_few_orders_are_said(self):
         g = Guard(Path(tempfile.mkdtemp()), key=b"x", policy=POLICY)
         w = fake.FakeWorld()
@@ -641,6 +708,13 @@ class LiveTest(unittest.TestCase):
             return s
         w.read = seen
         self.assertIn("4 disputes on 40", " ".join(loop.run(w, g, {}, dry_run=True).trips))
+        for n, orders, stops in ((10, 99, True), (99, 99, True), (9, 100, False), (12, 9000, False)):
+            def many(n=n, orders=orders):
+                s = read()
+                s.disputes_30d, s.prepaid_orders_30d = n, orders
+                return s
+            w.read = many
+            self.assertEqual(bool(loop.run(w, g, {}, dry_run=True).numbers["stop_causes"]), stops, (n, orders))
 
     def test_stores_together_have_one_limit(self):
         from playbook.ops import total
@@ -680,13 +754,13 @@ class LiveTest(unittest.TestCase):
             g = Guard(Path(tmp), key=b"x", policy=POLICY)
             g.stop("payout hold")
             g.stop("something else")
-            self.assertNotIn("something else", g.stopped)
+            self.assertIn("something else", g.stopped)
+            self.assertFalse(g.pause_all)
             g.stop("pause all, owner said so")
             self.assertTrue(g.pause_all)
             self.assertIn("payout hold", g.stopped)
-            text = g.stopped
             g.stop("PAUSE ALL again")
-            self.assertEqual(g.stopped, text)
+            self.assertTrue(g.pause_all)
             (Path(tmp) / "STOP").write_text("payout hold")
             (Path(tmp) / "last.json").write_text(json.dumps({"read_at": g.clock().isoformat(), "net_result_total": -500}))
             self.assertEqual(total.add_up([tmp], 200, policy=POLICY)["stopped_now"], [tmp])

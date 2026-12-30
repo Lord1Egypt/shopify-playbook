@@ -42,12 +42,23 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}.big{font-size:1.5rem;fo
 const enc = new TextEncoder(), dec = new TextDecoder("utf-8", {fatal: true});
 const b64 = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const FIELDS = {action: "after cost_usd kind params reason serial store target type undo", mandate: "after days kind per_day_usd serial store total_usd type", restart: "after serial stop store type"};
+// Only what this page can show exactly as it runs: known fields, simple values, no invisible or direction-changing characters.
+function check(d) {
+  if (!d || typeof d !== "object" || Object.keys(d).sort().join(" ") !== FIELDS[d.type]) throw new Error("unknown request");
+  const plain = (x, free) => typeof x === "string" ? !/[\p{Cf}\p{Cc}\p{Zl}\p{Zp}\p{Cs}\p{Co}]/u.test(free ? x.replace(/[\n\u200c\u200d]/g, "") : x)
+    : x === null || typeof x === "boolean" || (typeof x === "number" && Number.isFinite(x) && Math.abs(x) < 2 ** 53);
+  for (const [k, v] of Object.entries(d)) {
+    if (k === "params") { if (!v || typeof v !== "object" || Array.isArray(v) || !Object.entries(v).every(([a, b]) => plain(a) && plain(b))) throw new Error("cannot be shown"); }
+    else if (["cost_usd", "per_day_usd", "total_usd", "days"].includes(k) ? typeof v !== "number" || !plain(v) : typeof v !== "string" || !plain(v, ["reason", "undo", "stop"].includes(k))) throw new Error("cannot be shown");
+  }
+}
 // A request is "pbq1.<base64url of the exact JSON text>". What gets signed is that text and a stamp, byte for byte.
 function readRequest(code) {
   const m = /^pbq1\.([A-Za-z0-9_-]+)$/.exec(code.replace(/\s+/g, ""));
   if (!m) throw new Error("not a request");
   const text = dec.decode(unb64(m[1])), d = JSON.parse(text);
-  if (!d || typeof d !== "object" || !["action", "mandate", "restart"].includes(d.type)) throw new Error("unknown request");
+  check(d);
   return {part: m[1], d};
 }
 async function signRequest(code, privateKey, hours = 24, nowMs = Date.now()) {
@@ -89,9 +100,12 @@ $("open").onclick = () => {
   try {
     code = $("in").value; const {d} = readRequest(code); show("bad", false);
     $("note").textContent = "";
+    row("المتجر", d.store || "من غير اسم");
     if (d.type === "action") {
       $("title").textContent = KIND[d.kind] || d.kind;
-      row("أقصى تكلفة", Number(d.cost_usd).toFixed(2) + " دولار" + (d.kind === "raise_budget" || d.kind === "activate_ad" ? " في اليوم" : ""), "big");
+      const daily = d.kind === "raise_budget" || d.kind === "activate_ad", again = {month: " كل شهر", year: " كل سنة"}[d.params.period] || "";
+      if (d.cost_usd > 0) row("أقصى تكلفة", d.cost_usd.toFixed(2) + " دولار" + (daily ? " زيادة في اليوم، لحد ما الميزانية تنزل" : again), "big");
+      else row("التكلفة", "الطلب مش كاتب تكلفة", "big warn");
       row("على إيه", d.target);
       for (const [k, v] of Object.entries(d.params || {})) row(k, typeof v === "string" ? v : JSON.stringify(v));
       row("للتراجع", d.undo || "مش مكتوب"); row("السبب", d.reason || "مش مكتوب");
@@ -99,14 +113,18 @@ $("open").onclick = () => {
     } else if (d.type === "mandate") {
       $("title").textContent = "تفويض: " + (KIND[d.kind] || d.kind);
       row("في اليوم", d.per_day_usd + " دولار"); row("في المجموع", d.total_usd + " دولار", "big"); row("المدة", d.days + " يوم");
-      $("note").textContent = "التفويض معناه إنه ينفذ من غير ما يسألك كل مرة، جوا الأرقام دي.";
+      $("note").textContent = "التفويض معناه إنه ينفذ من غير ما يسألك كل مرة، جوا الأرقام دي." + (d.kind === "raise_budget" || d.kind === "activate_ad" ? " بعد آخر يوم الميزانية اللي وصلها بتفضل شغالة لحد ما حد ينزلها." : "");
     } else {
       $("title").textContent = "تشغيل بعد الإيقاف"; row("كان واقف عشان", d.stop); $("note").textContent = "بعد الموافقة الإعلانات والصرف ممكن يرجعوا.";
     }
+    if (signed().includes(d.serial)) $("note").textContent = "انت وافقت على الطلب ده قبل كده. موافقة تانية مش هتتقبل. " + $("note").textContent;
     show("show", true);
   } catch (e) { $("bad").textContent = "الكود ده مش مكتمل أو اتغير وهو بيتنسخ. اطلبه تاني."; show("bad", true); }
 };
-$("yes").onclick = async () => { $("out").value = await signRequest(code, keys.privateKey); show("show", false); show("done", true); };
+const signed = () => { try { return JSON.parse(localStorage.getItem("signed") || "[]"); } catch (e) { return []; } };
+$("yes").onclick = async () => {
+  try { localStorage.setItem("signed", JSON.stringify([...signed(), readRequest(code).d.serial].slice(-200))); } catch (e) { /* memory only */ }
+  $("out").value = await signRequest(code, keys.privateKey); show("show", false); show("done", true); };
 $("no").onclick = () => { show("show", false); $("in").value = ""; };
 for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => { const t = $(b.dataset.copy); t.select(); try { await navigator.clipboard.writeText(t.value); b.textContent = "اتنسخ"; } catch (e) { document.execCommand("copy"); } };
 if (location.hash.length > 1) { $("in").value = location.hash.slice(1); history.replaceState(null, "", location.pathname); }

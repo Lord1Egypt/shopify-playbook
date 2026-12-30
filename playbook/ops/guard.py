@@ -21,6 +21,7 @@ import os
 import re
 import secrets
 import tomllib
+import unicodedata
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -78,12 +79,34 @@ def unb64(text: str) -> bytes:
         return b""
 
 
+def plain(d: dict) -> None:
+    """Only what the owner's page shows exactly as it runs: known fields, simple values, no invisible or direction-changing characters, no number a phone would round."""
+    want = {"action": {"type", "store", "kind", "target", "params", "cost_usd", "reason", "undo", "serial", "after"},
+            "mandate": {"type", "store", "kind", "per_day_usd", "total_usd", "days", "serial", "after"}, "restart": {"type", "store", "stop", "serial", "after"}}.get(d.get("type"))
+
+    def ok(x, free: bool = False) -> bool:
+        if isinstance(x, str):
+            return all(unicodedata.category(c) not in ("Cf", "Cc", "Zl", "Zp", "Cs", "Co") or (free and c in "\n\u200c\u200d") for c in x)
+        return x is None or isinstance(x, bool) or (isinstance(x, (int, float)) and math.isfinite(x) and abs(x) < 2 ** 53)
+    texts, numbers = {"kind", "target", "store", "serial", "after"}, {"cost_usd", "per_day_usd", "total_usd", "days"}
+    if (want is None or set(d) != want or not all(isinstance(d[k], str) and ok(d[k]) for k in texts & want)
+            or not all(isinstance(d[k], (int, float)) and not isinstance(d[k], bool) and ok(d[k]) for k in numbers & want)
+            or not all(isinstance(d[k], str) and ok(d[k], True) for k in {"reason", "undo", "stop"} & want)
+            or ("params" in want and not (isinstance(d["params"], dict) and all(ok(k) and ok(v) for k, v in d["params"].items())))):
+        raise Refused("the request holds something the owner's page cannot show exactly (unknown field, nested value, invisible character or a number too long)")
+
+
+def action_of(d: dict) -> Action:
+    return Action(**{k: d[k] for k in ("kind", "target", "params", "cost_usd", "reason", "undo")})
+
+
 class Refused(Exception):
     """The action may not run. The message says why and what would allow it."""
 
 
 class Guard:
-    def __init__(self, state: Path, key: bytes | None = None, policy: dict | None = None, clock=now, public_key: str | None = None):
+    def __init__(self, state: Path, key: bytes | None = None, policy: dict | None = None, clock=now, public_key: str | None = None, store: str | None = None):
+        """store: its permanent domain. It is part of every code the owner signs, so a signature works in one store only."""
         self.state = Path(state)
         self.state.mkdir(parents=True, exist_ok=True)
         self.policy = policy or tomllib.loads((ROOT / "data" / "ops" / "policy.toml").read_text(encoding="utf-8"))
@@ -92,6 +115,7 @@ class Guard:
         self.public = unb64(pub) if pub else b""
         if pub and len(self.public) != 32:
             raise ValueError("OWNER_PUBLIC_KEY is not the code the approval page shows")
+        self.store = store if store is not None else os.environ.get("SHOPIFY_SHOP", "")
         self.clock = clock
         self.ledger = self.state / "ledger.jsonl"
 
@@ -201,17 +225,28 @@ class Guard:
         return bool(PAUSE_ALL.search(self.stopped or ""))
 
     def see_stop(self) -> None:
-        """A STOP written by hand leaves no log line. Write one, so that signatures given before it stay dead after the file is deleted."""
-        text = self.stopped
-        if text and not any(e["event"] == "stop" and e.get("text") == text for e in self.entries()):
-            self.log("stop", why="found on disk", text=text)
+        """A STOP written by hand leaves no log line. Write one, so that signatures given before it stay dead after the file is deleted.
+        The file's own time tells two hand-made stops with the same words apart."""
+        text, made = self.stopped, self._stop_time()
+        if text and not any(e["event"] == "stop" and (e.get("text"), e.get("made")) == (text, made) for e in self.entries()):
+            self.log("stop", why="found on disk", text=text, made=made)
+
+    def _stop_time(self) -> int | None:
+        try:
+            return (self.state / "STOP").stat().st_mtime_ns
+        except OSError:
+            return None
+
+    def _halt(self, es: list[dict], *more) -> str:
+        """The last stop or restart in the log. Every code carries it: what was signed before a stop never fits after it, whatever a clock says."""
+        return next((e["hash"] for e in reversed(es) if e["event"] in ("stop", "restart") or (e["event"], e.get("kind")) in more), "")
 
     def stop(self, why: str) -> None:
-        """A second stop adds nothing, except PAUSE ALL: that one is stronger than whatever stop is already there."""
+        """Every new reason is added to the file, the newest first: who lifts the stop has to read all of them."""
         old = self.stopped
-        if not old or (PAUSE_ALL.search(why) and not self.pause_all):
+        if not old or (why not in old and len(old) < 1500) or (PAUSE_ALL.search(why) and not self.pause_all):
             (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}" + (f"; before that: {old}" if old else ""), encoding="utf-8")
-        self._log_safe("stop", why=why, text=self.stopped)      # logged every time: each stop ends the signatures given before it
+        self._log_safe("stop", why=why, text=self.stopped, made=self._stop_time())      # logged every time: each stop ends the signatures given before it
 
     # --- owner approvals
 
@@ -226,11 +261,24 @@ class Guard:
         return p
 
     def request(self, a: Action) -> str:
+        """Writes the request, and writes it anew when its reason has changed, a day has passed or everything was stopped since: the owner signs today's numbers."""
         path = self._box("requests") / f"{a.id}.json"
-        if not path.exists():
-            path.write_text(json.dumps({**asdict(a), "asked": self.clock().isoformat()}, ensure_ascii=False, indent=1), encoding="utf-8")
-            self.log("request", id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, reason=a.reason, undo=a.undo)
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+            es = self.entries()
+            said = max((i for i, e in enumerate(es) if e["event"] == "request" and e.get("serial") == old["serial"]), default=-1)
+            fresh = ((old["reason"], old["undo"]) == (a.reason, a.undo) and said >= 0 and not any(e["event"] in ("stop", "restart") for e in es[said:])
+                     and self.clock() - dt.datetime.fromisoformat(old["asked"]) < dt.timedelta(hours=self.policy["platform"]["approval_hours"]))
+        except (OSError, ValueError, KeyError, TypeError):
+            fresh = False
+        if not fresh:
+            serial = secrets.token_hex(6)
+            self.log("request", id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, reason=a.reason, undo=a.undo, serial=serial)
+            path.write_text(json.dumps({**asdict(a), "asked": self.clock().isoformat(), "serial": serial}, ensure_ascii=False, indent=1), encoding="utf-8")
         return a.id
+
+    def serial(self, action_id: str) -> str:
+        return json.loads((self._box("requests") / f"{action_id}.json").read_text(encoding="utf-8")).get("serial", "")
 
     def requested(self, action_id: str) -> Action:
         """The request as written, only if its content still matches its id: what the owner reads is what will run."""
@@ -239,32 +287,43 @@ class Guard:
             raise Refused(f"no request {action_id}")
         d = json.loads(path.read_text(encoding="utf-8"))
         d.pop("asked", None)
+        serial = d.pop("serial", "")
         a = Action(**d)
         if a.id != action_id:
             raise Refused(f"request {action_id} was changed after it was written: refuse it")
         said = [e for e in self.entries() if e["event"] == "request" and e["id"] == action_id]
-        if not said or (said[-1]["reason"], said[-1]["undo"]) != (a.reason, a.undo):
+        if not said or (said[-1]["reason"], said[-1]["undo"], said[-1].get("serial", "")) != (a.reason, a.undo, serial):
             raise Refused(f"the reason of request {action_id} is not the one that was logged: refuse it")
         return a
 
     # --- signatures from the owner's phone
 
     @staticmethod
-    def _code(d: dict) -> str:
-        return "pbq1." + b64(json.dumps(d, ensure_ascii=False, sort_keys=True).encode())
+    def _text(d: dict) -> bytes:
+        return json.dumps(d, ensure_ascii=False, sort_keys=True).encode()
+
+    def _code(self, d: dict) -> str:
+        d = {**d, "store": self.store}
+        plain(d)
+        return "pbq1." + b64(self._text(d))
 
     def code_for(self, action_id: str) -> str:
         """What the owner pastes into tools/approve.html. It holds the action itself, so the phone shows what will run."""
-        return self._code({"type": "action", **asdict(self.requested(action_id))})
+        a = self.requested(action_id)
+        self.see_stop()
+        return self._code({"type": "action", **asdict(a), "serial": self.serial(action_id), "after": self._halt(self.entries())})
 
     def code_for_mandate(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> str:
         self._mandate_ok(kind, per_day_usd, total_usd, days)
-        return self._code({"type": "mandate", "kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "days": days})
+        self.see_stop()
+        return self._code({"type": "mandate", "kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "days": days, "serial": secrets.token_hex(6),
+                           "after": self._halt(self.entries(), ("mandate", kind))})
 
     def code_for_restart(self) -> str:
         if not self.stopped:
             raise Refused("nothing is stopped")
-        return self._code({"type": "restart", "stop": self.stopped})
+        self.see_stop()
+        return self._code({"type": "restart", "stop": self.stopped, "serial": secrets.token_hex(6), "after": self._halt(self.entries())})
 
     def _signed(self, token: str, in_time: bool = True) -> tuple[dict, dict]:
         """(what was signed, stamp) of an answer of the page, or Refused."""
@@ -275,10 +334,15 @@ class Guard:
             raise Refused("this is not signed with the owner's key, or it was changed on the way")
         try:
             d, stamp = (json.loads(unb64(x)) for x in parts[1:3])
+            plain(d)
+            if self._text(d) != unb64(parts[1]):
+                raise ValueError
             start, until = (dt.datetime.fromisoformat(stamp[k]) for k in ("from", "until"))
             long = dt.timedelta(days=d["days"]) if d["type"] == "mandate" else dt.timedelta(hours=self.policy["platform"]["approval_hours"])
         except (ValueError, KeyError, TypeError):
             raise Refused("the signed text cannot be read") from None
+        if d["store"] != self.store:
+            raise Refused(f"this was signed for the store {d['store'] or 'without a name'}, not for {self.store or 'this one'}")
         if in_time and not start - dt.timedelta(minutes=10) <= self.clock() < until:
             raise Refused("the signature is not valid at this time: check the phone's clock, or ask again")
         if until - start > long + dt.timedelta(minutes=1):
@@ -288,26 +352,30 @@ class Guard:
     def accept(self, token: str) -> str:
         """Takes the page's answer. Anyone may hand it in: only the owner could have made it."""
         d, stamp = self._signed(token)
+        self.see_stop()
         es = self.entries()
-        if any(e.get("nonce") == stamp["nonce"] for e in es):
-            raise Refused("this signature was already used")
+        if any(e["event"] in ("approve", "mandate", "restart") and (e.get("nonce") == stamp["nonce"] or e.get("serial") == d["serial"]) for e in es):
+            raise Refused("this request was already signed and used: ask again if it is needed twice")
+        used = {"nonce": stamp["nonce"], "serial": d["serial"], "by": "phone"}
         if d["type"] == "restart":
-            if d["stop"] != self.stopped:
-                raise Refused("the stop has changed since: ask the owner again")
-            self.log("restart", nonce=stamp["nonce"], was=d["stop"])
+            if d["after"] != self._halt(es) or d["stop"] != self.stopped:
+                raise Refused("there is another stop since this was signed: `ops restart` prints a new code, show the owner the new reason")
+            self.log("restart", was=d["stop"], **used)
             (self.state / "STOP").unlink()
-            return "the stop is lifted. Signatures from before it stay void"
-        if any(e["event"] == "stop" and when(e) >= dt.datetime.fromisoformat(stamp["from"]) for e in es) or self.stopped:
-            raise Refused("everything was stopped after this was signed: ask the owner again")
+            return "the stop is lifted. Signatures from before it stay void. Ads that were paused stay paused: docs/runbooks.md rb.restart"
+        if self.stopped:
+            raise Refused(f"everything is stopped: {self.stopped}")
+        if d["after"] != self._halt(es, *([("mandate", d["kind"])] if d["type"] == "mandate" else [])):
+            raise Refused("there was a stop, a restart or a newer mandate after this code was printed: ask the owner again with a new one")
         body = {"token": token, "nonce": stamp["nonce"], "from": stamp["from"], "until": stamp["until"]}
         if d["type"] == "action":
-            a = Action(**{k: v for k, v in d.items() if k != "type"})
+            a = action_of(d)
             (self._box("approvals") / f"{a.id}.json").write_text(json.dumps({**body, "id": a.id, "kind": a.kind}), encoding="utf-8")
-            self.log("approve", id=a.id, until=stamp["until"], nonce=stamp["nonce"], by="phone")
+            self.log("approve", id=a.id, until=stamp["until"], **used)
             return f"approved once: {a.kind} {a.target}, up to {a.cost_usd:.2f} USD"
         self._mandate_ok(d["kind"], d["per_day_usd"], d["total_usd"], d["days"])
         (self._box("mandates") / f"{d['kind']}.json").write_text(json.dumps({**body, "kind": d["kind"], "per_day_usd": d["per_day_usd"], "total_usd": d["total_usd"]}), encoding="utf-8")
-        self.log("mandate", kind=d["kind"], per_day_usd=d["per_day_usd"], total_usd=d["total_usd"], until=stamp["until"], nonce=stamp["nonce"], by="phone")
+        self.log("mandate", kind=d["kind"], per_day_usd=d["per_day_usd"], total_usd=d["total_usd"], until=stamp["until"], **used)
         return f"mandate for {d['kind']}: {d['per_day_usd']} USD a day, {d['total_usd']} USD in total, {d['days']} days"
 
     def approve(self, action_id: str) -> None:
@@ -349,7 +417,7 @@ class Guard:
             raise Refused(f"{path.name}: not readable") from None
         if self.public:         # the file is only a copy: everything that counts is read out of the signed text again
             said, stamp = self._signed(str(d.get("token", "")), in_time=False)
-            d = {**stamp, "kind": said.get("kind"), **({"id": Action(**{k: v for k, v in said.items() if k != "type"}).id} if said["type"] == "action" else
+            d = {**stamp, "kind": said.get("kind"), **({"id": action_of(said).id} if said["type"] == "action" else
                                                        {"per_day_usd": said.get("per_day_usd"), "total_usd": said.get("total_usd")})}
         else:
             sig = d.pop("sig", "")
@@ -365,9 +433,9 @@ class Guard:
         at = next((i for i, e in enumerate(es) if e["event"] in ("approve", "mandate") and e.get("nonce") == d.get("nonce")), None)
         if at is None:
             raise Refused(f"{path.name}: this signature was never logged")
-        if any(e["event"] == "stop" for e in es[at:]):         # a stop ends every signature given before it, by order in the log and not by clock
+        if any(e["event"] in ("stop", "restart") for e in es[at:]):         # a stop ends every signature given before it, by order in the log and not by clock
             return None
-        return None if any(e["event"] == "start" and e.get("nonce") == d["nonce"] and "id" in must for e in es) else d       # one approval, one write
+        return None if any(e["event"] == "start" and e.get("nonce") == d["nonce"] and "id" in must for e in es) else {**d, "_logged": es[at]["hash"]}       # one approval, one write
 
     def last_raise(self, target: str) -> dt.datetime | None:
         return max((when(e) for e in self._exposed() if e["kind"] in ("raise_budget", "activate_ad") and e["target"] == target), default=None)
@@ -382,8 +450,8 @@ class Guard:
             return "approval"
         m = self._valid(self._box("mandates") / f"{a.kind}.json", kind=a.kind)
         if m:
-            start, until = dt.datetime.fromisoformat(m["from"]), dt.datetime.fromisoformat(m["until"])
-            used = [e for e in self._exposed() if e.get("by") == "mandate" and e["kind"] == a.kind and when(e) >= start]
+            until, es = dt.datetime.fromisoformat(m["until"]), self._exposed(since=m["_logged"])         # by order in the log: a phone's clock may run ahead
+            used = [e for e in es if e.get("by") == "mandate" and e["kind"] == a.kind]
 
             def full(cost: float, at: dt.datetime) -> float:
                 return cost * max(1, math.ceil((until - at).total_seconds() / 86400)) if a.kind in BUDGET else cost
@@ -397,9 +465,11 @@ class Guard:
     def _today(self) -> dt.date:
         return self.clock().astimezone(dt.timezone.utc).date()
 
-    def _exposed(self) -> list[dict]:
-        """Every write that was started, minus those a person or a read-back proved not to have happened."""
+    def _exposed(self, since: str | None = None) -> list[dict]:
+        """Every write that was started, minus those a person or a read-back proved not to have happened. since: the hash of a log line."""
         es = self.entries()
+        if since:
+            es = es[next(i for i, e in enumerate(es) if e["hash"] == since):]
         undone = {e["start"] for e in es if e["event"] == "resolved" and not e["happened"]}
         return [e for e in es if e["event"] in EXPOSED and e["hash"] not in undone]
 
@@ -445,6 +515,17 @@ class Guard:
             if not math.isfinite(amount) or abs(amount - a.cost_usd) > 0.011:
                 raise Refused(f"stated cost {a.cost_usd:.2f} does not match the amount {a.params['amount']}")
 
+        if a.kind == "start_subscription" and not (a.params.get("period") in ("month", "year") and self._same(a.params.get("amount"), a.cost_usd)):
+            raise Refused("start_subscription needs params amount (USD, equal to the cost) and period (month or year): what is charged again and again")
+        if a.kind == "send_marketing_message":
+            n, each = a.params.get("recipients"), a.params.get("price_each")
+            if not (isinstance(n, int) and n > 0 and isinstance(each, (int, float)) and each >= 0 and self._same(n * each, a.cost_usd)):
+                raise Refused("send_marketing_message needs params recipients and price_each (USD), and the cost is their product: 0 only when sending is free")
+
+    @staticmethod
+    def _same(x, cost: float) -> bool:
+        return isinstance(x, (int, float)) and math.isfinite(x) and abs(x - cost) <= 0.011
+
     def check(self, a: Action, live: dict | None = None) -> str:
         """Returns how the action is allowed ("auto", "approval", "mandate") or raises Refused.
 
@@ -469,7 +550,7 @@ class Guard:
         if any(e["id"] == a.id and when(e).date() == self._today() for e in exposed):
             raise Refused("the same action already ran today")
         caps = self.policy["caps_usd"]
-        if a.kind in SPENDING:
+        if a.kind in SPENDING or (a.kind == "send_marketing_message" and a.cost_usd > 0):
             if a.cost_usd <= 0:
                 raise Refused("a spending action must state what it can cost")
             if a.cost_usd > caps["per_action"]:
@@ -533,6 +614,8 @@ class Guard:
             now_usd = float(current())
             if a.kind == "lower_budget" and not float(a.params["to"]) < now_usd:
                 raise Refused(f"the budget is {now_usd:.2f} now: {a.params['to']} would not lower it")
+            if a.kind == "activate_ad" and now_usd > float(a.params["to"]) + 0.02:
+                raise Refused(f"the ad's budget is {now_usd:.2f}, over the {a.params['to']} that was approved: lower it first")
             if a.kind == "raise_budget" and abs(now_usd - float(a.params["from"])) > 0.02:
                 raise Refused(f"the budget is {now_usd:.2f} now, not {a.params['from']}: somebody changed it, decide again")
         base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"), nonce=self._nonce)

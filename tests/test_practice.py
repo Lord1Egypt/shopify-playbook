@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -55,12 +56,19 @@ class Weeks(unittest.TestCase):
                     self.assertIn("approved once", self.ops("accept", self.world().owner_signs(c)))
                 out += self.ops("live", "write")
             paused += out.count("وقفت إعلان")
-            raised += out.count("زوّد ميزانية ad:")
+            raised += out.count("زوّدت ميزانية")
         t = self.world().truth()
         by = {x["product"]: x for x in t["products"]}
         self.assertGreaterEqual(paused, 3)
+        self.assertGreaterEqual(raised, 1)
         self.assertFalse(any(x["ad_runs"] for x in by.values() if x["true_cost_per_order"] > 50))       # clear losers are off on every platform
         self.assertIn("log intact", self.ops("log"))
+
+    def new(self, seed=3, lang="en"):
+        shutil.rmtree(self.p.dir, ignore_errors=True)
+        self.p.new(seed)
+        f = self.p.dir / "practice.env"
+        f.write_text(f.read_text().replace("OWNER_LANG=ar-EG", f"OWNER_LANG={lang}"))
 
     @unittest.skipUnless(shutil.which("openssl"), "no openssl")
     def test_every_trouble_is_noticed(self):
@@ -68,8 +76,7 @@ class Weeks(unittest.TestCase):
                 "stockout": "stock covers", "disputes": "disputes on", "payout_late": "payout", "untagged": "no known product tag", "refunds": "refund rate"}
         for what, text in want.items():
             with self.subTest(what):
-                shutil.rmtree(self.p.dir, ignore_errors=True)
-                self.p.new(3)
+                self.new()
                 for x in self.p.w["cpa"]:
                     self.p.w["cpa"][x] = 5.0        # everything sells, so there is something to hit
                 self.p.next(8 if what != "refunds" else 27)
@@ -78,7 +85,65 @@ class Weeks(unittest.TestCase):
                 if what == "runaway":
                     self.p.next()
                     self.p.ship()
-                self.assertIn(text, self.ops("live", "write"))
+                out = self.ops("live", "write")
+                self.assertIn(text, out)
+                self.assertNotIn("Nothing needs you today", out)
+                on = sum(a["active"] for a in self.world().w["ads"].values())
+                if what in ("runaway", "wrong_price", "disputes"):
+                    self.assertEqual(on, 0)
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_the_owner_reads_arabic(self):
+        """No English word is left in what goes to the owner, whatever went wrong. Names of platforms, products and money may stay."""
+        for what in practice.TROUBLE:
+            with self.subTest(what):
+                self.new(5, "ar-EG")
+                for x in self.p.w["cpa"]:
+                    self.p.w["cpa"][x] = 5.0
+                self.p.next(27)
+                self.p.ship()
+                self.p.hit(what)
+                self.p.next()
+                if what.endswith("_token"):
+                    self.ops("live", "write")
+                    self.p = self.world()
+                    self.p.next()
+                text = "\n".join(x for x in self.ops("live", "write").splitlines() if not x.startswith(("(note)", "(refused)", "PRACTICE")))
+                text = re.sub(r"Practice product \d|Test \d|New idea|USD|TikTok|Google|Meta|Shopify\w*|tiktok|google|https?://\S+|\(.*?\)|\b[0-9a-f]{16}\b", "", text)
+                self.assertEqual(re.findall(r"[A-Za-z]{3,}", text), [], text)
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_practice_and_real_never_mix(self):
+        self.new()
+        self.p.next()
+        with mock.patch.dict(os.environ, {"SHOPIFY_SHOP": "real.myshopify.com", "OWNER_KEY": "real", "META_SYSTEM_USER_TOKEN": "real"}):
+            for words in (("stop",), ("pause-all",)):
+                with self.assertRaisesRegex(SystemExit, "NOTHING IS STOPPED"):
+                    self.ops(*words)
+            self.ops("live", "read")
+            self.assertEqual((os.environ["SHOPIFY_SHOP"], os.environ["META_SYSTEM_USER_TOKEN"], os.environ.get("OWNER_KEY")), (practice.SHOP, "practice", None))
+        with mock.patch.dict(os.environ, {"PRACTICE": "0"}), self.assertRaisesRegex(SystemExit, "unset PRACTICE"):
+            self.ops("live", "read")
+        os.environ.pop("PRACTICE")
+        with mock.patch.dict(os.environ, {"SHOPIFY_SHOP": practice.SHOP}), self.assertRaisesRegex(SystemExit, "belongs to the practice store"):       # practice variables loaded by mistake in real mode
+            self.ops("requests")
+
+    @unittest.skipUnless(shutil.which("openssl"), "no openssl")
+    def test_way_back_after_a_stop(self):
+        self.new()
+        self.p.next(5)
+        self.p.ship()
+        self.p.hit("wrong_price")
+        self.assertIn("approved price", self.ops("live", "write"))
+        out = self.ops("restart")
+        self.assertIn("CAREFUL", out)
+        bad = next(k for k, x in self.world().w["products"].items() if x["price"] < 40)
+        self.p.hand(f"{bad}=49.00")
+        self.ops("live", "dry")
+        out = self.ops("restart")
+        self.assertNotIn("CAREFUL", out)
+        self.assertIn("lifted", self.ops("accept", self.world().owner_signs(out.split(": ")[-1])))
+        self.assertIn("No ad is running", self.ops("live", "write"))
 
     def test_other_hosts_are_never_opened(self):
         self.p.w = {"broken": []}
