@@ -892,7 +892,7 @@ def _sorted_orders(g, hold: dict):
         kind = "batch" if "refund rate" in why else "price" if "nobody approved" in why else ""
         if kind and pid not in wait and (p := shop.product(f"gid://shopify/Product/{pid}")) and p["status"] not in ON_SALE:       # back on sale is the owner's signature that it is repaired
             wait[pid] = kind
-    s = handoff.sort(shop, eco, conf.get("store", {}), done, g.policy["caps_usd"]["supplier_per_day"], handoff.today(g), wait, handoff.marks(folder), g.clock().date())
+    s = handoff.sort(shop, eco, conf.get("store", {}), done, g.policy["caps_usd"]["supplier_per_day"], handoff.today(g), wait, handoff.marks(folder), g.clock().date(), handoff.gone_out(g))
     old, back = handoff.waiting(folder, done), {}
     for f in old:
         with contextlib.suppress(Refused, OSError):

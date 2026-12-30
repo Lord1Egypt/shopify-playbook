@@ -52,6 +52,8 @@ def advice(why: str) -> str:
         return "see which pieces still go, then tag it `part-ok`"
     if why.startswith("not in state/products.toml"):
         return "write its block with landed_cost (rb.launch), or send it by hand and note its id in state/processed.txt"
+    if why.startswith("it went to the supplier"):
+        return "put state/processed.txt back from a copy, or write its long id there, a line each. Only when the supplier says in writing that it never left: tag it `again`"
     if why.startswith("possible bad batch"):
         return "rb.bad-batch: look at a piece first. The goods are fine: `ops publish <product>`, signed, and it goes with the next file. They are not: refund it"
     if why.startswith("no money"):
@@ -224,8 +226,8 @@ class Sorted:
         return [f"{name}: {'; '.join(why)}" for _, name, why in self.held]
 
 
-def sort(shop, eco: dict, store: dict, processed: set[str], cap: float, spent: float = 0.0, wait: dict[str, str] = {}, given: dict[str, str] = {}, day: dt.date | None = None) -> Sorted:
-    """spent: goods handed over already today. wait: Report.hold. given: `marks` of what went out."""
+def sort(shop, eco: dict, store: dict, processed: set[str], cap: float, spent: float = 0.0, wait: dict[str, str] = {}, given: dict[str, str] = {}, day: dt.date | None = None, sent: dict[str, str] = {}) -> Sorted:
+    """sent: `gone_out`. spent: goods handed over already today. wait: Report.hold. given: `marks` of what went out."""
     out, seen, known = Sorted(), {}, set()
     for o in sorted(shop.open_orders(), key=lambda o: order_key(o["id"]) not in processed and o["id"] not in processed):       # handed over ones first: a double of them is a double too
         key = order_key(o["id"])
@@ -241,6 +243,8 @@ def sort(shop, eco: dict, store: dict, processed: set[str], cap: float, spent: f
             else:
                 out.open[key] = why_all(o, eco, store, {}, wait)
                 why = why_all(o, eco, store, seen, wait)
+                if key in sent and not (why and why[0].startswith("no money")) and "again" not in {t.lower() for t in o.get("tags") or []}:
+                    why = [f"it went to the supplier in {sent[key]}, and state/processed.txt does not hold it any more", *why]
             goods = 0.0 if why or why is None else sum(float(eco[x["product"]["id"].rsplit("/", 1)[1]]["landed_cost"]) * x["quantity"] for x in o["lineItems"]["nodes"])
             if not math.isfinite(goods):
                 raise ValueError("landed_cost is not a number")
@@ -359,8 +363,13 @@ def handed(file: Path, processed: Path, guard: Guard, dry_run: bool = False, bac
         fh.write("\n" if torn else "")
         fh.writelines(x + "\n" for x in new)
     if new or not counted:
-        guard.log("handed", file=file.name, orders=len(new), goods_usd=0.0 if counted else cost)
+        guard.log("handed", file=file.name, orders=len(new), goods_usd=0.0 if counted else cost, ids=new)
     return len(new)
+
+
+def gone_out(guard: Guard) -> dict[str, str]:
+    """{long id: file} of every order the log has as handed over, whatever happened to state/processed.txt since."""
+    return {i: e["file"] for e in guard.entries() if e["event"] == "handed" for i in e.get("ids", ())}
 
 
 def today(guard: Guard) -> float:

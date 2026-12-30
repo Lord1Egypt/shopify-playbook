@@ -58,6 +58,18 @@ class Found(Store):
         self.assertIn("1 orders got", self.ops("track"))
         self.assertIn("\nPRAC1234567,5000000001\n", "\n" + (self.dir / "tracking_sent.csv").read_text(encoding="utf-8", errors="replace"))
 
+    def test_a_lost_processed_file_sends_nothing_twice(self):
+        out = self.ops("handoff")
+        self.ops("handed", re.search(r"written: (\S+\.csv)", out)[1])
+        for f in [self.dir / "processed.txt", *(self.dir / "handoff").glob("2*")]:       # the file with the addresses goes after two weeks
+            f.unlink()
+        out = self.ops("handoff")
+        self.assertRegex(out, r"look first: #0001: it went to the supplier in \S+, and state/processed.txt does not hold it any more")
+        self.assertNotIn("written: ", out)
+        with self.world() as p:
+            p.w["orders"][0]["tags"] = ["again"]
+        self.assertIn("1 orders ready", self.ops("handoff"))
+
     def test_an_ad_whose_product_lost_its_block(self):
         f = self.dir / "products.toml"
         f.write_text(re.sub(r"(?s)\[product\.8000000001\].*?(?=\[product)", "", f.read_text(encoding="utf-8")), encoding="utf-8")
