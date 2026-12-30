@@ -3,7 +3,7 @@
 State on 2026-12-30, evening. Usable: a model that saw only this repo can take an owner from the intake to a launched product in the practice store.
 
 ## Verified
-- 513 automated tests in 25 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
+- 526 automated tests in 26 modules: economics by hand-worked examples, simulation invariants, ad decision rule, guard (forged, expired, reused approvals, caps, loss limit, broken log), loop incidents, hand-off, replies, API clients against scripted answers, templates against their facts.
 - 5,402 facts with source, date and quote; the linter checks that the number is in the quote. Two Egyptian shop prices carry a reader's note instead of page text and say so. 277 of the 373 newest facts that move money were opened a second time: 2 wrong, both corrected.
 - Numbers repeated in prose are tied to `results/*.csv` by `data/quotes.toml`; `check` fails when they differ.
 - The clients for Shopify, Meta, TikTok and Google Ads answer 82 request and answer samples from the platforms' documentation (`tests/contracts`); a made-up store runs behind them for weeks (`ops practice`).
@@ -16,7 +16,11 @@ State on 2026-12-30, evening. Usable: a model that saw only this repo can take a
 - A shop outside Shopify: `shop <file.csv>` turns a settlement or order export into money per item, losers first, against the last file. Column names stand on a public page for Trendyol (API), noon (two reports), Amazon (V2) and EasyOrders (API). For the panel files of Trendyol, Hepsiburada, Jumia, Taager and EasyOrders they are guesses, checked with invented files only.
 - Daily budgets of tagged TikTok ad groups and Google campaigns go down by code (`tests/test_budgets.py`): Google is read back at once, TikTok by the next run, which pauses the ad if the budget did not fall.
 
+- Stops, played for 40 stores of 60 days: a tagged ad that somebody starts during a stop over money, price, loss or unreadable numbers is paused by the next live run. A damaged log of approvals has a way back, `ops log repair`: every readable payment, refund and hand-over stays known, what is lost counts as used up.
+
 ## Known limits
+- Plain stops (`ops stop "reason"`, a write that did not read back, an ad that could not be paused, a repaired log) leave running ads on: `ops pause-all` is the switch for these.
+- After a log repair whose lost lines may be from this month no command starts or raises an ad before the 1st, although the ad platform still shows the month's spend: strict on purpose.
 - Two samplings of the same case differ by 1 to 2 points of loss: do not choose between options that lie closer.
 - Orders are shared between ads by spend: an order that came without an ad is credited to an ad.
 - `ops by-hand` switches off only Google campaigns that carry the product tag. Every other ad started by hand ends by a warning, not by code.
