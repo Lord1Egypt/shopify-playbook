@@ -106,6 +106,32 @@ accessed = 2026-12-30
 confidence = "high"
 notes = "The client filters by whole days with :>= only, so nothing changes for it."
 
+[[fact]]
+id = "shopify.ids.no_order"
+market = "global"
+claim = "Shopify: from January 18, 2027 at the earliest a newer record may have a lower id, in every API version"
+value = 2027-01-18
+unit = "date"
+source_url = "https://shopify.dev/changelog/posts/shopify-ids-are-opaque-strings-and-will-no-longer-imply-order"
+source_type = "official"
+quote = "New IDs don't follow this pattern, so a lower ID no longer means that the record was created earlier."
+derived = "January 18, 2027: the earliest date the page gives"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Never sort or page by id: give a sortKey or filter by day. Ids stay numeric until at least April 18, 2028, so the tag [pb:PRODUCT_ID] holds. API 2027-04 sorts by creation time by default."
+
+[[fact]]
+id = "shopify.disputes.filter"
+market = "global"
+claim = "Shopify Payments: the list of disputes can be filtered by the day a dispute began, and has no sort key"
+value = "initiated_at"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount"
+source_type = "official"
+quote = "initiated_at"
+accessed = 2026-12-30
+confidence = "high"
+
 [[gap]]
 question = "Column names of the Excel that Trendyol's seller panel gives out (Finans, Sipariş Kayıtları)"
 tried = "developers.trendyol.com v2.0 and v3.0 name the API fields only; tools1984.com describes the export without headers"

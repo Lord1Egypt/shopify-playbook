@@ -169,8 +169,10 @@ class Shopify:
         return self.gql("query { shop { name myshopifyDomain currencyCode ianaTimezone timezoneOffsetMinutes plan { publicDisplayName shopifyPlus partnerDevelopment } } }")["shop"]
 
     def disputes(self) -> list[dict] | None:
-        """The newest 50 of Shopify Payments. None = the store has no such account or the scope is missing: unknown, not zero."""
-        acc = self.gql("query { shopifyPaymentsAccount { disputes(first: 50, reverse: true) { edges { node { id status type initiatedAt evidenceDueBy amount { amount currencyCode } } } } } }")["shopifyPaymentsAccount"]
+        """The last 120 days of Shopify Payments. None = the store has no such account or the scope is missing: unknown, not zero.
+        By day and not "the newest 50": without a sort key the list may run by id, and ids stop growing with time (F:shopify.ids.no_order)."""
+        since = (dt.datetime(1970, 1, 1) + dt.timedelta(seconds=self.clock(), days=-120)).date()
+        acc = self.gql("query($q: String!) { shopifyPaymentsAccount { disputes(first: 100, reverse: true, query: $q) { edges { node { id status type initiatedAt evidenceDueBy amount { amount currencyCode } } } } } }", {"q": f"initiated_at:>='{since}'"})["shopifyPaymentsAccount"]
         return None if acc is None else [e["node"] for e in acc["disputes"]["edges"]]
 
     def payouts(self) -> list[dict] | None:

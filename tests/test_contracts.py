@@ -163,6 +163,18 @@ class ShopifyContract(unittest.TestCase):
         late.token()
         self.assertGreater(LiveWorld(late, NoMeta(), {}, set(), "2026-08-01")._processor(dt.date(2026, 8, 13), {}, {})["payout_days_late"], 2)
 
+    def test_disputes_are_asked_by_day_not_by_id(self):
+        """From January 2027 a new dispute may carry a lower id than an old one."""
+        s = self.shop(contract("shopify/disputes")["response"])
+        s.clock = lambda: dt.datetime(2027, 1, 30, tzinfo=UTC).timestamp()
+        self.assertEqual(len(s.disputes()), len(contract("shopify/disputes")["response"]["data"]["shopifyPaymentsAccount"]["disputes"]["edges"]))
+        self.assertEqual(json.loads(self.net.calls[-1]["body"])["variables"], {"q": "initiated_at:>='2026-10-02'"})
+
+    def test_nothing_that_2027_01_removes_is_used(self):
+        code = "".join(f.read_text(encoding="utf-8") for f in (ROOT / "playbook" / "ops").glob("*.py"))
+        for gone in ("automaticDiscounts", "DiscountAutomaticConnection", "marketCurrencySettingsUpdate", "MetaobjectAdminAccess", "metafieldInteger"):       # F:shopify.api.2027-01.stable
+            self.assertNotIn(gone, code)
+
     def test_no_right_to_the_payments_account_does_not_blind_the_loop(self):
         none = {"data": {"orders": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}
         s = self.shop(none, token={**contract("shopify/token")["response"], "scope": "read_orders,read_shopify_payments_disputes"})
