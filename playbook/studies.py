@@ -66,8 +66,8 @@ def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
         return "do not start"
     if s["p_loss"] >= 0.6:
         return "bounded test only"
-    if "cpm" in weak:
-        return "measure ad cost first"      # looks good only because an unsourced number says so
+    if "cpm" in weak or "model" in weak:
+        return "measure first"      # looks good only because unsourced numbers say so
     return "start with limits"
 
 
@@ -76,7 +76,8 @@ def weak_inputs(mk: str, md: str) -> list[str]:
     raw = params.load_raw("markets")[mk]
     c = scenario.build(mk, md)
     use = ["cpm"] + (["cod_refuse"] if c.order.cod_share > 0.1 else []) + (["local_delivery"] if c.order.delivery > 0 else [])
-    return [k for k in use if raw[k]["src"] in ("K", "H")]
+    low = ["model"] if scenario.tables()["models"][md]["confidence"] == "low" else []
+    return [k for k in use if raw[k]["src"] in ("K", "H")] + low
 
 
 def _feas(job):

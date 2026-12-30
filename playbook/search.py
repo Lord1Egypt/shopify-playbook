@@ -1,0 +1,68 @@
+"""One search over every record in the repo, so a model loads the few rows it needs instead of whole files."""
+
+from __future__ import annotations
+
+import csv
+import functools
+import json
+import re
+import tomllib
+
+from . import ROOT, facts
+
+WEIGHT = {"id": 4, "name": 4, "title": 4, "claim": 3, "claim_ar": 2, "trigger": 3, "topic": 3, "practice": 3, "lesson": 2, "use": 2}
+
+
+@functools.cache
+def rows() -> list[dict]:
+    out = [{"kind": "fact", **f} for f in facts.load().facts.values()]
+    for path in sorted((ROOT / "data").rglob("*.toml")):
+        if path.parent.name in ("facts", "model", "ops") or path.name == "intake.example.toml":
+            continue
+        for kind, items in tomllib.loads(path.read_text(encoding="utf-8")).items():
+            if isinstance(items, list):
+                out += [{**r, **({"subkind": r["kind"]} if "kind" in r else {}), "kind": kind, "file": str(path.relative_to(ROOT))}
+                        for r in items if isinstance(r, dict)]
+    idx = ROOT / "templates" / "index.toml"
+    if idx.exists():
+        out += [{"kind": "template", **{**r, "file": "templates/" + r["file"]}} for r in tomllib.loads(idx.read_text(encoding="utf-8")).get("template", [])]
+    return out
+
+
+def find(query: str, kind: str | None = None, market: str | None = None, limit: int = 12) -> list[dict]:
+    words = [w for w in re.split(r"[\s,]+", query.lower()) if w]
+    scored = []
+    for r in rows():
+        if kind and r["kind"] != kind:
+            continue
+        if market:
+            m = r.get("market") or r.get("markets") or []
+            m = [m] if isinstance(m, str) else m
+            if m and not ({x.upper() for x in m} & {market.upper(), "GLOBAL"}):
+                continue
+        text = {k: json.dumps(v, ensure_ascii=False, default=str).lower() for k, v in r.items()}
+        whole = " ".join(text.values())
+        hits = [w for w in words if w in whole]
+        if len(hits) < max(1, len(words) - (len(words) > 3)):       # with four or more words, one may miss
+            continue
+        score = 10 * len(hits) + sum(WEIGHT.get(k, 1) * sum(w in t for w in words) for k, t in text.items())
+        scored.append((score, r))
+    scored.sort(key=lambda x: (-x[0], str(x[1].get("id"))))
+    return [r for _, r in scored[:limit]]
+
+
+def get(ident: str) -> dict | None:
+    ident = ident.removeprefix("F:")
+    return next((r for r in rows() if r.get("id") == ident), None)
+
+
+def line(r: dict) -> str:
+    if r["kind"] == "fact":
+        return f"F:{r['id']} = {r['value']} {r['unit']} [{r['market']}] ({r['confidence']}, read {r['accessed']}) {r.get('claim') or r.get('claim_ar')} <{r['source_url']}>"
+    head = r.get("title") or r.get("name") or r.get("claim") or r.get("trigger") or r.get("practice") or r.get("lesson") or r.get("use") or ""
+    return f"{r['kind']}:{r.get('id')} {str(head)[:220]} ({r['file']})"
+
+
+def results(name: str, **where) -> list[dict]:
+    with open(ROOT / "results" / f"{name}.csv", encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if all(str(r[k]) == str(v) for k, v in where.items() if v is not None)]

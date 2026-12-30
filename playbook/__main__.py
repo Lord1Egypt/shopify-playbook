@@ -1,0 +1,282 @@
+"""python3 -m playbook <command>. Every command prints JSON or one line per record, for a model to read."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tomllib
+from pathlib import Path
+
+from . import ROOT
+
+STATE = ROOT / "state"
+
+
+def show(x) -> None:
+    print(json.dumps(x, ensure_ascii=False, indent=1, default=str))
+
+
+def pairs(items: list[str]) -> dict:
+    out = {}
+    for s in items or []:
+        k, _, v = s.partition("=")
+        if not v:
+            raise SystemExit(f"--set wants scope.name=value, got {s}")
+        try:
+            out[k] = float(v)
+        except ValueError:
+            out[k] = v
+    return out
+
+
+def c_check(a):
+    from . import facts, params, records
+    reg = facts.load()
+    errs = reg.errors + params.lint(reg) + records.lint() + records.lint_cards(set(reg.facts), records.record_ids()) + facts.check_citations(reg)
+    for e in errs:
+        print(e)
+    print(f"{len(reg.facts)} facts, {len(reg.gaps)} open gaps, {len(facts.stale(reg))} older than {facts.STALE_DAYS} days, {len(errs)} errors")
+    return 1 if errs else 0
+
+
+def c_find(a):
+    from . import search
+    rows = search.find(" ".join(a.words), a.kind, a.market, a.limit)
+    for r in rows:
+        print(search.line(r))
+    if not rows:
+        print("nothing found: try fewer or other words, then `gaps`, then look it up and add it (docs/research/PROTOCOL.md)")
+
+
+def c_show(a):
+    from . import search
+    r = search.get(a.id)
+    show(r if r else {"error": f"no record {a.id}"})
+    return 0 if r else 1
+
+
+def c_gaps(a):
+    from . import facts
+    hit = [json.dumps(g, ensure_ascii=False, default=str) for g in facts.load().gaps]
+    hit = [x for x in hit if not a.word or a.word.lower() in x.lower()]
+    print("\n".join(hit + [f"{len(hit)} open gaps"]))
+
+
+def c_stale(a):
+    from . import facts
+    rows = sorted(facts.stale(facts.load(), days=a.days), key=lambda f: f["accessed"])
+    for f in rows:
+        print(f"{f['accessed']} {f['id']} <{f['source_url']}>")
+    print(f"{len(rows)} facts older than {a.days} days")
+
+
+def c_sources(a):
+    from . import facts, sources
+    items = [f for f in facts.load().facts.values() if a.match in f["id"] or a.match == f["file"].removesuffix(".toml")]
+    rows = sources.verify(items[: a.limit], pause=a.pause)
+    for r in rows:
+        if r["state"] != "found":
+            print(f"{r['state']:10} {r['status']} {r['id']} <{r['url']}>")
+    count = {s: sum(r["state"] == s for r in rows) for s in ("found", "changed", "missing", "unreadable")}
+    print(json.dumps(count))
+
+
+def _case(a):
+    from . import scenario
+    return scenario.build(a.market.upper(), a.model, pairs(a.set))
+
+
+def c_unit(a):
+    from . import adtest, economics
+    c = _case(a)
+    show({"market": c.market, "model": c.model, "per_placed_order": economics.as_dict(c.unit), "inputs": vars(c.order),
+          "breakeven_cpa": round(c.unit.contribution, 2), "breakeven_roas": round(economics.breakeven_roas(c.order), 2) if c.unit.contribution > 0 else None,
+          "median_new_store_cpa": round(c.median_cpa, 2), "share_of_stores_that_beat_breakeven": round(c.beat_share, 3),
+          "keep_kill": adtest.table(c.unit.contribution, c.median_cpa, c.sigma) if c.unit.contribution > 0 else "no margin before advertising: change price, goods or route"})
+
+
+def c_sim(a):
+    from . import sim
+    r = sim.run(a.market.upper(), a.model, a.capital, override=pairs(a.set) or None, runs=a.runs)
+    show({k: round(v, 3) if isinstance(v, float) else v for k, v in r.summary().items()})
+
+
+def c_landed(a):
+    from . import landed
+    d = tomllib.loads(Path(a.file).read_text(encoding="utf-8"))
+    show(landed.compare([landed.Route(**r) for r in d["route"]]))
+
+
+def c_adtest(a):
+    from . import adtest
+    show(adtest.decide(a.spend, a.orders, a.breakeven, a.median))
+
+
+def c_abtest(a):
+    from . import adtest
+    n = adtest.ab_sample(a.base, a.lift)
+    show({"per_arm": n, "total": 2 * n, "days": round(2 * n / a.per_day, 1) if a.per_day else None})
+
+
+def c_choose(a):
+    from . import choose
+    show(choose.choose(choose.load_intake(a.intake), a.top))
+
+
+def c_etsy(a):
+    from . import listings
+    show(listings.first_test(a.price, a.cost, a.home, a.money, a.cvr))
+
+
+def c_organic(a):
+    from . import organic
+    show(organic.simulate(a.market.upper(), a.model, a.posts, a.months, override=pairs(a.set) or None))
+
+
+def c_stock(a):
+    from . import stock
+    show(stock.best_price(a.units, a.price, a.weekly, a.elasticity, a.weeks, cost_per_sale=a.cost_per_sale, fee_pct=a.fees, ad_pct=a.ads,
+                          holding_week=a.holding, salvage=a.salvage))
+
+
+def c_calibrate(a):
+    from . import calibrate
+    ads = calibrate.read_ads(a.ads) if a.ads else None
+    orders = calibrate.read_orders(a.orders)
+    show({"orders": orders, "ads": ads, **calibrate.override(a.market.upper(), a.model, orders, ads, a.fx)})
+
+
+def c_study(a):
+    from . import studies
+    print(studies.STUDIES[a.name]())
+
+
+def c_coverage(a):
+    from . import coverage
+    print(coverage.write())
+
+
+def _guard():
+    from .ops.guard import Guard
+    return Guard(STATE / "ops")
+
+
+def c_ops(a):
+    if a.what == "rehearse":
+        from .ops import fake
+        r = fake.rehearse(a.days, a.seed, {int(k): v for k, v in (x.split("=") for x in a.incident or [])}, auto_approve=a.sign_all)
+        for d in r.pop("days"):
+            if d["trips"] or d["asks"] or d["done"] or d["refused"]:
+                print(f"--- day {d['day']}, daily budget {d['budget']:.2f} USD\n{d['text']}" + "".join(f"\n(refused) {x}" for x in d["refused"]))
+        return show(r)
+    g = _guard()
+    if a.what == "stop":
+        g.stop(a.arg or "owner")
+        return print("stopped. Only reads, pausing ads, lowering budgets and unpublishing still run. The owner deletes state/ops/STOP to restart.")
+    if a.what == "requests":
+        for f in sorted((g.state / "requests").glob("*.json")):
+            print(f.stem, f.read_text(encoding="utf-8").replace("\n", " "))
+        return None
+    if a.what == "approve":
+        if not sys.stdin.isatty():
+            raise SystemExit("approve is typed by the owner at a terminal, never by an agent")
+        f = g.state / "requests" / f"{a.arg}.json"
+        if not f.exists():
+            raise SystemExit(f"no request {a.arg}")
+        print(f.read_text(encoding="utf-8"))
+        if input("Type YES to approve exactly this: ") != "YES":
+            raise SystemExit("not approved")
+        g.approve(a.arg)
+        return print("approved once")
+    if a.what == "mandate":
+        if not sys.stdin.isatty():
+            raise SystemExit("mandate is typed by the owner at a terminal, never by an agent")
+        kind, per_day, total, days = a.arg.split(",")
+        print(f"The agent may do {kind} without asking: up to {per_day} USD a day, {total} USD in total, for {days} days.")
+        if input("Type YES to sign: ") != "YES":
+            raise SystemExit("not signed")
+        g.mandate(kind, float(per_day), float(total), int(days))
+        return print("signed")
+    if a.what == "log":
+        for e in g.entries()[-a.days:]:
+            print(json.dumps({k: v for k, v in e.items() if k not in ("prev", "hash")}, ensure_ascii=False))
+        return print(f"log intact, stop switch: {g.stopped or 'off'}")
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="python3 -m playbook", description=__doc__)
+    s = p.add_subparsers(dest="cmd", required=True)
+
+    def add(name, fn, help_):
+        q = s.add_parser(name, help=help_)
+        q.set_defaults(fn=fn)
+        return q
+
+    def case(q):
+        q.add_argument("market")
+        q.add_argument("model", help="id from data/model/models.toml")
+        q.add_argument("--set", action="append", metavar="scope.name=value", help="e.g. market.cpm=9 model.goods=5 common.entrant=1")
+        return q
+
+    add("check", c_check, "lint facts, parameters, cards and citations")
+    q = add("find", c_find, "search every record")
+    q.add_argument("words", nargs="+")
+    q.add_argument("--kind", help="fact, tactic, avoid, experience, failure, platform, country, route, template, fix, chain")
+    q.add_argument("--market")
+    q.add_argument("--limit", type=int, default=12)
+    add("show", c_show, "print one record in full").add_argument("id")
+    add("gaps", c_gaps, "what nobody could source").add_argument("word", nargs="?")
+    add("stale", c_stale, "facts due for a re-read").add_argument("--days", type=int, default=90)
+    q = add("sources", c_sources, "re-read source pages and flag lost quotes")
+    q.add_argument("match", help="part of a fact id, or a facts file name without .toml")
+    q.add_argument("--limit", type=int, default=50)
+    q.add_argument("--pause", type=float, default=1.0)
+    case(add("unit", c_unit, "unit economics, break-even and keep/kill table"))
+    q = case(add("sim", c_sim, "first-year cash simulation (numpy)"))
+    q.add_argument("capital", type=float)
+    q.add_argument("--runs", type=int, default=2000)
+    add("landed", c_landed, "compare supply routes from a TOML file of [[route]] tables, fields in playbook/landed.py").add_argument("file")
+    q = add("adtest", c_adtest, "keep, kill or scale one product")
+    for n, t in (("spend", float), ("orders", int), ("breakeven", float), ("median", float)):
+        q.add_argument(n, type=t)
+    q = add("abtest", c_abtest, "sample size for a split test")
+    q.add_argument("base", type=float)
+    q.add_argument("lift", type=float, help="relative: 0.2 = +20%%")
+    q.add_argument("--per-day", type=float)
+    q = add("choose", c_choose, "owner intake file -> ranked paths or 'do not start'")
+    q.add_argument("intake")
+    q.add_argument("--top", type=int, default=6)
+    q = add("etsy", c_etsy, "Etsy order economics and listing test")
+    q.add_argument("price", type=float)
+    q.add_argument("cost", type=float, help="goods plus shipping per order")
+    q.add_argument("--home", default="EG")
+    q.add_argument("--money", type=float, default=300)
+    q.add_argument("--cvr", type=float)
+    q = case(add("organic", c_organic, "zero ad budget: short video posts (numpy)"))
+    q.add_argument("--posts", type=int, default=7)
+    q.add_argument("--months", type=int, default=6)
+    q = add("stock", c_stock, "price that clears goods already owned, or sell the lot")
+    for n in ("units", "price", "weekly", "elasticity", "weeks"):
+        q.add_argument(n, type=float)
+    for n in ("cost-per-sale", "fees", "ads", "holding", "salvage"):
+        q.add_argument(f"--{n}", type=float, default=0.0)
+    q = case(add("calibrate", c_calibrate, "replace assumptions with the owner's Shopify and Meta exports"))
+    q.add_argument("orders")
+    q.add_argument("--ads")
+    q.add_argument("--fx", type=float, default=1.0, help="USD for one unit of store currency")
+    add("study", c_study, "re-run a study into results/").add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic"])
+    add("coverage", c_coverage, "rebuild docs/coverage.md")
+    q = add("ops", c_ops, "rehearse on fake data; owner's stop, requests, approve, mandate, log")
+    q.add_argument("what", choices=["rehearse", "stop", "requests", "approve", "mandate", "log"])
+    q.add_argument("arg", nargs="?", help="request id, stop reason, or kind,per_day,total,days")
+    q.add_argument("--days", type=int, default=21)
+    q.add_argument("--seed", type=int, default=1)
+    q.add_argument("--incident", action="append", metavar="DAY=KIND", help="runaway, wrong_price, stockout, refunds, lost_webhook, stale")
+    q.add_argument("--sign-all", action="store_true", help="play an owner who approves everything")
+    a = p.parse_args(argv)
+    return a.fn(a) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

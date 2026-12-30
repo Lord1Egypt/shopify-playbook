@@ -87,6 +87,7 @@ notes = "Cheapest legal way for an Egypt resident to collect dollars from Wester
 
 [[route]]
 id = "eg-us-llc-delaware-atlas"
+company_in = "US"
 residence = "EG"
 title = "Egypt + US LLC through Stripe Atlas + Stripe"
 sells_to = ["US", "GB", "EU", "CA", "AU"]
@@ -129,6 +130,7 @@ notes = "setup_days = worst case for the EIN without an SSN, 10-45 business days
 
 [[route]]
 id = "eg-us-llc-wyoming"
+company_in = "US"
 residence = "EG"
 title = "Egypt + US LLC in Wyoming, formed without Atlas"
 sells_to = ["US", "GB", "EU", "CA", "AU"]
@@ -162,6 +164,7 @@ notes = "Saves 799 - 359 = USD 440 a year before the agent fee. Choose it only i
 
 [[route]]
 id = "eg-uk-ltd"
+company_in = "GB"
 residence = "EG"
 title = "Egypt + UK Ltd + Stripe UK or Shopify Payments UK"
 sells_to = ["GB", "EU"]
@@ -235,6 +238,7 @@ notes = "Good for proof of demand without ads. Pair with eg-sole-trader-cod-paym
 
 [[route]]
 id = "eg-uae-free-zone"
+company_in = "AE"
 residence = "EG"
 title = "Egypt + UAE free-zone company + Shopify Payments or Stripe UAE"
 sells_to = ["AE", "SA", "KW", "QA", "US", "GB"]
@@ -446,6 +450,7 @@ notes = "Needs a few thousand dollars of stock (know-how). Not a first test. | C
 
 [[route]]
 id = "tr-sole-trader-iyzico-marketplaces"
+company_in = "TR"
 residence = "TR"
 title = "Turkey sole proprietorship (şahıs) + iyzico + Trendyol, Hepsiburada, Amazon.com.tr"
 sells_to = ["TR"]
@@ -485,6 +490,7 @@ notes = "Test first with tr-amazon-individual; open the company when monthly pro
 
 [[route]]
 id = "tr-micro-export-etsy"
+company_in = "TR"
 residence = "TR"
 title = "Turkey micro-export (ETGB) + Etsy Payments"
 sells_to = ["US", "GB", "EU", "SA", "AE"]
@@ -722,6 +728,7 @@ notes = "Licence arrives by e-mail in minutes per the source article, so setup_d
 
 [[route]]
 id = "ae-trade-licence-shopify-payments"
+company_in = "AE"
 residence = "AE"
 title = "UAE trade licence + Shopify Payments or Stripe"
 sells_to = ["AE", "SA", "KW", "QA", "OM", "BH"]
@@ -786,6 +793,7 @@ notes = "Always check this route before any company abroad. | Costs: upfront: co
 
 [[route]]
 id = "other-us-llc"
+company_in = "US"
 residence = "other"
 title = "Resident of an unsupported country + US LLC + Stripe"
 sells_to = ["US", "GB", "EU", "CA", "AU"]

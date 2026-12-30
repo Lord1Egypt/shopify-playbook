@@ -59,5 +59,16 @@ class Landed(unittest.TestCase):
         q = landed.switch_quantity(a, b)
         self.assertEqual(q, 69)     # 8.6 against 4.2 + 300/q, so q must exceed 68.2
 
+class ListingTest(unittest.TestCase):
+    def test_visits(self):
+        from playbook.listings import visits_to_judge
+        self.assertEqual(visits_to_judge(0.015), 199)       # ln(0.05) / ln(0.985) = 198.2
+
+    def test_etsy_unit_hand_worked(self):
+        from playbook.listings import etsy_unit
+        u = etsy_unit(40, 16.24, "EG")                      # 6.5 + 6.5 + 2.5 = 15.5% of 40 = 6.20, plus 0.50
+        self.assertEqual((u["fees"], u["contribution"]), (6.70, 17.06))
+
+
 if __name__ == "__main__":
     unittest.main()
