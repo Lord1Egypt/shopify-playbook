@@ -1,0 +1,98 @@
+{
+  "id": "tr-objection-phone-holder",
+  "example": true,
+  "angle": "objection_answer",
+  "product": "Araç içi telefon tutucu",
+  "market": "TR",
+  "language": "tr",
+  "platforms": [
+    "meta",
+    "tiktok"
+  ],
+  "situation": "Navigasyonu telefondan açan sürücü, tutucunun bozuk yolda düşmesinden çekiniyor.",
+  "promise": "Bozuk yolda çekilmiş, kesintisiz bir deneme.",
+  "hook": {
+    "first_shot": "Yolcu koltuğundan çekim: tutucuda telefon, araç kasisten geçiyor",
+    "spoken": "Kasiste düşer mi? Kesmeden izleyin.",
+    "on_screen": "Kasis testi, kesintisiz"
+  },
+  "scenes": [
+    {
+      "seconds": "0-4",
+      "shot": "Kasis geçişi, tek çekim",
+      "words": "Kasiste düşer mi? Kesmeden izleyin."
+    },
+    {
+      "seconds": "4-10",
+      "shot": "Aynı tutucuda daha ağır bir telefon, terazi yazısı görünüyor",
+      "words": "Bu telefon kılıfıyla {{tested_phone_weight}}. Denediğimiz en ağır telefon bu."
+    },
+    {
+      "seconds": "10-16",
+      "shot": "Araç park halinde, telefon takılıp çıkarılıyor",
+      "words": "Takma ve çıkarma tek elle, araç dururken."
+    },
+    {
+      "seconds": "16-21",
+      "shot": "Uymayan yüzey gösteriliyor",
+      "words": "Şu yüzeylerde tutmuyor: {{unsuitable_surfaces}}."
+    },
+    {
+      "seconds": "21-26",
+      "shot": "Ürün, fiyat, iade bilgisi",
+      "words": "{{price}}, KDV dahil. {{return_window_days}} gün iade hakkınız var."
+    }
+  ],
+  "caption": "Kasisli yolda kesintisiz denedik. En fazla {{tested_phone_weight}} ağırlığında telefonla test edildi. {{price}} KDV dahil, kargo {{shipping_cost}}.",
+  "cta": "Uyumluluğa bakın",
+  "price_line": "{{price}} KDV dahil, kargo {{shipping_cost}}",
+  "claims": [
+    {
+      "text": "Kasiste telefonu tuttu",
+      "proof": "Kurgusuz ham video, araç ve hız notu",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "{{tested_phone_weight}} ağırlığa kadar denendi",
+      "proof": "Terazi fotoğrafı",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Tek elle takılır",
+      "proof": "Numune videosu",
+      "proof_status": "to_verify"
+    }
+  ],
+  "not_shown": [
+    "Sürücünün araç hareket halindeyken telefona dokunması",
+    "Asla düşmez gibi kesin ifadeler",
+    "Başka markanın ürünü"
+  ],
+  "disclosures": [],
+  "landing_must_match": [
+    "fiyat",
+    "denenen en yüksek ağırlık",
+    "uymayan yüzeyler",
+    "iade süresi"
+  ],
+  "format": {
+    "ratio": "9:16",
+    "max_seconds": 30,
+    "captions": true
+  },
+  "test": {
+    "hypothesis": "İtirazı ilk saniyede göstermek, özellik sıralamaktan daha ucuz satış getirir.",
+    "changes_only": "ilk dört saniye",
+    "metric": "satın alma başına maliyet",
+    "stop_rule": "Onaylanan bütçe sepete ekleme olmadan biterse"
+  },
+  "facts": [
+    "meta.policy.deceptive.claims",
+    "meta.policy.review.landing",
+    "tiktok.policy.exaggerated",
+    "tiktok.policy.price.mismatch",
+    "tiktok.policy.site.mismatch",
+    "tr.return.days",
+    "tr.kdv.standard"
+  ]
+}

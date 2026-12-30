@@ -1,0 +1,98 @@
+{
+  "id": "fr-how-we-checked-foldable-backpack",
+  "example": true,
+  "angle": "how_we_checked",
+  "product": "Sac à dos pliable",
+  "market": "FR",
+  "language": "fr",
+  "platforms": [
+    "meta",
+    "youtube",
+    "pinterest"
+  ],
+  "situation": "Un sac de secours pour un voyage ou des courses imprévues, avec la crainte que les coutures lâchent.",
+  "promise": "Le test montré tel qu'il s'est passé, y compris la limite.",
+  "hook": {
+    "first_shot": "Des bouteilles d'eau pesées une par une avant d'entrer dans le sac",
+    "spoken": "On a rempli ce sac jusqu'à ce que ça devienne inconfortable.",
+    "on_screen": "Notre test, sans coupe"
+  },
+  "scenes": [
+    {
+      "seconds": "0-4",
+      "shot": "Balance de cuisine et bouteilles",
+      "words": "On a rempli ce sac jusqu'à ce que ça devienne inconfortable."
+    },
+    {
+      "seconds": "4-11",
+      "shot": "Marche avec le sac chargé, chrono visible",
+      "words": "{{test_load}} pendant {{test_duration}}."
+    },
+    {
+      "seconds": "11-17",
+      "shot": "Gros plan sur les coutures et les bretelles après le test",
+      "words": "Voilà les coutures après. Les bretelles fines se sentent au-delà de {{comfort_load}}."
+    },
+    {
+      "seconds": "17-22",
+      "shot": "Le sac se replie dans sa poche",
+      "words": "Plié, il mesure {{folded_size}}."
+    },
+    {
+      "seconds": "22-27",
+      "shot": "Produit et prix",
+      "words": "{{price}} TTC, livraison {{shipping_cost}}."
+    }
+  ],
+  "caption": "Testé avec {{test_load}} pendant {{test_duration}}. Confortable jusqu'à {{comfort_load}}. Plié : {{folded_size}}. {{price}} TTC, livraison {{shipping_cost}}.",
+  "cta": "Voir les détails",
+  "price_line": "{{price}} TTC, livraison {{shipping_cost}}",
+  "claims": [
+    {
+      "text": "A porté {{test_load}} pendant {{test_duration}}",
+      "proof": "Vidéo brute, photo de la balance, date du test",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Confortable jusqu'à {{comfort_load}}",
+      "proof": "Avis de trois porteurs, noté dans la fiche produit",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Dimensions plié",
+      "proof": "Photo avec mètre",
+      "proof_status": "to_verify"
+    }
+  ],
+  "not_shown": [
+    "Pas de « indestructible » ni de « garanti à vie »",
+    "Pas de mention « imperméable » sans test ou certificat",
+    "Pas de vidéo d'un autre vendeur"
+  ],
+  "disclosures": [
+    "Si une personne rémunérée présente le produit, le signaler clairement comme publicité"
+  ],
+  "landing_must_match": [
+    "prix TTC",
+    "frais de livraison",
+    "charge testée",
+    "dimensions plié"
+  ],
+  "format": {
+    "ratio": "9:16",
+    "max_seconds": 30,
+    "captions": true
+  },
+  "test": {
+    "hypothesis": "Montrer la limite du produit inspire plus confiance qu'une promesse absolue.",
+    "changes_only": "présence de la phrase sur la limite",
+    "metric": "coût par achat, puis taux de retour",
+    "stop_rule": "Budget validé dépensé sans ajout au panier"
+  },
+  "facts": [
+    "meta.policy.deceptive.claims",
+    "meta.policy.review.landing",
+    "eu.pricing.total_price",
+    "eu.consumer.withdrawal_days"
+  ]
+}

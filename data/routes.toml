@@ -1,0 +1,874 @@
+# Route cards: "I live in X; how can I legally sell and get paid?" residence = EG, TR, SA, AE or other.
+# [F:id] = sourced fact. (know-how) = author model knowledge. Anything in `unverified` must be checked before money is spent on the route.
+# upfront_cost_usd = one-time. yearly_cost_usd = every year, fixed, legal and account costs only (no store plan unless the payment method sits inside it). Arithmetic in notes.
+# 0 does not mean free: read notes for what is missing. setup_days 0 = unknown, see unverified. fx_loss_pct = share lost turning sales into spendable home currency, upper estimate.
+# FX used: EGP 53.96, TRY 51.5492, AED 3.6725, SAR 3.75 per USD; USD 1.2782 per GBP.
+# Pick order for an Egypt resident: eg-sole-trader-cod-paymob (local) or eg-etsy-payoneer / eg-digital-mor (export, no company) -> eg-gulf-cod-zambeel -> a foreign company only after a tested offer pays for it.
+# Refuse whatever the offer: a rented or borrowed Stripe/PayPal/ad account, a nominee owner, false residence or address. They end in frozen money or prosecution.
+
+[[route]]
+id = "eg-sole-trader-cod-paymob"
+residence = "EG"
+title = "Egypt sole trader, COD plus Paymob"
+sells_to = ["EG"]
+opens = [
+  "Own store on Shopify, WooCommerce or EasyOrders",
+  "COD through a courier; Shopify adds no fee on COD [F:shopify.third_party_fee.manual_payments]",
+  "Paymob cards and wallets: 2.75% + EGP 3, no monthly fee, weekly payout [F:paymob.card.fee.eg] [F:paymob.settlement.eg]",
+  "Kashier: 2.75% + EGP 2, payout in 3 working days [F:kashier.card.fee.eg]",
+  "Amazon.eg as an individual or company [F:amazon.eg.kyc.company]",
+]
+needs = [
+  "Tax registration within 30 days of starting [F:eg.ecom.income_tax.register_days]: national ID, lease or ownership contract, utility bill [F:eg.tax_card.temporary]",
+  "Commercial register entry: the law ties it to an establishment; no text found for online-only sellers [F:eg.commercial_register.required]",
+  "E-invoice or e-receipt enrolment, free to join [F:eg.einvoice.fee] and a condition of the small regime [F:eg.sme_tax.einvoice]",
+  "Egyptian bank account",
+  "Credit card, not debit, for ads: markup 2-3% against 10% [F:qnb.fx.markup.credit.eg] [F:banquemisr.fx.markup.debit.eg]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Stripe [F:stripe.countries.unsupported.eg]",
+  "Shopify Payments [F:shopify.payments.eg.supported]: card orders through an outside gateway cost 2% more on Basic [F:shopify.basic.third_party_fee.eg]",
+  "noon as an individual: company bank account only [F:noon.kyc.bank]",
+]
+risks = [
+  "Small regime: 0.4% of turnover under EGP 500k [F:eg.sme_tax.rate.under_500k], 0.5% to 2m [F:eg.sme_tax.rate.500k_2m]; locked in for 5 years [F:eg.sme_tax.lock_in_years]. It taxes sales, so it hurts below about 5% net margin (know-how).",
+  "VAT 14% from EGP 500k a year of sales [F:eg.vat.threshold], about USD 9,266: a working store passes it in weeks. Price with VAT from day one.",
+  "Splitting stores between entities to stay small is excluded [F:eg.sme_tax.anti_split].",
+  "Not registering can be treated as evasion [F:eg.nonregistration.evasion].",
+  "A salaried or single-client consulting income may not fit the small regime [F:eg.sme_tax.consulting_exclusion].",
+]
+facts = ["shopify.third_party_fee.manual_payments", "paymob.card.fee.eg", "paymob.settlement.eg", "kashier.card.fee.eg", "amazon.eg.kyc.company", "eg.ecom.income_tax.register_days", "eg.tax_card.temporary", "eg.commercial_register.required", "eg.einvoice.fee", "eg.sme_tax.einvoice", "qnb.fx.markup.credit.eg", "banquemisr.fx.markup.debit.eg", "paymob.monthly.eg", "kashier.setup.eg", "stripe.countries.unsupported.eg", "shopify.payments.eg.supported", "shopify.basic.third_party_fee.eg", "noon.kyc.bank", "eg.sme_tax.rate.under_500k", "eg.sme_tax.rate.500k_2m", "eg.sme_tax.lock_in_years", "eg.vat.threshold", "eg.sme_tax.anti_split", "eg.nonregistration.evasion", "eg.sme_tax.consulting_exclusion"]
+unverified = [
+  "Setup days, accountant fee and commercial register fee in EGP",
+  "Paymob document list for a sole trader",
+  "Whether an online-only seller needs the commercial register",
+]
+notes = "Default start for an Egypt resident: cheapest legal route with local currency in and out. | Costs: upfront: no sourced official fee. Yearly: Paymob 0 + Kashier 0 [F:paymob.monthly.eg] [F:kashier.setup.eg]; tax is a share of sales, not a fixed cost. | FX: 0% on revenue (EGP in, EGP out). Loss sits on ad spend: +3% on typical credit cards, 10% on debit."
+
+[[route]]
+id = "eg-etsy-payoneer"
+residence = "EG"
+title = "Egypt + Etsy + Payoneer (own designs, handmade, print on demand, digital)"
+sells_to = ["US", "GB", "EU", "CA", "AU"]
+opens = [
+  "Etsy Payments for Egypt through Payoneer [F:etsy.payments.country.eg]",
+  "Buyer trust and traffic without an ad account",
+]
+needs = [
+  "Government ID and selfie [F:etsy.identity]",
+  "Payoneer account in the seller's own name",
+  "Own designs, own photos [F:etsy.policy.photos]; disclose the production partner [F:etsy.policy.production-partner]",
+  "Egyptian tax registration; exports need VAT registration from the first sale [F:eg.vat.export_register]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 29.95
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Dropshipping and resale of bought goods [F:etsy.policy.dropship]",
+]
+risks = [
+  "Fees: 6.5% sale + 6.5% processing [F:etsy.processing.eg] + 0.30 + 0.20 listing, and 15% more on an off-site-ad sale [F:etsy.offsite-ads.fee.standard]: up to 28% before product cost.",
+  "Reserve can start at the first sale [F:etsy.reserve.first-sale-trigger] for up to 90 days [F:etsy.reserve.max-duration]: use tracked shipping.",
+  "Shipping from Egypt by courier kills margin: UPS list USD 192 for 1 kg to the US [F:ups.export.saver.1kg.us.eg]. Produce near the buyer (print on demand).",
+  "Egyptian goods into the US pay 12.5% extra duty [F:us.tariff.egypt.s301_forced_labor].",
+]
+facts = ["etsy.payments.country.eg", "etsy.identity", "etsy.policy.photos", "etsy.policy.production-partner", "eg.vat.export_register", "etsy.setup.fee", "payoneer.annual.fee", "payoneer.annual.threshold", "payoneer.withdraw.fx", "etsy.currency-conversion.fee", "etsy.policy.dropship", "etsy.processing.eg", "etsy.offsite-ads.fee.standard", "etsy.reserve.first-sale-trigger", "etsy.reserve.max-duration", "ups.export.saver.1kg.us.eg", "us.tariff.egypt.s301_forced_labor"]
+unverified = [
+  "Etsy set-up fee",
+  "Payoneer's exact rate for an Egyptian account",
+  "Payoneer approval time",
+]
+notes = "Cheapest legal way for an Egypt resident to collect dollars from Western consumers without a foreign company. | Costs: upfront: Etsy charges a one-time set-up fee of unpublished size [F:etsy.setup.fee]. Yearly: Payoneer 29.95 if under USD 6,000 received in 12 months [F:payoneer.annual.fee] [F:payoneer.annual.threshold]; 0 above it. | FX: Upper end of Payoneer's 1.2-4% withdrawal range [F:payoneer.withdraw.fx]. Listing in a currency other than the payout one costs 2.5% more [F:etsy.currency-conversion.fee]."
+
+[[route]]
+id = "eg-us-llc-delaware-atlas"
+residence = "EG"
+title = "Egypt + US LLC through Stripe Atlas + Stripe"
+sells_to = ["US", "GB", "EU", "CA", "AU"]
+opens = [
+  "Stripe US: 2.9% + 0.30 [F:stripe.card.fee.us]",
+  "Card acceptance and payouts before the EIN [F:stripe.atlas.charge_before_ein]",
+  "Any store builder with Stripe",
+  "Shopify Payments US only if its own checks pass (unverified for an owner in Egypt)",
+]
+needs = [
+  "Passport, home address, US phone number",
+  "No SSN or US address [F:stripe.atlas.no_ssn]; founder from any country [F:stripe.atlas.nonresident]",
+  "US business account: Stripe Treasury first; Mercury takes non-resident founders [F:mercury.nonresident.allowed] but wants US operations [F:mercury.us_operations] and blocks some residence countries; its list did not load.",
+  "A live site with real policies; approval by Stripe is not guaranteed [F:stripe.atlas.payments_not_guaranteed]",
+  "Yearly US filing service, about USD 299 [F:us.form5472.service.price]",
+  "Egyptian tax registration as well",
+]
+upfront_cost_usd = 500
+yearly_cost_usd = 799
+setup_days = 45
+fx_loss_pct = 4
+closed_to = [
+  "PayPal US without US identity papers (know-how); TikTok Shop US, which needs a US-resident seller [F:tiktokshop.seller.residency]",
+  "Wise will not hold a balance for a person living in Egypt [F:wise.hold.eg]; it can only send into Egypt [F:wise.send.egp.who].",
+]
+risks = [
+  "Form 5472 + pro forma 1120 every year, paper or fax only [F:us.form5472.noefile], even with zero tax: penalty USD 25,000 [F:us.form5472.penalty], again if still missing 90 days after notice [F:us.form5472.penalty.extra].",
+  "Egypt taxes a resident on worldwide income when Egypt is the commercial centre [F:eg.resident.worldwide_income] and can treat a foreign company managed from Egypt as resident [F:eg.company.residence_by_management]. The foreign company does not remove Egyptian registration: declare the profit.",
+  "Delaware tax is due June 1, late fee USD 200 [F:us.delaware.llc.late].",
+  "First Stripe payout takes 7-14 days [F:stripe.payout.first] and may stay slow for risky accounts [F:stripe.payout.risk]: dropshipping needs cash for that gap.",
+  "Disputes cost USD 15, plus 15 if fought and lost [F:stripe.dispute.fee.us].",
+]
+facts = ["stripe.card.fee.us", "stripe.atlas.charge_before_ein", "stripe.atlas.no_ssn", "stripe.atlas.nonresident", "mercury.nonresident.allowed", "mercury.us_operations", "stripe.atlas.payments_not_guaranteed", "us.form5472.service.price", "stripe.atlas.price", "us.delaware.llc.tax", "stripe.atlas.agent.annual", "payoneer.withdraw.fx", "stripe.fx.us", "tiktokshop.seller.residency", "wise.hold.eg", "wise.send.egp.who", "us.form5472.noefile", "us.form5472.penalty", "us.form5472.penalty.extra", "eg.resident.worldwide_income", "eg.company.residence_by_management", "us.delaware.llc.late", "stripe.payout.first", "stripe.payout.risk", "stripe.dispute.fee.us", "stripe.atlas.ein.days.no_ssn", "stripe.atlas.incorporation.days"]
+unverified = [
+  "Mercury and Stripe Treasury acceptance of a founder living in Egypt",
+  "US federal income tax on the LLC when goods sit in a US warehouse",
+  "Shopify Payments US for a non-resident owner",
+]
+notes = "setup_days = worst case for the EIN without an SSN, 10-45 business days [F:stripe.atlas.ein.days.no_ssn]; formation itself is 1-2 [F:stripe.atlas.incorporation.days]. Worth it only once a tested offer earns over about USD 100 a month after ads: 799 a year / 12 = 67, plus the first-year 500. | Costs: upfront: Atlas 500, first-year agent included [F:stripe.atlas.price]. Yearly: Delaware tax 400 [F:us.delaware.llc.tax] + agent 100 from year 2 [F:stripe.atlas.agent.annual] + 5472 filing 299 [F:us.form5472.service.price]. Year 1 = 500 + 400 + 299 = 1,199. | FX: Assumes the last leg to Egypt costs up to Payoneer's 4% [F:payoneer.withdraw.fx]; a USD wire to a USD account in Egypt may cost less (unverified). Stripe adds 1% if it converts [F:stripe.fx.us]."
+
+[[route]]
+id = "eg-us-llc-wyoming"
+residence = "EG"
+title = "Egypt + US LLC in Wyoming, formed without Atlas"
+sells_to = ["US", "GB", "EU", "CA", "AU"]
+opens = [
+  "Same Stripe US access as the Delaware route, applied for directly",
+]
+needs = [
+  "Registered agent in Wyoming (price not in the registry)",
+  "EIN requested by the owner with Form SS-4 by fax (know-how)",
+  "Same bank and Egypt steps as eg-us-llc-delaware-atlas",
+]
+upfront_cost_usd = 100
+yearly_cost_usd = 359
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "As the Delaware route",
+]
+risks = [
+  "Form 5472 + pro forma 1120 every year, paper or fax only [F:us.form5472.noefile], even with zero tax: penalty USD 25,000 [F:us.form5472.penalty], again if still missing 90 days after notice [F:us.form5472.penalty.extra].",
+  "Egypt taxes a resident on worldwide income when Egypt is the commercial centre [F:eg.resident.worldwide_income] and can treat a foreign company managed from Egypt as resident [F:eg.company.residence_by_management]. The foreign company does not remove Egyptian registration: declare the profit.",
+  "No Atlas help: a rejected EIN or bank application costs weeks.",
+]
+facts = ["us.wyoming.llc.filing", "us.wyoming.llc.annual", "us.form5472.service.price", "us.form5472.noefile", "us.form5472.penalty", "us.form5472.penalty.extra", "eg.resident.worldwide_income", "eg.company.residence_by_management"]
+unverified = [
+  "Registered agent price",
+  "Official Wyoming fees (secondary source)",
+  "Setup days",
+]
+notes = "Saves 799 - 359 = USD 440 a year before the agent fee. Choose it only if someone can handle the EIN paperwork. | Costs: upfront: Wyoming filing 100 [F:us.wyoming.llc.filing]. Yearly: Wyoming 60 [F:us.wyoming.llc.annual] + 5472 filing 299 [F:us.form5472.service.price] = 359, registered agent not included. | FX: As the Delaware route."
+
+[[route]]
+id = "eg-uk-ltd"
+residence = "EG"
+title = "Egypt + UK Ltd + Stripe UK or Shopify Payments UK"
+sells_to = ["GB", "EU"]
+opens = [
+  "Stripe UK: 1.5% + 0.20 GBP on UK cards [F:stripe.card.fee.uk]",
+  "Shopify Payments UK if its identity and bank checks pass (unverified for a director in Egypt)",
+]
+needs = [
+  "UK registered office address (price not in the registry)",
+  "Director identity verification (know-how)",
+  "UK business account: the hard step. Wise will not hold a balance for a person living in Egypt [F:wise.hold.eg]; it can only send into Egypt [F:wise.send.egp.who].",
+  "Yearly accounts, confirmation statement, corporation tax return",
+  "Egyptian tax registration",
+]
+upfront_cost_usd = 127.82
+yearly_cost_usd = 63.91
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "US-only channels",
+  "GBP 90,000 VAT threshold, if HMRC treats the company as overseas",
+]
+risks = [
+  "Late accounts: GBP 150 in the first month to 1,500 after six [F:uk.ltd.late_accounts.first_month] [F:uk.ltd.late_accounts.max], doubled the second year running.",
+  "VAT: sellers based outside the UK register from the first sale [F:uk.vat.overseas_seller]. A Ltd run only from Egypt may count as such: ask in writing.",
+  "Egypt taxes a resident on worldwide income when Egypt is the commercial centre [F:eg.resident.worldwide_income] and can treat a foreign company managed from Egypt as resident [F:eg.company.residence_by_management]. The foreign company does not remove Egyptian registration: declare the profit.",
+]
+facts = ["stripe.card.fee.uk", "wise.hold.eg", "wise.send.egp.who", "uk.ltd.incorporation", "uk.ltd.confirmation", "payoneer.withdraw.fx", "stripe.fx.uk", "uk.ltd.late_accounts.first_month", "uk.ltd.late_accounts.max", "uk.vat.overseas_seller", "eg.resident.worldwide_income", "eg.company.residence_by_management"]
+unverified = [
+  "Any UK bank that opens an account for a director living in Egypt",
+  "Accountant fee",
+  "VAT establishment status",
+  "Setup days",
+]
+notes = "Cheapest company on paper, but do not pay for it before a bank has said yes. Prefer the US LLC unless the target buyers are British. | Costs: upfront: Incorporation GBP 100 x 1.2782 [F:uk.ltd.incorporation]. Yearly: Confirmation statement GBP 50 x 1.2782 [F:uk.ltd.confirmation]; accountant and address not included. | FX: Last leg to Egypt up to 4% [F:payoneer.withdraw.fx]; Stripe UK conversion is 2% [F:stripe.fx.uk]: price in GBP and keep a GBP account."
+
+[[route]]
+id = "eg-local-marketplaces"
+residence = "EG"
+title = "Egypt + Amazon.eg (individual) then noon (company)"
+sells_to = ["EG"]
+opens = [
+  "Amazon.eg: starts with a national ID and a statement or bill [F:amazon.eg.kyc.company]; subscription waived for now [F:amazon.eg.subscription.waiver]; payout every two weeks [F:amazon.eg.payout.cycle]",
+  "noon: free sign-up, needs a company bank account [F:noon.kyc.bank]; weekly payout [F:noon.payout.day.eg]",
+  "Jumia: commission only on delivered orders [F:jumia.commission.on-delivery.eg]",
+]
+needs = [
+  "Own stock or a wholesaler that ships within the promised time",
+  "Tax registration within 30 days [F:eg.ecom.income_tax.register_days]",
+  "Company papers and company account for noon",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Selling without stock on noon: cancelling costs the full commission [F:noon.cancellation-fee.eg]",
+]
+risks = [
+  "Commission 10-13% on Amazon [F:amazon.eg.referral.home], 10-15% on most noon lines [F:noon.commission.other.eg], VAT extra.",
+  "At a price near USD 15 the model shows negative contribution on marketplaces in Egypt: sell higher-priced or bundled items.",
+  "Stock older than 180 days pays long storage at noon [F:noon.fbn.long-storage.eg].",
+]
+facts = ["amazon.eg.kyc.company", "amazon.eg.subscription.waiver", "amazon.eg.payout.cycle", "noon.kyc.bank", "noon.payout.day.eg", "jumia.commission.on-delivery.eg", "eg.ecom.income_tax.register_days", "noon.cancellation-fee.eg", "amazon.eg.referral.home", "noon.commission.other.eg", "noon.fbn.long-storage.eg"]
+unverified = [
+  "End date of the Amazon.eg subscription waiver",
+  "Whether Amazon.eg asks for a tax card later",
+  "Setup days",
+]
+notes = "Good for proof of demand without ads. Pair with eg-sole-trader-cod-paymob. | Costs: upfront: no listing fee. Yearly: subscription waived; commission is variable. | FX: EGP only."
+
+[[route]]
+id = "eg-uae-free-zone"
+residence = "EG"
+title = "Egypt + UAE free-zone company + Shopify Payments or Stripe UAE"
+sells_to = ["AE", "SA", "KW", "QA", "US", "GB"]
+opens = [
+  "Shopify Payments UAE: owner may live abroad and use a passport [F:shopify.payments.ae.nonresident]",
+  "Stripe UAE: 2.9% + AED 1 [F:stripe.card.fee.ae]",
+  "Amazon.ae and noon UAE with a trade licence [F:noon.kyc.business.ae]",
+  "Dollar-pegged account: no currency loss on Gulf or USD sales [F:ae.fx.usd.peg]",
+]
+needs = [
+  "Free-zone licence; Meydan starts at AED 12,500 and accepts remote setup [F:uae.meydan.licence.price] [F:uae.meydan.remote]",
+  "UAE bank account in AED [F:shopify.payments.ae.bank]: the step that fails or takes longest (know-how)",
+  "Company registration number [F:shopify.payments.ae.crn]",
+  "Corporate tax registration even at 0%",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 3403.68
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Dubai e-Trader licence: only UAE nationals and residents [F:uae.etrader.eligibility]",
+  "Saudi local company: SAR 30m capital rule still applies [F:sa.foreign.trading_capital]",
+]
+risks = [
+  "Late corporate tax registration: AED 10,000 [F:ae.corptax.late_registration.penalty].",
+  "9% tax above AED 375,000 profit [F:ae.corptax.rate]; small business relief to 2029 [F:ae.corptax.sbr.end].",
+  "VAT registration from AED 375,000 of taxable sales [F:ae.vat.threshold].",
+  "A free-zone licence does not by itself allow selling from the UAE mainland (know-how).",
+  "Egypt taxes a resident on worldwide income when Egypt is the commercial centre [F:eg.resident.worldwide_income] and can treat a foreign company managed from Egypt as resident [F:eg.company.residence_by_management]. The foreign company does not remove Egyptian registration: declare the profit.",
+]
+facts = ["shopify.payments.ae.nonresident", "stripe.card.fee.ae", "noon.kyc.business.ae", "ae.fx.usd.peg", "uae.meydan.licence.price", "uae.meydan.remote", "shopify.payments.ae.bank", "shopify.payments.ae.crn", "payoneer.withdraw.fx", "uae.etrader.eligibility", "sa.foreign.trading_capital", "ae.corptax.late_registration.penalty", "ae.corptax.rate", "ae.corptax.sbr.end", "ae.vat.threshold", "eg.resident.worldwide_income", "eg.company.residence_by_management", "uae.meydan.days"]
+unverified = [
+  "Bank account time and minimum balance for a non-resident owner",
+  "Renewal price",
+  "Which Shopify plan is needed for Shopify Payments UAE",
+  "Visa cost",
+]
+notes = "Licence is issued in about 1 working day [F:uae.meydan.days]; setup_days stays 0 because the bank account decides. Break-even against the US LLC: 3,404 - 799 = USD 2,605 a year more, justified by Gulf sales on stock, not by a first test. | Costs: upfront: licence is counted in the yearly figure. Yearly: AED 12,500 / 3.6725 [F:uae.meydan.licence.price]; renewal assumed equal, accountant and bank minimums not included. | FX: 0% while money stays in AED or USD; up to 4% when it moves to Egypt [F:payoneer.withdraw.fx]."
+
+[[route]]
+id = "eg-paypal"
+residence = "EG"
+title = "Egypt + PayPal account"
+sells_to = ["US", "GB", "EU"]
+opens = [
+  "PayPal checkout on Shopify, WooCommerce and most builders",
+]
+needs = [
+  "PayPal business account in the seller's name",
+  "Egyptian bank account: withdrawal in EGP appears in the fee table [F:paypal.withdraw.bank.eg]",
+  "Tax registration; VAT registration for exports [F:eg.vat.export_register]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 3
+closed_to = [
+  "Buyers without PayPal, unless guest cards are offered to Egyptian sellers (unverified)",
+]
+risks = [
+  "4.4% + fixed fee on foreign buyers [F:paypal.commercial.intl.eg] + 2% Shopify gateway fee on Basic [F:shopify.basic.third_party_fee.eg] + 3% conversion: about 9.4% before disputes.",
+  "New sellers: money held up to 21 days [F:paypal.hold.days], and a rolling reserve is possible [F:paypal.reserve.rolling].",
+  "Dispute USD 8, or 16 for high-dispute sellers [F:paypal.dispute.standard.eg].",
+]
+facts = ["paypal.withdraw.bank.eg", "eg.vat.export_register", "paypal.fx.receive.eg", "paypal.commercial.intl.eg", "shopify.basic.third_party_fee.eg", "paypal.hold.days", "paypal.reserve.rolling", "paypal.dispute.standard.eg", "paypal.payouts.sa"]
+unverified = [
+  "Whether an Egyptian account can receive business payments without limits: fee tables imply it, no page states it, and Egypt has no row in the Payouts country table [F:paypal.payouts.sa]",
+  "Setup days",
+]
+notes = "Backup button beside another method. Test with one real USD 5 payment and one withdrawal before any ad spend. | Costs: upfront: none. Yearly: none. | FX: 3% above the exchange rate on withdrawal [F:paypal.fx.receive.eg] + EGP 125 each time [F:paypal.withdraw.bank.eg]: withdraw rarely."
+
+[[route]]
+id = "eg-gulf-cod-zambeel"
+residence = "EG"
+title = "Egypt selling into the Gulf by COD through Zambeel, no local company"
+sells_to = ["SA", "AE", "KW", "QA", "OM", "BH"]
+opens = [
+  "Local stock, confirmation calls, delivery and cash collection in 8 countries [F:zambeel.countries]",
+  "Sellers from any country, no local registration asked [F:zambeel.seller.anywhere]",
+  "Shopify app [F:zambeel.shopify.app]",
+]
+needs = [
+  "Zambeel account (free plan exists; Gold USD 79 [F:zambeel.gold.monthly])",
+  "A payout method that reaches Egypt: ask before the first order",
+  "Store in Gulf Arabic, WhatsApp number",
+  "Egyptian tax registration",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Card payments: COD only until a company exists",
+  "Salla and Zid stores: need Saudi papers [F:salla.kyc.saudi-accounts.sa]",
+]
+risks = [
+  "AED 20 or SAR 26 delivery and AED 5 or SAR 7.5 per return [F:zambeel.delivery-fee.ae] [F:zambeel.delivery-fee.sa] [F:zambeel.return-fee.sa].",
+  "USD 1 per lead when weekly confirmation is under 50% [F:zambeel.low-confirmation.charge]: weak traffic is billed twice.",
+  "The platform's waiver is not the law: a KSA store is meant to be registered [F:sa.store.commercial_register], and Kuwait will require registration [F:kw.digital_commerce.registration]. Using a Saudi friend's papers is a crime [F:sa.tasattur.penalty].",
+  "The platform holds the cash for a week or more [F:zambeel.payout.weekly]: cap unpaid balance at what can be lost.",
+]
+facts = ["zambeel.countries", "zambeel.seller.anywhere", "zambeel.shopify.app", "zambeel.gold.monthly", "payoneer.withdraw.fx", "salla.kyc.saudi-accounts.sa", "zambeel.delivery-fee.ae", "zambeel.delivery-fee.sa", "zambeel.return-fee.sa", "zambeel.low-confirmation.charge", "sa.store.commercial_register", "kw.digital_commerce.registration", "sa.tasattur.penalty", "zambeel.payout.weekly"]
+unverified = [
+  "Payout method and minimum for Egypt",
+  "Who is the legal seller on the invoice, and who pays VAT",
+  "Real delivery success rate",
+  "Setup days",
+]
+notes = "Cheapest Gulf test for an Egypt resident. Start in AE (better odds in the model than SA), withdraw after the first 20 deliveries before scaling. | Costs: upfront: free plan. Yearly: free plan; Gold would be 79 x 12 = 948. | FX: Assumes a Payoneer-type payout [F:payoneer.withdraw.fx]; the platform's method is not stated."
+
+[[route]]
+id = "eg-taager"
+residence = "EG"
+title = "Egypt + Taager (COD supplier platform)"
+sells_to = ["EG", "SA", "AE", "MA"]
+opens = [
+  "No stock and no upfront payment [F:taager.model.no-inventory]",
+  "Egypt, Saudi Arabia and the Gulf [F:taager.countries.2026]; Morocco since late 2025 [F:taager.morocco.launch]",
+]
+needs = [
+  "No company to start, per a competitor's article [F:taager.no-registration]",
+  "Egyptian tax registration once selling",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Own brand, packaging and customer data (know-how)",
+]
+risks = [
+  "Margin is paid only after confirmed delivery [F:taager.payout.trigger].",
+  "Same products for every seller: price wars within days (know-how).",
+  "Do not automate on its WordPress plugin: closed for a security issue [F:taager.woocommerce.plugin.closed].",
+]
+facts = ["taager.model.no-inventory", "taager.countries.2026", "taager.morocco.launch", "taager.no-registration", "taager.payout.trigger", "taager.woocommerce.plugin.closed"]
+unverified = [
+  "Minimum withdrawal, payout cycle, documents, API",
+  "Setup days",
+]
+notes = "Use it to learn ads and find demand, then buy the winner wholesale: owning stock moves the modelled win share in Egypt from 30% to 45%. | Costs: upfront: none found. Yearly: none found. | FX: Paid in EGP for Egypt (know-how); Gulf margins may be converted by the platform (unverified)."
+
+[[route]]
+id = "eg-digital-mor"
+residence = "EG"
+title = "Egypt + digital goods through a merchant of record"
+sells_to = ["US", "GB", "EU", "CA", "AU", "SA", "AE"]
+opens = [
+  "Lemon Squeezy: Egypt on the bank payout list [F:lemonsqueezy.payout.eg]",
+  "Paddle: Egypt not on the unsupported list [F:paddle.seller.countries]",
+  "Foreign VAT and sales tax are collected and paid by the merchant of record (know-how)",
+]
+needs = [
+  "A digital product with owned rights",
+  "Identity check; Paddle reviews the site and product (know-how)",
+  "Egyptian tax registration",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Any physical product [F:lemonsqueezy.physical] [F:paddle.physical]",
+]
+risks = [
+  "Account review can reject coaching, resale rights and copied content (know-how).",
+  "Declare the income: exported services from Egypt still need registration [F:eg.vat.export_register].",
+]
+facts = ["lemonsqueezy.payout.eg", "paddle.seller.countries", "lemonsqueezy.physical", "paddle.physical", "eg.vat.export_register"]
+unverified = [
+  "Fee per sale",
+  "Payout currency and FX rate to Egypt",
+  "Approval days",
+]
+notes = "Lowest fixed cost of all export routes. Model win share for digital goods: AE 39%, US 38%, GB 39%, against 11% for China parcels to the US. | Costs: upfront: none. Yearly: no monthly fee (know-how); fee per sale is not in the registry. | FX: Not published for EGP; assumed like Payoneer."
+
+[[route]]
+id = "eg-amazon-us-payoneer"
+residence = "EG"
+title = "Egypt + Amazon US or EU as a foreign seller"
+sells_to = ["US", "EU", "GB"]
+opens = [
+  "Egypt appears in a third-party copy of Amazon's accepted-country list [F:amazon.seller.countries.eg_tr]",
+  "FBA storage and delivery",
+]
+needs = [
+  "Passport, statement, card for fees",
+  "Payoneer or another accepted payout account (unverified for Egypt)",
+  "Stock shipped to FBA; Professional plan",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 479.88
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Buying from another retailer to ship to the customer [F:amazon.policy.dropship]",
+]
+risks = [
+  "15% commission [F:amazon.referral.home.us] + FBA; 2027 rise of USD 0.40 on small items priced 10-50 [F:fba.us.small-standard.10-50.increase.2027].",
+  "Stock and cash are locked if the account is suspended.",
+  "Duty is paid by the seller as importer: no duty-free parcels [F:us.deminimis.status].",
+]
+facts = ["amazon.seller.countries.eg_tr", "amazon.plan.professional.us", "payoneer.withdraw.fx", "amazon.policy.dropship", "amazon.referral.home.us", "fba.us.small-standard.10-50.increase.2027", "us.deminimis.status"]
+unverified = [
+  "Egypt in today's Amazon sign-up list: open the country dropdown first, it costs nothing",
+  "EU VAT registration cost per country",
+]
+notes = "Needs a few thousand dollars of stock (know-how). Not a first test. | Costs: upfront: stock not counted. Yearly: Professional 39.99 x 12 [F:amazon.plan.professional.us]. | FX: Payoneer upper range [F:payoneer.withdraw.fx]."
+
+[[route]]
+id = "tr-sole-trader-iyzico-marketplaces"
+residence = "TR"
+title = "Turkey sole proprietorship (şahıs) + iyzico + Trendyol, Hepsiburada, Amazon.com.tr"
+sells_to = ["TR"]
+opens = [
+  "Trendyol: any Turkish taxpayer company, sole trader included [F:trendyol.kyc.company.tr]",
+  "iyzico: from 4.29% + 0.25 TRY [F:iyzico.card.fee.tr]",
+  "Amazon.com.tr professional plan: Turkish business [F:amazon.tr.professional.entity]",
+  "Own site on ikas, IdeaSoft or Ticimax",
+  "Micro-export: see tr-micro-export-etsy",
+]
+needs = [
+  "Tax registration, notary signature papers, accountant",
+  "ETBIS registration for an own site, reported within 30 days [F:tr.etbis.notify_days]",
+  "Turkish bank account",
+]
+upfront_cost_usd = 261.89
+yearly_cost_usd = 3075.6
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Stripe and Shopify Payments [F:shopify.payments.tr.supported]",
+  "PayPal [F:etsy.payments.country.tr]",
+]
+risks = [
+  "Social premium is due with zero sales; the one-year exemption for young founders ended [F:tr.bagkur.young_exemption.ended]. People already insured through a job may owe less (know-how).",
+  "No ETBIS: fine from TRY 182,927 in 2027 [F:tr.etbis.fine.min.2027].",
+  "Trendyol fee about 20% + fixed fee per order [F:trendyol.commission.kitchen.tr] [F:trendyol.service-fee.2026-11.tr], and supplier delay is the seller's fine [F:trendyol.dropshipping.supplier-delay.tr].",
+  "Parcel dropshipping from abroad into Turkey is closed [F:tr.import.any_value].",
+]
+facts = ["trendyol.kyc.company.tr", "iyzico.card.fee.tr", "amazon.tr.professional.entity", "tr.etbis.notify_days", "tr.sole.setup_cost.2026", "tr.bagkur.min_monthly.2027", "iyzico.payout.tr", "shopify.payments.tr.supported", "etsy.payments.country.tr", "tr.bagkur.young_exemption.ended", "tr.etbis.fine.min.2027", "trendyol.commission.kitchen.tr", "trendyol.service-fee.2026-11.tr", "trendyol.dropshipping.supplier-delay.tr", "tr.import.any_value"]
+unverified = [
+  "Monthly accountant fee",
+  "Setup days",
+  "Whether a foreign resident of Turkey pays the same premium",
+]
+notes = "Test first with tr-amazon-individual; open the company when monthly profit passes the premium of about USD 256 (13,212 / 51.55). | Costs: upfront: Upper setup cost TRY 13,500 / 51.5492 [F:tr.sole.setup_cost.2026]. Yearly: Bağ-Kur TRY 13212.05 x 12 / 51.5492 [F:tr.bagkur.min_monthly.2027]; accountant not included. | FX: TRY in and out. Inflation is the real loss: iyzico pays after 21 days [F:iyzico.payout.tr]."
+
+[[route]]
+id = "tr-micro-export-etsy"
+residence = "TR"
+title = "Turkey micro-export (ETGB) + Etsy Payments"
+sells_to = ["US", "GB", "EU", "SA", "AE"]
+opens = [
+  "Etsy Payments directly in Turkey [F:etsy.payments.country.tr]",
+  "Simplified export up to 600 kg and EUR 30,000 per shipment [F:tr.export.micro.weight] [F:tr.export.micro.value]",
+  "Walmart payouts by Payoneer list Turkey [F:walmart.payout.payoneer.tr]",
+]
+needs = [
+  "Turkish taxpayer status as in tr-sole-trader-iyzico-marketplaces (micro-export is filed by the carrier for a taxpayer, know-how)",
+  "Own-made or own-designed goods for Etsy [F:etsy.policy.creativity]",
+]
+upfront_cost_usd = 261.89
+yearly_cost_usd = 3075.6
+setup_days = 0
+fx_loss_pct = 2.5
+closed_to = [
+  "Dropshipping on Etsy [F:etsy.policy.dropship]",
+  "PayPal",
+]
+risks = [
+  "Etsy in Turkey: 6.5% + 6.5% processing + 1.67% regulatory [F:etsy.processing.tr] [F:etsy.regulatory-fee.tr] = 14.67% before ads.",
+  "US duty has no low-value exemption [F:us.deminimis.status]: ship duty-paid.",
+  "Old articles still quote the EUR 15,000 limit; the new one applies since 2026-02-06 [F:tr.export.micro.effective].",
+]
+facts = ["etsy.payments.country.tr", "tr.export.micro.weight", "tr.export.micro.value", "walmart.payout.payoneer.tr", "etsy.policy.creativity", "tr.sole.setup_cost.2026", "tr.bagkur.min_monthly.2027", "etsy.currency-conversion.fee", "etsy.policy.dropship", "etsy.processing.tr", "etsy.regulatory-fee.tr", "us.deminimis.status", "tr.export.micro.effective"]
+unverified = [
+  "Extra US duty rate on Turkish goods",
+  "Carrier price per parcel from Turkey",
+  "Income tax relief for exporters",
+  "Setup days",
+]
+notes = "Strong for textile, leather, jewellery and home goods made in Turkey (know-how). | Costs: upfront: TRY 13,500 / 51.5492 [F:tr.sole.setup_cost.2026]. Yearly: Same Bağ-Kur as above: 13212.05 x 12 / 51.5492 [F:tr.bagkur.min_monthly.2027]. | FX: Etsy 2.5% if the listing currency is not the payout currency [F:etsy.currency-conversion.fee]."
+
+[[route]]
+id = "tr-amazon-individual"
+residence = "TR"
+title = "Turkey + Amazon.com.tr individual plan, no company"
+sells_to = ["TR"]
+opens = [
+  "Selling without a company on the individual plan [F:amazon.tr.individual.no-company]",
+]
+needs = [
+  "Turkish ID and bank account (know-how)",
+  "Own stock",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "40 items a month or more",
+  "Trendyol: company only [F:trendyol.kyc.company.tr]",
+]
+risks = [
+  "The platform permits it; the tax office still treats regular trading as a business (know-how). Use it for a short test, then register.",
+]
+facts = ["amazon.tr.individual.no-company", "trendyol.kyc.company.tr"]
+unverified = [
+  "Per-item fee",
+  "Tax view of the first sales",
+  "Setup days",
+]
+notes = "Free demand test before paying the sole-trader social premium. | Costs: upfront: none. Yearly: none; fee per item sold not in the registry. | FX: TRY only."
+
+[[route]]
+id = "tr-homemade-exemption"
+residence = "TR"
+title = "Turkey home-made goods exemption (GVK 9/1-10)"
+sells_to = ["TR"]
+opens = [
+  "Online sales of goods made at home without income tax return, up to TRY 1.9m a year [F:tr.esnaf.online_limit.any_product]",
+]
+needs = [
+  "Exemption certificate (know-how)",
+  "Turkish commercial bank account; bank withholds 4% [F:tr.esnaf.withholding]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Resale and dropshipping: goods must be made by the seller [F:tr.esnaf.online_limit.any_product]",
+]
+risks = [
+  "One bought-in product breaks the exemption.",
+]
+facts = ["tr.esnaf.online_limit.any_product", "tr.esnaf.withholding"]
+unverified = [
+  "Which marketplaces accept the certificate",
+  "Certificate time",
+]
+notes = "Handmade sellers only: avoids the social premium cost of a company if not otherwise required (unverified). | Costs: upfront: none found. Yearly: 4% of sales, variable. | FX: TRY only."
+
+[[route]]
+id = "sa-citizen-freelance-salla"
+residence = "SA"
+title = "Saudi citizen + freelance document + Salla or Zid"
+sells_to = ["SA", "AE", "KW", "QA", "BH", "OM"]
+opens = [
+  "Salla or Zid with mada, Apple Pay and COD",
+  "Zid accepts a freelance document without a commercial register [F:zid.freelance.certificate.sa]",
+  "Moyasar gateway [F:moyasar.requirement.sa]",
+  "AliExpress and local dropship apps from Salla Plus [F:salla.dropshipping.policy.sa]",
+]
+needs = [
+  "Freelance document: Saudi citizens only, free [F:sa.freelance.nationality] [F:sa.freelance.fee]",
+  "Store authentication certificate, free [F:sa.store.auth.fee]",
+  "Absher, Saudi bank account, Saudi mobile [F:salla.kyc.saudi-accounts.sa]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 264.0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Shopify Payments [F:shopify.payments.sa.supported]",
+  "Stripe [F:stripe.countries.unsupported.eg]",
+  "Etsy: Saudi Arabia is in no Etsy Payments list [F:etsy.payments.country.payoneer_list]",
+]
+risks = [
+  "Lending the document to a foreigner is tasattur: fines to SAR 5m and prison [F:sa.tasattur.penalty].",
+  "VAT registration from SAR 375,000 [F:sa.vat.threshold]; Salla VAT features start at Pro, SAR 2,990 a year [F:salla.pro.annual.sa].",
+  "E-commerce fines to SAR 1m [F:sa.penalty.max]; no opt-in, no promo messages [F:sa.pdpl.marketing_consent].",
+]
+facts = ["zid.freelance.certificate.sa", "moyasar.requirement.sa", "salla.dropshipping.policy.sa", "sa.freelance.nationality", "sa.freelance.fee", "sa.store.auth.fee", "salla.kyc.saudi-accounts.sa", "salla.plus.annual.sa", "sa.fx.usd.peg", "shopify.payments.sa.supported", "stripe.countries.unsupported.eg", "etsy.payments.country.payoneer_list", "sa.tasattur.penalty", "sa.vat.threshold", "salla.pro.annual.sa", "sa.penalty.max", "sa.pdpl.marketing_consent"]
+unverified = [
+  "Salla payment fees",
+  "Whether noon.sa accepts a freelance document (its rule is a company account)",
+  "Days to issue",
+]
+notes = "Cheapest full-featured local store in the registry. Move to a commercial register when noon or bulk import is needed. | Costs: upfront: document 0 + authentication 0 [F:sa.freelance.fee] [F:sa.store.auth.fee]. Yearly: Salla Plus SAR 990 / 3.75 [F:salla.plus.annual.sa]; the free plan has no online payment. | FX: SAR is pegged [F:sa.fx.usd.peg]."
+
+[[route]]
+id = "sa-national-commercial-register"
+residence = "SA"
+title = "Saudi or GCC national + e-commerce commercial register"
+sells_to = ["SA", "AE", "KW", "QA", "BH", "OM"]
+opens = [
+  "Direct registration at the Saudi Business Center [F:sa.foreign.gcc_route]",
+  "noon with a company account [F:noon.kyc.bank]",
+  "Bulk import with SABER as importer [F:sa.saber.access]",
+]
+needs = [
+  "Saudi or GCC nationality",
+  "Company bank account",
+  "Store authentication [F:sa.store.auth.requirement]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 264.0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Shopify Payments [F:shopify.payments.sa.supported]",
+  "Stripe",
+]
+risks = [
+  "15% VAT from SAR 375,000 [F:sa.vat.threshold].",
+  "SABER certificate per model, valid 1 year, plus one per shipment [F:sa.saber.pcoc] [F:sa.saber.shipment_cert]: import few models.",
+]
+facts = ["sa.foreign.gcc_route", "noon.kyc.bank", "sa.saber.access", "sa.store.auth.requirement", "salla.plus.annual.sa", "shopify.payments.sa.supported", "sa.vat.threshold", "sa.saber.pcoc", "sa.saber.shipment_cert"]
+unverified = [
+  "Commercial register fee",
+  "SABER price",
+  "Other obligations of a register holder (social insurance, chamber fee)",
+  "Setup days",
+]
+notes = "Take it when stock is imported in bulk or noon matters. | Costs: upfront: register fee not in the registry. Yearly: Salla Plus SAR 990 / 3.75 [F:salla.plus.annual.sa]; register fee missing. | FX: SAR is pegged."
+
+[[route]]
+id = "sa-resident-foreigner"
+residence = "SA"
+title = "Foreigner living in Saudi Arabia (e.g. Egyptian on a work visa)"
+sells_to = ["AE", "KW", "US", "GB"]
+opens = [
+  "No sourced legal route to own a Saudi reselling store",
+  "Digital goods through Lemon Squeezy: Saudi Arabia on the bank payout list [F:lemonsqueezy.payout.eg]",
+  "PayPal: Saudi accounts receive and withdraw [F:paypal.payouts.sa]",
+  "Wise holds a balance for Saudi residents [F:wise.hold.eg]",
+  "US LLC route as other-us-llc",
+]
+needs = [
+  "Check that the work visa and employer allow outside business (know-how)",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 3
+closed_to = [
+  "Saudi store: buying and reselling counts as trading [F:sa.foreign.reselling_is_trading], minimum capital SAR 30m [F:sa.foreign.trading_capital]",
+  "Freelance document: citizens only [F:sa.freelance.nationality]",
+]
+risks = [
+  "Using a Saudi friend's register or document: up to 5 years prison and SAR 5m [F:sa.tasattur.penalty]. Refuse this route whatever the offer.",
+]
+facts = ["lemonsqueezy.payout.eg", "paypal.payouts.sa", "wise.hold.eg", "sa.foreign.reselling_is_trading", "sa.foreign.trading_capital", "sa.freelance.nationality", "sa.tasattur.penalty"]
+unverified = [
+  "Any newer MISA e-commerce category without the capital rule",
+  "Whether residents may do online side business",
+  "Setup days",
+]
+notes = "Tell the owner this early: most advice online skips the capital rule. | Costs: upfront: see the chosen route. Yearly: see the chosen route. | FX: PayPal-type conversion, assumed."
+
+[[route]]
+id = "ae-resident-etrader"
+residence = "AE"
+title = "UAE resident + Dubai e-Trader licence"
+sells_to = ["AE"]
+opens = [
+  "Legal selling online from Dubai under the owner's name [F:uae.etrader.eligibility]",
+  "Etsy through Payoneer [F:etsy.payments.country.ae]",
+  "Amazon.ae individual or business checks (unverified for this licence)",
+]
+needs = [
+  "UAE residence, application on Invest in Dubai",
+  "Check the activity: the eCommerce activity is required for goods [F:ae.ecom.licence.required]",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 291.35
+setup_days = 1
+fx_loss_pct = 0
+closed_to = [
+  "Non-residents",
+  "Possibly Shopify Payments and noon: they ask for a trade licence with registration number [F:shopify.payments.ae.crn] [F:noon.kyc.business.ae]",
+]
+risks = [
+  "VAT registration from AED 375,000 [F:ae.vat.threshold].",
+  "Hired creators need an advertiser permit [F:ae.ads.permit.scope]; promoting own goods does not [F:ae.ads.permit.own_products].",
+]
+facts = ["uae.etrader.eligibility", "etsy.payments.country.ae", "ae.ecom.licence.required", "uae.etrader.price", "ae.fx.usd.peg", "shopify.payments.ae.crn", "noon.kyc.business.ae", "ae.vat.threshold", "ae.ads.permit.scope", "ae.ads.permit.own_products"]
+unverified = [
+  "Whether e-Trader covers resale of goods today",
+  "Acceptance by banks, Stripe, Shopify Payments",
+]
+notes = "Licence arrives by e-mail in minutes per the source article, so setup_days = 1. Ask the payment company before paying for the licence. | Costs: upfront: licence counted yearly. Yearly: AED 1,070 / 3.6725 [F:uae.etrader.price], a starting price. | FX: AED is pegged [F:ae.fx.usd.peg]."
+
+[[route]]
+id = "ae-trade-licence-shopify-payments"
+residence = "AE"
+title = "UAE trade licence + Shopify Payments or Stripe"
+sells_to = ["AE", "SA", "KW", "QA", "OM", "BH"]
+opens = [
+  "Shopify Payments UAE: LLC, free-zone LLC, sole establishment [F:shopify.payments.ae.crn]; a freelancer permit is accepted for a sole establishment [F:shopify.payments.ae.sole_establishment_doc]",
+  "Stripe UAE [F:stripe.card.fee.ae]",
+  "noon and Amazon.ae",
+]
+needs = [
+  "UAE trade licence [F:shopify.payments.ae.licence] and AED bank account [F:shopify.payments.ae.bank]",
+  "Corporate tax registration",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 3403.68
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Saudi stores on Salla without Saudi papers [F:salla.kyc.saudi-accounts.sa]",
+]
+risks = [
+  "Late corporate tax registration AED 10,000 [F:ae.corptax.late_registration.penalty].",
+  "Shopify payout takes at least 5 business days [F:shopify.payout.days.ae].",
+  "27% noon fee on apparel [F:noon.commission.apparel.ae].",
+]
+facts = ["shopify.payments.ae.crn", "shopify.payments.ae.sole_establishment_doc", "stripe.card.fee.ae", "shopify.payments.ae.licence", "shopify.payments.ae.bank", "uae.meydan.licence.price", "salla.kyc.saudi-accounts.sa", "ae.corptax.late_registration.penalty", "shopify.payout.days.ae", "noon.commission.apparel.ae"]
+unverified = [
+  "Price of a freelancer permit that gives a registration number",
+  "Shopify plan needed",
+  "Setup days",
+]
+notes = "The only Gulf residence in the registry with Shopify Payments: no 2% outside-gateway fee. | Costs: upfront: licence counted yearly. Yearly: AED 12,500 / 3.6725 [F:uae.meydan.licence.price]; a cheaper sole establishment or permit may work. | FX: AED is pegged."
+
+[[route]]
+id = "other-supported-country-sole-trader"
+residence = "other"
+title = "Resident of a Stripe / Shopify Payments country: sell as a local sole trader"
+sells_to = ["home country", "EU", "US", "GB"]
+opens = [
+  "Stripe and Shopify Payments in the seller's own name; Shopify Payments covers 41 countries and regions [F:shopify.payments.countries.count]",
+]
+needs = [
+  "Check the country on stripe.com/global and the Shopify Payments list first",
+  "Local self-employed registration, tax number, own bank account",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 0
+closed_to = [
+  "Nothing by default",
+]
+risks = [
+  "No foreign company needed: a US LLC here only adds the USD 25,000 filing risk [F:us.form5472.penalty].",
+  "New accounts: Shopify payouts can be held or reserved [F:shopify.payout.hold].",
+]
+facts = ["shopify.payments.countries.count", "us.form5472.penalty", "shopify.payout.hold"]
+unverified = [
+  "Local registration cost, tax thresholds",
+  "Setup days",
+]
+notes = "Always check this route before any company abroad. | Costs: upfront: country-specific. Yearly: country-specific. | FX: Sell in the home currency."
+
+[[route]]
+id = "other-us-llc"
+residence = "other"
+title = "Resident of an unsupported country + US LLC + Stripe"
+sells_to = ["US", "GB", "EU", "CA", "AU"]
+opens = [
+  "As eg-us-llc-delaware-atlas; founder from any country [F:stripe.atlas.nonresident]",
+]
+needs = [
+  "Residence not on the bank's blocked list: check Mercury's page before paying [F:mercury.nonresident.allowed]",
+  "Local tax advice on foreign company income",
+]
+upfront_cost_usd = 500
+yearly_cost_usd = 799
+setup_days = 45
+fx_loss_pct = 4
+closed_to = [
+  "Sanctioned countries",
+]
+risks = [
+  "Form 5472 + pro forma 1120 every year, paper or fax only [F:us.form5472.noefile], even with zero tax: penalty USD 25,000 [F:us.form5472.penalty], again if still missing 90 days after notice [F:us.form5472.penalty.extra].",
+  "Home country usually taxes a company managed from home (know-how).",
+]
+facts = ["stripe.atlas.nonresident", "mercury.nonresident.allowed", "stripe.atlas.price", "us.delaware.llc.tax", "stripe.atlas.agent.annual", "us.form5472.service.price", "payoneer.withdraw.fx", "us.form5472.noefile", "us.form5472.penalty", "us.form5472.penalty.extra"]
+unverified = [
+  "Bank acceptance by country",
+]
+notes = "Order of steps: bank eligibility, then company, then Stripe, then ads. Never the reverse. | Costs: upfront: Atlas [F:stripe.atlas.price]. Yearly: 400 [F:us.delaware.llc.tax] + 100 [F:stripe.atlas.agent.annual] + 299 [F:us.form5472.service.price]. | FX: Payoneer upper range [F:payoneer.withdraw.fx]; lower where Wise holds a balance."
+
+[[route]]
+id = "other-gulf-cod-platform"
+residence = "other"
+title = "Any residence: Gulf COD through a fulfilment platform"
+sells_to = ["AE", "SA", "KW", "QA", "OM", "BH"]
+opens = [
+  "Zambeel accepts sellers from any country without local registration [F:zambeel.seller.anywhere]",
+]
+needs = [
+  "Arabic creative and support",
+  "Payout account the platform supports",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Card payments",
+  "Building a sellable local brand (know-how)",
+]
+risks = [
+  "Same as eg-gulf-cod-zambeel: platform risk, confirmation penalty [F:zambeel.low-confirmation.charge], and local registration law still exists.",
+]
+facts = ["zambeel.seller.anywhere", "payoneer.withdraw.fx", "zambeel.low-confirmation.charge"]
+unverified = [
+  "Payout methods by country",
+  "Setup days",
+]
+notes = "Good where the home country has no processor. | Costs: upfront: free plan. Yearly: free plan. | FX: Assumed Payoneer upper range [F:payoneer.withdraw.fx]."
+
+[[route]]
+id = "other-digital-mor"
+residence = "other"
+title = "Any residence: digital goods through a merchant of record"
+sells_to = ["worldwide"]
+opens = [
+  "Paddle: anywhere except its unsupported list [F:paddle.seller.countries]",
+  "Lemon Squeezy: check its payout country list [F:lemonsqueezy.payout.eg]",
+]
+needs = [
+  "Digital product with owned rights",
+  "Personal ID, bank or PayPal account",
+]
+upfront_cost_usd = 0
+yearly_cost_usd = 0
+setup_days = 0
+fx_loss_pct = 4
+closed_to = [
+  "Physical goods [F:paddle.physical] [F:lemonsqueezy.physical]",
+]
+risks = [
+  "Income is taxable where the seller lives (know-how).",
+]
+facts = ["paddle.seller.countries", "lemonsqueezy.payout.eg", "paddle.physical", "lemonsqueezy.physical"]
+unverified = [
+  "Fee per sale",
+  "Approval days",
+]
+notes = "First choice when no processor serves the country and the product can be digital. | Costs: upfront: none. Yearly: fee per sale only (know-how). | FX: Assumed; not published."

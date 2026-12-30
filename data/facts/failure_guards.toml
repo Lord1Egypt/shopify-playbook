@@ -1,0 +1,86 @@
+# Facts behind the automation guards in data/failures.toml.
+
+[[fact]]
+id = "shopify.api.refund.idempotency_required"
+market = "global"
+claim = "Shopify refundCreate needs an @idempotent key from this API version"
+value = "2026-07"
+unit = "API version"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate"
+source_type = "official"
+quote = "As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Optional from 2026-01. Shopify's changelog names 2026-04 for the same change, so send the key on every version. The key only stops a repeat with the SAME key: derive it from order, line and reason, never from a random value per try."
+
+[[fact]]
+id = "shopify.api.inventory.compare_and_set"
+market = "global"
+claim = "inventorySetQuantities can refuse a write when the stock level changed since it was read"
+value = "supported"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/admin-graphql/latest/mutations/inventorySetQuantities"
+source_type = "official"
+quote = "This mutation supports compare-and-swap (CAS) functionality to handle concurrent requests properly."
+accessed = 2026-12-30
+confidence = "high"
+notes = "From 2026-07 every quantity must carry changeFromQuantity; passing null switches the check off. Also needs an idempotency key."
+
+[[fact]]
+id = "shopify.webhook.duplicates"
+market = "global"
+claim = "The same Shopify webhook can arrive more than once"
+value = "possible"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/webhooks/ignore-duplicates"
+source_type = "official"
+quote = "Shopify minimizes duplicate deliveries, but your app might receive the same webhook more than once"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Retries keep the same X-Shopify-Webhook-Id: store it with a unique constraint and drop repeats."
+
+[[fact]]
+id = "shopify.webhook.delivery_guarantee"
+market = "global"
+claim = "Shopify webhook delivery is not guaranteed; reconcile by query"
+value = "not guaranteed"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/webhooks"
+source_type = "official"
+quote = "Webhook delivery isn't always guaranteed"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.webhook.ordering"
+market = "global"
+claim = "Shopify webhooks can arrive out of order"
+value = "not guaranteed"
+unit = "text"
+source_url = "https://shopify.dev/docs/apps/build/webhooks"
+source_type = "official"
+quote = "Shopify doesn't guarantee ordering within a topic, or across different topics for the same resource."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Re-read the order from the API before acting on an event; never act on the payload alone."
+
+[[fact]]
+id = "llm.prompt_injection.no_full_fix"
+market = "global"
+claim = "No known method fully prevents prompt injection"
+value = "no fool-proof prevention known"
+unit = "text"
+source_url = "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+source_type = "secondary"
+quote = "it is unclear if there are fool-proof methods of prevention for prompt injection."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "OWASP GenAI project. Consequence: limit what a fooled agent can do, instead of trusting a filter."
+
+[[gap]]
+question = "How long does Shopify keep an idempotency key?"
+tried = "shopify.dev idempotent-requests page: no retention period found. Keep your own ledger of done refunds and supplier orders."
+
+[[gap]]
+question = "Meta account spending limit: official wording and behaviour when reached"
+tried = "facebook.com business help page 1939617972957031: refused (client error)."

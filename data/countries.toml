@@ -1,0 +1,516 @@
+# Country cards: where to SELL INTO. Where the seller lives and gets paid is data/routes.toml.
+# [F:id] = sourced fact. (know-how) = author model knowledge, check before money depends on it. (model) = playbook/scenario.py output, an estimate.
+# first_test numbers come from playbook.scenario.build and playbook.adtest.table on 2026-12-30. Rerun them when data/model changes or when real CPM and margin are known.
+# Rule behind every test: spend in steps of the break-even CPA. Stop when the chance that the product is profitable falls below 10%, scale when it passes 60%.
+# Budgets are for ONE product. Most products fail: plan cash for 5 or more tests before the first winner. Orders = orders PLACED: the break-even CPA already includes the assumed
+# confirmation, refusal and return rates of the market. In COD markets, replace those rates with measured ones after 30 parcels and recompute the stop numbers.
+# Gulf Ramadan, Eid dates move by a day with moon sighting.
+
+[[country]]
+id = "US"
+name = "United States"
+role = "both"
+payments = "Cards, wallets, BNPL. BNPL took USD 1.1bn on Cyber Monday 2026 [F:us.season.cyber_monday_bnpl.2026]. COD is marginal (know-how). Stripe card 2.9% + 0.30 [F:stripe.card.fee.us], +1.5% on foreign cards [F:stripe.card.intl.us]."
+tax = "No federal VAT; sales tax per state after nexus: CA and TX USD 500k [F:us.ca.nexus_threshold] [F:us.tx.nexus_threshold], NY USD 500k and 100 sales [F:us.ny.nexus_revenue], FL USD 100k [F:us.fl.nexus_threshold]. Stock in a state creates physical nexus from the first unit (know-how). Track sales by state from order 1."
+consumer_law = "No federal change-of-mind right for online orders (know-how): the store policy binds, and card disputes are the real return right. Ship inside the stated time or 30 days [F:us.ftc.shipping_rule.default_days]; a delay needs consent [F:us.ftc.shipping_rule.delay_consent] or an unasked refund [F:us.ftc.shipping_rule.refund]. The dropshipper, not the supplier, is liable [F:us.ftc.shipping_rule.dropshipper_liable]; up to USD 53,088 per violation [F:us.ftc.shipping_rule.penalty]."
+import = "No duty-free parcel: de minimis is suspended for all origins [F:us.deminimis.status] and repealed by law from 2027-07-01 [F:us.deminimis.repeal_date]. China goods: 20% on List 4A [F:us.tariff.china.stack_example_list4a] or 37.5% on Lists 1-3 [F:us.tariff.china.stack_example_list3] before the base duty. Egypt-made goods pay 12.5% extra too [F:us.tariff.egypt.s301_forced_labor]. New China tariff hearing 2027-01-25 [F:us.tariff.proposed_overcapacity.hearing]."
+delivery = "China duty-paid 0.5 kg parcel USD 11.08 [F:line.cn-us.ddp.economic.500g]. Domestic: 3PL pick 3.21 [F:3pl.us.pickpack.first-item] + USPS under 1 lb zone 5 7.69 [F:usps.ga.commercial.under1lb.zone5], rising 5.9% on 2027-01-17 [F:usps.ga.commercial.increase.2027-01] plus an 11% surcharge [F:usps.fuel-surcharge.2027]. 3PL minimum averages 752 a month [F:3pl.us.minimum.monthly]."
+channels = [
+  "Meta: CPM 16.08 [F:meta.cpm.ecom.us.2026], the dearest in the registry",
+  "Google Shopping for known-demand items (know-how)",
+  "Amazon: 15% home and beauty [F:amazon.referral.home.us]; dropshipping only with a supplier agreement [F:amazon.policy.dropship.supplier_agreement]",
+  "TikTok Shop: 6% [F:tiktokshop.us.referral.fee], but the seller must live in the shop country [F:tiktokshop.seller.residency]",
+  "Etsy for own designs only [F:etsy.policy.dropship]",
+]
+season = "2027 (dates know-how): Valentine Feb 14; Mother's Day May 9; Father's Day Jun 20; Black Friday Nov 26; Cyber Monday Nov 29. Cyber week 2026 = USD 48.6bn [F:us.season.cyber5.2026]. The de minimis repeal on 2027-07-01 lands before Q4: fix stock location by August."
+first_test = { model = "digital", price_usd = 29, breakeven_cpa_usd = 25.6, median_new_store_cpa_usd = 33.8, share_of_stores_beating_breakeven_pct = 38, setup_and_samples_usd = 150, test_stock_usd = 0, ads_budget_usd = 205, total_budget_usd = 355, stop_at_3x = "after $77 ads: stop if orders < 2", stop_at_5x = "after $128 ads: stop if orders < 3", decide_at_8x = "after $205 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, US parameters", why = "No customs, stock or returns, and the cheapest read on whether the operator can sell in this market.", alternative = { model = "private_label", price_usd = 49, breakeven_cpa_usd = 22.4, median_new_store_cpa_usd = 37.9, share_of_stores_beating_breakeven_pct = 27, setup_and_samples_usd = 250, test_stock_usd = 570, ads_budget_usd = 179, total_budget_usd = 999, stop_at_3x = "after $67 ads: stop if orders < 2", stop_at_5x = "after $112 ads: stop if orders < 3", decide_at_8x = "after $179 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, US parameters" } }
+blockers = [
+  "Direct-from-China items under about USD 30 lose to duty, entry fee and CPM (model).",
+  "Stripe or Shopify Payments need a US company: see data/routes.toml *-us-llc.",
+  "Toys and children's goods need CPSC eFiling [F:us.cpsc.efiling.who].",
+]
+facts = ["us.season.cyber_monday_bnpl.2026", "stripe.card.fee.us", "stripe.card.intl.us", "us.ca.nexus_threshold", "us.tx.nexus_threshold", "us.ny.nexus_revenue", "us.fl.nexus_threshold", "us.ftc.shipping_rule.default_days", "us.ftc.shipping_rule.delay_consent", "us.ftc.shipping_rule.refund", "us.ftc.shipping_rule.dropshipper_liable", "us.ftc.shipping_rule.penalty", "us.deminimis.status", "us.deminimis.repeal_date", "us.tariff.china.stack_example_list4a", "us.tariff.china.stack_example_list3", "us.tariff.egypt.s301_forced_labor", "us.tariff.proposed_overcapacity.hearing", "line.cn-us.ddp.economic.500g", "3pl.us.pickpack.first-item", "usps.ga.commercial.under1lb.zone5", "usps.ga.commercial.increase.2027-01", "usps.fuel-surcharge.2027", "3pl.us.minimum.monthly", "meta.cpm.ecom.us.2026", "amazon.referral.home.us", "amazon.policy.dropship.supplier_agreement", "tiktokshop.us.referral.fee", "tiktokshop.seller.residency", "etsy.policy.dropship", "us.season.cyber5.2026", "us.cpsc.efiling.who"]
+unverified = ["Base HTS duty for the exact product", "Product liability insurance cost"]
+
+[[country]]
+id = "GB"
+name = "United Kingdom"
+role = "both"
+payments = "Cards and wallets; wallets are 40% of online value [F:gb.payment.wallets.2025]. Stripe UK cards 1.5% + 0.20 GBP [F:stripe.card.fee.uk]."
+tax = "VAT 20% [F:uk.vat.standard]. A seller based outside the UK registers from the first sale [F:uk.vat.overseas_seller]; the GBP 90,000 threshold is only for UK-established sellers [F:uk.vat.registration_threshold]. Consignments up to GBP 135: seller charges VAT at checkout [F:uk.vat.135_rule]. On marketplaces the platform accounts for it [F:uk.vat.marketplace]."
+consumer_law = "Cancel within 14 days of receipt [F:uk.consumer.cancel_days], 14 more to send back [F:uk.consumer.return_days], refund within 14 [F:uk.consumer.refund_days]. Fake urgency [F:uk.dmcc.false_urgency] and fake reviews [F:uk.dmcc.fake_reviews] are banned; fines up to GBP 300,000 or 10% of turnover [F:uk.dmcc.max_penalty_fixed]."
+import = "Best parcel market in Europe until October 2028: no duty up to GBP 135, VAT only; the relief then ends [F:uk.customs.135_relief.removal_date]."
+delivery = "China to UK about USD 6 a kg [F:line.cn-uk.yunexpress.kg]. Local: Amazon multi-channel small parcel GBP 4.39 [F:mcf.uk.small-parcel.standard]; Royal Mail 48 1 kg GBP 3.75 above 1,000 parcels a year [F:royalmail.rm48.parcel.1kg]."
+channels = [
+  "Meta: CPM 11.81 [F:meta.cpm.ecom.gb.2026]",
+  "Google Shopping (know-how)",
+  "Amazon and eBay: VAT handled by the platform for overseas sellers",
+  "TikTok Shop UK pays new sellers 31 days after delivery [F:tiktokshop.uk.settlement.new.days]",
+]
+season = "2027 (dates know-how): Mother's Day Mar 7 (not May); Father's Day Jun 20; Black Friday Nov 26; Boxing Day sales Dec 26."
+first_test = { model = "digital", price_usd = 25, breakeven_cpa_usd = 18.1, median_new_store_cpa_usd = 23.1, share_of_stores_beating_breakeven_pct = 39, setup_and_samples_usd = 150, test_stock_usd = 0, ads_budget_usd = 145, total_budget_usd = 295, stop_at_3x = "after $54 ads: stop if orders < 2", stop_at_5x = "after $90 ads: stop if orders < 3", decide_at_8x = "after $145 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, GB parameters", why = "VAT on digital sales still applies: use a merchant of record that remits it (know-how).", alternative = { model = "china_dropship", price_usd = 33, breakeven_cpa_usd = 9.6, median_new_store_cpa_usd = 26.1, share_of_stores_beating_breakeven_pct = 13, setup_and_samples_usd = 60, test_stock_usd = 0, ads_budget_usd = 77, total_budget_usd = 137, stop_at_3x = "after $29 ads: stop if orders < 3", stop_at_5x = "after $48 ads: stop if orders < 4", decide_at_8x = "after $77 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, GB parameters" } }
+blockers = [
+  "VAT registration before the first direct sale for an overseas seller.",
+  "Exclude Northern Ireland (BT postcodes): EU GPSR rules apply there [F:uk.ni.gpsr.reo].",
+]
+facts = ["gb.payment.wallets.2025", "stripe.card.fee.uk", "uk.vat.standard", "uk.vat.overseas_seller", "uk.vat.registration_threshold", "uk.vat.135_rule", "uk.vat.marketplace", "uk.consumer.cancel_days", "uk.consumer.return_days", "uk.consumer.refund_days", "uk.dmcc.false_urgency", "uk.dmcc.fake_reviews", "uk.dmcc.max_penalty_fixed", "uk.customs.135_relief.removal_date", "line.cn-uk.yunexpress.kg", "mcf.uk.small-parcel.standard", "royalmail.rm48.parcel.1kg", "meta.cpm.ecom.gb.2026", "tiktokshop.uk.settlement.new.days", "uk.ni.gpsr.reo"]
+unverified = ["Whether a UK Ltd run entirely from abroad counts as UK-established for the VAT threshold"]
+
+[[country]]
+id = "DE"
+name = "Germany"
+role = "sell_into"
+payments = "Wallets such as PayPal 52% [F:de.payment.wallets.2025], BNPL 18% [F:de.payment.bnpl.2025]. A card-only checkout loses most buyers: offer PayPal and Klarna."
+tax = "VAT 19% [F:de.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how). An imprint page is required (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "DHL Kleinpaket up to 1 kg EUR 3.39 [F:dhl.kleinpaket.de] + 0.10 toll from 2027 [F:dhl.kleinpaket.toll.2027.de]; return label 2.50 [F:dhl.kleinpaket.return.de]; Amazon multi-channel small parcel EUR 6.50 [F:mcf.de.small-parcel.standard]."
+channels = [
+  "Meta: CPM 9.05 [F:meta.cpm.ecom.de.2026]",
+  "Amazon.de with FBA stock",
+  "Kaufland: from EUR 39.95 a month [F:kaufland.basic.monthly], local VAT ID needed [F:kaufland.non_eu.vat]",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): Mother's Day May 9; Black Friday Nov 26; Nikolaus Dec 6. DHL peak surcharge Nov-Dec [F:dhl.kleinpaket.peak.de]."
+first_test = { model = "local_dropship", price_usd = 78, breakeven_cpa_usd = 13.0, median_new_store_cpa_usd = 20.7, share_of_stores_beating_breakeven_pct = 30, setup_and_samples_usd = 30, test_stock_usd = 0, ads_budget_usd = 104, total_budget_usd = 134, stop_at_3x = "after $39 ads: stop if orders < 2", stop_at_5x = "after $65 ads: stop if orders < 3", decide_at_8x = "after $104 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, DE parameters", why = "EU wholesaler stock avoids import charges and can name a responsible person (know-how: ask in writing).", alternative = { model = "print_on_demand", price_usd = 31, breakeven_cpa_usd = 7.5, median_new_store_cpa_usd = 18.7, share_of_stores_beating_breakeven_pct = 15, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 60, total_budget_usd = 85, stop_at_3x = "after $22 ads: stop if orders < 2", stop_at_5x = "after $37 ads: stop if orders < 4", decide_at_8x = "after $60 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, DE parameters" } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "LUCID packaging registration before the first parcel [F:de.packaging.lucid.required], recycling-scheme contract [F:de.packaging.system_participation] and, for a non-German seller, an authorised representative [F:de.packaging.authorised_rep]. Fines to EUR 200,000 [F:de.packaging.fine.no_system].",
+  "Apparel returns average 23.75% [F:returns.apparel.de].",
+]
+facts = ["de.payment.wallets.2025", "de.payment.bnpl.2025", "de.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "dhl.kleinpaket.de", "dhl.kleinpaket.toll.2027.de", "dhl.kleinpaket.return.de", "mcf.de.small-parcel.standard", "meta.cpm.ecom.de.2026", "kaufland.basic.monthly", "kaufland.non_eu.vat", "dhl.kleinpaket.peak.de", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "de.packaging.lucid.required", "de.packaging.system_participation", "de.packaging.authorised_rep", "de.packaging.fine.no_system", "returns.apparel.de"]
+unverified = ["Yearly price of a packaging authorised representative, IOSS intermediary and GPSR responsible person"]
+
+[[country]]
+id = "FR"
+name = "France"
+role = "sell_into"
+payments = "Cards (Carte Bancaire) first, then PayPal and instalments (know-how)."
+tax = "VAT 20% [F:fr.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how). French-language offer and terms are required (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "No French carrier price in the registry. Model uses USD 7 local delivery (know-how). Relay-point pickup is expected (know-how)."
+channels = [
+  "Meta: CPM 6.95 [F:meta.cpm.ecom.fr.2026], cheaper than DE and GB",
+  "Amazon.fr",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): winter sales start about Jan 6; Mother's Day May 30; summer sales about Jun 23; Black Friday Nov 26."
+first_test = { model = "local_dropship", price_usd = 71, breakeven_cpa_usd = 10.8, median_new_store_cpa_usd = 15.7, share_of_stores_beating_breakeven_pct = 33, setup_and_samples_usd = 30, test_stock_usd = 0, ads_budget_usd = 87, total_budget_usd = 117, stop_at_3x = "after $32 ads: stop if orders < 2", stop_at_5x = "after $54 ads: stop if orders < 3", decide_at_8x = "after $87 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, FR parameters", why = "China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "digital", price_usd = 24, breakeven_cpa_usd = 17.8, median_new_store_cpa_usd = 14.8, share_of_stores_beating_breakeven_pct = 59, setup_and_samples_usd = 150, test_stock_usd = 0, ads_budget_usd = 143, total_budget_usd = 293, stop_at_3x = "after $54 ads: stop if orders < 1", stop_at_5x = "after $89 ads: stop if orders < 2", decide_at_8x = "after $143 ads: stop if orders < 5; scale if orders >= 9; between: one more creative batch, then stop", basis = "model estimate, FR parameters" } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "Packaging producer registration (EPR number) also exists in France (know-how): price it before stocking.",
+]
+facts = ["fr.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "meta.cpm.ecom.fr.2026", "eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+unverified = ["Payment method shares", "French carrier price", "French EPR fee"]
+
+[[country]]
+id = "IT"
+name = "Italy"
+role = "sell_into"
+payments = "PayPal, prepaid and debit cards; cash on delivery still asked for (know-how)."
+tax = "VAT 22% [F:it.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]. A separate Italian EUR 2 parcel fee is reported, status unclear [F:it.customs.parcel_fee]."
+delivery = "No Italian carrier price in the registry. Model uses USD 7 (know-how)."
+channels = [
+  "Meta: CPM 6.06 [F:meta.cpm.ecom.it.2026]",
+  "Amazon.it",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): winter sales from about Jan 5; Mother's Day May 9; summer sales early July; Black Friday Nov 26."
+first_test = { model = "local_dropship", price_usd = 71, breakeven_cpa_usd = 10.5, median_new_store_cpa_usd = 16.4, share_of_stores_beating_breakeven_pct = 30, setup_and_samples_usd = 30, test_stock_usd = 0, ads_budget_usd = 84, total_budget_usd = 114, stop_at_3x = "after $31 ads: stop if orders < 2", stop_at_5x = "after $52 ads: stop if orders < 3", decide_at_8x = "after $84 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, IT parameters", why = "China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "print_on_demand", price_usd = 29, breakeven_cpa_usd = 4.8, median_new_store_cpa_usd = 14.8, share_of_stores_beating_breakeven_pct = 10, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 38, total_budget_usd = 63, stop_at_3x = "after $14 ads: stop if orders < 3", stop_at_5x = "after $24 ads: stop if orders < 4", decide_at_8x = "after $38 ads: stop if orders < 7; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, IT parameters" } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "Only 61.7% of internet users buy online [F:it.buyers.share.2025]: cheap reach does not mean ready buyers.",
+]
+facts = ["it.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "it.customs.parcel_fee", "meta.cpm.ecom.it.2026", "eu.gpsr.responsible_person", "eu.gpsr.listing_info", "it.buyers.share.2025"]
+unverified = ["COD share and refusal rate", "Whether the national EUR 2 fee runs on top of the EU handling fee"]
+
+[[country]]
+id = "ES"
+name = "Spain"
+role = "sell_into"
+payments = "Cards, PayPal and Bizum (know-how)."
+tax = "VAT 21% [F:es.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "No Spanish carrier price in the registry. Model uses USD 7 (know-how). Exclude the Canary Islands, Ceuta and Melilla: outside the EU VAT area (know-how)."
+channels = [
+  "Meta: CPM 6.65 [F:meta.cpm.ecom.es.2026]",
+  "Amazon.es",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): Reyes Jan 6 is a second gift peak; Mother's Day May 2; Black Friday Nov 26."
+first_test = { model = "local_dropship", price_usd = 70, breakeven_cpa_usd = 10.2, median_new_store_cpa_usd = 16.4, share_of_stores_beating_breakeven_pct = 29, setup_and_samples_usd = 30, test_stock_usd = 0, ads_budget_usd = 81, total_budget_usd = 111, stop_at_3x = "after $30 ads: stop if orders < 2", stop_at_5x = "after $51 ads: stop if orders < 3", decide_at_8x = "after $81 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, ES parameters", why = "China parcels fail on the per-item charges; print on demand made in the EU or an EU wholesaler avoids them.", alternative = { model = "print_on_demand", price_usd = 28, breakeven_cpa_usd = 4.4, median_new_store_cpa_usd = 14.8, share_of_stores_beating_breakeven_pct = 8, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 35, total_budget_usd = 60, stop_at_3x = "after $13 ads: stop if orders < 3", stop_at_5x = "after $22 ads: stop if orders < 4", decide_at_8x = "after $35 ads: stop if orders < 7; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, ES parameters" } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+]
+facts = ["es.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "meta.cpm.ecom.es.2026", "eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+unverified = ["Payment method shares", "Spanish carrier price"]
+
+[[country]]
+id = "NL"
+name = "Netherlands"
+role = "sell_into"
+payments = "iDEAL bank payment is the default; a checkout without it fails (know-how)."
+tax = "VAT 21% [F:nl.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "No Dutch carrier price in the registry. Model uses USD 7 (know-how). Next-day delivery is the norm (know-how)."
+channels = [
+  "Meta: CPM 8.58 for ecommerce [F:meta.cpm.ecom.nl.2026]; another tracker shows 17.51 over all industries [F:meta.cpm.allindustries.nl.2026]. Read the forecast before the test",
+  "Google Shopping (know-how)",
+  "bol: EU company only [F:bol.seller.country], dropshipping banned [F:bol.policy.dropship]",
+]
+season = "2027 (dates know-how): King's Day Apr 27; Mother's Day May 9; Black Friday Nov 26; Sinterklaas Dec 5 ends the gift season before Christmas."
+first_test = { model = "local_dropship", price_usd = 83, breakeven_cpa_usd = 14.0, median_new_store_cpa_usd = 16.2, share_of_stores_beating_breakeven_pct = 43, setup_and_samples_usd = 30, test_stock_usd = 0, ads_budget_usd = 112, total_budget_usd = 142, stop_at_3x = "after $42 ads: stop if orders < 1", stop_at_5x = "after $70 ads: stop if orders < 3", decide_at_8x = "after $112 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, NL parameters", why = "Highest market-wide conversion in the registry, 3.99% [F:market.cvr.nl.2025], and 94.4% of internet users buy online [F:nl.buyers.share.2025].", alternative = { model = "print_on_demand", price_usd = 33, breakeven_cpa_usd = 8.7, median_new_store_cpa_usd = 14.6, share_of_stores_beating_breakeven_pct = 27, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 69, total_budget_usd = 94, stop_at_3x = "after $26 ads: stop if orders < 2", stop_at_5x = "after $43 ads: stop if orders < 3", decide_at_8x = "after $69 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, NL parameters" } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+  "bol closed to a seller without an EU company and stock.",
+]
+facts = ["nl.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "meta.cpm.ecom.nl.2026", "meta.cpm.allindustries.nl.2026", "bol.seller.country", "bol.policy.dropship", "market.cvr.nl.2025", "nl.buyers.share.2025", "eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+unverified = ["iDEAL share and fee", "Which CPM applies to a new ecommerce account"]
+
+[[country]]
+id = "PL"
+name = "Poland"
+role = "sell_into"
+payments = "Bank transfer methods (BLIK and pay-by-link) are 72% [F:pl.payment.a2a.2025]. No BLIK means no market."
+tax = "VAT 23% [F:pl.vat.standard]. VAT-inclusive price is mandatory [F:eu.pricing.total_price]. Parcel up to EUR 150 from outside the EU: collect VAT at checkout through IOSS [F:eu.vat.ioss_limit]; no low-value VAT exemption exists [F:eu.vat.import_exemption_22.status]. EU-based stock sold across borders: destination VAT above EUR 10,000 a year [F:eu.vat.oss_threshold]."
+consumer_law = "Withdrawal: 14 days from delivery, no reason [F:eu.consumer.withdrawal_days]; a withdrawal button on the site is required [F:eu.consumer.withdrawal_button]. Legal guarantee at least 2 years [F:eu.consumer.legal_guarantee]. A struck-through price must follow the 30-day-lowest-price rule (know-how). Late delivery default is 30 days (know-how)."
+import = "Every distinct item in a parcel up to EUR 150 costs EUR 3 duty [F:eu.customs.flat_duty] + EUR 2 handling [F:eu.customs.handling_fee] = EUR 5 [F:eu.customs.per_item_total], plus VAT. Several units of one product count as one item [F:eu.customs.flat_duty.quantity_rule]: sell same-product multipacks, not mixed bundles. Without IOSS the normal tariff applies [F:eu.customs.flat_duty.non_ioss]."
+delivery = "No Polish carrier price in the registry. Parcel lockers are the default (know-how). Model uses USD 7 (know-how)."
+channels = [
+  "Meta: CPM 5.55 [F:meta.cpm.ecom.pl.2026]",
+  "Allegro: open to businesses with a non-EEA tax number [F:allegro.non_eea.open], pays out in PLN [F:allegro.payout.currency]",
+  "Google Shopping (know-how)",
+]
+season = "2027 (dates know-how): Women's Day Mar 8; Mother's Day May 26; Children's Day Jun 1; Black Friday Nov 26."
+first_test = { model = "local_dropship", price_usd = 66, breakeven_cpa_usd = 8.9, median_new_store_cpa_usd = 11.8, share_of_stores_beating_breakeven_pct = 37, setup_and_samples_usd = 30, test_stock_usd = 0, ads_budget_usd = 71, total_budget_usd = 101, stop_at_3x = "after $27 ads: stop if orders < 2", stop_at_5x = "after $44 ads: stop if orders < 3", decide_at_8x = "after $71 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, PL parameters", why = "The model still uses CPM 4; at the sourced 5.55 the median CPA is about 39% higher (5.55/4), so treat the pass numbers as the floor.", alternative = { model = "private_label", price_usd = 38, breakeven_cpa_usd = 11.3, median_new_store_cpa_usd = 12.4, share_of_stores_beating_breakeven_pct = 46, setup_and_samples_usd = 250, test_stock_usd = 498, ads_budget_usd = 91, total_budget_usd = 839, stop_at_3x = "after $34 ads: stop if orders < 1", stop_at_5x = "after $57 ads: stop if orders < 3", decide_at_8x = "after $91 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, PL parameters" } }
+blockers = [
+  "GPSR: no sale without an EU responsible person [F:eu.gpsr.responsible_person] whose details show on the listing [F:eu.gpsr.listing_info]. Get this from the supplier in writing before the test.",
+  "Cheap single items shipped from China: the EUR 5 per item leaves almost no break-even CPA (model). Use EU stock or EU print on demand.",
+]
+facts = ["pl.payment.a2a.2025", "pl.vat.standard", "eu.pricing.total_price", "eu.vat.ioss_limit", "eu.vat.import_exemption_22.status", "eu.vat.oss_threshold", "eu.consumer.withdrawal_days", "eu.consumer.withdrawal_button", "eu.consumer.legal_guarantee", "eu.customs.flat_duty", "eu.customs.handling_fee", "eu.customs.per_item_total", "eu.customs.flat_duty.quantity_rule", "eu.customs.flat_duty.non_ioss", "meta.cpm.ecom.pl.2026", "allegro.non_eea.open", "allegro.payout.currency", "eu.gpsr.responsible_person", "eu.gpsr.listing_info"]
+unverified = ["Whether Allegro accepts Egypt, SA or AE companies in practice", "InPost price"]
+
+[[country]]
+id = "CA"
+name = "Canada"
+role = "sell_into"
+payments = "Cards, PayPal, Interac (know-how)."
+tax = "Foreign seller registers GST/HST once goods located in Canada pass CAD 30,000 in 12 months [F:ca.gst.threshold]. Provincial taxes exist on top (know-how)."
+consumer_law = "No single national change-of-mind period; provincial rules apply (know-how). Email law CASL needs prior consent [F:ca.casl.requirements]; an abandoned cart is not consent [F:ca.casl.abandoned_cart]; fines to CAD 10m [F:ca.casl.penalty.business]."
+import = "Parcels from China or by post: free only up to CAD 20, then duty and tax on the full value [F:ca.deminimis.standard]. Courier from the US or Mexico: no duty to CAD 150 [F:ca.deminimis.cusma_duty], no tax to CAD 40 [F:ca.deminimis.cusma_tax]."
+delivery = "China to US/Canada hybrid line from USD 5 a kg [F:line.cn-us.hybrid.kg]. No Canadian domestic rate in the registry. Model uses USD 10 (know-how)."
+channels = [
+  "Meta: CPM 11.47 [F:meta.cpm.ecom.ca.2026]",
+  "Google Shopping (know-how)",
+  "Amazon.ca (know-how)",
+]
+season = "2027 (dates know-how): Mother's Day May 9; Black Friday Nov 26; Boxing Day Dec 26."
+first_test = { model = "digital", price_usd = 25, breakeven_cpa_usd = 22.0, median_new_store_cpa_usd = 24.1, share_of_stores_beating_breakeven_pct = 46, setup_and_samples_usd = 150, test_stock_usd = 0, ads_budget_usd = 176, total_budget_usd = 326, stop_at_3x = "after $66 ads: stop if orders < 1", stop_at_5x = "after $110 ads: stop if orders < 3", decide_at_8x = "after $176 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, CA parameters", why = "Same creative as US at a lower CPM; use it as the cheap English-language read.", alternative = { model = "print_on_demand", price_usd = 29, breakeven_cpa_usd = 10.1, median_new_store_cpa_usd = 23.2, share_of_stores_beating_breakeven_pct = 17, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 81, total_budget_usd = 106, stop_at_3x = "after $30 ads: stop if orders < 2", stop_at_5x = "after $51 ads: stop if orders < 4", decide_at_8x = "after $81 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, CA parameters" } }
+blockers = [
+  "Unpaid duty at the door causes refusals: ship duty-paid.",
+  "Quebec requires French (know-how): exclude it in the first test.",
+]
+facts = ["ca.gst.threshold", "ca.casl.requirements", "ca.casl.abandoned_cart", "ca.casl.penalty.business", "ca.deminimis.standard", "ca.deminimis.cusma_duty", "ca.deminimis.cusma_tax", "line.cn-us.hybrid.kg", "meta.cpm.ecom.ca.2026"]
+unverified = ["Duty rate per product", "Provincial withdrawal rules"]
+
+[[country]]
+id = "AU"
+name = "Australia"
+role = "sell_into"
+payments = "Cards, PayPal, Afterpay-type BNPL (know-how)."
+tax = "GST 10% [F:au.gst.rate] on imported goods up to AUD 1,000 [F:au.gst.low_value_limit], collected by the seller [F:au.gst.who_collects] only after AUD 75,000 a year of sales to Australia [F:au.gst.threshold]. Below that no GST: a price edge for a new store."
+consumer_law = "Consumer law binds overseas stores [F:au.consumer.overseas_sellers]. Major fault: buyer chooses refund or replacement [F:au.consumer.major_problem]. No change-of-mind right by law (know-how). Regulator targets fake local dropship stores and wrote to Meta and Shopify [F:au.accc.ghost_stores.platforms]; fines to AUD 50m [F:au.acl.max_penalty]."
+import = "No duty on ordinary parcels up to AUD 1,000 (know-how); GST as above. With GB, one of two rich markets where China parcels still work."
+delivery = "No Australian rate in the registry. Model uses China line USD 6 and local USD 9 (know-how)."
+channels = [
+  "Meta: CPM 11.63 [F:meta.cpm.ecom.au.2026]",
+  "Google Shopping (know-how)",
+  "eBay and Amazon.com.au (know-how)",
+]
+season = "Seasons are reversed: summer goods sell Nov-Feb. 2027 (dates know-how): Mother's Day May 9; end of tax year sales June; Father's Day Sep 5; Black Friday Nov 26."
+first_test = { model = "china_dropship", price_usd = 35, breakeven_cpa_usd = 13.0, median_new_store_cpa_usd = 27.7, share_of_stores_beating_breakeven_pct = 19, setup_and_samples_usd = 60, test_stock_usd = 0, ads_budget_usd = 104, total_budget_usd = 164, stop_at_3x = "after $39 ads: stop if orders < 2", stop_at_5x = "after $65 ads: stop if orders < 4", decide_at_8x = "after $104 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, AU parameters", why = "Best China-parcel odds of the rich markets in the model.", alternative = { model = "digital", price_usd = 26, breakeven_cpa_usd = 21.0, median_new_store_cpa_usd = 24.4, share_of_stores_beating_breakeven_pct = 43, setup_and_samples_usd = 150, test_stock_usd = 0, ads_budget_usd = 168, total_budget_usd = 318, stop_at_3x = "after $63 ads: stop if orders < 1", stop_at_5x = "after $105 ads: stop if orders < 3", decide_at_8x = "after $168 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, AU parameters" } }
+blockers = [
+  "State the true ship-from country and delivery days; never claim to be a local shop.",
+]
+facts = ["au.gst.rate", "au.gst.low_value_limit", "au.gst.who_collects", "au.gst.threshold", "au.consumer.overseas_sellers", "au.consumer.major_problem", "au.accc.ghost_stores.platforms", "au.acl.max_penalty", "meta.cpm.ecom.au.2026"]
+unverified = ["Parcel line price to Australia", "Duty rule text"]
+
+[[country]]
+id = "SA"
+name = "Saudi Arabia"
+role = "both"
+payments = "mada and Apple Pay first; electronic payments are 85% of all retail payments [F:sa.payment.electronic_share.2025]. mada online grew 32.3% in Q2 2026 [F:sa.ecom.mada_growth.2026q2]. COD claim up to 50% is a vendor figure [F:sa.payment.cod_share.claim]."
+tax = "VAT 15% [F:sa.vat.rate]; registration from SAR 375,000 [F:sa.vat.threshold]."
+consumer_law = "Return within 7 days of receipt if unused, at buyer cost [F:sa.return.days]; custom-made goods excluded [F:sa.return.exception.custom]. Late more than 15 days: buyer cancels with full refund [F:sa.delivery.late.days]. Fines to SAR 1m [F:sa.penalty.max]. Ad claims bind [F:sa.ads.binding]."
+import = "Personal parcel duty-free below SAR 1,000 total [F:sa.import.deminimis], but 15% VAT on every parcel [F:sa.import.vat_any_value]. Bulk stock: 5% floor [F:sa.import.duty_floor] plus SABER certificates that only a Saudi importer can open [F:sa.saber.access]."
+delivery = "SMSA via Salla SAR 25.65 [F:smsa.salla.15kg.sa]; COD fee SAR 8 + 2% [F:smsa.salla.cod.fee.sa]. OTO from SAR 17 [F:oto.imile.price.sa]. Zambeel all-in SAR 26, return SAR 7.5 [F:zambeel.delivery-fee.sa] [F:zambeel.return-fee.sa]. Refusal estimate 15-25% (vendor) [F:cod.rto.rate.sa]."
+channels = [
+  "Snapchat reach 26.6m beats Facebook 17.6m [F:sa.social.snapchat.2026]",
+  "TikTok (inflated reach figure) [F:sa.social.tiktok.2026]",
+  "Meta: CPM 12.01 [F:meta.cpm.ecom.sa.2026]",
+  "Amazon.sa: 14% home [F:amazon.sa.referral.home]",
+  "Creators must hold a Mawthooq licence [F:sa.ads.mawthooq.business_duty]",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; Ramadan 2026 spend +29% [F:sa.season.ramadan_growth.2026]. Eid al-Fitr Mar 9-10 [F:season.eid_fitr.2027]; Eid al-Adha May 16-17 [F:season.eid_adha.2027]; National Day Sep 23 and White Friday late November (know-how)."
+first_test = { model = "cod_stock", price_usd = 41, breakeven_cpa_usd = 13.0, median_new_store_cpa_usd = 37.6, share_of_stores_beating_breakeven_pct = 11, setup_and_samples_usd = 25, test_stock_usd = 240, ads_budget_usd = 104, total_budget_usd = 369, stop_at_3x = "after $39 ads: stop if orders < 3", stop_at_5x = "after $65 ads: stop if orders < 4", decide_at_8x = "after $104 ads: stop if orders < 7; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, SA parameters", why = "Run it with 20 units already inside KSA through a COD platform. Plain COD dropship shows about 1% of stores winning (model).", alternative = { model = "marketplace_stock", price_usd = 29, breakeven_cpa_usd = 5.7, median_new_store_cpa_usd = 9.5, share_of_stores_beating_breakeven_pct = 28, setup_and_samples_usd = 400, test_stock_usd = 1061, ads_budget_usd = 46, total_budget_usd = 1507, stop_at_3x = "after $17 ads: stop if orders < 2", stop_at_5x = "after $29 ads: stop if orders < 3", decide_at_8x = "after $46 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, SA parameters" } }
+blockers = [
+  "A non-GCC foreigner needs SAR 30m capital to own a reselling company [F:sa.foreign.trading_capital]; a Saudi nominee is a crime with fines to SAR 5m [F:sa.tasattur.penalty].",
+  "Cosmetics need SFDA listing by the maker or its agent [F:sa.cosmetics.listing_applicant].",
+  "Promotional WhatsApp/SMS needs opt-in [F:sa.pdpl.marketing_consent].",
+]
+facts = ["sa.payment.electronic_share.2025", "sa.ecom.mada_growth.2026q2", "sa.payment.cod_share.claim", "sa.vat.rate", "sa.vat.threshold", "sa.return.days", "sa.return.exception.custom", "sa.delivery.late.days", "sa.penalty.max", "sa.ads.binding", "sa.import.deminimis", "sa.import.vat_any_value", "sa.import.duty_floor", "sa.saber.access", "smsa.salla.15kg.sa", "smsa.salla.cod.fee.sa", "oto.imile.price.sa", "zambeel.delivery-fee.sa", "zambeel.return-fee.sa", "cod.rto.rate.sa", "sa.social.snapchat.2026", "sa.social.tiktok.2026", "meta.cpm.ecom.sa.2026", "amazon.sa.referral.home", "sa.ads.mawthooq.business_duty", "season.ramadan.2027.start", "sa.season.ramadan_growth.2026", "season.eid_fitr.2027", "season.eid_adha.2027", "sa.foreign.trading_capital", "sa.tasattur.penalty", "sa.cosmetics.listing_applicant", "sa.pdpl.marketing_consent"]
+unverified = ["Real COD share and refusal rate in 2026", "Snapchat and TikTok CPM in KSA"]
+
+[[country]]
+id = "AE"
+name = "United Arab Emirates"
+role = "both"
+payments = "Cards and Apple Pay, BNPL (Tabby, Tamara), COD about 30% by a vendor claim [F:ae.payment.cod_share.claim]. Stripe 2.9% + AED 1 [F:stripe.card.fee.ae]."
+tax = "VAT 5% [F:ae.vat.rate], registration from AED 375,000 [F:ae.vat.threshold]. Corporate tax 0% to AED 375,000 profit, then 9% [F:ae.corptax.rate]."
+consumer_law = "No fixed cooling-off days: law covers defective, late or wrong goods [F:ae.return.window]. Publish the store's own return period."
+import = "Duty-free up to AED 1,000 since 2026-08-03 [F:ae.import.deminimis]; import VAT is separate. Bulk 5% [F:gcc.customs.common_tariff]."
+delivery = "Zambeel all-in AED 20, return AED 5 [F:zambeel.delivery-fee.ae] [F:zambeel.return-fee.ae], 1-2 days [F:zambeel.uae.delivery.days]. China air freight from USD 3.5 a kg [F:freight.air.china-ae.kg.low]."
+channels = [
+  "Meta: CPM 10.0 [F:meta.cpm.ecom.ae.2026]",
+  "Amazon.ae: 15% apparel [F:amazon.ae.referral.apparel] against 27% on noon [F:noon.commission.apparel.ae]",
+  "noon needs a trade licence [F:noon.kyc.business.ae]",
+  "Influencers need a permit [F:ae.ads.permit.scope]",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start], 2026 spend +24% [F:ae.season.ramadan_growth.2026]; 11.11; White Friday (12 days on Amazon in 2026) [F:season.white_friday.amazon_ae.2026]; National Day Dec 2 (know-how)."
+first_test = { model = "cod_dropship", price_usd = 44, breakeven_cpa_usd = 10.6, median_new_store_cpa_usd = 26.5, share_of_stores_beating_breakeven_pct = 15, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 84, total_budget_usd = 109, stop_at_3x = "after $32 ads: stop if orders < 2", stop_at_5x = "after $53 ads: stop if orders < 4", decide_at_8x = "after $84 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, AE parameters", why = "No stock, no company, local delivery in 1-2 days: the cheapest honest Gulf test for a seller living elsewhere.", alternative = { model = "cod_stock", price_usd = 44, breakeven_cpa_usd = 19.7, median_new_store_cpa_usd = 26.5, share_of_stores_beating_breakeven_pct = 37, setup_and_samples_usd = 25, test_stock_usd = 281, ads_budget_usd = 157, total_budget_usd = 463, stop_at_3x = "after $59 ads: stop if orders < 2", stop_at_5x = "after $98 ads: stop if orders < 3", decide_at_8x = "after $157 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, AE parameters" } }
+blockers = [
+  "Selling from the mainland needs an e-commerce licence [F:ae.ecom.licence.required].",
+  "English and Arabic creatives need separate ad sets (know-how).",
+]
+facts = ["ae.payment.cod_share.claim", "stripe.card.fee.ae", "ae.vat.rate", "ae.vat.threshold", "ae.corptax.rate", "ae.return.window", "ae.import.deminimis", "gcc.customs.common_tariff", "zambeel.delivery-fee.ae", "zambeel.return-fee.ae", "zambeel.uae.delivery.days", "freight.air.china-ae.kg.low", "meta.cpm.ecom.ae.2026", "amazon.ae.referral.apparel", "noon.commission.apparel.ae", "noon.kyc.business.ae", "ae.ads.permit.scope", "season.ramadan.2027.start", "ae.season.ramadan_growth.2026", "season.white_friday.amazon_ae.2026", "ae.ecom.licence.required"]
+unverified = ["AED 1,000 relief in every emirate", "Real COD share"]
+
+[[country]]
+id = "KW"
+name = "Kuwait"
+role = "sell_into"
+payments = "KNET debit is essential; COD common (know-how)."
+tax = "No VAT [F:kw.vat.status]."
+consumer_law = "New digital commerce law: 14-day cooling-off from receipt [F:kw.digital_commerce.withdrawal_days], registration before selling [F:kw.digital_commerce.registration], fines to KWD 10,000 [F:kw.digital_commerce.fine.max]. It starts one month after its regulations are published [F:kw.digital_commerce.effective]. Adopt 14 days now."
+import = "5% duty on CIF, no confirmed small-parcel exemption [F:kw.import.duty_rate]."
+delivery = "Zambeel all-in KWD 2.6, return KWD 1.26 [F:zambeel.delivery-fee.kw] [F:zambeel.return-fee.kw]."
+channels = [
+  "Meta: CPM 8.07 [F:meta.cpm.ecom.kw.2026], cheapest rich Gulf market in the registry",
+  "Instagram and Snapchat (know-how)",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; National and Liberation Days Feb 25-26 fall inside it (know-how); Eid al-Fitr Mar 9-10 [F:season.eid_fitr.2027]; White Friday late November (know-how)."
+first_test = { model = "cod_dropship", price_usd = 36, breakeven_cpa_usd = 7.0, median_new_store_cpa_usd = 18.0, share_of_stores_beating_breakeven_pct = 14, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 56, total_budget_usd = 81, stop_at_3x = "after $21 ads: stop if orders < 2", stop_at_5x = "after $35 ads: stop if orders < 4", decide_at_8x = "after $56 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, KW parameters", why = "Use as the second Gulf test, with creatives that already passed in AE.", alternative = { model = "cod_stock", price_usd = 36, breakeven_cpa_usd = 14.1, median_new_store_cpa_usd = 18.0, share_of_stores_beating_breakeven_pct = 39, setup_and_samples_usd = 25, test_stock_usd = 240, ads_budget_usd = 112, total_budget_usd = 377, stop_at_3x = "after $42 ads: stop if orders < 2", stop_at_5x = "after $70 ads: stop if orders < 3", decide_at_8x = "after $112 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, KW parameters" } }
+blockers = [
+  "Zid Pay in Kuwait bans dropshipping [F:zid.pay.dropshipping.kw].",
+  "Small population: a winner saturates fast (know-how).",
+]
+facts = ["kw.vat.status", "kw.digital_commerce.withdrawal_days", "kw.digital_commerce.registration", "kw.digital_commerce.fine.max", "kw.digital_commerce.effective", "kw.import.duty_rate", "zambeel.delivery-fee.kw", "zambeel.return-fee.kw", "meta.cpm.ecom.kw.2026", "season.ramadan.2027.start", "season.eid_fitr.2027", "zid.pay.dropshipping.kw"]
+unverified = ["Whether the implementing regulations are out", "Duty-free limit for personal parcels", "KNET gateway fee"]
+
+[[country]]
+id = "QA"
+name = "Qatar"
+role = "sell_into"
+payments = "Cards, Apple Pay, NAPS debit, COD (know-how)."
+tax = "No VAT [F:qa.vat.status]."
+consumer_law = "Online contract can be cancelled within 3 days of concluding it [F:qa.online.cancel_days]; delivery later than 30 days lets the buyer end it [F:qa.online.late_delivery_days]."
+import = "5% duty on CIF; the same courier table shows 0% for individuals under QAR 1,000 [F:qa.import.duty_rate]."
+delivery = "Zambeel serves Qatar [F:zambeel.countries]; its Qatar price is not in the registry."
+channels = [
+  "Meta: CPM 12.67 [F:meta.cpm.ecom.qa.2026], low-confidence and the dearest in the Gulf set",
+  "Instagram and Snapchat (know-how)",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; Eid al-Adha May 16-17 [F:season.eid_adha.2027]; National Day Dec 18 (know-how)."
+first_test = { model = "cod_dropship", price_usd = 45, breakeven_cpa_usd = 10.8, median_new_store_cpa_usd = 28.2, share_of_stores_beating_breakeven_pct = 14, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 86, total_budget_usd = 111, stop_at_3x = "after $32 ads: stop if orders < 2", stop_at_5x = "after $54 ads: stop if orders < 4", decide_at_8x = "after $86 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate, QA parameters", why = "Only after AE or KW passes with the same product.", alternative = { model = "cod_stock", price_usd = 45, breakeven_cpa_usd = 19.8, median_new_store_cpa_usd = 28.2, share_of_stores_beating_breakeven_pct = 34, setup_and_samples_usd = 25, test_stock_usd = 304, ads_budget_usd = 158, total_budget_usd = 487, stop_at_3x = "after $59 ads: stop if orders < 2", stop_at_5x = "after $99 ads: stop if orders < 3", decide_at_8x = "after $158 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, QA parameters" } }
+blockers = [
+  "Small market and high CPM: not a first market.",
+]
+facts = ["qa.vat.status", "qa.online.cancel_days", "qa.online.late_delivery_days", "qa.import.duty_rate", "zambeel.countries", "meta.cpm.ecom.qa.2026", "season.ramadan.2027.start", "season.eid_adha.2027"]
+unverified = ["Zambeel fee for Qatar", "Official page for the QAR 1,000 limit"]
+
+[[country]]
+id = "BH"
+name = "Bahrain"
+role = "sell_into"
+payments = "BenefitPay, cards, COD (know-how)."
+tax = "VAT 10% [F:bh.vat.rate]."
+consumer_law = "15 days to return or replace a defective or non-conforming item from a licensed Bahraini store [F:bh.return.defect_days]. No change-of-mind period found."
+import = "Below BHD 100: free; at or above it duty plus VAT [F:bh.import.deminimis]."
+delivery = "Zambeel serves Bahrain [F:zambeel.countries]; price not in the registry."
+channels = [
+  "Meta and Instagram, added to a Gulf campaign, not alone (know-how)",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; National Day Dec 16 (know-how)."
+first_test = { model = "cod_dropship", price_usd = 36, breakeven_cpa_usd = 7.0, median_new_store_cpa_usd = 18.0, share_of_stores_beating_breakeven_pct = 14, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 56, total_budget_usd = 81, stop_at_3x = "after $21 ads: stop if orders < 2", stop_at_5x = "after $35 ads: stop if orders < 4", decide_at_8x = "after $56 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate with KW parameters standing in for Bahrain; no local CPM or fee data", why = "Extension market: add it to a passing Gulf campaign." }
+blockers = [
+  "Too small to test alone.",
+]
+facts = ["bh.vat.rate", "bh.return.defect_days", "bh.import.deminimis", "zambeel.countries", "season.ramadan.2027.start"]
+unverified = ["Meta CPM in Bahrain", "Zambeel fee", "Change-of-mind right"]
+
+[[country]]
+id = "OM"
+name = "Oman"
+role = "sell_into"
+payments = "Cards, bank apps, COD (know-how)."
+tax = "VAT 5% [F:om.vat.rate]."
+consumer_law = "Suppliers must take back faulty goods; number of days not confirmed."
+import = "Personal parcel up to OMR 100 can enter duty-free [F:om.import.deminimis]."
+delivery = "Zambeel serves Oman [F:zambeel.countries]; price not in the registry."
+channels = [
+  "Meta and Instagram, added to a Gulf campaign (know-how)",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start]; Eid al-Adha May 16-17 [F:season.eid_adha.2027]; National Day in November (know-how)."
+first_test = { model = "cod_dropship", price_usd = 36, breakeven_cpa_usd = 7.0, median_new_store_cpa_usd = 18.0, share_of_stores_beating_breakeven_pct = 14, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 56, total_budget_usd = 81, stop_at_3x = "after $21 ads: stop if orders < 2", stop_at_5x = "after $35 ads: stop if orders < 4", decide_at_8x = "after $56 ads: stop if orders < 6; scale if orders >= 11; between: one more creative batch, then stop", basis = "model estimate with KW parameters standing in for Oman; no local CPM or fee data", why = "Extension market: add it to a passing Gulf campaign." }
+blockers = [
+  "Lower income and wider geography than the other Gulf states (know-how): watch refusals per region.",
+]
+facts = ["om.vat.rate", "om.import.deminimis", "zambeel.countries", "season.ramadan.2027.start", "season.eid_adha.2027"]
+unverified = ["Meta CPM in Oman", "Return days", "Zambeel fee"]
+
+[[country]]
+id = "EG"
+name = "Egypt"
+role = "both"
+payments = "Cash on delivery: 98.4% of online buyers paid cash in the last official survey, 2022/23 [F:eg.payment.cash.2022_23]; wallets have grown since, 57m of them [F:eg.wallets.count.2026h1]. Offer COD + wallet + InstaPay + card through Paymob 2.75% + EGP 3 [F:paymob.card.fee.eg]; Shopify charges no third-party fee on COD [F:shopify.third_party_fee.manual_payments]."
+tax = "VAT 14% [F:eg.vat.rate] once sales reach EGP 500,000 a year [F:eg.vat.threshold]. Income tax register within 30 days [F:eg.ecom.income_tax.register_days]. Small regime 0.4% to 1.5% of turnover up to EGP 20m [F:eg.sme_tax.rate.under_500k] [F:eg.sme_tax.turnover_cap]."
+consumer_law = "14 days from receipt [F:eg.return.distance.days], refund within 7 days of the goods coming back [F:eg.refund.deadline.days], 30 days maximum delivery if none agreed [F:eg.delivery.late.days]. Arabic invoice required [F:eg.invoice.required]. Contests need prior notice [F:eg.contest.notice]."
+import = "Do not plan parcel dropshipping into Egypt: no duty-free value found, even gifts are taxed [F:eg.customs.gifts]. Resale stock needs importer papers [F:eg.customs.personal.register]. Buy from local wholesalers."
+delivery = "Egypt Post express EGP 74.6 first kg [F:egyptpost.express.1kg.eg]; small couriers EGP 75 Cairo, 95 Delta [F:ideliver.cairo.delivery.fee.eg]. The seller pays shipping on refusals [F:bosta.refused.shipping.liability.eg]; refusal estimate 25-35% (vendor) [F:cod.rto.rate.eg]. Bosta can collect up to EGP 150 on refusal [F:bosta.flexship.max.eg]."
+channels = [
+  "Meta: CPM 1.81 [F:meta.cpm.ecom.eg.2026], cheapest but one; 61.7% of buyers bought from Facebook pages [F:eg.channel.facebook.2022_23]",
+  "TikTok: 57.5m ad reach [F:eg.social.tiktok.2026]",
+  "Amazon.eg: individual can start with a national ID [F:amazon.eg.kyc.company], 10% other goods to 13% home [F:amazon.eg.referral.other] [F:amazon.eg.referral.home]",
+  "noon: company bank account only [F:noon.kyc.bank]",
+]
+season = "Ramadan from about 2027-02-08 [F:season.ramadan.2027.start], 2026 spend +19% [F:eg.season.ramadan_growth.2026]; Mother's Day Mar 21 (know-how); Eid al-Fitr Mar 9-10 [F:season.eid_fitr.2027]; Eid al-Adha May 16-17 [F:season.eid_adha.2027]; back to school September; White Friday late November (know-how)."
+first_test = { model = "cod_stock", price_usd = 21, breakeven_cpa_usd = 5.8, median_new_store_cpa_usd = 6.6, share_of_stores_beating_breakeven_pct = 45, setup_and_samples_usd = 25, test_stock_usd = 143, ads_budget_usd = 47, total_budget_usd = 215, stop_at_3x = "after $17 ads: stop if orders < 1", stop_at_5x = "after $29 ads: stop if orders < 3", decide_at_8x = "after $47 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, EG parameters", why = "20 units bought from a local wholesaler. Confirm every order before shipping. The break-even assumes 75% confirmed and 30% refused (know-how): recompute if measured rates are worse.", alternative = { model = "cod_dropship", price_usd = 21, breakeven_cpa_usd = 4.1, median_new_store_cpa_usd = 6.6, share_of_stores_beating_breakeven_pct = 30, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 33, total_budget_usd = 58, stop_at_3x = "after $12 ads: stop if orders < 2", stop_at_5x = "after $21 ads: stop if orders < 3", decide_at_8x = "after $33 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, EG parameters" } }
+blockers = [
+  "Ads are billed in foreign currency: card markup 2% [F:qnb.fx.markup.credit.eg] to 10% on debit [F:banquemisr.fx.markup.debit.eg].",
+  "Pound moved 5% in one month in 2026 [F:eg.fx.monthly_drop.2026-10]: reprice monthly.",
+  "Marketing messages need a licence and opt-in [F:eg.pdpl.marketing_licence].",
+]
+facts = ["eg.payment.cash.2022_23", "eg.wallets.count.2026h1", "paymob.card.fee.eg", "shopify.third_party_fee.manual_payments", "eg.vat.rate", "eg.vat.threshold", "eg.ecom.income_tax.register_days", "eg.sme_tax.rate.under_500k", "eg.sme_tax.turnover_cap", "eg.return.distance.days", "eg.refund.deadline.days", "eg.delivery.late.days", "eg.invoice.required", "eg.contest.notice", "eg.customs.gifts", "eg.customs.personal.register", "egyptpost.express.1kg.eg", "ideliver.cairo.delivery.fee.eg", "bosta.refused.shipping.liability.eg", "cod.rto.rate.eg", "bosta.flexship.max.eg", "meta.cpm.ecom.eg.2026", "eg.channel.facebook.2022_23", "eg.social.tiktok.2026", "amazon.eg.kyc.company", "amazon.eg.referral.other", "amazon.eg.referral.home", "noon.kyc.bank", "season.ramadan.2027.start", "eg.season.ramadan_growth.2026", "season.eid_fitr.2027", "season.eid_adha.2027", "qnb.fx.markup.credit.eg", "banquemisr.fx.markup.debit.eg", "eg.fx.monthly_drop.2026-10", "eg.pdpl.marketing_licence"]
+unverified = ["Measured COD refusal rate", "Bosta price list"]
+
+[[country]]
+id = "TR"
+name = "Turkey"
+role = "both"
+payments = "Credit cards 52% [F:tr.payment.credit_card.2025], usually with instalments (know-how); cash only 5% [F:tr.payment.cash.2025]. PayPal does not operate there [F:etsy.payments.country.tr]."
+tax = "KDV 20% [F:tr.kdv.standard], textiles 10% [F:tr.kdv.textile]."
+consumer_law = "14 days [F:tr.return.days], one extra year if the notice is missing [F:tr.return.no_notice_years]; delivery within 30 days [F:tr.delivery.max_days]. Name a return carrier in the pre-contract notice or the seller pays returns [F:tr.return.shipping.no_carrier]."
+import = "Closed to parcel dropshipping: simplified clearance ended 2026-02-01 at any value [F:tr.import.any_value]. Use Turkish suppliers."
+delivery = "Contract rates: ikas from TRY 86.9 [F:ikas.contract.start.tr], Trendyol Express TRY 81.95 to 2 desi [F:trendyol.tex.2desi.tr]; walk-in Aras 149.54 [F:aras.standard.1desi.city.tr]."
+channels = [
+  "Trendyol: about 21% apparel [F:trendyol.commission.apparel.tr], needs a Turkish tax-registered company [F:trendyol.kyc.company.tr]",
+  "Amazon.com.tr individual plan without a company [F:amazon.tr.individual.no-company]",
+  "Meta: CPM not measured, agency range USD 2.0-4.4 [F:meta.cpm.range.tr.2026] + 5% location fee [F:meta.location.fee.tr]",
+]
+season = "Ramadan from about 2027-02-08; Eid al-Fitr Mar 9-10 [F:season.eid_fitr.2027]; Mother's Day May 9, 11.11 and Black Friday Nov 26 (know-how)."
+first_test = { model = "cod_stock", price_usd = 32, breakeven_cpa_usd = 14.0, median_new_store_cpa_usd = 5.7, share_of_stores_beating_breakeven_pct = 85, setup_and_samples_usd = 25, test_stock_usd = 180, ads_budget_usd = 112, total_budget_usd = 317, stop_at_3x = "after $42 ads: do not stop yet", stop_at_5x = "after $70 ads: stop if orders < 2", decide_at_8x = "after $112 ads: stop if orders < 4; scale if orders >= 8; between: one more creative batch, then stop", basis = "model estimate, TR parameters", why = "Model CPM is an assumption (2.5): the high win share is only as good as that number. First spend USD 20 to read the real CPM; at about USD 6 the median store only breaks even: redo the table.", alternative = { model = "marketplace_stock", price_usd = 23, breakeven_cpa_usd = 3.1, median_new_store_cpa_usd = 1.4, share_of_stores_beating_breakeven_pct = 81, setup_and_samples_usd = 400, test_stock_usd = 1306, ads_budget_usd = 25, total_budget_usd = 1731, stop_at_3x = "after $9 ads: do not stop yet", stop_at_5x = "after $16 ads: stop if orders < 2", decide_at_8x = "after $25 ads: stop if orders < 4; scale if orders >= 8; between: one more creative batch, then stop", basis = "model estimate, TR parameters" } }
+blockers = [
+  "Own-site sellers register in ETBIS or pay from TRY 182,927 in 2027 [F:tr.etbis.fine.min.2027].",
+  "Fixed cost of a sole trader is high: Bağ-Kur TRY 13,212 a month [F:tr.bagkur.min_monthly.2027].",
+  "Payout after 21 days on iyzico [F:iyzico.payout.tr]: cash gap at high inflation.",
+]
+facts = ["tr.payment.credit_card.2025", "tr.payment.cash.2025", "etsy.payments.country.tr", "tr.kdv.standard", "tr.kdv.textile", "tr.return.days", "tr.return.no_notice_years", "tr.delivery.max_days", "tr.return.shipping.no_carrier", "tr.import.any_value", "ikas.contract.start.tr", "trendyol.tex.2desi.tr", "aras.standard.1desi.city.tr", "trendyol.commission.apparel.tr", "trendyol.kyc.company.tr", "amazon.tr.individual.no-company", "meta.cpm.range.tr.2026", "meta.location.fee.tr", "season.eid_fitr.2027", "tr.etbis.fine.min.2027", "tr.bagkur.min_monthly.2027", "iyzico.payout.tr"]
+unverified = ["Meta CPM in Turkey", "COD fee", "Flat tax or tariff on single foreign parcels"]
+
+[[country]]
+id = "MA"
+name = "Morocco"
+role = "sell_into"
+payments = "Cash on delivery dominates (know-how)."
+tax = "VAT 20% on imports [F:ma.vat.import_rate]."
+consumer_law = "7 days to withdraw [F:ma.return.days], refund within 15 [F:ma.refund.days]."
+import = "Duty-free allowance does not cover platform purchases since 2022 [F:ma.import.deminimis.status]; imported clothing duty 40% on a 2022 page [F:ma.import.duty.apparel]. Local stock only."
+delivery = "No Moroccan carrier price in the registry. Model uses USD 3.5 (know-how)."
+channels = [
+  "Meta and TikTok: no CPM found",
+  "YouCan store: no monthly fee, 0.25% on COD [F:youcan.commission.cod.ma]",
+  "Taager entered in late 2025 [F:taager.morocco.launch]",
+]
+season = "Ramadan from about 2027-02-08; Eid al-Adha May 16-17 [F:season.eid_adha.2027]; back to school September (know-how)."
+first_test = { model = "cod_stock", price_usd = 16, breakeven_cpa_usd = 2.3, median_new_store_cpa_usd = 4.5, share_of_stores_beating_breakeven_pct = 22, setup_and_samples_usd = 25, test_stock_usd = 106, ads_budget_usd = 19, total_budget_usd = 150, stop_at_3x = "after $7 ads: stop if orders < 2", stop_at_5x = "after $12 ads: stop if orders < 4", decide_at_8x = "after $19 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, MA parameters", why = "CPM (1.5), COD share and refusals are assumptions. Read the real CPM for USD 10 before the rest." }
+blockers = [
+  "Thin margin: break-even near USD 2 an order (model). Needs a product priced above USD 30 or an upsell.",
+  "Darija/French creatives, not Gulf Arabic (know-how).",
+]
+facts = ["ma.vat.import_rate", "ma.return.days", "ma.refund.days", "ma.import.deminimis.status", "ma.import.duty.apparel", "youcan.commission.cod.ma", "taager.morocco.launch", "season.eid_adha.2027"]
+unverified = ["Meta CPM", "COD refusal rate", "Current Finance Law import rules", "Domestic VAT threshold"]
+
+[[country]]
+id = "JO"
+name = "Jordan"
+role = "sell_into"
+payments = "COD, CliQ transfers, cards (know-how)."
+tax = "Parcel sales tax 16% up to JOD 200 [F:jo.import.parcel_tax]. General sales tax for a local seller not checked."
+consumer_law = "Suppliers must accept returns of faulty goods; no day count found."
+import = "Every postal parcel pays at least JOD 5 [F:jo.import.parcel_tax.minimum]: cheap China parcels are dead."
+delivery = "No price in the registry, and Zambeel does not list Jordan [F:zambeel.countries]."
+channels = [
+  "Meta and Instagram; no CPM found",
+]
+season = "Ramadan from about 2027-02-08; Eid al-Adha May 16-17 [F:season.eid_adha.2027] (dates as the Gulf, give or take a day)."
+first_test = { model = "none yet", ads_budget = "8 x break-even CPA of the offer", stop_at_3x = "stop if orders < 2", stop_at_5x = "stop if orders < 4", decide_at_8x = "stop if orders < 6; scale if orders >= 11", basis = "generic rule from playbook.adtest; no local parameters", why = "Do not spend on ads until a Jordan wholesaler and a COD courier have quoted in writing. Then compute break-even CPA with playbook/economics.py and apply the rule." }
+blockers = [
+  "No supply or fulfilment path in the registry.",
+]
+facts = ["jo.import.parcel_tax", "jo.import.parcel_tax.minimum", "zambeel.countries", "season.eid_adha.2027"]
+unverified = ["Meta CPM", "COD courier price", "Return days", "Tax registration threshold"]
+
+[[country]]
+id = "IN"
+name = "India"
+role = "sell_into"
+payments = "UPI and COD (know-how); COD was 77% of Meesho orders [F:cod.share.meesho.in]."
+tax = "GST, usually 18% in the model (know-how); a marketplace seller needs GST registration (know-how)."
+consumer_law = "No general change-of-mind right by law for online goods; platform policy decides (know-how, unverified)."
+import = "Parcels bought abroad pay 30.98% [F:in.import.personal.duty_total]; only CIF up to INR 1,000 is exempt [F:in.import.personal.exempt]. Cross-border dropshipping is not viable."
+delivery = "Refused COD parcels 37.5% against 5.3% prepaid [F:cod.rto.rate.in] [F:prepaid.rto.rate.in]; each costs about INR 350 all in (model by a vendor) [F:rto.cost.per.order.in]."
+channels = [
+  "Meta: CPM 1.36 [F:meta.cpm.ecom.in.2026], cheapest in the registry",
+  "Meesho, Flipkart, Amazon.in: Indian entity needed (know-how)",
+]
+season = "2027 (dates know-how): Diwali Oct 29, with marketplace sales from late September."
+first_test = { model = "cod_stock", price_usd = 16, breakeven_cpa_usd = 4.6, median_new_store_cpa_usd = 4.4, share_of_stores_beating_breakeven_pct = 52, setup_and_samples_usd = 25, test_stock_usd = 93, ads_budget_usd = 36, total_budget_usd = 154, stop_at_3x = "after $14 ads: stop if orders < 1", stop_at_5x = "after $23 ads: stop if orders < 3", decide_at_8x = "after $36 ads: stop if orders < 5; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, IN parameters", why = "Only for an operator resident in India or with an Indian partner who owns the business.", alternative = { model = "cod_dropship", price_usd = 16, breakeven_cpa_usd = 2.2, median_new_store_cpa_usd = 4.4, share_of_stores_beating_breakeven_pct = 21, setup_and_samples_usd = 25, test_stock_usd = 0, ads_budget_usd = 18, total_budget_usd = 43, stop_at_3x = "after $7 ads: stop if orders < 2", stop_at_5x = "after $11 ads: stop if orders < 4", decide_at_8x = "after $18 ads: stop if orders < 6; scale if orders >= 10; between: one more creative batch, then stop", basis = "model estimate, IN parameters" } }
+blockers = [
+  "A foreign-owned company may not run an own-inventory store for Indian buyers [F:in.fdi.inventory_ecommerce]; the 2026 opening is for exports only [F:in.fdi.inventory_export].",
+  "Refusals erase the cheap CPM: push prepaid with a discount.",
+]
+facts = ["cod.share.meesho.in", "in.import.personal.duty_total", "in.import.personal.exempt", "cod.rto.rate.in", "prepaid.rto.rate.in", "rto.cost.per.order.in", "meta.cpm.ecom.in.2026", "in.fdi.inventory_ecommerce", "in.fdi.inventory_export"]
+unverified = ["GST registration rule for a foreign seller", "Legal return days"]
+
+[[country]]
+id = "BR"
+name = "Brazil"
+role = "sell_into"
+payments = "Pix and cards in instalments; boleto shrinking (know-how). Needs a Brazil-capable gateway (know-how)."
+tax = "Imported parcels: state ICMS 17-20% [F:br.icms.parcel] plus, from 2027, the federal CBS at full rate [F:br.cbs.parcel.2027], first estimated at 8.8% [F:br.cbs.estimate]."
+consumer_law = "7 days from receipt to withdraw, return at the store's cost [F:br.return.days]."
+import = "Law 15.502/2026 lets the minister cut import tax to 0% up to USD 50 and to 30% up to USD 3,000 [F:br.import.law15502]; before it was 20% and 60% [F:br.import.old_rates]. The rate in force above USD 50 is not confirmed: price on 60%."
+delivery = "No parcel or domestic rate in the registry."
+channels = [
+  "Meta: CPM 2.63 for ecommerce [F:meta.cpm.ecom.br.2026], 3.46 all industries [F:meta.cpm.allindustries.br.2026]",
+  "Mercado Livre and Shopee: local entity or cross-border programme (know-how)",
+]
+season = "2027 (dates know-how): Mother's Day May 9; Valentine's (Dia dos Namorados) Jun 12; Father's Day Aug 8; Black Friday Nov 26. Average order BRL 536.6 [F:br.ecom.aov.2025]."
+first_test = { model = "none yet", ads_budget = "8 x break-even CPA of the offer", stop_at_3x = "stop if orders < 2", stop_at_5x = "stop if orders < 4", decide_at_8x = "stop if orders < 6; scale if orders >= 11", basis = "generic rule from playbook.adtest; no local parameters", why = "Cheapest valid test is digital goods in Portuguese through a merchant of record with Pix. Physical goods: only after a parcel line quote with tax prepaid. Compute break-even CPA, then apply the rule." }
+blockers = [
+  "Buyer tax ID (CPF) is needed on every parcel (know-how).",
+  "Portuguese support and Pix are not optional (know-how).",
+  "The 0% window under USD 50 closes with CBS in 2027.",
+]
+facts = ["br.icms.parcel", "br.cbs.parcel.2027", "br.cbs.estimate", "br.return.days", "br.import.law15502", "br.import.old_rates", "meta.cpm.ecom.br.2026", "meta.cpm.allindustries.br.2026", "br.ecom.aov.2025"]
+unverified = ["Rate in force for USD 50 to 3,000", "Whether the 0% needs Remessa Conforme membership", "Final CBS rate", "Parcel line price"]

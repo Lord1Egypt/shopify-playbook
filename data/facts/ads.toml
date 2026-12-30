@@ -1613,10 +1613,6 @@ question = "ضريبة القيمة المضافة في مصر على إعلان
 tried = "صفحة ضرايب Google اتقرت لأول 100,000 حرف بس، والسعودية والإمارات ما ظهروش في الجزء ده. ضريبة Meta و TikTok ما اتبحثش فيها."
 
 [[gap]]
-question = "CPM على Meta في تركيا"
-tried = "جدول Lebesgue (50 بلد) مفيهوش تركيا، وصفحة get-ryze كاتبة إن مفيش رقم منشور."
-
-[[gap]]
 question = "ملف أسعار واتساب الرسمي من Meta بالدولار"
 tried = "صفحة Meta بتشاور على ملفات CSV و PDF من غير لينكات، وجدول whatsappbusiness.com تفاعلي وما حملش. الأسعار المسجلة من مزود الخدمة Gallabox، ونسب Salesforce بين البلاد متسقة معاها."
 
@@ -3176,3 +3172,85 @@ notes = "Use only to rank countries, never as a forecast for a new store. New-st
 [[gap]]
 question = "Measured conversion rate of independent stores in EG, SA, AE, TR"
 tried = "ECDB locks the conversion figure; only add-to-cart and cart abandonment are open (see market.cvr.eg.2025.est and siblings). indoles.com.tr looked for a Turkish series and says none with a published method exists. Salla and Zid searches gave no report."
+
+[[fact]]
+id = "meta.cpm.ecom.nl.2026"
+market = "NL"
+claim = "Facebook CPM for ecommerce, Netherlands"
+value = 8.58
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Netherlands | $8.58 | High"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Lebesgue ecommerce accounts, sample per country not stated. Superads reads about twice this for all industries: meta.cpm.allindustries.nl.2026."
+
+[[fact]]
+id = "meta.cpm.ecom.pl.2026"
+market = "PL"
+claim = "Facebook CPM for ecommerce, Poland"
+value = 5.55
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Poland | $5.55 | Medium"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Lebesgue ecommerce accounts, sample per country not stated."
+
+[[fact]]
+id = "meta.cpm.ecom.br.2026"
+market = "BR"
+claim = "Facebook CPM for ecommerce, Brazil"
+value = 2.63
+unit = "USD"
+source_url = "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"
+source_type = "benchmark"
+quote = "Brazil | $2.63 | Very Low"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Lebesgue ecommerce accounts, sample per country not stated."
+
+[[fact]]
+id = "meta.cpm.allindustries.nl.2026"
+market = "NL"
+claim = "Meta CPM over all industries, Netherlands"
+value = 17.51
+unit = "USD"
+source_url = "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/netherlands"
+source_type = "benchmark"
+quote = "The Netherlands averaged 17.51, compared with a global average of 19.60"
+accessed = 2026-12-30
+confidence = "low"
+notes = "All industries, medians of campaigns from a creative-analytics vendor. Page dates conflict (to November or December 2026) and the currency is implied, not stated."
+
+[[fact]]
+id = "meta.cpm.allindustries.br.2026"
+market = "BR"
+claim = "Meta CPM over all industries, Brazil"
+value = 3.46
+unit = "USD"
+source_url = "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/brazil"
+source_type = "benchmark"
+quote = "Brazil's median CPM for All industries averaged roughly $3.46"
+accessed = 2026-12-30
+confidence = "low"
+notes = "July 2025 to July 2026."
+
+[[fact]]
+id = "meta.cpm.range.tr.2026"
+market = "TR"
+claim = "Facebook CPM range, Turkey, agency blog"
+value = "2.00-4.40"
+unit = "USD"
+source_url = "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"
+source_type = "vendor"
+quote = "$2.00 - $4.40"
+accessed = 2026-12-30
+confidence = "low"
+notes = "The page names no data source or sample. Use only as a sanity range; read the Ads Manager forecast before setting a budget. Add meta.location.fee.tr."
+
+[[gap]]
+question = "Meta CPM in Turkey and Morocco with a stated sample"
+tried = "Lebesgue table has neither; Superads pages for both load the figure in a chart only; Stackmatix prints a Turkey range without a data source (meta.cpm.range.tr.2026)."

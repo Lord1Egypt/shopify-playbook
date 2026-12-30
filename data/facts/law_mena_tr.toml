@@ -1935,6 +1935,259 @@ tried = "Trade Ministry says simplified declaration ended regardless of value; p
 question = "Turkey: official (GIB) KDV list, and ready-made clothing and shoes by name"
 tried = "karekod.org gives 20% and textile 10%. ideasoft page failed; muhasebenews list is from 2018 and shows old rates."
 
+[[fact]]
+id = "kw.digital_commerce.withdrawal_days"
+market = "KW"
+claim = "Kuwait Decree-Law 10/2026: buyer cooling-off period from receipt"
+value = 14
+unit = "days"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "Article 17 grants consumers a 14-day cooling-off period from receipt of any product."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Precious metals and high-value items: 24 hours. In force only after the implementing regulations: kw.digital_commerce.effective."
+
+[[fact]]
+id = "kw.digital_commerce.effective"
+market = "KW"
+claim = "Kuwait digital commerce law starts one month after its regulations are published"
+value = "pending regulations"
+unit = "text"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "the Law will take effect one month after the implementing regulations are published."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Published in the gazette 2026-03-01. Whether the regulations are out was not confirmed."
+
+[[fact]]
+id = "kw.digital_commerce.registration"
+market = "KW"
+claim = "Kuwait: register with the Ministry of Commerce before any digital commerce"
+value = "required"
+unit = "text"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "all persons must register with the Ministry of Commerce and Industry before engaging in any digital commerce activity."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The article does not say how a foreign seller registers."
+
+[[fact]]
+id = "kw.digital_commerce.fine.max"
+market = "KW"
+claim = "Kuwait digital commerce law: maximum fine"
+value = 10000
+unit = "KWD"
+source_url = "https://chambers.com/articles/kuwait-s-new-digital-commerce-law-what-businesses-need-to-know"
+source_type = "secondary"
+quote = "imprisonment for up to one year and/or fines ranging from KD 1,000 to KD 10,000"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Doubled for repeat offences."
+
+[[fact]]
+id = "qa.online.cancel_days"
+market = "QA"
+claim = "Qatar: online contract can be cancelled within this many days of concluding it"
+value = 3
+unit = "days"
+source_url = "https://www.qatarliving.com/en/article/online-shopping-rights-qatar-returns-refunds-delivery"
+source_type = "secondary"
+quote = "you may cancel within 3 days of concluding the contract."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-08"
+notes = "Counted from the contract, not from delivery. No general change-of-mind return after delivery on the page."
+
+[[fact]]
+id = "qa.online.late_delivery_days"
+market = "QA"
+claim = "Qatar: buyer may end the contract if delivery is later than this"
+value = 30
+unit = "days"
+source_url = "https://www.qatarliving.com/en/article/online-shopping-rights-qatar-returns-refunds-delivery"
+source_type = "secondary"
+quote = "If delivery is delayed by more than 30 days"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-08"
+notes = "Unless a longer time was agreed."
+
+[[fact]]
+id = "bh.return.defect_days"
+market = "BH"
+claim = "Bahrain: days to return or replace a defective or non-conforming online purchase"
+value = 15
+unit = "days"
+source_url = "https://www.newsofbahrain.com/bahrain/75290.html"
+source_type = "secondary"
+quote = "have the right to replace or return a commodity purchased within 15 days from the date of receipt."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2021-09-18"
+notes = "Defective or non-conforming goods from a licensed Bahraini eStore. Not a change-of-mind right."
+
+[[fact]]
+id = "ma.return.days"
+market = "MA"
+claim = "Morocco: distance-selling withdrawal period from receipt"
+value = 7
+unit = "days"
+source_url = "https://www.lavieeco.com/affaires/vente-a-distance-la-clientele-patit-toujours-du-non-respect-de-la-legislation/"
+source_type = "secondary"
+quote = "le client dispose de sept jours pour se rétracter"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "sept = 7"
+notes = "Law 31-08, press summary."
+
+[[fact]]
+id = "ma.refund.days"
+market = "MA"
+claim = "Morocco: full refund due within this many days after withdrawal"
+value = 15
+unit = "days"
+source_url = "https://www.lavieeco.com/affaires/vente-a-distance-la-clientele-patit-toujours-du-non-respect-de-la-legislation/"
+source_type = "secondary"
+quote = "Le fournisseur, lui, doit intégralement rembourser le client dans un délai de 15 jours."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "ae.corptax.late_registration.penalty"
+market = "AE"
+claim = "UAE: penalty for late corporate tax registration"
+value = 10000
+unit = "AED"
+source_url = "https://mof.gov.ae/en/news/aed10000-penalty-for-late-corporate-tax-registration/"
+source_type = "government"
+quote = "an administrative penalty of AED10,000 for late registration of UAE Corporate Tax will be imposed on businesses"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Applies even at 0% tax. A waiver initiative was announced later; do not plan on it."
+
+[[fact]]
+id = "tr.bagkur.min_monthly.2027"
+market = "TR"
+claim = "Turkey 2027: lowest monthly self-employed social premium (Bağ-Kur) for a regular payer"
+value = 13212.05
+unit = "TRY/month"
+source_url = "https://mukellef.co/blog/sahis-sirketi-aylik-giderleri/"
+source_type = "secondary"
+quote = "2027'de en düşük aylık Bağ-Kur primi 15.360,35 TL, primini düzenli ödeyenler için 13.212,05 TL'dir."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "15,360.35 without the regular-payer discount. The largest fixed cost of a sole proprietorship; due with zero sales."
+
+[[fact]]
+id = "tr.bagkur.young_exemption.ended"
+market = "TR"
+claim = "Turkey: 1-year Bağ-Kur exemption for young founders ended for new companies"
+value = "ended 2026-01-01"
+unit = "text"
+source_url = "https://mukellef.co/blog/sahis-sirketi-aylik-giderleri/"
+source_type = "secondary"
+quote = "1 yıllık Bağ-Kur prim muafiyeti, 1 Ocak 2026'dan itibaren yeni şirket açacaklar için sonlandırılmıştır."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "tr.sole.setup_cost.2026"
+market = "TR"
+claim = "Turkey 2026: average cost to open a sole proprietorship"
+value = "9500-13500"
+unit = "TRY"
+source_url = "https://mukellef.co/blog/sahis-sirketi-kurma-maliyeti/"
+source_type = "secondary"
+quote = "Şahıs şirketi kurma maliyeti ortalama olarak ₺9.500 TL ile ₺13.500 arasında değişmektedir."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Monthly accountant fee is not on the page."
+
+[[fact]]
+id = "eg.einvoice.fee"
+market = "EG"
+claim = "Egypt: joining the e-invoice system is free"
+value = "free"
+unit = "text"
+source_url = "https://enterpriseam.com/egypt/2026/10/11/your-guide-to-registering-as-a-freelancer-in-egypt/"
+source_type = "secondary"
+quote = "Joining the e-invoice system costs nothing."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-11"
+
+[[fact]]
+id = "eg.tax_card.temporary"
+market = "EG"
+claim = "Egypt: temporary tax card exists, but cannot issue e-invoices"
+value = "8 months"
+unit = "text"
+source_url = "https://enterpriseam.com/egypt/2026/10/11/your-guide-to-registering-as-a-freelancer-in-egypt/"
+source_type = "secondary"
+quote = "a temporary tax card valid for eight months"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-11"
+notes = "Same page: it cannot be used to issue e-invoices or receipts. Documents for the full card: national ID copy, lease or ownership contract, recent utility bill."
+
+[[fact]]
+id = "eg.nonregistration.evasion"
+market = "EG"
+claim = "Egypt: not registering or filing can be treated as evasion"
+value = "possible evasion"
+unit = "text"
+source_url = "https://enterpriseam.com/egypt/2026/10/11/your-guide-to-registering-as-a-freelancer-in-egypt/"
+source_type = "secondary"
+quote = "failing to register or file your taxes can be treated as evasion."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-10-11"
+
+[[fact]]
+id = "eg.resident.worldwide_income"
+market = "EG"
+claim = "Egypt: resident individual is taxed on worldwide income if Egypt is the commercial centre"
+value = "worldwide"
+unit = "text"
+source_url = "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf"
+source_type = "secondary"
+quote = "Resident individuals are taxable on their worldwide income if Egypt is the \"center of their commercial interests.\""
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So profit of a US, UK or UAE company run from Egypt is not outside Egyptian tax."
+
+[[fact]]
+id = "eg.resident.days"
+market = "EG"
+claim = "Egypt: days of presence that make an individual tax resident"
+value = 183
+unit = "days"
+source_url = "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf"
+source_type = "secondary"
+quote = "Individuals are resident if they are present in Egypt for more than 183 days in a fiscal year"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "eg.company.residence_by_management"
+market = "EG"
+claim = "Egypt: a foreign company managed from Egypt can be an Egyptian tax resident"
+value = "resident by management"
+unit = "text"
+source_url = "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf"
+source_type = "secondary"
+quote = "its main or actual center of management is in Egypt"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "One alternative test in the page list. A one-person foreign company run from Egypt meets it on its face: get written advice."
+
 [[gap]]
-question = "Jordan and Morocco: general domestic VAT/GST registration rules and return rights; return rights in Kuwait, Qatar, Bahrain, Oman"
-tried = "Only import-side rates were read. Not searched further."
+question = "Jordan and Oman: number of days for an online return; Jordan and Morocco: domestic VAT/GST registration threshold for a small seller"
+tried = "ESCWA consumer-law country sheets for both state a duty to accept returns without a day count; tax thresholds not searched."
+
+[[gap]]
+question = "Turkey: monthly accountant fee for a sole proprietorship in 2026/2027"
+tried = "mukellef.co and secretcv.com pages do not state it."

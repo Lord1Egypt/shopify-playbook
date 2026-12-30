@@ -1826,14 +1826,6 @@ question = "منصات أفلييت COD مصرية تانية (Angel وغيره�
 tried = "بحثين عربي/إنجليزي ماطلعوش أي صفحة رسمية؛ مقال eGrow عن إيزي أوردرز اتقرا ومفيهوش أسماء موردين"
 
 [[gap]]
-question = "نسب عمولة جوميا مصر لكل فئة ودورة الدفع والمستندات"
-tried = "صفحة vendorhub.jumia.com.eg اتقرت: فيها رسوم معالجة وحد أدنى للعمولة بس، ومن غير تاريخ"
-
-[[gap]]
-question = "أسعار اشتراكات YouCan الشهرية بالدرهم ورسوم YouCan Pay"
-tried = "صفحة الأسعار اتقرت من نسخة مخزنة من غير تاريخ، وفيها أسماء الباقات من غير أسعار"
-
-[[gap]]
 question = "أسعار Matjrah و T-Soft"
 tried = "البحث المقيد على دوميناتهم ماطلعش صفحة أسعار رسمية"
 
@@ -1854,18 +1846,315 @@ question = "سياسة نون وأمازون مصر/السعودية/الإما�
 tried = "اتفاقية نون الإمارات وسياسة إلغاء FBP اتقروا ومفيهمش كلمة dropshipping؛ سياسة أمازون المحلية جوه Seller Central ماتقرتش"
 
 [[gap]]
-question = "عمولات ترينديول وهبسي بورادا و n11 من مصدرهم الرسمي ومدة دفع ترينديول"
-tried = "النسب الرسمية جوه لوحة البائع. الأرقام من IdeaSoft و Paraşüt و Ticimax. صفحة IdeaSoft لهبسي بورادا رجعت client_error، ومدة دفع ترينديول مش موجودة في الصفحات المقروءة"
-
-[[gap]]
-question = "توثيق API هبسي بورادا و n11 الرسمي"
-tried = "البحث ماطلعش بوابة المطورين الرسمية، والدليل المجتمعي المقروء مش بيوصف طريقة المصادقة"
-
-[[gap]]
-question = "طريقة مصادقة API نون وموافقة المطورين"
-tried = "صفحة noon API platform اتقرت وبتحيل على noon-docs.noonpartners.dev اللي ماتقرتش بسبب ميزانية القراية"
-
-[[gap]]
 question = "صفحة رسوم أمازون تركيا الحالية"
 tried = "اللي اتقرا مقال رسمي بتاريخ مارس 2023؛ جدول العمولات في صفحة تانية ماتقرتش"
 
+[[fact]]
+id = "noon.api.auth"
+market = "GCC"
+claim = "noon API credential"
+value = "service account JSON, one per partner"
+unit = "text"
+source_url = "https://noon-docs.noonpartners.dev/docs/authentication/getting-credentials"
+source_type = "official"
+quote = "Each partner can create 1 service account from the seller portal."
+accessed = 2026-12-30
+confidence = "high"
+notes = "User & Access > API Users > Add Service Account; the .json key downloads at once; roles, IP allow-list and expiry are set there. No approval step on the page. Third-party apps use OAuth instead."
+
+[[fact]]
+id = "noon.api.limits"
+market = "GCC"
+claim = "noon API rate limits"
+value = "per endpoint"
+unit = "text"
+source_url = "https://noon-docs.noonpartners.dev/docs/overview/rate-limiting"
+source_type = "official"
+quote = "Detailed limits for specific endpoints can be found in the API Reference."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Over the limit returns 429 until the window resets; back off exponentially."
+
+[[fact]]
+id = "jumia.processing.small.eg"
+market = "EG"
+claim = "Jumia Egypt order processing fee, small item in seller warehouse"
+value = 15
+unit = "EGP/order"
+source_url = "https://vendorhub.jumia.com.eg/?p=205"
+source_type = "official"
+quote = "Small size products 15 LE"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Includes 14% VAT. Fashion 15, medium 25, large 60, extra large 140; Jumia Express stock: 10, 20, 50, 110. Undated page."
+
+[[fact]]
+id = "jumia.pickup.eg"
+market = "EG"
+claim = "Jumia Egypt pick-up fee"
+value = 15
+unit = "EGP/order"
+source_url = "https://vendorhub.jumia.com.eg/?p=205"
+source_type = "official"
+quote = "a 15 EGP fee will be added to each order in the case of using the (Pick-up) service"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated page."
+
+[[fact]]
+id = "jumia.statement.eg"
+market = "EG"
+claim = "Jumia Egypt account statement rhythm"
+value = "weekly"
+unit = "text"
+source_url = "https://vendorhub.jumia.com.eg/?p=205"
+source_type = "official"
+quote = "They will reflect on the weekly account statement."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Undated page; the bank transfer day is not stated."
+
+[[fact]]
+id = "hepsiburada.api.auth"
+market = "TR"
+claim = "Hepsiburada API authentication"
+value = "HTTP Basic + integrator User-Agent"
+unit = "text"
+source_url = "https://anythingmcp.com/guides/hepsiburada-to-mcp"
+source_type = "secondary"
+quote = "HTTP Basic with the merchant id as user and the service key as password, plus the integrator username as `User-Agent`."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Connector vendor guide. 401 wrong key, 403 integrator not authorised by the merchant."
+
+[[fact]]
+id = "hepsiburada.api.approval"
+market = "TR"
+claim = "Hepsiburada API needs a test phase before production keys"
+value = "two tickets"
+unit = "text"
+source_url = "https://anythingmcp.com/guides/hepsiburada-to-mcp"
+source_type = "secondary"
+quote = "Hepsiburada sends test credentials first; after the test scenarios a second ticket gives the production account."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Plan human time for this: it cannot be self-served by code."
+
+[[fact]]
+id = "n11.api.auth"
+market = "TR"
+claim = "n11 REST API authentication"
+value = "appkey and appsecret headers"
+unit = "text"
+source_url = "https://anythingmcp.com/guides/n11-to-mcp"
+source_type = "secondary"
+quote = "take the key and secret in the `appkey` and `appsecret` headers."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Keys: so.n11.com > Hesabım > API Hesapları. Returns and questions still use SOAP."
+
+[[fact]]
+id = "n11.api.order_rate"
+market = "TR"
+claim = "n11 API order-list limit"
+value = 1000
+unit = "requests/minute"
+source_url = "https://anythingmcp.com/guides/n11-to-mcp"
+source_type = "secondary"
+quote = "the order list allows 1,000 requests a minute"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Customer-question list: one call a minute."
+
+[[fact]]
+id = "n11.commission.apparel.tr"
+market = "TR"
+claim = "n11 commission, clothing"
+value = 20
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/pazaryerleri-komisyon-oranlari"
+source_type = "secondary"
+quote = "Giyim | %20"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-20"
+notes = "Page updated 20 April 2026 but some tables are headed 2022: confirm in the seller panel."
+
+[[fact]]
+id = "n11.commission.beauty.tr"
+market = "TR"
+claim = "n11 commission, cosmetics and personal care"
+value = 15
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/pazaryerleri-komisyon-oranlari"
+source_type = "secondary"
+quote = "Kozmetik ve Kişisel Bakım Ürünleri | %15"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-20"
+notes = "Same caveat as n11.commission.apparel.tr."
+
+[[fact]]
+id = "hepsiburada.commission.makeup.tr"
+market = "TR"
+claim = "Hepsiburada commission, make-up"
+value = 16
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/pazaryerleri-komisyon-oranlari"
+source_type = "secondary"
+quote = "Makyaj | Oje, ruj, fondöten gibi | %16"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-20"
+notes = "Tables headed 2022 on a page updated April 2026."
+
+[[fact]]
+id = "hepsiburada.commission.home-textile.tr"
+market = "TR"
+claim = "Hepsiburada commission, home textile"
+value = 18
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/pazaryerleri-komisyon-oranlari"
+source_type = "secondary"
+quote = "Ev tekstili | %18"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-04-20"
+notes = "Tables headed 2022 on a page updated April 2026."
+
+[[fact]]
+id = "youcan.solopreneur.monthly"
+market = "global"
+claim = "YouCan cheapest subscription"
+value = 29
+unit = "USD/month"
+source_url = "https://youcan.shop/en/help/invoices/Due-amount.md"
+source_type = "official"
+quote = "$29/mo"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Solopreneur; 290 a year. Starter 49, Entrepreneur 89, Premium 149, Unlimited 229. Page shows only the $ sign. Newer than youcan.fixed-fees.ma."
+
+[[fact]]
+id = "youcan.subscription.fees"
+market = "global"
+claim = "YouCan fees per sale on a subscription"
+value = 0
+unit = "percent"
+source_url = "https://youcan.shop/en/help/invoices/Due-amount.md"
+source_type = "official"
+quote = "$0 transaction fees and $0 Cash on Delivery fees."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "youcan.payg.cod"
+market = "global"
+claim = "YouCan pay-as-you-go fee on COD orders"
+value = 0.5
+unit = "percent"
+source_url = "https://youcan.shop/en/help/invoices/Due-amount.md"
+source_type = "official"
+quote = "0.5%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Table cell, first 5,000 USD of monthly sales; 0.25% above. The page also says fees start only at 5,000 USD in sales, so confirm which tier is billed. Prefer over youcan.commission.cod.ma."
+
+[[fact]]
+id = "youcan.payg.online"
+market = "global"
+claim = "YouCan pay-as-you-go fee on online payments"
+value = 1
+unit = "percent"
+source_url = "https://youcan.shop/en/help/invoices/Due-amount.md"
+source_type = "official"
+quote = "1%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Table cell, first 5,000 USD of monthly sales; 0.5% above."
+
+[[fact]]
+id = "zambeel.countries"
+market = "GCC"
+claim = "Zambeel delivery countries"
+value = "AE, SA, QA, KW, OM, BH, IQ, PK"
+unit = "text"
+source_url = "https://myzambeel.com/blog/taager-vs-zambeel-which-dropshipping-model-fits-your-business-in-2026"
+source_type = "vendor"
+quote = "serving UAE, KSA, Qatar, Kuwait, Oman, Bahrain, Iraq, and Pakistan."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Egypt and Turkey are not served."
+
+[[fact]]
+id = "zambeel.payout.weekly"
+market = "GCC"
+claim = "Zambeel pays the seller weekly"
+value = "weekly"
+unit = "text"
+source_url = "https://myzambeel.com/blog/taager-vs-zambeel-which-dropshipping-model-fits-your-business-in-2026"
+source_type = "vendor"
+quote = "Zambeel covers 8 countries with an 80% COD delivery success ratio and weekly payment cycles."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The 80% is the vendor own claim. Payout method and minimum not stated."
+
+[[fact]]
+id = "zambeel.seller.anywhere"
+market = "global"
+claim = "Zambeel accepts sellers without a local company"
+value = "any country, no local registration"
+unit = "text"
+source_url = "https://myzambeel.com/blog/taager-vs-zambeel-which-dropshipping-model-fits-your-business-in-2026"
+source_type = "vendor"
+quote = "Zambeel supports sellers starting from anywhere in the world without requiring local business registration either."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Tax and consumer-law duties of the seller do not disappear."
+
+[[fact]]
+id = "taager.no-registration"
+market = "EG"
+claim = "Taager needs no company to start"
+value = "not required"
+unit = "text"
+source_url = "https://myzambeel.com/blog/taager-vs-zambeel-which-dropshipping-model-fits-your-business-in-2026"
+source_type = "secondary"
+quote = "Taager doesn't require business registration to start."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Written by a competitor."
+
+[[fact]]
+id = "taager.payout.trigger"
+market = "EG"
+claim = "Taager pays the margin after delivery"
+value = "after delivery confirmation"
+unit = "text"
+source_url = "https://myzambeel.com/blog/taager-vs-zambeel-which-dropshipping-model-fits-your-business-in-2026"
+source_type = "secondary"
+quote = "Once the order is delivered and confirmed, your profit margin is paid out to your account."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Written by a competitor; no cycle or minimum given."
+
+[[fact]]
+id = "zambeel.shopify.app"
+market = "global"
+claim = "Zambeel Shopify app"
+value = "order fulfilment from the store"
+unit = "text"
+source_url = "https://apps.shopify.com/zambeel"
+source_type = "official"
+quote = "This app enables you to connect your store and fulfil orders through Zambeel."
+accessed = 2026-12-30
+confidence = "high"
+notes = "5.0 from 3 reviews only. Free plan names UAE, KSA and PAK; Gold is 79 USD, called one-time here and monthly on the vendor site (zambeel.gold.monthly)."
+
+[[gap]]
+question = "Official Trendyol, Hepsiburada and n11 commission tables; Trendyol payout days"
+tried = "Rates are shown only inside seller panels; ideasoft Hepsiburada page failed twice; Ticimax page mixes 2022 and 2026 headings"
+
+[[gap]]
+question = "Jumia Egypt commission percent by category and required documents"
+tried = "vendorhub ?p=205 re-read: only fixed fees and examples"

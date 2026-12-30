@@ -1,0 +1,16 @@
+# Owner intake. Copy to state/intake.toml (ignored by git), fill it with the owner's own answers, then:
+#   python3 -m playbook choose state/intake.toml
+# Ask only for what is missing. Never put ID numbers, passwords or card details here.
+
+residence = "EG"            # ISO code of the country the owner lives in and is taxed in
+capital_usd = 1000          # money the owner can lose completely without harm
+monthly_loss_limit_usd = 300
+ad_money = true             # false = no paid ads at all
+hours_per_week = 15
+languages = ["ar", "en"]    # languages the owner can check customer texts in
+markets = []                # restrict to these ISO codes; empty = every market the routes reach
+exclude_models = []         # model ids from data/model/models.toml the owner refuses
+has_company_in = []         # countries where the owner already has a registered company
+goods_on_hand_usd = 0       # value of stock the owner already holds
+goods_note = ""             # what the goods are
+store_and_ads_accounts = [] # platforms where accounts already exist

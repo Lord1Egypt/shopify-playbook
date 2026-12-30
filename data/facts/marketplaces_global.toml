@@ -984,32 +984,6 @@ accessed = 2026-12-30
 confidence = "high"
 
 [[fact]]
-id = "amazon.api.third-party.annual"
-market = "global"
-claim_ar = "رسوم SP-API السنوية على المطورين اللي بيعملوا apps لبائعين تانيين"
-value = 1400
-unit = "USD/year"
-source_url = "https://developer.amazonservices.com/spp-announcement"
-source_type = "official"
-quote = "an annual fee of $1400 USD"
-accessed = 2026-12-30
-confidence = "medium"
-notes = "الصفحة نفسها بتقول إن التطبيق متأجل"
-
-[[fact]]
-id = "amazon.api.third-party.delay"
-market = "global"
-claim_ar = "رسوم SP-API الجديدة متأجلة ومواعيدها مش نهائية"
-value = "fees delayed"
-unit = "text"
-source_url = "https://developer.amazonservices.com/spp-announcement"
-source_type = "official"
-quote = "we will share updated timelines with you in the fall."
-accessed = 2026-12-30
-confidence = "medium"
-notes = "اتأكد من الصفحة قبل ما تبني عليها"
-
-[[fact]]
 id = "amazon.api.own-business.fee"
 market = "global"
 claim_ar = "استخدام SP-API لمحلك انت بس من غير رسوم إضافية"
@@ -1635,25 +1609,272 @@ question = "TikTok Shop: official list of seller countries (Saudi, Turkey, Egypt
 tried = "ads.tiktok.com register-requirements page has no country list; partner.tiktokshop.com app-review-process needs JavaScript and came back empty; seller-developer-onboarding-onepager not read (fetch budget)"
 
 [[gap]]
-question = "Kaufland: dropshipping rule and API key/approval steps"
-tried = "conditions, seller-registration and sellerapi.kaufland.com/?page=kss read: no word on dropshipping, API auth pages (Signature Calculator, Rate limits) not read"
+question = "Temu local seller: official fee, full country list, dropshipping rule"
+tried = "No Temu-owned page found by search; one sponsored article read (temu.local.*)"
+
+[[fact]]
+id = "mercadolibre.per_unit.mx"
+market = "MX"
+claim = "Mercado Libre extra fee per low-price unit, Mexico"
+value = 20
+unit = "MXN/item"
+source_url = "https://global-selling.mercadolibre.com/help/33713"
+source_type = "official"
+quote = "MXN 20 will be applied to each product that is priced with an equal or lower value than MXN 599."
+accessed = 2026-12-30
+confidence = "high"
+notes = "On top of the category selling fee. AR: 1,800 ARS under 33,000; CL: 1,650 CLP."
+
+[[fact]]
+id = "mercadolibre.min_price.mx"
+market = "MX"
+claim = "Lowest price Global Selling lets a foreign seller list, Mexico"
+value = 15
+unit = "USD"
+source_url = "https://global-selling.mercadolibre.com/help/33713"
+source_type = "official"
+quote = "the system will not allow you to list products priced below USD 15."
+accessed = 2026-12-30
+confidence = "high"
+notes = "AR and CL: 15 to 3,000 USD."
+
+[[fact]]
+id = "mercadolibre.payout.cycle"
+market = "global"
+claim = "Mercado Libre Global Selling payout rhythm and channel"
+value = "every 2 weeks, bank or Payoneer"
+unit = "text"
+source_url = "https://cbt.mercadolibre.com/getting-started"
+source_type = "official"
+quote = "This payment will reflect every 2 weeks either on your bank or Payoneer account."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Paid in USD."
+
+[[fact]]
+id = "mercadolibre.payout.min"
+market = "global"
+claim = "Mercado Libre Global Selling minimum payout"
+value = 500
+unit = "USD"
+source_url = "https://cbt.mercadolibre.com/getting-started"
+source_type = "official"
+quote = "The minimum amount to be transferred is 500 USD."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Below this the money waits: a small test can lock all its cash."
+
+[[fact]]
+id = "allegro.commission.max"
+market = "PL"
+claim = "Allegro commission, top of the range"
+value = 17
+unit = "percent"
+source_url = "https://www.shoper.pl/learn/?p=60750"
+source_type = "secondary"
+quote = "W zależności od kategorii wynosi od ok. 2,5% do 17% wartości transakcji, może też obejmować koszt dostawy."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+notes = "Shoper is a store builder, not Allegro. Charged on price plus delivery. Unclassified products pay 17%."
+
+[[fact]]
+id = "allegro.commission.min"
+market = "PL"
+claim = "Allegro commission, bottom of the range"
+value = 2.5
+unit = "percent"
+source_url = "https://www.shoper.pl/learn/?p=60750"
+source_type = "secondary"
+quote = "W zależności od kategorii wynosi od ok. 2,5% do 17% wartości transakcji, może też obejmować koszt dostawy."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+
+[[fact]]
+id = "allegro.commission.fashion"
+market = "PL"
+claim = "Allegro commission, fashion up to 110 PLN"
+value = 11.5
+unit = "percent"
+source_url = "https://www.shoper.pl/learn/?p=60750"
+source_type = "secondary"
+quote = "Do 110 zł prowizja 11,5% netto"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+notes = "Net of VAT."
+
+[[fact]]
+id = "allegro.subscription.basic"
+market = "PL"
+claim = "Allegro basic subscription"
+value = 49
+unit = "PLN/month"
+source_url = "https://www.shoper.pl/learn/?p=60750"
+source_type = "secondary"
+quote = "Abonament podstawowy Allegro | 49 zł"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+notes = "Table row. Professional 199, expert 3,000 PLN. The subscription removes the 1 PLN fee per transaction."
+
+[[fact]]
+id = "allegro.transaction_fee"
+market = "PL"
+claim = "Allegro fee per transaction without a subscription"
+value = 1
+unit = "PLN/order"
+source_url = "https://www.shoper.pl/learn/?p=60750"
+source_type = "secondary"
+quote = "od każdej transakcji Allegro pobiera też opłatę transakcyjną w wysokości 1 zł"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-04"
+
+[[fact]]
+id = "allegro.policy.dropship"
+market = "PL"
+claim = "Dropshipping on Allegro"
+value = "allowed within the terms"
+unit = "text"
+source_url = "https://www.shoper.pl/dropshipping/dropshipping-na-allegro"
+source_type = "vendor"
+quote = "Na Allegro możesz sprzedawać w dropshippingu, jeśli przestrzegasz regulaminu"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Store-builder page, not an Allegro rule. It advises a wholesaler that ships within 48 hours; the seller stays liable for shipping, returns and complaints."
+
+[[fact]]
+id = "kaufland.api.access"
+market = "EU"
+claim = "Where a Kaufland seller gets API access"
+value = "request in Shop Settings > API"
+unit = "text"
+source_url = "https://www.kauflandglobalmarketplace.com/kaufland-seller-api-en/"
+source_type = "official"
+quote = "Please Login to your seller account and request access to the API documentation under Shop Settings > API."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Covers product data, offers, orders, tickets, returns. Software providers pass a security check first."
+
+[[fact]]
+id = "kaufland.api.auth"
+market = "EU"
+claim = "Kaufland API authentication"
+value = "client key + HMAC-SHA256 signature"
+unit = "text"
+source_url = "https://anythingmcp.com/de/guides/kaufland-to-mcp"
+source_type = "secondary"
+quote = "never sent — it signs the request."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "About the secret key. Connector vendor guide; headers carry client key, timestamp and signature. sellerapi.kaufland.com has the signature calculator."
+
+[[fact]]
+id = "onbuy.seller.country"
+market = "GB"
+claim = "OnBuy seller country must be on its supported list"
+value = "supported list only"
+unit = "text"
+source_url = "https://cdn.onbuy.com/static/pdf/seller-terms/Seller%20Terms%20UK%20and%20Europe%20v3.0.4.pdf"
+source_type = "official"
+quote = "This country must be featured among the list of supported countries set out"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Clause 5.4; the list itself was not read. The seller must also be able to open a business bank account in that country."
+
+[[fact]]
+id = "onbuy.payout.request.days"
+market = "GB"
+claim = "OnBuy: when sale money can be withdrawn"
+value = 7
+unit = "days after delivery timeframe"
+source_url = "https://cdn.onbuy.com/static/pdf/seller-terms/Seller%20Terms%20UK%20and%20Europe%20v3.0.4.pdf"
+source_type = "official"
+quote = "the Seller will be able to request a withdrawal of funds no later than 7 days after"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Sentence continues with the end of the Delivery Timeframe. Payout is on request, not automatic."
+
+[[fact]]
+id = "onbuy.fulfilment.responsibility"
+market = "GB"
+claim = "OnBuy: seller answers for third-party fulfilment"
+value = "seller responsible"
+unit = "text"
+source_url = "https://cdn.onbuy.com/static/pdf/seller-terms/Seller%20Terms%20UK%20and%20Europe%20v3.0.4.pdf"
+source_type = "official"
+quote = "The Seller is solely responsible for fulfilment of Orders."
+accessed = 2026-12-30
+confidence = "high"
+notes = "First 100,000 characters read: no word on dropshipping; clause 6.6.8 allows a third party to fulfil an order with a packaging condition."
+
+[[fact]]
+id = "tiktokshop.eu.countries.new"
+market = "EU"
+claim = "TikTok Shop new EU markets from 15 June 2026"
+value = "AT, BE, NL, PL"
+unit = "text"
+source_url = "https://newsroom.tiktok.com/tiktok-shop-expands-across-europe?lang=en-150"
+source_type = "official"
+quote = "From 15 June, TikTok Shop will be available to shoppers and retailers in Austria, Belgium, the Netherlands, and Poland"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-28"
+
+[[fact]]
+id = "tiktokshop.eu.countries.existing"
+market = "EU"
+claim = "TikTok Shop markets in Europe before June 2026"
+value = "FR, DE, IE, IT, ES, GB"
+unit = "text"
+source_url = "https://newsroom.tiktok.com/tiktok-shop-expands-across-europe?lang=en-150"
+source_type = "official"
+quote = "joining existing markets in France, Germany, Ireland, Italy, Spain, and the UK."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-28"
+
+[[fact]]
+id = "tiktokshop.eu.cross_border"
+market = "EU"
+claim = "TikTok Shop: one EU seller ships to other EU markets"
+value = "supported"
+unit = "text"
+source_url = "https://newsroom.tiktok.com/tiktok-shop-expands-across-europe?lang=en-150"
+source_type = "official"
+quote = "The intra-EU service means that sellers can easily localise product descriptions and ship directly to other markets"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-05-28"
+notes = "One EU company can serve several EU TikTok markets from one stock point."
+
+[[fact]]
+id = "tiktokshop.sa.launch"
+market = "SA"
+claim = "TikTok Shop in Saudi Arabia"
+value = "reported for Q1 2027, unconfirmed"
+unit = "text"
+source_url = "https://www.ecomcrew.com/tiktok-shop-is-reportedly-eyeing-saudi-arabia-south-korea-and-australia-for-early-2027/"
+source_type = "secondary"
+quote = "No official confirmation has come from TikTok or ByteDance"
+accessed = 2026-12-30
+confidence = "low"
+notes = "Report traced to Chinese outlet Ebrun. Watch it; do not plan cash on it."
 
 [[gap]]
-question = "bol commission rates; Allegro commission rates and dropshipping rule"
-tried = "partnerplatform.bol.com/nl/idp/commissie not read; Allegro help page for non-EEA sellers has neither; the allegro.pl non-EEA article failed at the site"
+question = "Mercado Libre Global Selling: category commission percent and accepted seller countries"
+tried = "help 31800, 33713, 17600 and cbt getting-started read: fixed per-unit fees and payout only; the percent table sits behind a separate link"
 
 [[gap]]
-question = "OnBuy: seller countries, dropshipping rule, API auth"
-tried = "oncommerce.com/gb/pricing states none; docs.api.onbuy.com overview has no auth text; Seller Terms v3.0.0 PDF on cdn.onbuy.com not read"
+question = "Kaufland dropshipping rule and rate limits; bol commission rates; Allegro own fee table and dropshipping clause"
+tried = "Kaufland API landing pages read, no dropshipping text; Allegro figures come from Shoper; bol commissie page not read"
 
 [[gap]]
-question = "Mercado Libre Global Selling: commission percent, seller countries, payout provider, API app rules"
-tried = "landing/pricing loads rates by script; help page 31800 and devsite create-application failed at the site"
+question = "OnBuy supported seller-country list and API auth"
+tried = "Seller Terms v3.0.4 read to character 100,000: list is referenced, not shown"
 
 [[gap]]
 question = "Faire: eligible brand countries, dropshipping rule, API access"
-tried = "support article 29881314074139 failed at the site; faire.com/tos-brand not read. 360040446591 gives fees only"
-
-[[gap]]
-question = "Temu local seller: official fee, full country list, dropshipping rule"
-tried = "No Temu-owned page found by search; one sponsored article read (temu.local.*)"
+tried = "Brand terms 18525420655003 failed at the site; developers.faire.com/docs returned metadata only"

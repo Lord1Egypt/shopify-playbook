@@ -17,11 +17,18 @@ def _grid(median: float, sigma: float, n: int = 400):
 
 def posterior(spend: float, orders: int, breakeven: float, median_cpa: float, sigma: float = 0.875) -> dict:
     """Chance the product beats break-even, and the expected profit per ad dollar if it is kept."""
-    num = den = value = 0.0
+    if breakeven <= 0:
+        raise ValueError("break-even CPA is not positive: this offer loses money before any advertising")
+    if spend <= 0:
+        raise ValueError("no spend yet, nothing to judge")
+    logs = []
     for cpa, w in _grid(median_cpa, sigma):
         lam = spend / cpa
-        like = math.exp(-lam + orders * math.log(lam) - math.lgamma(orders + 1)) if lam > 0 else float(orders == 0)
-        p = w * like
+        logs.append((cpa, math.log(w) - lam + orders * math.log(lam)))
+    top = max(x for _, x in logs)       # work in logs: with hundreds of orders the plain product underflows
+    num = den = value = 0.0
+    for cpa, x in logs:
+        p = math.exp(x - top)
         den += p
         num += p * (cpa <= breakeven)
         value += p * (breakeven / cpa - 1)

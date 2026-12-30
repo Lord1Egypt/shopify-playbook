@@ -1,0 +1,318 @@
+# Buying or selling an online store. Multiples come from marketplaces that earn when deals close, and cover sold deals only.
+# Rule of thumb for a buyer: price / yearly profit = years to earn it back IF profit holds; compare with survival.* in markets.toml.
+
+[[fact]]
+id = "acq.flippa.multiple.profit.ecom.2026h1"
+market = "global"
+claim = "Average sold e-commerce business on Flippa: price as a multiple of yearly profit, H1 2026"
+value = 1.55
+unit = "x yearly profit"
+source_url = "https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/"
+source_type = "vendor"
+quote = "the average Ecommerce business sold at a 1.55x profit multiple on Flippa"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-28"
+notes = "Sold deals only, an average, not a median; a table on the same page says 1.54. Unsold listings are not counted."
+
+[[fact]]
+id = "acq.flippa.multiple.profit.top_quartile.2026h1"
+market = "global"
+claim = "Best quarter of e-commerce businesses sold on Flippa, H1 2026"
+value = 2.75
+unit = "x yearly profit"
+source_url = "https://flippa.com/blog/shopify-valuation-multiples-in-2026-real-data-from-sold-deals/"
+source_type = "vendor"
+quote = "Top-quartile businesses commanded 2.75x."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+
+[[fact]]
+id = "acq.flippa.multiple.revenue.ecom.2026h1"
+market = "global"
+claim = "Average e-commerce sale on Flippa as a multiple of revenue, H1 2026"
+value = 0.51
+unit = "x yearly revenue"
+source_url = "https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/"
+source_type = "vendor"
+quote = "0.51 in H1 2026"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-28"
+notes = "Down from a peak of 1.12x in H2 2022: a store bought for resale in 2022 lost about half its revenue multiple."
+
+[[fact]]
+id = "acq.flippa.listing.entry"
+market = "global"
+claim = "Flippa seller listing, lowest package"
+value = 29
+unit = "USD/listing"
+source_url = "https://flippa.com/pricing"
+source_type = "official"
+quote = "$29"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "60-day term. Other packages shown: 49, 199 or 399, 599 USD. The success fee is extra and was not readable: see gap."
+
+[[fact]]
+id = "acq.flippa.buyer.premium.monthly"
+market = "global"
+claim = "Flippa Premium buyer subscription"
+value = 49
+unit = "USD/month"
+source_url = "https://flippa.com/pricing"
+source_type = "official"
+quote = "$49 per month"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "490 USD a year."
+
+[[fact]]
+id = "acq.flippa.flippapay.fee.min"
+market = "global"
+claim = "FlippaPay, share of the final price, lowest rate"
+value = 1
+unit = "percent"
+source_url = "https://flippa.com/pricing"
+source_type = "official"
+quote = "from 1%"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "\"From\": the rate for Premium buyers. A 2019 support article ties it to deals of 10,000 USD or more."
+
+[[fact]]
+id = "acq.ef.multiple.monthly.2025"
+market = "global"
+claim = "Empire Flippers: average sale price as a multiple of MONTHLY net profit, 2025, all models"
+value = 23.93
+unit = "x monthly profit"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "23.93x"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Table row \"Sales Multiple (Monthly)\". Divide by 12: about 1.99x yearly profit. 26.60x in 2024."
+
+[[fact]]
+id = "acq.ef.multiple.distressed.2025"
+market = "global"
+claim = "Empire Flippers: multiple for a distressed business, 2025"
+value = 13.7
+unit = "x monthly profit"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "13.7x"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "About 1.14x yearly profit. \"Typical Business\" is 27.8x (2.3x yearly). Falling sales halve the price."
+
+[[fact]]
+id = "acq.ef.sale_price.avg.2025"
+market = "global"
+claim = "Empire Flippers: average sale price, 2025"
+value = 270802.75
+unit = "USD"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "$270,802.75"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Average listing price 310,037 USD, but over different sets of deals, so it is not a discount rate."
+
+[[fact]]
+id = "acq.ef.deals.dropshipping.2025"
+market = "global"
+claim = "Empire Flippers: dropshipping businesses sold in all of 2025"
+value = 9
+unit = "deals/year"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "9 (5.4%)"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Against 60 Amazon FBA and 16 own-brand stores. The report gives 161 deals, but its percentages imply about 166. Do not plan on selling a dropshipping store here."
+
+[[fact]]
+id = "acq.ef.days_on_market.2025"
+market = "global"
+claim = "Empire Flippers: average days on market, 2025"
+value = 101.8
+unit = "days"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "101.8 days"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Businesses that sold only. Its FAQ page says 89 days."
+
+[[fact]]
+id = "acq.ef.earnout.share.2025"
+market = "global"
+claim = "Empire Flippers: deals with an earnout or seller financing, 2025"
+value = 33.7
+unit = "percent"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "33.7%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "56 deals. A buyer with less cash can ask for this; a seller carries the risk."
+
+[[fact]]
+id = "acq.ef.upfront.share"
+market = "global"
+claim = "Empire Flippers: share of the price a seller can expect in cash at closing"
+value = "68-70"
+unit = "percent"
+source_url = "https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf"
+source_type = "vendor"
+quote = "On average, business sellers can expect between 68-70% of their sales price upfront in cash payment."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Use 68% of the price in a seller's cash plan."
+
+[[fact]]
+id = "acq.ef.commission.min"
+market = "global"
+claim = "Empire Flippers: minimum seller commission (sale price up to 70,000 USD)"
+value = 10000
+unit = "USD/sale"
+source_url = "https://empireflippers.com/how-to-sell-a-website-faq/"
+source_type = "official"
+quote = "$10,000 flat (the minimum commission)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "On a 40,000 USD sale this is 25%. 15% from 70,000 to 700,000 USD."
+
+[[fact]]
+id = "acq.ef.commission.mid"
+market = "global"
+claim = "Empire Flippers: seller commission from 70,000 to 700,000 USD"
+value = 15
+unit = "percent"
+source_url = "https://empireflippers.com/how-to-sell-a-website-faq/"
+source_type = "official"
+quote = "15% of the sale price"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "acq.ef.min_profit.monthly"
+market = "global"
+claim = "Empire Flippers: least average monthly net profit to list"
+value = 2000
+unit = "USD/month"
+source_url = "https://empireflippers.com/how-to-sell-a-website-faq/"
+source_type = "official"
+quote = "The minimum is $2,000 in average monthly net profit ($24,000 per year)."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus 12 months of revenue history. A younger or smaller store can only go to Flippa or Acquire."
+
+[[fact]]
+id = "acq.ef.submission.rejected"
+market = "global"
+claim = "Empire Flippers: share of submitted businesses it rejects"
+value = "90-95"
+unit = "percent"
+source_url = "https://empireflippers.com/acquire-com-vs-empire-flippers/"
+source_type = "vendor"
+quote = "90 to 95%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-02"
+notes = "Rejection of submissions, not share of listings unsold."
+
+[[fact]]
+id = "acq.acquire.closing_fee.small"
+market = "global"
+claim = "Acquire.com: seller closing fee for an asking price below 250,000 USD"
+value = 8
+unit = "percent"
+source_url = "https://empireflippers.com/acquire-com-vs-empire-flippers/"
+source_type = "secondary"
+quote = "6% to 8% closing fee"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-02"
+notes = "Written by a competitor. 7% to 1M USD, 6% above; plus 25 to 100 USD a month while listed. Check on acquire.com."
+
+[[fact]]
+id = "acq.acquire.buyer_subscription"
+market = "global"
+claim = "Acquire.com: yearly buyer subscription to contact sellers"
+value = 390
+unit = "USD/year"
+source_url = "https://empireflippers.com/acquire-com-vs-empire-flippers/"
+source_type = "secondary"
+quote = "$390 or $780 a year to contact sellers"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-02"
+notes = "Written by a competitor."
+
+[[fact]]
+id = "acq.escrow.fee.to_5000"
+market = "global"
+claim = "Escrow.com standard fee, deals up to 5,000 USD"
+value = 2.6
+unit = "percent"
+source_url = "https://www.escrow.com/fee-calculator"
+source_type = "official"
+quote = "2.6% ($50.00 minimum)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Card or PayPal funding adds 3.05%. Flippa's own 2019 help article shows other rates; use this one."
+
+[[fact]]
+id = "acq.escrow.fee.5000_50000"
+market = "global"
+claim = "Escrow.com standard fee, deals from 5,000 to 50,000 USD"
+value = 2.4
+unit = "percent"
+source_url = "https://www.escrow.com/fee-calculator"
+source_type = "official"
+quote = "2.4% ($130.00 minimum)"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "acq.escrow.fee.50000_200000"
+market = "global"
+claim = "Escrow.com standard fee, deals from 50,000 to 200,000 USD"
+value = 1.9
+unit = "percent"
+source_url = "https://www.escrow.com/fee-calculator"
+source_type = "official"
+quote = "1.9% ($1,200.00 minimum)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The Concierge service costs twice the standard fee."
+
+[[gap]]
+question = "Share of listings that sell on Flippa, Empire Flippers, Acquire or Quiet Light"
+tried = "Flippa H1 2026 posts, Empire Flippers 2026 report, FAQ and two comparison pages read: none publishes it; Empire Flippers says only \"Not every listing sells.\" Days on market and multiples are for sold deals, so they flatter the seller's odds."
+
+[[gap]]
+question = "Flippa success fee by sale price"
+tried = "flippa.com/pricing read to character 100,000 of 120,000, fee table not in it; the support article says the fee is mandatory and points back to the pricing page."
+
+[[gap]]
+question = "Quiet Light multiples and fees"
+tried = "No page of theirs came up in search; not fetched."
+
+[[gap]]
+question = "Multiple for dropshipping stores against own-brand stores"
+tried = "Flippa posts describe it in words or in a picture only; Empire Flippers report gives deal counts by model, not multiples."
+
+[[gap]]
+question = "Whether Egyptian, Turkish or Gulf residents can sell and be paid through these marketplaces"
+tried = "Not checked on the marketplaces' own country lists."

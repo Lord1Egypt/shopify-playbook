@@ -1,0 +1,99 @@
+{
+  "id": "ar-eg-full-cost-drawer-organiser",
+  "example": true,
+  "angle": "full_cost_upfront",
+  "product": "منظم أدراج قابل للتوسيع",
+  "market": "EG",
+  "language": "ar-EG",
+  "platforms": [
+    "meta",
+    "tiktok"
+  ],
+  "situation": "درج المطبخ أو المكتب مليان حاجات صغيرة، واللي بيشتري أونلاين قلقان من مصاريف تظهر في الآخر.",
+  "promise": "المبلغ اللي على الشاشة هو نفس المبلغ اللي هيتدفع للمندوب.",
+  "hook": {
+    "first_shot": "إيد بتحط فاتورة الأوردر جنب المنتج على الترابيزة",
+    "spoken": "قبل أي حاجة: هتدفع كام بالظبط؟",
+    "on_screen": "المبلغ كامل من الأول"
+  },
+  "scenes": [
+    {
+      "seconds": "0-3",
+      "shot": "الفاتورة والمنتج في نفس الكادر",
+      "words": "قبل أي حاجة: هتدفع كام بالظبط؟"
+    },
+    {
+      "seconds": "3-8",
+      "shot": "السعر والشحن ومصاريف التحصيل بيظهروا واحد واحد، وبعدهم الإجمالي",
+      "words": "المنظم {{price}}، الشحن {{shipping_cost}}، التحصيل {{cod_fee}}. الإجمالي {{order_total}}. خلاص."
+    },
+    {
+      "seconds": "8-15",
+      "shot": "المنظم بيتفتح جوه درج حقيقي ومتر جنبه",
+      "words": "بيتفتح من {{width_min}} لـ {{width_max}}. قيس الدرج قبل ما تطلب."
+    },
+    {
+      "seconds": "15-20",
+      "shot": "حاجات المطبخ بتدخل في الخانات",
+      "words": "{{compartments}} خانات، والخامة {{materials}}."
+    },
+    {
+      "seconds": "20-25",
+      "shot": "المنتج واسم المتجر",
+      "words": "التوصيل خلال {{delivery_days_max}} يوم عمل بالكتير، والإرجاع خلال {{return_window_days}} يوم."
+    }
+  ],
+  "caption": "منظم أدراج بيتفتح على مقاس الدرج. الإجمالي {{order_total}} شامل الشحن والتحصيل، ومفيش مليم زيادة مع المندوب. المقاسات بالظبط في الصفحة.",
+  "cta": "شوف المقاسات",
+  "price_line": "الإجمالي {{order_total}} شامل الشحن والتحصيل",
+  "claims": [
+    {
+      "text": "الإجمالي هو اللي بيتدفع",
+      "proof": "أوردر تجريبي على العنوان وصورة الـ checkout",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "بيتفتح من {{width_min}} لـ {{width_max}}",
+      "proof": "قياس العينة بالمتر وصورة",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "مدة التوصيل",
+      "proof": "المدة اللي وصل فيها ثمانين في المية من آخر الشحنات لنفس المحافظة",
+      "proof_status": "to_verify"
+    }
+  ],
+  "not_shown": [
+    "درج مكركب وبعده درج مترتب جنب بعض: مقارنة قبل وبعد",
+    "كلام زي آخر قطعة أو العرض هيخلص النهارده",
+    "سعر مشطوب محدش اشترى بيه"
+  ],
+  "disclosures": [],
+  "landing_must_match": [
+    "السعر",
+    "الشحن",
+    "مصاريف التحصيل",
+    "المقاسات"
+  ],
+  "format": {
+    "ratio": "9:16",
+    "max_seconds": 30,
+    "captions": true
+  },
+  "test": {
+    "hypothesis": "ذكر الإجمالي في أول الإعلان بيقلل رفض الاستلام حتى لو قلل النقرات.",
+    "changes_only": "ظهور الإجمالي من عدمه",
+    "metric": "تكلفة الأوردر المستلم، مش الأوردر المطلوب",
+    "stop_rule": "المبلغ اللي وافق عليه صاحب المتجر خلص من غير أوردر متأكد"
+  },
+  "facts": [
+    "meta.policy.deceptive.claims",
+    "meta.policy.review.landing",
+    "tiktok.policy.exaggerated",
+    "tiktok.policy.price.mismatch",
+    "tiktok.policy.before.after",
+    "google.merchant.hidden.costs",
+    "eg.penalty.misleading_ads.max",
+    "eg.return.distance.days"
+  ]
+}

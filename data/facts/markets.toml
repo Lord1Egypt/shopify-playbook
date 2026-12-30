@@ -1961,3 +1961,156 @@ confidence = "high"
 page_date = "2026-12-29"
 derived = "1.0662 USD per EUR / 0.83415 GBP per EUR = 1.2782"
 notes = "Refresh before pricing."
+
+# Business survival base rates (official statistics)
+
+[[fact]]
+id = "survival.us.all.5y"
+market = "US"
+claim = "US private establishments born 2013 still open after 5 years"
+value = 50.6
+unit = "percent"
+source_url = "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"
+source_type = "government"
+quote = "50.6"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024"
+notes = "Table cell, establishments born March 2013. Employers only, so one-person online stores are not in it; all retail, not e-commerce."
+
+[[fact]]
+id = "survival.us.all.10y"
+market = "US"
+claim = "US private establishments born 2013 still open after 10 years"
+value = 34.7
+unit = "percent"
+source_url = "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"
+source_type = "government"
+quote = "34.7 percent of U.S. private-sector business establishments born in March 2013 were still in operation."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024"
+
+[[fact]]
+id = "survival.us.retail.1y"
+market = "US"
+claim = "US retail establishments born 2013 still open after 1 year"
+value = 84.2
+unit = "percent"
+source_url = "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"
+source_type = "government"
+quote = "84.2"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024"
+notes = "Table cell, establishments born March 2013. Employers only, so one-person online stores are not in it; all retail, not e-commerce. All sectors: 79.6."
+
+[[fact]]
+id = "survival.us.retail.5y"
+market = "US"
+claim = "US retail establishments born 2013 still open after 5 years"
+value = 58.3
+unit = "percent"
+source_url = "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"
+source_type = "government"
+quote = "58.3"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024"
+notes = "Table cell, establishments born March 2013. Employers only, so one-person online stores are not in it; all retail, not e-commerce. Retail outlives the average (50.6), against common belief."
+
+[[fact]]
+id = "survival.us.retail.10y"
+market = "US"
+claim = "US retail establishments born 2013 still open after 10 years"
+value = 41.7
+unit = "percent"
+source_url = "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm"
+source_type = "government"
+quote = "41.7"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2024"
+notes = "Table cell, establishments born March 2013. Employers only, so one-person online stores are not in it; all retail, not e-commerce."
+
+[[fact]]
+id = "survival.uk.all.5y"
+market = "GB"
+claim = "UK businesses born in 2020 still active after 5 years"
+value = 37.6
+unit = "percent"
+source_url = "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025"
+source_type = "government"
+quote = "The five-year survival rate for UK businesses born in 2020 is 37.6%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Lower than the US figure partly because the UK register counts businesses, the US one establishments with staff."
+
+[[fact]]
+id = "survival.uk.retail.death_rate.2025"
+market = "GB"
+claim = "UK retail businesses that closed in 2025, share of active"
+value = 10.3
+unit = "percent"
+source_url = "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025"
+source_type = "government"
+quote = "10.3%"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Table cell, provisional. Births 11.8% (28,370) against 24,730 deaths. All businesses: 9.4%."
+
+[[fact]]
+id = "survival.tr.all.1y.2023"
+market = "TR"
+claim = "Turkish enterprises: one-year survival rate in 2023"
+value = 78.3
+unit = "percent"
+source_url = "https://www.alomaliye.com/2026/12/16/girisimcilik-ve-is-demografisi-2025/"
+source_type = "secondary"
+quote = "Girişimlerin 2023 yılında bir yıllık hayatta kalma oranı %78,3"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "Reprint of the TurkStat bulletin; TurkStat's own page was not read. All sectors, employer and non-employer firms not separated on the page."
+
+[[fact]]
+id = "survival.tr.all.1y.2025"
+market = "TR"
+claim = "Turkish enterprises born in 2024 still active in 2025"
+value = 74.2
+unit = "percent"
+source_url = "https://www.alomaliye.com/2026/12/16/girisimcilik-ve-is-demografisi-2025/"
+source_type = "secondary"
+quote = "Girişimlerden 2024 yılında doğanların %74,2’si 2025 yılında hayatta kaldı"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "Reprint of the TurkStat bulletin; TurkStat's own page was not read. All sectors, employer and non-employer firms not separated on the page. Down from 78.3 in 2023."
+
+[[fact]]
+id = "survival.tr.all.2y.2023"
+market = "TR"
+claim = "Turkish enterprises: two-year survival rate in 2023"
+value = 59.7
+unit = "percent"
+source_url = "https://www.alomaliye.com/2026/12/16/girisimcilik-ve-is-demografisi-2025/"
+source_type = "secondary"
+quote = "iki yıllık hayatta kalma oranı %59,7 olarak gerçekleşti"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "Reprint of the TurkStat bulletin; TurkStat's own page was not read. All sectors, employer and non-employer firms not separated on the page. Two in five are gone after two years."
+
+[[gap]]
+question = "Official survival rate of online stores alone (any country)"
+tried = "BLS, ONS, TurkStat reprint and Eurostat pages read: retail as a whole or all sectors only. Any \"90% of e-commerce stores fail\" figure has no official source; do not use it."
+
+[[gap]]
+question = "EU one-year and five-year enterprise survival rate"
+tried = "Eurostat entrepreneurship article and the 13 October 2025 news item read: they give 5-year-old firms as a share of ACTIVE firms and birth and death rates, not the survival of a cohort. The Eurostat database was not opened."
+
+[[gap]]
+question = "Business survival in Egypt or the Gulf"
+tried = "Not searched; the task named BLS, ONS, TurkStat and Eurostat only."

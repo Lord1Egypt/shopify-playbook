@@ -4,6 +4,7 @@
 # markets: where the model makes sense at all. Everything else is "not applicable", not "unprofitable".
 
 [china_dropship]
+confidence = "medium"        # ad cost, fees and duties sourced; goods and refunds are not
 title = "Dropship from China, store + paid social"
 channel = "meta"
 supply = "china"
@@ -22,6 +23,7 @@ fixed_month = { v = 95, src = "K", lo = 60, hi = 200, why = "Shopify Basic 27 to
 test_cost = { v = 60, src = "K", lo = 20, hi = 250, why = "sample order and creative per product test" }
 
 [cod_dropship]
+confidence = "low"        # platform price share, lead cost and refusal rate are unsourced or vendor claims
 title = "Cash-on-delivery dropship or affiliate through a local stock platform"
 channel = "meta"
 supply = "domestic"
@@ -42,6 +44,7 @@ fixed_month = { v = 40, src = "K", lo = 0, hi = 120, why = "landing page builder
 test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
 
 [cod_stock]
+confidence = "low"        # wholesale share, lead cost and refusal rate are unsourced or vendor claims
 title = "Cash-on-delivery with own small stock"
 channel = "meta"
 supply = "domestic"
@@ -65,6 +68,7 @@ fixed_month = { v = 60, src = "K", lo = 20, hi = 200, why = "store plus packing 
 test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "creative per product test" }
 
 [local_dropship]
+confidence = "medium"        # ad cost sourced; dealer margin is not
 title = "Dropship from a domestic supplier"
 channel = "google_shopping"
 supply = "domestic"
@@ -84,6 +88,7 @@ fixed_month = { v = 135, src = "K", lo = 80, hi = 250, why = "store plus supplie
 test_cost = { v = 30, src = "K", lo = 0, hi = 150, why = "feed work and sample" }
 
 [print_on_demand]
+confidence = "medium"        # product, shipping and ad cost sourced; conversion of a niche design is not
 title = "Print on demand T-shirt"
 channel = "meta"
 supply = "pod"
@@ -103,6 +108,7 @@ fixed_month = { v = 80, src = "K", lo = 45, hi = 150, why = "store plus apps" }
 test_cost = { v = 25, src = "K", lo = 5, hi = 100, why = "design and mockups" }
 
 [private_label]
+confidence = "medium"        # ad cost, freight and fulfilment sourced; factory price and brand effect are not
 title = "Own-brand product in stock, own store"
 channel = "meta"
 supply = "stock"
@@ -128,6 +134,7 @@ fixed_month = { v = 180, src = "K", lo = 100, hi = 400, why = "store, apps, stor
 test_cost = { v = 250, src = "K", lo = 80, hi = 800, why = "samples and creative" }
 
 [marketplace_stock]
+confidence = "medium"        # ad cost per order and fees sourced; organic share is not
 title = "Own-brand product through marketplace fulfilment"
 channel = "marketplace_ads"
 supply = "stock"
@@ -156,6 +163,7 @@ fixed_month = { v = 90, src = "K", lo = 40, hi = 250, why = "seller plan 39.99, 
 test_cost = { v = 400, src = "K", lo = 150, hi = 1500, why = "samples, photos, launch" }
 
 [high_ticket]
+confidence = "low"        # the ad benchmark counts leads, and it is used far outside its price range
 title = "High-ticket dropship from domestic brands"
 channel = "google_search_furniture"
 supply = "domestic"
@@ -175,6 +183,7 @@ fixed_month = { v = 160, src = "K", lo = 90, hi = 400, why = "store, phone line,
 test_cost = { v = 50, src = "K", lo = 0, hi = 200, why = "dealer approval and feed" }
 
 [digital]
+confidence = "low"        # no benchmark for digital goods; assumes the product already exists and is wanted
 title = "Digital product, own store"
 channel = "meta"
 supply = "none"

@@ -1,0 +1,101 @@
+{
+  "id": "ar-sa-occasion-coffee-flask",
+  "example": true,
+  "angle": "occasion_use",
+  "product": "ترمس قهوة للجمعات",
+  "market": "SA",
+  "language": "ar-SA",
+  "platforms": [
+    "snapchat",
+    "tiktok",
+    "meta"
+  ],
+  "situation": "جمعة في البيت أو طلعة، والقهوة تبرد قبل ما يخلص المجلس.",
+  "promise": "حرارة القهوة بعد ساعات بالقياس قدام الكاميرا.",
+  "hook": {
+    "first_shot": "صب القهوة من الترمس وميزان حرارة في الفنجان",
+    "spoken": "صبيناها قبل {{test_hours}} ساعات. نشوف كم حرارتها الحين.",
+    "on_screen": "بعد {{test_hours}} ساعات"
+  },
+  "scenes": [
+    {
+      "seconds": "0-4",
+      "shot": "الصب والميزان في لقطة واحدة بدون قطع",
+      "words": "صبيناها قبل {{test_hours}} ساعات. نشوف كم حرارتها الحين."
+    },
+    {
+      "seconds": "4-9",
+      "shot": "قراءة الميزان قريبة وواضحة",
+      "words": "{{measured_temp}} درجة. كانت {{start_temp}} وقت الصب."
+    },
+    {
+      "seconds": "9-15",
+      "shot": "ضيافة بسيطة وفناجيل على الطاولة",
+      "words": "السعة {{capacity}}، تقريبا {{cups}} فنجال."
+    },
+    {
+      "seconds": "15-20",
+      "shot": "فك الغطاء والغسيل تحت الموية",
+      "words": "الغطاء ينفك كامل للغسيل."
+    },
+    {
+      "seconds": "20-25",
+      "shot": "المنتج والسعر",
+      "words": "{{price}} شامل الضريبة."
+    }
+  ],
+  "caption": "ترمس للجمعات بسعة {{capacity}}. قسنا الحرارة بعد {{test_hours}} ساعات وطلعت {{measured_temp}} درجة في جو الغرفة. {{price}} شامل الضريبة، والتوصيل {{shipping_cost}}.",
+  "cta": "تفاصيل المنتج",
+  "price_line": "{{price}} شامل الضريبة، والتوصيل {{shipping_cost}}",
+  "claims": [
+    {
+      "text": "الحرارة بعد {{test_hours}} ساعات",
+      "proof": "تجربة على العينة بميزان حرارة، مع حرارة الغرفة ووقت البداية",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "السعة وعدد الفناجيل",
+      "proof": "تعبئة بالماء وقياس بكوب مدرج",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "ينفك كامل للغسيل",
+      "proof": "فيديو العينة",
+      "proof_status": "to_verify"
+    }
+  ],
+  "not_shown": [
+    "عبارات مطلقة مثل الأفضل أو يحفظ الحرارة طول اليوم",
+    "ربط المنتج بفضل ديني في رمضان",
+    "معلن بدون رخصة موثوق"
+  ],
+  "disclosures": [
+    "إذا كان المقدم معلنا مدفوعا: توضيح أن المحتوى إعلان، ورقم رخصة موثوق محفوظ عندنا"
+  ],
+  "landing_must_match": [
+    "السعر شامل الضريبة",
+    "السعة",
+    "نتيجة القياس وظروفها"
+  ],
+  "format": {
+    "ratio": "9:16",
+    "max_seconds": 30,
+    "captions": true
+  },
+  "test": {
+    "hypothesis": "القياس قدام الكاميرا يجيب نقرات مؤهلة أكثر من لقطة ضيافة جميلة.",
+    "changes_only": "أول أربع ثوان",
+    "metric": "تكلفة الطلب المستلم",
+    "stop_rule": "انتهاء الميزانية المعتمدة بدون إضافة للسلة"
+  },
+  "facts": [
+    "meta.policy.deceptive.claims",
+    "meta.policy.review.landing",
+    "tiktok.policy.exaggerated",
+    "tiktok.policy.price.mismatch",
+    "sa.ads.binding",
+    "sa.ads.false_claims",
+    "sa.ads.mawthooq.business_duty",
+    "sa.vat.rate"
+  ]
+}

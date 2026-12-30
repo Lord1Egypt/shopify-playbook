@@ -56,7 +56,7 @@ def policy():
 BUDGETS = (100, 300, 500, 1000, 2500, 5000, 10000, 50000, 100000, 1_000_000)
 
 
-def verdict(c: scenario.Case, s: dict) -> str:
+def verdict(c: scenario.Case, s: dict, weak: list[str] = ()) -> str:
     """Rules, in order. They are thresholds chosen for this repo, not laws."""
     if c.unit.contribution <= 0:
         return "no margin"
@@ -66,6 +66,8 @@ def verdict(c: scenario.Case, s: dict) -> str:
         return "do not start"
     if s["p_loss"] >= 0.6:
         return "bounded test only"
+    if "cpm" in weak:
+        return "measure ad cost first"      # looks good only because an unsourced number says so
     return "start with limits"
 
 
@@ -81,7 +83,7 @@ def _feas(job):
     mk, md, cap = job
     c = scenario.build(mk, md)
     s = sim.run(mk, md, cap, runs=1500, draws=50).summary()
-    row = dict(market=mk, model=md, capital=cap, verdict=verdict(c, s), unsourced_inputs=" ".join(weak_inputs(mk, md)), price=c.order.price,
+    row = dict(market=mk, model=md, capital=cap, verdict=verdict(c, s, weak_inputs(mk, md)), unsourced_inputs=" ".join(weak_inputs(mk, md)), price=c.order.price,
                contribution_per_order=c.unit.contribution, breakeven_roas=(c.order.price / c.unit.contribution) if c.unit.contribution > 0 else "",
                median_cpa=c.median_cpa, beat_share=c.beat_share)
     row.update({k: s[k] for k in ("p_started", "p_loss", "p_lose_half", "p_insolvent", "p_double", "profit_p5", "profit_p50",

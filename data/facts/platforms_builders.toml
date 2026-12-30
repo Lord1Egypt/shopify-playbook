@@ -1356,10 +1356,6 @@ derived = "غياب مصر من قائمة الدول الكاملة في نفس
 notes = "ولا السعودية ولا الكويت ولا قطر ولا تركيا. البديل بوابة محلية زي Paymob"
 
 [[gap]]
-question = "هل Lemon Squeezy بتقفل، وإمتى بالظبط؟"
-tried = "صفحة الرسوم docs.lemonsqueezy.com/help/getting-started/fees: ملخص القراءة قال إنها وقفت التسجيل الجديد وهتقفل 31 مارس 2027، بس من غير نص حرفي. صفحة docs.lemonsqueezy.com/migration/faq ما اتفتحتش لأن رصيد WebFetch خلص. لازم تتأكد قبل أي استخدام"
-
-[[gap]]
 question = "رسوم WooPayments في الإمارات وأمريكا"
 tried = "woocommerce.com/document/woopayments/fees/ اتقرت 3 مرات بـ offset مختلف، والجزء بتاع الدولتين ما ظهرش في الرد"
 
@@ -1376,14 +1372,6 @@ question = "بوابات Ecwid في مصر والسعودية والإمارات
 tried = "صفحات Payment options لمصر والسعودية ظهرت في البحث وما اتفتحتش لأن رصيد WebFetch خلص؛ صفحة الإمارات ما اتطلبتش"
 
 [[gap]]
-question = "رسوم معاملات Ecwid وأقل خطة فيها API"
-tried = "صفحات Venture وBusiness وUnlimited اتقرت وما ذكرتش النسبة ولا خطة الـ API؛ ecwid.com/pricing ما اتفتحتش لأن رصيد WebFetch خلص"
-
-[[gap]]
-question = "أسعار ورسوم Gumroad ودول السحب والـ API"
-tried = "gumroad.com/pricing وhelp/article/13-getting-paid وgumroad.com/api: رصيد WebFetch خلص قبل القراءة. عنوان نتيجة البحث فيه رقم للرسوم، بس عنوان البحث مش مصدر"
-
-[[gap]]
 question = "أسعار Sellfy وحد المبيعات السنوي"
 tried = "sellfy.com/pricing/ ما اتفتحتش لأن رصيد WebFetch خلص"
 
@@ -1394,10 +1382,6 @@ tried = "saleor.io/pricing ما اتفتحتش لأن رصيد WebFetch خلص"
 [[gap]]
 question = "رخصة Vendure وسعره"
 tried = "vendure.io/core ما اتفتحتش لأن رصيد WebFetch خلص"
-
-[[gap]]
-question = "Adobe Commerce وMagento Open Source: السعر والرخصة وrate limits والدخول على الـ API"
-tried = "developer.adobe.com/commerce/webapi/get-started/rate-limiting ما اتفتحتش لأن رصيد WebFetch خلص. تقدير سعر Adobe Commerce في صفحة WooCommerce كلام منافس فما اتسجلش"
 
 [[gap]]
 question = "بوابات الدفع في Hostinger لمصر والخليج وتركيا، والـ API والـ MCP"
@@ -1418,3 +1402,176 @@ tried = "ما اتبحثش عنها قبل ما رصيد WebFetch يخلص؛ ا�
 [[gap]]
 question = "هل PayPal وStripe داخل Squarespace بيقبلوا بائع من مصر أو الخليج أو تركيا؟"
 tried = "صفحة Squarespace بتحول لقوائم PayPal وStripe نفسها؛ راجع ملفات بوابات الدفع في الريبو"
+
+[[fact]]
+id = "gumroad.direct_fee"
+market = "global"
+claim = "Gumroad fee on direct sales"
+value = 10
+unit = "percent"
+source_url = "https://gumroad.com/pricing"
+source_type = "official"
+quote = "Direct sales: 10% + 50¢ per sale, $0 monthly."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Plus 0.50 USD fixed: a 5 USD product loses 20%."
+
+[[fact]]
+id = "gumroad.discover_fee"
+market = "global"
+claim = "Gumroad fee when the sale comes from its Discover marketplace"
+value = 30
+unit = "percent"
+source_url = "https://gumroad.com/pricing"
+source_type = "official"
+quote = "Discover marketplace sales: 30%."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gumroad.merchant_of_record"
+market = "global"
+claim = "Gumroad collects and remits sales tax"
+value = "merchant of record"
+unit = "text"
+source_url = "https://gumroad.com/pricing"
+source_type = "official"
+quote = "Gumroad is your merchant of record, which means we automatically handle all sales tax collection and remittance worldwide."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gumroad.payout.countries"
+market = "global"
+claim = "Gumroad bank payouts reach Egypt, Turkey, Saudi Arabia and the UAE"
+value = "EG, TR, SA listed; AE business accounts only"
+unit = "text"
+source_url = "https://gumroad.com/help/article/13-getting-paid"
+source_type = "official"
+quote = "We currently support bank payouts in the following countries:"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The table under the quote lists Egypt (EGP), Turkey (TRY), Saudi Arabia (SAR) and \"UAE (Business accounts)\" (AED). Morocco, Jordan, Kuwait, Qatar are there too."
+
+[[fact]]
+id = "gumroad.payout.min"
+market = "global"
+claim = "Gumroad standard minimum payout"
+value = 100
+unit = "USD"
+source_url = "https://gumroad.com/help/article/13-getting-paid"
+source_type = "official"
+quote = "Until we turn on local minimums for your account, the standard $100 USD minimum applies."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "gumroad.payout.schedule"
+market = "global"
+claim = "Gumroad payout frequency"
+value = "daily, weekly, monthly or quarterly"
+unit = "text"
+source_url = "https://gumroad.com/help/article/13-getting-paid"
+source_type = "official"
+quote = "You can choose to get paid daily, weekly, monthly, or quarterly, and set your own payout threshold."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "lemonsqueezy.closing.date"
+market = "global"
+claim = "Lemon Squeezy stops processing payments"
+value = "2027-03-31"
+unit = "date"
+source_url = "https://docs.lemonsqueezy.com/migration"
+source_type = "official"
+quote = "Lemon Squeezy is winding down and will stop processing transactions on March 31, 2027."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Never build on it. Migration should start by mid-January 2027 according to the same page."
+
+[[fact]]
+id = "lemonsqueezy.signups.closed"
+market = "global"
+claim = "Lemon Squeezy closed to new stores"
+value = "2026-11-16"
+unit = "date"
+source_url = "https://docs.lemonsqueezy.com/migration"
+source_type = "official"
+quote = "Lemon Squeezy stops accepting new users and new store sign-ups"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Date is in the key-dates table of the same page."
+
+[[fact]]
+id = "magento.licence"
+market = "global"
+claim = "Magento Open Source licence"
+value = "OSL 3.0"
+unit = "text"
+source_url = "https://raw.githubusercontent.com/magento/magento2/2.4-develop/README.md"
+source_type = "official"
+quote = "Each Magento source file included in this distribution is licensed under OSL 3.0"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No licence fee; hosting, security patches and developers are the cost. Adobe Commerce is the paid edition."
+
+[[fact]]
+id = "magento.api.admin_token.hours"
+market = "global"
+claim = "Magento admin API token lifetime"
+value = 4
+unit = "hours"
+source_url = "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token"
+source_type = "official"
+quote = "By default, an admin token is valid for 4 hours, while a customer token is valid for 1 hour."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "magento.api.integration_token"
+market = "global"
+claim = "Magento integration token alone as bearer token"
+value = "disabled by default"
+unit = "text"
+source_url = "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token"
+source_type = "official"
+quote = "This behavior has been disabled by default due to the security implications of a never-expiring access token."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Old tutorials fail with 401. Use OAuth 1.0a signing for integrations, or refresh admin tokens; an admin can re-enable the old behaviour."
+
+[[fact]]
+id = "ecwid.transaction_fee"
+market = "global"
+claim = "Ecwid platform fee on sales"
+value = 0
+unit = "percent"
+source_url = "https://support.ecwid.com/hc/articles/207100729"
+source_type = "official"
+quote = "Ecwid does not charge any transaction fees."
+accessed = 2026-12-30
+confidence = "high"
+derived = "no fee charged = 0"
+notes = "Gateway fees are separate."
+
+[[fact]]
+id = "ecwid.api.min_plan"
+market = "global"
+claim = "Lowest Ecwid plan with REST API"
+value = "Venture"
+unit = "text"
+source_url = "https://support.ecwid.com/hc/articles/207100729"
+source_type = "official"
+quote = "Ecwid REST API"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Comparison-table row: ticked for Venture, Business, Unlimited; not for Starter."
+
+[[gap]]
+question = "Adobe Commerce price and Magento API rate limits"
+tried = "Token and licence pages read; Adobe publishes no price. rate-limiting page not read"
+
+[[gap]]
+question = "Gumroad API: auth, what it can write"
+tried = "gumroad.com/api not read"

@@ -1,0 +1,1754 @@
+# Platform decision cards: where to sell. One [[platform]] per place. Reader: a model that must choose, connect and operate.
+# seller_access starts with yes | via company abroad | no | unknown. "unknown" = no fact read; ask the platform before spending. "yes" on software = no vendor gate found, the gateway is still a separate gate.
+# dropshipping.allowed: yes | conditional | no | unknown. Numbers and rules carry [F:id]; anything else is marked (know-how).
+# monthly_cost_usd is the entry paid plan when a USD fact exists; local-currency prices stay in `fees`.
+# Shortest path by case: resident EG, COD, no company -> easyorders or taager; EG with card buyers abroad -> shopify + PayPal or a foreign company; SA resident -> salla; TR company -> trendyol + own store;
+# EG maker or designer -> etsy; stock in EG -> amazon_eg + noon; zero-stock GCC -> zambeel. Never open a marketplace whose dropshipping rule is "no" with a drop-shipped catalogue.
+
+[[platform]]
+id = "shopify"
+name = "Shopify"
+kind = "hosted_builder"
+pros = [
+  "COD, cash and bank transfer orders pay no Shopify fee on any plan [F:shopify.third_party_fee.manual_payments]: a COD store in EG/SA/AE pays only the subscription",
+  "Cheaper regional price: 27 USD monthly in EG, SA, TR [F:shopify.basic.monthly.eg] against 39 in the US [F:shopify.basic.monthly.us]",
+  "Best machine access of all builders: official AI toolkit runs store tasks from the CLI [F:shopify.ai_toolkit.store_tasks]; own-store apps use client credentials without app review [F:shopify.api.client_credentials.use]",
+  "10,000 marketing emails a month free [F:shopify.email.free.monthly]",
+  "Model is supported: help pages set duties for dropshippers instead of a ban [F:shopify.dropshipping.shipping_info]",
+]
+cons = [
+  "Shopify Payments is closed to EG, SA and TR businesses [F:shopify.payments.eg.supported] [F:shopify.payments.sa.supported] [F:shopify.payments.tr.supported]; an outside gateway adds 2% on Basic, 1% Grow, 0.6% Advanced on top of its own rate [F:shopify.basic.third_party_fee.pct] [F:shopify.grow.third_party_fee.pct] [F:shopify.advanced.third_party_fee.pct]",
+  "High-risk accounts wait 5 to 20 business days for payouts [F:shopify.payout.highrisk.max_days] and can get a reserve [F:shopify.payout.reserve]",
+  "Each extra store needs its own plan below Plus [F:shopify.multistore.plan_per_store]; Plus starts at 2,300 USD [F:shopify.plus.monthly.from.us]",
+  "No 5 USD start: Starter is closed to new stores [F:shopify.starter.new_stores]",
+  "No regional discount on Advanced: 399 USD in EG too [F:shopify.advanced.monthly.eg]",
+]
+fees = ["shopify.basic.monthly.us", "shopify.basic.yearly.us", "shopify.basic.monthly.eg", "shopify.basic.yearly.eg", "shopify.basic.monthly.ae", "shopify.grow.monthly.eg", "shopify.basic.card.online.pct.us", "shopify.basic.card.online.pct.ae", "shopify.card.international.addon.pct.us", "shopify.basic.third_party_fee.pct", "shopify.third_party_fee.manual_payments", "shopify.fx.fee.other", "shopify.chargeback.fee.us", "shopify.trial.offer"]
+policy_facts = ["shopify.dropshipping.refund_policy", "shopify.dropshipping.shipping_info", "shopify.payments.review.fulfilment_signal", "shopify.payments.review.reviews_signal", "shopify.aup.enforcement"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Publish refund policy and processing/shipping times [F:shopify.dropshipping.refund_policy] [F:shopify.dropshipping.shipping_info]. Risk sits in Shopify Payments: it compares promised and real delivery times [F:shopify.payments.review.fulfilment_signal] and checks that reviews are authentic [F:shopify.payments.review.reviews_signal]."
+dropshipping.facts = ["shopify.dropshipping.refund_policy", "shopify.dropshipping.shipping_info", "shopify.dropshipping.disclose_third_party", "shopify.payments.review.fulfilment_signal"]
+seller_access.EG = "yes for the store, local price published [F:shopify.basic.monthly.eg]; no Shopify Payments [F:shopify.payments.eg.supported], so Paymob, PayPal or COD"
+seller_access.TR = "yes for the store [F:shopify.basic.monthly.tr]; no Shopify Payments [F:shopify.payments.tr.supported]"
+seller_access.SA = "yes for the store [F:shopify.basic.monthly.sa]; no Shopify Payments [F:shopify.payments.sa.supported]"
+seller_access.AE = "yes, Shopify Payments included [F:shopify.payments.ae.supported]; needs UAE licence [F:shopify.payments.ae.licence] and AED bank account [F:shopify.payments.ae.bank]; a non-resident owner can use a passport [F:shopify.payments.ae.nonresident]"
+seller_access.other = "41 Shopify Payments countries [F:shopify.payments.countries.count]"
+payout = "Shopify Payments: US and UK 3 business days [F:shopify.payout.days.us], UAE 5 [F:shopify.payout.days.ae]. Elsewhere the gateway or the COD courier pays you."
+connect.api = "Admin GraphQL API, webhooks, Shopify CLI + AI Toolkit; store creation by API not available on normal plans (know-how)"
+connect.auth = "Dev Dashboard app + client credentials; token lives 24 h, request a new one [F:shopify.api.client_credentials.hours]. Creating custom apps in the admin ended 2026-01-01 [F:shopify.api.custom_apps.admin_creation]"
+connect.approval = "none for your own stores [F:shopify.api.client_credentials.use]; review only for public apps (know-how)"
+connect.automates = ["products, collections, prices, discounts, inventory [F:shopify.connector.claude_can]", "orders, fulfilments, tracking, refunds through the Admin API (know-how)", "theme edits; publishing asks for a human yes in the connector [F:shopify.connector.theme_confirm]", "order events by webhook: answer in 5 s [F:shopify.webhook.timeout], add a daily reconciliation because retries stop after 4 h [F:shopify.webhook.retries]"]
+connect.cannot = ["plan, payments, taxes, domains through the Claude connector [F:shopify.connector.claude_cannot]", "identity check and bank details (human only) (know-how)", "agent checkout without Shopify's permission [F:shopify.mcp.checkout.permission]"]
+connect.connector = "official: Claude connector and AI Toolkit [F:shopify.ai_toolkit.capability]; dev MCP for docs [F:shopify.mcp.dev.auth]"
+connect.rate_limit = "GraphQL 100 points/s on Basic and Grow, 200 Advanced, 1,000 Plus [F:shopify.api.graphql.restore.standard] [F:shopify.api.graphql.restore.advanced] [F:shopify.api.graphql.restore.plus]; query cost cap 1,000 [F:shopify.api.graphql.query.max_cost]"
+best_when = "Paid-traffic brand or product tests, any country with COD or a working gateway, and an agent does the operating"
+avoid_when = "Card sales on a thin margin from a country without Shopify Payments: 2% plus gateway rate; compare WooCommerce or Salla/ikas first"
+monthly_cost_usd = 39
+unverified = ["EUR plan prices", "Shopify Payments reserve percent and length", "whether UAE Basic and Grow are fully open: the launch note names Advanced only [F:shopify.payments.ae.advanced_plan]"]
+
+[[platform]]
+id = "woocommerce"
+name = "WooCommerce (WordPress)"
+kind = "self_hosted"
+pros = [
+  "No platform fee and no revenue share [F:woocommerce.platform_fee]: an outside gateway costs only its own rate",
+  "Official Paymob plugin for Egypt: cards, wallets, instalments, kiosk, BNPL [F:woocommerce.paymob.egypt_methods]",
+  "You own code, data and checkout: no store-level ban by a builder (know-how)",
+  "Key-based REST API without any review [F:woocommerce.api.auth]",
+]
+cons = [
+  "Real cost is hosting 25 to 350 USD a month [F:woocommerce.hosting.min] [F:woocommerce.hosting.max] plus 29 to 299 USD a year per extension [F:woocommerce.extension.min] [F:woocommerce.extension.max]",
+  "Updates, security, speed and backups are yours; a hacked or slow store burns ad spend (know-how)",
+  "WooPayments does not list Egypt (nor SA, TR) [F:woocommerce.woopayments.egypt]",
+  "Official MCP is only a developer preview [F:woocommerce.mcp.status]: use REST in production",
+  "The old Taager plugin was closed for a security issue [F:taager.woocommerce.plugin.closed]: vet every plugin",
+]
+fees = ["woocommerce.core.price", "woocommerce.platform_fee", "woocommerce.hosting.min", "woocommerce.hosting.max", "woocommerce.extension.min", "woocommerce.extension.max", "wordpress_com.commerce.monthly.us", "wordpress_com.commerce.transaction_fee", "paymob.card.fee.eg"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Self-hosted software sets no model rule (know-how); the gateway's and host's terms decide."
+dropshipping.facts = ["woocommerce.platform_fee"]
+seller_access.EG = "yes, self-hosted; take payments with Paymob [F:woocommerce.paymob.egypt_methods]"
+seller_access.TR = "yes, self-hosted; no WooPayments [F:woocommerce.woopayments.egypt], use a local gateway such as iyzico [F:iyzico.card.fee.tr]"
+seller_access.SA = "yes, self-hosted; Paymob's plugin also covers SA [F:woocommerce.paymob.egypt_methods]"
+seller_access.AE = "yes, WooPayments listed, business account needed [F:woocommerce.woopayments.uae]"
+seller_access.other = "yes wherever a gateway accepts you (know-how)"
+payout = "By your gateway: Paymob weekly [F:paymob.settlement.eg], iyzico about 21 days [F:iyzico.payout.tr]"
+connect.api = "REST API + webhooks; direct database and WP-CLI access on your own server (know-how)"
+connect.auth = "HTTP Basic with consumer key and secret [F:woocommerce.api.auth]; MCP uses an Application Password over HTTPS [F:woocommerce.mcp.auth]"
+connect.approval = "none"
+connect.automates = ["products, stock, prices, orders, refunds, coupons (know-how)", "store cloning: script WordPress + plugins once, deploy N stores at hosting cost only (know-how)"]
+connect.cannot = ["gateway onboarding and KYC (know-how)"]
+connect.connector = "official MCP in developer preview [F:woocommerce.mcp.status]"
+connect.rate_limit = "your server's capacity (know-how)"
+best_when = "5+ stores, local gateways, or a developer on hand: marginal store cost is near zero (know-how)"
+avoid_when = "Nobody will patch and monitor it, or you need the first test live today"
+monthly_cost_usd = 25
+unverified = ["WooPayments rates for US and AE", "list of maintained dropshipping plugins", "iyzico plugin state"]
+notes = "Hosted variant: WordPress.com Commerce, 70 USD monthly, 0% fee [F:wordpress_com.commerce.monthly.us] [F:wordpress_com.commerce.transaction_fee]; any paid plan can sell [F:wordpress_com.selling_plans]."
+
+[[platform]]
+id = "bigcommerce"
+name = "BigCommerce"
+kind = "hosted_builder"
+pros = [
+  "No fee through 21 embedded gateways including Stripe, PayPal, Adyen, Checkout.com [F:bigcommerce.open_provider.embedded_count]",
+  "Extra storefront 30 USD a month on Core, up to 3 [F:bigcommerce.core.extra_storefront.us]: cheaper than a second Shopify plan",
+  "Official MCP covers catalogue, prices, stock, orders and promotions [F:bigcommerce.mcp.official]",
+]
+cons = [
+  "Core stops at 30,000 USD sales in 12 months [F:bigcommerce.core.sales_cap], Growth at 100,000 [F:bigcommerce.growth.sales_cap]: growth forces 399 USD [F:bigcommerce.scale.monthly.us]",
+  "2% on Core for any gateway off the list [F:bigcommerce.core.open_provider_fee]; Paymob and PayTabs were not on it [F:bigcommerce.open_provider.definition]",
+  "Offline orders count as outside-gateway volume [F:bigcommerce.open_provider.offline_orders]: COD probably pays the fee, Shopify exempts it",
+]
+fees = ["bigcommerce.core.monthly.us", "bigcommerce.core.annual.us", "bigcommerce.growth.monthly.us", "bigcommerce.scale.monthly.us", "bigcommerce.core.open_provider_fee", "bigcommerce.growth.open_provider_fee", "bigcommerce.scale.open_provider_fee", "bigcommerce.scale.overage_fee", "bigcommerce.card_fee.us", "bigcommerce.core.extra_storefront.us"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read. Supplier apps exist (know-how)."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "US pricing read [F:bigcommerce.core.monthly.us]"
+payout = "By the connected gateway"
+connect.api = "REST and GraphQL [F:bigcommerce.api.graphql]"
+connect.auth = "X-Auth-Token from an API account [F:bigcommerce.api.auth]; MCP uses OAuth 2.1 with PKCE [F:bigcommerce.mcp.auth]"
+connect.approval = "none for a store-level API account (know-how)"
+connect.automates = ["catalogue, pricing, inventory, orders, promotions, store profile [F:bigcommerce.mcp.official]"]
+connect.cannot = ["plan and gateway onboarding (know-how)"]
+connect.connector = "official MCP, early access [F:bigcommerce.mcp.status]"
+connect.rate_limit = "20,000/h on Core and Growth, 60,000/h on Scale [F:bigcommerce.api.rate_limit.core_growth] [F:bigcommerce.api.rate_limit.scale]"
+best_when = "US/EU seller with Stripe or PayPal, 2 to 4 storefronts, big catalogue"
+avoid_when = "COD markets, or a plan to pass 30,000 USD a year on a small budget"
+monthly_cost_usd = 39
+unverified = ["dropshipping terms", "whether COD is billed as offline volume: ask support", "seller-country limits"]
+
+[[platform]]
+id = "wix"
+name = "Wix"
+kind = "hosted_builder"
+pros = [
+  "Dropshipping apps documented by Wix: Modalyst or Spocket [F:wix.dropshipping.apps]",
+  "Official MCP that also works with an API key, so no human login per run [F:wix.mcp.official] [F:wix.mcp.auth]",
+  "29 USD entry on yearly billing [F:wix.core.annual.us]",
+]
+cons = [
+  "Wix Payments only in about 15 countries, mostly North America and Europe [F:wix.payments.countries]",
+  "Entry prices are yearly-subscription prices [F:wix.core.annual.us]: a one-month test costs more (know-how)",
+  "Smaller app market and weaker checkout testing than Shopify (know-how)",
+]
+fees = ["wix.core.annual.us", "wix.business.annual.us", "wix.payments.fee.us"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Wix names supplier apps for it [F:wix.dropshipping.apps]; no separate rule read."
+dropshipping.facts = ["wix.dropshipping.apps"]
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "about 15 countries for Wix Payments [F:wix.payments.countries]"
+payout = "Wix Payments or outside gateway; days not read"
+connect.api = "REST API + SDK [F:wix.api.key_scope]"
+connect.auth = "API key made by an owner or co-owner [F:wix.api.key_who]; third-party apps need OAuth (know-how)"
+connect.approval = "none for your own site (know-how)"
+connect.automates = ["site-level and account-level admin calls with one key [F:wix.api.key_scope]", "products, orders, content through the MCP (know-how)"]
+connect.cannot = ["payment onboarding (know-how)"]
+connect.connector = "official MCP [F:wix.mcp.official]"
+connect.rate_limit = "not read"
+best_when = "Service + few products, content-led site, US/EU seller"
+avoid_when = "EG/SA/TR seller before the gateway list for that country is checked"
+monthly_cost_usd = 29
+unverified = ["gateways for EG, SA, AE, TR", "API rate limits", "monthly-billing price"]
+
+[[platform]]
+id = "squarespace"
+name = "Squarespace"
+kind = "hosted_builder"
+pros = [
+  "0% platform fee from Core up [F:squarespace.core.transaction_fee]",
+  "No product limit [F:squarespace.products.limit]",
+  "Strong templates for a small design brand (know-how)",
+]
+cons = [
+  "2% fee on Basic [F:squarespace.basic.transaction_fee] and 7% on digital goods there [F:squarespace.basic.digital_fee]",
+  "Squarespace Payments: US, CA, UK, parts of Europe, AU, NZ only [F:squarespace.payments.countries]",
+  "Order import by API key capped at 100 an hour [F:squarespace.api.create_order_limit]",
+]
+fees = ["squarespace.basic.transaction_fee", "squarespace.core.transaction_fee", "squarespace.basic.digital_fee", "squarespace.core.card_fee.us", "squarespace.international_card_fee.us"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown; PayPal works in most countries [F:squarespace.paypal.countries], Stripe does not support Egypt [F:stripe.countries.unsupported.eg]"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "Squarespace Payments region list [F:squarespace.payments.countries]"
+payout = "By Squarespace Payments, Stripe or PayPal"
+connect.api = "Commerce APIs: products, inventory, orders, transactions (know-how)"
+connect.auth = "API key or OAuth [F:squarespace.api.auth]"
+connect.approval = "none for a key on your own site (know-how)"
+connect.automates = ["stock, products, order read and fulfilment (know-how)"]
+connect.cannot = ["theme and page building by API (know-how)", "discount and checkout logic (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "300 requests/min [F:squarespace.api.rate_limit]"
+best_when = "Small brand in a supported payments country that sells by design and content"
+avoid_when = "Fast product testing, COD, or seller in EG/SA/TR"
+unverified = ["plan prices", "dropshipping apps and terms", "seller countries for the subscription"]
+
+[[platform]]
+id = "ecwid"
+name = "Ecwid by Lightspeed"
+kind = "hosted_builder"
+pros = [
+  "No Ecwid fee on sales [F:ecwid.transaction_fee]",
+  "Bolts a cart onto an existing site or social page (know-how)",
+  "600 requests a minute per token [F:ecwid.api.rate_limit]",
+]
+cons = [
+  "Venture stops at 100 products [F:ecwid.venture.products] and stock per variation needs Business, 65 USD monthly [F:ecwid.business.variations_required] [F:ecwid.business.monthly.us]: weak for clothing",
+  "Turkey gateway list has 2Checkout but no iyzico or Stripe [F:ecwid.payments.turkey]",
+  "REST API is missing on Starter [F:ecwid.api.min_plan]",
+]
+fees = ["ecwid.venture.monthly.us", "ecwid.venture.annual.us", "ecwid.business.monthly.us", "ecwid.unlimited.monthly.us", "ecwid.transaction_fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown for the subscription; card payments through 2Checkout [F:ecwid.payments.turkey]"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "US prices read [F:ecwid.venture.monthly.us]"
+payout = "By the connected gateway"
+connect.api = "REST API, Venture and up [F:ecwid.api.min_plan]"
+connect.auth = "OAuth 2.0, simplified for one store [F:ecwid.api.auth]"
+connect.approval = "none for one store (know-how)"
+connect.automates = ["products, orders, customers, discounts (know-how)"]
+connect.cannot = ["the host site's pages (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "600/min per token [F:ecwid.api.rate_limit]"
+best_when = "A site with traffic already exists and needs a small catalogue"
+avoid_when = "Clothing with sizes on a small plan, or 100+ products"
+monthly_cost_usd = 35
+unverified = ["gateways in EG, SA, AE", "Starter price"]
+
+[[platform]]
+id = "square_online"
+name = "Square Online"
+kind = "hosted_builder"
+pros = [
+  "Free plan: 0 USD a month [F:square_online.free.monthly.us]",
+  "Official remote MCP with OAuth [F:square_online.mcp.official]",
+  "One stock count for shop and web (know-how)",
+]
+cons = [
+  "Only 8 seller countries: AU, CA, FR, IE, JP, ES, GB, US [F:square_online.countries]",
+  "Free plan pays 3.3% + 30c online [F:square_online.free.online_fee.us]; the 2.9% rate costs 49 USD a month [F:square_online.plus.monthly.us]",
+  "No serious dropshipping app market (know-how)",
+]
+fees = ["square_online.free.monthly.us", "square_online.free.online_fee.us", "square_online.plus.monthly.us", "square_online.plus.online_fee.us", "square_online.premium.monthly.us"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "no [F:square_online.countries]"
+seller_access.TR = "no [F:square_online.countries]"
+seller_access.SA = "no [F:square_online.countries]"
+seller_access.AE = "no [F:square_online.countries]"
+seller_access.other = "AU, CA, FR, IE, JP, ES, GB, US [F:square_online.countries]"
+payout = "By Square; days not read"
+connect.api = "Square APIs through the MCP [F:square_online.mcp.official]"
+connect.auth = "OAuth login [F:square_online.mcp.official]"
+connect.approval = "none for your own account (know-how)"
+connect.automates = ["catalogue, orders, inventory, customers (know-how)"]
+connect.cannot = ["site design (know-how)"]
+connect.connector = "official MCP, beta [F:square_online.mcp.status]"
+connect.rate_limit = "not read"
+best_when = "Physical shop in one of the 8 countries adding web orders at zero fixed cost"
+avoid_when = "Any MENA or Turkish seller; pure online paid traffic"
+monthly_cost_usd = 0
+unverified = ["payout days", "dropshipping terms"]
+
+[[platform]]
+id = "prestashop"
+name = "PrestaShop"
+kind = "self_hosted"
+pros = [
+  "Free core under OSL 3.0 [F:prestashop.licence]",
+  "Hosted edition 29 EUR a month before VAT [F:prestashop.hosted.monthly.eu]",
+  "Strong French/Spanish module and agency market (know-how)",
+]
+cons = [
+  "Useful features are paid modules; upgrades break them (know-how)",
+  "Hosted plan is sold for the EU with 50 GB storage [F:prestashop.hosted.storage]",
+  "Fewer AI and ad integrations than Shopify or WooCommerce (know-how)",
+]
+fees = ["prestashop.hosted.monthly.eu", "prestashop.hosted.annual.eu"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Self-hosted software sets no model rule (know-how); gateway terms decide."
+dropshipping.facts = ["prestashop.licence"]
+seller_access.EG = "yes, self-hosted under an open licence [F:prestashop.licence]"
+seller_access.TR = "yes, self-hosted [F:prestashop.licence]"
+seller_access.SA = "yes, self-hosted [F:prestashop.licence]"
+seller_access.AE = "yes, self-hosted [F:prestashop.licence]"
+seller_access.other = "hosted plan priced for the EU [F:prestashop.hosted.monthly.eu]"
+payout = "By the connected gateway"
+connect.api = "Webservice API (know-how)"
+connect.auth = "HTTP Basic, access key as user name [F:prestashop.api.auth]"
+connect.approval = "none"
+connect.automates = ["products, stock, orders, customers (know-how)"]
+connect.cannot = ["module purchase and gateway onboarding (know-how)"]
+connect.connector = "MCP server exists, status and price not confirmed"
+connect.rate_limit = "your server (know-how)"
+best_when = "FR/ES/IT market with a PrestaShop developer already at hand"
+avoid_when = "Starting from zero: WooCommerce gives the same freedom with more talent and plugins (know-how)"
+unverified = ["MCP version and price", "gateways for EG, SA, AE"]
+
+[[platform]]
+id = "shopware"
+name = "Shopware 6"
+kind = "self_hosted"
+pros = [
+  "Community Edition has no licence fee [F:shopware.community.price]",
+  "Official MCP reaches Admin API and Store API [F:shopware.mcp.official]",
+  "German-market features and B2B (know-how)",
+]
+cons = [
+  "Hosted/commercial starts at 600 EUR a month [F:shopware.rise.monthly.eu]",
+  "Community use ties into a 1 million EUR sales limit in 365 days for the account services [F:shopware.community.gmv_limit]",
+  "Developers are scarce outside DACH/NL (know-how)",
+]
+fees = ["shopware.community.price", "shopware.rise.monthly.eu", "shopware.evolve.monthly.eu", "shopware.community.gmv_limit"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Self-hosted software sets no model rule (know-how)."
+dropshipping.facts = ["shopware.community.price"]
+seller_access.EG = "yes, self-hosted free edition [F:shopware.community.price]"
+seller_access.TR = "yes, self-hosted [F:shopware.community.price]"
+seller_access.SA = "yes, self-hosted [F:shopware.community.price]"
+seller_access.AE = "yes, self-hosted [F:shopware.community.price]"
+seller_access.other = "commercial plans priced in EUR [F:shopware.rise.monthly.eu]"
+payout = "By the connected gateway"
+connect.api = "Admin API and Store API [F:shopware.mcp.official]"
+connect.auth = "OAuth integration credentials (know-how)"
+connect.approval = "none on your own server"
+connect.automates = ["catalogue, prices, orders, rules, flows (know-how)"]
+connect.cannot = ["hosting, upgrades (know-how)"]
+connect.connector = "official MCP [F:shopware.mcp.official]"
+connect.rate_limit = "your server (know-how)"
+best_when = "German/Dutch B2B or complex pricing rules, 300,000 EUR+ a year (know-how)"
+avoid_when = "Product testing or budget under 20,000 USD (know-how)"
+unverified = ["Admin API auth page", "exact consequence of the 1 million EUR limit"]
+
+[[platform]]
+id = "medusa"
+name = "Medusa"
+kind = "self_hosted"
+pros = [
+  "MIT core [F:medusa.licence] on Node.js and PostgreSQL [F:medusa.stack]: fits a TypeScript backend engineer",
+  "0% sales fee on cloud plans [F:medusa.cloud.gmv_fee]",
+  "One backend can serve many storefronts, regions and currencies (know-how)",
+]
+cons = [
+  "You build storefront, checkout, pixels and app features yourself (know-how)",
+  "Official MCP is read-only [F:medusa.mcp.readonly] and only for Medusa Cloud [F:medusa.mcp.cloud_only]",
+  "No ready COD forms, upsell or supplier apps for non-developers (know-how)",
+]
+fees = ["medusa.cloud.develop.monthly", "medusa.cloud.launch.monthly", "medusa.cloud.gmv_fee"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Open-source software sets no model rule (know-how)."
+dropshipping.facts = ["medusa.licence"]
+seller_access.EG = "yes, self-hosted [F:medusa.licence]"
+seller_access.TR = "yes, self-hosted [F:medusa.licence]"
+seller_access.SA = "yes, self-hosted [F:medusa.licence]"
+seller_access.AE = "yes, self-hosted [F:medusa.licence]"
+seller_access.other = "yes, self-hosted [F:medusa.licence]"
+payout = "By the connected gateway"
+connect.api = "Admin API (write) and Store API"
+connect.auth = "secret API key or JWT on the Admin API (know-how)"
+connect.approval = "none"
+connect.automates = ["everything the backend holds, through the Admin API (know-how)"]
+connect.cannot = ["writes through the official MCP [F:medusa.mcp.readonly]"]
+connect.connector = "official MCP, read-only, cloud only [F:medusa.mcp.readonly] [F:medusa.mcp.cloud_only]"
+connect.rate_limit = "your server (know-how)"
+best_when = "A proven product line needs one custom engine for 5+ stores or markets"
+avoid_when = "No product has sold yet: build time costs more than Shopify fees"
+monthly_cost_usd = 29
+unverified = ["gateway modules for Paymob, iyzico, Tap"]
+
+[[platform]]
+id = "magento"
+name = "Magento Open Source / Adobe Commerce"
+kind = "self_hosted"
+pros = [
+  "Open Source edition under OSL 3.0 [F:magento.licence]",
+  "Multi-store, multi-price, large catalogues in one install (know-how)",
+  "Full REST and GraphQL API (know-how)",
+]
+cons = [
+  "Heavy hosting and specialist developers: running cost dwarfs the free licence (know-how)",
+  "Security patches are urgent and constant; unpatched stores get card skimmers (know-how)",
+  "Integration token as plain bearer is off by default [F:magento.api.integration_token]; admin tokens die after 4 hours [F:magento.api.admin_token.hours]",
+]
+fees = []
+facts = ["magento.licence", "magento.api.admin_token.hours", "magento.api.integration_token"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Self-hosted software sets no model rule (know-how)."
+dropshipping.facts = ["magento.licence"]
+seller_access.EG = "yes, self-hosted [F:magento.licence]"
+seller_access.TR = "yes, self-hosted [F:magento.licence]"
+seller_access.SA = "yes, self-hosted [F:magento.licence]"
+seller_access.AE = "yes, self-hosted [F:magento.licence]"
+seller_access.other = "yes, self-hosted [F:magento.licence]"
+payout = "By the connected gateway"
+connect.api = "REST, GraphQL, SOAP (know-how)"
+connect.auth = "OAuth-signed integration, or admin token renewed every 4 h [F:magento.api.admin_token.hours]"
+connect.approval = "none"
+connect.automates = ["catalogue, stock sources, prices, orders, shipments (know-how)"]
+connect.cannot = ["patching and scaling by API (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Existing Magento business with 10,000+ products and a team (know-how)"
+avoid_when = "Any new venture"
+unverified = ["Adobe Commerce price", "API rate limits", "hosting cost"]
+
+[[platform]]
+id = "hostinger"
+name = "Hostinger Website Builder (ecommerce)"
+kind = "hosted_builder"
+pros = [
+  "Lowest first-year cash of the hosted builders read: 35.88 USD for 12 months [F:hostinger.unlimited.first_year]",
+  "0% transaction fee [F:hostinger.transaction_fee]",
+  "No product limit [F:hostinger.products.limit]",
+]
+cons = [
+  "Renewal jumps to 16.99 USD a month [F:hostinger.unlimited.renewal]: budget on that number",
+  "Payment methods depend on your location [F:hostinger.payments.location]; EG/SA/TR list not read",
+  "Prepaid year, few apps, weak automation (know-how)",
+]
+fees = ["hostinger.unlimited.first_year", "hostinger.unlimited.renewal", "hostinger.pro.renewal", "hostinger.transaction_fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "depends on location [F:hostinger.payments.location]"
+payout = "By the connected gateway"
+connect.api = "not confirmed for store data"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["treat as manual until an API for products and orders is confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "One small catalogue, tiny budget, manual operation is fine"
+avoid_when = "An agent must run the store: use Shopify or WooCommerce"
+monthly_cost_usd = 16.99
+unverified = ["gateways for EG, SA, AE, TR", "store API and MCP", "dropshipping terms"]
+
+[[platform]]
+id = "bigcartel"
+name = "Big Cartel"
+kind = "hosted_builder"
+pros = [
+  "15 USD a month [F:bigcartel.platinum.monthly.us]",
+  "0% transaction fee on every plan [F:bigcartel.transaction_fee]",
+  "Quick shop for an artist with few items (know-how)",
+]
+cons = [
+  "Small product limits per plan (know-how)",
+  "Few apps and no known automation connector",
+  "Not made for paid traffic, upsells or COD (know-how)",
+]
+fees = ["bigcartel.platinum.monthly.us", "bigcartel.diamond.monthly.us", "bigcartel.transaction_fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "By Stripe or PayPal (know-how); Stripe does not support Egypt [F:stripe.countries.unsupported.eg]"
+connect.api = "not read"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["treat as manual"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Artist drops with a ready audience"
+avoid_when = "Everything else in this repo"
+monthly_cost_usd = 15
+unverified = ["product limits", "API", "seller countries"]
+
+[[platform]]
+id = "gumroad"
+name = "Gumroad"
+kind = "hosted_builder"
+pros = [
+  "Bank payouts to Egypt, Turkey and Saudi Arabia; UAE business accounts only [F:gumroad.payout.countries]: rare card acceptance for an Egyptian without a foreign company",
+  "Merchant of record: collects and remits sales tax worldwide [F:gumroad.merchant_of_record]",
+  "No monthly fee [F:gumroad.direct_fee]",
+]
+cons = [
+  "10% + 50c per direct sale [F:gumroad.direct_fee], 30% when Discover brings the buyer [F:gumroad.discover_fee]",
+  "100 USD standard minimum payout [F:gumroad.payout.min]",
+  "Digital goods and small runs; no logistics or COD (know-how)",
+]
+fees = ["gumroad.direct_fee", "gumroad.discover_fee", "gumroad.payout.min"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read; not a fit for physical dropshipping."
+dropshipping.facts = []
+seller_access.EG = "yes for bank payout in EGP [F:gumroad.payout.countries]"
+seller_access.TR = "yes for bank payout [F:gumroad.payout.countries]"
+seller_access.SA = "yes for bank payout [F:gumroad.payout.countries]"
+seller_access.AE = "yes, business accounts only [F:gumroad.payout.countries]"
+seller_access.other = "long payout-country table; Morocco, Jordan, Kuwait, Qatar are in it [F:gumroad.payout.countries]"
+payout = "Daily to quarterly, your choice [F:gumroad.payout.schedule]"
+connect.api = "REST API (know-how)"
+connect.auth = "OAuth access token (know-how)"
+connect.approval = "not read"
+connect.automates = ["read sales, manage licences (know-how)"]
+connect.cannot = ["not confirmed: product creation by API"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Egyptian or Turkish maker selling templates, courses, presets, printables above 15 USD to foreign cards"
+avoid_when = "Items under 5 USD (the 50c bites) or physical goods"
+monthly_cost_usd = 0
+unverified = ["API scope", "review and hold rules"]
+
+[[platform]]
+id = "lemonsqueezy"
+name = "Lemon Squeezy (closing)"
+kind = "hosted_builder"
+pros = ["None for a new store: listed so nobody builds on an old tutorial"]
+cons = [
+  "Stops processing payments on 2027-03-31 [F:lemonsqueezy.closing.date]",
+  "New stores closed since 2026-11-16 [F:lemonsqueezy.signups.closed]",
+  "Renewals must be moved out before that date (know-how)",
+]
+fees = ["lemonsqueezy.international_fee"]
+facts = ["lemonsqueezy.closing.date", "lemonsqueezy.signups.closed"]
+dropshipping.allowed = "no"
+dropshipping.rule = "Closed to new stores [F:lemonsqueezy.signups.closed]."
+dropshipping.facts = ["lemonsqueezy.signups.closed"]
+seller_access.EG = "no, sign-ups closed [F:lemonsqueezy.signups.closed]"
+seller_access.TR = "no [F:lemonsqueezy.signups.closed]"
+seller_access.SA = "no [F:lemonsqueezy.signups.closed]"
+seller_access.AE = "no [F:lemonsqueezy.signups.closed]"
+seller_access.other = "no [F:lemonsqueezy.signups.closed]"
+payout = "Existing stores: export and migrate before 2027-03-31 [F:lemonsqueezy.closing.date]"
+connect.api = "do not integrate"
+connect.auth = "do not integrate"
+connect.approval = "closed"
+connect.automates = []
+connect.cannot = ["anything after 2027-03-31 [F:lemonsqueezy.closing.date]"]
+connect.connector = "none"
+connect.rate_limit = "not relevant"
+best_when = "Never"
+avoid_when = "Always; use Gumroad, or a merchant of record that accepts your country"
+unverified = ["last payout date"]
+
+[[platform]]
+id = "salla"
+name = "Salla"
+kind = "hosted_builder"
+pros = [
+  "0% commission on store sales on every plan [F:salla.commission.sales.sa]",
+  "Online payment, COD and dropshipping apps from Plus, 99 SAR a month [F:salla.plus.monthly.sa] [F:salla.dropshipping.policy.sa]",
+  "Local supplier apps: AutoDrop for AliExpress [F:salla.dropshipping.app.autodrop], Masfufat [F:salla.dropshipping.app.masfufat]",
+  "Negotiated couriers: SMSA 25.65 SAR for the first 15 kg [F:smsa.salla.15kg.sa]",
+]
+cons = [
+  "Owner needs an Absher account, a Saudi bank account and a Saudi mobile [F:salla.kyc.saudi-accounts.sa] plus a commercial register or freelance document [F:salla.kyc.documents.sa]",
+  "Withdrawals capped at 5,000 SAR a day [F:salla.payout.daily-cap.sa], paid weekly [F:salla.payout.cycle.sa]: a fast scale starves ad cash",
+  "Free Basic has no online payment, COD or dropshipping apps [F:salla.basic.monthly.sa]; VAT activation and ZATCA link need Pro, 299 SAR [F:salla.pro.monthly.sa]",
+  "Refresh token dies after 1 month [F:salla.api.refresh-token.ttl]: an idle agent loses access",
+]
+fees = ["salla.plus.monthly.sa", "salla.plus.annual.sa", "salla.pro.monthly.sa", "salla.pro.annual.sa", "salla.commission.sales.sa", "salla.payout.withdrawal-fee.sa", "smsa.salla.15kg.sa", "smsa.salla.cod.fee.sa"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "Dropshipping app links are a listed feature from Plus up, not on Basic [F:salla.dropshipping.policy.sa]."
+dropshipping.facts = ["salla.dropshipping.policy.sa", "salla.dropshipping.app.autodrop"]
+seller_access.EG = "no as a non-resident: Absher, Saudi bank and mobile required [F:salla.kyc.saudi-accounts.sa]; realistic only with a Saudi partner or company"
+seller_access.TR = "no as a non-resident [F:salla.kyc.saudi-accounts.sa]"
+seller_access.SA = "yes with commercial register or freelance document [F:salla.kyc.documents.sa]"
+seller_access.AE = "no as a non-resident [F:salla.kyc.saudi-accounts.sa]"
+seller_access.other = "same Saudi documents for everyone [F:salla.kyc.saudi-accounts.sa]"
+payout = "Weekly to a Saudi bank [F:salla.payout.cycle.sa], 8.05 SAR per withdrawal [F:salla.payout.withdrawal-fee.sa], 5,000 SAR a day cap [F:salla.payout.daily-cap.sa]"
+connect.api = "REST Admin API + webhooks (know-how)"
+connect.auth = "OAuth 2.0 [F:salla.api.auth]; access token 2 weeks [F:salla.api.access-token.ttl], refresh token 1 month [F:salla.api.refresh-token.ttl]; published apps get the token by webhook in Easy Mode [F:salla.api.easy-mode]"
+connect.approval = "app through the partner portal; a private app for your own store needs no store listing (know-how)"
+connect.automates = ["products, orders, status, coupons, customers, webhooks (know-how)"]
+connect.cannot = ["Absher/KYC, payout requests, plan changes (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "Plus 120 requests/min [F:salla.api.rate-limit.plus]"
+best_when = "Saudi resident or partner selling in Arabic with mada, Tabby/Tamara and COD (know-how)"
+avoid_when = "No Saudi identity in the team, or daily ad spend above what the 5,000 SAR cap returns"
+unverified = ["card and mada rates inside Salla payments", "route for a Saudi company owned by a foreigner"]
+
+[[platform]]
+id = "zid"
+name = "Zid"
+kind = "hosted_builder"
+pros = [
+  "Payout three times a week [F:zid.payout.cycle.sa], faster than Salla",
+  "Terms price transfers outside Saudi Arabia, 50 SAR each [F:zid.payout.transfer-fee.abroad.sa]",
+  "A freelance document is enough, no commercial register [F:zid.freelance.certificate.sa]",
+  "Manager token lasts a year [F:zid.api.token.ttl]: easiest Gulf API to keep alive",
+]
+cons = [
+  "Zid Pay terms in Kuwait ban dropshipping [F:zid.pay.dropshipping.kw]",
+  "Paid plans 99 and 299 SAR a month [F:zid.rise.monthly.sa] [F:zid.growth.monthly.sa] plus gateway fee up to 3.3% + 1 SAR [F:zid.pay.fee.growth.high.sa]",
+  "COD adds 10 SAR per order with selected couriers [F:zid.cod.fee.sa]",
+]
+fees = ["zid.starter.monthly.sa", "zid.rise.monthly.sa", "zid.growth.monthly.sa", "zid.pay.fee.growth.low.sa", "zid.pay.fee.growth.mid.sa", "zid.pay.fee.growth.high.sa", "zid.payout.transfer-fee.domestic.sa", "zid.payout.transfer-fee.abroad.sa", "zid.shipping.fast.sa", "zid.cod.fee.sa"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Banned under Zid Pay Kuwait [F:zid.pay.dropshipping.kw]. The Saudi Zid Pay list read has no such line (note on the same fact): get it in writing before scaling."
+dropshipping.facts = ["zid.pay.dropshipping.kw"]
+seller_access.EG = "unknown: terms ask for owner ID without naming accepted nationalities [F:zid.kyc.individual.sa]"
+seller_access.TR = "unknown [F:zid.kyc.individual.sa]"
+seller_access.SA = "yes, freelance document or commercial register [F:zid.freelance.certificate.sa] [F:zid.kyc.individual.sa]"
+seller_access.AE = "unknown"
+seller_access.other = "KW has its own Zid Pay terms [F:zid.pay.dropshipping.kw]"
+payout = "3 times a week [F:zid.payout.cycle.sa]; 9 SAR inside SA, 50 SAR abroad [F:zid.payout.transfer-fee.domestic.sa] [F:zid.payout.transfer-fee.abroad.sa]"
+connect.api = "Merchant REST API (know-how)"
+connect.auth = "OAuth 2.0 [F:zid.api.auth]; manager token 1 year [F:zid.api.token.ttl]"
+connect.approval = "partner account for the app (know-how)"
+connect.automates = ["products, orders, status, webhooks (know-how)"]
+connect.cannot = ["KYC and payout settings (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Saudi freelancer who needs fast cash turns, or a team that wants the long-lived token"
+avoid_when = "Drop-shipped catalogue sold in Kuwait through Zid Pay"
+unverified = ["accepted nationalities", "Saudi stance on dropshipping", "API limits"]
+
+[[platform]]
+id = "easyorders"
+name = "EasyOrders"
+kind = "cod_platform"
+pros = [
+  "4 cents per order, no monthly fee [F:easyorders.regular.per-order.eg]: cheapest start read for a COD store in Egypt",
+  "Pay in local currency without an international card [F:easyorders.billing.local-currency.eg]",
+  "API key as bearer token, no app review [F:easyorders.api.auth]",
+  "15+ gateways including Paymob, Kashier, Stripe, Moyasar [F:easyorders.gateways.count.eg]",
+]
+cons = [
+  "Pro at 100 USD pays off only above 2,500 orders a month [F:easyorders.pro.monthly.eg] [F:easyorders.breakeven.orders.eg]",
+  "Landing-page COD tool: weak for SEO, brand catalogue, repeat purchase (know-how)",
+  "One regional vendor: keep product, customer and pixel data exported (know-how)",
+]
+fees = ["easyorders.regular.per-order.eg", "easyorders.pro.monthly.eg", "easyorders.breakeven.orders.eg"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read; widely used with local COD suppliers (know-how)."
+dropshipping.facts = []
+seller_access.EG = "yes, local-currency billing [F:easyorders.billing.local-currency.eg]"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown; Moyasar gateway listed [F:easyorders.gateways.count.eg]"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "COD cash comes from your courier, cards from your gateway; the platform holds nothing (know-how)"
+connect.api = "products, orders, webhooks [F:easyorders.api.auth]"
+connect.auth = "bearer API key [F:easyorders.api.auth]"
+connect.approval = "none [F:easyorders.api.auth]"
+connect.automates = ["create products, read orders by webhook, push status, feed a confirmation bot (know-how)"]
+connect.cannot = ["page design by API: not confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Egypt, COD, 0 to 2,500 orders a month, first test under 200 USD (know-how)"
+avoid_when = "Card-first foreign customers or a content/SEO brand"
+monthly_cost_usd = 0
+unverified = ["countries outside Egypt", "API limits", "dropshipping terms"]
+
+[[platform]]
+id = "youcan"
+name = "YouCan"
+kind = "cod_platform"
+pros = [
+  "Pay-as-you-go: 0.5% on COD, 1% on online payments, half that above 5,000 USD monthly sales [F:youcan.payg.cod] [F:youcan.payg.online]",
+  "Subscription from 29 USD a month with no sales or COD fee [F:youcan.solopreneur.monthly] [F:youcan.subscription.fees]",
+  "Built around Maghreb COD funnels (know-how)",
+]
+cons = [
+  "Fee pages disagree: the pricing page says no fixed fees [F:youcan.fixed-fees.ma], the newer help page lists plans up to 229 USD (note on [F:youcan.solopreneur.monthly])",
+  "Fee is taken on revenue, so refused COD parcels can still be charged: confirm (know-how)",
+  "Smaller app market than Shopify (know-how)",
+]
+fees = ["youcan.solopreneur.monthly", "youcan.subscription.fees", "youcan.payg.cod", "youcan.payg.online"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "Morocco is the home market [F:youcan.commission.ma]"
+payout = "COD from courier; YouCan Pay terms not read"
+connect.api = "REST API with apps (know-how)"
+connect.auth = "OAuth (know-how)"
+connect.approval = "not read"
+connect.automates = ["products, orders (know-how)"]
+connect.cannot = ["not confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Morocco COD on pay-as-you-go up to about 6,600 USD monthly sales (25 USD on the first 5,000, then 0.25%, reaches the 29 USD plan there); subscription above it"
+avoid_when = "Egypt: EasyOrders costs 4 cents an order [F:easyorders.regular.per-order.eg]"
+monthly_cost_usd = 0
+unverified = ["YouCan Pay fees and countries", "whether the pay-as-you-go fee starts at the first sale or after 5,000 USD", "API access rules"]
+
+[[platform]]
+id = "expandcart"
+name = "ExpandCart"
+kind = "hosted_builder"
+pros = [
+  "Arabic-first builder from Egypt (know-how)",
+  "AliExpress dropshipping link listed on the pricing page [F:expandcart.dropshipping.apps]",
+  "Local couriers and gateways integrated (know-how)",
+]
+cons = [
+  "Only price page found dates from December 2023: 19 and 39 USD a month [F:expandcart.standard.monthly] [F:expandcart.professional.monthly]",
+  "No current public data on limits, API or uptime found",
+  "EasyOrders is cheaper to start [F:easyorders.regular.per-order.eg]",
+]
+fees = ["expandcart.standard.monthly", "expandcart.professional.monthly"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "AliExpress import app named as a plan feature, old page [F:expandcart.dropshipping.apps]."
+dropshipping.facts = ["expandcart.dropshipping.apps"]
+seller_access.EG = "unknown: home market (know-how), current terms not read"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "By gateway or courier"
+connect.api = "not read"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["plan no automation before the API is confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Merchant already on it"
+avoid_when = "New project: EasyOrders for COD tests, Shopify or WooCommerce for a brand"
+monthly_cost_usd = 19
+unverified = ["current prices in EGP", "API", "whether the product is still developed"]
+
+[[platform]]
+id = "wuilt"
+name = "Wuilt"
+kind = "hosted_builder"
+pros = [
+  "Store advertised free forever [F:wuilt.stores.free.eg]",
+  "Arabic interface and local support (know-how)",
+  "Website plan priced in EGP, 1,250 a year [F:wuilt.personal.annual.eg]",
+]
+cons = [
+  "Order and payment fees are not stated next to the free claim [F:wuilt.stores.free.eg]",
+  "No API or connector found",
+  "Two price tables on one page disagree (note on [F:wuilt.personal.annual.eg])",
+]
+fees = ["wuilt.stores.free.eg", "wuilt.personal.annual.eg"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown: priced in EGP [F:wuilt.personal.annual.eg], terms not read"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "By gateway or courier; not read"
+connect.api = "none found"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["treat as manual"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Egyptian shop wants a free catalogue page and takes orders by hand"
+avoid_when = "Automation or paid traffic at scale"
+monthly_cost_usd = 0
+unverified = ["fees per order", "API", "gateways"]
+notes = "monthly_cost_usd 0 is the vendor's free-store claim, not a tested bill."
+
+[[platform]]
+id = "ikas"
+name = "ikas"
+kind = "hosted_builder"
+pros = [
+  "Own payment system: 0% card rate for single payments up to 75,000 TRY [F:ikas.pos.zero-cap.tr] or 7-day payout from 3.19% [F:ikas.pos.fast-payout.tr]",
+  "Cargo contracts from 86.90 TRY an order [F:ikas.contract.start.tr]",
+  "Clean GraphQL API with client credentials [F:ikas.api.auth]",
+]
+cons = [
+  "Whole year in advance: 55,927 TRY (Lift) or 83,983 TRY (Scale) [F:ikas.lift.annual.tr] [F:ikas.scale.annual.tr]: kills small tests",
+  "Fast payout costs the 3.19%; the 0% rate means waiting longer (inferred from [F:ikas.pos.fast-payout.tr])",
+  "Token lives 4 hours [F:ikas.api.token.ttl]",
+]
+fees = ["ikas.lift.annual.tr", "ikas.scale.monthly.tr", "ikas.scale.annual.tr", "ikas.scale-plus.annual.tr", "ikas.pos.fast-payout.tr", "ikas.pos.zero-cap.tr", "ikas.contract.start.tr"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown document list; Turkish prices and payment system [F:ikas.scale.annual.tr], Turkish company expected (know-how)"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "7 days at 3.19%+ [F:ikas.pos.fast-payout.tr]; slower on the 0% option"
+connect.api = "GraphQL [F:ikas.api.auth]"
+connect.auth = "client_credentials for a private app [F:ikas.api.auth], token 14,400 s [F:ikas.api.token.ttl]"
+connect.approval = "none for a private app [F:ikas.api.auth]"
+connect.automates = ["products, stock, prices, orders (know-how)", "marketplace sync with Trendyol, Hepsiburada, n11 (know-how)"]
+connect.cannot = ["payment onboarding (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Turkish company with a proven product that sells on Trendyol and wants its own store at 0% card cost"
+avoid_when = "First test in Turkey: start on a marketplace or Shopify monthly at 27 USD [F:shopify.basic.monthly.tr]"
+unverified = ["days to payout on the 0% rate", "documents", "API limits"]
+
+[[platform]]
+id = "ticimax"
+name = "Ticimax"
+kind = "hosted_builder"
+pros = [
+  "Marketplace integrations and cargo in one Turkish panel (know-how)",
+  "Local support and e-invoice links (know-how)",
+  "Advertised discount up to 60% at purchase (note on [F:ticimax.advantage.annual.tr])",
+]
+cons = [
+  "46,000 TRY a year in advance after discount [F:ticimax.advantage.annual.tr]: renewal can be far higher",
+  "Premier 78,900 TRY [F:ticimax.premier.annual.tr]",
+  "Setup sold by sales team; slower to launch than ikas or Shopify (know-how)",
+]
+fees = ["ticimax.advantage.annual.tr", "ticimax.premier.annual.tr"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read; XML supplier feeds are a common feature in Turkey (know-how)."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown document list; TRY pricing [F:ticimax.advantage.annual.tr]"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "By your virtual POS provider, e.g. iyzico about 21 days [F:iyzico.payout.tr]"
+connect.api = "SOAP/REST web services (know-how)"
+connect.auth = "service key from support (know-how)"
+connect.approval = "not read"
+connect.automates = ["products, stock, orders (know-how)"]
+connect.cannot = ["not confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Turkish wholesaler with XML feeds and several marketplaces"
+avoid_when = "Small or uncertain test"
+unverified = ["renewal price", "API terms", "documents"]
+
+[[platform]]
+id = "ideasoft"
+name = "IdeaSoft"
+kind = "hosted_builder"
+pros = [
+  "0% commission on sales [F:ideasoft.commission.sales.tr]",
+  "Marketplace apps for Trendyol, n11, Hepsiburada (know-how)",
+  "XML supplier import, the usual Turkish dropship route (know-how)",
+]
+cons = [
+  "49,900 TRY for year one, list price 71,286 TRY [F:ideasoft.starter.annual.tr] [F:ideasoft.starter.list-price.tr]: budget renewal on the list price",
+  "Booster 79,000 TRY a year [F:ideasoft.booster.annual.tr]",
+  "Yearly prepayment, old theme system (know-how)",
+]
+fees = ["ideasoft.starter.annual.tr", "ideasoft.starter.list-price.tr", "ideasoft.booster.annual.tr", "ideasoft.commission.sales.tr"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown document list; TRY pricing [F:ideasoft.starter.annual.tr]"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "By your virtual POS provider, e.g. iyzico about 21 days [F:iyzico.payout.tr]"
+connect.api = "REST API (know-how)"
+connect.auth = "OAuth (know-how)"
+connect.approval = "not read"
+connect.automates = ["products, orders, stock (know-how)"]
+connect.cannot = ["not confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Turkish XML-supplier store with an operator who knows the panel"
+avoid_when = "No Turkish entity, or a test under 2,000 USD (know-how)"
+unverified = ["API terms", "documents", "payment rates"]
+
+[[platform]]
+id = "etsy"
+name = "Etsy"
+kind = "global_marketplace"
+pros = [
+  "Egypt and UAE sellers are accepted with Payoneer payout [F:etsy.payments.country.eg] [F:etsy.payments.country.ae]: the clearest foreign-currency door for an Egyptian without a company",
+  "Entry cost 0.20 USD per listing [F:etsy.listing.fee] plus a one-time set-up fee [F:etsy.setup.fee]",
+  "Own-shop API app approved within minutes [F:etsy.api.seller-app.approval]",
+  "Print on demand works with your own design and a disclosed production partner [F:etsy.policy.production-partner]",
+]
+cons = [
+  "Reselling and dropshipping are banned [F:etsy.policy.dropship]",
+  "Egyptian shop pays 6.5% + 6.5% + 0.30 + 0.20 USD per sale [F:etsy.transaction.fee] [F:etsy.processing.eg] [F:etsy.listing.fee], and 15% more on sales from Offsite Ads [F:etsy.offsite-ads.fee.standard]",
+  "First sale can trigger a reserve [F:etsy.reserve.first-sale-trigger] for up to 90 days [F:etsy.reserve.max-duration]",
+  "Listing in another currency than the payout account costs 2.5% [F:etsy.currency-conversion.fee]",
+]
+fees = ["etsy.listing.fee", "etsy.transaction.fee", "etsy.processing.eg", "etsy.processing.ae", "etsy.processing.tr", "etsy.processing.us", "etsy.processing.uk", "etsy.offsite-ads.fee.standard", "etsy.offsite-ads.fee.reduced", "etsy.currency-conversion.fee", "etsy.regulatory-fee.tr", "etsy.setup.fee", "etsy.plus.monthly"]
+policy_facts = ["etsy.policy.dropship", "etsy.policy.creativity", "etsy.policy.production-partner", "etsy.policy.photos"]
+dropshipping.allowed = "no"
+dropshipping.rule = "Not allowed [F:etsy.policy.dropship]. Items must be made, designed, handpicked or sourced by you [F:etsy.policy.creativity]; own photos only [F:etsy.policy.photos]. Legal shape: your design + declared production partner [F:etsy.policy.production-partner]."
+dropshipping.facts = ["etsy.policy.dropship", "etsy.policy.creativity", "etsy.policy.production-partner"]
+seller_access.EG = "yes, via Payoneer [F:etsy.payments.country.eg]"
+seller_access.TR = "yes [F:etsy.payments.country.tr]"
+seller_access.SA = "unknown: not named in the country list read (note on [F:etsy.payments.country.payoneer_list]); an Etsy Payments country is required [F:etsy.country.requirement]"
+seller_access.AE = "yes, via Payoneer [F:etsy.payments.country.ae]"
+seller_access.other = "Argentina, Brazil, Chile, China and others through Payoneer [F:etsy.payments.country.payoneer_list]"
+payout = "New sellers weekly on Monday [F:etsy.payout.new-seller.schedule]; bank change freezes funds 5 days [F:etsy.payout.bank-change.hold]; tracking frees reserves sooner [F:etsy.reserve.tracking]"
+connect.api = "Open API v3: listings, inventory, orders [F:etsy.api.capability]"
+connect.auth = "OAuth 2.0 [F:etsy.api.auth]; refresh token 90 days [F:etsy.api.refresh-token.days]"
+connect.approval = "own shop: minutes, no manual review [F:etsy.api.seller-app.approval]; other people's shops: manual review [F:etsy.api.commercial-access]; new personal apps closed [F:etsy.api.personal-app]"
+connect.automates = ["create and edit listings [F:etsy.api.scope.listings-write]", "stock, order read, tracking upload [F:etsy.api.capability]"]
+connect.cannot = ["ID and selfie check before opening [F:etsy.identity]", "a second shop with the same app: scope is one shop [F:etsy.api.seller-app.scope]", "buyer messages (know-how)"]
+connect.connector = "official MCP serves docs only [F:etsy.mcp.docs_only]"
+connect.rate_limit = "per API key [F:etsy.api.rate_limit_scope]; number not read"
+best_when = "Original designs, personalised goods, Egyptian handmade, POD with real artwork, price above 25 USD (know-how)"
+avoid_when = "Any AliExpress or generic catalogue: loss of shop and held funds"
+monthly_cost_usd = 0
+unverified = ["set-up fee amount", "reserve percent", "Saudi eligibility", "API request numbers"]
+
+[[platform]]
+id = "ebay"
+name = "eBay"
+kind = "global_marketplace"
+pros = [
+  "Dropshipping from a wholesale supplier is allowed in plain words [F:ebay.policy.dropship.allowed]",
+  "Funds available about 2 business days after payment when no hold applies [F:ebay.payout.availability]",
+  "2 million Inventory API calls a day [F:ebay.api.inventory_limit]",
+]
+cons = [
+  "Buying from Amazon, AliExpress or any retailer after the sale is banned [F:ebay.policy.dropship.banned]",
+  "12.7% to 13.6% final value fee [F:ebay.fvf.us.basic-store] [F:ebay.fvf.us.starter-store] + 0.40 USD an order [F:ebay.order.fee.us] + 1.65% on international sales [F:ebay.international.fee.us]",
+  "Below-standard sellers pay 6% more [F:ebay.below-standard.fee]: late suppliers raise your fee",
+  "Registration country cannot be changed later [F:ebay.registration_country.locked]",
+]
+fees = ["ebay.fvf.us.starter-store", "ebay.fvf.us.basic-store", "ebay.order.fee.us", "ebay.international.fee.us", "ebay.below-standard.fee", "ebay.store.starter.monthly", "ebay.store.basic.monthly"]
+policy_facts = ["ebay.policy.dropship.allowed", "ebay.policy.dropship.banned", "ebay.policy.dropship.responsibility"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Yes from a wholesale supplier [F:ebay.policy.dropship.allowed]; no from another retailer or marketplace [F:ebay.policy.dropship.banned]. You answer for delivery inside the stated time [F:ebay.policy.dropship.responsibility]."
+dropshipping.facts = ["ebay.policy.dropship.allowed", "ebay.policy.dropship.banned", "ebay.policy.dropship.responsibility"]
+seller_access.EG = "unknown: Payoneer payout exists [F:ebay.payout.payoneer] but no page names Egypt; test in the sign-up form before planning"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "country is fixed at registration [F:ebay.registration_country.locked]: open with the right entity first"
+payout = "Daily to monthly [F:ebay.payout.schedule] to bank through Payoneer [F:ebay.payout.payoneer]; new sellers can be held up to 21 days [F:ebay.hold.new-seller.max]"
+connect.api = "Sell APIs: Inventory, Fulfillment, Account, Marketing (know-how)"
+connect.auth = "OAuth application and user tokens [F:ebay.mcp.tokens]"
+connect.approval = "developer account; production keys after the account-deletion notice endpoint is set (know-how)"
+connect.automates = ["listings, price, stock, orders, tracking through Sell APIs (know-how)"]
+connect.cannot = ["writes through the official MCP: GET only [F:ebay.mcp.official]", "seller limits increase, KYC (know-how)"]
+connect.connector = "official MCP, read-only [F:ebay.mcp.official]"
+connect.rate_limit = "2,000,000 calls/day Inventory [F:ebay.api.inventory_limit]"
+best_when = "Parts, collectibles, refurbished, long-tail goods from a wholesaler with stock in the buyer's country"
+avoid_when = "China-direct 15-day delivery or retail arbitrage"
+monthly_cost_usd = 7.95
+unverified = ["seller countries EG, SA, AE, TR", "fees without a store", "UK and EU fees", "monthly selling limits for new accounts"]
+
+[[platform]]
+id = "amazon_us"
+name = "Amazon US (and EU/UK stores)"
+kind = "global_marketplace"
+pros = [
+  "Ad traffic converts far better than a store: 10.52% median [F:amazon.ads.cvr.global.2026] against 1.5% for Shopify stores [F:store.cvr.shopify.median.2026]",
+  "188 accepted seller countries reported [F:amazon.seller.countries.count], UAE and Saudi Arabia named [F:amazon.seller.countries.sa_ae]",
+  "API for your own business has no extra fee [F:amazon.api.own-business.fee]",
+  "Individual plan starts without a subscription, 0.99 USD per item [F:amazon.plan.individual.us]",
+]
+cons = [
+  "Referral 15% on home, 17% on clothing above 20 USD [F:amazon.referral.home.us] [F:amazon.referral.clothing.us], then ads: small sellers run 33% ACoS [F:amazon.ads.acos.smallsellers.2026], 38% under 50 reviews [F:amazon.ads.acos.under50reviews.2026]",
+  "Dropship needs a supplier agreement naming you as seller of record [F:amazon.policy.dropship.supplier_agreement]: AliExpress cannot give it",
+  "Suspension locks stock and balance together (know-how)",
+  "FBA needs cash in stock 60 to 120 days ahead (know-how)",
+]
+fees = ["amazon.plan.professional.us", "amazon.plan.individual.us", "amazon.referral.home.us", "amazon.referral.beauty.us", "amazon.referral.clothing.us", "amazon.referral.electronics.us", "amazon.referral.minimum.us", "fba.us.phone-case.under10.2027"]
+policy_facts = ["amazon.policy.dropship.allowed", "amazon.policy.dropship.supplier_agreement", "amazon.policy.dropship", "amazon.policy.packing-slip", "amazon.policy.seller-of-record"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Allowed only under the Drop Shipping Policy [F:amazon.policy.dropship.allowed]: you are seller of record by written agreement [F:amazon.policy.dropship.supplier_agreement], no retailer ships for you [F:amazon.policy.dropship], no third-party name on slip or box [F:amazon.policy.packing-slip]."
+dropshipping.facts = ["amazon.policy.dropship.allowed", "amazon.policy.dropship.supplier_agreement", "amazon.policy.dropship", "amazon.policy.packing-slip"]
+seller_access.EG = "yes, low confidence, agency copy of the list [F:amazon.seller.countries.eg_tr]; confirm in the sign-up country menu"
+seller_access.TR = "yes, low confidence [F:amazon.seller.countries.eg_tr]"
+seller_access.SA = "yes [F:amazon.seller.countries.sa_ae]"
+seller_access.AE = "yes [F:amazon.seller.countries.sa_ae]"
+seller_access.other = "188 countries reported [F:amazon.seller.countries.count]"
+payout = "Every two weeks with a reserve on new accounts (know-how); needs a bank or payment provider account in a supported currency (know-how)"
+connect.api = "Selling Partner API and Amazon Ads API (know-how)"
+connect.auth = "Login with Amazon OAuth refresh token (know-how); private developer app for your own company [F:amazon.api.private-developer]"
+connect.approval = "developer profile review; restricted roles for buyer addresses (know-how)"
+connect.automates = ["listings, price, stock, orders, FBA shipments, reports, ads (know-how)"]
+connect.cannot = ["identity video check, appeals, category approvals (know-how)"]
+connect.connector = "a Selling Partner connector appears in the registry; who can use it was not confirmed"
+connect.rate_limit = "per operation, token bucket (know-how)"
+best_when = "One differentiated product, 5,000 USD+ for stock and ads, landed cost under 30% of price (know-how)"
+avoid_when = "Zero-stock model, budget under 2,000 USD, or a product with no difference from page-one listings (know-how)"
+monthly_cost_usd = 39.99
+unverified = ["official country list for registration", "EU and UK referral fees", "payout reserve length", "connector write access"]
+notes = "EU/UK: same account family, but VAT registration in each stock country is needed (know-how); no EU fee table was read. The planned SP-API usage and annual fees were cancelled [F:amazon.spapi.fees.cancelled]."
+
+[[platform]]
+id = "amazon_eg"
+name = "Amazon.eg"
+kind = "local_marketplace"
+pros = [
+  "Individual can open with a national ID [F:amazon.eg.kyc.company]",
+  "Subscription waived for now [F:amazon.eg.subscription.waiver]",
+  "Low referral: 10% other, 11.5% kitchen, 13% home [F:amazon.eg.referral.other] [F:amazon.eg.referral.kitchen] [F:amazon.eg.referral.home]",
+  "FBA from 15.5 EGP a unit in the headline, 19.5 in the table [F:amazon.eg.fba.start]: use 19.5",
+]
+cons = [
+  "Fees are before VAT [F:amazon.eg.vat-note]",
+  "Payout every two weeks [F:amazon.eg.payout.cycle], slower than noon",
+  "Clothing 12% was a promotion that ended 30 June 2026, may be 15% now (note on [F:amazon.eg.referral.apparel])",
+  "Price war on identical products; no customer data (know-how)",
+]
+fees = ["amazon.eg.subscription.waiver", "amazon.eg.referral.other", "amazon.eg.referral.kitchen", "amazon.eg.referral.home", "amazon.eg.referral.apparel", "amazon.eg.fba.start", "amazon.eg.vat-note"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Global rule read: seller of record, no retailer shipping [F:amazon.policy.seller-of-record] [F:amazon.policy.dropship]. The Egyptian page sits behind login."
+dropshipping.facts = ["amazon.policy.seller-of-record", "amazon.policy.dropship"]
+seller_access.EG = "yes, national ID or commercial register [F:amazon.eg.kyc.company]"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "Every two weeks [F:amazon.eg.payout.cycle]"
+connect.api = "Selling Partner API (know-how)"
+connect.auth = "as amazon_us"
+connect.approval = "own-company private developer [F:amazon.api.private-developer]"
+connect.automates = ["listings, price, stock, orders (know-how)"]
+connect.cannot = ["KYC and appeals (know-how)"]
+connect.connector = "none known for .eg"
+connect.rate_limit = "as amazon_us"
+best_when = "Egyptian with 50+ units in hand and no company yet: first legal marketplace to open"
+avoid_when = "No stock, or margin under 35% before fees (know-how)"
+monthly_cost_usd = 0
+unverified = ["end date of the subscription waiver", "current clothing rate", "tax card requirement"]
+
+[[platform]]
+id = "amazon_sa"
+name = "Amazon.sa"
+kind = "local_marketplace"
+pros = [
+  "Subscription waived for now [F:amazon.sa.subscription.waiver]",
+  "Home 14%, clothing 15% [F:amazon.sa.referral.home] [F:amazon.sa.referral.apparel]",
+  "FBA from 5.5 SAR a unit [F:amazon.sa.fba.start]: fulfilment without a Saudi office (know-how)",
+]
+cons = [
+  "Fees before VAT (note on [F:amazon.sa.fba.start])",
+  "Import, SASO/SABER and VAT are on you as importer (know-how)",
+  "Shared catalogue: hijackers and price matching (know-how)",
+]
+fees = ["amazon.sa.subscription.waiver", "amazon.sa.referral.home", "amazon.sa.referral.apparel", "amazon.sa.fba.start"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Global rule read [F:amazon.policy.seller-of-record] [F:amazon.policy.dropship]; local text not read."
+dropshipping.facts = ["amazon.policy.seller-of-record", "amazon.policy.dropship"]
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown document list; local store with Saudi fees [F:amazon.sa.referral.home]"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "not read for SA"
+connect.api = "Selling Partner API (know-how)"
+connect.auth = "as amazon_us"
+connect.approval = "own-company private developer [F:amazon.api.private-developer]"
+connect.automates = ["listings, price, stock, orders (know-how)"]
+connect.cannot = ["KYC and appeals (know-how)"]
+connect.connector = "none known for .sa"
+connect.rate_limit = "as amazon_us"
+best_when = "Stock can enter Saudi Arabia legally and the item weighs under 1 kg (know-how)"
+avoid_when = "No importer of record"
+monthly_cost_usd = 0
+unverified = ["documents", "payout cycle", "local dropshipping text", "non-resident access"]
+
+[[platform]]
+id = "amazon_ae"
+name = "Amazon.ae"
+kind = "local_marketplace"
+pros = [
+  "Subscription waived for now [F:amazon.ae.subscription.waiver]",
+  "Clothing 15% [F:amazon.ae.referral.apparel] against 27% on noon UAE [F:noon.commission.apparel.ae]",
+  "Beauty up to 50 AED pays 8% [F:amazon.ae.referral.beauty.under50]",
+  "FBA from 7.5 AED [F:amazon.ae.fba.start]",
+]
+cons = [
+  "Beauty above 50 AED jumps to 15% [F:amazon.ae.referral.beauty.over50]; jewellery 16% [F:amazon.ae.referral.jewelry]",
+  "Fees before VAT (note on [F:amazon.ae.fba.start])",
+  "Small population: winners cap early (know-how)",
+]
+fees = ["amazon.ae.subscription.waiver", "amazon.ae.referral.apparel", "amazon.ae.referral.beauty.over50", "amazon.ae.referral.beauty.under50", "amazon.ae.referral.jewelry", "amazon.ae.fba.start"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Global rule read [F:amazon.policy.seller-of-record] [F:amazon.policy.dropship]; local text not read."
+dropshipping.facts = ["amazon.policy.seller-of-record", "amazon.policy.dropship"]
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown document list; local fee table [F:amazon.ae.referral.apparel]"
+seller_access.other = "unknown"
+payout = "not read for AE"
+connect.api = "Selling Partner API (know-how)"
+connect.auth = "as amazon_us"
+connect.approval = "own-company private developer [F:amazon.api.private-developer]"
+connect.automates = ["listings, price, stock, orders (know-how)"]
+connect.cannot = ["KYC and appeals (know-how)"]
+connect.connector = "none known for .ae"
+connect.rate_limit = "as amazon_us"
+best_when = "Clothing or beauty under 50 AED with UAE stock"
+avoid_when = "Order-by-order shipping from China"
+monthly_cost_usd = 0
+unverified = ["documents", "payout cycle", "waiver end", "local dropshipping text"]
+
+[[platform]]
+id = "amazon_tr"
+name = "Amazon.com.tr"
+kind = "local_marketplace"
+pros = [
+  "Individual plan without a company, under 40 items a month [F:amazon.tr.individual.no-company]",
+  "Professional 99 TRY a month in a 2023 article [F:amazon.tr.subscription]",
+  "14-day payout [F:amazon.tr.payout.cycle], against 28 to 45 days on Hepsiburada [F:hepsiburada.payout.range.tr]",
+]
+cons = [
+  "Professional plan needs a Turkish business [F:amazon.tr.professional.entity]",
+  "Lower traffic than Trendyol (know-how)",
+  "Commission table not read: price nothing until it is (see unverified)",
+]
+fees = ["amazon.tr.subscription"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Global rule read [F:amazon.policy.seller-of-record] [F:amazon.policy.dropship]; Turkish text not read."
+dropshipping.facts = ["amazon.policy.seller-of-record", "amazon.policy.dropship"]
+seller_access.EG = "unknown for the individual plan; Professional via a Turkish company [F:amazon.tr.professional.entity]"
+seller_access.TR = "yes; individual without a company [F:amazon.tr.individual.no-company]"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "14 days [F:amazon.tr.payout.cycle]"
+connect.api = "Selling Partner API (know-how)"
+connect.auth = "as amazon_us"
+connect.approval = "own-company private developer [F:amazon.api.private-developer]; Professional plan needed for API (know-how)"
+connect.automates = ["listings, price, stock, orders (know-how)"]
+connect.cannot = ["KYC and appeals (know-how)"]
+connect.connector = "none known for .com.tr"
+connect.rate_limit = "as amazon_us"
+best_when = "First Turkish test without a company, under 40 units a month"
+avoid_when = "Volume play: Trendyol first"
+unverified = ["current subscription and commission table", "foreign individual access"]
+
+[[platform]]
+id = "walmart"
+name = "Walmart Marketplace US"
+kind = "global_marketplace"
+pros = [
+  "No set-up or monthly fee [F:walmart.fee.monthly]",
+  "Referral 15% home, 8% electronics [F:walmart.referral.home] [F:walmart.referral.electronics]",
+  "Fewer sellers per listing than Amazon (know-how)",
+]
+cons = [
+  "Ship within one operational day [F:walmart.sla.shipping], 90% on time [F:walmart.sla.on-time-delivery], 99% valid tracking [F:walmart.sla.valid-tracking]",
+  "Needs marketplace history [F:walmart.requirement.history] and a business tax ID, SSN refused [F:walmart.requirement.tax-id]",
+  "Cash returns about 28 days after shipping [F:walmart.payout.typical-lag], plus a new-seller hold [F:walmart.payout.new-seller-hold]",
+]
+fees = ["walmart.fee.monthly", "walmart.referral.home", "walmart.referral.apparel", "walmart.referral.electronics"]
+policy_facts = ["walmart.policy.dropship", "walmart.policy.packaging", "walmart.sla.shipping"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "No retailer may ship for you [F:walmart.policy.dropship], no competitor boxes [F:walmart.policy.packaging]. A US wholesaler or 3PL that ships in one day fits the rule (inferred)."
+dropshipping.facts = ["walmart.policy.dropship", "walmart.policy.packaging", "walmart.sla.shipping"]
+seller_access.EG = "unknown"
+seller_access.TR = "unknown for registration; Turkey is named for Payoneer payout [F:walmart.payout.payoneer.tr]"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "US business tax ID or licence asked [F:walmart.requirement.tax-id]"
+payout = "Every 14 days [F:walmart.payout.cycle], real lag about 28 days [F:walmart.payout.typical-lag]"
+connect.api = "Marketplace API (know-how)"
+connect.auth = "client ID and secret, OAuth client credentials (know-how)"
+connect.approval = "seller account approval first [F:walmart.requirement.history]"
+connect.automates = ["items, price, stock, orders, tracking (know-how)"]
+connect.cannot = ["account approval, performance appeals (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Second channel for a proven Amazon product with US stock"
+avoid_when = "First channel, or stock outside the US"
+monthly_cost_usd = 0
+unverified = ["accepted seller countries", "hold length", "API limits"]
+
+[[platform]]
+id = "tiktok_shop"
+name = "TikTok Shop"
+kind = "social_commerce"
+pros = [
+  "US referral fee 6% [F:tiktokshop.us.referral.fee], against 15% on Amazon home goods [F:amazon.referral.home.us]",
+  "10 European markets from June 2026 [F:tiktokshop.eu.countries.new] [F:tiktokshop.eu.countries.existing]; one EU seller can ship to other EU markets [F:tiktokshop.eu.cross_border]",
+  "Creators sell on commission, usual open rate 10 to 15% [F:tiktokshop.affiliate.commission.range]: ads cost follows sales",
+]
+cons = [
+  "You must live in the shop's country [F:tiktokshop.seller.residency]: closed to a seller resident in Egypt",
+  "New UK sellers wait 31 days after delivery for cash [F:tiktokshop.uk.settlement.new.days]; normal is 8 [F:tiktokshop.uk.settlement.standard.days]",
+  "Buying from another shop after the sale is listed as fraud [F:tiktokshop.us.policy.retail_arbitrage]; Thailand bans dropshipping outright [F:tiktokshop.th.policy.dropship]",
+  "Seller shipping in the US is only paused from removal [F:tiktokshop.us.seller_shipping.status]",
+]
+fees = ["tiktokshop.us.referral.fee", "tiktokshop.affiliate.commission.range"]
+policy_facts = ["tiktokshop.us.policy.retail_arbitrage", "tiktokshop.us.policy.no_marketplace_source", "tiktokshop.us.tracking.sla", "tiktokshop.th.policy.dropship"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "US: no goods bought or shipped from another retailer or marketplace [F:tiktokshop.us.policy.retail_arbitrage] [F:tiktokshop.us.policy.no_marketplace_source]; valid tracking inside the dispatch deadline [F:tiktokshop.us.tracking.sla]. Thailand: no [F:tiktokshop.th.policy.dropship]. Use own stock at a local 3PL."
+dropshipping.facts = ["tiktokshop.us.policy.retail_arbitrage", "tiktokshop.us.policy.no_marketplace_source", "tiktokshop.th.policy.dropship"]
+seller_access.EG = "via company abroad with a representative living there [F:tiktokshop.seller.residency]"
+seller_access.TR = "unknown whether the market is open; residency rule applies [F:tiktokshop.seller.residency]"
+seller_access.SA = "no today; launch reported for early 2027, unconfirmed [F:tiktokshop.sa.launch]"
+seller_access.AE = "unknown whether the market is open; residency rule applies [F:tiktokshop.seller.residency]"
+seller_access.other = "FR, DE, IE, IT, ES, GB, AT, BE, NL, PL residents or companies [F:tiktokshop.eu.countries.existing] [F:tiktokshop.eu.countries.new]"
+payout = "UK: 31 days after delivery on probation, 8 after [F:tiktokshop.uk.settlement.new.days] [F:tiktokshop.uk.settlement.standard.days]; US has an introductory period [F:tiktokshop.us.new-seller.settlement]"
+connect.api = "TikTok Shop Partner API (know-how)"
+connect.auth = "app key + signed requests + OAuth token (know-how)"
+connect.approval = "partner app review (know-how)"
+connect.automates = ["products, stock, orders, tracking, affiliate plans (know-how)"]
+connect.cannot = ["residency and ID check, live streaming, creator relationships at quality (know-how)"]
+connect.connector = "none known for Shop; the TikTok Ads MCP covers ads only [F:tiktok.mcp.capability]"
+connect.rate_limit = "not read"
+best_when = "Company and stock in GB, EU or US, product that shows its effect in 5 seconds, 25%+ left for creators (know-how)"
+avoid_when = "Operator in MENA without a real resident partner: borrowed accounts get closed with the balance inside (know-how)"
+monthly_cost_usd = 0
+unverified = ["US settlement days", "EU and UK commission", "status in TR, AE, EG", "API approval time"]
+
+[[platform]]
+id = "temu"
+name = "Temu Local Seller"
+kind = "global_marketplace"
+pros = [
+  "Large cross-border audience: 24% of surveyed cross-border buyers in 2025 [F:global.crossborder.temu_penetration.2025]",
+  "Local-seller markets include US, MX, GB, DE, FR [F:temu.local.countries]",
+  "Brings its own traffic: no ad account needed to get first orders (know-how)",
+]
+cons = [
+  "Everything known here comes from a sponsored article [F:temu.local.countries]; no commission or payout figure found",
+  "Temu pushes prices down and controls the offer (know-how)",
+  "Needs stock in the buyer's market [F:temu.local.fulfilment]",
+]
+fees = []
+facts = ["temu.local.countries", "temu.local.fulfilment"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "The programme is built on local warehousing [F:temu.local.fulfilment]; no dropshipping text read."
+dropshipping.facts = ["temu.local.fulfilment"]
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "local businesses in US, MX, GB, DE, FR and more [F:temu.local.countries]"
+payout = "not read"
+connect.api = "partner API exists (know-how)"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["plan nothing before the seller terms are read"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Clearing surplus stock already in a listed country"
+avoid_when = "Building a brand or defending a price"
+unverified = ["commission", "payout", "official country list", "dropshipping rule", "price-control terms"]
+
+[[platform]]
+id = "mercadolibre"
+name = "Mercado Libre Global Selling"
+kind = "global_marketplace"
+pros = [
+  "Listing is free [F:mercadolibre.listing.fee]",
+  "One account reaches Mexico, Brazil, Chile, Colombia, Argentina (tabs seen on the page of [F:mercadolibre.listing.fee])",
+  "USD payout to bank or Payoneer every two weeks [F:mercadolibre.payout.cycle]",
+]
+cons = [
+  "500 USD minimum transfer [F:mercadolibre.payout.min]: a small test may never pay out",
+  "Mexico: 20 MXN extra per unit priced up to 599 MXN [F:mercadolibre.per_unit.mx], nothing under 15 USD can be listed [F:mercadolibre.min_price.mx]",
+  "Commission percent not public on the pages read",
+]
+fees = ["mercadolibre.listing.fee", "mercadolibre.per_unit.mx", "mercadolibre.min_price.mx", "mercadolibre.payout.min"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read; the fee page describes international direct-to-consumer orders from China and the US (help page 17600, not stored as a fact)."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "Every 2 weeks, minimum 500 USD [F:mercadolibre.payout.cycle] [F:mercadolibre.payout.min]"
+connect.api = "REST API (know-how)"
+connect.auth = "OAuth 2.0 (know-how)"
+connect.approval = "not read"
+connect.automates = ["listings, stock, orders, questions (know-how)"]
+connect.cannot = ["account approval (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Seller with proven Amazon sales, price above 30 USD, Mexico first (know-how)"
+avoid_when = "Test budget under 2,000 USD or goods under 15 USD"
+monthly_cost_usd = 0
+unverified = ["commission by category", "accepted seller countries", "dropshipping rule", "delivery deadline"]
+
+[[platform]]
+id = "allegro"
+name = "Allegro (Poland)"
+kind = "local_marketplace"
+pros = [
+  "Non-EEA companies can register; Turkey is a named example (note on [F:allegro.non_eea.open])",
+  "Commission about 2.5 to 17% [F:allegro.commission.min] [F:allegro.commission.max]; fashion 11.5% up to 110 PLN [F:allegro.commission.fashion]",
+  "Dropshipping possible inside the terms, according to a Polish store builder [F:allegro.policy.dropship]",
+]
+cons = [
+  "Company documents must be under 4 months old [F:allegro.non_eea.docs.age]; at most 500 offers at the start (note on [F:allegro.non_eea.open])",
+  "Payout account must accept PLN [F:allegro.payout.currency]",
+  "Commission also hits the delivery charge [F:allegro.commission.max]; 1 PLN per transaction without a plan [F:allegro.transaction_fee]",
+  "Polish-language service and EU VAT are needed (know-how)",
+]
+fees = ["allegro.commission.min", "allegro.commission.max", "allegro.commission.fashion", "allegro.subscription.basic", "allegro.transaction_fee"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Reported as allowed if you keep the terms [F:allegro.policy.dropship]; seller stays liable for shipping, returns, complaints. Allegro's own clause not read."
+dropshipping.facts = ["allegro.policy.dropship"]
+seller_access.EG = "unknown: non-EEA companies accepted [F:allegro.non_eea.open], Egypt neither named nor excluded"
+seller_access.TR = "yes for a company, named as an example [F:allegro.non_eea.open]"
+seller_access.SA = "unknown, same as EG [F:allegro.non_eea.open]"
+seller_access.AE = "unknown, same as EG [F:allegro.non_eea.open]"
+seller_access.other = "China and Hong Kong also named [F:allegro.non_eea.open]"
+payout = "PLN account; Payoneer, WorldFirst, PingPong work (note on [F:allegro.payout.currency])"
+connect.api = "REST API (know-how)"
+connect.auth = "OAuth 2.0 (know-how)"
+connect.approval = "private app active at once; public app reviewed [F:allegro.api.public_app.review] in up to 14 business days [F:allegro.api.public_app.review_days]"
+connect.automates = ["offers, stock, prices, orders, tracking (know-how)"]
+connect.cannot = ["company verification (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "about 200,000 requests a day for a private app (note on [F:allegro.api.public_app.review])"
+best_when = "Turkish or EU company with stock in or near Poland, price-led categories"
+avoid_when = "No EU VAT number or no Polish support"
+unverified = ["Allegro's own fee table and dropshipping clause", "Egypt, SA, AE acceptance", "VAT duties for non-EU stock"]
+
+[[platform]]
+id = "kaufland"
+name = "Kaufland Global Marketplace"
+kind = "global_marketplace"
+pros = [
+  "One registration reaches several EU countries (know-how)",
+  "39.95 EUR a month, commission 7 to 16% by category (note on [F:kaufland.basic.monthly])",
+  "Non-EU sellers are accepted with VAT IDs [F:kaufland.non_eu.vat]",
+]
+cons = [
+  "VAT ID per sales channel before the first sale [F:kaufland.non_eu.vat]",
+  "German packaging registration is mandatory [F:kaufland.de.packaging]",
+  "German-level delivery and returns expected (know-how)",
+]
+fees = ["kaufland.basic.monthly"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No word on dropshipping on the pages read: ask seller support in writing."
+dropshipping.facts = []
+seller_access.EG = "unknown: non-EU sellers accepted with VAT IDs [F:kaufland.non_eu.vat], Egypt not named"
+seller_access.TR = "unknown, same rule [F:kaufland.non_eu.vat]"
+seller_access.SA = "unknown, same rule [F:kaufland.non_eu.vat]"
+seller_access.AE = "unknown, same rule [F:kaufland.non_eu.vat]"
+seller_access.other = "non-EU with a VAT ID per channel [F:kaufland.non_eu.vat]"
+payout = "not read"
+connect.api = "Seller API v2: product data, offers, orders, tickets, returns (note on [F:kaufland.api.access])"
+connect.auth = "client key + HMAC-signed requests [F:kaufland.api.auth]"
+connect.approval = "request in Shop Settings > API [F:kaufland.api.access]"
+connect.automates = ["offers, prices, stock, orders, tickets, returns (note on [F:kaufland.api.access])"]
+connect.cannot = ["VAT and packaging registrations (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "EU company or VAT-registered seller already on Amazon DE"
+avoid_when = "Before VAT and packaging numbers exist"
+unverified = ["dropshipping rule", "payout cycle", "rate limits", "current country list"]
+
+[[platform]]
+id = "bol"
+name = "bol"
+kind = "local_marketplace"
+pros = [
+  "Commission only, no subscription [F:bol.fee.model]",
+  "Dominant general marketplace in NL and BE (know-how)",
+  "Simple own-shop API credentials [F:bol.api.auth]",
+]
+cons = [
+  "Dropshipping is banned [F:bol.policy.dropship], ordering after the sale too [F:bol.policy.no_order_after_sale]",
+  "Registered EU company is required [F:bol.seller.country]",
+  "EU partners outside NL/BE: 500,000 EUR potential in 12 months and Dutch service expected (note on [F:bol.seller.country])",
+]
+fees = ["bol.fee.model"]
+policy_facts = ["bol.policy.dropship", "bol.policy.no_order_after_sale"]
+dropshipping.allowed = "no"
+dropshipping.rule = "Not allowed [F:bol.policy.dropship]; stock you own in the EU, also at a fulfilment centre, is fine (note on the same fact)."
+dropshipping.facts = ["bol.policy.dropship", "bol.policy.no_order_after_sale"]
+seller_access.EG = "via company abroad: registered EU company [F:bol.seller.country]"
+seller_access.TR = "via company abroad: registered EU company [F:bol.seller.country]"
+seller_access.SA = "via company abroad: registered EU company [F:bol.seller.country]"
+seller_access.AE = "via company abroad: registered EU company [F:bol.seller.country]"
+seller_access.other = "EU companies [F:bol.seller.country]"
+payout = "not read"
+connect.api = "Retailer API (know-how)"
+connect.auth = "OAuth client credentials from the seller dashboard [F:bol.api.auth]; token 299 s, cache it [F:bol.api.token.seconds]"
+connect.approval = "no approval step described [F:bol.api.auth]"
+connect.automates = ["offers, stock, orders, shipments, returns (know-how)"]
+connect.cannot = ["partner admission (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Dutch or Belgian company with EU stock"
+avoid_when = "Any dropship model or non-EU owner without an EU entity"
+monthly_cost_usd = 0
+unverified = ["commission rates", "payout cycle"]
+
+[[platform]]
+id = "onbuy"
+name = "OnBuy"
+kind = "local_marketplace"
+pros = [
+  "Predictable 15% on most goods, 7% consumer electronics [F:onbuy.commission.standard]",
+  "Does not sell against its merchants (know-how)",
+  "Third-party fulfilment is foreseen in the terms (note on [F:onbuy.fulfilment.responsibility])",
+]
+cons = [
+  "25 GBP a month [F:onbuy.standard.monthly] for far less traffic than Amazon UK or eBay (know-how)",
+  "Money becomes withdrawable at the latest 7 days after the delivery window ends, and only on request [F:onbuy.payout.request.days]",
+  "Seller country must be on a supported list [F:onbuy.seller.country] that was not found",
+]
+fees = ["onbuy.standard.monthly", "onbuy.commission.standard"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "Terms do not name dropshipping in the part read; you alone answer for fulfilment [F:onbuy.fulfilment.responsibility]."
+dropshipping.facts = ["onbuy.fulfilment.responsibility"]
+seller_access.EG = "unknown [F:onbuy.seller.country]"
+seller_access.TR = "unknown [F:onbuy.seller.country]"
+seller_access.SA = "unknown [F:onbuy.seller.country]"
+seller_access.AE = "unknown [F:onbuy.seller.country]"
+seller_access.other = "supported-list countries only [F:onbuy.seller.country]"
+payout = "On request after the delivery window [F:onbuy.payout.request.days]"
+connect.api = "REST API (know-how)"
+connect.auth = "consumer key and secret exchanged for a token (know-how)"
+connect.approval = "not read"
+connect.automates = ["listings, stock, price, orders (know-how)"]
+connect.cannot = ["account approval (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "UK stock already selling on eBay/Amazon: third channel through a sync tool"
+avoid_when = "First channel"
+unverified = ["supported countries", "dropshipping rule", "API access"]
+
+[[platform]]
+id = "faire"
+name = "Faire (wholesale)"
+kind = "wholesale_marketplace"
+pros = [
+  "Retail buyers order in packs, no ads needed to start (know-how)",
+  "Free Net 30 payout by ACH; next-day costs 3% [F:faire.payout.next_day.fee]",
+  "Reorders pay 15%, not 25% [F:faire.commission.reorder.intl]",
+]
+cons = [
+  "25% on the first order from each new shop [F:faire.commission.first.intl]; other page says 15% + 10 USD [F:faire.commission.marketplace] [F:faire.commission.first-order-fee]: read your own rate card",
+  "USD payout needs a US bank account [F:faire.payout.us_bank]",
+  "Wholesale price is about half of retail (know-how): generic goods leave no margin",
+]
+fees = ["faire.commission.first.intl", "faire.commission.reorder.intl", "faire.commission.marketplace", "faire.commission.first-order-fee", "faire.payout.next_day.fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "Brand terms could not be opened. Faire is for brands, not resellers (know-how)."
+dropshipping.facts = []
+seller_access.EG = "unknown: Egypt is not in the operating regions listed [F:faire.countries]"
+seller_access.TR = "unknown [F:faire.countries]"
+seller_access.SA = "unknown [F:faire.countries]"
+seller_access.AE = "unknown [F:faire.countries]"
+seller_access.other = "US, CA, UK, Europe, AU, NZ [F:faire.countries]"
+payout = "Net 30 free, next day 3% [F:faire.payout.next_day.fee]; US bank for USD [F:faire.payout.us_bank]"
+connect.api = "Brand API (know-how)"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = ["products, stock, orders with Shopify sync (know-how)"]
+connect.cannot = ["brand admission (know-how)"]
+connect.connector = "official Shopify sales channel (know-how)"
+connect.rate_limit = "not read"
+best_when = "Own brand or artisan line with 60%+ gross margin at retail and stock in a listed region (know-how)"
+avoid_when = "Reselling someone else's goods"
+monthly_cost_usd = 0
+unverified = ["eligible brand countries", "dropshipping rule", "API access", "which commission table applies"]
+
+[[platform]]
+id = "noon"
+name = "noon (UAE, KSA, Egypt)"
+kind = "local_marketplace"
+pros = [
+  "Free to register and list [F:noon.signup.fee]",
+  "Weekly payout: Tuesday in Egypt [F:noon.payout.day.eg], Thursday in the Gulf [F:noon.payout.day.gulf]",
+  "Egypt commission is lower: clothing 15%, kitchen 12%, other 10% [F:noon.commission.apparel.eg] [F:noon.commission.kitchen.eg] [F:noon.commission.other.eg]",
+  "Self-service API key [F:noon.api.auth]",
+]
+cons = [
+  "Clothing in the UAE costs 27% [F:noon.commission.apparel.ae]",
+  "Cancelled order costs the full referral fee in Egypt [F:noon.cancellation-fee.eg]: supplier out of stock = fine",
+  "Company bank account only [F:noon.kyc.bank]; UAE needs a trade licence [F:noon.kyc.business.ae]",
+  "Direct-ship parcel in Egypt starts at 45 EGP [F:noon.directship.min.eg]; warehouse stock from 20.5 EGP at 1 kg [F:noon.fbn.outbound.parcel.1kg.eg]; all before VAT",
+]
+fees = ["noon.commission.apparel.eg", "noon.commission.kitchen.eg", "noon.commission.cosmetics.eg", "noon.commission.other.eg", "noon.commission.jewelry.eg", "noon.commission.apparel.ae", "noon.commission.home.ae", "noon.commission.other.ae", "noon.min-referral-fee.ae", "noon.directship.min.eg", "noon.shipping.reimbursement.max.eg", "noon.cancellation-fee.eg", "noon.fbn.outbound.parcel.1kg.eg"]
+policy_facts = ["noon.fbp.processing-time", "noon.fbp.cancellation-charges", "noon.terms.eligibility.ae"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "The word is not in the UAE agreement read (note on [F:noon.terms.eligibility.ae]). Processing time 1 to 10 days [F:noon.fbp.processing-time] and cancellation charges [F:noon.fbp.cancellation-charges] make China-direct unworkable; a local supplier with live stock can fit."
+dropshipping.facts = ["noon.fbp.processing-time", "noon.fbp.cancellation-charges", "noon.cancellation-fee.eg"]
+seller_access.EG = "unknown document list; Egyptian fee table and payout exist [F:noon.commission.other.eg] [F:noon.payout.day.eg]; company bank account only [F:noon.kyc.bank]"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown document list; company bank account only [F:noon.kyc.bank]"
+seller_access.AE = "yes with a trade licence [F:noon.kyc.business.ae]"
+seller_access.other = "UAE agreement asks for an entity registered in the territory [F:noon.terms.eligibility.ae]"
+payout = "Following week; minimum 100 local currency [F:noon.payout.min.local], 1,000 AED/SAR to foreign accounts [F:noon.payout.min.international]"
+connect.api = "catalogue, orders, fulfilment, event notifications [F:noon.api.platform]"
+connect.auth = "one service-account JSON per partner, created in the seller portal [F:noon.api.auth]; other people's stores by OAuth (note on the same fact)"
+connect.approval = "none described [F:noon.api.auth]"
+connect.automates = ["catalogue, stock, price, orders, fulfilment events [F:noon.api.platform]"]
+connect.cannot = ["contract and KYC (know-how)"]
+connect.connector = "none known"
+connect.rate_limit = "per endpoint in the API reference [F:noon.api.limits]"
+best_when = "Company with local stock in Egypt or UAE, non-clothing in the UAE"
+avoid_when = "Clothing in the UAE, supplier stock you cannot see live, individual without a company"
+monthly_cost_usd = 0
+unverified = ["Egypt and KSA documents", "written stance on dropshipping", "KSA commission table"]
+
+[[platform]]
+id = "jumia"
+name = "Jumia (Egypt)"
+kind = "local_marketplace"
+pros = [
+  "Commission only on delivered orders [F:jumia.commission.on-delivery.eg]: refused COD parcels do not pay it",
+  "Published fees already include 14% VAT [F:jumia.fees.vat-included.eg]; noon and Amazon quote before VAT",
+  "Weekly statement [F:jumia.statement.eg]",
+]
+cons = [
+  "Fixed cost per small order: 15 EGP processing [F:jumia.processing.small.eg] + 15 EGP pick-up [F:jumia.pickup.eg] + at least 10 EGP commission [F:jumia.commission.minimum.eg]: about 40 EGP, a fifth of a 200 EGP item",
+  "Category commission is not public on the page read",
+  "Undated fee page: confirm inside the vendor centre",
+]
+fees = ["jumia.commission.minimum.eg", "jumia.processing.small.eg", "jumia.pickup.eg", "jumia.commission.on-delivery.eg", "jumia.fees.vat-included.eg"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown document list; Egyptian vendor hub exists [F:jumia.statement.eg]"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "Weekly account statement [F:jumia.statement.eg]; bank day not stated"
+connect.api = "Vendor API (know-how)"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = ["not confirmed; many sellers use file upload (know-how)"]
+connect.cannot = ["not confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Egyptian stock priced 300 EGP+ that suffers from COD refusals"
+avoid_when = "Cheap accessories"
+monthly_cost_usd = 0
+unverified = ["commission percent by category", "documents", "API access", "fee date"]
+
+[[platform]]
+id = "trendyol"
+name = "Trendyol"
+kind = "local_marketplace"
+pros = [
+  "Largest Turkish demand pool; ads and campaigns inside one panel (know-how)",
+  "API by Basic auth, no app review for own use [F:trendyol.api.auth]",
+  "Cheap contracted cargo: 38.74 TRY for a fast-shipped order under 200 TRY [F:trendyol.barem.tex.under200.fast.tr]",
+]
+cons = [
+  "Commission about 21.36% clothing, 19.32% kitchen, 20.34% home textile [F:trendyol.commission.apparel.tr] [F:trendyol.commission.kitchen.tr] [F:trendyol.commission.home-textile.tr]",
+  "Service fee 10.99 TRY + VAT per order [F:trendyol.service-fee.2026-11.tr], up from 8.49 in April [F:trendyol.service-fee.tr]",
+  "Supplier delay is fined to you [F:trendyol.dropshipping.supplier-delay.tr]",
+  "Turkish tax-registered company needed [F:trendyol.kyc.company.tr]",
+]
+fees = ["trendyol.commission.range.tr", "trendyol.commission.apparel.tr", "trendyol.commission.kitchen.tr", "trendyol.commission.home-textile.tr", "trendyol.commission.phone.tr", "trendyol.service-fee.2026-11.tr", "trendyol.tex.2desi.tr", "trendyol.barem.tex.under200.fast.tr", "trendyol.barem.tex.under200.standard.tr"]
+policy_facts = ["trendyol.dropshipping.policy.tr", "trendyol.dropshipping.supplier-delay.tr"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Not formally banned, limited by performance tracking, according to WorldFirst [F:trendyol.dropshipping.policy.tr]; late supplier = your penalty [F:trendyol.dropshipping.supplier-delay.tr]. Works only with a Turkish supplier that ships same or next day (know-how)."
+dropshipping.facts = ["trendyol.dropshipping.policy.tr", "trendyol.dropshipping.supplier-delay.tr"]
+seller_access.EG = "via company abroad: Turkish taxpayer company [F:trendyol.kyc.company.tr]"
+seller_access.TR = "yes with a sole-trader, limited or joint-stock company [F:trendyol.kyc.company.tr]"
+seller_access.SA = "via company abroad: Turkish taxpayer company [F:trendyol.kyc.company.tr]"
+seller_access.AE = "via company abroad: Turkish taxpayer company [F:trendyol.kyc.company.tr]"
+seller_access.other = "Trendyol runs programmes for other countries (know-how); terms not read"
+payout = "Days not confirmed; assume 28+ after delivery in the cash plan until the contract is read (know-how)"
+connect.api = "Marketplace integration API: products, stock, price, orders, questions (know-how)"
+connect.auth = "Basic auth; send a User-Agent naming 'Self Integration' or get 403 (note on [F:trendyol.api.auth])"
+connect.approval = "none for self-integration [F:trendyol.api.auth]"
+connect.automates = ["products, stock, prices, orders, invoices, customer questions (know-how)"]
+connect.cannot = ["store opening, category permits, campaign contracts (know-how)"]
+connect.connector = "none official known"
+connect.rate_limit = "50 requests per 10 s per endpoint [F:trendyol.api.rate-limit]"
+best_when = "Turkish company, local stock, 60%+ gross margin before commission (know-how)"
+avoid_when = "China-direct goods, or an item that loses money once about 21% [F:trendyol.commission.apparel.tr], cargo and 13.19 TRY service fee with VAT [F:trendyol.service-fee.2026-11.tr] are out"
+unverified = ["official commission table", "payout days", "Gulf and EU seller programmes"]
+
+[[platform]]
+id = "hepsiburada"
+name = "Hepsiburada"
+kind = "local_marketplace"
+pros = [
+  "Second large Turkish marketplace, strong in electronics and home (know-how)",
+  "Less crowded listings than Trendyol in many categories (know-how)",
+  "API covers catalogue, listings, orders (know-how)",
+]
+cons = [
+  "Money after 28 to 45 days from delivery by category [F:hepsiburada.payout.range.tr]: worst cash cycle of the Turkish set",
+  "Fixed fee per shipment on top of commission [F:hepsiburada.fixed-fee.tr], amount not found",
+  "API needs a test phase and two support tickets [F:hepsiburada.api.approval]",
+  "Clothing and home textile about 18%, old tables [F:hepsiburada.commission.apparel.tr] [F:hepsiburada.commission.home-textile.tr]",
+]
+fees = ["hepsiburada.commission.apparel.tr", "hepsiburada.commission.home-textile.tr", "hepsiburada.commission.makeup.tr", "hepsiburada.fixed-fee.tr"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown document list; Turkish company expected (know-how)"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "28 to 45 days after delivery [F:hepsiburada.payout.range.tr]"
+connect.api = "Merchant APIs: catalogue, listing, order (know-how)"
+connect.auth = "HTTP Basic: merchant id + service key, integrator name as User-Agent [F:hepsiburada.api.auth]"
+connect.approval = "test credentials first, production after test scenarios [F:hepsiburada.api.approval]"
+connect.automates = ["listings, stock, price, orders after approval (know-how)"]
+connect.cannot = ["the approval tickets [F:hepsiburada.api.approval]"]
+connect.connector = "none official known"
+connect.rate_limit = "not read"
+best_when = "Second channel after Trendyol, with 45 days of cash in reserve"
+avoid_when = "Small capital that must turn every two weeks"
+unverified = ["2026 commission table", "fixed fee amount", "documents", "dropshipping rule"]
+
+[[platform]]
+id = "n11"
+name = "n11"
+kind = "local_marketplace"
+pros = [
+  "Self-service API account in the seller panel (note on [F:n11.api.auth])",
+  "High order-read limit: 1,000 a minute [F:n11.api.order_rate]",
+  "Low effort third channel through a sync tool (know-how)",
+]
+cons = [
+  "Commission about 20% clothing, 15% cosmetics, old tables [F:n11.commission.apparel.tr] [F:n11.commission.beauty.tr], plus 1% marketing and 0.67% marketplace fees + VAT [F:n11.commission.marketing-fee.tr] [F:n11.commission.marketplace-fee.tr]",
+  "Smaller traffic than Trendyol and Hepsiburada (know-how)",
+  "Payout sources conflict: 15 days or 24 working days (note on [F:n11.payout.max-days.tr])",
+]
+fees = ["n11.commission.apparel.tr", "n11.commission.beauty.tr", "n11.commission.marketing-fee.tr", "n11.commission.marketplace-fee.tr"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown document list; Turkish company expected (know-how)"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "15 days at most in one source, low confidence [F:n11.payout.max-days.tr]; plan on 24 working days"
+connect.api = "REST for products, price, stock, orders; SOAP for returns and questions (note on [F:n11.api.auth])"
+connect.auth = "appkey and appsecret headers [F:n11.api.auth]"
+connect.approval = "none described [F:n11.api.auth]"
+connect.automates = ["products, price, stock, orders (note on [F:n11.api.auth])"]
+connect.cannot = ["store approval (know-how)"]
+connect.connector = "none official known"
+connect.rate_limit = "order list 1,000/min, question list 1/min [F:n11.api.order_rate]"
+best_when = "Third Turkish channel fed by the same stock"
+avoid_when = "First or only channel"
+unverified = ["official commission table", "payout days", "documents", "dropshipping rule"]
+
+[[platform]]
+id = "ciceksepeti"
+name = "Çiçeksepeti"
+kind = "local_marketplace"
+pros = [
+  "Gift-intent buyers: flowers, gift sets, personalised items (know-how)",
+  "Some product groups pay after 14 days [F:ciceksepeti.payout.range.tr]",
+  "Personalised goods face less price comparison (know-how)",
+]
+cons = [
+  "Commission 4 to 35% [F:ciceksepeti.commission.range.tr]; gift sets 27% [F:ciceksepeti.commission.gift-sets.tr]",
+  "Other groups wait up to 40 days [F:ciceksepeti.payout.range.tr]",
+  "Demand spikes on gift dates, quiet between them (know-how)",
+]
+fees = ["ciceksepeti.commission.range.tr", "ciceksepeti.commission.gift-sets.tr"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read."
+dropshipping.facts = []
+seller_access.EG = "unknown"
+seller_access.TR = "unknown document list; Turkish company expected (know-how)"
+seller_access.SA = "unknown"
+seller_access.AE = "unknown"
+seller_access.other = "unknown"
+payout = "14 to 40 days by product group [F:ciceksepeti.payout.range.tr]"
+connect.api = "Marketplace API (know-how)"
+connect.auth = "API key header (know-how)"
+connect.approval = "not read"
+connect.automates = ["products, stock, orders (know-how)"]
+connect.cannot = ["not confirmed"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Turkish maker of personalised gifts before Mother's Day, Valentine's, New Year"
+avoid_when = "Commodity goods, or gift sets under 50% gross margin (know-how)"
+unverified = ["2026 rates from the platform", "documents", "dropshipping rule", "API terms"]
+
+[[platform]]
+id = "taager"
+name = "Taager"
+kind = "cod_platform"
+pros = [
+  "No stock and no upfront cost [F:taager.model.no-inventory]",
+  "No company needed to start, according to a competitor [F:taager.no-registration]",
+  "Handles product, packing, COD delivery in EG, SA, AE [F:taager.countries.2025-12] and Morocco since late 2025 [F:taager.morocco.launch]",
+]
+cons = [
+  "Same products sold by thousands of merchants [F:taager.countries.2026]: ad cost rises and you own no brand (know-how)",
+  "Margin arrives only after delivery is confirmed [F:taager.payout.trigger]; refusal rate in Egypt is claimed at 25 to 35% [F:cod.rto.rate.eg] while ads are already paid",
+  "No official API or merchant terms page found; old WooCommerce plugin closed for security [F:taager.woocommerce.plugin.closed]",
+]
+fees = []
+facts = ["taager.model.no-inventory", "taager.payout.trigger", "taager.countries.2026", "cod.rto.rate.eg"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "It is the model itself: you advertise, Taager stocks and ships [F:taager.model.no-inventory]."
+dropshipping.facts = ["taager.model.no-inventory"]
+seller_access.EG = "yes, no registration needed [F:taager.no-registration]"
+seller_access.TR = "unknown"
+seller_access.SA = "unknown for seller residence; delivery country [F:taager.countries.2025-12]"
+seller_access.AE = "unknown for seller residence; delivery country [F:taager.countries.2025-12]"
+seller_access.other = "Morocco operations [F:taager.morocco.launch]"
+payout = "Your margin after confirmed delivery [F:taager.payout.trigger]; cycle and minimum not found"
+connect.api = "none public found"
+connect.auth = "not known"
+connect.approval = "not known"
+connect.automates = []
+connect.cannot = ["automatic order push until Taager confirms an API or a sheet import: keep a human upload step in the plan"]
+connect.connector = "none known; do not use the closed WooCommerce plugin [F:taager.woocommerce.plugin.closed]"
+connect.rate_limit = "not known"
+best_when = "Egyptian with 100 to 500 USD for ads, no stock, wants to learn the COD funnel (know-how)"
+avoid_when = "Budget cannot survive 30% refusals, or a brand is the goal: move the winner to own stock after 50 delivered orders (know-how)"
+monthly_cost_usd = 0
+unverified = ["minimum withdrawal and cycle", "documents", "API", "fees on refused parcels"]
+
+[[platform]]
+id = "zambeel"
+name = "Zambeel"
+kind = "cod_platform"
+pros = [
+  "Sellers from any country without local registration, vendor statement [F:zambeel.seller.anywhere]: an Egyptian can sell COD in the Gulf",
+  "All-in delivery price up to 3 kg: 20 AED, 26 SAR, 2.6 KWD [F:zambeel.delivery-fee.ae] [F:zambeel.delivery-fee.sa] [F:zambeel.delivery-fee.kw]",
+  "1 to 2 days in UAE, 1 to 3 in KSA [F:zambeel.uae.delivery.days] [F:zambeel.delivery.days.sa]",
+  "Weekly payment claimed [F:zambeel.payout.weekly]",
+]
+cons = [
+  "Refused parcel costs 5 AED, 7.5 SAR or 1.26 KWD [F:zambeel.return-fee.ae] [F:zambeel.return-fee.sa] [F:zambeel.return-fee.kw]",
+  "Under 50% weekly confirmation you pay 1 USD per lead [F:zambeel.low-confirmation.charge]: junk leads hurt twice",
+  "80% delivery success is their own claim [F:zambeel.payout.weekly]; only 3 app reviews (note on [F:zambeel.shopify.app])",
+  "Catalogue shared with other sellers; your tax position in the buyer country stays open (know-how)",
+]
+fees = ["zambeel.delivery-fee.ae", "zambeel.return-fee.ae", "zambeel.delivery-fee.sa", "zambeel.return-fee.sa", "zambeel.delivery-fee.kw", "zambeel.return-fee.kw", "zambeel.low-confirmation.charge", "zambeel.gold.monthly"]
+dropshipping.allowed = "yes"
+dropshipping.rule = "It is the model itself: stock and COD delivery in AE, SA, QA, KW, OM, BH, IQ, PK [F:zambeel.countries]."
+dropshipping.facts = ["zambeel.countries", "zambeel.seller.anywhere"]
+seller_access.EG = "yes, vendor statement [F:zambeel.seller.anywhere]; Egypt is not a delivery country [F:zambeel.countries]"
+seller_access.TR = "yes, vendor statement [F:zambeel.seller.anywhere]"
+seller_access.SA = "yes, vendor statement [F:zambeel.seller.anywhere]"
+seller_access.AE = "yes, vendor statement [F:zambeel.seller.anywhere]"
+seller_access.other = "anywhere [F:zambeel.seller.anywhere]"
+payout = "Weekly [F:zambeel.payout.weekly]; method and minimum not stated: get both in writing before the first ad"
+connect.api = "none public found; Shopify app [F:zambeel.shopify.app]"
+connect.auth = "Shopify app install"
+connect.approval = "none described"
+connect.automates = ["Shopify orders to Zambeel fulfilment [F:zambeel.shopify.app]"]
+connect.cannot = ["custom integration until an API is confirmed"]
+connect.connector = "official Shopify app [F:zambeel.shopify.app]"
+connect.rate_limit = "not known"
+best_when = "Egyptian or remote seller testing UAE and KSA COD with a Shopify store, price 120 AED+ (know-how)"
+avoid_when = "Items under 80 AED: 20 AED delivery + refusals eat it (know-how)"
+monthly_cost_usd = 0
+unverified = ["payout method for Egyptians", "minimum payout", "who is seller of record for VAT", "Gold is monthly or one-time (vendor pages disagree)"]

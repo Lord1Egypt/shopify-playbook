@@ -1,0 +1,1237 @@
+# Template index. Read this first, open one file, take one `## key` section.
+# - `## key` lines are machine keys, never shown to the reader. <!-- comments --> are rules for you, never sent or published.
+# - `Subject:`, `Konu:`, `Betreff:`, `Objet :` and `العنوان:` lines are email subjects; drop them on WhatsApp. `Buttons: a | b` are quick replies.
+# - {{name}} is a placeholder. Never send text that still holds {{. If a value is unknown, drop the sentence or stop; never guess.
+# - An empty optional line (offer_line, referred_line, review_incentive_line) is deleted with its line break.
+# - facts = ids the text relies on. If a fact changes, the template must be read again.
+# - mirrors = numeric facts whose value is written as a number in the text. tests/test_templates.py fails when they drift apart.
+# - language ar = plain written Arabic; ar-EG Egyptian; ar-SA Saudi and Gulf. market is a list of country codes, EU or global.
+# - No template holds reviews, stock counts, countdowns or guarantees. Don't add any that isn't true at send time.
+
+[[template]]
+id = "product_page.en"
+file = "product_page/en.md"
+language = "en"
+market = ["US", "GB", "AE"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "compatibility", "compatibility_answer", "country_of_origin", "courier_name", "customs_statement",
+  "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
+  "legal_address", "legal_name", "main_use", "manufacturer_address", "manufacturer_email", "manufacturer_name", "materials", "model_number",
+  "not_suitable_for", "notify_channel", "price", "product_name", "responsible_person_address", "responsible_person_email",
+  "responsible_person_name", "return_window_days", "safety_warnings", "sample_measured_date", "ship_from_country", "shipping_cost",
+  "support_email", "tax_statement", "weight",
+]
+facts = [
+  "eu.gpsr.listing_info", "eu.pricing.discount_30_days", "eu.pricing.total_price", "google.merchant.hidden.costs",
+  "google.merchant.unavailable.offers", "uk.ni.gpsr.reo",
+]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum",
+  "EU and Northern Ireland: product_safety is filled; other markets: delete that section",
+]
+
+[[template]]
+id = "product_page.ar-eg"
+file = "product_page/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "cod_fee", "compatibility", "compatibility_answer", "country_of_origin", "courier_name",
+  "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
+  "legal_address", "legal_name", "main_use", "materials", "not_suitable_for", "notify_channel", "open_before_pay_answer", "price",
+  "product_name", "return_window_days", "sample_measured_date", "ship_from_country", "shipping_cost", "support_whatsapp", "weight",
+]
+facts = ["eg.delivery.late.days", "eg.penalty.misleading_ads.max", "eg.return.distance.days"]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum", "Product needs no permit, or the permit is on file",
+]
+
+[[template]]
+id = "product_page.ar-sa"
+file = "product_page/ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "cod_fee", "compatibility", "compatibility_answer", "country_of_origin", "courier_name",
+  "customs_statement", "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3",
+  "lead_fact", "legal_name", "main_use", "materials", "not_suitable_for", "notify_channel", "payment_methods", "price", "product_name",
+  "registration_number", "return_window_days", "sample_measured_date", "ship_from_country", "shipping_cost", "support_whatsapp", "weight",
+]
+facts = [
+  "ae.return.window", "ae.vat.rate", "sa.ads.binding", "sa.ads.false_claims", "sa.cosmetics.listing", "sa.import.vat_any_value",
+  "sa.return.days", "sa.vat.rate",
+]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum", "Product needs no permit, or the permit is on file",
+]
+
+[[template]]
+id = "product_page.tr"
+file = "product_page/tr.md"
+language = "tr"
+market = ["TR"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "cod_fee", "compatibility", "compatibility_answer", "country_of_origin", "courier_name",
+  "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
+  "legal_address", "legal_name", "main_use", "materials", "not_suitable_for", "notify_channel", "price", "product_name", "return_courier",
+  "return_window_days", "sample_measured_date", "ship_from_country", "shipping_cost", "support_email", "weight",
+]
+facts = ["tr.delivery.max_days", "tr.kdv.standard", "tr.kdv.textile", "tr.return.days", "tr.return.hygiene", "tr.return.shipping.no_carrier"]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum", "Product needs no permit, or the permit is on file",
+]
+
+[[template]]
+id = "product_page.de"
+file = "product_page/de.md"
+language = "de"
+market = ["DE"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "compatibility", "compatibility_answer", "country_of_origin", "courier_name", "customs_statement",
+  "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
+  "legal_address", "legal_name", "main_use", "manufacturer_address", "manufacturer_email", "manufacturer_name", "materials", "model_number",
+  "not_suitable_for", "notify_channel", "price", "product_name", "responsible_person_address", "responsible_person_email",
+  "responsible_person_name", "return_window_days", "safety_warnings", "sample_measured_date", "ship_from_country", "shipping_cost",
+  "support_email", "weight",
+]
+facts = [
+  "de.packaging.lucid.required", "eu.consumer.withdrawal_days", "eu.gpsr.listing_info", "eu.gpsr.responsible_person",
+  "eu.pricing.discount_30_days", "eu.pricing.total_price",
+]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum",
+  "EU and Northern Ireland: product_safety is filled; other markets: delete that section",
+]
+
+[[template]]
+id = "product_page.fr"
+file = "product_page/fr.md"
+language = "fr"
+market = ["FR"]
+use = "Product page sections; each ## key is one field"
+placeholders = [
+  "box_contents", "care_instructions", "compatibility", "compatibility_answer", "country_of_origin", "courier_name", "customs_statement",
+  "delivery_from_date", "delivery_to_date", "dimensions", "dispatch_days", "feature_1", "feature_2", "feature_3", "lead_fact",
+  "legal_address", "legal_name", "main_use", "manufacturer_address", "manufacturer_email", "manufacturer_name", "materials", "model_number",
+  "not_suitable_for", "notify_channel", "price", "product_name", "responsible_person_address", "responsible_person_email",
+  "responsible_person_name", "return_window_days", "safety_warnings", "sample_measured_date", "ship_from_country", "shipping_cost",
+  "support_email", "weight",
+]
+facts = ["eu.consumer.withdrawal_days", "eu.gpsr.listing_info", "eu.gpsr.responsible_person", "eu.pricing.discount_30_days", "eu.pricing.total_price"]
+check_before_use = [
+  "Price, delivery dates, fees and returns match live checkout", "Every feature is measured on your own sample or backed by a document",
+  "Run ads/claim_checklist.md", "return_window_days is not under the legal minimum",
+  "EU and Northern Ireland: product_safety is filled; other markets: delete that section",
+]
+
+[[template]]
+id = "policies.us.en"
+file = "policies/us.en.md"
+language = "en"
+market = ["US"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "courier_name", "damage_report_days", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated",
+  "legal_address", "legal_name", "lost_after_days", "order_retention", "payment_providers", "privacy_email", "refund_days", "reply_hours",
+  "return_address", "return_exclusions", "return_shipping_cost", "return_window_days", "ship_from_country", "shipping_cost",
+  "store_platform", "support_email", "support_hours", "support_phone",
+]
+facts = [
+  "us.canspam.address", "us.canspam.optout_days", "us.deminimis.status", "us.ftc.shipping_rule.default_days",
+  "us.ftc.shipping_rule.delay_consent", "us.ftc.shipping_rule.dropshipper_liable", "us.ftc.shipping_rule.refund",
+  "us.ftc.shipping_rule.refund_days",
+]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Parcels ship duty-paid, or the customs sentence is rewritten", "State rules checked for returns, privacy and sales tax",
+]
+
+[[template]]
+id = "policies.gb.en"
+file = "policies/gb.en.md"
+language = "en"
+market = ["GB"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
+  "order_retention", "payment_providers", "privacy_email", "registration_number", "reply_hours", "return_address", "return_exclusions",
+  "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours", "support_phone",
+  "transfer_countries", "vat_id",
+]
+facts = [
+  "uk.consumer.cancel_days", "uk.consumer.refund_days", "uk.consumer.return_days", "uk.dmcc.max_penalty_fixed", "uk.dmcc.max_penalty_pct",
+  "uk.ni.gpsr.reo", "uk.vat.135_rule", "uk.vat.overseas_seller",
+]
+mirrors = ["uk.consumer.cancel_days", "uk.consumer.return_days", "uk.consumer.refund_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "VAT registration is active", "Northern Ireland is really excluded at checkout, or the line is deleted",
+]
+
+[[template]]
+id = "policies.eu.en"
+file = "policies/eu.en.md"
+language = "en"
+market = ["EU"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
+  "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours", "return_address",
+  "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours",
+  "support_phone", "transfer_countries", "vat_id", "withdrawal_url",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.customs.flat_duty",
+  "eu.customs.handling_fee", "eu.gpsr.responsible_person", "eu.pricing.total_price", "eu.vat.import_exemption_22.status",
+]
+mirrors = ["eu.consumer.withdrawal_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Translated into the buyer's language", "Withdrawal button works end to end", "EU responsible person named for every product",
+]
+
+[[template]]
+id = "policies.de.de"
+file = "policies/de.de.md"
+language = "de"
+market = ["DE"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
+  "legal_representative", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
+  "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
+  "support_hours", "support_phone", "transfer_countries", "vat_id", "withdrawal_url",
+]
+facts = [
+  "de.packaging.authorised_rep", "de.packaging.lucid.required", "de.packaging.system_participation", "eu.consumer.legal_guarantee",
+  "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.customs.flat_duty", "eu.customs.handling_fee",
+  "eu.pricing.total_price",
+]
+mirrors = ["eu.consumer.withdrawal_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Statutory withdrawal model and form inserted", "Withdrawal button works end to end", "LUCID number and packaging system contract exist",
+  "Impressum, AGB and full privacy notice exist",
+]
+
+[[template]]
+id = "policies.fr.fr"
+file = "policies/fr.fr.md"
+language = "fr"
+market = ["FR"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address", "legal_name",
+  "legal_representative", "mediator_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number",
+  "reply_hours", "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform",
+  "support_email", "support_hours", "support_phone", "transfer_countries", "vat_id", "withdrawal_url",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "eu.consumer.withdrawal_button", "eu.consumer.withdrawal_days", "eu.customs.flat_duty",
+  "eu.customs.handling_fee", "eu.pricing.total_price",
+]
+mirrors = ["eu.consumer.withdrawal_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Withdrawal button works end to end", "Consumer mediator contract exists", "Legal notice, CGV and full privacy notice exist",
+]
+
+[[template]]
+id = "policies.sa.ar"
+file = "policies/sa.ar.md"
+language = "ar-SA"
+market = ["SA"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "cod_fee", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address",
+  "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
+  "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
+  "support_hours", "support_whatsapp", "transfer_countries", "vat_id",
+]
+facts = [
+  "sa.delivery.late.days", "sa.import.deminimis", "sa.import.vat_any_value", "sa.invoice.required", "sa.pdpl.fine.max",
+  "sa.pdpl.marketing_consent", "sa.penalty.max", "sa.return.days", "sa.return.exception.custom", "sa.store.auth.issuer",
+  "sa.store.commercial_register",
+]
+mirrors = ["sa.return.days", "sa.delivery.late.days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Commercial register and store authentication are active", "Marketing opt-in is logged with time and text",
+]
+
+[[template]]
+id = "policies.ae.ar"
+file = "policies/ae.ar.md"
+language = "ar"
+market = ["AE"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "cod_fee", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address",
+  "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
+  "return_address", "return_exclusions", "return_shipping_cost", "return_window_days", "ship_from_country", "shipping_cost",
+  "store_platform", "support_email", "support_hours", "support_whatsapp", "transfer_countries", "vat_id", "vat_sentence",
+]
+facts = ["ae.ecom.licence.required", "ae.import.deminimis", "ae.return.window", "ae.vat.rate", "ae.vat.threshold"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Trade licence covers e-commerce", "Same content as policies/ae.en.md",
+]
+
+[[template]]
+id = "policies.ae.en"
+file = "policies/ae.en.md"
+language = "en"
+market = ["AE"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "cod_fee", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address",
+  "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
+  "return_address", "return_exclusions", "return_shipping_cost", "return_window_days", "ship_from_country", "shipping_cost",
+  "store_platform", "support_email", "support_hours", "support_whatsapp", "transfer_countries", "vat_id", "vat_sentence",
+]
+facts = ["ae.ecom.licence.required", "ae.import.deminimis", "ae.return.window", "ae.vat.rate", "ae.vat.threshold"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Trade licence covers e-commerce", "Same content as policies/ae.ar.md",
+]
+
+[[template]]
+id = "policies.eg.ar"
+file = "policies/eg.ar.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "cod_fee", "cod_refund_method", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated",
+  "legal_address", "legal_name", "order_retention", "payment_providers", "privacy_email", "registration_number", "reply_hours",
+  "return_address", "return_exclusions", "return_shipping_cost", "ship_from_country", "shipping_cost", "store_platform", "support_email",
+  "support_hours", "support_whatsapp", "transfer_countries", "vat_id",
+]
+facts = [
+  "eg.commercial_register.required", "eg.delivery.late.days", "eg.invoice.required", "eg.pdpl.consent_log", "eg.pdpl.marketing_consent",
+  "eg.pdpl.marketing_licence", "eg.penalty.late_delivery.max", "eg.penalty.return.max", "eg.refund.deadline.days", "eg.return.defect.days",
+  "eg.return.distance.days", "eg.return.shipping.who_pays",
+]
+mirrors = ["eg.return.distance.days", "eg.return.defect.days", "eg.refund.deadline.days", "eg.delivery.late.days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "Numbers checked against the official Arabic text of the law", "Data-law licence and consent log exist before any marketing message",
+]
+
+[[template]]
+id = "policies.tr.tr"
+file = "policies/tr.tr.md"
+language = "tr"
+market = ["TR"]
+use = "Shipping, returns, privacy summary and contact policy (draft for review)"
+placeholders = [
+  "ad_platforms", "cod_fee", "courier_name", "delivery_days_max", "delivery_days_min", "dispatch_days", "last_updated", "legal_address",
+  "legal_name", "order_retention", "payment_providers", "privacy_email", "refund_days", "registration_number", "reply_hours",
+  "return_courier", "return_exclusions", "ship_from_country", "shipping_cost", "store_platform", "support_email", "support_hours",
+  "support_phone", "support_whatsapp", "transfer_countries", "vat_id",
+]
+facts = [
+  "tr.delivery.max_days", "tr.etbis.fine.min.2027", "tr.etbis.notify_days", "tr.kdv.standard", "tr.kdv.textile", "tr.return.days",
+  "tr.return.hygiene", "tr.return.no_notice_years", "tr.return.rules.effective", "tr.return.shipping", "tr.return.shipping.no_carrier",
+]
+mirrors = ["tr.return.days", "tr.delivery.max_days"]
+check_before_use = [
+  "A local professional has reviewed the text and the DRAFT block is removed", "Every promise is one you keep today",
+  "ETBIS registration done", "Return carrier contract exists and covers every delivery area",
+  "Pre-contract information form and distance contract are shown at checkout",
+]
+
+[[template]]
+id = "whatsapp.en"
+file = "whatsapp/en.md"
+language = "en"
+market = ["US", "GB", "AE"]
+use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = [
+  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
+  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
+]
+facts = [
+  "us.ftc.shipping_rule.delay_consent", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window",
+  "whatsapp.utility.ae.2027", "whatsapp.utility.de.2027", "whatsapp.utility.gb.2027", "whatsapp.utility.us.2027",
+]
+check_before_use = [
+  "Buyer opted in to WhatsApp messages from this shop by name", "Template submitted as utility and approved by Meta; no offer added",
+  "total and date read from the order at send time", "A person can take over when the buyer replies",
+]
+
+[[template]]
+id = "whatsapp.ar-eg"
+file = "whatsapp/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = [
+  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
+  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
+]
+facts = ["bosta.refused.shipping.liability.eg", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window", "whatsapp.utility.eg.2027"]
+check_before_use = [
+  "Buyer opted in to WhatsApp messages from this shop by name", "Template submitted as utility and approved by Meta; no offer added",
+  "total and date read from the order at send time", "A person can take over when the buyer replies",
+]
+
+[[template]]
+id = "whatsapp.ar-sa"
+file = "whatsapp/ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE"]
+use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = [
+  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
+  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
+]
+facts = [
+  "sa.delivery.late.days", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window", "whatsapp.utility.ae.2027",
+  "whatsapp.utility.sa.2027",
+]
+check_before_use = [
+  "Buyer opted in to WhatsApp messages from this shop by name", "Template submitted as utility and approved by Meta; no offer added",
+  "total and date read from the order at send time", "A person can take over when the buyer replies",
+]
+
+[[template]]
+id = "whatsapp.tr"
+file = "whatsapp/tr.md"
+language = "tr"
+market = ["TR"]
+use = "Order, cash-on-delivery confirmation, delivery-day, failed-attempt and refused-parcel messages"
+placeholders = [
+  "agent_name", "amount_due", "courier_name", "courier_reason", "customer_name", "delivery_address", "delivery_date", "deposit_amount",
+  "deposit_method", "deposit_reason", "items", "order_number", "order_total", "store_name", "tracking_number", "tracking_url",
+]
+facts = ["tr.delivery.max_days", "whatsapp.optin.name", "whatsapp.optin.statement", "whatsapp.service.window", "whatsapp.utility.tr.2027"]
+check_before_use = [
+  "Buyer opted in to WhatsApp messages from this shop by name", "Template submitted as utility and approved by Meta; no offer added",
+  "total and date read from the order at send time", "A person can take over when the buyer replies",
+]
+
+[[template]]
+id = "support.en"
+file = "support/en.md"
+language = "en"
+market = ["US", "GB", "AE"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "tracking_url", "what_went_wrong",
+]
+facts = [
+  "eu.consumer.legal_guarantee", "tiktok.suspension.complaints", "uk.consumer.refund_days", "uk.dmcc.fake_reviews",
+  "us.ftc.fake_reviews.penalty", "us.ftc.shipping_rule.delay_consent", "us.ftc.shipping_rule.refund", "us.ftc.shipping_rule.refund_days",
+]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.ar-eg"
+file = "support/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+]
+facts = ["eg.delivery.late.days", "eg.pdpl.marketing_consent", "eg.penalty.misleading_ads.max", "eg.refund.deadline.days", "eg.return.defect.days"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.ar-sa"
+file = "support/ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+]
+facts = ["ae.return.window", "sa.ads.false_claims", "sa.delivery.late.days", "sa.pdpl.marketing_consent", "sa.return.days"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.tr"
+file = "support/tr.md"
+language = "tr"
+market = ["TR"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_code", "return_courier",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+]
+facts = ["tr.delivery.max_days", "tr.return.days", "tr.return.shipping.no_carrier"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.de"
+file = "support/de.md"
+language = "de"
+market = ["DE"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+]
+facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.fr"
+file = "support/fr.md"
+language = "fr"
+market = ["FR"]
+use = "Support macros: late, damaged, wrong item, refund, return, review request, public reply"
+placeholders = [
+  "action_taken", "agent_name", "courier_name", "customer_name", "delay_reason", "dispatch_days", "items", "last_scan", "lost_date",
+  "new_date", "next_update_date", "order_number", "order_total", "partial_refund", "product_name", "promised_date", "refund_amount",
+  "refund_date", "refund_days", "refund_expected_by", "refund_method", "refund_reference", "reply_deadline", "return_address",
+  "return_deadline", "review_incentive_line", "review_url", "store_name", "what_went_wrong",
+]
+facts = ["eu.consumer.legal_guarantee", "eu.consumer.withdrawal_days"]
+check_before_use = [
+  "Order, tracking and refund state read before sending", "Refund or replacement is within the approval limit, or the owner approved it",
+  "Review request goes to every buyer, not only happy ones",
+]
+
+[[template]]
+id = "support.chargeback"
+file = "support/chargeback_evidence.md"
+language = "en"
+market = ["global"]
+use = "Decide, evidence list by reason, and letter for a chargeback"
+placeholders = [
+  "buyer_contact_summary", "courier_name", "delivered_date", "dispute_id", "dispute_reason", "items", "legal_name", "order_date",
+  "order_number", "order_total", "store_url", "support_email", "tracking_number",
+]
+facts = [
+  "mastercard.ecm.both", "paypal.chargeback.other", "shopify.chargeback.fee.us", "shopify.chargeback.resolve.days",
+  "shopify.chargeback.respond.days", "stripe.dispute.counter.us", "stripe.dispute.fee.us", "visa.vamp.formula",
+]
+check_before_use = ["Response deadline read from the dispute screen", "Every statement in the letter has an exhibit", "No card number or identity document in the pack"]
+
+[[template]]
+id = "flows.timing"
+file = "flows/flows.toml"
+language = "en"
+market = ["global"]
+use = "Which message goes when, to whom, and when to stop"
+placeholders = []
+facts = []
+check_before_use = ["Consent log is live", "Holdout group is random and excluded from every channel", "Tactic ids still exist in data/tactics"]
+
+[[template]]
+id = "flows.en"
+file = "flows/en.md"
+language = "en"
+market = ["US", "GB", "AE"]
+use = "Welcome, cart, delivered check, referral and win-back texts plus footers"
+placeholders = [
+  "cart_url", "consent_date", "courier_name", "customer_name", "delivery_date", "delivery_days_max", "delivery_days_min", "legal_address",
+  "legal_name", "offer_line", "order_number", "order_total", "product_name", "referral_reward", "referral_url", "referred_line",
+  "return_window_days", "ship_from_country", "store_focus", "store_name", "store_url", "unsubscribe_url", "whats_new_line",
+]
+facts = [
+  "ca.casl.abandoned_cart", "uk.dmcc.false_urgency", "us.canspam.address", "us.canspam.optout_days", "whatsapp.marketing.gb.2027",
+  "whatsapp.marketing.us.2027", "whatsapp.optin.statement",
+]
+check_before_use = [
+  "Contact has a logged marketing opt-in (delivered_check needs only the order)", "Offer, price and stock are true at send time",
+  "Opt-out works within minutes",
+]
+
+[[template]]
+id = "flows.ar-eg"
+file = "flows/ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Welcome, cart, delivered check, referral and win-back texts plus footers"
+placeholders = [
+  "cart_url", "consent_date", "customer_name", "delivery_date", "delivery_days_max", "delivery_days_min", "legal_address", "legal_name",
+  "offer_line", "order_number", "order_total", "product_name", "referral_reward", "referral_url", "referred_line", "return_window_days",
+  "ship_from_country", "store_focus", "store_name", "store_url", "unsubscribe_url", "whats_new_line",
+]
+facts = [
+  "eg.pdpl.consent_log", "eg.pdpl.fine.marketing.max", "eg.pdpl.marketing_consent", "eg.pdpl.marketing_licence",
+  "eg.penalty.misleading_ads.max", "whatsapp.fep.window", "whatsapp.marketing.eg.2027",
+]
+check_before_use = [
+  "Contact has a logged marketing opt-in (delivered_check needs only the order)", "Offer, price and stock are true at send time",
+  "Opt-out works within minutes",
+]
+
+[[template]]
+id = "flows.ar-sa"
+file = "flows/ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE"]
+use = "Welcome, cart, delivered check, referral and win-back texts plus footers"
+placeholders = [
+  "cart_url", "consent_date", "customer_name", "delivery_date", "delivery_days_max", "delivery_days_min", "legal_address", "legal_name",
+  "offer_line", "order_number", "order_total", "product_name", "referral_reward", "referral_url", "referred_line", "return_window_days",
+  "ship_from_country", "store_focus", "store_name", "store_url", "unsubscribe_url", "whats_new_line",
+]
+facts = [
+  "sa.ads.binding", "sa.ads.false_claims", "sa.pdpl.fine.max", "sa.pdpl.marketing_consent", "whatsapp.fep.window",
+  "whatsapp.marketing.ae.2027", "whatsapp.marketing.sa.2027",
+]
+check_before_use = [
+  "Contact has a logged marketing opt-in (delivered_check needs only the order)", "Offer, price and stock are true at send time",
+  "Opt-out works within minutes",
+]
+
+[[template]]
+id = "flows.tr"
+file = "flows/tr.md"
+language = "tr"
+market = ["TR"]
+use = "Welcome, cart, delivered check, referral and win-back texts plus footers"
+placeholders = [
+  "cart_url", "consent_date", "customer_name", "delivery_date", "delivery_days_max", "delivery_days_min", "legal_address", "legal_name",
+  "offer_line", "order_number", "order_total", "product_name", "referral_reward", "referral_url", "referred_line", "return_window_days",
+  "ship_from_country", "store_focus", "store_name", "store_url", "unsubscribe_url", "whats_new_line",
+]
+facts = ["whatsapp.fep.window", "whatsapp.marketing.tr.2027"]
+check_before_use = [
+  "Contact has a logged marketing opt-in (delivered_check needs only the order)", "Offer, price and stock are true at send time",
+  "Opt-out works within minutes",
+]
+
+[[template]]
+id = "flows.de"
+file = "flows/de.md"
+language = "de"
+market = ["DE"]
+use = "Welcome, cart, delivered check, referral and win-back texts plus footers"
+placeholders = [
+  "cart_url", "consent_date", "customer_name", "delivery_date", "delivery_days_max", "delivery_days_min", "legal_address", "legal_name",
+  "offer_line", "order_number", "order_total", "product_name", "referral_reward", "referral_url", "referred_line", "return_window_days",
+  "ship_from_country", "store_focus", "store_name", "store_url", "unsubscribe_url", "whats_new_line",
+]
+facts = ["whatsapp.marketing.de.2027"]
+check_before_use = [
+  "Contact has a logged marketing opt-in (delivered_check needs only the order)", "Offer, price and stock are true at send time",
+  "Opt-out works within minutes",
+]
+
+[[template]]
+id = "flows.fr"
+file = "flows/fr.md"
+language = "fr"
+market = ["FR"]
+use = "Welcome, cart, delivered check, referral and win-back texts plus footers"
+placeholders = [
+  "cart_url", "consent_date", "customer_name", "delivery_date", "delivery_days_max", "delivery_days_min", "legal_address", "legal_name",
+  "offer_line", "order_number", "order_total", "product_name", "referral_reward", "referral_url", "referred_line", "return_window_days",
+  "ship_from_country", "store_focus", "store_name", "store_url", "unsubscribe_url", "whats_new_line",
+]
+facts = []
+check_before_use = [
+  "Contact has a logged marketing opt-in (delivered_check needs only the order)", "Offer, price and stock are true at send time",
+  "Opt-out works within minutes",
+]
+
+[[template]]
+id = "supplier.first_message.en"
+file = "supplier/first_message.en.md"
+language = "en"
+market = ["global"]
+use = "First message, follow-up, negotiation and polite refusal"
+placeholders = [
+  "agent_name", "decision_date", "decline_reason", "destination_country", "first_order_qty", "legal_name", "missing_points", "product_name",
+  "quoted_price", "reference_link", "required_certificates", "sample_qty", "second_qty", "target_price", "third_qty", "trade_condition",
+]
+facts = ["alibaba.trade-assurance.cost", "eu.gpsr.responsible_person"]
+check_before_use = ["Same questions to at least 5 suppliers", "No store URL, sales figures or customer data shared"]
+
+[[template]]
+id = "supplier.first_message.zh"
+file = "supplier/first_message.zh.md"
+language = "zh"
+market = ["CN"]
+use = "First message, follow-up, negotiation and polite refusal"
+placeholders = [
+  "agent_name", "decision_date", "decline_reason", "destination_country", "first_order_qty", "legal_name", "missing_points", "product_name",
+  "quoted_price", "reference_link", "required_certificates", "sample_qty", "second_qty", "target_price", "third_qty", "trade_condition",
+]
+facts = ["agent.fee.free-model.hidden", "alibaba.trade-assurance.cost", "jingsourcing.1688.fee"]
+check_before_use = ["Same questions to at least 5 suppliers", "No store URL, sales figures or customer data shared"]
+
+[[template]]
+id = "supplier.first_message.ar-eg"
+file = "supplier/first_message.ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "First message, follow-up, negotiation and polite refusal"
+placeholders = [
+  "agent_name", "decision_date", "decline_reason", "first_order_qty", "legal_name", "missing_points", "product_name", "quoted_price",
+  "sample_qty", "second_qty", "target_price", "third_qty", "trade_condition",
+]
+facts = ["eg.cosmetics.import_docs", "eg.invoice.required"]
+check_before_use = ["Same questions to at least 5 suppliers", "No store URL, sales figures or customer data shared"]
+
+[[template]]
+id = "supplier.first_message.tr"
+file = "supplier/first_message.tr.md"
+language = "tr"
+market = ["TR"]
+use = "First message, follow-up, negotiation and polite refusal"
+placeholders = [
+  "agent_name", "decision_date", "decline_reason", "first_order_qty", "legal_name", "missing_points", "product_name", "quoted_price",
+  "sample_qty", "second_qty", "target_price", "third_qty", "trade_condition",
+]
+facts = ["trendyol.dropshipping.supplier-delay.tr"]
+check_before_use = ["Same questions to at least 5 suppliers", "No store URL, sales figures or customer data shared"]
+
+[[template]]
+id = "supplier.sample_checklist"
+file = "supplier/sample_order_checklist.md"
+language = "en"
+market = ["global"]
+use = "What to check on a sample before ads or a bulk order"
+placeholders = ["destination_country", "sample_qty"]
+facts = [
+  "alibaba.trade-assurance.refund.days", "aliexpress.dispute.window.days", "amazon.policy.packing-slip", "eu.gpsr.listing_info",
+  "eu.gpsr.responsible_person", "meta.policy.counterfeit", "sa.saber.access", "sa.saber.pcoc", "stripe.restricted.counterfeit",
+  "us.cpsc.efiling.who", "walmart.policy.packaging",
+]
+check_before_use = ["Sample bought like a customer order", "Owner approved the sample cost"]
+
+[[template]]
+id = "supplier.quality_agreement"
+file = "supplier/quality_agreement.md"
+language = "en"
+market = ["global"]
+use = "Points to agree in writing before the first batch"
+placeholders = [
+  "cancel_after_days", "claim_days", "deposit_percent", "destination_country", "dimensions", "first_order_qty", "late_penalty", "legal_name",
+  "major_defect_limit", "materials", "minor_defect_limit", "model_number", "product_name", "ready_date", "required_certificates",
+  "sample_measured_date", "supplier_name", "tolerance", "weight",
+]
+facts = ["alibaba.trade-assurance.cost", "inspection.cn.man-day.high", "inspection.cn.man-day.low"]
+check_before_use = ["Sample passed the checklist", "Lawyer reviewed it for any order you can't afford to lose", "Owner approved the payment"]
+
+[[template]]
+id = "supplier.quote_comparison"
+file = "supplier/quote_comparison.csv"
+language = "en"
+market = ["global"]
+use = "Compare up to three supplier quotes; cost rows feed playbook.landed.Route"
+placeholders = []
+facts = []
+check_before_use = ["Same quantity, currency and trade term in every column", "Duty from data/facts, not from the supplier"]
+
+[[template]]
+id = "ads.brief_schema"
+file = "ads/creative_brief.schema.json"
+language = "en"
+market = ["global"]
+use = "JSON Schema for one ad brief"
+placeholders = []
+facts = []
+check_before_use = ["Validate every brief before production"]
+
+[[template]]
+id = "ads.brief.ar-eg-full-cost-drawer-organiser"
+file = "ads/briefs/ar-eg-full-cost-drawer-organiser.json"
+language = "ar-EG"
+market = ["EG"]
+use = "Filled example, angle full_cost_upfront"
+placeholders = [
+  "cod_fee", "compartments", "delivery_days_max", "materials", "order_total", "price", "return_window_days", "shipping_cost", "width_max",
+  "width_min",
+]
+facts = [
+  "eg.penalty.misleading_ads.max", "eg.return.distance.days", "google.merchant.hidden.costs", "meta.policy.deceptive.claims",
+  "meta.policy.review.landing", "tiktok.policy.before.after", "tiktok.policy.exaggerated", "tiktok.policy.price.mismatch",
+]
+check_before_use = [
+  "Example for an invented product: copy the structure, replace product and claims", "Every claim proof_status is measured or document",
+  "Run ads/claim_checklist.md", "Owner approved the spend",
+]
+
+[[template]]
+id = "ads.brief.ar-sa-occasion-coffee-flask"
+file = "ads/briefs/ar-sa-occasion-coffee-flask.json"
+language = "ar-SA"
+market = ["SA"]
+use = "Filled example, angle occasion_use"
+placeholders = ["capacity", "cups", "measured_temp", "price", "shipping_cost", "start_temp", "test_hours"]
+facts = [
+  "meta.policy.deceptive.claims", "meta.policy.review.landing", "sa.ads.binding", "sa.ads.false_claims", "sa.ads.mawthooq.business_duty",
+  "sa.vat.rate", "tiktok.policy.exaggerated", "tiktok.policy.price.mismatch",
+]
+check_before_use = [
+  "Example for an invented product: copy the structure, replace product and claims", "Every claim proof_status is measured or document",
+  "Run ads/claim_checklist.md", "Owner approved the spend",
+]
+
+[[template]]
+id = "ads.brief.de-not-for-everyone-shopping-trolley"
+file = "ads/briefs/de-not-for-everyone-shopping-trolley.json"
+language = "de"
+market = ["DE"]
+use = "Filled example, angle not_for_everyone"
+placeholders = ["folded_depth", "max_load", "price", "shipping_cost"]
+facts = [
+  "eu.gpsr.listing_info", "eu.pricing.discount_30_days", "eu.pricing.total_price", "meta.policy.deceptive.claims",
+  "meta.policy.personal.attributes", "meta.policy.review.landing",
+]
+check_before_use = [
+  "Example for an invented product: copy the structure, replace product and claims", "Every claim proof_status is measured or document",
+  "Run ads/claim_checklist.md", "Owner approved the spend",
+]
+
+[[template]]
+id = "ads.brief.en-demonstration-laptop-stand"
+file = "ads/briefs/en-demonstration-laptop-stand.json"
+language = "en"
+market = ["GB"]
+use = "Filled example, angle demonstration"
+placeholders = ["folded_size", "height_high", "height_low", "max_load", "price", "return_window_days", "shipping_cost"]
+facts = [
+  "meta.policy.deceptive.claims", "meta.policy.health.claims.deceptive", "meta.policy.review.landing", "tiktok.ads.ai_disclosure",
+  "tiktok.policy.exaggerated", "tiktok.policy.price.mismatch",
+]
+check_before_use = [
+  "Example for an invented product: copy the structure, replace product and claims", "Every claim proof_status is measured or document",
+  "Run ads/claim_checklist.md", "Owner approved the spend",
+]
+
+[[template]]
+id = "ads.brief.fr-how-we-checked-foldable-backpack"
+file = "ads/briefs/fr-how-we-checked-foldable-backpack.json"
+language = "fr"
+market = ["FR"]
+use = "Filled example, angle how_we_checked"
+placeholders = ["comfort_load", "folded_size", "price", "shipping_cost", "test_duration", "test_load"]
+facts = ["eu.consumer.withdrawal_days", "eu.pricing.total_price", "meta.policy.deceptive.claims", "meta.policy.review.landing"]
+check_before_use = [
+  "Example for an invented product: copy the structure, replace product and claims", "Every claim proof_status is measured or document",
+  "Run ads/claim_checklist.md", "Owner approved the spend",
+]
+
+[[template]]
+id = "ads.brief.tr-objection-phone-holder"
+file = "ads/briefs/tr-objection-phone-holder.json"
+language = "tr"
+market = ["TR"]
+use = "Filled example, angle objection_answer"
+placeholders = ["price", "return_window_days", "shipping_cost", "tested_phone_weight", "unsuitable_surfaces"]
+facts = [
+  "meta.policy.deceptive.claims", "meta.policy.review.landing", "tiktok.policy.exaggerated", "tiktok.policy.price.mismatch",
+  "tiktok.policy.site.mismatch", "tr.kdv.standard", "tr.return.days",
+]
+check_before_use = [
+  "Example for an invented product: copy the structure, replace product and claims", "Every claim proof_status is measured or document",
+  "Run ads/claim_checklist.md", "Owner approved the spend",
+]
+
+[[template]]
+id = "ads.claim_checklist"
+file = "ads/claim_checklist.md"
+language = "en"
+market = ["global"]
+use = "What may not be said, per platform and country"
+placeholders = []
+facts = [
+  "ae.ads.permit.fine", "ae.ads.permit.own_products", "ae.ads.permit.scope", "au.consumer.overseas_sellers", "au.consumer.reviews",
+  "eg.contest.notice", "eg.penalty.misleading_ads.max", "etsy.policy.photos", "etsy.policy.production-partner", "eu.gpsr.listing_info",
+  "eu.pricing.discount_30_days", "eu.pricing.total_price", "google.ads.misrep.hiding", "google.ads.misrep.suspension",
+  "google.merchant.hidden.costs", "google.merchant.unavailable.offers", "meta.policy.account.integrity.repeat", "meta.policy.appeal",
+  "meta.policy.before.after.cosmetic", "meta.policy.celebrity.bait", "meta.policy.circumvention", "meta.policy.counterfeit",
+  "meta.policy.deceptive.claims", "meta.policy.health.age18", "meta.policy.health.claims.deceptive", "meta.policy.personal.attributes",
+  "meta.policy.personal.attributes.example", "meta.policy.review.landing", "meta.policy.weightloss.sidebyside", "sa.ads.binding",
+  "sa.ads.false_claims", "sa.ads.mawthooq.business_duty", "stripe.restricted.claims", "stripe.restricted.counterfeit",
+  "stripe.restricted.deceptive", "stripe.restricted.nutra", "tiktok.ads.ai_disclosure", "tiktok.ads.ai_label_methods",
+  "tiktok.ads.ai_voice_clone", "tiktok.policy.before.after", "tiktok.policy.exaggerated", "tiktok.policy.price.mismatch",
+  "tiktok.policy.site.mismatch", "tiktok.suspension.landing.change", "uk.dmcc.fake_reviews", "uk.dmcc.false_urgency",
+  "uk.dmcc.max_penalty_pct", "us.ftc.fake_reviews.penalty", "us.ftc.shipping_rule.default_days",
+]
+check_before_use = ["Policy facts are under 90 days old, or re-read the live policy page"]
+
+[[template]]
+id = "ads.ugc_brief.en"
+file = "ads/ugc_creator_brief.en.md"
+language = "en"
+market = ["US", "GB", "AE"]
+use = "Brief, terms and outreach message for a paid creator video"
+placeholders = [
+  "ad_platforms", "agent_name", "agreement_date", "angle_sentence", "approved_claims", "creator_fee", "creator_name", "creator_video_topic",
+  "delivery_method", "draft_date", "final_date", "price_or_offer_line", "product_name", "store_name", "trial_days", "trial_fee",
+  "usage_months",
+]
+facts = [
+  "ae.ads.permit.scope", "creator.price.ugc.paid.2026", "creator.price.ugc.us.influee.2026", "sa.ads.mawthooq.business_duty",
+  "uk.dmcc.fake_reviews", "us.ftc.fake_reviews.penalty",
+]
+check_before_use = ["Creator has really used the product", "Licence or permit checked where required", "Usage rights agreed in writing", "Owner approved the fee"]
+
+[[template]]
+id = "ads.ugc_brief.ar-eg"
+file = "ads/ugc_creator_brief.ar-EG.md"
+language = "ar-EG"
+market = ["EG"]
+use = "Brief, terms and outreach message for a paid creator video"
+placeholders = [
+  "ad_platforms", "agent_name", "agreement_date", "angle_sentence", "approved_claims", "creator_fee", "creator_name", "creator_video_topic",
+  "delivery_method", "draft_date", "final_date", "price_or_offer_line", "product_name", "store_name", "trial_days", "trial_fee",
+  "usage_months",
+]
+facts = ["creator.price.ugc.paid.2026", "eg.penalty.misleading_ads.max"]
+check_before_use = ["Creator has really used the product", "Licence or permit checked where required", "Usage rights agreed in writing", "Owner approved the fee"]
+
+[[template]]
+id = "ads.ugc_brief.ar-sa"
+file = "ads/ugc_creator_brief.ar-SA.md"
+language = "ar-SA"
+market = ["SA", "AE"]
+use = "Brief, terms and outreach message for a paid creator video"
+placeholders = [
+  "ad_platforms", "agent_name", "agreement_date", "angle_sentence", "approved_claims", "creator_fee", "creator_licence_number",
+  "creator_name", "creator_video_topic", "delivery_method", "draft_date", "final_date", "licence_expiry", "price_or_offer_line",
+  "product_name", "store_name", "trial_days", "trial_fee", "usage_months",
+]
+facts = [
+  "ae.ads.permit.fine", "ae.ads.permit.scope", "creator.price.ugc.paid.2026", "sa.ads.binding", "sa.ads.false_claims",
+  "sa.ads.mawthooq.business_duty",
+]
+check_before_use = ["Creator has really used the product", "Licence or permit checked where required", "Usage rights agreed in writing", "Owner approved the fee"]
+
+[[template]]
+id = "ads.ugc_brief.tr"
+file = "ads/ugc_creator_brief.tr.md"
+language = "tr"
+market = ["TR"]
+use = "Brief, terms and outreach message for a paid creator video"
+placeholders = [
+  "ad_platforms", "agent_name", "agreement_date", "angle_sentence", "approved_claims", "creator_fee", "creator_name", "creator_video_topic",
+  "delivery_method", "draft_date", "final_date", "price_or_offer_line", "product_name", "store_name", "trial_days", "trial_fee",
+  "usage_months",
+]
+facts = ["creator.price.ugc.paid.2026", "tr.creator.bank_account", "tr.creator.withholding"]
+check_before_use = ["Creator has really used the product", "Licence or permit checked where required", "Usage rights agreed in writing", "Owner approved the fee"]
+
+[[template]]
+id = "approvals.ar-eg"
+file = "approvals/ar-EG.md"
+language = "ar-EG"
+market = ["global"]
+use = "Owner approval requests before spending, publishing or paying, plus result messages"
+placeholders = [
+  "actual_cost", "actual_result", "ad_platform", "affected_ads", "amount", "approval_id", "bank_check_result", "campaign_name",
+  "cancel_path", "cash_after", "channel_name", "content_cost", "content_type", "daily_budget", "data_as_of", "days_of_stock",
+  "delivered_orders", "dispute_fee", "done_at", "error_plain", "expires_at", "extra_spend", "first_order_qty", "free_alternative",
+  "goods_outcome", "invoice_number", "landed_cost", "legal_deadline", "lookback_days", "main_risk", "margin", "market_name",
+  "max_cost_per_order", "max_spend", "message_cost", "monthly_cost", "net_result", "new_budget", "next_review_date", "next_step",
+  "old_budget", "old_margin", "old_price", "order_number", "payment_reversal", "payment_stage", "permissions", "plan_name", "preview_url",
+  "price", "product_name", "proof_url", "publish_time", "reason", "recipient_count", "refund_amount", "refund_terms", "renewal_date",
+  "sample_measured_date", "side_effects", "spent", "stock_now", "stop_rule", "stopped_at", "stopped_item", "supplier_name", "test_days",
+  "tool_name", "total_amount", "transfer_fee", "yearly_cost",
+]
+facts = ["meta.cli.paused_default", "meta.mcp.paused_default"]
+check_before_use = [
+  "One action per request", "All numbers read fresh from the source", "Reply comes from the owner's own account and names approval_id",
+  "Expired or changed request is never executed",
+  "Lines that say claims were checked or consents are stored are true, or the request is not sent",
+]
+
+# Placeholder meanings, grouped by where the value comes from. Money always carries its currency, measures their unit.
+
+# Set once per shop
+[placeholder.store]
+store_name = "Shop name as registered with the ad platforms"
+store_url = "https address of the shop"
+store_focus = "What the shop sells, in 3 to 8 words"
+store_platform = "Shop system that stores the orders, e.g. Shopify"
+legal_name = "Registered business name, exactly"
+legal_address = "Real address that receives mail. Never a virtual office you don't have"
+legal_representative = "Person who may sign for the business"
+registration_number = "Commercial register or licence number"
+vat_id = "Tax or VAT number; delete the line if not registered"
+support_email = "Monitored mailbox on the shop's domain"
+support_whatsapp = "Number with country code"
+support_phone = "Number a person answers"
+support_hours = "Days, hours and time zone"
+reply_hours = "Hours you really keep; measure the slowest 10%"
+privacy_email = "Mailbox for data requests"
+payment_providers = "Payment companies in use"
+ad_platforms = "Ad and analytics companies whose code or data feed is live; read it from the installed pixels and apps"
+transfer_countries = "Countries outside the buyer's where data goes, supplier's country included; 'none' if none"
+order_retention = "How long order records are kept, set by the tax adviser"
+agent_name = "Name shown to the reader. If an AI writes, say so in the shop's own way, e.g. 'store_name assistant'; never an invented person"
+withdrawal_url = "Page with the withdrawal button"
+mediator_name = "Consumer mediator the shop joined (FR)"
+last_updated = "Date of the last approved change"
+
+# Per market, from the delivery and returns setup
+[placeholder.market]
+ship_from_country = "Country the parcel really leaves from"
+courier_name = "Carrier the buyer will see"
+dispatch_days = "Working days to hand over; the 90% value of your own last 50 orders"
+delivery_days_min = "Working days, 10% value of measured parcels"
+delivery_days_max = "Working days, 90% value of measured parcels"
+delivery_from_date = "Order date + dispatch + minimum, local format"
+delivery_to_date = "Order date + dispatch + maximum, local format"
+delivery_date = "Promised date or range for this order"
+shipping_cost = "With currency, or 'free' if it really is"
+cod_fee = "Cash-on-delivery fee with currency; write 0 and the currency if none"
+tax_statement = "Fragment after the price, e.g. 'VAT included'; US: 'plus sales tax where it applies'"
+vat_sentence = "Full sentence on VAT; if not VAT-registered, don't say VAT is included"
+customs_statement = "Full sentence: who pays duty and tax. Say 'nothing to pay on delivery' only if the parcel ships duty-paid"
+return_window_days = "Days from delivery. At least the legal minimum: EG eg.return.distance.days, SA sa.return.days, TR tr.return.days, EU eu.consumer.withdrawal_days, GB uk.consumer.cancel_days; US and AE are the store's choice"
+refund_days = "Days to refund. Legal limit where known: EG eg.refund.deadline.days, GB uk.consumer.refund_days; elsewhere ask the reviewer"
+return_address = "Where returns go, never the factory by default"
+return_shipping_cost = "Real price of the return label with currency"
+return_exclusions = "Only categories the law of that market lets you exclude"
+return_courier = "Named return carrier (TR)"
+cod_refund_method = "How a cash buyer gets money back, e.g. bank transfer or wallet"
+payment_methods = "Methods live at checkout"
+notify_channel = "WhatsApp, SMS or email"
+damage_report_days = "Days you ask for; not a condition for legal rights"
+lost_after_days = "Days without a scan before you treat a parcel as lost"
+open_before_pay_answer = "Yes or no, as the courier contract allows"
+market_name = "Country name in the owner's language"
+
+# From the product record; measured on your own sample
+[placeholder.product]
+product_name = "Plain name of the object, no superlatives"
+main_use = "What it is used for, 2 to 5 words"
+lead_fact = "One sentence with the most useful measured fact"
+feature_1 = "What it does + the measured value"
+feature_2 = "As feature_1"
+feature_3 = "As feature_1"
+price = "Live price with currency, same as checkout"
+dimensions = "Measured, with unit"
+weight = "Measured, with unit"
+materials = "From the supplier's document, checked on the sample"
+compatibility = "Models or sizes tested"
+compatibility_answer = "Direct yes or no with the condition"
+country_of_origin = "From the invoice"
+care_instructions = "One line"
+box_contents = "Count every part in the sample box"
+not_suitable_for = "Real limit, completes the sentence it stands in"
+sample_measured_date = "Date you measured the sample"
+model_number = "As printed on product or pack"
+manufacturer_name = "Legal name"
+manufacturer_address = "Postal address"
+manufacturer_email = "Electronic address"
+responsible_person_name = "EU responsible person, from their written mandate"
+responsible_person_address = "Postal address"
+responsible_person_email = "Electronic address"
+safety_warnings = "All warnings from the manual, in the page's language"
+landed_cost = "Per unit at the buyer's door, from playbook.landed"
+margin = "Per order after all costs except ads, with currency"
+height_low = "Measured"
+height_high = "Measured"
+folded_size = "Measured"
+folded_depth = "Measured"
+width_min = "Measured"
+width_max = "Measured"
+compartments = "Counted"
+max_load = "Lower of supplier test report and own test"
+capacity = "Measured with water"
+cups = "Counted in a test"
+test_hours = "Hours in your test"
+start_temp = "Measured, with unit"
+measured_temp = "Measured, with unit"
+test_load = "Measured on a scale"
+test_duration = "Timed"
+comfort_load = "From three testers"
+tested_phone_weight = "Heaviest phone tested, on a scale"
+unsuitable_surfaces = "Surfaces where the test failed"
+
+# From the order, the carrier or the support case, read at send time
+[placeholder.order]
+customer_name = "As the buyer typed it. Don't add a title or guess gender"
+order_number = "Shop order name"
+items = "Quantity x name, one per line"
+order_total = "All-in total with currency"
+amount_due = "What the driver collects; for prepaid write that nothing is due"
+delivery_address = "As stored; mask it in group chats"
+tracking_number = "Carrier number"
+tracking_url = "Carrier's own page"
+order_date = "Date and time zone"
+delivered_date = "From the carrier scan"
+courier_reason = "Carrier's reason, translated to plain words"
+deposit_amount = "With currency; not more than the delivery fee"
+deposit_method = "Business payment method with the shop's name on it, never a personal account"
+deposit_reason = "True reason, e.g. custom item or an earlier order came back"
+last_scan = "Place, date, status"
+promised_date = "Date the buyer was given"
+new_date = "Date you can keep; ask the supplier for proof first"
+delay_reason = "One true sentence, no blame"
+reply_deadline = "Date to answer by"
+next_update_date = "Date you will write again; create the task when you send"
+lost_date = "Date you will treat the parcel as lost"
+partial_refund = "With currency; about 30% to start, see tactic.returns.partial-refund-keep"
+refund_amount = "With currency"
+refund_method = "Card, wallet or bank account type, never the full number"
+refund_date = "Date sent"
+refund_reference = "Provider's reference"
+refund_expected_by = "Date it should show"
+return_deadline = "Date"
+return_code = "Carrier return code (TR)"
+review_url = "Direct form for this product"
+review_incentive_line = "Empty, or: 'As a thank-you you get X for any review, good or bad. We mark such reviews.'"
+what_went_wrong = "One true sentence"
+action_taken = "What was changed, fits after the verb in the text"
+dispute_id = "From the processor"
+dispute_reason = "Copied from the dispute screen"
+buyer_contact_summary = "What the thread shows, e.g. 'wrote on 3 May that the parcel had arrived'"
+
+# Marketing messages
+[placeholder.flow]
+offer_line = "Empty, or one offer that is live now, with its real end date and conditions"
+cart_url = "Recovery link"
+referral_reward = "What each side gets, fits the sentence"
+referral_url = "Personal link"
+referred_line = "Empty, or 'A friend sent you to us' if the buyer came by referral"
+whats_new_line = "One true piece of news about the shop or range"
+consent_date = "From the consent log"
+unsubscribe_url = "One-click link"
+
+# Sourcing
+[placeholder.supplier]
+supplier_name = "Name on the licence and the bank account"
+reference_link = "Listing or picture you own the right to share"
+first_order_qty = "Units"
+second_qty = "Next price break"
+third_qty = "Largest realistic order"
+sample_qty = "2 or 3"
+destination_country = "Where buyers are"
+required_certificates = "From the importer or a test lab for that country; not from the supplier"
+decision_date = "Date"
+missing_points = "Numbers of the unanswered points"
+quoted_price = "With currency and trade term"
+target_price = "From the unit economics, not a guess"
+trade_condition = "What the price depends on, e.g. deposit or order size; fits after 'if'"
+decline_reason = "True and short"
+tolerance = "Per measure"
+major_defect_limit = "Percent of the batch"
+minor_defect_limit = "Percent of the batch"
+deposit_percent = "Percent"
+ready_date = "Date"
+late_penalty = "Percent of the price"
+cancel_after_days = "Days"
+claim_days = "Days after arrival"
+
+# Creator work
+[placeholder.creator]
+creator_name = "Public name"
+creator_licence_number = "KSA or UAE licence, checked on the regulator's site"
+licence_expiry = "Date"
+creator_video_topic = "Topic of a real video you watched"
+angle_sentence = "The brief's promise in one sentence"
+approved_claims = "Only claims with proof_status measured or document"
+price_or_offer_line = "Exact price sentence, or 'don't mention price'"
+trial_days = "Days"
+trial_fee = "With currency"
+creator_fee = "With currency, before tax"
+draft_date = "Date"
+final_date = "Date"
+delivery_method = "Shared folder or similar"
+usage_months = "6 or more if you plan to run ads"
+agreement_date = "Date"
+
+# Owner approvals; every number read fresh
+[placeholder.approval]
+approval_id = "Short unique code, new for every request"
+expires_at = "Date, time and time zone; 24 hours by default, less if a price can move"
+data_as_of = "Time the numbers were read"
+reason = "One or two sentences with the numbers behind it"
+main_risk = "The most likely way this loses money"
+preview_url = "Link the owner can open; not a public page"
+campaign_name = "As on the platform"
+ad_platform = "Platform and account name"
+daily_budget = "With currency"
+test_days = "Days"
+max_spend = "Hard cap with currency, tax and fees included"
+stop_rule = "Number that stops it early"
+old_budget = "With currency"
+new_budget = "With currency"
+extra_spend = "With currency"
+lookback_days = "Days"
+spent = "With currency"
+delivered_orders = "Delivered and paid, not placed"
+net_result = "After goods, delivery, fees, returns and ads"
+max_cost_per_order = "From the unit economics"
+content_type = "Post, video, story"
+channel_name = "Account or sending number"
+publish_time = "Date, time, time zone"
+content_cost = "With currency, 0 if none"
+recipient_count = "After removing opt-outs"
+message_cost = "Count x price per message from the facts"
+payment_stage = "Deposit, balance or full"
+invoice_number = "From the supplier's invoice"
+amount = "In the supplier's currency"
+transfer_fee = "With currency"
+total_amount = "In the owner's currency with the rate used"
+cash_after = "Cash left after paying and after refunds owed"
+stock_now = "Sellable units"
+days_of_stock = "Stock / average daily delivered"
+bank_check_result = "Same as last time, or CHANGED"
+payment_reversal = "What protection exists and until when; 'none' if none"
+old_price = "With currency"
+old_margin = "With currency"
+affected_ads = "Count"
+goods_outcome = "Coming back, kept by the buyer, or lost"
+legal_deadline = "Date from the market's rule"
+dispute_fee = "From the processor's fact"
+tool_name = "Name"
+plan_name = "Name"
+monthly_cost = "With currency and tax"
+yearly_cost = "With currency"
+renewal_date = "Date"
+free_alternative = "Name or 'none'"
+permissions = "In plain words"
+cancel_path = "Where to click"
+refund_terms = "One sentence"
+stopped_item = "Ad, campaign or flow"
+stopped_at = "Time and zone"
+done_at = "Time and zone"
+actual_result = "Read back from the platform, not assumed"
+actual_cost = "With currency"
+proof_url = "Link or reference"
+next_review_date = "Date"
+error_plain = "What failed, in plain words"
+side_effects = "What was spent or changed; 'nothing' only if checked"
+next_step = "One step"

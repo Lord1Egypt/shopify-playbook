@@ -1,0 +1,147 @@
+# Which simulated business models each route can really run, and on which platforms (ids from data/platforms.toml).
+# evidence: "simulated" = results/feasibility.csv applies; "unit" = only unit economics apply (traffic is not bought).
+# Used by: python3 -m playbook choose
+
+[[path]]
+route = "eg-sole-trader-cod-paymob"
+models = ["cod_stock"]
+platforms = ["easyorders", "woocommerce", "shopify"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-taager"
+models = ["cod_dropship"]
+platforms = ["taager", "easyorders"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-gulf-cod-zambeel"
+models = ["cod_dropship"]
+platforms = ["zambeel", "shopify"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-local-marketplaces"
+models = ["marketplace_stock"]
+platforms = ["amazon_eg", "noon"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-etsy-payoneer"
+models = ["print_on_demand", "digital"]
+platforms = ["etsy"]
+evidence = "unit"
+
+[[path]]
+route = "eg-digital-mor"
+models = ["digital"]
+platforms = ["gumroad"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-us-llc-wyoming"
+models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
+platforms = ["shopify", "woocommerce"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-us-llc-delaware-atlas"
+models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
+platforms = ["shopify", "woocommerce"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-uk-ltd"
+models = ["china_dropship", "local_dropship", "print_on_demand", "private_label"]
+platforms = ["shopify", "woocommerce", "onbuy"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-amazon-us-payoneer"
+models = ["marketplace_stock"]
+platforms = ["amazon_us"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-uae-free-zone"
+models = ["china_dropship", "cod_stock", "private_label", "marketplace_stock"]
+platforms = ["shopify", "noon", "amazon_ae"]
+evidence = "simulated"
+
+[[path]]
+route = "eg-paypal"
+models = ["print_on_demand", "digital"]
+platforms = ["woocommerce", "shopify"]
+evidence = "simulated"
+
+[[path]]
+route = "tr-sole-trader-iyzico-marketplaces"
+models = ["cod_stock", "local_dropship", "marketplace_stock", "private_label"]
+platforms = ["ikas", "trendyol", "hepsiburada", "amazon_tr"]
+evidence = "simulated"
+
+[[path]]
+route = "tr-amazon-individual"
+models = ["marketplace_stock"]
+platforms = ["amazon_tr"]
+evidence = "simulated"
+
+[[path]]
+route = "tr-micro-export-etsy"
+models = ["print_on_demand", "digital"]
+platforms = ["etsy"]
+evidence = "unit"
+
+[[path]]
+route = "sa-citizen-freelance-salla"
+models = ["cod_dropship", "cod_stock", "china_dropship"]
+platforms = ["salla", "zid"]
+evidence = "simulated"
+
+[[path]]
+route = "sa-national-commercial-register"
+models = ["cod_stock", "private_label", "marketplace_stock", "china_dropship"]
+platforms = ["salla", "zid", "noon", "amazon_sa"]
+evidence = "simulated"
+
+[[path]]
+route = "sa-resident-foreigner"
+models = ["cod_dropship"]
+platforms = ["zambeel"]
+evidence = "simulated"
+
+[[path]]
+route = "ae-resident-etrader"
+models = ["cod_dropship", "cod_stock"]
+platforms = ["shopify", "zambeel"]
+evidence = "simulated"
+
+[[path]]
+route = "ae-trade-licence-shopify-payments"
+models = ["china_dropship", "cod_stock", "private_label", "marketplace_stock"]
+platforms = ["shopify", "noon", "amazon_ae"]
+evidence = "simulated"
+
+[[path]]
+route = "other-supported-country-sole-trader"
+models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "marketplace_stock", "digital", "high_ticket"]
+platforms = ["shopify", "woocommerce", "etsy", "ebay", "amazon_us"]
+evidence = "simulated"
+
+[[path]]
+route = "other-us-llc"
+models = ["china_dropship", "local_dropship", "print_on_demand", "private_label", "high_ticket", "digital"]
+platforms = ["shopify", "woocommerce"]
+evidence = "simulated"
+
+[[path]]
+route = "other-gulf-cod-platform"
+models = ["cod_dropship"]
+platforms = ["zambeel"]
+evidence = "simulated"
+
+[[path]]
+route = "other-digital-mor"
+models = ["digital"]
+platforms = ["gumroad"]
+evidence = "simulated"

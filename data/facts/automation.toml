@@ -779,57 +779,901 @@ confidence = "high"
 notes = "معاملات حقيقية من 2009 لـ 2011، قديمة: خد منها شكل السلوك مش الأسعار"
 
 [[gap]]
-question = "سعر Keepa API وعدد الـ tokens في الدقيقة"
-tried = "keepa.com/#!api وrevenuegeeks.com/software/keepa/api: ميزانية الـ fetch المشتركة خلصت (403) قبل ما تتقرا. تتقرا تاني"
-
-[[gap]]
-question = "هل Amazon لغت رسوم SP-API السنوية فعلا (عناوين البحث بتقول اتلغت مايو 2026)"
-tried = "ppc.land/amazon-drops-sp-api-fees-after-developer-pushback وdeveloper.amazonservices.com/spp-announcement: ما اتقروش، ميزانية الـ fetch خلصت. ما تعتمدش على أي رقم رسوم قبل القراءة"
-
-[[gap]]
-question = "حالة PA-API وشروط Creators API (عدد المبيعات المطلوب)"
-tried = "affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation: اترفضت بسبب الميزانية"
-
-[[gap]]
-question = "حد eBay Browse API في اليوم"
-tried = "صفحة get-started/api-call-limits اتقرت ومفيهاش Browse؛ develop/api/buy/api_call_limits اترفضت بسبب الميزانية"
-
-[[gap]]
-question = "حدود UN Comtrade API المجانية"
-tried = "comtradewiki.azurewebsites.net/?p=78: اترفضت بسبب الميزانية"
-
-[[gap]]
-question = "رخصة وحجم Olist وCriteo وعينة Google Merchandise Store على BigQuery"
-tried = "اتعمل بحث بس. الصفحات المطلوبة: kaggle (Olist)، ailab.criteo.com/?p=859، developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset. ما تستخدمش Olist تجاري قبل قراءة الرخصة"
-
-[[gap]]
-question = "قواعد Meta لعلامة AI info على الإعلانات"
-tried = "meta.com/en-gb/help/artificial-intelligence/355108217670024: الصفحة رجعت عنوان من غير نص"
-
-[[gap]]
-question = "هل حملات TikTok MCP بتتعمل متوقفة بشكل افتراضي"
-tried = "صفحة ads.tiktok.com وصفحة الـ blog ما ذكروش؛ business-api.tiktok.com/portal/docs/tiktok-ads-mcp-server/v1.3 رجعت من غير محتوى. افترض إنها ممكن تصرف على طول لحد ما تتأكد"
-
-[[gap]]
-question = "موعد قفل Google Content API وMCP بتاع Merchant API وصلاحياته"
-tried = "اتعمل بحث بس. الصفحات: developers.google.com/shopping-content/guides/sunset وdevelopers.google.com/merchant/api/latest-updates"
-
-[[gap]]
-question = "أسعار n8n وZapier وMake وMCP بتاع Wix وSquare وeBay"
-tried = "اتعمل بحث لأسعار Zapier بس (zapier.com/pricing.md)؛ مفيش صفحة اتقرت"
-
-[[gap]]
-question = "شروط Shopify API الخاصة بالأتمتة، وشروط TikTok Creative Center وAliExpress open platform"
-tried = "ما اتجربوش، الميزانية خلصت قبلهم"
-
-[[gap]]
 question = "Agentic Commerce Protocol بتاع OpenAI/Stripe بعد تراجع مارس 2026، وتفاصيل AP2"
 tried = "اتقرت مقالة TechCrunch وصفحة إطلاق OpenAI وUCP FAQ بس؛ مواصفات ACP وAP2 نفسها ما اتقرتش"
 
-[[gap]]
-question = "أسعار LLM وأدوات الصور والفيديو من الصفحات الرسمية"
-tried = "ما اتجربتش، الميزانية خلصت"
+[[fact]]
+id = "n8n.cloud.starter"
+market = "global"
+claim = "n8n Cloud Starter, 2,500 workflow executions, billed yearly"
+value = 20
+unit = "EUR/month"
+source_url = "https://n8n.io/vs/make/"
+source_type = "official"
+quote = "n8n Cloud tiers start at €20 per month for 2.5k workflow executions."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Charged per full run, not per step. An order webhook plus a 15-minute poll already uses about 2,900 runs a month: batch or self-host."
+
+[[fact]]
+id = "n8n.cloud.pro"
+market = "global"
+claim = "n8n Cloud Pro, 10,000 executions a month, billed yearly"
+value = 50
+unit = "EUR/month"
+source_url = "https://n8n.io/pricing"
+source_type = "official"
+quote = "€50"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "n8n.selfhosted"
+market = "global"
+claim = "n8n Community Edition can be self-hosted"
+value = "available"
+unit = "text"
+source_url = "https://n8n.io/pricing"
+source_type = "official"
+quote = "A standard, self-hosted version of n8n is available on GitHub."
+accessed = 2026-12-30
+confidence = "high"
+notes = "n8n's comparison page describes it as free under the sustainable use licence: you pay the server only. Default choice for an engineer owner."
+
+[[fact]]
+id = "zapier.professional"
+market = "global"
+claim = "Zapier Professional from, billed annually, 750 tasks"
+value = 19.99
+unit = "USD/month"
+source_url = "https://zapier.com/pricing"
+source_type = "official"
+quote = "$19.99"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Compare on steps, not runs: n8n bills one execution for a whole workflow."
+
+[[fact]]
+id = "zapier.mcp.task"
+market = "global"
+claim = "Zapier MCP call uses one task from 5 January 2027"
+value = 1
+unit = "task/call"
+source_url = "https://zapier.com/pricing"
+source_type = "official"
+quote = "a successful tool call through Zapier MCP will use 1 task from your plan's allowance."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Free until then."
+
+[[fact]]
+id = "make.core"
+market = "global"
+claim = "Make Core plan at 10,000 credits a month"
+value = 12
+unit = "USD/month"
+source_url = "https://www.make.com/en/pricing?pc=makeautomation2&utm=3"
+source_type = "official"
+quote = "$12"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "The page shows one price with a 'Save 25%' badge and does not say which billing period; the 10,000 default is read from its $1.20 per 1,000 rate."
+
+[[fact]]
+id = "make.free.credits"
+market = "global"
+claim = "Make free plan credits a month"
+value = 1000
+unit = "credits/month"
+source_url = "https://www.make.com/en/pricing?pc=makeautomation2&utm=3"
+source_type = "official"
+quote = "1,000 credits per month"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "2 active scenarios, 15-minute minimum interval: enough to test, not to run a store."
+
+[[fact]]
+id = "meta.ai_label.third_party"
+market = "global"
+claim = "Meta detects ads made with third-party AI tools and labels them"
+value = "AI info label"
+unit = "text"
+source_url = "https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/"
+source_type = "official"
+quote = "automatically detecting ads created or edited using third-party AI tools through industry-standard signals."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-06-01"
+notes = "Label sits in 'About this ad'. The pages read name no advertiser duty to self-declare for ordinary commercial ads; local law can still require it."
+
+[[fact]]
+id = "meta.ai_label.photoreal_human"
+market = "global"
+claim = "A photorealistic AI human made with Meta's tools gets the label beside Sponsored"
+value = "label beside Sponsored"
+unit = "text"
+source_url = "https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/"
+source_type = "official"
+quote = "the label will appear next to the Sponsored label (not behind the three-dot menu)."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-02-03"
+notes = "The June 2026 update moves AI info labels into 'About this ad'; regional law can change that."
+
+[[fact]]
+id = "meta.ai_label.minor_edit"
+market = "global"
+claim = "Meta AI edits that are not significant and show no photorealistic human get no label"
+value = "no label"
+unit = "text"
+source_url = "https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/"
+source_type = "official"
+quote = "these tools do not result in significant edits to the image or video and do not include a photorealistic human"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2025-02-03"
+
+[[fact]]
+id = "tiktok.mcp.unattended"
+market = "global"
+claim = "TikTok says agents can run ad workflows without step-by-step approval"
+value = "no built-in step approval"
+unit = "text"
+source_url = "https://ads.tiktok.com/resources/help/article/about-tiktok-for-business-mcp-server?lang=en"
+source_type = "official"
+quote = "without human intervention at every step"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Unlike [F:meta.mcp.paused_default], nothing says new campaigns start paused. Own advice: create disabled where the tool allows it, read the status back, and cap the account budget first."
+
+[[fact]]
+id = "google.content_api.sunset"
+market = "global"
+claim = "Google Content API for Shopping was sunset"
+value = "2026-08-18"
+unit = "date"
+source_url = "https://developers.google.com/shopping-content/guides/sunset"
+source_type = "official"
+quote = "Content API for Shopping was sunset on August 18, 2026."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-07"
+notes = "Build product feeds on Merchant API only."
+
+[[fact]]
+id = "google.content_api.shutdown"
+market = "global"
+claim = "Google Content API: all calls fail from early 2027"
+value = "early 2027"
+unit = "date"
+source_url = "https://developers.google.com/shopping-content/guides/sunset"
+source_type = "official"
+quote = "Full shutdown. All endpoints are turned down and all requests fail."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-12-07"
+notes = "Without an extension calls already fail intermittently with HTTP 410; the extension form closed on 11 December 2026. Reject any feed app or library still on Content API."
+
+[[fact]]
+id = "amazon.creators_api.access_loss"
+market = "global"
+claim = "Amazon Creators API access is lost with no qualified referred sale for"
+value = 30
+unit = "days"
+source_url = "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates"
+source_type = "official"
+quote = "lose access to Creators API if it has not generated qualified referring sales for a consecutive 30-day period."
+accessed = 2026-12-30
+confidence = "high"
+notes = "It is an affiliate API, not a product research feed. Do not make a pricing or research job depend on it."
+
+[[fact]]
+id = "amazon.creators_api.daily"
+market = "global"
+claim = "Amazon Creators API starting daily limit"
+value = 8640
+unit = "requests/day"
+source_url = "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates"
+source_type = "official"
+quote = "a cumulative daily maximum of 8640 requests per day (8640 TPD)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "One request a second, first 30 days; after that it grows with shipped revenue."
+
+[[fact]]
+id = "amazon.paapi5.status"
+market = "global"
+claim = "Amazon PA-API 5 is deprecated; Creators API replaces it"
+value = "deprecated"
+unit = "text"
+source_url = "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation"
+source_type = "official"
+quote = "the supported successor"
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "amazon.spapi.fees.cancelled"
+market = "global"
+claim = "Amazon dropped the planned SP-API annual and usage fees"
+value = "fees cancelled"
+unit = "text"
+source_url = "https://developer.amazonservices.com/cancellation-of-sp-api-fees"
+source_type = "official"
+quote = "we have decided that we will not move forward with the SP-API usage and annual fees at this time."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Supersedes the 1,400 USD annual fee announced earlier. 'At this time' leaves the door open."
+
+[[fact]]
+id = "keepa.api.starter"
+market = "global"
+claim = "Keepa API entry tier, 20 tokens a minute"
+value = 49
+unit = "EUR/month"
+source_url = "https://revenuegeeks.com/software/keepa/api"
+source_type = "secondary"
+quote = "Keepa API Starter costs €49 per month for 20 tokens a minute."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+
+[[fact]]
+id = "keepa.api.token_cost"
+market = "global"
+claim = "Keepa standard product lookup cost in tokens"
+value = "1 token"
+unit = "text"
+source_url = "https://revenuegeeks.com/software/keepa/api"
+source_type = "secondary"
+quote = "A standard product lookup costs one token."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "Starter gives up to 28,800 lookups a day (20 x 1,440) if used around the clock."
+
+[[fact]]
+id = "keepa.api.token_expiry"
+market = "global"
+claim = "Unused Keepa tokens expire after"
+value = 60
+unit = "minutes"
+source_url = "https://revenuegeeks.com/software/keepa/api"
+source_type = "secondary"
+quote = "Each token expires after 60 minutes."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-12"
+notes = "Run a steady trickle, not a nightly burst."
+
+[[fact]]
+id = "ebay.browse.daily"
+market = "global"
+claim = "eBay Browse API default daily calls"
+value = 5000
+unit = "calls/day"
+source_url = "https://developer.ebay.com/develop/api/buy/api_call_limits"
+source_type = "official"
+quote = "All methods except getItems: 5000 API calls per day"
+accessed = 2026-12-30
+confidence = "high"
+notes = "getItems has its own 5,000. More needs eBay's Application Growth Check."
+
+[[fact]]
+id = "comtrade.free.calls"
+market = "global"
+claim = "UN Comtrade free registered key, calls a day"
+value = 500
+unit = "calls/day"
+source_url = "https://comtradewiki.azurewebsites.net/?p=78"
+source_type = "official"
+quote = "500 calls/day"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Free source for import demand by HS code and country."
+
+[[fact]]
+id = "comtrade.free.records"
+market = "global"
+claim = "UN Comtrade free registered key, records per call"
+value = 100000
+unit = "records/call"
+source_url = "https://comtradewiki.azurewebsites.net/?p=78"
+source_type = "official"
+quote = "max 100K records per call"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "comtrade.preview.records"
+market = "global"
+claim = "UN Comtrade without a key, records per call"
+value = 500
+unit = "records/call"
+source_url = "https://comtradewiki.azurewebsites.net/?p=78"
+source_type = "official"
+quote = "Limited to 500 records and 1 single period and product per call."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "dataset.criteo_uplift.licence"
+market = "global"
+claim = "Criteo uplift dataset licence: no commercial use"
+value = "CC BY-NC-SA 4.0"
+unit = "text"
+source_url = "https://huggingface.co/datasets/criteo/criteo-uplift"
+source_type = "dataset"
+quote = "cc-by-nc-sa-4.0"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Learning and method tests only; do not ship a model trained on it in a paid product."
+
+[[fact]]
+id = "dataset.criteo_uplift.rows"
+market = "global"
+claim = "Criteo uplift dataset size"
+value = 13979592
+unit = "rows"
+source_url = "https://huggingface.co/datasets/criteo/criteo-uplift"
+source_type = "dataset"
+quote = "Rows: 13,979,592"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Same page also says 25M rows in its intro."
+
+[[fact]]
+id = "dataset.criteo_uplift.conversion"
+market = "global"
+claim = "Criteo uplift dataset average conversion rate"
+value = 0.292
+unit = "percent"
+source_url = "https://huggingface.co/datasets/criteo/criteo-uplift"
+source_type = "dataset"
+quote = "Average Conversion Rate: .00292"
+accessed = 2026-12-30
+confidence = "high"
+derived = ".00292 x 100"
+notes = "Per user exposed or held out, not per click. A realistic prior for how rare conversions are in display ads."
+
+[[fact]]
+id = "dataset.criteo_attribution.licence"
+market = "global"
+claim = "Criteo attribution dataset licence: no commercial use"
+value = "CC BY-NC-SA 4.0"
+unit = "text"
+source_url = "https://huggingface.co/datasets/criteo/criteo-attribution-dataset"
+source_type = "dataset"
+quote = "cc-by-nc-sa-4.0"
+accessed = 2026-12-30
+confidence = "high"
+notes = "30 days of traffic, 16.5M impressions, 45K conversions, 700 campaigns."
+
+[[fact]]
+id = "dataset.ga4_sample.range"
+market = "global"
+claim = "Google Merchandise Store GA4 sample covers three months"
+value = "2020-11-01 to 2021-01-31"
+unit = "date"
+source_url = "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset.md"
+source_type = "dataset"
+quote = "for three months from 2020-11-01 to 2021-01-31."
+accessed = 2026-12-30
+confidence = "high"
+notes = "BigQuery ga4_obfuscated_sample_ecommerce. Values partly masked and internal consistency is limited: use for funnel SQL, not as a benchmark. No licence text on the page."
+
+[[fact]]
+id = "dataset.olist.orders"
+market = "BR"
+claim = "Olist Brazilian e-commerce dataset size"
+value = 100000
+unit = "orders"
+source_url = "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+source_type = "dataset"
+quote = "100,000 Orders with product, customer and reviews info."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.api_terms.admin_automation"
+market = "global"
+claim = "Shopify API terms ban bypassing API limits to automate the admin"
+value = "banned"
+unit = "text"
+source_url = "https://www.shopify.com/legal/api-terms"
+source_type = "official"
+quote = "not bypass Shopify API restrictions for any reason, including automating administrative functions"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-07"
+notes = "Clause 2.3.9 continues 'of the Merchant Store Admin'. Automate through API scopes; never drive the admin with a browser bot."
+
+[[fact]]
+id = "shopify.api_terms.data_collection"
+market = "global"
+claim = "Shopify API terms ban systematic data collection and product indexes"
+value = "banned"
+unit = "text"
+source_url = "https://www.shopify.com/legal/api-terms"
+source_type = "official"
+quote = "not use the Shopify API to conduct any systematic or automated data collection activities (including scraping,"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-07"
+notes = "Clause 2.3.14. Do not use Shopify API credentials to research competitors."
+
+[[fact]]
+id = "shopify.api_terms.ai_training"
+market = "global"
+claim = "Shopify API terms ban training AI on store data without consent"
+value = "consent needed"
+unit = "text"
+source_url = "https://www.shopify.com/legal/api-terms"
+source_type = "official"
+quote = "(i) create, develop, train, fine tune, or improve any machine learning or artificial intelligence systems,"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-07"
+notes = "Clause 2.3.24 covers derived and anonymous data too. Exception: Shopify's written consent, or the merchant's consent for its own store. Your own store: record the consent."
+
+[[fact]]
+id = "shopify.api_terms.termination"
+market = "global"
+claim = "Shopify may cut API access at any time"
+value = "sole discretion"
+unit = "text"
+source_url = "https://www.shopify.com/legal/api-terms"
+source_type = "official"
+quote = "Access to the Shopify API may be terminated or suspended by Shopify at any time and at Shopify’s sole discretion."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-10-07"
+notes = "Keep a daily export of products, customers and orders outside Shopify."
+
+[[fact]]
+id = "shopify.bulk.mutation.concurrent"
+market = "global"
+claim = "Bulk mutation operations at once, per app and shop (API 2026-01 and later)"
+value = 5
+unit = "operations"
+source_url = "https://shopify.dev/docs/api/usage/bulk-operations/imports"
+source_type = "official"
+quote = "each app can run up to five bulk mutation operations per shop simultaneously."
+accessed = 2026-12-30
+confidence = "high"
+derived = "five = 5"
+notes = "Only one at a time on older API versions."
+
+[[fact]]
+id = "shopify.bulk.mutation.file"
+market = "global"
+claim = "Bulk mutation input file limit"
+value = 100
+unit = "MB"
+source_url = "https://shopify.dev/docs/api/usage/bulk-operations/imports"
+source_type = "official"
+quote = "The size of the JSONL file can't exceed 100MB."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "shopify.bulk.mutation.hours"
+market = "global"
+claim = "Bulk mutation must finish within"
+value = 24
+unit = "hours"
+source_url = "https://shopify.dev/docs/api/usage/bulk-operations/imports"
+source_type = "official"
+quote = "The bulk mutation operation has to complete within 24 hours."
+accessed = 2026-12-30
+confidence = "high"
+notes = "After that it is marked failed; make imports idempotent in case part of the file was applied (own advice)."
+
+[[fact]]
+id = "shopify.bulk.query.concurrent"
+market = "global"
+claim = "Bulk query operations at once, per app and shop (API 2026-01 and later)"
+value = 5
+unit = "operations"
+source_url = "https://shopify.dev/docs/api/usage/bulk-operations/queries"
+source_type = "official"
+quote = "each app can run up to five bulk query operations per shop simultaneously"
+accessed = 2026-12-30
+confidence = "high"
+derived = "five = 5"
+
+[[fact]]
+id = "shopify.bulk.query.connections"
+market = "global"
+claim = "Bulk query maximum connections"
+value = 5
+unit = "connections"
+source_url = "https://shopify.dev/docs/api/usage/bulk-operations/queries"
+source_type = "official"
+quote = "Maximum of five total connections in the query."
+accessed = 2026-12-30
+confidence = "high"
+derived = "five = 5"
+notes = "And at most two nested levels."
+
+[[fact]]
+id = "shopify.bulk.result.expiry"
+market = "global"
+claim = "Bulk result file link expires after"
+value = "one week"
+unit = "text"
+source_url = "https://shopify.dev/docs/api/usage/bulk-operations/queries"
+source_type = "official"
+quote = "the URLs return will be signed (authenticated) and will expire after one week."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Download at once."
+
+[[fact]]
+id = "klaviyo.mcp.send"
+market = "global"
+claim = "Klaviyo MCP can send a campaign to real customers"
+value = "can send"
+unit = "text"
+source_url = "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools.md"
+source_type = "official"
+quote = "Send a campaign to its configured audience."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The send_campaign line carries no confirmation note, unlike the scheduling tools. Block this tool in the agent's allow-list, or run the server read-only."
+
+[[fact]]
+id = "klaviyo.mcp.schedule_confirm"
+market = "global"
+claim = "Klaviyo MCP scheduling asks for confirmation"
+value = "confirmation required"
+unit = "text"
+source_url = "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools.md"
+source_type = "official"
+quote = "Schedule a campaign message to send. Requires your confirmation."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Prefer schedule over send: it leaves a window to cancel."
+
+[[fact]]
+id = "meta.marketing_api.latest"
+market = "global"
+claim = "Latest Meta Marketing API version, introduced 4 November 2026"
+value = "v27.0"
+unit = "text"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog.md"
+source_type = "official"
+quote = "The latest Graph API version is: v27.0"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "meta.marketing_api.v25_end"
+market = "global"
+claim = "Meta Marketing API v25.0 works until"
+value = "2027-02-23"
+unit = "date"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog.md"
+source_type = "official"
+quote = "v25.0 | February 18, 2026 | February 23, 2027"
+accessed = 2026-12-30
+confidence = "high"
+notes = "v24.0 ended 10 November 2026. Any code pinned to v25 breaks within two months; start on v27."
+
+[[fact]]
+id = "meta.marketing_api.support_days"
+market = "global"
+claim = "Meta supports the previous Marketing API version for at least"
+value = 90
+unit = "days"
+source_url = "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/versioning"
+source_type = "official"
+quote = "Meta continues to support the previous version of the Marketing API for at least 90 days."
+accessed = 2026-12-30
+confidence = "high"
+notes = "After that calls fail or are upgraded silently: check the changelog each quarter."
+
+[[fact]]
+id = "woocommerce.api.batch.max"
+market = "global"
+claim = "WooCommerce REST batch limit per request"
+value = 100
+unit = "objects"
+source_url = "https://developer.woocommerce.com/docs/apis/rest-api/v2/products/"
+source_type = "official"
+quote = "By default it's limited to up to 100 objects to be created, updated or deleted."
+accessed = 2026-12-30
+confidence = "high"
+notes = "v2 page. Own advice: start at 25 to 50 on shared hosting and raise it while watching timeouts."
+
+[[fact]]
+id = "llm.claude.opus56.input"
+market = "global"
+claim = "Claude Opus 5.6 input price"
+value = 4
+unit = "USD/MTok"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "$4 / MTok"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "llm.claude.opus56.output"
+market = "global"
+claim = "Claude Opus 5.6 output price"
+value = 20
+unit = "USD/MTok"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "$20 / MTok"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "llm.claude.sonnet56.input"
+market = "global"
+claim = "Claude Sonnet 5.6 input price"
+value = 2
+unit = "USD/MTok"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "$2 / MTok"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "llm.claude.sonnet56.output"
+market = "global"
+claim = "Claude Sonnet 5.6 output price"
+value = 10
+unit = "USD/MTok"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "$10 / MTok"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "llm.claude.haiku55.input"
+market = "global"
+claim = "Claude Haiku 5.5 input price, prompts up to 100,000 tokens"
+value = 0.1
+unit = "USD/MTok"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "$0.10 / MTok"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Output 0.50. Above 100,000 tokens: 0.50 in, 2.50 out. Enough for tagging reviews, tickets and product titles."
+
+[[fact]]
+id = "llm.claude.batch"
+market = "global"
+claim = "Claude Batch API discount"
+value = 50
+unit = "percent"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "The Batch API allows asynchronous processing of large volumes of requests with a 50 percent discount on both input and output tokens."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Use for catalogue copy and translation."
+
+[[fact]]
+id = "llm.claude.websearch"
+market = "global"
+claim = "Claude API web search price per 1,000 searches"
+value = 10
+unit = "USD"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing?hl=en"
+source_type = "official"
+quote = "web search costs **$10 USD per 1,000 searches**"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Search tokens are billed on top."
+
+[[fact]]
+id = "llm.openai.gpt62sol.input"
+market = "global"
+claim = "OpenAI gpt-6.2-sol input price (output 10 USD)"
+value = 2
+unit = "USD/MTok"
+source_url = "https://developers.openai.com/api/docs/pricing.md"
+source_type = "official"
+quote = "| gpt-6.2-sol | $2.00 | $10.00 | $0.10 |"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "llm.openai.gpt54nano.input"
+market = "global"
+claim = "OpenAI gpt-5.4-nano input price (output 1.25 USD)"
+value = 0.2
+unit = "USD/MTok"
+source_url = "https://developers.openai.com/api/docs/pricing.md"
+source_type = "official"
+quote = "| gpt-5.4-nano | $0.20 | $1.25 | $0.02 |"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "img.openai.gptimage2.output"
+market = "global"
+claim = "OpenAI gpt-image-2 image output price, per million tokens"
+value = 30
+unit = "USD/MTok"
+source_url = "https://developers.openai.com/api/docs/pricing.md"
+source_type = "official"
+quote = "| gpt-image-2 | Image | $8.00 | $30.00 | $2.00 |"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Billed by token, so cost per image depends on size and quality."
+
+[[fact]]
+id = "llm.gemini38flash.input.2027"
+market = "global"
+claim = "Gemini 3.8 Flash input price from 1 January 2027"
+value = 1.5
+unit = "USD/MTok"
+source_url = "https://aistudio.google.com/docs/pricing"
+source_type = "official"
+quote = "$1.50 starting January 1, 2027."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Doubles from 0.75 on that day; output goes 3.75 to 7.50. Re-run cost models built on 2026 prices."
+
+[[fact]]
+id = "img.gemini.nanobanana3.1k"
+market = "global"
+claim = "Gemini image model gemini-nano-banana-3, one 1K image"
+value = 0.0336
+unit = "USD/image"
+source_url = "https://aistudio.google.com/docs/pricing"
+source_type = "official"
+quote = "Equivalent to $0.0336 per 1K image,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "2K 0.0504, 4K 0.113. Thirty test images cost about 1 USD."
+
+[[fact]]
+id = "img.gemini.3pro.1k"
+market = "global"
+claim = "Gemini 3 Pro Image, one 1K or 2K image"
+value = 0.134
+unit = "USD/image"
+source_url = "https://aistudio.google.com/docs/pricing"
+source_type = "official"
+quote = "Equivalent to $0.134 per 1K/2K image"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "img.bfl.credit"
+market = "global"
+claim = "Black Forest Labs credit price"
+value = 0.01
+unit = "USD/credit"
+source_url = "https://docs.bfl.ai/quick_start/pricing"
+source_type = "official"
+quote = "1 credit = \\$0.01 USD."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Per-image FLUX.2 cost varies with resolution and is only in the site calculator."
+
+[[fact]]
+id = "video.runway.credit"
+market = "global"
+claim = "Runway API credit price"
+value = 0.01
+unit = "USD/credit"
+source_url = "https://docs.dev.runwayml.com/guides/pricing/"
+source_type = "official"
+quote = "Credits can be purchased for $0.01 per credit in the developer portal for a project."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "video.runway.gen4turbo"
+market = "global"
+claim = "Runway gen4_turbo video"
+value = 5
+unit = "credits/second"
+source_url = "https://docs.dev.runwayml.com/guides/pricing/"
+source_type = "official"
+quote = "5 credits per second"
+accessed = 2026-12-30
+confidence = "high"
+notes = "0.05 USD a second: a 10-second clip is 0.50 USD."
+
+[[fact]]
+id = "video.runway.gen45"
+market = "global"
+claim = "Runway gen4.5 video"
+value = 12
+unit = "credits/second"
+source_url = "https://docs.dev.runwayml.com/guides/pricing/"
+source_type = "official"
+quote = "12 credits per second"
+accessed = 2026-12-30
+confidence = "high"
+notes = "0.12 USD a second: a 15-second ad is 1.80 USD per take; plan 3 to 5 takes per usable clip (own planning assumption)."
+
+[[fact]]
+id = "video.runway.veo31.audio"
+market = "global"
+claim = "Veo 3.1 with audio through Runway API"
+value = 40
+unit = "credits/second"
+source_url = "https://docs.dev.runwayml.com/guides/pricing/"
+source_type = "official"
+quote = "40 credits per second"
+accessed = 2026-12-30
+confidence = "high"
+notes = "0.40 USD a second, 3.20 USD for 8 seconds. veo3.1_fast with audio is 15 credits."
+
+[[fact]]
+id = "audio.elevenlabs.multilingual"
+market = "global"
+claim = "ElevenLabs Multilingual v2 or v3 speech, per 1,000 characters"
+value = 0.08
+unit = "USD/1000 characters"
+source_url = "https://elevenlabs.io/pricing/api"
+source_type = "official"
+quote = "$0.08"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A 30-second script is about 450 characters: 0.04 USD. Voice is never the cost driver."
+
+[[fact]]
+id = "audio.elevenlabs.flash"
+market = "global"
+claim = "ElevenLabs Flash or Turbo speech, per 1,000 characters"
+value = 0.04
+unit = "USD/1000 characters"
+source_url = "https://elevenlabs.io/pricing/api"
+source_type = "official"
+quote = "$0.04"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "video.elevenlabs.lipsync"
+market = "global"
+claim = "ElevenLabs Lipsync up to 1080p, per minute"
+value = 3.3
+unit = "USD/minute"
+source_url = "https://elevenlabs.io/pricing/api"
+source_type = "official"
+quote = "$3.30"
+accessed = 2026-12-30
+confidence = "high"
+notes = "4K 4.95. Localising a 30-second ad to a new language: 1.65 USD plus speech."
 
 [[gap]]
-question = "هل Klaviyo MCP بيبعت حملة أو بيسيبها draft"
-tried = "صفحة الـ overview ما بتقولش؛ لازم صفحة Available tools"
+question = "Does the TikTok Ads MCP create campaigns paused by default?"
+tried = "ads.tiktok.com help article read again: silent on status, says no human step is needed. API doc page is empty to the fetcher. Assume live spend."
+
+[[gap]]
+question = "Olist dataset licence"
+tried = "Kaggle page and a GitHub mirror read: no licence text visible to the fetcher. Treat as non-commercial until read in a browser."
+
+[[gap]]
+question = "Exact end date of Amazon PA-API 5 and number of sales needed to open Creators API access"
+tried = "Deprecation and rates pages read; neither gives them. The programme's Operating Agreement was not read."
+
+[[gap]]
+question = "Keepa API price from Keepa itself"
+tried = "keepa.com not read; price comes from a December 2026 review site."
+
+[[gap]]
+question = "Merchant API MCP server and its rights; MCP servers of Wix, Square and eBay"
+tried = "Not covered in this round."
+
+[[gap]]
+question = "TikTok Creative Center and AliExpress open platform terms on automation"
+tried = "Not covered in this round."
+
+[[gap]]
+question = "Per-image price of gpt-image-2 and FLUX.2; Veo price per second from Google"
+tried = "OpenAI pricing is per token and the guide's table was cut off; BFL's docs table is empty; Google's page showed no Veo section in the parts read. Runway API gives a usable Veo rate."

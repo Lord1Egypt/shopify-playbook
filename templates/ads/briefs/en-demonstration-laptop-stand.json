@@ -1,0 +1,98 @@
+{
+  "id": "en-demonstration-laptop-stand",
+  "example": true,
+  "angle": "demonstration",
+  "product": "Folding laptop stand",
+  "market": "GB",
+  "language": "en",
+  "platforms": [
+    "meta",
+    "tiktok"
+  ],
+  "situation": "Working on a laptop at a kitchen table or in a cafe, screen too low.",
+  "promise": "Opens in one move and folds flat enough for a laptop sleeve.",
+  "hook": {
+    "first_shot": "Hand puts a closed stand on a table, opens it, laptop goes on. No cut.",
+    "spoken": "This is the whole setup.",
+    "on_screen": "One move. That's it."
+  },
+  "scenes": [
+    {
+      "seconds": "0-3",
+      "shot": "The opening move in real time, wide enough to show both hands",
+      "words": "This is the whole setup."
+    },
+    {
+      "seconds": "3-9",
+      "shot": "Typing on the raised laptop, then pressing on the palm rest so the viewer sees how much it moves",
+      "words": "Here's how much it moves when you type hard."
+    },
+    {
+      "seconds": "9-15",
+      "shot": "Tape measure next to screen height, low and high setting",
+      "words": "Lowest setting {{height_low}}, highest {{height_high}}."
+    },
+    {
+      "seconds": "15-21",
+      "shot": "Fold it, slide it into a sleeve with the laptop",
+      "words": "Folded, it's {{folded_size}}."
+    },
+    {
+      "seconds": "21-26",
+      "shot": "Product, price and delivery line on screen",
+      "words": "{{price}}, delivery {{shipping_cost}}."
+    }
+  ],
+  "caption": "Raises your laptop, folds flat, fits in the sleeve. Holds laptops up to {{max_load}}. {{price}} plus {{shipping_cost}} delivery, returns within {{return_window_days}} days.",
+  "cta": "See sizes",
+  "price_line": "{{price}} plus {{shipping_cost}} delivery",
+  "claims": [
+    {
+      "text": "Opens in one move",
+      "proof": "Uncut sample video",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Height range and folded size",
+      "proof": "Tape measure on our sample, photo saved in the product record",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Holds up to {{max_load}}",
+      "proof": "Supplier test report plus our own load test",
+      "proof_status": "to_verify"
+    }
+  ],
+  "not_shown": [
+    "No claim about posture, neck or back pain: that is a health claim",
+    "No rival brand next to it"
+  ],
+  "disclosures": [
+    "If any shot is AI-made, label it before upload"
+  ],
+  "landing_must_match": [
+    "price",
+    "delivery cost",
+    "height range",
+    "maximum load"
+  ],
+  "format": {
+    "ratio": "9:16",
+    "max_seconds": 30,
+    "captions": true
+  },
+  "test": {
+    "hypothesis": "Showing the full setup in the first shot beats opening on the finished desk.",
+    "changes_only": "first three seconds",
+    "metric": "cost per add to cart, then cost per purchase",
+    "stop_rule": "Spend reaches the budget the owner approved without an add to cart"
+  },
+  "facts": [
+    "meta.policy.deceptive.claims",
+    "meta.policy.review.landing",
+    "tiktok.policy.exaggerated",
+    "tiktok.policy.price.mismatch",
+    "meta.policy.health.claims.deceptive",
+    "tiktok.ads.ai_disclosure"
+  ]
+}

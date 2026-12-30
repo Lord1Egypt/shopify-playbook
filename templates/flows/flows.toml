@@ -1,0 +1,103 @@
+# Flow timing. An agent reads this file, then takes the text from `message` = file#key.
+# evidence: the grade of the tactic the delay comes from (data/tactics/tactics.toml). "know-how" = no source, test it.
+# consent: "marketing" = send only to a contact with a stored opt-in; "order" = part of an order the person placed.
+# holdout_pct: random share that gets nothing. Without it the flow's effect is unknown.
+# {lang} is en, ar-EG, ar-SA, tr, de or fr.
+
+[[step]]
+id = "welcome"
+trigger = "marketing opt-in confirmed"
+delay_hours = 0
+message = "flows/{lang}.md#welcome"
+channels = ["email", "whatsapp"]
+consent = "marketing"
+stop_if = "contact has ordered already, or opted out"
+basis = "tactic.retention.flows-before-campaigns"
+evidence = "A"
+timing_note = "The source supports having the flow, not the zero delay (know-how)."
+holdout_pct = 10
+metric = "orders per contact in 90 days against the holdout"
+
+[[step]]
+id = "cart_reminder"
+trigger = "checkout started, no order"
+delay_hours = 24
+message = "flows/{lang}.md#cart"
+channels = ["email", "whatsapp"]
+consent = "marketing"
+stop_if = "order placed, item out of stock, price changed since the cart, opted out, or a reminder went out in the last 14 days"
+basis = "tactic.cart.reminder-late"
+evidence = "A"
+timing_note = "In the source, reminders at 30 minutes and 1 hour lowered purchases; 24 and 72 hours raised them. It tested one message, not a series: send one only. With about 1,000 carts per arm, test 1 h, 24 h and no message."
+holdout_pct = 33
+metric = "orders per abandoned cart within 7 days"
+
+[[step]]
+id = "delivered_check"
+trigger = "carrier status delivered"
+delay_hours = 24
+message = "flows/{lang}.md#delivered_check"
+channels = ["whatsapp", "email"]
+consent = "order"
+stop_if = "open support case, or parcel refused"
+basis = "know-how"
+evidence = "know-how"
+timing_note = "Catches a fault before the review request and before a dispute."
+holdout_pct = 0
+metric = "problems found per 100 delivered; disputes per 100 delivered"
+
+[[step]]
+id = "review_request"
+trigger = "carrier status delivered"
+delay_hours = 144
+message = "support/{lang}.md#review_request"
+channels = ["whatsapp", "email"]
+consent = "marketing"
+stop_if = "open support case that is not solved, refund in progress, or already asked once"
+basis = "tactic.page.first-five-reviews"
+evidence = "A"
+timing_note = "Day 6 is the middle of the 5 to 7 days in that tactic's test plan. The window is a plan, not a measured optimum. Shift it if the product needs longer to try. Ask every buyer, never only the happy ones."
+holdout_pct = 0
+metric = "genuine reviews per 100 delivered (aim 8, change channel under 3)"
+
+[[step]]
+id = "post_purchase_offer"
+trigger = "card payment accepted, before the thank-you page"
+delay_hours = 0
+message = "none: one-click offer page. For COD, offer the add-on inside the confirmation call or chat, once, after the order is confirmed"
+channels = ["store"]
+consent = "order"
+stop_if = "COD order, or no relevant add-on"
+basis = "tactic.upsell.post-purchase"
+evidence = "A"
+timing_note = "The extra charge and new total must show before the click."
+holdout_pct = 10
+metric = "extra contribution per order, app fee and split parcels included"
+
+[[step]]
+id = "referral"
+trigger = "carrier status delivered"
+delay_hours = 336
+message = "flows/{lang}.md#referral"
+channels = ["whatsapp", "email"]
+consent = "marketing"
+stop_if = "open support case, refund, or review of 3 stars or less"
+basis = "tactic.referral.remind-referred"
+evidence = "A"
+timing_note = "The source tests the reminder line, not the day; day 14 is know-how. Pay the reward only on the friend's delivered order. Use referred_line only when the buyer really came by referral."
+holdout_pct = 10
+metric = "referral orders as a share of orders; reward cost against paid cost per order"
+
+[[step]]
+id = "winback"
+trigger = "last delivered order"
+delay_hours = 4320
+message = "flows/{lang}.md#winback"
+channels = ["whatsapp", "email"]
+consent = "marketing"
+stop_if = "ordered since, opted out, WhatsApp quality below green, or two messages without a reply before"
+basis = "tactic.whatsapp.winback"
+evidence = "C"
+timing_note = "180 days is the source's definition of inactive. It compared channels, never against no message, so keep half as holdout."
+holdout_pct = 50
+metric = "contribution from delivered orders in 7 days against message cost"

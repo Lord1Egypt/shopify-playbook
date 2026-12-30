@@ -2049,3 +2049,138 @@ tried = "مدخلناش في الموضوع ده، اكتفينا بقواعد C
 question = "قواعد المنتجات عالية الخطر: مكملات، تجميل، أجهزة طبية، بطاريات (FDA وغيرها)"
 tried = "بره القائمة المطلوبة وما اتبحثتش. ممكن تقفل المتجر، فلازم بحث منفصل قبل اختيار النيش."
 
+
+[[fact]]
+id = "in.import.personal.duty_total"
+market = "IN"
+claim = "India: total duty on a parcel bought by an individual abroad, e-commerce included"
+value = 30.98
+unit = "percent"
+source_url = "https://mumbaicustomszone1.gov.in/Info/PostalAppraising"
+source_type = "government"
+quote = "All Goods imported as 'Personal Import' are subjected to a duty of 30.98%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "10% basic duty + 10% social welfare surcharge on it + 18% IGST."
+
+[[fact]]
+id = "in.import.personal.exempt"
+market = "IN"
+claim = "India: personal parcel is duty exempt only up to this CIF value"
+value = 1000
+unit = "INR"
+source_url = "https://mumbaicustomszone1.gov.in/Info/PostalAppraising"
+source_type = "government"
+quote = "whose CIF (Cost, Insurance and Freight) value is not more than Rs.1000/- (Rupees One Thousand Only)"
+accessed = 2026-12-30
+confidence = "high"
+notes = "No gift exemption."
+
+[[fact]]
+id = "in.fdi.inventory_ecommerce"
+market = "IN"
+claim = "India: a foreign-owned company cannot run inventory-based e-commerce for Indian buyers"
+value = "prohibited"
+unit = "text"
+source_url = "https://www.ey.com/en_in/technical/alerts-hub/2026/09/dpiit-permits-foreign-investment-in-export-oriented"
+source_type = "secondary"
+quote = "while FDI is prohibited in inventory-based e-commerce activities."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Closes an own-stock store owned by a foreigner. Export-only exception from 2026-09-03: in.fdi.inventory_export."
+
+[[fact]]
+id = "in.fdi.inventory_export"
+market = "IN"
+claim = "India: foreign-funded marketplaces may hold inventory for export only"
+value = "export only"
+unit = "text"
+source_url = "https://www.ey.com/en_in/technical/alerts-hub/2026/09/dpiit-permits-foreign-investment-in-export-oriented"
+source_type = "secondary"
+quote = "are now permitted to undertake an inventory-based e-commerce model for export of goods."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-09"
+
+[[fact]]
+id = "br.import.law15502"
+market = "BR"
+claim = "Brazil Law 15.502/2026: import tax on parcels can go to 0% up to USD 50 and 30% up to USD 3,000"
+value = "0% / 30% ceiling set by minister"
+unit = "text"
+source_url = "https://camara.leg.br/noticias/1304183-fim-da-taxa-das-blusinhas-para-compras-ate-us-50-agora-e-lei"
+source_type = "government"
+quote = "As alíquotas poderão ser reduzidas a zero na faixa de tributação de até US$ 50, e a 30% na faixa de até US$ 3 mil."
+accessed = 2026-12-30
+confidence = "high"
+notes = "The law lets the finance minister set the rates; the rate in force above USD 50 was not confirmed. Rates may differ for sellers outside the compliance programme. State ICMS still applies."
+
+[[fact]]
+id = "br.import.old_rates"
+market = "BR"
+claim = "Brazil: parcel import tax before the 2026 change"
+value = 60
+unit = "percent"
+source_url = "https://camara.leg.br/noticias/1304183-fim-da-taxa-das-blusinhas-para-compras-ate-us-50-agora-e-lei"
+source_type = "government"
+quote = "A legislação anterior estabelecia alíquota de 20% para remessas de até US$ 50 e de 60% para compras de até US$ 3 mil,"
+accessed = 2026-12-30
+confidence = "high"
+notes = "60 is the USD 50 to 3,000 band. Budget on 60 until the new rate is confirmed in the Receita Federal table."
+
+[[fact]]
+id = "br.icms.parcel"
+market = "BR"
+claim = "Brazil: state ICMS on international parcels"
+value = "17-20"
+unit = "percent"
+source_url = "https://www.infomoney.com.br/minhas-financas/fim-da-taxa-das-blusinhas-veja-o-que-muda-nas-compras-internacionais/"
+source_type = "secondary"
+quote = "que varia entre 17% e 20% na maior parte do país"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-05-13"
+
+[[fact]]
+id = "br.cbs.parcel.2027"
+market = "BR"
+claim = "Brazil 2027: low-value international parcels pay the full federal CBS"
+value = "full rate from 2027"
+unit = "text"
+source_url = "https://tecnoblog.net/noticias/compras-de-ate-us-50-devem-voltar-a-pagar-imposto-federal-em-2027/"
+source_type = "secondary"
+quote = "A partir de 2027, encomendas internacionais de baixo valor estarão sujeitas à alíquota cheia da CBS"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "So the 0% window is short. Rate estimate: br.cbs.estimate."
+
+[[fact]]
+id = "br.cbs.estimate"
+market = "BR"
+claim = "Brazil: initial government estimate of the CBS rate"
+value = 8.8
+unit = "percent"
+source_url = "https://tecnoblog.net/noticias/compras-de-ate-us-50-devem-voltar-a-pagar-imposto-federal-em-2027/"
+source_type = "secondary"
+quote = "A estimativa inicial do governo era de 8,8%, mas exceções podem elevar esse índice."
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Final rate not read."
+
+[[fact]]
+id = "br.return.days"
+market = "BR"
+claim = "Brazil: online buyer can withdraw within this many days of receipt"
+value = 7
+unit = "days"
+source_url = "https://idec.org.br/node/31379"
+source_type = "secondary"
+quote = "no período de sete dias corridos após o recebimento"
+accessed = 2026-12-30
+confidence = "medium"
+derived = "sete = 7"
+notes = "Consumer code art. 49. The page says the store bears the return cost."
+
+[[gap]]
+question = "Brazil: import tax rate actually in force for parcels of USD 50 to 3,000 after Law 15.502/2026, and the final 2027 CBS rate"
+tried = "Câmara news gives the ceiling the minister may set; press pages of May and September 2026 do not state the applied rate."

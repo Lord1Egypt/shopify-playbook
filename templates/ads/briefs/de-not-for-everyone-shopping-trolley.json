@@ -1,0 +1,97 @@
+{
+  "id": "de-not-for-everyone-shopping-trolley",
+  "example": true,
+  "angle": "not_for_everyone",
+  "product": "Faltbarer Einkaufstrolley",
+  "market": "DE",
+  "language": "de",
+  "platforms": [
+    "meta",
+    "pinterest"
+  ],
+  "situation": "Wocheneinkauf zu Fuß oder mit der Bahn, zu Hause wenig Platz.",
+  "promise": "Klare Auskunft, wann der Trolley passt und wann nicht.",
+  "hook": {
+    "first_shot": "Trolley steht vor einer Treppe, Person zeigt auf die Räder",
+    "spoken": "Für wen dieser Trolley nichts ist.",
+    "on_screen": "Bitte erst lesen, dann kaufen"
+  },
+  "scenes": [
+    {
+      "seconds": "0-3",
+      "shot": "Trolley vor einer Treppe",
+      "words": "Für wen dieser Trolley nichts ist."
+    },
+    {
+      "seconds": "3-9",
+      "shot": "Trolley wird beladen eine Stufe hochgezogen",
+      "words": "Wer täglich viele Stufen hat, nimmt besser ein Modell mit Treppenrädern."
+    },
+    {
+      "seconds": "9-15",
+      "shot": "Waage unter dem beladenen Trolley",
+      "words": "Bis {{max_load}} haben wir ihn beladen. Mehr empfehlen wir nicht."
+    },
+    {
+      "seconds": "15-21",
+      "shot": "Zusammenklappen, Maßband an der Tiefe",
+      "words": "Gefaltet ist er {{folded_depth}} tief und passt hinter die Tür."
+    },
+    {
+      "seconds": "21-26",
+      "shot": "Produkt mit Preis",
+      "words": "{{price}} inklusive Mehrwertsteuer, Versand {{shipping_cost}}."
+    }
+  ],
+  "caption": "Gut für ebene Wege und kleine Wohnungen, nicht für viele Treppen. Belastbar bis {{max_load}}, gefaltet {{folded_depth}} tief. {{price}} inkl. MwSt., zzgl. {{shipping_cost}} Versand.",
+  "cta": "Maße ansehen",
+  "price_line": "{{price}} inkl. MwSt., zzgl. {{shipping_cost}} Versand",
+  "claims": [
+    {
+      "text": "Belastbar bis {{max_load}}",
+      "proof": "Prüfbericht des Herstellers und eigener Test mit Waage",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Gefaltet {{folded_depth}} tief",
+      "proof": "Maßband-Foto vom Muster",
+      "proof_status": "to_verify"
+    },
+    {
+      "text": "Passt hinter die Tür",
+      "proof": "Foto in einer echten Wohnung mit Maßangabe",
+      "proof_status": "to_verify"
+    }
+  ],
+  "not_shown": [
+    "Keine Aussage über Alter oder körperliche Einschränkungen der angesprochenen Person",
+    "Kein Siegel ohne gültiges Zertifikat",
+    "Kein durchgestrichener Preis ohne 30-Tage-Nachweis"
+  ],
+  "disclosures": [],
+  "landing_must_match": [
+    "Gesamtpreis",
+    "Versandkosten",
+    "Belastbarkeit",
+    "Verantwortliche Person in der EU"
+  ],
+  "format": {
+    "ratio": "9:16",
+    "max_seconds": 30,
+    "captions": true
+  },
+  "test": {
+    "hypothesis": "Offene Grenzen senken die Retouren und halten den Preis je Kauf stabil.",
+    "changes_only": "Einstieg mit Einschränkung statt mit Vorteil",
+    "metric": "Deckungsbeitrag nach Retouren je Bestellung",
+    "stop_rule": "Freigegebenes Budget verbraucht, ohne dass etwas im Warenkorb liegt"
+  },
+  "facts": [
+    "meta.policy.deceptive.claims",
+    "meta.policy.review.landing",
+    "meta.policy.personal.attributes",
+    "eu.pricing.total_price",
+    "eu.pricing.discount_30_days",
+    "eu.gpsr.listing_info"
+  ]
+}

@@ -1176,14 +1176,6 @@ accessed = 2026-12-30
 confidence = "high"
 notes = "وكمان حساب بنكي سعودي حسب نفس الصفحة، يعني مش لمصري من بره"
 
-[[gap]]
-question = "رسوم Moyasar (مدى والكريدت)"
-tried = "صفحة الـ FAQ الرسمية بتقول المبيعات هي اللي بتدي السعر"
-
-[[gap]]
-question = "رسوم PayTabs في مصر"
-tried = "صفحة أسعار PayTabs بتقول كلم فريق مصر ومفيش أرقام"
-
 [[fact]]
 id = "iyzico.card.fee.tr"
 market = "TR"
@@ -1261,68 +1253,16 @@ confidence = "medium"
 notes = "عنوان الصفحة Sell Physical Products Online. ده عكس Paddle و Lemon Squeezy، بس مش واضح هو merchant of record في المادي ولا لأ"
 
 [[gap]]
-question = "رقم عمولة Tabby للتاجر"
-tried = "الصفحة الرسمية بتقول النسبة في العقد بس"
-
-[[gap]]
-question = "حجز PayPal لمدة 180 يوم عند تقييد الحساب: النص الرسمي"
-tried = "صفحة funds-availability مفيهاش الرقم. ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: paypal.com/hk/legalhub/useragreement-full"
-
-[[gap]]
 question = "هل حساب PayPal مصري بيستقبل فلوس من غير قيود؟"
 tried = "جدول الرسوم فيه سحب لبنك مصري بـ 125 جنيه، لكن جدول PayPal Payouts للمطورين (نسخة أكتوبر 2026) مصر مش ظاهرة فيه، وصفحة paypal.com/eg طلعت security check ووقفنا عندها"
-
-[[gap]]
-question = "رسوم PayPal لحساب أمريكي"
-tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: paypal.com/webapps/mpp/merchant-fees"
-
-[[gap]]
-question = "الـ reserves في Stripe: النسبة والمدة وهل بتتأثر بتأخير الشحن"
-tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: support.stripe.com/questions/reserves-faq"
 
 [[gap]]
 question = "هل Stripe بيمنع الدروب شيبنج عمومًا؟"
 tried = "قايمة Restricted Businesses (2026-09-22) الكلمة ظهرت فيها في جزء اليابان بس وعن الاستشارات. مالقيناش جملة بتسمح ولا بتمنع عمومًا"
 
 [[gap]]
-question = "هل ينفع تفتح Wise وتستقبل بيه وأنت مقيم في مصر؟"
-tried = "مقال Wise عن EGP بيتكلم عن الإرسال لمصر بس، ومفيهوش شروط فتح الحساب للمقيم في مصر"
-
-[[gap]]
-question = "رسوم Payoneer الفعلية للحساب المصري"
-tried = "الصفحة العامة بتقول الرسوم بتختلف حسب البلد ونوع الحساب، والرقم الأكيد جوه الحساب"
-
-[[gap]]
-question = "رسوم PayTR"
-tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: مقال ticimax.com عن عمولات PayTR (مصدر ثانوي)"
-
-[[gap]]
-question = "رسوم Geidea في مصر"
-tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: geidea.net/merchants/en/payment-gateway"
-
-[[gap]]
-question = "رسوم Tap Payments و KNET"
-tried = "البحث ماطلعش صفحة أسعار رسمية. ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: codingclave.com (مصدر ثانوي)"
-
-[[gap]]
-question = "رسوم Checkout.com والحد الأدنى للحجم"
-tried = "ميزانية WebFetch المشتركة خلصت قبل ما الصفحة تتقري (HTTP 403 من البروكسي)، ومحتاجة محاولة تانية: checkout.com/ar-ae/pricing"
-
-[[gap]]
-question = "رسوم Fawry Pay و HyperPay و Tamara للتاجر"
-tried = "البحث ماطلعش صفحة أسعار رسمية من أصحابها، وماخدناش أرقام من مواقع المقارنات"
-
-[[gap]]
 question = "أسعار 2Checkout"
 tried = "صفحة المنتجات المادية مفيهاش أسعار، وماقريناش صفحة الأسعار نفسها"
-
-[[gap]]
-question = "أسعار رخص المناطق الحرة و freelance permit في الإمارات، والتفصيل الكامل لرسوم e-Trader"
-tried = "مقال emirates247 نصه المتاح فيه سعر البداية بس، وماقريناش صفحة حكومية"
-
-[[gap]]
-question = "قرار البنك المركزي المصري نفسه عن حدود الكروت بالعملة الأجنبية"
-tried = "قرينا صفحات بنوك وأخبار، مش منشور البنك المركزي"
 
 [[gap]]
 question = "هامش CIB الحالي على العملة الأجنبية"
@@ -1331,3 +1271,834 @@ tried = "الملف الرسمي اللي قريناه بتاريخ 24 يوني�
 [[gap]]
 question = "دفع إعلانات Meta بكارت مصري من مصدر Meta نفسها"
 tried = "اللي قريناه مقال تجاري من nsave، مش صفحة Meta"
+
+[[fact]]
+id = "stripe.atlas.incorporation.days"
+market = "US"
+claim = "Atlas: days to form a Delaware LLC"
+value = "1-2"
+unit = "business days"
+source_url = "https://docs.stripe.com/atlas/signup"
+source_type = "official"
+quote = "Incorporation in Delaware usually takes 1–2 business days."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.atlas.ein.days.no_ssn"
+market = "US"
+claim = "Atlas: days to get an EIN when the founder has no SSN"
+value = "10-45"
+unit = "business days"
+source_url = "https://docs.stripe.com/atlas/signup"
+source_type = "official"
+quote = "If the founder doesn’t have an SSN, Atlas will get their company’s EIN in 10–45 business days after incorporation."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.atlas.charge_before_ein"
+market = "US"
+claim = "Atlas company can take cards and get payouts before the EIN"
+value = "allowed"
+unit = "text"
+source_url = "https://docs.stripe.com/atlas/signup"
+source_type = "official"
+quote = "After incorporating with Atlas, you can accept card payments on Stripe, open a business account with Stripe Treasury, and begin fundraising before the IRS assigns your EIN."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Payouts before the EIN are capped at 100,000 USD on the same page. A US phone number is required to activate payments."
+
+[[fact]]
+id = "stripe.atlas.payments_not_guaranteed"
+market = "US"
+claim = "Forming with Atlas does not guarantee Stripe payments approval"
+value = "not guaranteed"
+unit = "text"
+source_url = "https://docs.stripe.com/atlas/signup"
+source_type = "official"
+quote = "Atlas can’t guarantee that your business will be approved to use Stripe payments."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "mercury.nonresident.allowed"
+market = "US"
+claim = "Mercury: US company with a non-resident founder can apply"
+value = "allowed"
+unit = "text"
+source_url = "https://support.mercury.com/hc/en-us/articles/28770467511060-Eligibility"
+source_type = "official"
+quote = "You do not need to be a U.S. citizen or resident to apply."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Subject to a residence blocklist whose names did not load, so Egypt is not confirmed either way."
+
+[[fact]]
+id = "mercury.us_operations"
+market = "US"
+claim = "Mercury: business needs existing or planned US operations"
+value = "required"
+unit = "text"
+source_url = "https://support.mercury.com/hc/en-us/articles/28770467511060-Eligibility"
+source_type = "official"
+quote = "Existing or planned operations in the U.S."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "wise.hold.eg"
+market = "EG"
+claim = "Wise: a resident of Egypt cannot hold a balance"
+value = "not listed"
+unit = "text"
+source_url = "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise"
+source_type = "official"
+quote = "You can hold money in your account if you live in one of the following countries and territories:"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Egypt, Turkey and the UAE are absent from the list that follows; Saudi Arabia is on it. Stored copy of 2026-10-27. Wise can still send money to Egypt: wise.send.egp.who."
+
+[[fact]]
+id = "wise.hold.eg.secondary"
+market = "EG"
+claim = "Wise balance list without Egypt, second source"
+value = "not listed"
+unit = "text"
+source_url = "https://www.slash.com/blog/wise-business-isnt-available"
+source_type = "vendor"
+quote = "Indonesia, Egypt and Vietnam are not on it"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Slash is a competitor. The page says a business registered in Egypt gets no Wise balance."
+
+[[fact]]
+id = "lemonsqueezy.payout.eg"
+market = "EG"
+claim = "Lemon Squeezy: Egypt is on the bank payout list"
+value = "supported"
+unit = "text"
+source_url = "https://docs.lemonsqueezy.com/help/getting-started/supported-countries"
+source_type = "official"
+quote = "* Egypt"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Turkey, Saudi Arabia and United Arab Emirates are on the same list. Digital goods only: lemonsqueezy.physical."
+
+[[fact]]
+id = "paddle.seller.countries"
+market = "global"
+claim = "Paddle: sellers accepted anywhere outside its unsupported list"
+value = "accepted"
+unit = "text"
+source_url = "https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle"
+source_type = "official"
+quote = "Paddle works with software businesses anywhere in the world with the exception of the unsupported countries listed below."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Egypt, Turkey, Saudi Arabia and the UAE are not on the unsupported list. Software and digital only: paddle.physical."
+
+[[fact]]
+id = "us.form5472.service.price"
+market = "US"
+claim = "Price of one CPA-reviewed Form 5472 + pro forma 1120 filing service"
+value = 299
+unit = "USD/year"
+source_url = "https://www.capterra.com/p/10050441/form5472-ai/pricing/"
+source_type = "vendor"
+quote = "$299.00"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Form5472.ai listing on Capterra, one-time flat rate per filing. Compare with the penalty us.form5472.penalty."
+
+[[fact]]
+id = "uk.ltd.late_accounts.first_month"
+market = "GB"
+claim = "UK Ltd: penalty for accounts up to 1 month late"
+value = 150
+unit = "GBP"
+source_url = "https://www.gov.uk/government/publications/late-filing-penalties/late-filing-penalties"
+source_type = "government"
+quote = "£150"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Row: not more than 1 month. Doubled if late two years running."
+
+[[fact]]
+id = "uk.ltd.late_accounts.max"
+market = "GB"
+claim = "UK Ltd: penalty for accounts more than 6 months late"
+value = 1500
+unit = "GBP"
+source_url = "https://www.gov.uk/government/publications/late-filing-penalties/late-filing-penalties"
+source_type = "government"
+quote = "£1,500"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Row: more than 6 months. Doubled if late two years running."
+
+[[fact]]
+id = "uae.meydan.licence.price"
+market = "AE"
+claim = "Meydan Free Zone (Dubai) trade licence, starting price"
+value = 12500
+unit = "AED"
+source_url = "https://www.meydanfz.ae/activity-hub/ecommerce-business-in-meydan-free-zone"
+source_type = "official"
+quote = "The standard trade license starts at AED 12,500, which includes company registration, license issuance, flexi-desk access"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Up to three activity groups. Visa not included. Renewal price not on the page."
+
+[[fact]]
+id = "uae.meydan.remote"
+market = "AE"
+claim = "Meydan Free Zone: a founder outside the UAE can set up remotely"
+value = "allowed"
+unit = "text"
+source_url = "https://www.meydanfz.ae/activity-hub/ecommerce-business-in-meydan-free-zone"
+source_type = "official"
+quote = "You can set up remotely and operate from anywhere."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Passport-based onboarding; page also sells an AED 12,500 non-resident licence. The bank account is a separate approval."
+
+[[fact]]
+id = "uae.meydan.days"
+market = "AE"
+claim = "Meydan Free Zone: licence issue time"
+value = 1
+unit = "working days"
+source_url = "https://www.meydanfz.ae/activity-hub/ecommerce-business-in-meydan-free-zone"
+source_type = "official"
+quote = "Regular route issuance usually takes one working day."
+accessed = 2026-12-30
+confidence = "high"
+derived = "one = 1"
+notes = "Licence only. Bank account time is not on the page."
+
+[[fact]]
+id = "paypal.payouts.sa"
+market = "SA"
+claim = "PayPal: Saudi account holders can receive and withdraw"
+value = "supported"
+unit = "text"
+source_url = "https://developer.paypal.com/payouts/supported-features.md"
+source_type = "official"
+quote = "Saudi Arabia | Send, receive, and withdraw"
+accessed = 2026-12-30
+confidence = "high"
+notes = "PayPal Payouts product table. UAE and Morocco have the same feature set. Egypt has no row in this table."
+
+[[fact]]
+id = "payoneer.eg.bank_withdrawal.days"
+market = "EG"
+claim = "Payoneer: USD withdrawal to an Egyptian bank"
+value = "1-3"
+unit = "business days"
+source_url = "https://www.raenest.com/blog/raenest-vs-payoneer-vs-grey-for-egyptians-which-is-best-for-receiving-international-payments"
+source_type = "vendor"
+quote = "US-dollar withdrawals to your local bank typically take one to three business days to appear."
+accessed = 2026-12-30
+confidence = "low"
+notes = "Written by a competitor. Same page claims a conversion margin of up to 3.5%; the official range is payoneer.withdraw.fx."
+
+[[gap]]
+question = "Does Mercury accept a founder living in Egypt or Turkey"
+tried = "The prohibited-countries article loads without its list (stored copy). Check the live page before paying for a US LLC."
+
+[[gap]]
+question = "UAE free-zone licence renewal price, and time and minimum balance for a UAE business bank account opened by a non-resident"
+tried = "Meydan ecommerce page gives the starting licence price only."
+
+[[fact]]
+id = "paypal.hold.180_days"
+market = "US"
+claim = "PayPal can hold the whole balance after a restricted-activity limitation for up to"
+value = 180
+unit = "days"
+source_url = "https://paypal.com/legalhub/useragreement-full"
+source_type = "official"
+quote = "for up to 180 days if reasonably needed to protect against the risk of liability"
+accessed = 2026-12-30
+confidence = "high"
+notes = "US agreement. Can run longer under court or regulatory orders. Never keep supplier or ad money in PayPal: sweep daily."
+
+[[fact]]
+id = "paypal.hold.dispute_days"
+market = "US"
+claim = "PayPal holds a disputed payment until resolved, at most"
+value = 180
+unit = "days"
+source_url = "https://paypal.com/legalhub/useragreement-full"
+source_type = "official"
+quote = "In this case, we'll hold the payment in your PayPal account until the matter is resolved (but no longer than 180 days)."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.reserve.example_percent"
+market = "US"
+claim = "PayPal's own rolling-reserve example: share of sales held"
+value = 10
+unit = "percent"
+source_url = "https://paypal.com/legalhub/useragreement-full"
+source_type = "official"
+quote = "your reserve could be set at 10% and held for a 90-day rolling period"
+accessed = 2026-12-30
+confidence = "high"
+notes = "An example in the agreement, not a published standard rate. Use as the base case when stress-testing cash."
+
+[[fact]]
+id = "paypal.reserve.example_days"
+market = "US"
+claim = "PayPal's own rolling-reserve example: length of the hold"
+value = 90
+unit = "days"
+source_url = "https://paypal.com/legalhub/useragreement-full"
+source_type = "official"
+quote = "your reserve could be set at 10% and held for a 90-day rolling period"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Steady state locks about 90 days x daily sales x 10%, i.e. 9 days of sales."
+
+[[fact]]
+id = "paypal.reserve.delivery_factor"
+market = "US"
+claim = "Delivery time is a listed factor when PayPal sets a reserve"
+value = "delivery time frames"
+unit = "text"
+source_url = "https://paypal.com/legalhub/useragreement-full"
+source_type = "official"
+quote = "Your delivery time frames."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Long China shipping raises reserve risk; the same list has chargeback-prone industry, business age and return/dispute rate."
+
+[[fact]]
+id = "paypal.reserve.minimum"
+market = "US"
+claim = "PayPal can also require a fixed minimum balance (minimum reserve)"
+value = "minimum reserve"
+unit = "text"
+source_url = "https://paypal.com/legalhub/useragreement-full"
+source_type = "official"
+quote = "A Minimum reserve is a specific minimum amount of money that you’re required to keep available"
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paypal.checkout.fee.us"
+market = "US"
+claim = "PayPal Checkout (button) for a US account, plus fixed fee"
+value = 3.49
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "PayPal Checkout 3,49 % + fixed fee"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.paylater.fee.us"
+market = "US"
+claim = "PayPal Pay Later for a US merchant, plus fixed fee"
+value = 4.99
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "PayPal Pay Later options 4,99 % + fixed fee"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+notes = "1.5 points more than PayPal Checkout; switch the option off on thin-margin products."
+
+[[fact]]
+id = "paypal.card.standard.us"
+market = "US"
+claim = "PayPal standard card payments, US account, plus fixed fee"
+value = 2.99
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "Standard Credit and Debit Card Payments 2,99 % + fixed fee"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.card.advanced.us"
+market = "US"
+claim = "PayPal advanced card payments, US account, plus fixed fee"
+value = 2.89
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "Advanced Credit and Debit Card Payments 2,89 % + fixed fee"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.fixed.us"
+market = "US"
+claim = "PayPal US fixed fee per USD commercial transaction"
+value = 0.49
+unit = "USD/transaction"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "US dollar 0.49 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+notes = "On a 15 USD order the fixed fee alone is 3.3%."
+
+[[fact]]
+id = "paypal.intl.us"
+market = "US"
+claim = "PayPal US surcharge when the buyer is outside the US"
+value = 1.5
+unit = "percent"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "All Commercial Transactions 1.50%"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.chargeback.us"
+market = "US"
+claim = "PayPal US chargeback fee"
+value = 20
+unit = "USD"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "US dollar 20.00 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.dispute.standard.us"
+market = "US"
+claim = "PayPal US standard dispute fee"
+value = 15
+unit = "USD"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "US dollar 15.00 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.dispute.high.us"
+market = "US"
+claim = "PayPal US dispute fee for high-volume dispute accounts"
+value = 30
+unit = "USD"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "US dollar 30.00 USD"
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+
+[[fact]]
+id = "paypal.refund.fee_kept.us"
+market = "US"
+claim = "PayPal keeps the original fee when you refund"
+value = "not returned"
+unit = "text"
+source_url = "https://www.paypalobjects.com/marketing/ua/pdf/US/us-merchant-fees-23-november-2026.pdf"
+source_type = "official"
+quote = "there are no fees to make the refund, but the fees you originally paid to receive the payment are not returned to you."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026-11-23"
+notes = "Every refund costs 3.49% + 0.49 USD on top of the goods; put it in the refund-rate line of the unit economics."
+
+[[fact]]
+id = "stripe.reserve.delivery"
+market = "global"
+claim = "Long delivery windows are a stated reason for a Stripe reserve"
+value = "reserve trigger"
+unit = "text"
+source_url = "https://support.stripe.com/questions/reserves-faq"
+source_type = "official"
+quote = "Your business is in an industry with longer-than-average delivery windows."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.reserve.volume_spike"
+market = "global"
+claim = "A sharp unexplained sales jump is a stated reason for a Stripe reserve"
+value = "reserve trigger"
+unit = "text"
+source_url = "https://support.stripe.com/questions/reserves-faq"
+source_type = "official"
+quote = "Your account shows a sharp, unexplained increase in processing volume."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Exactly what a winning ad does: tell Stripe before scaling and keep tracking numbers uploaded."
+
+[[fact]]
+id = "stripe.reserve.disputes"
+market = "global"
+claim = "High dispute or refund activity is a stated reason for a Stripe reserve"
+value = "reserve trigger"
+unit = "text"
+source_url = "https://support.stripe.com/questions/reserves-faq"
+source_type = "official"
+quote = "Your account has an elevated level of dispute or refund activity."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "stripe.reserve.example_days"
+market = "global"
+claim = "Stripe's own rolling-reserve example length"
+value = 60
+unit = "days"
+source_url = "https://support.stripe.com/questions/reserves-faq"
+source_type = "official"
+quote = "For example, with a 60-day rolling reserve"
+accessed = 2026-12-30
+confidence = "high"
+notes = "Example only. Stripe publishes no percentage; size and length are set per account."
+
+[[fact]]
+id = "stripe.reserve.appeal"
+market = "global"
+claim = "Appeal route for a Stripe reserve is a link in the email, when eligible"
+value = "email appeal only"
+unit = "text"
+source_url = "https://support.stripe.com/questions/reserves-faq"
+source_type = "official"
+quote = "If your reserve is eligible for appeal, you will find the option in the email"
+accessed = 2026-12-30
+confidence = "high"
+notes = "A second request on the same evidence gets the same decision, so send supplier invoices and tracking in the first one."
+
+[[fact]]
+id = "payoneer.withdraw.local"
+market = "global"
+claim = "Payoneer withdrawal to a same-country bank account in local currency (supported countries only)"
+value = 1.5
+unit = "USD"
+source_url = "https://www.payoneer.com/legal/fees/"
+source_type = "official"
+quote = "1.50 USD"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Row: 'To a bank account in the same country as yours, in local currency (in supported countries)'. Egypt is not named on the page; plan with [F:payoneer.withdraw.fx] until the account shows its own rate."
+
+[[fact]]
+id = "payoneer.withdraw.minimum"
+market = "global"
+claim = "Payoneer can apply a minimum withdrawal fee, up to"
+value = 20
+unit = "USD"
+source_url = "https://www.payoneer.com/legal/fees/"
+source_type = "official"
+quote = "In some countries, a minimum fee of up to 20.00 USD or equivalent may apply."
+accessed = 2026-12-30
+confidence = "high"
+notes = "Withdraw in large, rare batches."
+
+[[fact]]
+id = "cib.card.online_fx.limit.eg"
+market = "EG"
+claim = "CIB credit cards: foreign-currency spend while inside Egypt, first tiers"
+value = 150000
+unit = "EGP"
+source_url = "https://amwalalghad.com/2026/07/14/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF/"
+source_type = "secondary"
+quote = "وفيما يخص الإنفاق الدولي داخل مصر، فقد حُدد بـ ما يعادل 150 ألف جنيه للفئات الأولى"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-14"
+derived = "150 ألف = 150,000"
+notes = "Caps ad spend paid by one card. At [F:eg.fx.usd.cbe.2026-12-28] 53.96 EGP/USD that is about 2,780 USD. June article names the tiers Prime and Plus. The page does not print the period next to the figure; treat as monthly."
+
+[[fact]]
+id = "cib.card.online_fx.limit.top.eg"
+market = "EG"
+claim = "CIB credit cards: foreign-currency spend while inside Egypt, top tiers and business"
+value = 200000
+unit = "EGP"
+source_url = "https://amwalalghad.com/2026/07/14/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF/"
+source_type = "secondary"
+quote = "ويرتفع إلى 200 ألف جنيه للفئات الأعلى"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-14"
+derived = "200 ألف = 200,000"
+notes = "Private, Wealth, Business Banking and Corporate. At [F:eg.fx.usd.cbe.2026-12-28] 53.96 EGP/USD that is about 3,706 USD."
+
+[[fact]]
+id = "banquemisr.card.online_fx.limit.eg"
+market = "EG"
+claim = "Banque Misr credit cards: online foreign-currency purchases inside Egypt, Classic tier"
+value = 10000
+unit = "EGP"
+source_url = "https://amwalalghad.com/2026/07/14/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF/"
+source_type = "secondary"
+quote = "أما بالنسبة للمشتريات “أونلاين” داخل مصر بالعملة الأجنبية، فتتراوح بين 10 آلاف جنيه للفئات كلاسيك"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-14"
+derived = "10 آلاف = 10,000"
+notes = "Too small for ads: At [F:eg.fx.usd.cbe.2026-12-28] 53.96 EGP/USD that is about 185 USD. Top tiers reach 200,000 EGP."
+
+[[fact]]
+id = "aaib.card.online_fx.limit.eg"
+market = "EG"
+claim = "AAIB credit cards: monthly foreign-currency transactions inside Egypt, Gold tier"
+value = 50000
+unit = "EGP/month"
+source_url = "https://amwalalghad.com/2026/07/14/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF/"
+source_type = "secondary"
+quote = "كما يضع البنك حدوداً شهرية للمعاملات بالعملة الأجنبية داخل مصر تبدأ من 50 ألف جنيه للفئة الذهبية"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-14"
+derived = "50 ألف = 50,000"
+notes = "World Elite and Infinite reach 200,000 EGP."
+
+[[fact]]
+id = "adib.card.online_fx.limit.eg"
+market = "EG"
+claim = "ADIB Egypt: fixed limit for international online purchases by non-travelling customers"
+value = 4000
+unit = "USD"
+source_url = "https://amwalalghad.com/2026/07/14/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF/"
+source_type = "secondary"
+quote = "كما وضع البنك حداً ثابتاً للشراء الدولي خارج مصر عبر الإنترنت للعملاء الغير مسافرين بـ 4000 دولار"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-07-14"
+notes = "The highest entry limit in the article for paying ads or suppliers without travel. Period not printed; confirm with the bank."
+
+[[fact]]
+id = "nbe.card.domestic.limit.eg"
+market = "EG"
+claim = "NBE credit cards: purchases inside Egypt, Classic and Standard tiers"
+value = 17500
+unit = "EGP"
+source_url = "https://amwalalghad.com/2026/06/28/%d9%85%d8%b9-%d8%a7%d9%86%d8%b7%d9%84%d8%a7%d9%82-%d9%85%d9%88%d8%b3%d9%85-%d8%a7%d9%84%d8%b3%d9%81%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d9%88%d9%83-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b1/"
+source_type = "secondary"
+quote = "وفيما يخص المشتريات داخل مصر، فتبدأ من ما يعادل 17.500 جنيه للفئات الكلاسيك و ماستركارد استاندرد"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-06-28"
+notes = "The article does not say 'foreign currency' in this sentence, though the wording ('equivalent of') suggests it. Platinum 130,000, World Elite 200,000. Ask NBE."
+
+[[fact]]
+id = "cbe.card.travel_proof.eg"
+market = "EG"
+claim = "Egyptian cardholders must prove travel to use credit-card limits abroad"
+value = "proof within 90 days"
+unit = "text"
+source_url = "https://www.egypttoday.com/Article/3/130845/CBE-eases-restrictions-on-credit-card-usage-in-foreign-currencies"
+source_type = "secondary"
+quote = "cardholders are still required to submit proof of travel within 90 days in order to utilize their cards abroad."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2024-03-06"
+notes = "Old rule report, for spending abroad. Do not present ad spend as travel spend."
+
+[[fact]]
+id = "cib.gateway.fee.eg"
+market = "EG"
+claim = "CIB direct e-commerce acquiring, standard cards"
+value = 3
+unit = "percent"
+source_url = "https://www.cibeg.com/-/media/project/downloads/fees-and-charges/business-arabic/payment-acceptance.pdf"
+source_type = "official"
+quote = "٪3.00 بوابة الدفع االلكتروني"
+accessed = 2026-12-30
+confidence = "medium"
+notes = "Fixed amounts in USD (0.14, 30, 150) sit in the same row but the PDF columns are scrambled; no date on the file. Dearer than [F:paymob.card.fee.eg] with no visible benefit for a small store."
+
+[[fact]]
+id = "cib.gateway.fee.meeza.eg"
+market = "EG"
+claim = "CIB direct e-commerce acquiring, Meeza cards"
+value = 1.9
+unit = "percent"
+source_url = "https://www.cibeg.com/-/media/project/downloads/fees-and-charges/business-arabic/payment-acceptance.pdf"
+source_type = "official"
+quote = "٪1.90 بوابة الدفع االلكتروني."
+accessed = 2026-12-30
+confidence = "medium"
+
+[[fact]]
+id = "paytabs.growth.fee.eg"
+market = "EG"
+claim = "PayTabs Egypt Insta plan, plus 3 EGP, for up to 50,000 EGP a month"
+value = 2.5
+unit = "percent"
+source_url = "https://startupik.com/payment-gateways-for-startups-in-egypt/"
+source_type = "secondary"
+quote = "2.5% + EGP 3 up to EGP 50,000 (Insta Plan)"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2026-12-16"
+notes = "The PayTabs page contradicts itself, says the article (2.5% vs 2.7% in the next band). Get a written quote."
+
+[[fact]]
+id = "fawry.geidea.fee.eg"
+market = "EG"
+claim = "Fawry and Geidea print no card rate for Egypt"
+value = "not published"
+unit = "text"
+source_url = "https://startupik.com/payment-gateways-for-startups-in-egypt/"
+source_type = "secondary"
+quote = "It prints no fee."
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026-12-16"
+notes = "Quote is about Geidea; the article's table says 'Not published' for Fawry too. Fawry numbers on other blogs trace to a competitor's guide: do not use them."
+
+[[fact]]
+id = "geidea.paylink.monthly.eg"
+market = "EG"
+claim = "Geidea Egypt pay-by-link has no monthly fee"
+value = 0
+unit = "EGP/month"
+source_url = "https://geidea.net/egypt/en/online-selling/pay-by-link"
+source_type = "official"
+quote = "0 monthly fees"
+accessed = 2026-12-30
+confidence = "high"
+notes = "The page gives no per-transaction rate."
+
+[[fact]]
+id = "checkoutcom.setup.fee"
+market = "global"
+claim = "Checkout.com has no setup fee and prices per risk profile"
+value = "no setup fee, custom rate"
+unit = "text"
+source_url = "https://checkout.com/pricing"
+source_type = "official"
+quote = "We price based on your business profile and risk category, nothing else."
+accessed = 2026-12-30
+confidence = "high"
+notes = "No public rate and no public minimum volume. Not a starting option for a new store."
+
+[[fact]]
+id = "knet.settlement.kw"
+market = "KW"
+claim = "KNET through Commercial Bank of Kuwait settles the next day"
+value = "next day"
+unit = "text"
+source_url = "https://www.cbk.com/media/46b11ab0-4388-47ca-90a4-c7e3f1d36546/12D3dg/Knet%20Hosted%20Payment%20Gateway%20Agreement%202026.pdf"
+source_type = "official"
+quote = "shall be transferred to the Merchant (Customer) account on the following day of the collection date."
+accessed = 2026-12-30
+confidence = "high"
+page_date = "2026"
+notes = "Rates are in a separate application form, not in the agreement."
+
+[[fact]]
+id = "knet.surcharge.ban.kw"
+market = "KW"
+claim = "KNET merchant may not pass the fee to the cardholder"
+value = "surcharge banned"
+unit = "text"
+source_url = "https://www.cbk.com/media/46b11ab0-4388-47ca-90a4-c7e3f1d36546/12D3dg/Knet%20Hosted%20Payment%20Gateway%20Agreement%202026.pdf"
+source_type = "official"
+quote = "shall not charge the Cardholders"
+accessed = 2026-12-30
+confidence = "medium"
+page_date = "2026"
+notes = "Article 5.2. Price the fee into the product."
+
+[[fact]]
+id = "salla.pay.mada.sa"
+market = "SA"
+claim = "Salla Payments mada rate, plus 1 SAR"
+value = 1
+unit = "percent"
+source_url = "https://help.salla.sa/topics/x/m8c13e9kufo5aso90kwokgjz/questions"
+source_type = "official"
+quote = "مدى: 1 ريال + 1%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "15% VAT is added on the fee. The clearest published mada rate found; Moyasar, HyperPay and Tap publish none."
+
+[[fact]]
+id = "salla.pay.card.sa"
+market = "SA"
+claim = "Salla Payments Visa and Mastercard rate, plus 1 SAR"
+value = 2.2
+unit = "percent"
+source_url = "https://help.salla.sa/topics/x/m8c13e9kufo5aso90kwokgjz/questions"
+source_type = "official"
+quote = "فيزا وماستركارد: 1 ريال + 2.2%."
+accessed = 2026-12-30
+confidence = "high"
+notes = "15% VAT is added on the fee."
+
+[[fact]]
+id = "salla.pay.stcpay.sa"
+market = "SA"
+claim = "Salla Payments STC Pay rate, plus 1 SAR"
+value = 1.3
+unit = "percent"
+source_url = "https://help.salla.sa/topics/x/m8c13e9kufo5aso90kwokgjz/questions"
+source_type = "official"
+quote = "STC Pay: 1 ريال + 1.30%."
+accessed = 2026-12-30
+confidence = "high"
+
+[[fact]]
+id = "paytr.fee.range.tr"
+market = "TR"
+claim = "PayTR commission range, by contract and instalments (upper end)"
+value = 11
+unit = "percent"
+source_url = "https://www.ticimax.com/blog/paytr-komisyon-oranlari"
+source_type = "secondary"
+quote = "yüzde 1'den başlayarak yüzde 11'e kadar artabilen komisyon oranlarından"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-10-30"
+notes = "Range 1 to 11; instalments push it up. Reseller blog, no fixed fee or VAT stated. Next-day payout is its edge over [F:iyzico.payout.tr]."
+
+[[fact]]
+id = "paytr.settlement.tr"
+market = "TR"
+claim = "PayTR pays out the next day"
+value = "next day"
+unit = "text"
+source_url = "https://www.ticimax.com/blog/paytr-komisyon-oranlari"
+source_type = "secondary"
+quote = "ödemeleri ertesi gün banka hesaplarına geçer"
+accessed = 2026-12-30
+confidence = "low"
+page_date = "2025-10-30"
+
+[[gap]]
+question = "Merchant rates of Tap, Moyasar, HyperPay, Tabby, Tamara, Fawry, Geidea, Checkout.com"
+tried = "Not public. Read: official pages of Checkout.com, Geidea, Tabby and Moyasar FAQ, Salla help for Tamara, CBK KNET agreement, and two December 2026 fee surveys (startupik.com) that also found no tariff. Only a sales quote closes this."
+
+[[gap]]
+question = "PayTabs Egypt rate from PayTabs itself"
+tried = "Official pricing page says contact the Egypt team; only a secondary article gives numbers, and they conflict."
+
+[[gap]]
+question = "Payoneer withdrawal rate to an Egyptian bank"
+tried = "Official fee page read: ranges only, Egypt not named. The exact rate shows inside the account."
+
+[[gap]]
+question = "Central Bank of Egypt circular text on card limits in foreign currency"
+tried = "No cbe.org.eg page surfaced in search. Bank limits come from a July 2026 press round-up; the 2024 rule from Egypt Today. Confirm with the card's bank."
+
+[[gap]]
+question = "Real reserve percentages Stripe and PayPal apply to dropshipping stores"
+tried = "Official pages give examples only (PayPal 10% for 90 days, Stripe 60 days) and say it is set per account."

@@ -1,0 +1,435 @@
+# Cash-on-delivery operation: tactics to test. Adds to the tactic.cod.* records in tactics.toml (confirm before shipping, advance, fee,
+# hide COD by risk, zones, rescue after the first failed attempt, prepaid discount arithmetic); read both files.
+# Same conventions as tactics.toml: evidence grades the source, thresholds and budgets are design choices of this repo.
+# State of the evidence: NO controlled trial of any COD control was found for any country. The best numbers are ClickPost network averages
+# (India), which are descriptive. Every "reduced returns by X%" is a vendor's before-and-after claim. So measure on your own orders.
+# Always measure per 100 orders PLACED (or checkouts started). Refusal per parcel shipped flatters any rule that cancels orders.
+# Order to do things: ledger and own rate, address check, confirmation, delivery-day messages, failed-attempt rescue, courier by area,
+# then prepaid nudges, then restrictions.
+
+[[tactic]]
+id = "tactic.cod.confirm-message-content"
+stage = "operations"
+claim = "Confirm in one message that repeats item, total and address and needs one tap or one digit to answer"
+who = "DHL Pakistan"
+gains_from_claim = "DHL sells delivery"
+source_url = "https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns"
+date = "2026-07-30"
+evidence = "D"
+quote = "To confirm your delivery address: [Address], please reply with 1."
+numbers = "No effect size. DHL puts the Pakistani average at 18% to 20% of COD parcels returned. Sending details are this file's design"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "Randomise by order number: arm A generic \"confirm your order\", arm B full details with buttons. 300 orders per arm. Metric: delivered orders per 100 PLACED; second metric: share answered within 2 hours."
+pass_if = "Arm B delivers 3 more orders per 100 placed, or gets 10 points more answers within 2 hours"
+drop_when = "No difference after 300 per arm: keep the shorter one"
+risk = "Order messages are service messages only if they carry no offer. Adding a promotion turns them into marketing, which needs consent and, in Egypt, a licence (F:eg.pdpl.marketing_licence)."
+notes = "Scripts (own design, untested). Egypt: \"أهلا {الاسم}، طلبك من {المتجر}: {المنتج}، الإجمالي {المبلغ} جنيه شامل الشحن، على العنوان: {العنوان}. يوصلك {اليوم}. تأكيد / تعديل العنوان / إلغاء\". Gulf: \"حياك الله {الاسم}، طلبك {المنتج} بمبلغ {المبلغ} ريال، التوصيل {اليوم} إلى {الحي، المدينة}. تأكيد / تعديل / إلغاء\". Turkish: \"Merhaba {ad}, {ürün} siparişiniz {tutar} TL, kapıda ödeme. Adres: {adres}. Teslimat: {gün}. Onayla / Düzelt / İptal\". Call, 30 seconds: name the shop, item and total; ask the buyer to SAY the address and landmark; ask who will be there with the cash and when; stop. Never argue with a cancellation: it saves a refusal."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.confirm-escalate-2h"
+stage = "operations"
+claim = "If the message is not answered in 2 hours, call; never ship an unanswered first-time COD order"
+who = "eGrow, COD software"
+gains_from_claim = "eGrow sells confirmation software"
+source_url = "https://www.egrow.com/en/blog/cod-confirmation-call-scripts-automation-2026"
+date = "2026-05-25, updated 2026-12-14"
+evidence = "D"
+quote = "if a customer doesn't respond to a WhatsApp confirmation within 2 hours"
+numbers = "The page says calls cut returns by 20% to 30% but names no data behind it. No published answer rate by hour or by attempt was found anywhere"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 30
+how_to_test = "Unanswered orders only, randomise: call at 2 h, 6 h and next morning (stop after 3) vs message reminders only. 150 per arm. Log time of day, attempt number, answer, delivered or refused. Cost per call = agent hour / calls."
+pass_if = "Contribution per 100 unanswered orders is higher after agent pay"
+drop_when = "Third calls produce under 5 delivered orders per 100: stop at two"
+risk = "Calling late annoys and may breach local rules: stay within 10:00 to 21:00 local time, avoid iftar in Ramadan. An AI voice must say that it is one."
+notes = "After 3 silent attempts cancel with a message that lets the buyer reopen the order in one tap. Build your own table of answer rate by hour: nobody has published one."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.address-check"
+stage = "operations"
+claim = "Check the address before the label is printed: missing building, landmark or district is a hold, not a parcel"
+who = "ClickPost, shipping software, data from Indian brands with 1,000+ COD shipments"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "C"
+quote = "Address issues account for 18% to 26% of RTOs in ClickPost's model"
+numbers = "Share comes from a model of causes, not from a trial. Cashfree says 20% to 25% for address and cart quality in India"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Rule: hold when governorate and district do not match, street line is under 15 characters, no building or landmark, or a phone has the wrong length. Ask for a map pin on WhatsApp. Randomise held orders: fix first vs ship as is; 120 per arm."
+pass_if = "Refusal and undelivered share of fixed orders is 10 points lower"
+drop_when = "Under 5% of orders are ever held: the form already does the job, drop the step"
+risk = "Each extra required field at checkout can cost orders. Ask for the pin after the order, not in the form. In Egypt a landmark matters more than a postcode."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.phone-code"
+stage = "conversion"
+claim = "Ask for a one-time code on COD orders only when the phone or address looks doubtful"
+who = "DHL Pakistan"
+gains_from_claim = "DHL sells delivery"
+source_url = "https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns"
+date = "2026-07-30"
+evidence = "D"
+quote = "You can also require a one-time password (OTP) sent via SMS during checkout to confirm that the phone number is active."
+numbers = "No measured effect found. ClickPost suggests a code only for areas above 30% returned"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 100
+cost_to_test_usd = 20
+how_to_test = "COD checkouts only. Random half see a code step. 300 orders in the control arm. Metric: delivered orders per 100 COD checkouts STARTED, so that people who leave count."
+pass_if = "Delivered orders per 100 started do not fall and refusals fall by 5 points"
+drop_when = "Completion falls by more than 5 points: keep the code for flagged orders only"
+risk = "SMS cost and failed SMS lose honest buyers. A WhatsApp confirmation after the order proves the same phone without stopping the checkout: test that first."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.order-velocity-limit"
+stage = "operations"
+claim = "Limit COD orders per phone, device and address per day; raise an alarm at 3 times the normal hourly count"
+who = "Amazon.sa seller, seller forum"
+gains_from_claim = "None visible"
+source_url = "https://sellercentral-europe.amazon.com/seller-forums/discussions/t/fd268cf8-0812-45ba-8c85-8f5ae5ac11c3"
+date = "about 2024"
+evidence = "C"
+quote = "we have received over 400 fake COD orders."
+numbers = "In one week, about 8 SAR of fees lost on each (exp.sa-amazon-fba-400-fake-cod)"
+markets = ["SA", "AE", "EG", "MA", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Not an A/B test. Replay the last 90 days: count orders the rule would have held (second COD order in 24 h from one phone or address, over 3 a day from one device) and how many of them were delivered. Then switch it on."
+pass_if = "At least 70% of held orders in the replay had been refused or were fake"
+drop_when = "More than 30% of held orders had been delivered: loosen the limit"
+risk = "Families and offices share addresses, so hold and ask, do not cancel. On a marketplace you cannot set this rule: cut stock on offer instead."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.refusal-list-lawful"
+stage = "operations"
+claim = "Keep a refusal list of your own customers only, with a purpose, an end date and a way back"
+who = "DHL Pakistan for the practice; legal limits from the facts cited"
+gains_from_claim = "DHL sells delivery"
+source_url = "https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns"
+date = "2026-07-30"
+evidence = "D"
+quote = "Known repeat returners who consistently order and cancel shortly after"
+numbers = "No measured effect. Fines: Egypt up to 5M EGP for licence breaches (F:eg.pdpl.fine.licence.max), Saudi Arabia up to 5M SAR (F:sa.pdpl.fine.max)"
+markets = ["EG", "SA", "AE", "MA", "TR"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Fields: hashed phone, date, reason code (refused at door, unreachable, false address), courier proof. Rule: one refusal = confirm by call; two in 180 days = prepay only. Compare next-order refusal of listed and unlisted buyers after 60 days."
+pass_if = "Listed buyers refuse at least twice as often as others when given COD"
+drop_when = "They refuse no more than others: delete the list"
+risk = "Do not buy, sell or swap lists with other shops or a courier group: that is disclosing personal data without the buyer's consent. Tell buyers in the privacy notice. Delete after 12 months. Couriers mark refusals wrongly, so let the buyer contest. Get local legal advice: no rule text on such lists was read."
+notes = "Buyer message: \"في طلبين سابقين رجعوا من غير استلام، عشان كده الطلب ده بالدفع المقدم. لو فيه غلط ابعتلنا ونصلحه\"."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.prepaid-nudge-after-order"
+stage = "conversion"
+claim = "Offer the prepaid discount in the first minute after a COD order, not at checkout"
+who = "Zoko, about its Indian client Velvet Box"
+gains_from_claim = "Zoko sells the WhatsApp tool"
+source_url = "https://www.zoko.io/case-studies/velvet-box-cod-to-prepaid"
+date = "not shown"
+evidence = "C"
+quote = "A quarter of Velvet Box's cash on delivery orders were being returned."
+numbers = "5% to 10% off to pay at once, larger baskets get more; \"15% fewer returns within three months\". Share that switched, order count and final rate not given, no control group"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 20
+how_to_test = "COD orders only, randomise: message with pay link and discount valid 2 hours vs normal confirmation. 400 per arm. Metric: contribution per 100 COD orders placed, discount included."
+pass_if = "At least 12% pay ahead and contribution per 100 orders is higher"
+drop_when = "Buyers learn to choose COD first to get the discount: prepaid share at checkout falls by 3 points"
+risk = "If 25% returned fell by 15%, that is about 21%: a small gain. See tactic.cod.prepaid-discount-math before setting the amount."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.prepaid-discount-ceiling"
+stage = "finance"
+claim = "Never give more for prepaying than the refusal cost it saves"
+who = "ClickPost, shipping software, data from Indian brands with 1,000+ COD shipments"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "D"
+quote = "A single RTO costs about ₹350 on a ₹1,200 order"
+numbers = "With 37.51% refusal on COD and 5.28% on prepaid the most it can save is 0.32 x 350 = 113 INR, 9% of the order; that assumes the switcher was an average COD buyer, which overstates it"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Ceiling = (own COD refusal rate - own prepaid refusal rate) x cost of one refusal x 0.5, minus card or wallet fee. The 0.5 is a guess for self-selection. Test at that value vs zero with 400 COD-eligible checkouts per arm."
+pass_if = "Contribution per 100 checkouts is higher with the discount"
+drop_when = "Ceiling comes out under 2% of the basket: offer faster dispatch instead of money"
+risk = "ClickPost gives rates for its network, not causes. In Egypt with a cheap courier the ceiling is small; compute it before copying Indian discounts."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.delivery-day-messages"
+stage = "operations"
+claim = "Message the evening before with a time slot, and again on the delivery day"
+who = "DHL Pakistan"
+gains_from_claim = "DHL sells delivery"
+source_url = "https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns"
+date = "2026-07-30"
+evidence = "D"
+quote = "Send specific time slots via SMS the day prior and allow buyers to reschedule if needed"
+numbers = "No measured effect. 97% of returned parcels in India start with a failed attempt (ClickPost), so the first attempt is where to act"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 10
+how_to_test = "Randomise parcels: no message vs evening before plus morning of (amount to have ready, courier name, buttons Today / Tomorrow / Other person receives). 300 per arm. Metric: delivered on first attempt."
+pass_if = "First-attempt delivery up by 5 points"
+drop_when = "The courier ignores reschedule requests in over half of cases: send only the amount and day"
+risk = "A promised slot that the courier misses is worse than none: promise the day, not the hour, until your courier table shows 80% on time."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.attempts-stop-rule"
+stage = "operations"
+claim = "Pay for a third delivery attempt only when the buyer has answered"
+who = "ClickPost, shipping software, data from Indian brands with 1,000+ COD shipments"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026"
+evidence = "A"
+quote = "The network NDR-to-RTO conversion averages 48%, while top-quartile brands keep it below 25%."
+numbers = "NDR = failed attempt. Parcels returned after one failed attempt 20.2%, after two 45.5%, after three or more 88.5%"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "For each failed parcel compute: chance of delivery at this attempt x margin vs attempt fee. After attempt 2, randomise silent buyers: third attempt vs return at once; 80 per arm. Track own share of failed parcels that end returned."
+pass_if = "Skipping silent third attempts raises contribution per failed parcel"
+drop_when = "Third attempts are free in your courier contract: always use them"
+risk = "Stock comes back sooner, but a buyer who was travelling is lost: send one last message with a one-tap reorder."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.fake-attempt-audit"
+stage = "operations"
+claim = "Ask the buyer whether the courier really came; send the answers to the courier as a dispute each week"
+who = "ClickPost, shipping software, data from Indian brands with 1,000+ COD shipments"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026"
+evidence = "D"
+quote = "expects 15% to 25% of them to be reclassified on the first pass"
+numbers = "Vendor guidance on how many failed attempts prove wrongly recorded; not a measurement you can check"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 5
+how_to_test = "On every \"customer absent\" or \"refused\" status send: \"المندوب كلمك أو جالك النهارده؟ أيوه / لا\". Collect 100 answers per courier. Compare the No share between couriers and by area."
+pass_if = "One courier or branch has a No share 10 points above the others: move that area"
+drop_when = "Under 5% No: stop asking"
+risk = "Buyers also lie to save face. Use call logs and the courier's location record where the contract gives them. Put the right to dispute, and no return fee for a false attempt, in the contract."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.courier-by-lane"
+stage = "operations"
+claim = "Choose the courier per area by delivered share and days, not one courier for the country"
+who = "ClickPost, about its client DaMENSCH"
+gains_from_claim = "ClickPost sells courier allocation"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026"
+evidence = "C"
+quote = "DaMENSCH reduced RTO by 54% after using ClickPost for carrier allocation"
+numbers = "Period, sample and starting rate not given; another client, Pilgrim, is credited with only 3%. Expect something between"
+markets = ["EG", "SA", "MA", "DZ", "PK", "IN", "TR"]
+min_budget_usd = 0
+cost_to_test_usd = 50
+how_to_test = "Two couriers, same areas, alternate by order number for 4 weeks; 150 parcels per courier per area group (capital, other cities, villages). Metric: contribution per parcel handed over = margin x delivered share - all fees."
+pass_if = "One courier is ahead by 8 points of delivered share in an area group: give it that area"
+drop_when = "Difference under 5 points: use the cheaper, keep the second as backup"
+risk = "Splitting volume can lose a volume price. Never fall to one courier: a strike or a frozen payout then stops the whole store."
+notes = "Decision order: 1 delivered share, 2 payout days, 3 return fee, 4 quality of the status feed, 5 price per parcel. A 5 EGP cheaper parcel loses to 3 points of refusal at almost any margin."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.settlement-ledger"
+stage = "finance"
+claim = "Reconcile courier cash parcel by parcel every week and cap the cash any courier holds"
+who = "Bosta, Egyptian courier, pricing page"
+gains_from_claim = "Bosta sells faster cash-out"
+source_url = "https://bosta.co/en-eg/pricing"
+date = "read 2026-12"
+evidence = "B"
+quote = "daily cash-outs, Fawry, & product insurance"
+numbers = "Other published cycles: Egypt 3 to 7 days, Saudi Arabia 2 to 5, UAE 1 to 3 (F:cod.remittance.cycle.eg, vendor claim)"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Ledger per parcel: handed over, status, amount due, amount paid, fee charged, days. Weekly checks: delivered but unpaid after the agreed days; paid less than due; return fee on a parcel marked delivered; parcel with no movement for 10 days; return not back after 14 days."
+pass_if = "Unexplained difference is under 0.5% of cash due each week"
+drop_when = "Difference over 2% for two weeks, or payout later than agreed twice: halve the volume that day, stop at the third"
+risk = "Courier failure is a real loss of cash. Cap = one week of delivered value. Growth hides it: when orders double, cash in transit doubles before any profit arrives."
+notes = "Cash in transit = orders per day x average order x delivered share x payout days."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.peak-tighten"
+stage = "operations"
+claim = "Tighten COD rules in the sale season: refusals rise most when orders do"
+who = "ClickPost page quoting Unicommerce, Shipway data"
+gains_from_claim = "Both sell shipping software"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2025-11 to 2026-02"
+evidence = "A"
+quote = "D2C RTO reached nearly 39% in November 2025, around Diwali, before dropping to about 21% by February 2026"
+numbers = "India. Sample not stated. Also: fashion COD orders came back up to 16 times as often as prepaid in October and November 2025"
+markets = ["EG", "SA", "AE", "IN", "PK", "MA"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "From 10 days before White Friday or Ramadan sales: confirm all COD orders, prepay above 1.5x average basket, no COD in the worst third of areas. Compare with last season or with a random 20% left on the old rules."
+pass_if = "Refusals per 100 shipped stay within 3 points of the normal month"
+drop_when = "Orders held for confirmation wait more than 24 h: hire callers or cut ads, do not ship unconfirmed"
+risk = "Slow couriers are part of the seasonal rise, so rules on buyers fix only a share. Use a 40% refusal rate, not the yearly average, in season cash plans."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.mix-sets-refusal"
+stage = "finance"
+claim = "Plan the store on the prepaid share: it moves total refusals more than any single control"
+who = "ClickPost, shipping software, data from Indian brands with 1,000+ COD shipments"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "A"
+quote = "a brand shipping 70% COD lands near 27.8% blended RTO; at 50% COD it drops to about 21.4%"
+numbers = "Arithmetic on network averages: 0.7 x 37.5 + 0.3 x 5.3. It assumes that new prepaid buyers behave like old ones, so it is the best case"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Write own numbers in: blended = COD share x COD refusal + prepaid share x prepaid refusal. Set a monthly target for prepaid share and check whether refusals follow."
+pass_if = "Blended refusal falls at least half as much as the formula says"
+drop_when = "Prepaid share up 10 points with no fall in refusals: those buyers were the good ones, stop paying for it"
+risk = "Forcing the share up by hiding COD loses orders in Egypt, where 95% of buying households use it (F:cod.household.usage.eg)."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.refusal-by-category"
+stage = "product"
+claim = "Set the refusal rate in the product test by category, fashion highest"
+who = "ClickPost, shipping software, data from Indian brands with 1,000+ COD shipments"
+gains_from_claim = "ClickPost sells tools against failed delivery"
+source_url = "https://www.clickpost.ai/blog/ecommerce-rto-statistics-india"
+date = "2026, fiscal year 2026"
+evidence = "A"
+quote = "Health and wellness (18% to 29%), beauty and personal care (18% to 27%) and home and lifestyle (16% to 25%) follow."
+numbers = "Fashion and apparel 21% to 32% of COD orders; best quarter of brands below 21%. Morocco: up to 30% to 40% returned in non-food e-commerce, by a delivery company head (Consonews, 2026-10-29)"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Before the first ad, run the product at the top of its category range. If contribution per order placed is negative there, change price or product. After 100 shipped parcels replace the range with your own rate."
+pass_if = "Contribution per order placed is positive at the top of the range"
+drop_when = "Own rate after 100 parcels is above the top of the range: pause ads, read the refusal reasons"
+risk = "Indian ranges, not Arab ones. The order of categories probably transfers better than the levels."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.price-in-refusals"
+stage = "finance"
+claim = "Put the cost of refused parcels into the price of delivered ones"
+who = "Consonews (Morocco), after an interview by Challenge with the head of Glovo Maroc"
+gains_from_claim = "Glovo gains from card payment"
+source_url = "https://consonews.ma/news/hightech-section5/e-commerce-marocain-jusqua-40-de-retours-dans-un-marche-encore-domine-par-le-paiement-a-la-livraison?amp=1"
+date = "2026-10-29"
+evidence = "D"
+quote = "Le coût comprend le premier transport, le retour, la manutention et la remise en stock d’un article parfois déprécié."
+numbers = "Non-food returns can reach 30% to 40% in Morocco; about 10% of online transactions there are paid online"
+markets = ["EG", "SA", "AE", "MA", "DZ", "PK", "IN"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Add to each delivered order: refusal rate / (1 - refusal rate) x cost of one refusal, and ad cost per order / (1 - refusal rate). Example: 30% refusal, 80 EGP lost, 60 EGP ads per order = 34 + 86 = 120 EGP per delivered order. Then test the new price against the old one, 300 orders per arm."
+pass_if = "Contribution per 100 orders placed is higher at the new price"
+drop_when = "Orders fall by more than the margin gain: the product cannot carry COD, sell it prepaid or drop it"
+risk = "Most beginners divide ad cost by orders placed; the example shows 60 becoming 86."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.prepay-when-bought-after-order"
+stage = "supplier"
+claim = "If you buy the item only after the order, take payment first"
+who = "Founder of Drinks.ng, Nigeria"
+gains_from_claim = "Founder explaining his own decision"
+source_url = "https://techpoint.africa/feature/cash-on-delivery-free-delivery-are-2-worst-things-to-happen-to-ecommerce-in-nigeria-drinks-ng-founder-lanre-akinlagun/"
+date = "2015-07-13"
+evidence = "C"
+quote = "our general orders went down, our confirmed orders went up."
+numbers = "No figures. Konga, also in Nigeria, ended pay on delivery in 2017 (Quartz) and at the same time cut about 60% of staff, so its effect cannot be separated"
+markets = ["EG", "SA", "AE", "MA", "NG", "PK"]
+min_budget_usd = 0
+cost_to_test_usd = 0
+how_to_test = "Dropshipped or made-to-order items only: 50% deposit or full payment vs COD, random by visitor, 30 days or 100 paid orders. Metric: contribution per 100 checkouts started, supplier cancellations included."
+pass_if = "Contribution per 100 started is higher although orders fall"
+drop_when = "Orders fall by more than 60%: keep COD only for items you hold in stock"
+risk = "Taking money before you have the goods brings delivery-date and refund duties: see exp.sa-appliance-store-blocked."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.no-cod-test-gulf"
+stage = "conversion"
+claim = "In the UAE and Saudi Arabia test one category with no COD at all"
+who = "Founder of JadoPado, Dubai"
+gains_from_claim = "Founder explaining his own decision"
+source_url = "https://www.wamda.com/en/2015/12/is-cod-still-the-only-way-for-ecommerce"
+date = "2015-12"
+evidence = "C"
+quote = "We were able to make up for [eliminating] COD."
+numbers = "COD was 40% of its transactions. Dizly and YouGotaGift also ran without it. Namshi, over 50% COD, kept it as a strength. All from 2015: card and pay-later use has grown since"
+markets = ["SA", "AE", "KW"]
+min_budget_usd = 300
+cost_to_test_usd = 0
+how_to_test = "One category, 30 days: random half of visitors see card, Apple Pay, mada and pay later only. 5,000 sessions per arm. Metric: contribution per 1,000 sessions, refusals and COD fees included."
+pass_if = "Contribution per 1,000 sessions is not lower"
+drop_when = "Paid orders fall by more than 30%"
+risk = "Do not run this in Egypt, Morocco or Algeria as a first test. A new unknown store needs visible reviews and a refund promise first."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.own-rate-first-100"
+stage = "operations"
+claim = "Treat every quoted refusal rate as noise until 100 of your own parcels are closed"
+who = "Four sellers in one Turkish forum thread (r10.net)"
+gains_from_claim = "None visible"
+source_url = "https://www.r10.net/sorum-var/2581816-kapida-odeme-ile-urun-satanlar-bakabilir-mi.html"
+date = "2020-11-25 to 2020-11-26"
+evidence = "C"
+quote = "Kapida ödemede yüzde 10 civarı geri dönüyor"
+numbers = "In the same thread others say 5% and 25% to 50%. With 100 parcels and 25 refused, the 95% range is about 18% to 34%"
+markets = ["TR", "EG", "SA", "MA"]
+min_budget_usd = 150
+cost_to_test_usd = 0
+how_to_test = "Close 100 parcels before scaling ads. Record a reason for each refusal (price, late, changed mind, not ordered, wrong item, no cash). Decide with the upper end of the range, not the middle."
+pass_if = "Contribution per order placed is positive at the upper end"
+drop_when = "It is negative even at the measured middle: fix the first refusal reason, run 100 more"
+risk = "The same thread advises an extra charge for paying at the door in Turkey; test it as in tactic.cod.fee."
+accessed = 2026-12-30
+
+[[tactic]]
+id = "tactic.cod.network-pilot"
+stage = "supplier"
+claim = "Pilot a COD fulfilment network with 50 units and judge it on delivered orders per 100 leads"
+who = "Seller reviews of COD Network on Trustpilot"
+gains_from_claim = "Reviewers unverified; both angry and promotional"
+source_url = "https://www.trustpilot.com/review/cod.network"
+date = "2024-04 to 2026-09"
+evidence = "C"
+quote = "Out of every 100 leads, approximately 70 are confirmed by phone."
+numbers = "Reviewer in Algeria calls delivery extremely low; others report late balances; others praise fast payment. No delivered rate is given"
+markets = ["SA", "AE", "KW", "EG", "MA", "DZ"]
+min_budget_usd = 400
+cost_to_test_usd = 0
+how_to_test = "Send 50 units, 100 leads, one country. Record: confirmed, shipped, delivered, returned units back in stock, fees, date the balance arrives. Ask for a tracking number for each return."
+pass_if = "Delivered at least 45 of 100 leads, stock count matches, balance paid within the agreed days"
+drop_when = "Balance late twice, or more than 3 units missing: withdraw everything"
+risk = "A confirmation rate is not a delivery rate. Keep the balance under one week of sales. Anyone who asks for ad money to be paid to them is out."
+notes = "The 45 per 100 floor is this file's choice: check it against your margin."
+accessed = 2026-12-30
+
