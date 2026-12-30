@@ -47,9 +47,11 @@ WORDS = {
            "status": "Bugünkü reklam {today}. Baştan beri sonuç {net}. Zarar sınırından kullanılan: {used} / {limit}. Açık reklam: {n}.", "disputed": "Sonuca dahil değil: açık banka itirazlarında {usd}."},
 }
 
-def many(n, one: str, two: str, few: str, lots: str) -> str:
-    """Arabic counts: 1, 2, 3 to 10, and the rest."""
+def many(n, one: str, two: str, few: str, lots: str, count: bool = True) -> str:
+    """Arabic counts: 1, 2, 3 to 10, and the rest. count=False: a word that follows the number, without it."""
     n = int(n)
+    if not count:
+        return one if n == 1 else two if n == 2 else few if n <= 10 else lots
     return one if n == 1 else two if n == 2 else f"{n} {few}" if n <= 10 else f"{n} {lots}"
 
 

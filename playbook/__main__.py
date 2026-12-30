@@ -855,7 +855,7 @@ def _sorted_orders(g, hold: dict):
 def _handoff(dry: bool, hold: dict | None = None) -> list[str]:
     """New paid orders into one file for who ships them. Suspicious ones stay out and are named. Returns the lines for the owner, in their language."""
     from .ops import handoff
-    from .ops.words import best, for_owner, sales
+    from .ops.words import best, for_owner, many, sales
     g, folder, lang, owner = _guard(), STATE / "handoff", os.environ.get("OWNER_LANG", "ar-EG"), []
     with contextlib.nullcontext() if dry else g.lock("handoff.lock"):       # two runs at once would write the same orders twice
         s, old, back = _sorted_orders(g, hold or {})
@@ -876,13 +876,13 @@ def _handoff(dry: bool, hold: dict | None = None) -> list[str]:
         if s.over:
             k, sum_ = len(s.over), sum(s.over.values())
             never = any(x > cap for x in s.over.values())
-            owner.append(for_owner(lang, ar=f"محتاج منك: {sales(k)} مدفوع واقف عشان بضاعته ({sum_:.2f} دولار) فوق حد بضاعة اليوم ({cap:.0f} دولار). " + ("فيهم اللي مش هيطلع خالص غير لو رفعت الحد." if never else "ترفع الحد، أو يطلعوا على أيام."),
+            owner.append(for_owner(lang, ar=f"محتاج منك: {sales(k)} {many(k, 'مدفوع وواقف', 'مدفوعين وواقفين', 'مدفوعة وواقفة', 'مدفوع وواقف', count=False)} عشان البضاعة ({sum_:.2f} دولار) فوق حد بضاعة اليوم ({cap:.0f} دولار). " + ("فيهم اللي مش هيطلع خالص غير لو رفعت الحد." if never else "ترفع الحد، أو يطلعوا على أيام."),
                                    en=f"For you: {k} paid order{'s wait' if k > 1 else ' waits'}, because the goods ({sum_:.2f} USD) are over your limit of {cap:.0f} USD a day. " + ("With this limit not all of them can ever leave: raise it, or give the money back." if never else "Raise the limit, or they leave over the next days."),
                                    de=f"Für Sie: {best(k)}, schon bezahlt, {'warten' if k > 1 else 'wartet'}, weil die Ware ({sum_:.2f} USD) über Ihrem Tageslimit von {cap:.0f} USD liegt. " + ("Mit diesem Limit geht mindestens eine davon nie raus: Limit erhöhen oder Geld zurückgeben." if never else "Limit erhöhen, oder sie gehen an den nächsten Tagen raus."),
                                    tr=f"Sizden: ödenmiş {k} sipariş bekliyor, çünkü mal bedeli ({sum_:.2f} USD) günlük {cap:.0f} USD sınırınızın üzerinde. " + ("Bu sınırla bazıları hiç gönderilemez: sınırı yükseltin ya da parayı iade edin." if never else "Sınırı yükseltin, yoksa sonraki günlere kalırlar.")))
         if s.old:
             k, names = len(s.old), ", ".join(s.old[:8])
-            owner.append(for_owner(lang, ar=f"{sales(k)} مدفوع مستني قرار من أكتر من المدة اللي وعدنا بيها ({names}): لازم يتبت فيه النهارده.", en=f"{k} paid order{'s have' if k > 1 else ' has'} waited for a decision longer than the promised dispatch time ({names}): decide today.",
+            owner.append(for_owner(lang, ar=f"{sales(k)} {many(k, 'مدفوع ومستني', 'مدفوعين ومستنيين', 'مدفوعة ومستنية', 'مدفوع ومستني', count=False)} قرار من أكتر من المدة اللي وعدنا بيها ({names}): محتاجين قرار النهارده.", en=f"{k} paid order{'s have' if k > 1 else ' has'} waited for a decision longer than the promised dispatch time ({names}): decide today.",
                                    de=f"{best(k)}, schon bezahlt, {'warten' if k > 1 else 'wartet'} länger als die versprochene Versandzeit auf eine Entscheidung ({names}): bitte heute entscheiden.", tr=f"Ödenmiş {k} sipariş, söz verilen gönderim süresinden uzun süredir karar bekliyor ({names}): bugün karar verin."))
         if old:
             since = Path(old[0]).name[:10]
