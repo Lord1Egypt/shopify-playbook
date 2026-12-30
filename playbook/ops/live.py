@@ -29,8 +29,9 @@ Limits, all on purpose loud rather than silent:
 - `costs` (state/costs.csv) holds what break-even does not know: samples, apps, wages, content, stock written off. Goods sold, delivery and the
   planned share of refused parcels are inside breakeven_cpa already: writing them there too counts them twice.
 - ads on other platforms come by API (TikTok, Google) or from state/other_ads.csv. They count in caps, result and cost per order, and each platform and
-  product is judged like an ad set. TikTok ad groups and Google campaigns whose name carries [pb:PRODUCT_ID] are paused by the API; a Shopping campaign
-  with many products, a platform from the file and every budget change there are a person's: the report says which. When everything stops, the API pauses all.
+  product is judged like an ad set. TikTok ad groups and Google campaigns whose name carries [pb:PRODUCT_ID] are paused by the API and
+  their daily budgets lowered (TikTok: from the next midnight, read back by the next run). A Shopping campaign with many products, a shared or lifetime budget,
+  Smart+, a platform from the file and every raise there are a person's: the report says which. When everything stops, the API pauses all.
 - STORE_STARTED_AT is the day this loop starts to count, for orders and for ad spend alike. An older store starts it at go-live: orders and spend
   from before that day are left out of every result, so for the first days few ads can be judged. Only the month's ad cap counts from the 1st.
 - "today", "this month" and an order's day follow the ad account's time zone, as its spend does.
@@ -374,7 +375,8 @@ class LiveWorld:
             off = platform in seen_there and pid and f"other:{platform}:{pid}" not in self.tagged and not self._others_spend(platform, pid)
             plan = there.get((platform, pid))       # an ad that has not spent yet counts with its budget, or the cap would find room that is not there
             ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, (last > 0 and not off) or (platform, pid) in there, last if plan is None else plan, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
-                          spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, budget_guess=plan is None, by_hand=f"other:{platform}:{pid}" not in self.tagged))
+                          spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, budget_guess=plan is None, by_hand=f"other:{platform}:{pid}" not in self.tagged,
+                          can_lower=plan is not None and self._can_lower(f"other:{platform}:{pid}")))
 
         self.last_ads = ads
         products = []
@@ -461,7 +463,26 @@ class LiveWorld:
             return
         self.meta.set_status(ad_id, "PAUSED")
 
+    def _can_lower(self, ad_id: str) -> bool:
+        client, rows = self.tagged.get(ad_id, (None, []))
+        return hasattr(client, "lowerable") and client.lowerable(rows)
+
+    def _budget_there(self, ad_id: str) -> float:
+        """What the tagged ads on TikTok or Google may spend a day in USD, read now."""
+        client, rows = self.tagged[ad_id]
+        mine = {str(r.get("adgroup_id") or r.get("id")) for r in rows}
+        now = [r for r in client.running() if str(r.get("adgroup_id") or r.get("id")) in mine]
+        self.tagged[ad_id] = (client, now)
+        return (client.a_day(now) or 0.0) * next(fx for c, fx in self.platforms if c is client)
+
     def set_budget(self, ad_id, usd):
+        if ad_id.startswith("other:"):      # downward only, whoever calls: a raise there is a person's
+            client, rows = self.tagged[ad_id]
+            was = (client.a_day(rows) or 0.0) * next(fx for c, fx in self.platforms if c is client)
+            if not 0 < usd < was:
+                raise ValueError(f"{ad_id}: {was:.2f} a day may only be lowered here")
+            client.lower(rows, usd / was)
+            return
         self.meta.set_budget(ad_id, self.meta.money(usd / self.fx, self.info["currency"]))
 
     def unpublish(self, product_id):
@@ -480,7 +501,7 @@ class LiveWorld:
 
     def ad_state(self, ad_id):
         if ad_id.startswith("other:"):
-            return ad_id in self.tagged, 0.0
+            return ad_id in self.tagged, self._budget_there(ad_id) if self._can_lower(ad_id) else 0.0
         d = self.meta.read(ad_id)
         return d["status"] == "ACTIVE", self._usd(d.get("daily_budget") or 0)
 

@@ -1,15 +1,18 @@
-"""TikTok ads for the live loop: read the spend per day and ad group, and pause. It never creates, enables or raises anything.
+"""TikTok ads for the live loop: read the spend per day and ad group, pause, and lower a daily budget. It never creates, enables or raises anything.
 
 NOT YET RUN AGAINST A REAL ACCOUNT. Requests and answers follow tests/contracts/tiktok (official documentation, read 2026-12-30).
 First use: compare one day of `spend` with Ads Manager by eye.
 Smart+ ad groups have their own pause address, and changing them by API needs TikTok's allowlist: without it the pause fails
-loudly and a person pauses them. GMV Max campaigns report elsewhere and are not in `daily` (unconfirmed): write them in state/other_ads.csv.
+loudly and a person pauses them. Their budgets are a person's too: F:tiktokapi.smartplus.no_budget_update.
+A daily budget changes at the next midnight of the account (F:tiktokapi.budget.next_day): `budget` shows the old one until then. That `budget` shows
+the new one afterwards follows from the page and was never seen on a real account. GMV Max campaigns report elsewhere and are not in `daily` (unconfirmed): write them in state/other_ads.csv.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import time
 import urllib.parse
 
@@ -27,8 +30,8 @@ class TikTokError(Exception):
 class TikTok:
     name = "TikTok"
 
-    def __init__(self, advertiser: str, token: str, transport=http, sleep=time.sleep):
-        self.advertiser, self.token, self.transport, self.sleep = advertiser, token, transport, sleep
+    def __init__(self, advertiser: str, token: str, transport=http, sleep=time.sleep, clock=time.time):
+        self.advertiser, self.token, self.transport, self.sleep, self.clock = advertiser, token, transport, sleep, clock
         self._info: dict | None = None
 
     def call(self, method: str, path: str, params: dict) -> dict:
@@ -42,7 +45,7 @@ class TikTok:
             status, _, raw = self.transport(method, url, headers, body)
             d = parse(raw)
             code = (d or {}).get("code")
-            # Pausing twice is harmless, so the writes here may be repeated like reads.
+            # Pausing twice or setting a budget twice is harmless, so the writes here may be repeated like reads.
             if status == 429 or status >= 500 or d is None or code in LIMITS or str(code or "").startswith("5"):
                 self.sleep((10, 30, 60, 300, 0)[attempt])
                 continue
@@ -94,6 +97,22 @@ class TikTok:
         if any("DAY" not in str(r.get("budget_mode")) and "DAILY" not in str(r.get("budget_mode")) for r in rows):
             return None
         return sum(float(r["budget"]) for r in rows)
+
+    @staticmethod
+    def lowerable(rows: list[dict]) -> bool:
+        """Can `lower` do it? Not with Smart+ ad groups, a lifetime budget or one that sits on the campaign."""
+        return bool(rows) and all(str(r.get("campaign_automation_type") or "") == "MANUAL" for r in rows) and TikTok.a_day(rows) is not None
+
+    def lower(self, rows: list[dict], factor: float) -> None:
+        """Daily budgets of these rows of `running` times factor, from the next midnight on. Reading back waits for that day."""
+        if not 0 < factor < 1 or not self.lowerable(rows):
+            raise TikTokError("only plain daily budgets, and only downward")
+        new = [{"adgroup_id": r["adgroup_id"], "scheduled_budget": math.floor(float(r["budget"]) * factor * 100 + 1e-6) / 100} for r in rows]
+        now = dt.datetime.fromtimestamp(self.clock(), self.zone())
+        if (now.hour, now.minute) >= (23, 54):          # F:tiktokapi.budget.lock, and a change after midnight counts a day later
+            raise TikTokError("TikTok locks budgets from 23:55 to midnight of the account: run again after it")
+        for i in range(0, len(new), 20):
+            self.call("POST", "adgroup/budget/update/", {"advertiser_id": self.advertiser, "scheduled_budget": new[i:i + 20]})
 
     def pause_all(self) -> int:
         return self.pause(self.running())

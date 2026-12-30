@@ -1,4 +1,4 @@
-"""Google Ads for the live loop: read the cost per day and product, and pause. It never creates, enables or raises anything.
+"""Google Ads for the live loop: read the cost per day and product, pause, and lower a daily budget. It never creates, enables or raises anything.
 
 NOT YET RUN AGAINST A REAL ACCOUNT. Requests and answers follow tests/contracts/google (official documentation and Google's own
 client library, read 2026-12-30). Money comes in micros (1,000,000 = one unit), whole numbers come as strings.
@@ -12,11 +12,13 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import json
+import math
 import re
 import time
 import urllib.parse
 
 from . import rsa
+from .meta import ZERO_DECIMAL
 from .shopify import http, parse, silent, zone
 
 VERSION = "v26"
@@ -69,7 +71,7 @@ class GoogleAds:
             d = parse(raw)
             err = (d[0] if isinstance(d, list) and d and isinstance(d[0], dict) else d if isinstance(d, dict) else {}).get("error") or {}
             codes = {v for x in err.get("details") or [] for e in x.get("errors") or [] for v in (e.get("errorCode") or {}).values()}
-            # Everything here is a read or a pause: safe to repeat.
+            # Everything here is a read, a pause or a budget set to a number: safe to repeat.
             if status >= 500 or d is None or codes & RETRY:
                 self.sleep(min(10 * 3 ** attempt, 120))
                 continue
@@ -132,6 +134,22 @@ class GoogleAds:
         if any(b.get("period", "DAILY") != "DAILY" or not b.get("amountMicros") for b in budgets.values()):
             return None
         return sum(int(b["amountMicros"]) for b in budgets.values()) / 1e6
+
+    @staticmethod
+    def lowerable(rows: list[dict]) -> bool:
+        """Can `lower` do it? Not when a shared budget also pays for a campaign outside these rows (F:google.ads.budget.shared)."""
+        pays: dict[str, int] = {}
+        for r in rows:
+            pays[r["budget"].get("id") or ""] = pays.get(r["budget"].get("id") or "", 0) + 1
+        return bool(rows) and "" not in pays and GoogleAds.a_day(rows) is not None and all(int(r["budget"].get("referenceCount") or 1) <= pays[r["budget"]["id"]] for r in rows)
+
+    def lower(self, rows: list[dict], factor: float) -> None:
+        """Daily budgets of these rows of `running` times factor, at once. The caller reads back."""
+        if not 0 < factor < 1 or not self.lowerable(rows):
+            raise GoogleAdsError("only daily budgets of these campaigns alone, and only downward")
+        unit = 1_000_000 if self.currency() in ZERO_DECIMAL else 10_000        # the amount must be a multiple of the smallest coin
+        new = {r["budget"]["id"]: math.floor(int(r["budget"]["amountMicros"]) * factor / unit + 1e-6) * unit for r in rows}
+        self.call("campaignBudgets:mutate", {"operations": [{"updateMask": "amount_micros", "update": {"resourceName": f"customers/{self.customer}/campaignBudgets/{i}", "amountMicros": str(x)}} for i, x in new.items()]})
 
     def pause_all(self) -> int:
         return self.pause(self.running())

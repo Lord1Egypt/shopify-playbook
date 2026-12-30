@@ -30,6 +30,7 @@ class Ad:
     orders_total: int
     by_hand: bool = False   # on a platform this code cannot control: judged like the rest, paused by a person
     budget_known: bool = True       # False when the budget sits on the campaign
+    can_lower: bool = False         # TikTok and Google: its daily budget may be lowered by code
     budget_guess: bool = False      # daily_budget is only what it spent: nobody told us the budget
 
 
@@ -193,6 +194,8 @@ def safely(rep: Report, do, what: str):
         return None
 
 
+NEXT_DAY = "other:tiktok:"      # a daily budget there changes at the next midnight of the account only: F:tiktokapi.budget.next_day
+NEXT_DAY_SAID = "; it counts from midnight, the next check looks if it does"
 PACE = 0.6          # break-evens a day: how fast a test spends
 MAX_TEST = 5        # break-evens: a product still undecided here is dropped
 
@@ -326,7 +329,7 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         act(Action("unpublish_product", f"product:{p.id}", {}, 0, why, "publish_product"), lambda _: world.unpublish(p.id), lambda: not world.product_active(p.id))
 
     def budget(ad: Ad, kind: str, new: float, why: str) -> bool:
-        if ad.by_hand or ad.id.startswith("other:"):       # budgets there are a person's: TikTok changes them at the next midnight only, so nothing could be read back
+        if ad.by_hand or (ad.id.startswith("other:") and not (kind == "lower_budget" and ad.can_lower)):       # a raise there is a person's
             if kind == "lower_budget":
                 by_hand(ad, kind, f"30% less than now ({ad.daily_budget:.2f} spent a day). {why}" if abs(new - 0.7 * ad.daily_budget) < 0.02 else f"from {ad.daily_budget:.2f} to {new:.2f} USD a day. {why}")
                 return True
@@ -344,8 +347,11 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         if not on or abs(there - ad.daily_budget) > 0.02:
             rep.notes.append(f"{ad.id}: its budget is {there:.2f} now and was {ad.daily_budget:.2f} when the numbers were read, somebody changed it: left alone today")
             return True
-        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new, **({"worst_day": round(new * guard.policy["platform"]["overspend_factor"], 2)} if kind == "raise_budget" else {})}, max(round(new - ad.daily_budget, 2), 0), why, say(f"back to {ad.daily_budget:.2f}", lang))
-        return act(a, lambda p: world.set_budget(ad.id, p["to"]), lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02, lambda: world.ad_state(ad.id)[1])
+        a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new, **({"worst_day": round(new * guard.policy["platform"]["overspend_factor"], 2)} if kind == "raise_budget" else {})}, max(round(new - ad.daily_budget, 2), 0), why + NEXT_DAY_SAID * ad.id.startswith(NEXT_DAY), say(f"back to {ad.daily_budget:.2f}", lang))
+        if ad.id.startswith(NEXT_DAY):      # accepted is all that can be known today: step 1 of the next run reads it back
+            return act(a, lambda p: world.set_budget(ad.id, p["to"]), None, lambda: world.ad_state(ad.id)[1])
+        held = (lambda: world.ad_state(ad.id)[1] < new + 0.02) if ad.id.startswith("other:") else lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02       # Google: rounded down to whole coins
+        return act(a, lambda p: world.set_budget(ad.id, p["to"]), held, lambda: world.ad_state(ad.id)[1])
 
     # 1. trouble first: a trip acts before any decision that rests on the same data
     age = (guard.clock() - s.at).total_seconds() / 3600
@@ -410,6 +416,22 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         return end()
     rep.trips += s.problems
 
+    # TikTok: was the budget that an earlier run lowered really lower from midnight on? An hour of patience, as TikTok says "around" midnight
+    for ad in s.ads:
+        if not (ad.active and ad.can_lower and ad.id.startswith(NEXT_DAY)):
+            continue
+        cut, want = safely(rep, lambda: guard.last_cut(f"ad:{ad.id}"), "read the audit log"), (safely(rep, guard.signed_budgets, "read the audit log") or {}).get(f"ad:{ad.id}", 0.0)
+        if not cut or not want or s.at - cut > dt.timedelta(days=7) or (before and before.get(ad.id, ad.daily_budget) <= want + 0.02):      # never lowered here, or already seen lower
+            continue
+        zone = getattr(world, "zone", dt.timezone.utc)
+        if (s.at - dt.timedelta(hours=1)).astimezone(zone).date() <= cut.astimezone(zone).date():
+            rep.notes.append(f"ad:{ad.id}: lowered to {want:.2f} on {cut.date()}, it counts from the next midnight of the ad account: the run after that reads it back")
+        elif ad.daily_budget <= want + 0.02:
+            rep.notes.append(f"ad:{ad.id}: read back, its budget is {ad.daily_budget:.2f} a day as lowered on {cut.date()}")
+        else:
+            rep.trips.append(f"ad:{ad.id}: its budget is still {ad.daily_budget:.2f} a day, it was lowered to {want:.2f} on {cut.date()}")
+            pause(ad, "the platform did not take the lower budget")
+
     # budgets that grew since the last run without a signature given here: said the same day, and not after the money is gone
     signed = safely(rep, guard.signed_budgets, "read the audit log") or {}
     raised = {ad.id: max(before[ad.id], signed.get(f"ad:{ad.id}", 0.0)) for ad in s.ads if ad.active and before and ad.id in before
@@ -426,7 +448,7 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         for ad in s.ads:        # first back to what was there, then the largest off until the rest fits even without any overspend
             if ad.id in raised and ad.active and not (budget(ad, "lower_budget", round(raised[ad.id], 2), "back to the last budget that was known here: with this one a day could cost more than your limit") or dry_run):
                 pause(ad, "a day could cost more than your limit and its budget could not be lowered")
-            elif ad.id in raised and ad.active and not ad.id.startswith("other:"):
+            elif ad.id in raised and ad.active and (ad.can_lower and not ad.id.startswith(NEXT_DAY) or not ad.id.startswith("other:")):      # on TikTok today still runs on the old one
                 live["ads_daily_budget_total"] -= ad.daily_budget - raised[ad.id]
                 ad.daily_budget = raised[ad.id]
         while (left := [a for a in s.ads if a.active]) and sum(a.daily_budget for a in left) > caps["ads_per_day"]:

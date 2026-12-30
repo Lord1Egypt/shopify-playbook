@@ -222,7 +222,7 @@ class Command(unittest.TestCase):
         head = (ROOT / "templates" / "shop" / "orders.csv").read_text(encoding="utf-8").strip()
         r = shop.report(write(head + "\n1,a,Mat,05/12/2026,07/12/2026,delivered,1,100.00,10.00,5.00,1.00,0,7.00,20/12/2026,EGP\n"))
         self.assertEqual((r["not_used"], r["total"]["kept"], r["total"]["ads"], r["payout"]["days_to_payout"]), ([], 84, 7, 13))
-        self.assertTrue(shop.read_map(ROOT / "templates" / "shop" / "map.toml")["columns"])
+        self.assertEqual(shop.read_map(ROOT / "templates" / "shop" / "map.toml")["columns"], {})        # nothing filled in yet, and every field is a known one
 
 
 if __name__ == "__main__":

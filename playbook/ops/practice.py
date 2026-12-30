@@ -533,6 +533,15 @@ class Practice:
             q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
             return ok({"page_info": page, "list": [{"dimensions": {"adgroup_id": i, "stat_time_day": d + " 00:00:00"}, "metrics": {"spend": f"{x:.2f}", "adgroup_name": ads[i]["name"]}}
                                                    for (d, i), x in self._spent("tiktok", q["start_date"], q["end_date"]).items()]})
+        today = self.clock().date().isoformat()
+        for a in ads.values():       # a daily budget changes at the next midnight
+            if a.get("next_budget") and a["next_budget"][0] < today:
+                a["budget"] = a.pop("next_budget")[1]
+        if "budget/update" in u.path:
+            for x in json.loads(body)["scheduled_budget"]:
+                ads[x["adgroup_id"]]["next_budget"] = [today, x["scheduled_budget"]]
+            self.save()
+            return ok({})
         if "status/update" in u.path:
             d = json.loads(body)
             for i in d["adgroup_ids"]:       # an unknown id is a crash here on purpose
@@ -552,6 +561,11 @@ class Practice:
         d = json.loads(body)
         ads = {i: a for i, a in self.w["ads"].items() if a["on"] == "google"}
         name = lambda i: f"customers/1234567890/campaigns/{i}"      # noqa: E731
+        if u.path.endswith("campaignBudgets:mutate"):
+            for op in d["operations"]:
+                ads[op["update"]["resourceName"].rsplit("/", 1)[1].removeprefix("5")]["budget"] = int(op["update"]["amountMicros"]) / 1e6 * EUR
+            self.save()
+            return 200, {"results": [{"resourceName": op["update"]["resourceName"]} for op in d["operations"]]}
         if u.path.endswith("campaigns:mutate"):
             for op in d["operations"]:
                 ads[op["update"]["resourceName"].rsplit("/", 1)[1]]["active"] = op["update"]["status"] == "ENABLED"

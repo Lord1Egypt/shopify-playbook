@@ -1,0 +1,47 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/reference/rpc/v26/MutateCampaignBudgetsRequest",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/campaignBudgets:mutate",
+  "headers": {
+   "Content-Type": "application/json",
+   "Authorization": "Bearer ACCESS_TOKEN",
+   "login-customer-id": "LOGIN_CUSTOMER_ID (only through a manager account)"
+  },
+  "body": {
+   "operations": [
+    {
+     "updateMask": "amount_micros",
+     "update": {
+      "resourceName": "customers/CUSTOMER_ID/campaignBudgets/BUDGET_ID",
+      "amountMicros": "10000000"
+     }
+    }
+   ]
+  }
+ },
+ "response": {
+  "error": {
+   "code": 400,
+   "message": "Request contains an invalid argument.",
+   "status": "INVALID_ARGUMENT",
+   "details": [
+    {
+     "@type": "type.googleapis.com/google.ads.googleads.v26.errors.GoogleAdsFailure",
+     "errors": [
+      {
+       "errorCode": {
+        "campaignBudgetError": "BUDGET_BELOW_PER_DAY_MINIMUM"
+       },
+       "message": "BUILT, NOT THE PLATFORM'S WORDS"
+      }
+     ],
+     "requestId": "REQUEST_ID"
+    }
+   ]
+  }
+ },
+ "notes": "Shape of error_sample.json with the error name that budget_lower.json gives. The loop pauses the campaign when the budget cannot be lowered."
+}
