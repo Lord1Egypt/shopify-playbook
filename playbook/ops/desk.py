@@ -16,6 +16,7 @@ from .. import ROOT
 from .guard import Refused
 from .handoff import CASH, lacks
 from .live import zone
+from .parcels import table
 
 MONTHS = {
     "en": "January February March April May June July August September October November December", "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
@@ -30,6 +31,7 @@ BACK_FROM_NOTICE = EU - {"GB"}       # F:de.withdrawal.refund_from, F:de.withdra
 SILENCE_IS_NO_CANCEL = {"de", "fr", "nl", "ro"}       # F:de.delay.silence_default, the others by analogy (know-how): a German contract does not end because the buyer says nothing: those texts ask and never threaten to cancel. Have a lawyer check it
 CONSENT = {"DE": "F:de.review_mail.is_ad", "AT": "know-how"}       # a mail that asks for a review is advertising there and needs an earlier yes; Austria is know-how
 LEAVES = "must have left"       # a promise with these words is kept as soon as the store shows a parcel
+COURIER = " (the courier says that the address is not complete)"       # the store's own look at the address proves nothing then
 HELD_ANSWER = "A person decides first (rb.support step 8). Until then your own words, without a day and without the reason"
 PROMISES = {"late_before_shipping": [("reply_deadline", "no answer: cancel and refund in full"), ("new_date", f"the new day: it {LEAVES}, unless they cancelled")],
             "late_in_transit": [("next_update_date", "write again, news or not"), ("lost_date", "not there by now: new parcel or full refund, they choose")], "being_prepared": [("promised_date", LEAVES)],
@@ -248,20 +250,47 @@ def keep(folder: Path, due: dt.date, order: str, what: str) -> None:
         w.writerow([due.isoformat(), order, what, ""])
 
 
-def due(folder: Path, today: dt.date) -> list[str]:
+def _rows(folder: Path) -> list[dict]:
     f = folder / "promises.csv"
-    if not f.exists():
-        return []
-    with open(f, encoding="utf-8", newline="") as fh:
-        return [f"{r['due']} {r['order']}: {r['what']}" for r in csv.DictReader(fh) if r["due"] <= today.isoformat() and not (r["done"] or "").strip()]
+    return [{k: (r.get(k) or "").strip() for k in ("due", "order", "what", "done")} for r in table(f, ("due", "order", "what"))] if f.exists() else []
+
+
+def open_promises(folder: Path, today: dt.date) -> list[dict]:
+    return [r for r in _rows(folder) if r["due"] <= today.isoformat() and not r["done"]]
+
+
+def due(folder: Path, today: dt.date) -> list[str]:
+    return [f"{r['due']} {r['order']}: {r['what']}" for r in open_promises(folder, today)]
+
+
+def state(o: dict) -> str:
+    """One order in a few words, beside a promise."""
+    back, done_ = float(o["totalRefundedSet"]["presentmentMoney"]["amount"]), [f for f in o["fulfillments"] if f["status"] == "SUCCESS"]
+    arrived = max((f["deliveredAt"] or "" for f in done_), default="")[:10] if done_ and all(f["deliveredAt"] for f in done_) else ""
+    return ", ".join([*["cancelled"] * bool(o["cancelledAt"]), *[f"{back:.2f} went back"] * (back > 0), f"delivered {arrived}" if arrived else f"on the road since {done_[-1]['createdAt'][:10]}" if done_ else "not shipped"])
+
+
+def kept(what: str, o: dict) -> bool:
+    """Does the store itself show that nothing is left to do for this promise? Unclear is no: a person closes it with `ops answer done,<order>`."""
+    parcels = [f for f in o["fulfillments"] if f["status"] == "SUCCESS"]
+    if what.startswith("money must have arrived"):
+        return False
+    if o["cancelledAt"] or o["displayFinancialStatus"] in ("REFUNDED", "VOIDED"):
+        return True         # the order is over: nothing leaves and nothing more goes back
+    if LEAVES in what or what.startswith("no answer"):
+        return bool(parcels)
+    if what.startswith("no address"):
+        return bool(parcels) or (COURIER not in what and not lacks(o.get("shippingAddress") or {}, o.get("phone"), any(CASH.search(g) for g in o.get("paymentGatewayNames") or [])))
+    if what.startswith(("write again", "not there by now")):
+        return bool(parcels) and all(f["deliveredAt"] for f in parcels)
+    return False
 
 
 def done(folder: Path, order: str, today: dt.date) -> int:
     f, n = folder / "promises.csv", 0
-    if not f.exists():
+    rows = _rows(folder)
+    if not rows:
         return 0
-    with open(f, encoding="utf-8", newline="") as fh:
-        rows = list(csv.DictReader(fh))
     for r in rows:
         if r["order"].lstrip("#") == order.lstrip("#") and not r["done"]:
             r["done"], n = today.isoformat(), n + 1

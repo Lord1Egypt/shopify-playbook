@@ -38,6 +38,10 @@ ONCE = {"place_supplier_order", "refund"}                       # params must ho
 EXPOSED = {"start"}                 # logged before the write: from then on the money counts as spent, whatever happens next
 
 
+# When data/ops/policy.toml or a key cannot be read: enough to stop and to pause, and nothing else is allowed.
+STOP_ONLY = {"caps_usd": {}, "platform": {"approval_hours": 24}, "trips": {}, "actions": {}, "mandate": {"allowed": [], "max_days": 0}}
+
+
 def now() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
@@ -259,6 +263,7 @@ class Guard:
         return hmac.new(self.key, json.dumps(body, sort_keys=True).encode(), hashlib.sha256).hexdigest()
 
     def _box(self, name: str) -> Path:
+        """For writing. Reading takes self.state / name, so that a look creates nothing."""
         p = self.state / name
         p.mkdir(exist_ok=True)
         return p
@@ -505,11 +510,11 @@ class Guard:
         return max((when(e) for e in self.entries() if e["event"] == "done" and e["kind"] == "lower_budget" and e["target"] == target), default=None)
 
     def _approved(self, a: Action) -> str | None:
-        ok = self._valid(self._box("approvals") / f"{a.id}.json", id=a.id, kind=a.kind)
+        ok = self._valid(self.state / "approvals" / f"{a.id}.json", id=a.id, kind=a.kind)
         if ok:
             self._nonce = ok["nonce"]
             return "approval"
-        m = self._valid(self._box("mandates") / f"{a.kind}.json", kind=a.kind)
+        m = self._valid(self.state / "mandates" / f"{a.kind}.json", kind=a.kind)
         if m:
             until, es = dt.datetime.fromisoformat(m["until"]), self._exposed(since=m["_logged"])         # by order in the log: a phone's clock may run ahead
             used = [e for e in es if e.get("by") == "mandate" and e["kind"] == a.kind]
@@ -587,8 +592,8 @@ class Guard:
     def _same(x, cost: float) -> bool:
         return isinstance(x, (int, float)) and math.isfinite(x) and abs(x - cost) <= 0.011
 
-    def check(self, a: Action, live: dict | None = None) -> str:
-        """Returns how the action is allowed ("auto", "approval", "mandate") or raises Refused.
+    def check(self, a: Action, live: dict | None = None, dry_run: bool = False) -> str:
+        """Returns how the action is allowed ("auto", "approval", "mandate") or raises Refused. dry_run: the request is named and not written.
 
         live: numbers read from the platforms minutes ago:
           ads_daily_budget_total  sum of active daily budgets, ads_spent_today, ads_spent_month, net_result_total, read_at
@@ -656,7 +661,7 @@ class Guard:
         if level == "approve":
             by = self._approved(a)
             if not by:
-                raise Refused(f"needs the owner: request {self.request(a)}")
+                raise Refused(f"needs the owner: request {a.id if dry_run else self.request(a)}")
             return by
         return "auto"
 
@@ -664,13 +669,13 @@ class Guard:
         """do(params) performs the write with the checked parameters; verify() reads the target back and returns True when it holds.
         current(): the budget on the platform right now, needed for every real budget change."""
         self._nonce = None
-        if a.kind in SAFE_WHEN_STOPPED:
+        if a.kind in SAFE_WHEN_STOPPED or dry_run:
             return self._execute(a, do, verify, live, dry_run, self._log_safe, current)      # no lock: another run may hold it
         with self.lock():
             return self._execute(a, do, verify, live, dry_run, self.log, current)
 
     def _execute(self, a: Action, do, verify, live, dry_run, log, current) -> dict:
-        by = self.check(a, live)
+        by = self.check(a, live, dry_run)
         if a.kind in BUDGET and not dry_run:
             if current is None:
                 raise Refused(f"{a.kind} needs the budget as it is on the platform now")
@@ -683,7 +688,7 @@ class Guard:
                 raise Refused(f"the budget is {now_usd:.2f} now, not {a.params['from']}: somebody changed it, decide again")
         base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"), nonce=self._nonce, **({"to": a.params["to"]} if a.kind in BUDGET else {}))
         if dry_run:
-            return log("dry_run", **base)
+            return {"event": "dry_run", **base}         # a look leaves no trace: no line in the log, no request
         started = log("start", **base).get("hash")      # written first: a crash after the write still leaves a trace, and counts as spent
         if by == "approval":        # one approval, one attempt
             (self._box("approvals") / f"{a.id}.json").unlink(missing_ok=True)
@@ -692,8 +697,14 @@ class Guard:
             result = do(dict(a.params))
         except Exception as exc:
             log("unknown", **base, start=started, error=repr(exc)[:300])      # it may have happened: read back, never repeat blindly
+            exc.open_write = a.id
             raise
-        if verify is not None and not verify():
+        try:
+            held = verify is None or verify()
+        except Exception as exc:
+            exc.open_write = a.id
+            raise
+        if not held:
             log("unverified", **base, start=started)
             self.stop(f"{a.kind} on {a.target} did not read back as written")
             raise Refused("write did not read back as expected; everything is stopped")

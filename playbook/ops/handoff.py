@@ -18,6 +18,7 @@ from pathlib import Path
 from ..facts import usd_per
 from .guard import Action, Guard, Refused, order_key, when
 from .live import HELD_FOR, work_days_between
+from .parcels import table
 from .words import for_owner
 
 COLUMNS = ("order", "name", "address1", "address2", "zip", "city", "province", "country", "phone", "product", "variant", "sku", "quantity", "note")
@@ -74,25 +75,52 @@ def held_now(folder: Path, day: dt.date) -> dict[str, str]:
         return {}
 
 
+NAME = re.compile(r"(\d{4}-\d\d-\d\d)-\d+")       # the files written here; anything else in the folder is somebody's own
+
+
+def files(folder: Path) -> list[Path]:
+    def day(f: Path) -> bool:
+        try:
+            return bool(m := NAME.fullmatch(f.stem)) and bool(dt.date.fromisoformat(m[1]))
+        except ValueError:
+            return False
+    return [f for f in sorted(folder.glob("2*.csv")) if day(f)]
+
+
 def orders_in(file: Path | str) -> set[str]:
-    with open(file, encoding="utf-8-sig", newline="") as fh:
-        return {r["order"] for r in csv.DictReader(fh)}
+    """The order ids of one file, also when a spreadsheet has saved it with semicolons. Refused when it cannot be read."""
+    return {x for r in table(Path(file), ("order",)) if (x := (r["order"] or "").strip())}
+
+
+def damaged(folder: Path) -> list[str]:
+    """One line for each file here that cannot be read: nobody knows which orders are in it."""
+    out = []
+    for f in files(folder):
+        try:
+            orders_in(f)
+        except (Refused, OSError) as exc:
+            out.append(f"state/handoff/{f.name} cannot be read ({exc!s:.120}): nobody knows which orders the supplier has. Put the file back as it was written")
+    return out
 
 
 def in_fresh_file(folder: Path, processed: set[str], day: dt.date) -> set[str]:
     """Orders in a file that was written at most one working day ago and is not confirmed yet."""
     out = set()
     for f in map(Path, waiting(folder, processed)):
-        if work_days_between(dt.date.fromisoformat(f.name[:10]), day) <= 1:
-            out |= orders_in(f)
+        with contextlib.suppress(Refused, OSError):
+            if work_days_between(dt.date.fromisoformat(f.name[:10]), day) <= 1:
+                out |= orders_in(f)
     return out
 
 
 def waiting(folder: Path, processed: set[str]) -> list[str]:
-    """Files that were written and never confirmed by `ops handed`: nobody knows whether the supplier has them."""
+    """Files that were written and never confirmed by `ops handed`: nobody knows whether the supplier has them. One that cannot be read is one of them."""
     out = []
-    for f in sorted(folder.glob("2*.csv")):
-        if orders_in(f) - processed:
+    for f in files(folder):
+        try:
+            if orders_in(f) - processed:
+                out.append(str(f))
+        except (Refused, OSError):
             out.append(str(f))
     return out
 
@@ -179,7 +207,7 @@ def tidy(folder: Path, now: dt.datetime, processed: set[str]) -> None:
     """Addresses are kept no longer than a parcel needs them. By the day in the name, so on one clock; a file nobody confirmed stays until somebody does."""
     open_ = {Path(f).stem for f in waiting(folder, processed)}
     for old in folder.glob("2*"):
-        if old.stem not in open_ and (now.date() - dt.date.fromisoformat(old.name[:10])).days > KEEP_DAYS:
+        if NAME.fullmatch(old.stem) and old.stem not in open_ and (now.date() - dt.date.fromisoformat(old.name[:10])).days > KEEP_DAYS:
             old.unlink()
 
 

@@ -66,6 +66,7 @@ class Snapshot:
     spend_yesterday: float | None = None
     problems: list[str] = field(default_factory=list)       # what the reader could not make sense of
     remarks: list[str] = field(default_factory=list)        # worth saying, changes no decision
+    seen: dict = field(default_factory=dict)        # how many orders and how much spend this read holds, for `shrunk` on the next run
     disputed_usd: float = 0.0               # money in open disputes: not lost yet, not safe either
     names: dict = field(default_factory=dict)       # {"ad:1": "travel mat test 2"}: what the owner calls things
 
@@ -119,17 +120,34 @@ MAX_BLIND = 2       # live runs in a row that could not read the numbers: then e
 BLIND_APART = 3     # hours: tries closer together count once
 
 
-def blind(guard: Guard, rep: Report, why: str, world, dry_run: bool) -> Report:
-    """The numbers cannot be read. That must not switch the protection off: look at the spend alone, and never stay blind for long."""
-    rep.trips.append(f"cannot read the platforms ({why:.240}): nothing was judged, look at the ad account by hand now")
+def shrunk(before: dict | None, now: dict) -> str | None:
+    """An empty but valid answer is no answer. Orders and spend of days that the last run saw as well cannot get fewer by much: then the platform left something out."""
+    if not isinstance(before, dict) or not isinstance(before.get("orders"), dict) or not isinstance(before.get("spend"), dict):
+        return None
+    out = []
+    if before.get("store") == now.get("store"):
+        had = before["orders"]
+        was = sum(n for d, n in had.items() if d >= now["orders_from"])
+        got = sum(n for d, n in now["orders"].items() if d <= max(had, default=""))
+        if was - got >= 3 and got < 0.8 * was:
+            out.append(f"Shopify shows {got} orders for the days on which the last run saw {was}")
+    for k, was in before["spend"].items():
+        if k in now["spend"] and was - now["spend"][k] >= 2 and now["spend"][k] < 0.8 * was:
+            out.append(f"{k.split('|')[0]} shows {now['spend'][k]:.2f} USD spent where the last run saw {was:.2f}")
+    return "; ".join(dict.fromkeys(out)) or None
+
+
+def blind(guard: Guard, rep: Report, why: str, world, dry_run: bool, file: str = "") -> Report:
+    """The numbers cannot be read. That must not switch the protection off: look at the spend alone, and never stay blind for long. file: what a person has to repair here, when that is the reason."""
+    rep.trips.append((f"cannot use {file} ({why:.240})" if file else f"cannot read the platforms ({why:.240})") + ": nothing was judged, look at the ad account by hand now")
     rep.notes.append(f"unread: {why:.400}")
-    caps, note = guard.policy["caps_usd"], guard.state / "blind"
-    stop = []
+    note, stop = guard.state / "blind", []
     if hasattr(world, "spend_only"):
         try:
             s = world.spend_only()
             rep.trips += [f"spend unknown: {x}" for x in s["blind"]]
-            if not max(s["today"], s["yesterday"]) <= caps["ads_per_day"] * guard.policy["trips"]["spend_over_cap"]:       # "not <=" so that nan stops too
+            caps = {"ads_per_day": math.inf, "ads_per_month": math.inf, **guard.policy["caps_usd"]}
+            if not max(s["today"], s["yesterday"]) <= caps["ads_per_day"] * guard.policy["trips"].get("spend_over_cap", 1.1):       # "not <=" so that nan stops too
                 stop.append(f"ad spend {max(s['today'], s['yesterday']):.2f} USD in a day against a cap of {caps['ads_per_day']}")
             if not s["this_month"] < caps["ads_per_month"]:
                 stop.append(f"ad spend this month {s['this_month']:.2f} USD reached the cap of {caps['ads_per_month']}")
@@ -139,14 +157,14 @@ def blind(guard: Guard, rep: Report, why: str, world, dry_run: bool) -> Report:
         now = guard.clock()
         try:        # "2 2027-01-05T09:00:00+00:00": runs in a row, and when the last one counted. A second try a minute later is the same run
             n, _, last = note.read_text().partition(" ") if note.exists() else ("0", "", "")
-            again = bool(last) and now - dt.datetime.fromisoformat(last) < dt.timedelta(hours=BLIND_APART)
+            again = bool(last) and dt.timedelta(0) <= now - dt.datetime.fromisoformat(last) < dt.timedelta(hours=BLIND_APART)       # a day in the future comes from a wrong clock: a new run
             n = int(n) + (not again)
-        except (OSError, ValueError):
+        except (OSError, ValueError, TypeError):
             n, again = MAX_BLIND, False
         if not again:
             safely(rep, lambda: note.write_text(f"{n} {now.isoformat()}"), "count this blind run")
         if n < MAX_BLIND:
-            rep.trips.append("repair the access before the next daily run: if that one cannot read the numbers either, every ad that can be reached is paused")
+            rep.trips.append("repair this before the next daily run: if that one cannot read the numbers either, every ad that can be reached is paused")
         if n >= MAX_BLIND:
             stop.append(f"{n} runs in a row could not read the numbers")
         if stop and not guard.pause_all:
@@ -180,15 +198,15 @@ def numbers(s: Snapshot) -> dict:
             "net_result_total": s.net_result, "net_result_month": s.net_result_month}
 
 
-def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = True, before: dict | None = None, lang: str = "en") -> Report:
+def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = True, before: dict | None = None, lang: str = "en", seen: dict | None = None) -> Report:
     """One daily run. An error inside it is a run that judged nothing, and is handled like one that could not read the numbers: said, and everything paused at the second."""
-    note = guard.state / "blind"
-    old = note.read_text() if note.exists() else None
+    note, old = guard.state / "blind", None
     try:
-        return _run(world, guard, prices, dry_run, before, lang)
+        old = note.read_bytes() if note.exists() else None
+        return _run(world, guard, prices, dry_run, before, lang, seen)
     except Exception as exc:
         if old and not dry_run:
-            note.write_text(old)
+            safely(Report(), lambda: note.write_bytes(old), "keep the count of blind runs")
         return blind(guard, Report(dry_run=dry_run), f"the daily check itself failed: {exc!r}", world, dry_run)
 
 
@@ -198,9 +216,9 @@ def worst_day(live: dict, policy: dict) -> float:
     return live["ads_daily_budget_total"] * f["overspend_factor"] + live.get("ads_google_budget", 0.0) * (f.get("overspend_factor_google", f["overspend_factor"]) - f["overspend_factor"])
 
 
-def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, before: dict | None, lang: str) -> Report:
+def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, before: dict | None, lang: str, seen: dict | None = None) -> Report:
     """prices: last approved price per product. The caller stores it after each approved change_price.
-    before: {ad id: daily budget} at the end of the last run, so that a budget somebody raised elsewhere is seen before it is spent.
+    before: {ad id: daily budget} at the end of the last run, so that a budget somebody raised elsewhere is seen before it is spent. seen: Snapshot.seen of that run.
 
     Order: stop what burns money, drop losers, cut, and only then ask for more. One failing platform call never ends the run.
     """
@@ -211,6 +229,8 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
             raise ValueError(f"{', '.join(odd)} is not a number: check state/costs.csv, state/other_ads.csv and state/products.toml")
     except Exception as exc:
         return blind(guard, rep, repr(exc), world, dry_run)
+    if s.seen and (less := shrunk(seen, s.seen)):
+        return blind(guard, rep, f"{less}. Orders were really deleted or the spend corrected: delete state/ops/last.json, then run again", world, dry_run)
     if not dry_run:
         safely(rep, lambda: (guard.state / "blind").unlink(missing_ok=True), "clear the blind counter")
         safely(rep, guard.see_stop, "read the audit log")
@@ -218,6 +238,7 @@ def _run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool, be
         rep.trips.append(f"{w['kind']} {w['target']} was started on {w['at'][:16]} and nobody knows if it happened: look at the platform, then `ops resolve {w['id']},happened` or `not-happened`")
     rep.notes += s.remarks
     rep.numbers = {"read_at": s.at.isoformat(), "net_result_total": round(s.net_result, 2), "net_result_month": round(s.net_result_month, 2), "spend_month": round(s.spend_month, 2)}
+    rep.numbers["seen"] = s.seen
     rep.names = dict(s.names)
     caps, trips = guard.policy["caps_usd"], guard.policy["trips"]
     yesterday = s.spend_yesterday if s.spend_yesterday is not None else sum(a.spend_yesterday for a in s.ads)

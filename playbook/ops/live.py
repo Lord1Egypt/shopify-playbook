@@ -99,10 +99,12 @@ def work_days_between(a: dt.date, b: dt.date) -> int:
 class LiveWorld:
     def __init__(self, shop: Shopify, meta: Meta, economics: dict, processed: set[str], started: str, fx_to_usd: float | None = None,
                  costs: list[tuple[dt.date, float]] = (), all_orders_scope: bool = False, manual: dict | None = None,
-                 other_ads: list[tuple] | None = None, platforms: list[tuple] = (), store: dict | None = None, clock=lambda: dt.datetime.now(dt.timezone.utc), waits: set[str] = frozenset()):
+                 other_ads: list[tuple] | None = None, platforms: list[tuple] = (), store: dict | None = None, clock=lambda: dt.datetime.now(dt.timezone.utc), waits: set[str] = frozenset(), trouble: list[str] = ()):
         """platforms: (client, USD for one unit of its currency) of every other ad platform read by API.
-        waits: orders that `ops handoff` has in a fresh file or holds for a named reason, by long id or by name: nobody forgot them."""
+        waits: orders that `ops handoff` has in a fresh file or holds for a named reason, by long id or by name: nobody forgot them.
+        trouble: what the caller found wrong in its own files, for the message."""
         self.shop, self.meta, self.eco, self.started = shop, meta, economics, started
+        self.trouble = list(trouble)
         self.waits, self.tagged, self.there, self.seen_there = set(waits), {}, {}, set()
         self.titles: dict[str, str] = {}
         self.processed = {x if x.startswith("gid://") or not x.isdigit() else f"gid://shopify/Order/{x}" for x in processed}      # digits or whole id
@@ -165,7 +167,7 @@ class LiveWorld:
 
     def read(self) -> Snapshot:
         now = self.clock()
-        today, problems = now.astimezone(self.zone).date(), []
+        today, problems = now.astimezone(self.zone).date(), list(self.trouble)
         started = dt.date.fromisoformat(self.started[:10])
         began, month = started, today.replace(day=1)
         if not self.all_orders and began < today - dt.timedelta(days=58):
@@ -178,6 +180,10 @@ class LiveWorld:
         day = lambda o: dt.datetime.fromisoformat(o["createdAt"].replace("Z", "+00:00")).astimezone(self.zone).date()       # noqa: E731
         seen = {o["id"]: o for o in self.shop.orders_since(began.isoformat())}      # an order changed while we read comes twice: the later one counts
         seen = {i: o for i, o in seen.items() if (not o["test"] or self.store.get("count_test_orders")) and day(o) >= began}
+        per_day: dict[str, int] = {}
+        for o in seen.values():
+            if (today - day(o)).days <= 30:
+                per_day[day(o).isoformat()] = per_day.get(day(o).isoformat(), 0) + 1
         when, by_product, back, earned = {}, {}, {}, {}
         remarks: list[str] = []
         unpaid = nobody = cancelled = 0
@@ -373,13 +379,18 @@ class LiveWorld:
         result = sum(earned.values()) - refund_loss(alive) - sum(lost_goods.values()) - sum(spend["maximum"].values()) - elsewhere(None) - sum(c for d, c in self.costs if d >= began)
         result_month = (sum(earned[i] for i in in_month) - refund_loss(in_month) - sum(x for i, x in lost_goods.items() if when[i] >= month)
                         - counted_month - sum(c for d, c in self.costs if d >= max(month, began)))
+        spent_by = {} if isinstance(self.meta, NoMeta) else {f"Meta|{getattr(self.meta, 'account', '')}|{began}": sum(spend["maximum"].values()), f"Meta|{getattr(self.meta, 'account', '')}|{month}": sum(spend["this_month"].values())}
+        for client, _ in self.platforms:
+            for since in {began, month}:
+                spent_by[f"{client.name}|{getattr(client, 'customer', getattr(client, 'advertiser', ''))}|{since}"] = sum(r[2] for r in listed if r[3] == client.name.lower() and r[0] >= since)
+        read = {"store": getattr(self.shop, "shop", ""), "orders": per_day, "orders_from": max(began, today - dt.timedelta(days=30)).isoformat(), "spend": {k: round(x, 2) for k, x in spent_by.items()}}
         till = self._processor(today, seen, when)
         money_at_risk = till.pop("disputed_usd", 0.0)
         # an order of today or of the last working day is new, one that hand-off holds or has in its file is known: only the rest was forgotten
         fine = self.processed | {i for i in alive if work_days_between(when[i], today) <= 1 or self.waits & {i.rsplit("/", 1)[-1], str(seen[i].get("name"))}}
         return Snapshot(now, ads, products, len(alive), len(fine & set(alive)), month_spend, result, **{**till, **self.manual},
                         net_result_month=result_month, spend_today=sum(spend["today"].values()) + day_of(today),
-                        spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems, names=names, disputed_usd=money_at_risk,
+                        spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems, names=names, disputed_usd=money_at_risk, seen=read,
                         remarks=remarks + ([f"costs of {early:.2f} USD from before {began} are in state/costs.csv and not in the result"] if early else []))
 
     def _processor(self, today: dt.date, seen: dict, when: dict) -> dict:

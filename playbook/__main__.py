@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import json
 import sys
@@ -385,6 +386,13 @@ def _guard():
 
 
 def _money_rows(name: str) -> list[tuple]:
+    try:
+        return _money_table(name)
+    except (OSError, ValueError, csv.Error) as exc:        # another encoding, a picture under this name
+        raise SystemExit(f"state/{name} cannot be used: {exc!s:.160}. Save it as CSV UTF-8") from None
+
+
+def _money_table(name: str) -> list[tuple]:
     """state/<name> with date,usd and maybe product, platform, orders: (day, product, USD, platform, orders or None). Stops with one clear line on anything unclear."""
     import csv
     import datetime as dt
@@ -409,15 +417,75 @@ def _money_rows(name: str) -> list[tuple]:
     return out
 
 
-def _parts(mode: str = "write") -> dict:
-    """Environment and state files, checked. Opens nothing yet."""
+def _repair(exc: BaseException) -> str:
+    """Which file or setting of this machine an error is about, for the owner's line. "" = none is named."""
+    import re
+    m = re.search(r"(?:state|data)/[\w./-]+\.(?:csv|toml|txt|json)|\b(?:GOOGLE_ADS_KEY_FILE|OWNER_PUBLIC_KEY|AD_TAX|OTHER_ADS|STORE_STARTED_AT|PLATFORM_LIMITS_SET|[A-Z]+_TO_USD)\b", str(exc))
+    return m[0] if m else ""
+
+
+def _num(name: str, default: float, least: float = 0.0, most: float = float("inf")) -> float:
+    """A number from the environment, or one clear line."""
+    import os
+    x = os.environ.get(name) or default
+    try:
+        if not least <= float(x) < most:
+            raise ValueError
+    except ValueError:
+        raise SystemExit(f"{name}={x}: a number written as 0.14, from {least:g}" + (f" and under {most:g}" if most < float("inf") else "")) from None
+    return float(x)
+
+
+def _num_or(name: str, default: float) -> float:
+    """The same for the emergency path: a typing error there must not end it."""
+    try:
+        return _num(name, default)
+    except SystemExit:
+        return default
+
+
+def _ad_names() -> set[str]:
+    import os
+    return {x.strip() for x in os.environ.get("OTHER_ADS", "").split(",") if x.strip()}
+
+
+def _clients() -> tuple:
+    """(Meta or NoMeta, the other platforms) from the environment alone, before any file is read: whatever is damaged here, the stop switch keeps every ad platform it can reach. A missing token shows at the first call, and then that platform is named."""
     import os
 
-    import datetime as dt
-    import math
-
+    from .ops import google
     from .ops.live import NoMeta
     from .ops.meta import Meta
+    from .ops.tiktok import TikTok
+    e, names, wire, out = os.environ, _ad_names(), _wire(), []
+    meta = Meta(e["META_AD_ACCOUNT_ID"], e.get("META_SYSTEM_USER_TOKEN", ""), clock=_clock(), **wire) if e.get("META_AD_ACCOUNT_ID") else NoMeta()
+    odd = names - {"none", "csv", "tiktok", "google"}      # a typing error in OTHER_ADS: take what has keys
+    if "tiktok" in names or (odd and e.get("TIKTOK_ADVERTISER_ID")):
+        out.append(TikTok(e.get("TIKTOK_ADVERTISER_ID", ""), e.get("TIKTOK_ACCESS_TOKEN", ""), **wire))
+    if "google" in names or (odd and e.get("GOOGLE_ADS_CUSTOMER_ID")):
+        def token():
+            try:
+                key = json.loads(Path(e.get("GOOGLE_ADS_KEY_FILE", "")).read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                raise google.GoogleAdsError(f"GOOGLE_ADS_KEY_FILE cannot be read ({exc!r:.120})") from None
+            return google.service_account_token(key, **({"transport": wire["transport"]} if wire else {}))
+        out.append(google.GoogleAds(e.get("GOOGLE_ADS_CUSTOMER_ID", ""), token, e.get("GOOGLE_ADS_LOGIN_CUSTOMER_ID"), **wire))
+    return meta, out
+
+
+def _wire() -> dict:
+    return {"transport": _PRACTICE.http, "sleep": lambda s: None} if _PRACTICE else {}
+
+
+def _clock():
+    import datetime as dt
+    return _PRACTICE.clock if _PRACTICE else lambda: dt.datetime.now(dt.timezone.utc)
+
+
+def _parts(mode: str = "write", clients: tuple | None = None) -> dict:
+    """Environment and state files, checked. Opens nothing yet."""
+    import math
+    import os
     need = ["SHOPIFY_SHOP", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "STORE_STARTED_AT"]
     if os.environ.get("OTHER_ADS", "none") == "none" or os.environ.get("META_AD_ACCOUNT_ID"):       # no Meta at all is fine when another platform is named
         need += ["META_AD_ACCOUNT_ID", "META_SYSTEM_USER_TOKEN"]
@@ -426,27 +494,48 @@ def _parts(mode: str = "write") -> dict:
     if not (STATE / "products.toml").exists():
         raise SystemExit("state/products.toml is missing. See docs/runbooks.md rb.secrets")
     e = os.environ
-    conf = tomllib.loads((STATE / "products.toml").read_text(encoding="utf-8"))
+    conf = _products()
     for pid, p in conf.get("product", {}).items():
-        if not str(pid).isdigit():
+        if not str(pid).isdigit() or not isinstance(p, dict):
             raise SystemExit(f"state/products.toml: [product.{pid}] must be the digits of the Shopify product id")
         if odd := [k for k in ("landed_cost", "breakeven_cpa", "median_cpa") if not isinstance(p.get(k), (int, float)) or not math.isfinite(p[k])]:
             raise SystemExit(f"state/products.toml, product {pid}: {', '.join(odd)} must be a number in USD")
-    done = STATE / "processed.txt"
     costs = [(d, x) for d, _, x, *_ in _money_rows("costs.csv")]
-    names = {x.strip() for x in e.get("OTHER_ADS", "").split(",") if x.strip()}
+    names = _ad_names()
     if not names or names - {"none", "csv", "tiktok", "google"} or ("none" in names and len(names) > 1):
         raise SystemExit("OTHER_ADS=none if Meta is the only ad platform. Else a list of tiktok (TIKTOK_ADVERTISER_ID, TIKTOK_ACCESS_TOKEN), google (GOOGLE_ADS_CUSTOMER_ID, GOOGLE_ADS_KEY_FILE) "
                          "and csv (every other platform, daily rows in state/other_ads.csv: date,usd,product,platform, and orders if you can count them by link or code), for example OTHER_ADS=tiktok,csv. "
                          "No Meta at all: leave META_AD_ACCOUNT_ID out. Without this their orders would be credited to Meta and budgets raised on false numbers")
+    for name, keys in (("tiktok", ("TIKTOK_ADVERTISER_ID", "TIKTOK_ACCESS_TOKEN")), ("google", ("GOOGLE_ADS_CUSTOMER_ID", "GOOGLE_ADS_KEY_FILE"))):
+        if name in names and not all(e.get(k) for k in keys):
+            raise SystemExit(f"OTHER_ADS={name} needs {' and '.join(keys)}" + (", the path of the service account's JSON key" if name == "google" else ""))
     other = _money_rows("other_ads.csv") if "csv" in names else None
-    wire = {"transport": _PRACTICE.http, "sleep": lambda s: None} if _PRACTICE else {}
-    clock = _PRACTICE.clock if _PRACTICE else lambda: dt.datetime.now(dt.timezone.utc)
-    meta, others = Meta(e["META_AD_ACCOUNT_ID"], e["META_SYSTEM_USER_TOKEN"], clock=clock, **wire) if e.get("META_AD_ACCOUNT_ID") else NoMeta(), _other_clients(names, e, wire)
+    meta, others = clients or _clients()
     if mode == "write" and e.get("PLATFORM_LIMITS_SET", "") != "yes":
         raise SystemExit("set a spending limit on the ad account and on the card first, then PLATFORM_LIMITS_SET=yes. The loop sees an overspend only after it happened")
-    return {"env": e, "conf": conf, "processed": set(done.read_text(encoding="utf-8").split()) if done.exists() else set(), "costs": costs, "other": other,
-            "wire": wire, "clock": clock, "meta": meta, "others": others, "tax": 1 + float(e.get("AD_TAX") or 0)}
+    for x in ("ACCOUNT_TO_USD", *(f"{c.name.upper()}_TO_USD" for c in others)):
+        _num(x, 1, 1e-9)
+    return {"env": e, "conf": conf, "processed": _processed(), "costs": costs, "other": other,
+            "wire": _wire(), "clock": _clock(), "meta": meta, "others": others, "tax": 1 + _num("AD_TAX", 0, most=1)}
+
+
+def _products() -> dict:
+    """state/products.toml, or one line that names the file."""
+    f = STATE / "products.toml"
+    try:
+        d = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        if not all(isinstance(d.get(k, {}), dict) for k in ("product", "store", "names", "manual")):
+            raise ValueError("product, store, names and manual are blocks in [ ]")
+        return d
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"state/products.toml cannot be used: {exc}") from None
+
+
+def _processed() -> set[str]:
+    try:
+        return set((STATE / "processed.txt").read_text(encoding="utf-8").split()) if (STATE / "processed.txt").exists() else set()
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"state/processed.txt cannot be used: {exc}") from None
 
 
 def _waits_for_a_reason(processed: set[str], day) -> set[str]:
@@ -476,20 +565,24 @@ def _caps_differ(g) -> list[str]:
 
 
 def _promises(today, shop) -> list[str]:
-    """Promises due today. "It must have left" is kept once the store shows the parcel. shop: a function, called only when such a promise is due."""
+    """Promises due today that the store does not show as kept, each with what the store shows now. shop: a function, called only when something is due."""
     from .ops import desk
-    late, gone = desk.due(STATE / "desk", today), {}
-    for name in {x.split()[1].rstrip(":") for x in late if desk.LEAVES in x}:
-        try:
-            o = shop().find_order(name)
-            gone[name] = bool(o and any(f["status"] == "SUCCESS" for f in o["fulfillments"]))
-        except Exception:       # unknown: it stays on the list
-            gone[name] = False
-    return [x for x in late if not (desk.LEAVES in x and gone.get(x.split()[1].rstrip(":")))]
+    out, seen = [], {}
+    for r in desk.open_promises(STATE / "desk", today):
+        name = r["order"]
+        if name not in seen:
+            try:
+                seen[name] = shop().find_order(name)
+            except Exception:       # unknown: it stays on the list
+                seen[name] = None
+        if not (seen[name] and desk.kept(r["what"], seen[name])):
+            out.append(f"{r['due']} {name}: {r['what']}" + (f" [the store: {desk.state(seen[name])}]" if seen[name] else " [the store was not read: look at the order first]"))
+    return out
 
 
 def _open(p: dict):
     """The store and the ad platforms as one world. Raises when a token or a currency is wrong."""
+    from .ops import handoff
     from .ops.live import LiveWorld
     from .ops.shopify import Shopify
     e, conf, tax = p["env"], p["conf"], p["tax"]
@@ -497,66 +590,118 @@ def _open(p: dict):
     paid_in = []
     for c in p["others"]:
         if (cur := c.currency()) != "USD" and not e.get(f"{c.name.upper()}_TO_USD"):
-            raise SystemExit(f"the {c.name} account runs in {cur}: set {c.name.upper()}_TO_USD, the USD value of one unit")
+            raise SystemExit(f"{c.name.upper()}_TO_USD: the {c.name} account runs in {cur}: set {c.name.upper()}_TO_USD, the USD value of one unit")
         paid_in.append((c, float(e.get(f"{c.name.upper()}_TO_USD") or 1) * tax))
     shop.token()
     store = dict(conf.get("store", {}))
     if store.get("count_test_orders") and not shop.info()["plan"]["partnerDevelopment"]:
-        raise SystemExit("[store] count_test_orders is for a development store only: in a real store test orders are not sales")
+        raise SystemExit("state/products.toml: [store] count_test_orders is for a development store only: in a real store test orders are not sales")
     world = LiveWorld(shop, p["meta"], conf.get("product", {}), p["processed"], e["STORE_STARTED_AT"], float(e["ACCOUNT_TO_USD"]) if e.get("ACCOUNT_TO_USD") else None,
-                      p["costs"], "read_all_orders" in shop.scopes, conf.get("manual"), p["other"], paid_in, store, p["clock"], _waits_for_a_reason(p["processed"], p["clock"]().date()))
+                      p["costs"], "read_all_orders" in shop.scopes, conf.get("manual"), p["other"], paid_in, store, p["clock"], _waits_for_a_reason(p["processed"], p["clock"]().date()), handoff.damaged(STATE / "handoff"))
     world.fx *= tax         # all money in the loop includes the tax the platform adds
     return world
+
+
+def _guard_to_stop():
+    """(guard, what is broken). The stop switch works without the policy file and without a readable key."""
+    from .ops.guard import STOP_ONLY, Guard
+    try:
+        return _guard(), ""
+    except Exception as exc:
+        what = "OWNER_PUBLIC_KEY" if "OWNER_PUBLIC_KEY" in str(exc) else "data/ops/policy.toml"
+        return Guard(STATE / "ops", key=b"", policy=STOP_ONLY, public_key="", clock=_clock()), f"{what} cannot be used: {exc!s:.200}"
+
+
+def _last_run() -> dict:
+    """What the last live run wrote. Anything else than that counts as nothing."""
+    try:
+        d = json.loads((STATE / "ops" / "last.json").read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _judge(mode: str):
+    """(report, world or None). The ad platforms come first and from the environment alone: whatever file, number or key is damaged, the spend is still watched, a PAUSE ALL is still carried out, and a second blind run pauses everything."""
+    import datetime as dt
+    import os
+
+    from .ops import loop
+    from .ops.live import LiveWorld, NoMeta, pause_reachable
+    lang, dry = os.environ.get("OWNER_LANG", "ar-EG"), mode != "write"
+    (guard, broken), clients = _guard_to_stop(), _clients()
+
+    class Half:
+        """What is left without the store: the ad platforms."""
+        def emergency(self):
+            return pause_reachable(clients[0], *clients[1])
+
+        def spend_only(self):
+            w, tax = LiveWorld.__new__(LiveWorld), 1 + _num_or("AD_TAX", 0)
+            try:
+                w.other = _money_rows("other_ads.csv") if "csv" in _ad_names() else None
+            except SystemExit:
+                w.other = None
+            w.meta, w.zone, w.clock = clients[0], dt.timezone.utc, _clock()
+            w.fx, w.platforms = _num_or("ACCOUNT_TO_USD", 1) * tax, [(c, _num_or(f"{c.name.upper()}_TO_USD", 1) * tax) for c in clients[1]]
+            return w.spend_only()
+    try:
+        if broken:
+            raise SystemExit(broken)
+        p = _parts(mode, clients)
+        world = _open(p)
+    except (Exception, SystemExit) as exc:      # an expired token, a comma in a number, a key file that is gone: said, and what can be stopped is still stopped
+        if str(exc).startswith("missing environment") and isinstance(clients[0], NoMeta) and not clients[1]:
+            raise       # nothing is set up here at all
+        return loop.blind(guard, loop.Report(dry_run=dry), str(exc) if isinstance(exc, SystemExit) else repr(exc), Half(), dry_run=dry, file=_repair(exc) if isinstance(exc, SystemExit) else ""), None
+    if mode == "read":
+        return None, world
+    last, prices = _last_run(), {k: v["approved_price"] for k, v in p["conf"].get("product", {}).items() if "approved_price" in v}
+    before = last.get("budgets")
+    before = {k: float(v) for k, v in before.items() if isinstance(v, (int, float))} if isinstance(before, dict) else None
+    rep = loop.run(world, guard, prices, dry_run=dry, before=before, lang=lang, seen=last.get("seen"))
+    _by_hand_over(guard, lambda since: world._elsewhere(since, guard.clock().date()), rep, world, not dry, lang)
+    rep.names |= {f"ad:{k}": str(v) for k, v in p["conf"].get("names", {}).items()}
+    if rep.numbers and not dry:     # a dry run looks, and writes nothing
+        def note():
+            tmp = STATE / "ops" / "last.json.tmp"
+            tmp.write_text(json.dumps({**rep.numbers, "ads_running": rep.running}), encoding="utf-8")
+            os.replace(tmp, STATE / "ops" / "last.json")
+        loop.safely(rep, note, "write state/ops/last.json")
+    return rep, world
 
 
 def _live(mode: str):
     """read: print what the platforms say. dry: decide, touch nothing. write: act inside data/ops/policy.toml."""
     import os
 
-    import datetime as dt
-
-    from .ops import desk, loop
-    from .ops.live import LiveWorld, pause_reachable
+    from .ops import loop
     if mode not in ("read", "dry", "write"):
         raise SystemExit("ops live read | dry | write")
-    p = _parts(mode)
-    e, conf, meta, others, other, clock, tax, guard = p["env"], p["conf"], p["meta"], p["others"], p["other"], p["clock"], p["tax"], _guard()
-    prices = {k: v["approved_price"] for k, v in conf.get("product", {}).items() if "approved_price" in v}
-    try:
-        world = _open(p)
-    except Exception as exc:        # an expired token ends up here: say it, watch the spend alone, and still stop what can be stopped
-        class Half:
-            """What is left without the store: the ad platforms."""
-            def emergency(self):
-                return pause_reachable(meta, *others)
-
-            def spend_only(self):
-                w = LiveWorld.__new__(LiveWorld)
-                w.meta, w.other, w.zone, w.clock = meta, other, dt.timezone.utc, clock
-                w.fx, w.platforms = float(e.get("ACCOUNT_TO_USD") or 1) * tax, [(c, float(e.get(f"{c.name.upper()}_TO_USD") or 1) * tax) for c in others]
-                return w.spend_only()
-        rep = loop.blind(guard, loop.Report(dry_run=mode != "write"), repr(exc), Half(), dry_run=mode != "write")
-        print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG")), *(f"(note) {x}" for x in rep.notes), sep="\n")
-        return 1
-    if mode == "read":
+    rep, world = _judge(mode)
+    if rep is None:
         return show(json.loads(json.dumps(world.read(), default=lambda x: getattr(x, "__dict__", str(x)))))
-    last = STATE / "ops" / "last.json"
+    guard, lang, money = _guard_to_stop()[0], os.environ.get("OWNER_LANG", "ar-EG"), None
+    cur, _, rate = os.environ.get("OWNER_CURRENCY", "").partition(":")
     try:
-        before = json.loads(last.read_text(encoding="utf-8")).get("budgets")
-    except (OSError, ValueError):
-        before = None
-    rep = loop.run(world, guard, prices, dry_run=mode != "write", before=before, lang=e.get("OWNER_LANG", "ar-EG"))
-    _by_hand_over(guard, lambda since: world._elsewhere(since, guard.clock().date()), rep, world, mode == "write", e.get("OWNER_LANG", "ar-EG"))
-    rep.notes += _caps_differ(guard)
-    if rep.numbers and mode != "write":     # a dry run looks, and leaves what the next live run compares with alone
-        rep.numbers["budgets"] = before
-    if rep.numbers:
-        tmp = STATE / "ops" / "last.json.tmp"
-        tmp.write_text(json.dumps({**rep.numbers, "ads_running": rep.running}), encoding="utf-8")
-        os.replace(tmp, STATE / "ops" / "last.json")
-    cur, _, rate = e.get("OWNER_CURRENCY", "").partition(":")
-    print(loop.owner_text(rep, e.get("OWNER_LANG", "ar-EG"), {f"ad:{k}": v for k, v in conf.get("names", {}).items()}, (cur, float(rate)) if rate else None), *(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes), *(f"(customer) promised, due {x}" for x in _promises(guard.clock().date(), lambda: world.shop)), sep="\n")
-    return 0
+        money = (cur, float(rate)) if rate and 0 < float(rate) < float("inf") else None
+        odd = bool(cur) and not money
+    except ValueError:
+        odd = True
+    if odd:
+        rep.notes.append(f"OWNER_CURRENCY={os.environ['OWNER_CURRENCY']}: write it as SAR:3.75. The message shows USD only")
+    print(loop.owner_text(rep, lang, None, money))      # first: whatever fails below, the owner's part is out
+    notes = [*(f"(refused) {x}" for x in rep.refused), *(f"(note) {x}" for x in rep.notes)]
+    if world is not None:
+        for what, get in (("state/intake.toml", lambda: [f"(note) {x}" for x in _caps_differ(guard)]), ("state/desk/promises.csv", lambda: [f"(customer) promised, due {x}" for x in _promises(guard.clock().date(), lambda: world.shop)])):
+            try:
+                notes += get()
+            except Exception as exc:
+                notes.append(f"(note) {what} cannot be read, repair it: {exc!s:.200}")
+    if rep.dry_run and rep.asks:
+        notes.append("(note) dry run: nothing was written, so there is no request to sign yet. `ops live write` makes it")
+    print(*notes, sep="\n" if notes else "")
+    return 1 if world is None else 0
 
 
 PAYS = "3. the owner pays:"
@@ -569,6 +714,8 @@ def _plain(exc: Exception) -> str:
     from .ops.shopify import ShopifyError
     from .ops.tiktok import TikTokError
     name = {ShopifyError: "Shopify", MetaError: "Meta", GoogleAdsError: "Google", TikTokError: "TikTok"}.get(type(exc))
+    if ident := getattr(exc, "open_write", None):       # it was sent, and no answer came back
+        return f"{name or 'the platform'}: {exc!s:.300}. NOBODY KNOWS WHETHER IT HAPPENED: look there first, then `ops resolve {ident},happened` or `ops resolve {ident},not-happened`. Until then the same step is refused, and doing it by hand could do it twice"
     return f"{name} does not answer as it should: {exc!s:.300}. Nothing was changed there by this step. A refused token: rb.token" if name else f"{exc!r:.300}"
 
 
@@ -669,12 +816,13 @@ def _launch(file: str | None, step: str, dry: bool):
 
 def _handoff(dry: bool):
     """New paid orders into one file for who ships them. Suspicious ones stay out and are named."""
+    import contextlib
     import os
 
     from .ops import handoff
     from .ops.words import best, for_owner
     g, f, folder, book = _guard(), STATE / "products.toml", STATE / "handoff", STATE / "processed.txt"
-    with g.lock("handoff.lock"):       # two runs at once would write the same orders twice
+    with contextlib.nullcontext() if dry else g.lock("handoff.lock"):       # two runs at once would write the same orders twice
         conf = tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         done = set(book.read_text(encoding="utf-8").split()) if book.exists() else set()
         day = g.clock().date()
@@ -769,6 +917,8 @@ def _answer(a):
         raise SystemExit("NOT READY: " + ", ".join(open_) + ". What you know: --set slot=text. What belongs to the store: state/desk.toml. Never guess one")
     if a.sent:
         for day, what in promises:
+            if a.more == "address_missing" and not facts.get("address_lacks"):
+                what += desk.COURIER
             desk.keep(folder, day, facts["order"], what)
     print(text)
     if promises:
@@ -1051,22 +1201,6 @@ def _track(path: Path, dry: bool):
     return 1 if left else 0
 
 
-def _other_clients(names: set[str], e, wire: dict) -> list:
-    out = []
-    if "tiktok" in names:
-        from .ops.tiktok import TikTok
-        if not (e.get("TIKTOK_ADVERTISER_ID") and e.get("TIKTOK_ACCESS_TOKEN")):
-            raise SystemExit("OTHER_ADS=tiktok needs TIKTOK_ADVERTISER_ID and TIKTOK_ACCESS_TOKEN")
-        out.append(TikTok(e["TIKTOK_ADVERTISER_ID"], e["TIKTOK_ACCESS_TOKEN"], **wire))
-    if "google" in names:
-        from .ops import google
-        if not (e.get("GOOGLE_ADS_CUSTOMER_ID") and e.get("GOOGLE_ADS_KEY_FILE")):
-            raise SystemExit("OTHER_ADS=google needs GOOGLE_ADS_CUSTOMER_ID and GOOGLE_ADS_KEY_FILE, the path of the service account's JSON key")
-        key = json.loads(Path(e["GOOGLE_ADS_KEY_FILE"]).read_text(encoding="utf-8"))
-        out.append(google.GoogleAds(e["GOOGLE_ADS_CUSTOMER_ID"], lambda: google.service_account_token(key, **({"transport": wire["transport"]} if wire else {})), e.get("GOOGLE_ADS_LOGIN_CUSTOMER_ID"), **wire))
-    return out
-
-
 def _practice_store(what: str, more: str | None):
     """The made-up world itself: time, trouble, the owner's phone, the truth."""
     import os
@@ -1120,14 +1254,21 @@ def c_ops(a):
         raise SystemExit(f"what is `{a.more}`? Lists go in one word with commas, for example raise_budget,10,100,7")
     if os.environ.get("PRACTICE") and a.what not in ("rehearse", "total"):
         _practice(a.what)
+    from .ops.google import GoogleAdsError
     from .ops.guard import Refused
+    from .ops.meta import MetaError
     from .ops.shopify import ShopifyError
+    from .ops.tiktok import TikTokError
     try:
         return _ops(a)
     except Refused as exc:
         raise SystemExit(f"refused: {exc}") from None
-    except ShopifyError as exc:
+    except (ShopifyError, MetaError, GoogleAdsError, TikTokError) as exc:
         raise SystemExit(_plain(exc)) from None
+    except Exception as exc:
+        if hasattr(exc, "open_write"):
+            raise SystemExit(_plain(exc)) from None
+        raise
 
 
 def _ops(a):
@@ -1169,13 +1310,10 @@ def _ops(a):
         if not a.arg or not a.limit:
             raise SystemExit("ops total <state/ops folder>,<state/ops folder>,... --limit <USD the owner accepts to lose over all stores>")
         return show(total.add_up(a.arg.split(","), a.limit))
-    g = _guard()
+    g = _guard_to_stop()[0] if a.what in ("stop", "pause-all") else _guard()
     if a.what == "stop":
         g.stop(a.arg or "owner")
-        try:
-            n = json.loads((g.state / "last.json").read_text(encoding="utf-8")).get("ads_running")
-        except (OSError, ValueError):
-            n = None
+        n = _last_run().get("ads_running")
         return print("stopped. " + ("Every ad is paused at the next `ops live write`: run it now." if g.pause_all else
                                     f"Ads that run KEEP SPENDING ({n if n is not None else 'unknown number'} at the last run). To pause them: `ops pause-all`, then `ops live write`.")
                      + " Only reads, pausing ads, lowering budgets, unpublishing and parcel numbers still run. To restart (rb.restart): " + ("`ops restart` prints a code for the owner's phone." if g.public else "the owner deletes state/ops/STOP."))
@@ -1199,12 +1337,10 @@ def _ops(a):
     if a.what == "restart":
         if not g.public:
             raise SystemExit("the owner deletes state/ops/STOP. A code for the phone needs OWNER_PUBLIC_KEY")
-        try:
-            causes = json.loads((g.state / "last.json").read_text(encoding="utf-8")).get("stop_causes") or []
-        except (OSError, ValueError):
-            causes = []
+        now = _judge("dry")[0]      # looks, writes nothing
+        causes = now.numbers.get("stop_causes") if now.numbers else ["the numbers cannot be read now: " + "; ".join(now.trips[:2])]
         if causes:
-            print("CAREFUL: at the last run the cause was still there, so the next `live write` would stop everything again:\n- " + "\n- ".join(causes) + "\nRepair it, run `ops live dry` until it is gone (rb.restart), then ask the owner.")
+            print("CAREFUL: the cause is still there, so the next `live write` would stop everything again:\n- " + "\n- ".join(causes) + "\nRepair it, run this again until it is gone (rb.restart), then ask the owner.")
         return print(f"code for the owner's approval page: {g.code_for_restart()}")
     if a.what == "approve" and g.public:
         raise SystemExit("approvals come from the owner's phone here: `ops requests` prints the code, `ops accept <answer>` takes the signature")

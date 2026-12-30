@@ -19,19 +19,29 @@ def bare(number: str) -> str:
     return re.sub(r"[ -]", "", number or "").upper()
 
 
-def read(path: Path) -> list[dict]:
-    """Comma, semicolon or tab, whatever the spreadsheet wrote."""
+def table(path: Path, need: tuple[str, ...]) -> list[dict]:
+    """A csv as people save it: comma, semicolon or tab, with or without a BOM, UTF-8 or UTF-16. Refused, with the file's name, when a column of `need` is missing."""
     raw = path.read_bytes()
     try:
         text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
     except UnicodeDecodeError:
-        raise SystemExit(f"{path.name} is not UTF-8: save it again as \"CSV UTF-8\"") from None
+        raise Refused(f"{path.name} is not UTF-8: save it again as \"CSV UTF-8\"") from None
     head = text.split("\n", 1)[0]
     rows = csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=head.count))
     rows.fieldnames = [(x or "").strip().lower() for x in rows.fieldnames or []]
-    if miss := {"order", "company", "number"} - set(rows.fieldnames):
-        raise SystemExit(f"{path.name}: the first line must hold the columns {','.join(COLUMNS)}. Missing: {', '.join(sorted(miss))}")
-    return list(rows)
+    if miss := set(need) - set(rows.fieldnames):
+        raise Refused(f"{path.name}: the first line must hold the columns {','.join(need)}. Missing: {', '.join(sorted(miss))}")
+    try:
+        return list(rows)
+    except csv.Error as exc:
+        raise Refused(f"{path.name} is not a table: {exc}") from None
+
+
+def read(path: Path) -> list[dict]:
+    try:
+        return table(path, COLUMNS[:3])
+    except Refused as exc:
+        raise SystemExit(str(exc)) from None
 
 
 def clean(r: dict) -> dict:
