@@ -225,7 +225,7 @@ class InTheStore(unittest.TestCase):
         self.p.w["currency"] = "EUR"
         self.p.save()
         self.file.write_text(filled(daily_usd="5.0", price="45.00", price_usd="45.0"), encoding="utf-8")       # 45 EUR written as 45 USD
-        with self.assertRaisesRegex(Refused, "the store sells in EUR: one EUR is about 1.088 USD, the file says 1"):
+        with self.assertRaisesRegex(Refused, "the store sells in EUR: one EUR is about 1.066 USD, the file says 1"):
             self.go("draft")
         self.file.write_text(filled(daily_usd="5.0"), encoding="utf-8")
         self.go("draft")

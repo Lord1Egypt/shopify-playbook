@@ -8,6 +8,7 @@ verbatim quote, or the fact must say how it was derived.
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import re
 import tomllib
 from dataclasses import dataclass, field
@@ -101,12 +102,52 @@ def check_fact(f: dict, where: str) -> list[str]:
 FX_SOURCE = ("https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv", dt.date(2026, 12, 1))
 
 
+@functools.cache
+def _rate_facts() -> dict[str, dict]:
+    """USD for one unit by currency, from the facts: "ref" = fx.*.ref, a peg or a central bank's rate, with the fact's id, "parallel" = the street price of a dollar where one was read."""
+    out: dict[str, dict] = {"ref": {}, "parallel": {}}
+    reg = load().facts
+    euro = reg["fx.eurusd.ref"]["value"]
+    for i, f in sorted(reg.items()):
+        if re.fullmatch(r"fx\..+\.ref|[a-z]{2}\.fx\.usd\.(peg|(cbe\.)?[\d-]+)", i):
+            one, _, per = f["unit"].partition(" per ")
+            if one == "USD":
+                out["ref"][per] = (f["value"], i)
+            elif per in ("USD", "EUR"):
+                out["ref"][one] = ((1 if per == "USD" else euro) / f["value"], i)
+        elif m := re.fullmatch(r"([A-Z]{3}) per (?:(\d+) )?USD", f["unit"]) if ".fx.parallel." in i else None:
+            out["parallel"][m[1]] = (int(m[2] or 1) / f["value"], i)        # sorted by id, so the newest date wins
+    return out
+
+
+def rate(code: str) -> tuple[float, str] | None:
+    """USD for one unit and where it was read: the reference rate among the facts, else data/fx.csv."""
+    if code == "USD":
+        return 1.0, ""
+    if code in _rate_facts()["ref"]:
+        value, i = _rate_facts()["ref"][code]
+        return value, "F:" + i
+    usd = _consular(code)
+    return (usd, FX_SOURCE[0]) if usd else None
+
+
+def parallel(code: str) -> tuple[float, str] | None:
+    """What a dollar bought on the street makes of one unit, where a fact holds that price."""
+    got = _rate_facts()["parallel"].get(code)
+    return (got[0], "F:" + got[1]) if got else None
+
+
 def usd_per(code: str) -> float | None:
-    """USD for one unit, from data/fx.csv: the UK's consular rates of December 2026, rounded to about 1% by the publisher. For sums and sanity checks, never for settling.
-    Where a black market exists (DZD, LYD, SYP, NGN, ARS) this is the official side only."""
+    """USD for one unit. For sums and sanity checks, never for settling. The official side only: see `parallel`."""
+    got = rate(code)
+    return got[0] if got else None
+
+
+def _consular(code: str) -> float | None:
+    """From data/fx.csv: the UK's consular rates of December 2026, rounded to about 1% by the publisher."""
     with open(ROOT / "data" / "fx.csv", encoding="utf-8") as fh:
-        rate = dict(line.strip().split(",") for line in fh)
-    return float(rate["USD"]) / float(rate[code]) if code in rate and code != "code" else None
+        rates = dict(line.strip().split(",") for line in fh)
+    return float(rates["USD"]) / float(rates[code]) if code in rates and code != "code" else None
 
 
 def load(directory: Path = FACTS_DIR) -> Registry:
