@@ -1665,6 +1665,16 @@ facts = ["eu.rpm.hardcore", "dropxl.discount.typical", "hatoch.requirements", "w
 check_before_use = ["Registration and VAT id attached", "`unit DE dealer_dropship --set model.goods_share=..` run with the offered price"]
 
 [[template]]
+id = "supplier.dealer_application.nl"
+file = "supplier/dealer_application.nl.md"
+language = "nl"
+market = ["NL", "BE"]
+use = "Dealer application in Dutch"
+placeholders = ["brand_name", "decision_date", "legal_name", "niche", "quoted_price", "retail_price", "sales_country", "sample_qty", "sent_date", "store_url", "support_language", "target_price", "volume_goal", "volume_period"]
+facts = ["eu.rpm.hardcore", "dropxl.discount.typical", "whitelotus.dropship.margin"]
+check_before_use = ["KvK number and VAT id under the mail", "support_language in Dutch: Nederlands, Frans", "`unit NL dealer_dropship --set model.goods_share=.. market.google_click_usd=..` run with the offered price and the read click price"]
+
+[[template]]
 id = "policies.terms.en"
 file = "policies/terms.en.md"
 language = "en"
