@@ -121,7 +121,7 @@ def build() -> str:
         _md(["market", "order", "0.50", "0.55", "0.60", "0.65", "0.70", "0.80"], dealer),
         "## Wholesale goods on a local marketplace: the lowest shop price that carries the fees\n\n"
         "USD, tax included, by wholesale price as a share of the shop price before tax. At this price the break-even cost per order is 1.25 times what a typical new listing pays for ads (that ad figure is the weak part: read it off the first 100 clicks). "
-        "Measured shares: 0.40 in Turkey and 0.39 in Egypt against the middle offer, 0.61 and 0.45 against the lowest [F:tr.wholesale.share.middle] [F:eg.wholesale.share.middle] [F:tr.wholesale.share.lowest] [F:eg.wholesale.share.lowest]. Not worth starting under the floor.",
+        "Measured shares: 0.40 in Turkey and 0.42 in Egypt against the middle offer, 0.61 and 0.45 against the lowest [F:tr.wholesale.share.middle] [F:eg.wholesale.share.middle] [F:tr.wholesale.share.lowest] [F:eg.wholesale.share.lowest]. Not worth starting under the floor.",
         _md(["market", "0.30", "0.40", "0.50", "0.60", "marketplace fee", "delivery", "payout days"], listed),
         "## Data behind each market", _md(["market", "country card", "facts", "ad price (CPM)", "simulated", "open checks on the card"], data),
         "## Who can sell on what\n\nFirst word of `seller_access` on the platform card; read the card before relying on it.",

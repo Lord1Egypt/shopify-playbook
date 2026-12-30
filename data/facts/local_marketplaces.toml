@@ -313,15 +313,16 @@ notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is th
 [[fact]]
 id = "eg.retail.washer_tablets.jumia"
 market = "EG"
-claim = "Box of 12 washing machine cleaning tablets: price on Jumia Egypt"
-value = 250
+claim = "Box of 12 washing machine cleaning tablets: price on Jumia Egypt, middle of the offers read"
+value = 107
 unit = "EGP/unit"
-source_url = "https://www.jumia.com.eg/ar/generic-washing-machine-cleaning-tablets-12-pieces-34445783.html"
+source_url = "https://www.jumia.com.eg/washing-machine-cleaners/?oos=1"
 source_type = "dataset"
-quote = "250.00 جنيه"
+quote = "Reader's note, no page text kept: 12 listings of 12 tablets from 49 to 485, middle 107"
+derived = "median of 12 listings, lowest 49, highest 485"
 accessed = 2026-12-30
 confidence = "low"
-notes = "Lowest 250. Wholesale share 0.07 of the middle price, 0.07 of the lowest. One listing only; do not use alone."
+notes = "Lowest 49. Wholesale share 0.16 of the middle price, 0.36 of the lowest. Replaces 250, which was one dear listing. 36 tablets sell at 197 and 199. The quote is not page text: read the page again before use."
 
 [[fact]]
 id = "eg.wholesale.star_lamp.unit"
@@ -446,15 +447,15 @@ notes = "Minimum 12 pieces. Listed price on a B2B board; the binding price is th
 [[fact]]
 id = "eg.retail.cable_kit.jumia"
 market = "EG"
-claim = "Multi-function cable kit in a box: price on Jumia Egypt"
-value = 158
+claim = "Multi-function cable kit in a box: price on Jumia Egypt, two offers at the same price"
+value = 85
 unit = "EGP/unit"
-source_url = "https://www.jumia.com.eg/generic-multifunctional-cable-set-for-fast-charging-and-data-transfer-with-storage-box-mobile-phone-holder-and-charging-cable.-usb-data-cable-set-133903093.html"
+source_url = "https://www.jumia.com.eg/slp/multifunctional-data-cable-storage-box"
 source_type = "dataset"
-quote = "EGP 158.00"
+quote = "Reader's note, no page text kept: two offers at 85"
 accessed = 2026-12-30
 confidence = "low"
-notes = "Lowest 158. Wholesale share 0.24 of the middle price, 0.24 of the lowest. One listing, sold out when read."
+notes = "Lowest 85. Wholesale share 0.44 of the middle price, 0.44 of the lowest. Replaces 158, one listing that was sold out. The quote is not page text: read the page again before use."
 
 [[fact]]
 id = "eg.wholesale.kitchen_wipes.unit"
@@ -595,15 +596,15 @@ notes = "Own calculation; the quote is the wholesale price of the first pair. On
 id = "eg.wholesale.share.middle"
 market = "EG"
 claim = "Wholesale unit price as a share of the middle price of the offers read on Jumia Egypt, small home goods and accessories"
-value = 0.39
+value = 0.42
 unit = "share of retail price"
 source_url = "https://egygomla.com/"
 source_type = "dataset"
 quote = "22 ج.م / قطعة"
 accessed = 2026-12-30
 confidence = "medium"
-derived = "median of 11 pairs eg.wholesale.*.unit / eg.retail.*: washer_tablets 0.07, knife_sharpener 0.14, cable_kit 0.24, derma_roller 0.24, kitchen_wipes 0.37, coffee_maker 0.39, paper_soap 0.42, star_lamp 0.50, car_organizer 0.56, turbo_blower 0.72, cordless_drill 0.77"
-notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.39, n 7. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT not stated. The two items above 15 USD: 0.39 and 0.77."
+derived = "median of 11 pairs eg.wholesale.*.unit / eg.retail.*: knife_sharpener 0.14, washer_tablets 0.16, derma_roller 0.24, kitchen_wipes 0.37, coffee_maker 0.39, paper_soap 0.42, cable_kit 0.44, star_lamp 0.50, car_organizer 0.56, turbo_blower 0.72, cordless_drill 0.77"
+notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.39, n 9. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT not stated. The two items above 15 USD: 0.39 and 0.77."
 
 [[fact]]
 id = "eg.wholesale.share.lowest"
@@ -616,8 +617,8 @@ source_type = "dataset"
 quote = "22 ج.م / قطعة"
 accessed = 2026-12-30
 confidence = "medium"
-derived = "median of 11 pairs eg.wholesale.*.unit / eg.retail.*: washer_tablets 0.07, knife_sharpener 0.20, cable_kit 0.24, paper_soap 0.42, kitchen_wipes 0.44, coffee_maker 0.45, car_organizer 0.56, derma_roller 0.62, star_lamp 0.68, turbo_blower 0.79, cordless_drill 0.82"
-notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.62, n 7. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT not stated. The two items above 15 USD: 0.39 and 0.77."
+derived = "median of 11 pairs eg.wholesale.*.unit / eg.retail.*: knife_sharpener 0.20, washer_tablets 0.36, paper_soap 0.42, cable_kit 0.44, kitchen_wipes 0.44, coffee_maker 0.45, car_organizer 0.56, derma_roller 0.62, star_lamp 0.68, turbo_blower 0.79, cordless_drill 0.82"
+notes = "Own calculation; the quote is the wholesale price of the first pair. Only pairs with two or more offers: 0.45, n 9. Same kind of item, not proven the same item. Mostly one supplier per country. Wholesale VAT not stated. The two items above 15 USD: 0.39 and 0.77."
 
 [[fact]]
 id = "tr.wholesale.importer.order.min"

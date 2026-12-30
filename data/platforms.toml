@@ -1900,3 +1900,225 @@ best_when = "Developer selling a template, script or small tool at 15 USD or mor
 avoid_when = "Files under 10 USD: the fixed 0.50 is over 5%; bundle them"
 monthly_cost_usd = 0
 unverified = ["review time", "refund rules by country", "API limits"]
+
+
+[[platform]]
+id = "shopee"
+name = "Shopee (Indonesia, Malaysia, Thailand, Vietnam, Singapore)"
+kind = "local_marketplace"
+pros = [
+  "A resident opens a shop with an identity card: Malaysia [F:my.marketplace.shopee.id_local], Indonesia [F:id.marketplace.shopee.shops_per_ktp], Vietnam [F:vn.marketplace.shopee.id], Singapore [F:sg.marketplace.shopee.who]",
+  "Fixed fee per order is small: Rp 1,250 in Indonesia, none on the first 50 orders [F:id.marketplace.shopee.order_fee] [F:id.marketplace.shopee.order_fee.first50]; THB 1.07 in Thailand [F:th.marketplace.shopee.order_fee]",
+  "A Singapore shop is listed in Malaysia, Thailand and the Philippines too [F:sg.marketplace.shopee.sip]",
+]
+cons = [
+  "Thailand takes 16.05% in most categories, 17.12% on clothing, plus 3.21% payment fee, VAT inside [F:th.marketplace.shopee.commission.most] [F:th.marketplace.shopee.commission.clothing] [F:th.marketplace.shopee.transaction_fee]",
+  "Vietnam: 16.5 to 17% on fashion and beauty plus 4.91% on card orders [F:vn.marketplace.shopee.fixed_fee.fashion] [F:vn.marketplace.shopee.payment_fee]",
+  "Singapore 14.17% plus 3.27% [F:shopee.sg.commission.general] [F:shopee.sg.transaction_fee]; Malaysia 10 to 24% in all [F:my.marketplace.shopee.total]",
+  "Late parcels above 15% in 7 days cost penalty points in Malaysia [F:my.marketplace.shopee.late_rate]",
+  "Goods sent to Indonesia from abroad must cost at least 100 USD a piece [F:id.marketplace.crossborder_minimum]",
+]
+fees = ["id.marketplace.shopee.admin", "id.marketplace.shopee.order_fee", "my.marketplace.shopee.total", "my.marketplace.shopee.transaction_fee", "th.marketplace.shopee.commission.most", "th.marketplace.shopee.commission.clothing", "th.marketplace.shopee.commission.phones", "th.marketplace.shopee.transaction_fee", "th.marketplace.shopee.order_fee", "vn.marketplace.shopee.fixed_fee.fashion", "vn.marketplace.shopee.payment_fee", "shopee.sg.commission.general", "shopee.sg.transaction_fee"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No Shopee page read. A supplier writes that not every method is allowed [F:my.marketplace.shopee.dropship]. The late rate [F:my.marketplace.shopee.late_rate] leaves room only for a supplier in the same country who ships the next day."
+dropshipping.facts = ["my.marketplace.shopee.dropship", "my.marketplace.shopee.late_rate"]
+seller_access.EG = "no local shop from abroad: Malaysia sends foreign companies to a cross-border programme [F:my.marketplace.shopee.foreign_company]; whether it takes this country was not read"
+seller_access.TR = "no local shop from abroad: Malaysia sends foreign companies to a cross-border programme [F:my.marketplace.shopee.foreign_company]; whether it takes this country was not read"
+seller_access.SA = "no local shop from abroad: Malaysia sends foreign companies to a cross-border programme [F:my.marketplace.shopee.foreign_company]; whether it takes this country was not read"
+seller_access.AE = "no local shop from abroad: Malaysia sends foreign companies to a cross-border programme [F:my.marketplace.shopee.foreign_company]; whether it takes this country was not read"
+seller_access.other = "yes for residents: a foreigner in Malaysia needs a pass that allows business [F:my.marketplace.shopee.id_foreigner]; in Singapore the FIN of a resident foreigner or a local firm [F:sg.marketplace.shopee.who]"
+payout = "After the buyer has the goods (know-how); up to 15 working days on orders from Singapore to the neighbours [F:sg.marketplace.shopee.sip.payout]. The bank account must carry the name on the identity paper (note on [F:my.marketplace.shopee.id_local])"
+connect.api = "Shopee Open Platform: products, stock, orders (know-how); one shop goes with one database in the Odoo connector (note on [F:shopee.api.account])"
+connect.auth = "partner id and partner key from the app list (note on [F:shopee.api.account])"
+connect.approval = "developer registration; many countries want a number of orders first [F:shopee.api.min_orders]"
+connect.automates = ["orders and stock once access is granted (know-how)"]
+connect.cannot = ["the identity check", "API work before the least number of orders [F:shopee.api.min_orders]: use file upload"]
+connect.connector = "Odoo connector [F:shopee.api.account]"
+connect.rate_limit = "not read"
+best_when = "Resident with goods in the same country, a set or refill priced over the floor of `floor TH marketplace_local` or your country"
+avoid_when = "No resident identity or local firm; goods still in China; phones and other goods where price is all"
+monthly_cost_usd = 0
+unverified = ["dropshipping rule in Shopee's own words", "countries admitted to the cross-border programme", "payout days in each country", "papers in Thailand", "Indonesia for foreigners"]
+
+[[platform]]
+id = "skroutz"
+name = "Skroutz (Greece)"
+kind = "local_marketplace"
+pros = [
+  "No monthly fee on the Starter plan, 0.90 EUR an order instead [F:skroutz.starter.order_fee]; 400 EUR a year removes it [F:skroutz.growth.yearly]",
+  "7 to 12% on home goods by a vendor guide [F:skroutz.commission.home.vendor], under most marketplaces in this file",
+  "Price and stock are read from your file every 15 minutes [F:skroutz.feed.every]",
+]
+cons = [
+  "The price list is for shops inside Greece [F:skroutz.shops.in_greece]; a vendor guide asks for a Greek tax number [F:skroutz.seller.greek_vat]",
+  "Handling of 0.15 to 1.20 EUR per order on top [F:skroutz.handling.top]",
+  "An order refused for lack of stock can cost half the commission [F:skroutz.cancel.no_stock]",
+  "At least 20 offers before the shop is checked [F:skroutz.feed.min_offers]: no one product shop",
+]
+fees = ["skroutz.commission.home.vendor", "skroutz.starter.order_fee", "skroutz.growth.yearly", "skroutz.handling.top"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read. The charge for missing stock [F:skroutz.cancel.no_stock] makes a live stock feed of the supplier a must."
+dropshipping.facts = ["skroutz.cancel.no_stock"]
+seller_access.EG = "via company abroad: a Greek firm or branch with a Greek tax number, vendor statement [F:skroutz.seller.greek_vat]"
+seller_access.TR = "via company abroad: a Greek firm or branch with a Greek tax number, vendor statement [F:skroutz.seller.greek_vat]"
+seller_access.SA = "via company abroad: a Greek firm or branch with a Greek tax number, vendor statement [F:skroutz.seller.greek_vat]"
+seller_access.AE = "via company abroad: a Greek firm or branch with a Greek tax number, vendor statement [F:skroutz.seller.greek_vat]"
+seller_access.other = "yes for a registered Greek business; another EU firm must ask Skroutz [F:skroutz.shops.in_greece]"
+payout = "The 1st and 15th of each month, vendor guide [F:skroutz.payout.days]"
+connect.api = "XML file for products, prices and stock, API for orders [F:skroutz.feed.every]"
+connect.auth = "API key made in the Skroutz panel (note on [F:skroutz.feed.every])"
+connect.approval = "Skroutz checks the file, then terms and the plan [F:skroutz.feed.min_offers]"
+connect.automates = ["prices and stock through the file [F:skroutz.feed.every]", "orders through the API key (note on [F:skroutz.feed.every])"]
+connect.cannot = ["a price change outside the file (note on [F:skroutz.feed.every])", "admission of the shop"]
+connect.connector = "Base.com and ChannelEngine [F:skroutz.feed.every] [F:skroutz.payout.days]"
+connect.rate_limit = "not read; the file is fetched every 15 minutes [F:skroutz.feed.every]"
+best_when = "Greek sole trader with 20 items or more in stock near Athens or Thessaloniki, price over the floor of `floor GR marketplace_local`"
+avoid_when = "No Greek tax number, fewer than 20 items, stock that is not certain"
+monthly_cost_usd = 0
+unverified = ["written stance on dropshipping", "a shop from another EU country", "setup fee named by one guide (note on [F:skroutz.payout.days])", "commission file of Skroutz itself"]
+
+[[platform]]
+id = "worten"
+name = "Worten marketplace (Portugal, Spain)"
+kind = "local_marketplace"
+pros = [
+  "One contract for worten.pt and worten.es (note on [F:worten.seller.form])",
+  "A sole trader is enough [F:worten.seller.form]",
+  "Paid every 15 days [F:worten.payout.cycle]",
+]
+cons = [
+  "7 to 15% by category, taken on the total with shipping [F:worten.commission.range] (note on [F:worten.order.confirm_hours])",
+  "29.99 EUR a month before VAT [F:worten.monthly]",
+  "An EU VAT certificate is asked for [F:worten.seller.documents]",
+  "72 hours to accept an order, then 2 days to ship plus the lead time you declared; breaches suspend the shop [F:worten.order.confirm_hours]",
+]
+fees = ["worten.commission.range", "worten.monthly"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "The seller terms do not name it. They make you declare the country the goods leave from, deliver duty paid and keep the lead time [F:worten.order.confirm_hours]."
+dropshipping.facts = ["worten.order.confirm_hours"]
+seller_access.EG = "conditional: a firm or sole trader with an EU VAT number [F:worten.seller.form] [F:worten.seller.documents]"
+seller_access.TR = "conditional: a firm or sole trader with an EU VAT number [F:worten.seller.form] [F:worten.seller.documents]"
+seller_access.SA = "conditional: a firm or sole trader with an EU VAT number [F:worten.seller.form] [F:worten.seller.documents]"
+seller_access.AE = "conditional: a firm or sole trader with an EU VAT number [F:worten.seller.form] [F:worten.seller.documents]"
+seller_access.other = "yes for EU firms and sole traders, no private persons [F:worten.seller.form]"
+payout = "Two cycles a month [F:worten.payout.cycle]; an order the buyer does not confirm counts 21 days after acceptance plus lead time, so plan three to five weeks of cash"
+connect.api = "through ChannelEngine: offers, orders, returns, invoices [F:worten.commission.range]"
+connect.auth = "not read"
+connect.approval = "seller form and document check [F:worten.seller.documents]"
+connect.automates = ["offers and orders through an integrator [F:worten.commission.range]"]
+connect.cannot = ["document check", "invoice upload is a duty on some orders: check that your tool does it"]
+connect.connector = "ChannelEngine [F:worten.commission.range]"
+connect.rate_limit = "not read"
+best_when = "EU sole trader or firm with stock in Portugal or Spain, home and electronics accessories, price over the floor of `floor PT marketplace_local`"
+avoid_when = "No EU VAT number, goods on the way from China, fewer orders than pay the monthly fee"
+monthly_cost_usd = 32
+unverified = ["commission by category", "stance on dropshipping", "whether the first 12 months are still free of the monthly fee [F:worten.monthly]", "firms outside the EU in practice"]
+
+[[platform]]
+id = "cdon"
+name = "CDON (Sweden, Denmark, Norway, Finland)"
+kind = "local_marketplace"
+pros = [
+  "One account for four countries [F:cdon.dk.area]",
+  "12% by default [F:cdon.commission.default]",
+  "Paid twice a month [F:cdon.payout.second]",
+]
+cons = [
+  "20 SEK per product sold in Sweden, 15 DKK in Denmark, before VAT [F:cdon.service_fee.se]: a tenth of a 200 SEK item",
+  "449 SEK a month, billed per quarter [F:cdon.subscription]",
+  "Commission stays due after a return [F:cdon.commission.base]",
+  "10 working days of delivery at most, orders not marked as sent in 7 days are cancelled [F:cdon.delivery.max]",
+]
+fees = ["cdon.commission.default", "cdon.service_fee.se", "cdon.subscription"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Not named. Goods must be in stock or come through an equal supply solution [F:cdon.stock.rule], reach the buyer in 10 working days [F:cdon.delivery.max] and leave from the EU by a vendor guide [F:cdon.seller.eu_stock]: an EU supplier fits, China does not."
+dropshipping.facts = ["cdon.stock.rule", "cdon.delivery.max", "cdon.seller.eu_stock"]
+seller_access.EG = "via company abroad: business and warehouse in the EU, vendor guide [F:cdon.seller.eu_stock]"
+seller_access.TR = "via company abroad: business and warehouse in the EU, vendor guide [F:cdon.seller.eu_stock]"
+seller_access.SA = "via company abroad: business and warehouse in the EU, vendor guide [F:cdon.seller.eu_stock]"
+seller_access.AE = "via company abroad: business and warehouse in the EU, vendor guide [F:cdon.seller.eu_stock]"
+seller_access.other = "yes for registered EU firms: company certificate, VAT certificate, ID with selfie, bank statement [F:cdon.onboarding.papers]"
+payout = "The 14th, if sales passed 3,000 SEK, and the 28th [F:cdon.payout.second]; an order enters a period 14 days after it was sent (note there)"
+connect.api = "merchant API (know-how), ChannelEngine and others [F:cdon.dk.area]"
+connect.auth = "not read"
+connect.approval = "application, then a form, login within a couple of weeks [F:cdon.onboarding.papers]"
+connect.automates = ["offers, stock and orders through an integrator [F:cdon.dk.area]"]
+connect.cannot = ["application, identity check, product compliance papers [F:cdon.onboarding.papers]"]
+connect.connector = "ChannelEngine [F:cdon.dk.area]"
+connect.rate_limit = "not read"
+best_when = "EU firm with stock in or near the Nordics and orders over 300 SEK: `floor SE marketplace_local`"
+avoid_when = "Items under 200 SEK, no EU firm, stock in China"
+monthly_cost_usd = 43
+unverified = ["service fee in 2027: the terms read are version 2024.4", "commission of your category", "dropshipping in CDON's own words", "API limits"]
+
+[[platform]]
+id = "trademe"
+name = "Trade Me (New Zealand)"
+kind = "local_marketplace"
+pros = [
+  "9.9% on most home goods [F:nz.marketplace.trademe.fee.home], 11.9% at most [F:nz.marketplace.trademe.fee.max], and 2.19% for the payment [F:nz.marketplace.trademe.ping]",
+  "Money reaches the bank the same day [F:nz.marketplace.trademe.payout]",
+  "Official API, 1,000 calls an hour [F:nz.marketplace.trademe.api] [F:nz.marketplace.trademe.api.limit]",
+]
+cons = [
+  "Dropshipping is banned by default [F:nz.marketplace.trademe.dropship] and goods must be in your possession [F:nz.marketplace.trademe.possession]",
+  "Sellers must be in New Zealand or Australia, or hold a written permit [F:nz.marketplace.trademe.who]",
+  "Fees are taken on the shipping too (note on [F:nz.marketplace.trademe.ping])",
+]
+fees = ["nz.marketplace.trademe.fee.home", "nz.marketplace.trademe.fee.max", "nz.marketplace.trademe.ping"]
+dropshipping.allowed = "conditional"
+dropshipping.rule = "Not allowed by default; approval wants 1,500 trades or proof from elsewhere [F:nz.marketplace.trademe.dropship]."
+dropshipping.facts = ["nz.marketplace.trademe.dropship", "nz.marketplace.trademe.possession"]
+seller_access.EG = "conditional: only with written authorisation [F:nz.marketplace.trademe.who]"
+seller_access.TR = "conditional: only with written authorisation [F:nz.marketplace.trademe.who]"
+seller_access.SA = "conditional: only with written authorisation [F:nz.marketplace.trademe.who]"
+seller_access.AE = "conditional: only with written authorisation [F:nz.marketplace.trademe.who]"
+seller_access.other = "yes from New Zealand and Australia [F:nz.marketplace.trademe.who]"
+payout = "On your own request, the same day, to a New Zealand bank account [F:nz.marketplace.trademe.payout]"
+connect.api = "listings and their updates for in-trade sellers [F:nz.marketplace.trademe.api]"
+connect.auth = "application registered on the developer site [F:nz.marketplace.trademe.api], OAuth (know-how)"
+connect.approval = "application by an in-trade seller; nobody else since 10 April 2026 (note on [F:nz.marketplace.trademe.api])"
+connect.automates = ["create and manage your own listings [F:nz.marketplace.trademe.api]"]
+connect.cannot = ["tools for casual sellers or buyers [F:nz.marketplace.trademe.api]"]
+connect.connector = "an Odoo module exists (know-how), not read"
+connect.rate_limit = "1,000 calls an hour for one app and user [F:nz.marketplace.trademe.api.limit]"
+best_when = "Resident of New Zealand or Australia with goods in hand: the lowest fees and fastest money of the marketplaces in this file"
+avoid_when = "Goods ship from China to the buyer, or the seller lives elsewhere"
+monthly_cost_usd = 0
+unverified = ["how a written authorisation is given", "whether an Australian seller can be paid without a New Zealand account"]
+
+[[platform]]
+id = "jumia_africa"
+name = "Jumia (Nigeria, Kenya, Ghana)"
+kind = "local_marketplace"
+pros = [
+  "Kenya: a private seller needs a copy of an ID or passport [F:ke.marketplace.jumia.documents]",
+  "Kenya pays every Wednesday for the week before, to a bank or M-PESA [F:ke.marketplace.jumia.payout.weekly]",
+  "VAT sits inside the printed commission in Nigeria and Ghana [F:ng.marketplace.jumia.commission.vat] [F:gh.marketplace.jumia.commission.vat]",
+]
+cons = [
+  "Kenya: 15% on cookware, 18% on plates, 6% on phones [F:ke.marketplace.jumia.commission.cookware] [F:ke.marketplace.jumia.commission.plates] [F:ke.marketplace.jumia.commission.phones]",
+  "Ghana: 20% on fashion and GHS 8 of shipping per item in the example [F:gh.marketplace.jumia.commission.example]",
+  "Nigeria: a part of the shipping of every item is yours, by category [F:ng.marketplace.jumia.shipping_contribution]",
+]
+fees = ["ke.marketplace.jumia.commission.cookware", "ke.marketplace.jumia.commission.plates", "ke.marketplace.jumia.commission.phones", "ke.marketplace.jumia.commission.fashion", "ng.marketplace.jumia.commission.fashion", "ng.marketplace.jumia.commission.phones", "ng.marketplace.jumia.shipping_contribution", "gh.marketplace.jumia.commission.example"]
+dropshipping.allowed = "unknown"
+dropshipping.rule = "No rule read. The Nigerian fee page lists drop shipping items beside items in Jumia's own warehouse (note on [F:ng.marketplace.jumia.shipping_contribution]); by know-how it means parcels the seller hands in, not goods of a third party."
+dropshipping.facts = []
+seller_access.EG = "for Egypt see the card jumia; for these three countries conditional: a firm with a Payoneer account and proof of sales elsewhere [F:jumia.global.documents]"
+seller_access.TR = "conditional: a firm with a Payoneer account and proof of sales elsewhere, page for Chinese sellers [F:jumia.global.documents]"
+seller_access.SA = "conditional: a firm with a Payoneer account and proof of sales elsewhere, page for Chinese sellers [F:jumia.global.documents]"
+seller_access.AE = "conditional: a firm with a Payoneer account and proof of sales elsewhere, page for Chinese sellers [F:jumia.global.documents]"
+seller_access.other = "yes for residents: Kenya states ID or passport [F:ke.marketplace.jumia.documents]; papers in Nigeria and Ghana not read"
+payout = "Residents weekly in Kenya [F:ke.marketplace.jumia.payout.weekly]; firms from abroad every two weeks in dollars or weekly in local money [F:jumia.global.payout] [F:jumia.global.local_currency]"
+connect.api = "a vendor API exists (know-how), not read"
+connect.auth = "not read"
+connect.approval = "not read"
+connect.automates = []
+connect.cannot = ["everything until its API is read: work by hand or file in the vendor centre"]
+connect.connector = "none known"
+connect.rate_limit = "not read"
+best_when = "Resident with goods in hand near Nairobi, Lagos or Accra and a price over the floor of `floor KE marketplace_local`"
+avoid_when = "Small items where the shipping part and commission leave nothing; firms without sales proof from another shop"
+monthly_cost_usd = 0
+unverified = ["commission by category in Nigeria and Ghana: the tables are pictures", "papers in Nigeria and Ghana", "dropshipping rule", "API"]

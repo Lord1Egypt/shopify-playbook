@@ -432,7 +432,7 @@ def choose(intake: dict, top: int = 6, simulate: bool = True) -> dict:
                         if market != base:
                             blocked.setdefault(f"marketplace_local: no platform card for {place['fees']}, so nobody here can say whether a seller from {base} may list there. Missing work, not a verdict", []).append(market)
                             continue
-                    if market != base and (place.get("open_to") == "residents" or place.get("open_to") == "EU" and base not in goods.EU):       # as far as anybody read
+                    if market != base and base not in place.get("also", []) and (place.get("open_to") == "residents" or place.get("open_to") == "EU" and base not in goods.EU):       # as far as anybody read
                         blocked.setdefault(f"marketplace_local: {place['fees']} is read as open to {'local residents' if place['open_to'] == 'residents' else 'firms from the EU'} only, nothing found for a seller from {base}. Ask it in writing first", []).append(market)
                         continue
                 row = {"route": r["id"], "model": model, "market": market, "platforms": shops_there, **({"platform_missing": gap} if gap else {}), "money_for_this_bet_usd": round(bet, 2),

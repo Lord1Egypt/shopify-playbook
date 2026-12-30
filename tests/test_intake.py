@@ -329,7 +329,7 @@ class Places(unittest.TestCase):
         for m, x in table.items():
             for c in x["cards"]:
                 self.assertIn("marketplace", cards[c]["kind"], (m, c))
-        for home, there in (("BD", ["daraz"]), ("PL", ["allegro", "kaufland"]), ("ID", []), ("CZ", ["allegro", "kaufland"])):
+        for home, there in (("BD", ["daraz"]), ("PL", ["allegro", "kaufland"]), ("ID", ["shopee"]), ("GR", ["skroutz"]), ("NG", ["jumia_africa"]), ("IE", []), ("CZ", ["allegro", "kaufland"])):
             for o in pick(home, 25_000, markets=[home])["options"]:
                 if o["model"] == "marketplace_local":
                     self.assertEqual(o["platforms"], there, home)

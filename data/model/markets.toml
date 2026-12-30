@@ -14,11 +14,11 @@ china_parcel = "costly"
 cpm = { v = 16.08, src = "F:meta.cpm.ecom.us.2026" }
 price_level = { v = 1.0, src = "H", lo = 0.75, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0, src = "K", lo = 0, hi = 0, why = "sales tax is added at checkout, not inside the price" }
-china_ship = { v = 7, src = "D", lo = 5, hi = 10, why = "duty-paid 500 g line is 11.08 USD, F:line.cn-us.ddp.economic.500g, less about 4 of duty and entry fees counted separately" }
+china_ship = { v = 7, src = "D", lo = 5, hi = 10, why = "duty-paid 500 g line is 11.08 USD, F:line.cn-us.ddp.economic.500g, less about 4 of duty and entry fees counted separately; two other price lists give 5.92 and 6.34 at 0.4 kg, F:line.cn-us.soorce.air.kg, F:post.cn-us.eub.kg" }
 china_duty_pct = { v = 0.25, src = "K", lo = 0.2, hi = 0.5, why = "20% stack on List 4A or 37.5% on Lists 1-3 before MFN, see F:us.tariff.china.stack_example_list4a and _list3; MFN assumed 0 to 12%" }
 china_duty_fixed = { v = 2.77, src = "F:us.customs.mpf.informal" }
 bulk_duty_pct = { v = 0.25, src = "K", lo = 0.2, hi = 0.5, why = "20% stack on List 4A or 37.5% on Lists 1-3 before MFN, F:us.tariff.china.stack_example_list4a" }
-china_days = { v = 10, src = "K", lo = 7, hi = 17, why = "CJPacket range 7 to 17 days" }
+china_days = { v = 12, src = "K", lo = 7, hi = 17, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-us.soorce.air.kg, F:post.cn-us.eub.kg" }
 local_delivery = { v = 10.9, src = "D", lo = 8, hi = 13.5, why = "pick and pack 3.21 plus USPS under 1 lb zone 5 7.69: F:3pl.us.pickpack.first-item, F:usps.ga.commercial.under1lb.zone5; postage rises 5.9% on 2027-01-17" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -38,11 +38,11 @@ china_parcel = "ok"
 cpm = { v = 11.81, src = "F:meta.cpm.ecom.gb.2026" }
 price_level = { v = 0.85, src = "H", lo = 0.64, hi = 1.06, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.2, src = "F:uk.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 6 USD/kg plus parcel fee, F:line.cn-uk.yunexpress.kg" }
+china_ship = { v = 5.9, src = "D", lo = 2.6, hi = 7.7, why = "0.4 kg: 5.89 and 6.73 and 3.29 USD, F:line.cn-gb.soorce.air.kg, F:post.cn-gb.eub.kg, F:line.cn-eu.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 0, src = "K", lo = 0, hi = 3, why = "no duty up to 135 GBP until Oct 2028, see F:uk.customs.135_relief.removal_date" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 10, src = "K", lo = 6, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-gb.soorce.air.kg, F:post.cn-gb.eub.kg, F:line.cn-eu.wl123.500g" }
 local_delivery = { v = 5.61, src = "F:mcf.uk.small-parcel.standard", mul = 1.2782, lo = 4.5, hi = 8 }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -65,11 +65,11 @@ china_parcel = "costly"
 cpm = { v = 9.05, src = "F:meta.cpm.ecom.de.2026" }
 price_level = { v = 0.92, src = "H", lo = 0.69, hi = 1.15, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.19, src = "F:de.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 5.6, src = "D", lo = 2.6, hi = 7.6, why = "0.4 kg: 5.64 and 6.73 and 3.29 USD, F:line.cn-de.soorce.air.kg, F:post.cn-de.eub.kg, F:line.cn-eu.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 10, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-de.soorce.air.kg, F:post.cn-de.eub.kg, F:line.cn-eu.wl123.500g" }
 local_delivery = { v = 6.93, src = "F:mcf.de.small-parcel.standard", mul = 1.0662, lo = 5, hi = 9 }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -90,11 +90,11 @@ china_parcel = "costly"
 cpm = { v = 6.95, src = "F:meta.cpm.ecom.fr.2026" }
 price_level = { v = 0.84, src = "H", lo = 0.63, hi = 1.05, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.2, src = "F:fr.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 5.6, src = "D", lo = 2.6, hi = 7.6, why = "0.4 kg: 5.64 and 6.73 and 3.29 USD, F:line.cn-fr.soorce.air.kg, F:post.cn-fr.eub.kg, F:line.cn-eu.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 10, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-fr.soorce.air.kg, F:post.cn-fr.eub.kg, F:line.cn-eu.wl123.500g" }
 local_delivery = { v = 7, src = "K", lo = 5, hi = 10, why = "near the German multi-channel price, F:mcf.de.small-parcel.standard" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -117,11 +117,11 @@ china_parcel = "costly"
 cpm = { v = 6.06, src = "F:meta.cpm.ecom.it.2026" }
 price_level = { v = 0.84, src = "H", lo = 0.63, hi = 1.05, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.22, src = "F:it.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.6, src = "D", lo = 3.9, hi = 8.4, why = "0.4 kg: 5.64 and 7.47 USD, F:line.cn-it.soorce.air.kg, F:post.cn-it.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-it.soorce.air.kg, F:post.cn-it.eub.kg" }
 local_delivery = { v = 7, src = "K", lo = 5, hi = 10, why = "near the German multi-channel price, F:mcf.de.small-parcel.standard" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -144,11 +144,11 @@ china_parcel = "costly"
 cpm = { v = 6.65, src = "F:meta.cpm.ecom.es.2026" }
 price_level = { v = 0.82, src = "H", lo = 0.61, hi = 1.02, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.21, src = "F:es.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 5.8, src = "D", lo = 3.9, hi = 6.9, why = "0.4 kg: 5.64 and 5.98 USD, F:line.cn-es.soorce.air.kg, F:post.cn-es.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-es.soorce.air.kg, F:post.cn-es.eub.kg" }
 local_delivery = { v = 7, src = "K", lo = 5, hi = 10, why = "near the German multi-channel price, F:mcf.de.small-parcel.standard" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -171,11 +171,11 @@ china_parcel = "costly"
 cpm = { v = 8.58, src = "F:meta.cpm.ecom.nl.2026" }
 price_level = { v = 0.98, src = "H", lo = 0.73, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.21, src = "F:nl.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.6, src = "D", lo = 3.9, hi = 8.4, why = "0.4 kg: 5.64 and 7.47 USD, F:line.cn-nl.soorce.air.kg, F:post.cn-nl.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-nl.soorce.air.kg, F:post.cn-nl.eub.kg" }
 local_delivery = { v = 7, src = "K", lo = 5, hi = 10, why = "near the German multi-channel price, F:mcf.de.small-parcel.standard" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -199,11 +199,11 @@ china_parcel = "costly"
 cpm = { v = 5.55, src = "F:meta.cpm.ecom.pl.2026" }
 price_level = { v = 0.78, src = "H", lo = 0.58, hi = 0.98, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.23, src = "F:pl.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.7, src = "D", lo = 4.1, hi = 8.4, why = "0.4 kg: 5.92 and 7.47 USD, F:line.cn-pl.soorce.air.kg, F:post.cn-pl.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-pl.soorce.air.kg, F:post.cn-pl.eub.kg" }
 local_delivery = { v = 7, src = "K", lo = 5, hi = 10, why = "near the German multi-channel price, F:mcf.de.small-parcel.standard" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -226,11 +226,11 @@ china_parcel = "costly"
 cpm = { v = 11.47, src = "F:meta.cpm.ecom.ca.2026" }
 price_level = { v = 0.86, src = "H", lo = 0.65, hi = 1.07, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0, src = "K", lo = 0, hi = 0, why = "GST/HST added at checkout" }
-china_ship = { v = 7, src = "K", lo = 5, hi = 10, why = "0.3 to 0.5 kg" }
+china_ship = { v = 6.2, src = "D", lo = 3.8, hi = 8, why = "0.4 kg: 5.41 and 7.03 USD, F:line.cn-ca.soorce.air.kg, F:post.cn-ca.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.15, src = "K", lo = 0.05, hi = 0.3, why = "above CAD 20 duty and tax apply, see F:ca.deminimis.standard" }
 china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 10, why = "carrier clearance fee" }
 bulk_duty_pct = { v = 0.08, src = "K", lo = 0, hi = 0.2, why = "MFN on ordinary goods" }
-china_days = { v = 10, src = "K", lo = 7, hi = 17, why = "CJPacket range 7 to 17 days" }
+china_days = { v = 12, src = "K", lo = 7, hi = 17, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ca.soorce.air.kg, F:post.cn-ca.eub.kg" }
 local_delivery = { v = 10, src = "K", lo = 7, hi = 14, why = "no source; near the US" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -250,11 +250,11 @@ china_parcel = "ok"
 cpm = { v = 11.63, src = "F:meta.cpm.ecom.au.2026" }
 price_level = { v = 0.9, src = "H", lo = 0.68, hi = 1.12, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.1, src = "F:au.gst.rate", mul = 0.01 }
-china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg" }
+china_ship = { v = 6.2, src = "D", lo = 4, hi = 7.6, why = "0.4 kg: 5.75 and 6.73 USD, F:line.cn-au.soorce.air.kg, F:post.cn-au.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0, why = "no duty up to AUD 1000" }
 china_duty_fixed = { v = 0, src = "K", lo = 0, hi = 1, why = "none on low-value goods" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.05, why = "general rate" }
-china_days = { v = 10, src = "K", lo = 7, hi = 17, why = "CJPacket range 7 to 17 days" }
+china_days = { v = 12, src = "K", lo = 7, hi = 17, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-au.soorce.air.kg, F:post.cn-au.eub.kg" }
 local_delivery = { v = 9, src = "K", lo = 6, hi = 13, why = "no source" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -274,16 +274,16 @@ china_parcel = "ok"
 cpm = { v = 12.01, src = "F:meta.cpm.ecom.sa.2026" }
 price_level = { v = 0.91, src = "H", lo = 0.68, hi = 1.14, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.15, src = "F:sa.vat.rate", mul = 0.01 }
-china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg; air is 4.5 to 9 USD/kg, F:freight.air.china-sa.kg.low" }
+china_ship = { v = 5.9, src = "D", lo = 3.2, hi = 7.9, why = "0.4 kg: 4.65 and 7.18 USD, F:line.cn-sa.soorce.air.kg, F:post.cn-sa.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "duty-free below 1,000 SAR or AED, F:sa.import.deminimis; bulk stock pays 5%" }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
 bulk_duty_pct = { v = 0.05, src = "F:gcc.customs.common_tariff", mul = 0.01, lo = 0.05, hi = 0.12 }
-china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+china_days = { v = 15, src = "K", lo = 5, hi = 30, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-sa.soorce.air.kg, F:post.cn-sa.eub.kg, F:line.cn-sa.fishgoo.eub.days, F:line.cn-gulf.wl123.days" }
 local_delivery = { v = 6.93, src = "F:zambeel.delivery-fee.sa", mul = 0.266667 }
 cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "claims run from 10% to 50%, all weak: F:sa.payment.cod_share.claim, F:gcc.payment.cash_preference_floor.2024" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.95, why = "phone or WhatsApp confirmation" }
 cod_refuse = { v = 0.2, src = "F:cod.rto.rate.sa", lo = 0.12, hi = 0.3, why = "middle of a vendor claim of 15 to 25%, no sample stated" }
-cod_fee = { v = 1.07, src = "F:oto.imile.cod.fee.sa", mul = 0.266667 }
+cod_fee = { v = 1.87, src = "D", lo = 0.8, hi = 3.73, why = "SAR 7, middle of ten couriers from 3 to 14, note of F:sa.cod.fee.oto.max; Zid asks 10, F:zid.cod.fee.sa; iMile 4, F:oto.imile.cod.fee.sa" }
 rto_cost = { v = 2.0, src = "F:zambeel.return-fee.sa", mul = 0.266667 }
 pay_pct = { v = 0.029, src = "F:paytabs.card.fee.gcc", mul = 0.01 }
 pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR" }
@@ -302,17 +302,17 @@ china_parcel = "ok"
 cpm = { v = 10.0, src = "F:meta.cpm.ecom.ae.2026" }
 price_level = { v = 0.97, src = "H", lo = 0.73, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.05, src = "F:ae.vat.rate", mul = 0.01 }
-china_ship = { v = 6, src = "K", lo = 4, hi = 9, why = "0.3 to 0.5 kg; air is 4.5 to 9 USD/kg, F:freight.air.china-sa.kg.low" }
+china_ship = { v = 6.8, src = "D", lo = 4.2, hi = 10.6, why = "0.4 kg: 8.82 and 4.78 USD, F:post.cn-ae.registered.kg, F:line.cn-ae.fishgoo.eub.2kg" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "duty-free below 1,000 SAR or AED, F:ae.import.deminimis; bulk stock pays 5%" }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
 bulk_duty_pct = { v = 0.05, src = "F:gcc.customs.common_tariff", mul = 0.01, lo = 0.05, hi = 0.12 }
-china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+china_days = { v = 16, src = "K", lo = 4, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ae.soorce.air.kg, F:post.cn-ae.registered.kg, F:line.cn-ae.fishgoo.eub.days, F:line.cn-gulf.wl123.days" }
 local_delivery = { v = 5.45, src = "F:zambeel.delivery-fee.ae", mul = 0.272294 }
 cod_share = { v = 0.25, src = "H", lo = 0.1, hi = 0.4, why = "vendor claim 30%, F:ae.payment.cod_share.claim" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "phone or WhatsApp confirmation" }
-cod_refuse = { v = 0.14, src = "F:cod.rto.rate.ae", lo = 0.08, hi = 0.22, why = "middle of a vendor claim of 10 to 18%, no sample stated" }
-cod_fee = { v = 1.1, src = "K", lo = 0.5, hi = 2, why = "4 AED class fee" }
-rto_cost = { v = 1.36, src = "F:zambeel.return-fee.ae", mul = 0.272294 }
+cod_refuse = { v = 0.17, src = "K", lo = 0.1, hi = 0.25, why = "middle of 14% and 20%, two vendors without a sample, F:cod.rto.rate.ae, F:ae.cod.rto.samvertex" }
+cod_fee = { v = 1.09, src = "F:ae.cod.fee.quiqup", mul = 0.4365, lo = 0.65, hi = 1.31, why = "2.5% of 43.65 USD; 1.5 to 3% in the market, F:ae.cod.fee.market.samvertex" }
+rto_cost = { v = 3.7, src = "D", lo = 1.36, hi = 5.99, why = "middle of AED 5 at Zambeel and AED 22, the full delivery fee, at Quiqup: F:zambeel.return-fee.ae, F:ae.cod.return_fee.quiqup, F:ae.delivery.quiqup.next_day. Own stock with an ordinary courier: take 5.99" }
 pay_pct = { v = 0.029, src = "F:paytabs.card.fee.gcc", mul = 0.01 }
 pay_fixed = { v = 0.27, src = "K", lo = 0.2, hi = 0.3, why = "about 1 AED or SAR" }
 payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "gateway or COD remittance" }
@@ -330,11 +330,11 @@ china_parcel = "ok"
 cpm = { v = 8.07, src = "F:meta.cpm.ecom.kw.2026" }
 price_level = { v = 0.79, src = "H", lo = 0.59, hi = 0.99, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0, src = "F:kw.vat.status" }
-china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 7.1, src = "D", lo = 3.7, hi = 10.6, why = "0.4 kg: 5.38 and 8.82 USD, F:line.cn-kw.soorce.air.kg, F:post.cn-kw.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.05, src = "F:kw.import.duty_rate", mul = 0.01, lo = 0, hi = 0.05 }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
 bulk_duty_pct = { v = 0.05, src = "F:gcc.customs.common_tariff", mul = 0.01, lo = 0.05, hi = 0.12 }
-china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+china_days = { v = 15, src = "K", lo = 6, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-kw.soorce.air.kg, F:post.cn-kw.registered.kg" }
 local_delivery = { v = 8.46, src = "F:zambeel.delivery-fee.kw", mul = 3.254, lo = 5, hi = 9, why = "KWD 2.6; a direct courier contract can be cheaper" }
 cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "no source" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
@@ -354,11 +354,11 @@ china_parcel = "ok"
 cpm = { v = 12.67, src = "F:meta.cpm.ecom.qa.2026" }
 price_level = { v = 1.0, src = "H", lo = 0.75, hi = 1.2, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0, src = "F:qa.vat.status" }
-china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 7.1, src = "D", lo = 5.7, hi = 8.4, why = "0.4 kg: 7.06 USD, F:post.cn-qa.registered.kg" }
 china_duty_pct = { v = 0.05, src = "F:qa.import.duty_rate", mul = 0.01, lo = 0, hi = 0.05 }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
 bulk_duty_pct = { v = 0.05, src = "F:gcc.customs.common_tariff", mul = 0.01, lo = 0.05, hi = 0.12 }
-china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+china_days = { v = 14, src = "K", lo = 5, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-qa.soorce.air.kg, F:post.cn-qa.registered.kg" }
 local_delivery = { v = 6.5, src = "K", lo = 5, hi = 9, why = "no source" }
 cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "no source" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
@@ -379,7 +379,7 @@ china_parcel = "blocked"
 cpm = { v = 1.81, src = "F:meta.cpm.ecom.eg.2026" }
 price_level = { v = 0.47, src = "H", lo = 0.35, hi = 0.59, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.14, src = "F:eg.vat.rate", mul = 0.01, lo = 0, hi = 0.14, why = "due above EGP 500,000 of sales a year, F:eg.vat.threshold, which a working store passes in weeks" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_ship = { v = 9.5, src = "D", lo = 4.9, hi = 14.8, why = "0.4 kg: 6.90 and 12.17 USD, F:line.cn-eg.soorce.air.kg, F:post.cn-eg.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
 china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
 bulk_duty_pct = { v = 0.3, src = "K", lo = 0.05, hi = 0.6, why = "5 to 40% by one carrier page plus fees, F:eg.customs.duty_range.aramex" }
@@ -408,7 +408,7 @@ china_parcel = "blocked"
 cpm = { v = 2.45, src = "F:meta.cpm.all.tr.2026", lo = 1.6, hi = 4.4, why = "all objectives, purchase campaigns pay more; the top is an agency range, F:meta.cpm.range.tr.2026" }
 price_level = { v = 0.71, src = "H", lo = 0.53, hi = 0.89, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.2, src = "F:tr.kdv.standard", mul = 0.01, lo = 0.1, hi = 0.2 }
-china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_ship = { v = 6.8, src = "D", lo = 4.3, hi = 8.4, why = "0.4 kg: 6.20 and 7.47 USD, F:line.cn-tr.soorce.air.kg, F:post.cn-tr.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
 china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
 bulk_duty_pct = { v = 0.35, src = "K", lo = 0.1, hi = 0.6, why = "additional duties are common" }
@@ -417,8 +417,8 @@ local_delivery = { v = 1.69, src = "F:ikas.contract.start.tr", mul = 0.019399, l
 cod_share = { v = 0.05, src = "F:tr.payment.cash.2025", mul = 0.01 }
 cod_confirm = { v = 0.9, src = "K", lo = 0.7, hi = 0.95, why = "confirmation" }
 cod_refuse = { v = 0.12, src = "H", lo = 0.05, hi = 0.25, why = "no source" }
-cod_fee = { v = 0.5, src = "K", lo = 0.2, hi = 1, why = "carrier fee" }
-rto_cost = { v = 1.7, src = "K", lo = 1, hi = 3, why = "return leg" }
+cod_fee = { v = 0.56, src = "D", lo = 0.23, hi = 0.8, why = "1.75% of 31.95 USD, middle of 1.0 to 2.5%; least fee TRY 12, F:tr.cod.fee.aras.minimum" }
+rto_cost = { v = 1.69, src = "D", lo = 0.7, hi = 3, why = "the way back costs one more way out, F:tr.cod.return.two_ways, so the same as local_delivery" }
 pay_pct = { v = 0.0429, src = "F:iyzico.card.fee.tr", mul = 0.01 }
 pay_fixed = { v = 0.01, src = "K", lo = 0, hi = 0.05, why = "small fixed fee" }
 payout_days = { v = 21, src = "F:iyzico.payout.tr" }
@@ -438,7 +438,7 @@ china_parcel = "blocked"
 cpm = { v = 1.5, src = "K", lo = 0.8, hi = 3, why = "no source found; near EG" }
 price_level = { v = 0.35, src = "H", lo = 0.26, hi = 0.44, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.2, why = "small sellers often under the threshold; unverified" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_ship = { v = 10, src = "D", lo = 5.4, hi = 14.8, why = "0.4 kg: 7.74 and 12.17 USD, F:line.cn-ma.soorce.air.kg, F:post.cn-ma.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
 china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
 bulk_duty_pct = { v = 0.3, src = "K", lo = 0.02, hi = 0.4, why = "apparel 40%, F:ma.import.duty.apparel" }
@@ -446,9 +446,9 @@ china_days = { v = 25, src = "K", lo = 15, hi = 45, why = "not planned on" }
 local_delivery = { v = 3.5, src = "K", lo = 2.5, hi = 5, why = "courier per parcel" }
 cod_share = { v = 0.85, src = "K", lo = 0.6, hi = 0.95, why = "cash is the norm" }
 cod_confirm = { v = 0.65, src = "K", lo = 0.45, hi = 0.85, why = "confirmation" }
-cod_refuse = { v = 0.3, src = "H", lo = 0.2, hi = 0.45, why = "no source" }
-cod_fee = { v = 0.3, src = "K", lo = 0, hi = 0.8, why = "carrier fee" }
-rto_cost = { v = 0.8, src = "K", lo = 0, hi = 2, why = "return leg" }
+cod_refuse = { v = 0.3, src = "K", lo = 0.2, hi = 0.4, why = "20 to 35% and up to 30 to 40%, both vendor claims, F:ma.cod.rto.egrow, F:ma.cod.return.consonews.2026" }
+cod_fee = { v = 0.1, src = "K", lo = 0, hi = 1.18, why = "a choice: of 20 couriers one prints a fee, MAD 12, F:ma.cod.fee.amana" }
+rto_cost = { v = 0.25, src = "D", lo = 0, hi = 0.99, why = "mean of free at two couriers and MAD 7.5 at one: F:ma.cod.return.sendit, F:ma.cod.return.forcelog, F:ma.cod.return.coliaty; one charges above 10 or 20% of parcels, F:ma.cod.return.cathedis" }
 pay_pct = { v = 0.03, src = "K", lo = 0.02, hi = 0.04, why = "card fee" }
 pay_fixed = { v = 0.1, src = "K", lo = 0, hi = 0.3, why = "fixed fee" }
 payout_days = { v = 7, src = "K", lo = 3, hi = 14, why = "COD remittance" }
@@ -462,7 +462,7 @@ china_parcel = "blocked"
 cpm = { v = 1.36, src = "F:meta.cpm.ecom.in.2026" }
 price_level = { v = 0.36, src = "H", lo = 0.27, hi = 0.45, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.18, src = "K", lo = 0.05, hi = 0.18, why = "GST depends on category; unverified" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 12, why = "not planned on" }
+china_ship = { v = 6.1, src = "D", lo = 3.9, hi = 7, why = "0.4 kg: 6.20 and 5.92 USD, F:line.cn-in.soorce.air.kg, F:post.cn-in.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.4, src = "K", lo = 0.2, hi = 0.8, why = "not planned on" }
 china_duty_fixed = { v = 5, src = "K", lo = 2, hi = 15, why = "not planned on" }
 bulk_duty_pct = { v = 0.3, src = "K", lo = 0.1, hi = 0.5, why = "typical consumer goods" }
@@ -471,8 +471,8 @@ local_delivery = { v = 0.9, src = "K", lo = 0.6, hi = 1.5, why = "domestic couri
 cod_share = { v = 0.65, src = "K", lo = 0.4, hi = 0.8, why = "Meesho reports 77%, F:cod.share.meesho.in; branded stores run lower" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.6, hi = 0.95, why = "confirmation" }
 cod_refuse = { v = 0.3751, src = "F:cod.rto.rate.in", mul = 0.01 }
-cod_fee = { v = 0.4, src = "K", lo = 0.2, hi = 0.6, why = "courier fee" }
-rto_cost = { v = 0.9, src = "K", lo = 0.5, hi = 1.8, why = "return leg" }
+cod_fee = { v = 0.378, src = "F:in.cod.fee.delhivery", mul = 0.01079, lo = 0.2, hi = 0.6, why = "INR 35" }
+rto_cost = { v = 0.59, src = "D", lo = 0.35, hi = 0.97, why = "INR 55 inside 32 to 90, F:in.cod.return_fee.2026" }
 pay_pct = { v = 0.02, src = "K", lo = 0.018, hi = 0.025, why = "gateway fee" }
 pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.03, why = "none" }
 payout_days = { v = 7, src = "K", lo = 2, hi = 14, why = "COD remittance" }
@@ -486,11 +486,11 @@ china_parcel = "costly"
 cpm = { v = 3, src = "K", lo = 1.5, hi = 6, why = "no published figure with a sample; set between neighbours, read the forecast in the ad account first" }
 price_level = { v = 0.37, src = "H", lo = 0.28, hi = 0.46, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.16, src = "F:jo.gst.rate", mul = 0.01, lo = 0, hi = 0.16, why = "registration above JOD 30,000 a year, F:jo.gst.threshold" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 13, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 7.4, src = "D", lo = 4.1, hi = 10.6, why = "0.4 kg: 5.92 and 8.82 USD, F:line.cn-jo.soorce.air.kg, F:post.cn-jo.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.16, src = "F:jo.import.parcel_tax", mul = 0.01, lo = 0.16, hi = 0.16, why = "sales tax on the parcel, no customs duty up to JOD 200" }
 china_duty_fixed = { v = 3.5, src = "D", lo = 0, hi = 7, why = "the tax has a floor of JOD 5, F:jo.import.parcel_tax.minimum, about 7 USD, partly covered by the 16%" }
 bulk_duty_pct = { v = 0.15, src = "K", lo = 0, hi = 0.3, why = "not sourced" }
-china_days = { v = 14, src = "K", lo = 8, hi = 25, why = "order to door" }
+china_days = { v = 14, src = "K", lo = 6, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-jo.soorce.air.kg, F:post.cn-jo.registered.kg" }
 local_delivery = { v = 3.5, src = "D", lo = 2.8, hi = 4.9, why = "JOD 2 in Amman and 3 outside, F:jo.courier.wakilni.amman, F:jo.courier.wakilni.outside_amman, before tax" }
 cod_share = { v = 0.8, src = "H", lo = 0.6, hi = 0.95, why = "no source" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -510,11 +510,11 @@ china_parcel = "ok"
 cpm = { v = 9, src = "K", lo = 5, hi = 14, why = "no published figure with a sample; set between neighbours, read the forecast in the ad account first" }
 price_level = { v = 0.89, src = "H", lo = 0.67, hi = 1.11, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.1, src = "F:bh.vat.rate", mul = 0.01, lo = 0, hi = 0.1, why = "a foreign seller usually registers from the first sale, F:bh.vat.nonresident" }
-china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 6.9, src = "D", lo = 3.4, hi = 10.6, why = "0.4 kg: 5.04 and 8.82 USD, F:line.cn-bh.soorce.air.kg, F:post.cn-bh.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.15, why = "free below BHD 100, F:bh.import.deminimis" }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
 bulk_duty_pct = { v = 0.05, src = "F:gcc.customs.common_tariff", mul = 0.01, lo = 0.05, hi = 0.12 }
-china_days = { v = 11, src = "K", lo = 7, hi = 18, why = "order to door" }
+china_days = { v = 14, src = "K", lo = 5, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-bh.soorce.air.kg, F:post.cn-bh.registered.kg" }
 local_delivery = { v = 5, src = "K", lo = 3.4, hi = 8, why = "UBEX 1.3 BHD is a 2020 card, F:bh.courier.ubex.5kg; a COD platform charges more" }
 cod_share = { v = 0.3, src = "H", lo = 0.1, hi = 0.5, why = "no source" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -534,11 +534,11 @@ china_parcel = "ok"
 cpm = { v = 6, src = "K", lo = 3, hi = 10, why = "no published figure with a sample; set between neighbours, read the forecast in the ad account first" }
 price_level = { v = 0.69, src = "H", lo = 0.52, hi = 0.86, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.05, src = "F:om.vat.rate", mul = 0.01, lo = 0, hi = 0.05, why = "registration above OMR 38,500 a year, F:om.vat.threshold" }
-china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 6, src = "D", lo = 3.4, hi = 8.4, why = "0.4 kg: 5.04 and 7.06 USD, F:line.cn-om.soorce.air.kg, F:post.cn-om.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.1, why = "the OMR 100 free limit is for private buyers only, F:om.import.trader_excluded" }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 5, why = "clearance fee" }
 bulk_duty_pct = { v = 0.05, src = "F:gcc.customs.common_tariff", mul = 0.01, lo = 0.05, hi = 0.12 }
-china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "order to door" }
+china_days = { v = 14, src = "K", lo = 5, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-om.soorce.air.kg, F:post.cn-om.registered.kg" }
 local_delivery = { v = 6, src = "K", lo = 4, hi = 9, why = "no source" }
 cod_share = { v = 0.5, src = "H", lo = 0.3, hi = 0.7, why = "no source" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -558,11 +558,11 @@ china_parcel = "costly"
 cpm = { v = 2.63, src = "F:meta.cpm.ecom.br.2026" }
 price_level = { v = 0.51, src = "H", lo = 0.38, hi = 0.64, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.06, src = "K", lo = 0, hi = 0.2, why = "small-business regimes pay a few percent of sales instead of full taxes; F:br.mei.limit" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 13, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 8.2, src = "D", lo = 5.3, hi = 10, why = "0.4 kg: 7.58 and 8.82 USD, F:line.cn-br.soorce.air.kg, F:post.cn-br.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.6, src = "F:br.import.rate.50_3000", mul = 0.01, lo = 0, hi = 0.92, why = "60% above USD 50 less USD 30; 0% to USD 50 only through certified platforms, F:br.import.zero.condition" }
 china_duty_fixed = { v = 3, src = "K", lo = 1, hi = 8, why = "state tax 17 to 20%, F:br.icms.parcel, and handling" }
 bulk_duty_pct = { v = 0.6, src = "K", lo = 0.35, hi = 1, why = "cascade of import taxes" }
-china_days = { v = 18, src = "K", lo = 10, hi = 35, why = "order to door" }
+china_days = { v = 14, src = "K", lo = 9, hi = 35, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-br.soorce.air.kg, F:post.cn-br.eub.kg" }
 local_delivery = { v = 5, src = "K", lo = 3, hi = 9, why = "no public tariff read" }
 cod_share = { v = 0.05, src = "H", lo = 0, hi = 0.15, why = "marginal" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -585,11 +585,11 @@ china_parcel = "costly"
 cpm = { v = 3.92, src = "F:meta.cpm.ecom.mx.2026" }
 price_level = { v = 0.54, src = "H", lo = 0.41, hi = 0.68, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.16, src = "K", lo = 0, hi = 0.16, why = "standard IVA" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 13, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 8.3, src = "D", lo = 5.1, hi = 10.7, why = "0.4 kg: 7.35 and 9.27 USD, F:line.cn-mx.soorce.air.kg, F:post.cn-mx.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.335, src = "F:mx.import.global_rate.china", mul = 0.01, lo = 0.335, hi = 0.335, why = "one rate for courier parcels" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 4, why = "courier handling" }
 bulk_duty_pct = { v = 0.25, src = "K", lo = 0.1, hi = 0.5, why = "duties on goods without a trade agreement went up in 2026" }
-china_days = { v = 13, src = "K", lo = 8, hi = 22, why = "order to door" }
+china_days = { v = 13, src = "K", lo = 8, hi = 22, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-mx.soorce.air.kg, F:post.cn-mx.eub.kg" }
 local_delivery = { v = 6.5, src = "D", lo = 2.8, hi = 9, why = "MXN 120 to 180 by courier, F:mx.courier.estafeta.1kg; MXN 56 by post, slow, F:mx.courier.correos.1kg" }
 cod_share = { v = 0.14, src = "F:mx.cod.buyers.share", mul = 0.01, lo = 0.05, hi = 0.3 }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -609,10 +609,10 @@ mkt_payout = { v = 14, src = "K", lo = 7, hi = 21, why = "every two weeks, F:mer
 cpa_market_adj = { v = 1.9, src = "H", lo = 1.3, hi = 3, why = "as Egypt: low conversion" }
 prepaid_adj = { v = 4, src = "K", lo = 2.4, hi = 8, why = "most buyers prefer cash, F:pk.cod.preference" }
 china_parcel = "blocked"
-cpm = { v = 1.2, src = "K", lo = 0.5, hi = 2.5, why = "no published figure with a sample; set between neighbours, read the forecast in the ad account first" }
+cpm = { v = 1.2, src = "K", lo = 0.6, hi = 1.8, why = "a range without a sample, F:meta.cpm.range.pk.2026: read the forecast in the ad account first" }
 price_level = { v = 0.27, src = "H", lo = 0.2, hi = 0.34, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.18, src = "F:pk.vat.rate", mul = 0.01, lo = 0, hi = 0.22 }
-china_ship = { v = 8, src = "K", lo = 5, hi = 13, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 6.2, src = "D", lo = 3.8, hi = 8.4, why = "0.4 kg: 5.36 and 7.06 USD, F:line.cn-pk.soorce.air.kg, F:post.cn-pk.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.7, src = "D", lo = 0.5, hi = 0.8, why = "25.87 of tax on a 36.96 order, F:pk.import.aliexpress_tax.2025" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 4, why = "handling" }
 bulk_duty_pct = { v = 0.35, src = "K", lo = 0.2, hi = 0.7, why = "duty, sales tax and advance income tax on lots" }
@@ -622,7 +622,7 @@ cod_share = { v = 0.9, src = "K", lo = 0.7, hi = 0.97, why = "70% prefer cash, F
 cod_confirm = { v = 0.75, src = "K", lo = 0.55, hi = 0.9, why = "as Egypt" }
 cod_refuse = { v = 0.2, src = "K", lo = 0.15, hi = 0.35, why = "18 to 20%, F:pk.cod.rto" }
 cod_fee = { v = 0.5, src = "D", lo = 0.2, hi = 1, why = "2% income tax and 2% sales tax held from each sale, F:pk.tax.ecom.cod_withholding, F:pk.tax.ecom.sales_tax_withholding, plus collection" }
-rto_cost = { v = 0.6, src = "K", lo = 0.3, hi = 1.3, why = "return leg" }
+rto_cost = { v = 0.6, src = "K", lo = 0, hi = 1.3, why = "return leg, a guess; one courier takes nothing, F:pk.cod.return.leopards_retail" }
 pay_pct = { v = 0.025, src = "F:pk.gateway.safepay.fee", mul = 0.01 }
 pay_fixed = { v = 0.05, src = "K", lo = 0, hi = 0.1, why = "none published" }
 payout_days = { v = 5, src = "K", lo = 2, hi = 12, why = "gateway or COD remittance" }
@@ -636,10 +636,10 @@ mkt_payout = { v = 12, src = "K", lo = 8, hi = 16, why = "weekly statement, tran
 cpa_market_adj = { v = 1.5, src = "H", lo = 1, hi = 2.6, why = "cheap CPM often means weaker purchase intent; no conversion rate is published here" }
 prepaid_adj = { v = 1.8, src = "K", lo = 1.2, hi = 3.5, why = "two in three buyers use cash on delivery, F:id.cod.share.2026" }
 china_parcel = "blocked"
-cpm = { v = 1.6, src = "K", lo = 0.7, hi = 3, why = "no published figure with a sample; set between neighbours, read the forecast in the ad account first" }
+cpm = { v = 1.9, src = "K", lo = 1, hi = 2.8, why = "a range without a sample, F:meta.cpm.range.id.2026: read the forecast in the ad account first" }
 price_level = { v = 0.44, src = "H", lo = 0.33, hi = 0.55, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.11, src = "F:id.vat.rate", mul = 0.01, lo = 0, hi = 0.11, why = "small sellers below the threshold do not charge it" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 13, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 5.4, src = "D", lo = 3.3, hi = 7, why = "0.4 kg: 4.81 and 5.92 USD, F:line.cn-id.soorce.air.kg, F:post.cn-id.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.185, src = "D", lo = 0.11, hi = 0.4, why = "7.5% duty and 11% VAT above USD 3, F:id.import.duty.parcel, F:id.vat.rate; goods from abroad on marketplaces start at USD 100, F:id.marketplace.crossborder_minimum" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 4, why = "handling" }
 bulk_duty_pct = { v = 0.2, src = "K", lo = 0.05, hi = 0.35, why = "clothing and home goods, wide range" }
@@ -649,7 +649,7 @@ cod_share = { v = 0.6, src = "K", lo = 0.4, hi = 0.8, why = "68% of buyers name 
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
 cod_refuse = { v = 0.15, src = "K", lo = 0.08, hi = 0.25, why = "8 to 20%, F:id.cod.rts.kiriminaja, F:id.cod.rts.sea" }
 cod_fee = { v = 0.7, src = "K", lo = 0.4, hi = 1.2, why = "4 to 6% of the amount, F:id.cod.fee.biteship" }
-rto_cost = { v = 0.6, src = "K", lo = 0.2, hi = 1.5, why = "return leg" }
+rto_cost = { v = 0.5, src = "D", lo = 0, hi = 1, why = "50% of the way out at two couriers, 100% at one, free at two, on 1.00 of delivery: F:id.cod.return_fee.jne, F:id.cod.return_fee.jnt, F:id.cod.return_fee.free" }
 pay_pct = { v = 0.012, src = "D", lo = 0.007, hi = 0.029, why = "QRIS 0.7% and cards 2.9%, F:id.gateway.qris, F:id.gateway.midtrans.fees" }
 pay_fixed = { v = 0.1, src = "K", lo = 0, hi = 0.25, why = "bank transfer IDR 4,000" }
 payout_days = { v = 5, src = "K", lo = 2, hi = 12, why = "gateway or COD remittance" }
@@ -663,19 +663,19 @@ mkt_payout = { v = 7, src = "K", lo = 3, hi = 14, why = "after the buyer confirm
 cpa_market_adj = { v = 1.9, src = "H", lo = 1.3, hi = 3, why = "as Egypt: low trust in unknown stores" }
 prepaid_adj = { v = 2, src = "K", lo = 1.3, hi = 4, why = "bank transfer is usual, trust in unknown stores is low" }
 china_parcel = "costly"
-cpm = { v = 1.5, src = "K", lo = 0.6, hi = 3, why = "no published figure with a sample; set between neighbours, read the forecast in the ad account first" }
+cpm = { v = 2.5, src = "K", lo = 0.8, hi = 7, why = "middle of NGN 2,000 to 5,000 for online shops, F:meta.cpm.ecom.ng.2026; purchase goal 3.6 to 10.7, F:meta.cpm.conversion.ng.2026; another list 0.80 to 2.20, F:meta.cpm.range.ng.2026. Ranges without a number of accounts: read the forecast in the ad account first" }
 price_level = { v = 0.33, src = "H", lo = 0.25, hi = 0.41, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.075, src = "F:ng.vat.rate", mul = 0.01, lo = 0, hi = 0.075, why = "small companies may be outside, F:ng.tax.small_company" }
-china_ship = { v = 10, src = "K", lo = 6, hi = 16, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 9.1, src = "D", lo = 4.2, hi = 14.8, why = "0.4 kg: 6.09 and 12.17 USD, F:line.cn-ng.soorce.air.kg, F:post.cn-ng.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.3, why = "free to USD 300, but four imports a year per importer, F:ng.import.free_limit, F:ng.import.free_limit.count" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 4, why = "handling" }
 bulk_duty_pct = { v = 0.2, src = "K", lo = 0.05, hi = 0.35, why = "clothing and home goods, wide range" }
-china_days = { v = 18, src = "K", lo = 10, hi = 35, why = "order to door" }
+china_days = { v = 16, src = "K", lo = 8, hi = 35, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ng.soorce.air.kg, F:post.cn-ng.registered.kg" }
 local_delivery = { v = 3.8, src = "D", lo = 2.1, hi = 5.7, why = "NGN 3,000 to 8,000, F:ng.ship.gigl.lagos.1kg, F:ng.ship.gigl.lagos_abuja.1kg, at 1,399.5" }
 cod_share = { v = 0.6, src = "H", lo = 0.3, hi = 0.85, why = "no source" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
-cod_refuse = { v = 0.3, src = "H", lo = 0.15, hi = 0.45, why = "no source; set at the Egyptian level" }
-cod_fee = { v = 0.4, src = "K", lo = 0.1, hi = 1, why = "no source" }
+cod_refuse = { v = 0.25, src = "K", lo = 0.15, hi = 0.4, why = "15 to 20% fail before the door, over 25% in smaller cities, refusals at the door on top, one vendor, F:ng.cod.failure.easysell" }
+cod_fee = { v = 0.1, src = "K", lo = 0, hi = 1, why = "a choice: a vendor sum holds it inside a courier fee of 3 to 5 USD, F:ng.delivery.lagos.easysell" }
 rto_cost = { v = 1.5, src = "K", lo = 0.5, hi = 3, why = "no source" }
 pay_pct = { v = 0.015, src = "D", lo = 0.01, hi = 0.039, why = "1.5% plus NGN 100, F:ng.gateway.paystack.local" }
 pay_fixed = { v = 0.07, src = "K", lo = 0.05, hi = 0.1, why = "NGN 100" }
@@ -693,11 +693,11 @@ china_parcel = "costly"
 cpm = { v = 2.99, src = "F:meta.cpm.ecom.za.2026" }
 price_level = { v = 0.43, src = "H", lo = 0.32, hi = 0.54, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.15, src = "F:za.vat.rate", mul = 0.01, lo = 0, hi = 0.15, why = "compulsory above ZAR 2.3m a year, F:za.vat.threshold" }
-china_ship = { v = 8, src = "K", lo = 5, hi = 13, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 7.4, src = "D", lo = 4.7, hi = 9.6, why = "0.4 kg: 6.88 and 7.98 USD, F:line.cn-za.soorce.air.kg, F:post.cn-za.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.35, src = "K", lo = 0.15, hi = 0.6, why = "15% VAT plus duty; clothes 45%, F:za.import.clothing; the old shortcut has ended, F:za.import.relief_ended" }
 china_duty_fixed = { v = 3, src = "K", lo = 1, hi = 10, why = "clearance fee" }
 bulk_duty_pct = { v = 0.2, src = "K", lo = 0.05, hi = 0.35, why = "clothing and home goods, wide range" }
-china_days = { v = 18, src = "K", lo = 10, hi = 30, why = "order to door" }
+china_days = { v = 18, src = "K", lo = 8, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-za.soorce.air.kg, F:post.cn-za.registered.kg" }
 local_delivery = { v = 7.32, src = "F:za.ship.courierguy.2kg", mul = 0.05632, lo = 5, hi = 8.5, why = "ZAR 130; pickup lockers are cheaper" }
 cod_share = { v = 0.1, src = "H", lo = 0, hi = 0.25, why = "no source" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -717,11 +717,11 @@ china_parcel = "ok"
 cpm = { v = 3.4, src = "F:meta.cpm.ecom.ph.2026", lo = 0.62, hi = 3.6, why = "a second source says 0.62 over all industries, F:meta.cpm.all.ph.2026" }
 price_level = { v = 0.37, src = "H", lo = 0.28, hi = 0.46, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.12, src = "F:ph.vat.rate", mul = 0.01, lo = 0, hi = 0.12, why = "small sellers below the threshold do not charge it" }
-china_ship = { v = 5, src = "K", lo = 3, hi = 9, why = "short lane" }
+china_ship = { v = 4.1, src = "D", lo = 1.7, hi = 8.4, why = "0.4 kg: 4.08 and 7.06 and 2.09 USD, F:line.cn-ph.soorce.air.kg, F:post.cn-ph.registered.kg, F:line.cn-sea.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.2, why = "free to PHP 10,000, F:ph.import.free_limit; under review by press reports" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 3, why = "handling" }
 bulk_duty_pct = { v = 0.2, src = "K", lo = 0.05, hi = 0.35, why = "clothing and home goods, wide range" }
-china_days = { v = 9, src = "K", lo = 5, hi = 16, why = "order to door" }
+china_days = { v = 9, src = "K", lo = 4, hi = 16, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ph.soorce.air.kg, F:post.cn-ph.registered.kg, F:line.cn-sea.wl123.500g" }
 local_delivery = { v = 2.4, src = "D", lo = 1.8, hi = 3.6, why = "PHP 115 to 195, F:ph.ship.jt.manila.1kg, F:ph.ship.jt.mindanao.1kg" }
 cod_share = { v = 0.5, src = "K", lo = 0.23, hi = 0.8, why = "23% of transactions by a payment company, F:ph.cod.share.2026; far more in small shops" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
@@ -741,15 +741,15 @@ china_parcel = "costly"
 cpm = { v = 1.8, src = "K", lo = 1, hi = 3, why = "two unsourced ranges, 1.00 to 2.60 and 1.50 to 3.00, F:meta.cpm.range.vn.2026, F:vn.cpm.social.2026; read the forecast in the ad account first" }
 price_level = { v = 0.45, src = "H", lo = 0.34, hi = 0.56, why = "sqrt of PPP income ratio to the US, World Bank, F:vn.gdp_ppp.2025" }
 vat = { v = 0.1, src = "F:vn.vat.rate.2027", mul = 0.01, lo = 0, hi = 0.1, why = "a household business to VND 1bn a year pays none, F:vn.tax.household_threshold" }
-china_ship = { v = 4, src = "K", lo = 2, hi = 8, why = "short lane, partly by road" }
+china_ship = { v = 3.8, src = "D", lo = 1.7, hi = 8.4, why = "0.4 kg: 3.80 and 7.06 and 2.09 USD, F:line.cn-vn.soorce.air.kg, F:post.cn-vn.registered.kg, F:line.cn-sea.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.1, src = "D", lo = 0.1, hi = 0.35, why = "10% VAT from the first dong, no duty to VND 1m, F:vn.vat.rate.2027, F:vn.import.duty.free_limit; high end if the VND 100,000 draft passes, F:vn.import.duty.free_limit.proposed" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 3, why = "handling" }
 bulk_duty_pct = { v = 0.15, src = "K", lo = 0, hi = 0.35, why = "many China goods enter duty-free under the ASEAN-China deal with a certificate; VAT for an unregistered importer" }
-china_days = { v = 8, src = "K", lo = 4, hi = 16, why = "order to door" }
+china_days = { v = 8, src = "K", lo = 4, hi = 16, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-vn.soorce.air.kg, F:post.cn-vn.registered.kg, F:line.cn-sea.wl123.500g" }
 local_delivery = { v = 1.36, src = "D", lo = 0.9, hi = 2, why = "VND 32,000 far region plus 10% fuel = 35,200 at 25,882; same province 22,000 plus fuel = 0.94, F:vn.ship.ghtk.far_region, F:vn.ship.ghtk.same_province, F:vn.ship.ghtk.fuel" }
 cod_share = { v = 0.6, src = "K", lo = 0.4, hi = 0.85, why = "40 to 50% of all online payments, F:vn.cod.share.2026; more in small shops" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
-cod_refuse = { v = 0.25, src = "K", lo = 0.15, hi = 0.35, why = "25 to 30% nationally, 15 to 20% in the two big cities, vendor claim, F:vn.cod.refusal.2026" }
+cod_refuse = { v = 0.25, src = "K", lo = 0.1, hi = 0.35, why = "25 to 30% nationally, 15 to 20% in the two big cities, 10 to 15% by a third vendor, F:vn.cod.refusal.2026, F:vn.cod.refusal.wl123" }
 cod_fee = { v = 0.05, src = "K", lo = 0.02, hi = 0.3, why = "free collection, VND 5,500 per payout, F:vn.cod.fee.ghtk" }
 rto_cost = { v = 0.68, src = "D", lo = 0.2, hi = 1, why = "50% of a 1.36 outbound fee, F:vn.cod.return_fee.ghtk" }
 pay_pct = { v = 0.008, src = "F:vn.gateway.vnpay.domestic", mul = 0.01, lo = 0.005, hi = 0.035 }
@@ -757,7 +757,7 @@ pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.09, why = "VND 2,200 on internati
 payout_days = { v = 4, src = "K", lo = 2, hi = 8, why = "cash paid out one to three times a week, F:vn.cod.fee.ghtk" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
-mkt_commission = { v = 0.23, src = "D", lo = 0.12, hi = 0.27, why = "fashion about 17% plus 5.5% voucher programme and 1% ads, F:vn.marketplace.shopee.fixed_fee.fashion" }
+mkt_commission = { v = 0.27, src = "D", lo = 0.12, hi = 0.3, why = "fashion 16.75 + voucher programme 5.5 + payment about 4.5, F:vn.marketplace.shopee.fixed_fee.fashion, F:vn.marketplace.shopee.payment_fee" }
 mkt_order_fee = { v = 0.12, src = "K", lo = 0.06, hi = 0.25, why = "VND 1,620 to 2,700 shipping programme fee in the note source, plus handling" }
 mkt_payout = { v = 7, src = "K", lo = 3, hi = 14, why = "after the buyer confirms" }
 
@@ -768,11 +768,11 @@ china_parcel = "costly"
 cpm = { v = 2.2, src = "K", lo = 1.2, hi = 4, why = "one unsourced range, 1.20 to 3.20, F:meta.cpm.range.th.2026; read the forecast in the ad account first" }
 price_level = { v = 0.54, src = "H", lo = 0.41, hi = 0.68, why = "sqrt of PPP income ratio to the US, World Bank, F:th.gdp_ppp.2025" }
 vat = { v = 0.07, src = "F:th.vat.rate", mul = 0.01, lo = 0, hi = 0.07, why = "registration above THB 1.8m a year, F:th.vat.threshold" }
-china_ship = { v = 5, src = "K", lo = 3, hi = 9, why = "short lane" }
+china_ship = { v = 3.9, src = "D", lo = 1.7, hi = 7, why = "0.4 kg: 3.91 and 5.92 and 2.09 USD, F:line.cn-th.soorce.air.kg, F:post.cn-th.registered.kg, F:line.cn-sea.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.28, src = "D", lo = 0.07, hi = 0.4, why = "20% duty and 7% VAT on top: 1.2 x 1.07 - 1; duty from the first baht, F:th.import.first_baht; clothing up 20 to 30%, F:th.import.clothing_effect" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 6, why = "handling; DHL takes THB 200 when tax passes THB 200, F:th.import.dhl_fee" }
 bulk_duty_pct = { v = 0.2, src = "K", lo = 0.05, hi = 0.35, why = "clothing and home goods, wide range" }
-china_days = { v = 9, src = "K", lo = 5, hi = 16, why = "order to door" }
+china_days = { v = 6, src = "K", lo = 4, hi = 16, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-th.soorce.air.kg, F:post.cn-th.registered.kg, F:line.cn-sea.wl123.500g" }
 local_delivery = { v = 1.18, src = "F:th.ship.flash.provinces.1kg", mul = 0.02957, lo = 0.85, hi = 1.7, why = "Bangkok to Bangkok THB 30, F:th.ship.flash.bkk.1kg" }
 cod_share = { v = 0.35, src = "H", lo = 0.1, hi = 0.7, why = "vendor says 10% of all online payments, F:th.cod.share.2026; social selling is far above that by common belief, unmeasured" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
@@ -784,8 +784,8 @@ pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.3, why = "none; THB 10 on mobile 
 payout_days = { v = 8, src = "K", lo = 6, hi = 14, why = "cash held five days by law, F:th.cod.hold, then the courier's cycle" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
-mkt_commission = { v = 0.16, src = "D", lo = 0.09, hi = 0.21, why = "middle of 8 to 17% plus 3.21% payment fee, F:th.marketplace.shopee.commission, F:th.marketplace.tiktok.transaction_fee" }
-mkt_order_fee = { v = 0.05, src = "K", lo = 0, hi = 0.2, why = "no figure read" }
+mkt_commission = { v = 0.193, src = "D", lo = 0.107, hi = 0.203, why = "16.05 + 3.21% with VAT; clothing 17.12, phones 7.49, both + 3.21: F:th.marketplace.shopee.commission.most, F:th.marketplace.shopee.commission.clothing, F:th.marketplace.shopee.commission.phones, F:th.marketplace.shopee.transaction_fee" }
+mkt_order_fee = { v = 0.0316, src = "F:th.marketplace.shopee.order_fee", mul = 0.02957, lo = 0.03, hi = 0.2, why = "THB 1.07" }
 mkt_payout = { v = 7, src = "K", lo = 3, hi = 14, why = "after the buyer confirms" }
 
 [MY]
@@ -795,11 +795,11 @@ china_parcel = "ok"
 cpm = { v = 5.39, src = "F:meta.cpm.ecom.my.2026", lo = 1.8, hi = 6, why = "an unsourced range says 1.80 to 4.00, F:meta.cpm.range.my.2026" }
 price_level = { v = 0.68, src = "H", lo = 0.51, hi = 0.85, why = "sqrt of PPP income ratio to the US, World Bank, F:my.gdp_ppp.2025" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.1, why = "no VAT; 10% low-value tax only above MYR 500,000 of such sales a year, F:my.import.lvg_threshold" }
-china_ship = { v = 5, src = "K", lo = 3, hi = 9, why = "short lane" }
+china_ship = { v = 3.8, src = "D", lo = 1.7, hi = 7.3, why = "0.4 kg: 3.80 and 6.58 and 2.09 USD, F:line.cn-my.soorce.air.kg, F:post.cn-my.eub.kg, F:line.cn-sea.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.1, why = "duty relief to MYR 500, F:my.import.duty.free_limit; low-value tax after registration, F:my.import.lvg_tax" }
 china_duty_fixed = { v = 0.5, src = "K", lo = 0, hi = 3, why = "handling" }
 bulk_duty_pct = { v = 0.15, src = "K", lo = 0.05, hi = 0.35, why = "5 to 10% sales tax plus duty by line" }
-china_days = { v = 9, src = "K", lo = 5, hi = 16, why = "order to door" }
+china_days = { v = 9, src = "K", lo = 4, hi = 16, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-my.soorce.air.kg, F:post.cn-my.eub.kg, F:line.cn-sea.wl123.500g" }
 local_delivery = { v = 1.32, src = "F:my.ship.jt.peninsular", mul = 0.24284, lo = 1.3, hi = 3.5, why = "East Malaysia MYR 13.60 at 1 kg = 3.30, F:my.ship.jt.east.1kg" }
 cod_share = { v = 0.3, src = "K", lo = 0.08, hi = 0.5, why = "more than 40% by a COD platform, F:my.cod.share.2024; absent from the top methods in DHL's survey, F:my.payment.card_use" }
 cod_confirm = { v = 0.88, src = "K", lo = 0.7, hi = 0.95, why = "confirmation" }
@@ -822,11 +822,11 @@ china_parcel = "costly"
 cpm = { v = 2.0, src = "F:meta.cpm.ecom.co.2026", lo = 1.6, hi = 3.8, why = "an unsourced range says 1.60 to 3.80, F:meta.cpm.range.co.2026" }
 price_level = { v = 0.5, src = "H", lo = 0.38, hi = 0.63, why = "sqrt of PPP income ratio to the US, World Bank, F:co.gdp_ppp.2025" }
 vat = { v = 0.19, src = "F:co.import.vat.low_value.2027", mul = 0.01, lo = 0, hi = 0.19, why = "the general rate; a natural person below 3,500 UVT does not charge it in 2026, F:co.vat.threshold.2026" }
-china_ship = { v = 9, src = "K", lo = 6, hi = 15, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 9.8, src = "D", lo = 5.2, hi = 14.8, why = "0.4 kg: 7.46 and 12.17 USD, F:line.cn-co.soorce.air.kg, F:post.cn-co.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.19, src = "F:co.import.vat.low_value.2027", mul = 0.01, lo = 0.19, hi = 0.4, why = "VAT from 2027-01-01; the government may add duty on China parcels, F:co.import.tariff_power" }
 china_duty_fixed = { v = 1.5, src = "K", lo = 0, hi = 5, why = "courier handling" }
 bulk_duty_pct = { v = 0.3, src = "K", lo = 0.1, hi = 0.6, why = "duty by line plus 19% VAT for an unregistered importer; clothing is dearer" }
-china_days = { v = 18, src = "K", lo = 10, hi = 30, why = "order to door" }
+china_days = { v = 18, src = "K", lo = 8, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-co.soorce.air.kg, F:post.cn-co.registered.kg" }
 local_delivery = { v = 4.87, src = "F:co.ship.envia.national.1kg", mul = 0.0002863, lo = 2.7, hi = 7.7, why = "public price; inside Bogota 9,600 = 2.75, F:co.ship.envia.urban.1kg; Servientrega 26,857 = 7.69" }
 cod_share = { v = 0.7, src = "K", lo = 0.3, hi = 0.95, why = "no share published; the dropshipping trade there runs on cash on delivery" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation" }
@@ -849,11 +849,11 @@ china_parcel = "ok"
 cpm = { v = 2.44, src = "F:meta.cpm.ecom.cl.2026", lo = 2, hi = 5.2, why = "an unsourced range says 2.40 to 5.20, F:meta.cpm.range.cl.2026" }
 price_level = { v = 0.65, src = "H", lo = 0.49, hi = 0.81, why = "sqrt of PPP income ratio to the US, World Bank, F:cl.gdp_ppp.2025" }
 vat = { v = 0.19, src = "F:cl.import.vat.low_value", mul = 0.01, lo = 0.19, hi = 0.19, why = "every seller, foreign ones included, F:cl.import.register_who" }
-china_ship = { v = 9, src = "K", lo = 6, hi = 14, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 7.9, src = "D", lo = 5, hi = 10.2, why = "0.4 kg: 7.18 and 8.52 USD, F:line.cn-cl.soorce.air.kg, F:post.cn-cl.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.19, why = "no duty to USD 500, F:cl.import.duty.over500; a registered shop charges VAT at checkout, an unregistered one leaves 19% on the parcel, F:cl.import.unregistered" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 5, why = "handling" }
 bulk_duty_pct = { v = 0.06, src = "F:cl.import.duty.over500", mul = 0.01, lo = 0, hi = 0.25, why = "general duty; the China trade deal brings most goods to 0 with a certificate (know-how)" }
-china_days = { v = 16, src = "K", lo = 9, hi = 28, why = "order to door" }
+china_days = { v = 16, src = "K", lo = 8, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-cl.soorce.air.kg, F:post.cn-cl.registered.kg" }
 local_delivery = { v = 5.4, src = "F:cl.ship.bluexpress.2kg", mul = 0.0009643, lo = 4, hi = 6.8, why = "2 kg, Santiago to Valparaiso; pickup point 5,100, Chilexpress 6,970" }
 cod_share = { v = 0.15, src = "K", lo = 0, hi = 0.6, why = "cash of all kinds is 11.8% in small stores, F:cl.payment.cash_share.2025; COD dropshippers run far higher" }
 cod_confirm = { v = 0.85, src = "K", lo = 0.65, hi = 0.95, why = "confirmation" }
@@ -873,7 +873,7 @@ china_parcel = "blocked"
 cpm = { v = 1.6, src = "K", lo = 0.9, hi = 3, why = "one unsourced range, 0.90 to 2.40, F:meta.cpm.range.ke.2026; read the forecast in the ad account first" }
 price_level = { v = 0.28, src = "H", lo = 0.21, hi = 0.35, why = "sqrt of PPP income ratio to the US, World Bank, F:ke.gdp_ppp.2025" }
 vat = { v = 0.16, src = "F:ke.vat.rate", mul = 0.01, lo = 0, hi = 0.16, why = "registration above KES 5m a year, F:ke.vat.threshold" }
-china_ship = { v = 10, src = "K", lo = 6, hi = 16, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 9.4, src = "D", lo = 4.6, hi = 14.8, why = "0.4 kg: 6.65 and 12.17 USD, F:line.cn-ke.soorce.air.kg, F:post.cn-ke.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.5, src = "D", lo = 0.2, hi = 0.62, why = "25% duty, 16% VAT on top, 2.5% and 2% levies: 1.25 x 1.16 - 1 + 0.045 = 0.495, F:ke.import.duty_bands, F:ke.vat.rate, F:ke.import.idf, F:ke.import.rdl" }
 china_duty_fixed = { v = 2, src = "K", lo = 1, hi = 8, why = "post handling KES 175, couriers more" }
 bulk_duty_pct = { v = 0.45, src = "K", lo = 0.2, hi = 0.7, why = "same taxes on lots; consolidators quote one all-in rate" }
@@ -889,9 +889,9 @@ pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.1, why = "none at Paystack" }
 payout_days = { v = 3, src = "K", lo = 2, hi = 8, why = "two working days, F:ke.gateway.paystack.settlement" }
 dispute_fee = { v = 12, src = "K", lo = 3, hi = 20, why = "gateway dispute fee" }
 ext_gateway_fee = { v = 0.02, src = "F:shopify.basic.third_party_fee.pct", mul = 0.01, lo = 0, hi = 0.02, why = "no Shopify Payments here, so card orders carry the Basic plan surcharge; cash on delivery does not, F:shopify.third_party_fee.manual_payments; 0 on WooCommerce" }
-mkt_commission = { v = 0.16, src = "F:ke.marketplace.jumia.commission.fashion", lo = 0.08, hi = 0.18, why = "middle of 14 to 18% on fashion; electronics 8 to 10%" }
+mkt_commission = { v = 0.16, src = "F:ke.marketplace.jumia.commission.fashion", lo = 0.06, hi = 0.2, why = "middle of 14 to 18% on fashion; cookware 15, plates 18, phones 6: F:ke.marketplace.jumia.commission.cookware, F:ke.marketplace.jumia.commission.plates, F:ke.marketplace.jumia.commission.phones" }
 mkt_order_fee = { v = 0.2, src = "K", lo = 0, hi = 0.6, why = "as Jumia elsewhere, F:jumia.processing.small.eg" }
-mkt_payout = { v = 17, src = "D", lo = 14, hi = 30, why = "every two weeks or monthly, F:ke.marketplace.jumia.payout" }
+mkt_payout = { v = 10, src = "D", lo = 5, hi = 30, why = "every Wednesday for the week before, F:ke.marketplace.jumia.payout.weekly; monthly contracts exist" }
 
 # Market parameters, part D: append to data/model/markets.toml. All money in USD, labels as there.
 # DZ and LY: dinar costs and sales are turned into USD at the official rate. A dollar on the street costs 1.86 times (DZ) and about 1.6 times (LY) that,
@@ -904,11 +904,11 @@ china_parcel = "costly"
 cpm = { v = 1.6, src = "K", lo = 0.6, hi = 3.5, why = "no figure with a source; set between Egypt and Jordan, read the forecast in the ad account first" }
 price_level = { v = 0.38, src = "H", lo = 0.29, hi = 0.47, why = "sqrt of PPP income ratio to the US, World Bank, F:iq.gdp_ppp.2025" }
 vat = { v = 0, src = "K", lo = 0, hi = 0, why = "no VAT; sales tax only on named items such as cars, tickets and phone cards, F:iq.tax.sales" }
-china_ship = { v = 10, src = "K", lo = 6, hi = 16, why = "0.3 to 0.5 kg special line; Gulf sea and air routes were disturbed in 2026" }
+china_ship = { v = 7.4, src = "D", lo = 4.1, hi = 10.6, why = "0.4 kg: 5.92 and 8.82 USD, F:line.cn-iq.soorce.air.kg, F:post.cn-iq.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.05, src = "F:iq.import.duty.uniform", mul = 0.01, lo = 0, hi = 0.15, why = "one 5% rate since 2026-12-01; no free limit by one table, F:iq.import.parcel.free_limit; the old table went to 30%" }
 china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 8, why = "clearance fee; no source" }
 bulk_duty_pct = { v = 0.05, src = "F:iq.import.duty.uniform", mul = 0.01, lo = 0.05, hi = 0.3, why = "5% since 2026-12-01; charges at internal checkpoints come on top, F:iq.ship.interprovince.2026-10; the rate changed twice in 2026" }
-china_days = { v = 18, src = "K", lo = 10, hi = 40, why = "order to door" }
+china_days = { v = 15, src = "K", lo = 6, hi = 40, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-iq.soorce.air.kg, F:post.cn-iq.registered.kg" }
 local_delivery = { v = 3.9, src = "D", lo = 2.9, hi = 5.9, why = "half Baghdad at IQD 5,000 = 2.97, half provinces at 8,000 = 4.75, at F:fx.usdiqd.market; F:iq.ship.same_governorate.2023, F:iq.ship.interprovince.2026-10; many shops charge it to the buyer" }
 cod_share = { v = 0.85, src = "K", lo = 0.6, hi = 0.97, why = "60 to 70% by an analyst, above 80% by vendors, F:iq.cod.share.2026, F:iq.cod.share.vendor" }
 cod_confirm = { v = 0.75, src = "K", lo = 0.55, hi = 0.9, why = "no Iraqi number; a call centre in Libya states 75%, F:ly.cod.confirm_rate.mdm" }
@@ -929,7 +929,7 @@ china_parcel = "blocked"
 cpm = { v = 1.83, src = "D", lo = 0.73, hi = 2.92, why = "middle of DZD 100 to 400 = 250 at the official 136.76, F:meta.cpm.range.dz.2026; the dinar price already holds the dollar at the parallel rate, so it is right beside other dinar costs. A seller who pays with a card from abroad sees 0.4 to 1.7 USD" }
 price_level = { v = 0.45, src = "H", lo = 0.34, hi = 0.56, why = "sqrt of PPP income ratio to the US, World Bank, F:dz.gdp_ppp.2025" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.19, why = "a natural person under the flat tax charges none, 0.5% of turnover as auto-entrepreneur, F:dz.tax.autoentrepreneur.rate; a company charges 19% from the first sale, F:dz.vat.standard, F:dz.vat.company_threshold" }
-china_ship = { v = 9, src = "K", lo = 5, hi = 15, why = "0.3 to 0.5 kg special line; not planned on" }
+china_ship = { v = 12.2, src = "D", lo = 9.5, hi = 14.8, why = "0.4 kg: 12.17 USD, F:post.cn-dz.registered.kg. Not planned on" }
 china_duty_pct = { v = 0.55, src = "D", lo = 0, hi = 0.9, why = "parcels for resale pay normal rates: 30% duty and 19% VAT on top = 1.3 x 1.19 - 1, F:dz.import.parcel.commercial, F:dz.import.duty_bands; 0 to DZD 50,000 only for a buyer's own order, F:dz.import.parcel.free_limit" }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 8, why = "handling; not planned on" }
 bulk_duty_pct = { v = 0.55, src = "D", lo = 0.055, hi = 2, why = "30% duty and 19% VAT on top; 5% plus 0.5% for a licensed micro-importer, F:dz.import.micro.duty; an extra 30 to 200% on listed goods, F:dz.import.daps; closed without a validated programme, F:dz.import.ppi" }
@@ -939,7 +939,7 @@ cod_share = { v = 0.9, src = "F:dz.cod.share.unctad", mul = 0.01, lo = 0.8, hi =
 cod_confirm = { v = 0.7, src = "K", lo = 0.5, hi = 0.88, why = "no source; as Egypt and Morocco" }
 cod_refuse = { v = 0.28, src = "K", lo = 0.15, hi = 0.42, why = "15 to 25% for local goods, 25 to 35% on average, both one vendor, F:dz.cod.return.local_goods, F:dz.cod.return.vendor" }
 cod_fee = { v = 0.2, src = "K", lo = 0, hi = 0.8, why = "no published fee; usually inside the delivery price" }
-rto_cost = { v = 1.83, src = "D", lo = 0, hi = 2.5, why = "DZD 200 to 300, middle 250 at 136.76, F:dz.cod.return_fee.estimate; free at some couriers below a return limit" }
+rto_cost = { v = 1.83, src = "D", lo = 0, hi = 2.5, why = "DZD 200 to 300, middle 250, F:dz.cod.return_fee.estimate. Three couriers print free returns, one of them only up to 20% of parcels, F:dz.cod.return.maystro: this table assumes 28%, so the charge stays" }
 pay_pct = { v = 0.015, src = "D", lo = 0.01, hi = 0.025, why = "middle of 1 to 2% on CIB cards, F:dz.gateway.cib" }
 pay_fixed = { v = 0, src = "K", lo = 0, hi = 0.2, why = "a bank may set a minimum per payment" }
 payout_days = { v = 8, src = "K", lo = 1, hi = 14, why = "5 to 10 business days, daily cash at the counter possible, F:dz.cod.payout" }
@@ -954,7 +954,7 @@ china_parcel = "blocked"
 cpm = { v = 2.3, src = "D", lo = 0.98, hi = 4.92, why = "TND 7 at 3.0515, inside TND 3 to 15 for 2026 and 3 to 8 for 2025, agencies' own campaigns, F:meta.cpm.range.tn.2026" }
 price_level = { v = 0.41, src = "H", lo = 0.31, hi = 0.51, why = "sqrt of PPP income ratio to the US, World Bank, F:tn.gdp_ppp.2025" }
 vat = { v = 0.19, src = "F:tn.vat.standard", mul = 0.01, lo = 0, hi = 0.19, why = "flat-rate and auto-entrepreneur sellers are generally outside VAT, F:tn.tax.autoentrepreneur.cap" }
-china_ship = { v = 9, src = "K", lo = 5, hi = 15, why = "not planned on" }
+china_ship = { v = 10.1, src = "D", lo = 5.5, hi = 14.8, why = "0.4 kg: 8.03 and 12.17 USD, F:line.cn-tn.soorce.air.kg, F:post.cn-tn.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.55, src = "D", lo = 0.2, hi = 0.9, why = "30% duty and 19% VAT on top, no free limit found, F:tn.import.duty.general, F:tn.import.parcel.free_limit" }
 china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 10, why = "handling; not planned on" }
 bulk_duty_pct = { v = 0.55, src = "D", lo = 0.19, hi = 0.79, why = "30% duty and 19% VAT on top for a seller who cannot deduct it; 50% duty gives 0.79, F:tn.import.duty.high; and the goods must be paid from own funds in advance, F:tn.import.nonpriority.deposit" }
@@ -978,7 +978,7 @@ china_parcel = "blocked"
 cpm = { v = 1.6, src = "K", lo = 0.6, hi = 3.5, why = "no figure anywhere with a source; set beside Egypt and Tunisia. A Libyan seller buys the ad dollar at about 1.6 times the official rate, F:ly.fx.parallel.2026-10" }
 price_level = { v = 0.44, src = "H", lo = 0.33, hi = 0.55, why = "sqrt of PPP income ratio to the US, World Bank, F:ly.gdp_ppp.2025" }
 vat = { v = 0, src = "K", lo = 0, hi = 0, why = "no VAT, F:ly.vat.none" }
-china_ship = { v = 11, src = "K", lo = 7, hi = 18, why = "not planned on" }
+china_ship = { v = 8.3, src = "D", lo = 5.7, hi = 18, why = "0.4 kg: 8.31 USD, F:line.cn-ly.soorce.air.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.17, src = "D", lo = 0.05, hi = 0.4, why = "5% service charge plus the contested 12% on consumer goods, F:ly.import.duty.pwc, F:ly.import.tax.2026.consumer" }
 china_duty_fixed = { v = 4, src = "K", lo = 0, hi = 12, why = "not planned on" }
 bulk_duty_pct = { v = 0.17, src = "D", lo = 0.05, hi = 0.4, why = "5% service charge plus 12% on consumer goods, 25% on clothing, F:ly.import.tax.2026.consumer, F:ly.import.tax.2026.clothing; may be lower if the tax is suspended. Payment only through a bank, F:ly.import.bank_channel" }
@@ -1002,7 +1002,7 @@ china_parcel = "blocked"
 cpm = { v = 0.72, src = "D", lo = 0.3, hi = 2, why = "top of BDT 40 to 90 at 125, taken high because it is one agency's client accounts, F:meta.cpm.range.bd.2026; Bangladesh looks best of the five mainly through this number, so read the forecast in the ad account before you trust the ranking" }
 price_level = { v = 0.34, src = "H", lo = 0.26, hi = 0.43, why = "sqrt of PPP income ratio to the US, World Bank, F:bd.gdp_ppp.2025" }
 vat = { v = 0.15, src = "F:bd.vat.standard", mul = 0.01, lo = 0, hi = 0.15, why = "registration above BDT 5m a year = 40,000 USD, F:bd.vat.threshold; 4% turnover tax from BDT 3m, F:bd.tax.turnover" }
-china_ship = { v = 8, src = "K", lo = 4, hi = 13, why = "not planned on" }
+china_ship = { v = 7.4, src = "D", lo = 4.1, hi = 10.6, why = "0.4 kg: 5.92 and 8.82 USD, F:line.cn-bd.soorce.air.kg, F:post.cn-bd.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.6, src = "K", lo = 0.15, hi = 0.96, why = "VAT from the first taka and duty above BDT 1,000, F:bd.import.duty.free_limit; same tax layers as bulk, F:bd.import.tti.example" }
 china_duty_fixed = { v = 2, src = "K", lo = 0, hi = 8, why = "handling; not planned on" }
 bulk_duty_pct = { v = 0.75, src = "D", lo = 0.35, hi = 0.96, why = "between the 56% a registered firm never gets back and the 96.1% it pays at the port in a worked example, F:bd.import.tti.example; an unregistered seller gets nothing back" }
@@ -1035,16 +1035,16 @@ china_parcel = "costly"
 cpm = { v = 5.38, src = "F:meta.cpm.ecom.ro.2026" }
 price_level = { v = 0.75, src = "H", lo = 0.56, hi = 0.94, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.21, src = "F:ro.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.5, src = "D", lo = 4.1, hi = 8.4, why = "0.4 kg: 5.92 and 7.06 USD, F:line.cn-ro.soorce.air.kg, F:post.cn-ro.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref; the national 25 lei fee ended on 2026-11-01, F:ro.customs.parcel_fee.end" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ro.soorce.air.kg, F:post.cn-ro.registered.kg" }
 local_delivery = { v = 5.55, src = "F:ro.delivery.cargus.1kg", mul = 0.1993, lo = 3, hi = 8, why = "door to door list price before VAT; fuel index on top, volume deals and lockers below" }
 cod_share = { v = 0.62, src = "F:ro.payment.cod_share", lo = 0.45, hi = 0.7, why = "middle of 60 to 65%; a vendor says 51% in peak season 2025" }
 cod_confirm = { v = 0.93, src = "K", lo = 0.8, hi = 0.98, why = "phone or message check of cash orders" }
 cod_refuse = { v = 0.11, src = "F:ro.cod.return.2025", mul = 0.01, lo = 0.07, hi = 0.2, why = "all returns of cash orders, so close to the refusals; Czech shops show 7.5 to 20%" }
-cod_fee = { v = 1.69, src = "F:ro.cod.fee.cargus", mul = 0.1993, lo = 0.5, hi = 2.2, why = "list price" }
+cod_fee = { v = 1.013, src = "F:ro.cod.fee.sameday.2026", mul = 0.3375, lo = 0.3, hi = 1.69, why = "3% of 33.75 USD; 0.9% at one courier, 8.47 RON at another, F:ro.cod.fee.fanbox.2026, F:ro.cod.fee.cargus" }
 rto_cost = { v = 4.82, src = "F:ro.return.fee.cargus", mul = 0.1993, lo = 2, hi = 6, why = "price of a consumer return taken for the way back" }
 pay_pct = { v = 0.02, src = "K", lo = 0.012, hi = 0.035, why = "cards 1.5 to 2.8% at Stripe, F:stripe.card.fee.eu; Netopia 1.19%, F:ro.payment.netopia.fee" }
 pay_fixed = { v = 0.25, src = "K", lo = 0.06, hi = 0.4, why = "0.30 lei at Netopia, about 1 leu at Stripe, 0.25 EUR elsewhere" }
@@ -1063,11 +1063,11 @@ china_parcel = "costly"
 cpm = { v = 4.89, src = "F:meta.cpm.ecom.gr.2026" }
 price_level = { v = 0.71, src = "H", lo = 0.53, hi = 0.89, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.24, src = "F:gr.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.5, src = "D", lo = 4.1, hi = 8.1, why = "0.4 kg: 5.92 and 7.18 USD, F:line.cn-gr.soorce.air.kg, F:post.cn-gr.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-gr.soorce.air.kg, F:post.cn-gr.eub.kg" }
 local_delivery = { v = 5, src = "K", lo = 3, hi = 11.5, why = "contract prices are not published; the ceiling is the ACS counter price 13.37 EUR with VAT, F:gr.delivery.acs.2kg.counter" }
 cod_share = { v = 0.5, src = "F:gr.payment.cod_share.2025", mul = 0.01, lo = 0.38, hi = 0.55, why = "falls about 5 points a year, so 0.40 to 0.45 is likely in 2027" }
 cod_confirm = { v = 0.95, src = "K", lo = 0.85, hi = 1, why = "few shops confirm by phone" }
@@ -1091,11 +1091,11 @@ china_parcel = "costly"
 cpm = { v = 6.02, src = "F:meta.cpm.ecom.pt.2026" }
 price_level = { v = 0.75, src = "H", lo = 0.56, hi = 0.94, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.23, src = "F:pt.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.7, src = "D", lo = 3.9, hi = 8.8, why = "0.4 kg: 5.64 and 7.77 USD, F:line.cn-pt.soorce.air.kg, F:post.cn-pt.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-pt.soorce.air.kg, F:post.cn-pt.eub.kg" }
 local_delivery = { v = 4.7, src = "F:pt.delivery.inpost.locker.1kg", mul = 0.86683, lo = 3.5, hi = 8.5, why = "locker price less 23% VAT; home delivery costs more and has no open price" }
 cod_share = { v = 0.05, src = "K", lo = 0, hi = 0.09, why = "8.4% of buyers use payment on delivery, F:pt.payment.on_delivery.2025; the share of orders is lower" }
 cod_confirm = { v = 0.97, src = "K", lo = 0.85, hi = 1, why = "little cash trade" }
@@ -1109,7 +1109,7 @@ dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0.02, why = "Shopify Payments available; 2% when a local gateway is used on Shopify Basic, F:shopify.basic.third_party_fee.pct" }
 mkt_commission = { v = 0.13, src = "F:worten.commission.range", lo = 0.07, hi = 0.15, why = "upper half of 7 to 15%, a vendor guide" }
 mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 1, why = "none named; 29.99 EUR a month after the first year, F:worten.monthly" }
-mkt_payout = { v = 10, src = "K", lo = 5, hi = 18, why = "twice a month by a vendor guide" }
+mkt_payout = { v = 15, src = "D", lo = 7, hi = 35, why = "15 day cycles; 21 days plus lead time when the buyer does not confirm, F:worten.payout.cycle" }
 
 [BE]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -1119,11 +1119,11 @@ china_parcel = "costly"
 cpm = { v = 7.96, src = "F:meta.cpm.ecom.be.2026" }
 price_level = { v = 0.91, src = "H", lo = 0.68, hi = 1.14, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.21, src = "F:be.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.6, src = "D", lo = 3.9, hi = 8.4, why = "0.4 kg: 5.64 and 7.47 USD, F:line.cn-be.soorce.air.kg, F:post.cn-be.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-be.soorce.air.kg, F:post.cn-be.eub.kg" }
 local_delivery = { v = 7.89, src = "F:be.delivery.bpost.home.2kg.2027", mul = 1.0662, lo = 4.58, hi = 12.2, why = "open price to an address; a locker costs 4.30 to 5.60 EUR, F:be.delivery.mondialrelay.1kg" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -1149,11 +1149,11 @@ china_parcel = "costly"
 cpm = { v = 8.12, src = "F:meta.cpm.ecom.se.2026" }
 price_level = { v = 0.9, src = "H", lo = 0.68, hi = 1.13, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.25, src = "F:se.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 7.2, src = "D", lo = 4.9, hi = 8.4, why = "0.4 kg: 6.90 and 7.47 USD, F:line.cn-se.soorce.air.kg, F:post.cn-se.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-se.soorce.air.kg, F:post.cn-se.eub.kg" }
 local_delivery = { v = 6.93, src = "F:se.delivery.dhl.1kg", mul = 0.09487, lo = 5, hi = 18.6, why = "public price to 1 kg; the top is the Bring list before discount, F:se.delivery.bring.pickup.1kg" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -1166,8 +1166,8 @@ payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus we
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available" }
 mkt_commission = { v = 0.12, src = "F:cdon.commission.default", mul = 0.01, lo = 0.04, hi = 0.15, why = "on the price with VAT" }
-mkt_order_fee = { v = 0.5, src = "K", lo = 0, hi = 2.1, why = "Fyndiq 10 SEK an item = 0.95, F:fyndiq.fee.per_item; a guide names 2 EUR of service fee at CDON" }
-mkt_payout = { v = 14, src = "K", lo = 8, hi = 21, why = "the 10th and 25th by a vendor guide" }
+mkt_order_fee = { v = 1.897, src = "F:cdon.service_fee.se", mul = 0.09487, lo = 0.95, hi = 2.1, why = "SEK 20 per product at CDON; Fyndiq 10 an item, F:fyndiq.fee.per_item" }
+mkt_payout = { v = 25, src = "D", lo = 17, hi = 40, why = "an order enters a period 14 days after it was sent, paid on the 14th and 28th: 14 + about 7 + a few working days, note of F:cdon.payout.second" }
 
 [CZ]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -1177,11 +1177,11 @@ china_parcel = "costly"
 cpm = { v = 5.7, src = "F:meta.cpm.ecom.cz.2026" }
 price_level = { v = 0.82, src = "H", lo = 0.61, hi = 1.02, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.21, src = "F:cz.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.2, src = "D", lo = 4.1, hi = 7.6, why = "0.4 kg: 5.92 and 6.43 USD, F:line.cn-cz.soorce.air.kg, F:post.cn-cz.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-cz.soorce.air.kg, F:post.cn-cz.registered.kg" }
 local_delivery = { v = 3.61, src = "D", lo = 2.5, hi = 9.9, why = "PPL pick-up 68 CZK x 1.19 fuel + 2.2 toll = 83.1 CZK x 0.04344: F:cz.delivery.ppl.pickup.2kg, F:cz.delivery.fuel_surcharge.packeta.2026-12; the top is home delivery, F:cz.delivery.ppl.home.2kg" }
 home_delivery = { v = 9.87, src = "D", why = "189 CZK x 1.19 fuel + 2.2 toll = 227 CZK x 0.04344: F:cz.delivery.ppl.home.2kg, F:cz.delivery.fuel_surcharge.packeta.2026-12" }
 cod_share = { v = 0.18, src = "F:cz.payment.cod_share.2026", mul = 0.01, lo = 0.1, hi = 0.36, why = "the top is a survey of 2023" }
@@ -1210,11 +1210,11 @@ china_parcel = "costly"
 cpm = { v = 8.63, src = "F:meta.cpm.ecom.at.2026" }
 price_level = { v = 0.93, src = "H", lo = 0.7, hi = 1.16, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.2, src = "F:at.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.6, src = "D", lo = 3.9, hi = 8.4, why = "0.4 kg: 5.64 and 7.47 USD, F:line.cn-at.soorce.air.kg, F:post.cn-at.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-at.soorce.air.kg, F:post.cn-at.eub.kg" }
 local_delivery = { v = 6.8, src = "F:at.delivery.post.1kg", mul = 1.0662, lo = 4.5, hi = 8.2, why = "business folder of 2026, no VAT on it; contracts lower, 2 kg 7.66 EUR, F:at.delivery.post.2kg" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.03, why = "marginal: the central bank study does not name it; the Post still collects for 4.50 EUR, F:at.cod.fee.post" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -1240,11 +1240,11 @@ china_parcel = "costly"
 cpm = { v = 8.26, src = "F:meta.cpm.ecom.ie.2026" }
 price_level = { v = 0.95, src = "H", lo = 0.71, hi = 1.19, why = "PPP income per head is swollen by foreign companies, so not used; set a little above DE 0.92, near NL 0.98" }
 vat = { v = 0.23, src = "F:ie.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.7, src = "D", lo = 3.9, hi = 8.8, why = "0.4 kg: 5.64 and 7.77 USD, F:line.cn-ie.soorce.air.kg, F:post.cn-ie.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ie.soorce.air.kg, F:post.cn-ie.eub.kg" }
 local_delivery = { v = 7.41, src = "F:ie.delivery.anpost.prepaid", mul = 1.0662, lo = 5, hi = 9.6, why = "prepaid pack for small firms, from; the counter price to 2 kg is 9.00 EUR, F:ie.delivery.anpost.2kg" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.03, why = "no figure read; cash on delivery is marginal here" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -1268,11 +1268,11 @@ china_parcel = "costly"
 cpm = { v = 8.74, src = "F:meta.cpm.ecom.dk.2026" }
 price_level = { v = 0.97, src = "H", lo = 0.73, hi = 1.21, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.25, src = "F:dk.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 7.2, src = "D", lo = 4.9, hi = 8.4, why = "0.4 kg: 6.90 and 7.47 USD, F:line.cn-dk.soorce.air.kg, F:post.cn-dk.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-dk.soorce.air.kg, F:post.cn-dk.eub.kg" }
 local_delivery = { v = 4.71, src = "F:dk.delivery.postnord.locker.1kg", mul = 0.14262, lo = 4.2, hi = 7.8, why = "locker, before energy surcharge; to a home 44 DKK = 6.28, F:dk.delivery.postnord.home.1kg" }
 home_delivery = { v = 6.28, src = "F:dk.delivery.postnord.home.1kg", mul = 0.14262, why = "to an address, before energy surcharge" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.03, why = "cash on delivery is marginal here" }
@@ -1286,8 +1286,8 @@ payout_days = { v = 5, src = "K", lo = 3, hi = 14, why = "gateway payout plus we
 dispute_fee = { v = 16, src = "F:shopify.chargeback.fee.de", mul = 1.0662 }
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0.02, why = "Shopify Payments available; 2% when a local gateway is used on Shopify Basic, F:shopify.basic.third_party_fee.pct" }
 mkt_commission = { v = 0.12, src = "F:cdon.commission.default", mul = 0.01, lo = 0.04, hi = 0.15, why = "on the price with VAT, one account for four Nordic countries, F:cdon.dk.area" }
-mkt_order_fee = { v = 1.0, src = "K", lo = 0, hi = 2.2, why = "Fyndiq 8 DKK an item = 1.14, F:fyndiq.dk.fee.per_item; a guide names 2 EUR of service fee at CDON, F:cdon.dk.area" }
-mkt_payout = { v = 14, src = "K", lo = 8, hi = 21, why = "the 10th and 25th by a vendor guide" }
+mkt_order_fee = { v = 2.14, src = "D", lo = 1.14, hi = 2.2, why = "DKK 15 per product at CDON, note of F:cdon.service_fee.se; Fyndiq 8 an item, F:fyndiq.dk.fee.per_item" }
+mkt_payout = { v = 25, src = "D", lo = 17, hi = 40, why = "an order enters a period 14 days after it was sent, paid on the 14th and 28th: 14 + about 7 + a few working days, note of F:cdon.payout.second" }
 
 [HU]
 google_click = { v = 0.44, src = "D", lo = 0.35, hi = 0.6, why = "Google click price against the global ecommerce average: 0.37 and 0.42 EUR in Europe (F:google.shopping.cpc.eu.2026, F:google.pmax.cpc.eu.2026) at F:fx.eurusd.ref, over 0.96 USD = F:google.cpm.ecom.global.2026 / 1000 / F:google.ctr.ecom.global.2026" }
@@ -1297,11 +1297,11 @@ china_parcel = "costly"
 cpm = { v = 5.24, src = "F:meta.cpm.ecom.hu.2026" }
 price_level = { v = 0.74, src = "H", lo = 0.55, hi = 0.93, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.27, src = "F:hu.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.7, src = "D", lo = 4.1, hi = 8.4, why = "0.4 kg: 5.92 and 7.47 USD, F:line.cn-hu.soorce.air.kg, F:post.cn-hu.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-hu.soorce.air.kg, F:post.cn-hu.eub.kg" }
 local_delivery = { v = 3.61, src = "F:hu.delivery.mpl.locker.2kg", mul = 0.0022979, lo = 2.9, hi = 7.3, why = "locker less 27% VAT; to a home 3,140 HUF = 7.22, F:hu.delivery.mpl.home.2kg; Foxpost locker 2.97, F:hu.delivery.foxpost.locker.2kg" }
 home_delivery = { v = 7.22, src = "F:hu.delivery.mpl.home.2kg", mul = 0.0022979, why = "to an address, less 27% VAT; `choose` prints the case beside the locker" }
 cod_share = { v = 0.45, src = "K", lo = 0.3, hi = 0.6, why = "60% in early 2024, F:hu.payment.cod_share.2024, falling; 44% do not prepay in 2026, F:hu.payment.prepaid.2026" }
@@ -1326,16 +1326,16 @@ china_parcel = "costly"
 cpm = { v = 4.21, src = "F:meta.cpm.ecom.bg.2026" }
 price_level = { v = 0.7, src = "H", lo = 0.52, hi = 0.88, why = "sqrt of PPP income ratio to the US, World Bank" }
 vat = { v = 0.2, src = "F:bg.vat.standard", mul = 0.01 }
-china_ship = { v = 5.5, src = "K", lo = 3.5, hi = 8, why = "0.3 to 0.5 kg at 5 USD/kg plus parcel fee, F:line.cn-eu.hybrid.kg" }
+china_ship = { v = 6.2, src = "D", lo = 4.1, hi = 7.7, why = "0.4 kg: 5.92 and 6.49 USD, F:line.cn-bg.soorce.air.kg, F:post.cn-bg.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "flat duty replaces ad valorem up to 150 EUR through IOSS" }
 china_duty_fixed = { v = 5.33, src = "F:eu.customs.per_item_total", mul = 1.0662, why = "5 EUR per distinct product at F:fx.eurusd.ref" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "MFN on ordinary goods; bulk stock pays ad valorem, not the flat parcel fee" }
-china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 8, hi = 20, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-bg.soorce.air.kg, F:post.cn-bg.registered.kg" }
 local_delivery = { v = 3.22, src = "F:bg.delivery.sameday.home.1kg", mul = 0.8885, lo = 1.9, hi = 5.5, why = "to an address, less 20% VAT; easybox locker 2.40, F:bg.delivery.sameday.locker.1kg" }
 cod_share = { v = 0.424, src = "F:bg.payment.cod_share.2025", mul = 0.01, lo = 0.33, hi = 0.7, why = "falls about 8 points a year; a sports shop still sees 70%" }
 cod_confirm = { v = 0.94, src = "K", lo = 0.8, hi = 0.98, why = "phone or message check of cash orders" }
 cod_refuse = { v = 0.1, src = "H", lo = 0.04, hi = 0.2, why = "no Bulgarian source; Greece 8.8%, Romania 11%" }
-cod_fee = { v = 0.55, src = "D", lo = 0.28, hi = 1.1, why = "middle of 1.2% and 2.4% of about 30 USD, F:bg.cod.fee.sameday.pct, F:bg.cod.fee.speedy.pct" }
+cod_fee = { v = 0.63, src = "D", lo = 0.45, hi = 0.98, why = "2.4% of 31.50 USD holds VAT, 0.76 / 1.2 before it, F:bg.cod.fee.speedy.min; least fee 0.61 EUR, 0.92 when the courier brings the cash, VAT inside" }
 rto_cost = { v = 3.22, src = "D", lo = 1.5, hi = 5, why = "way back costs 100% of the way out, F:bg.return.fee.sameday.pct, so 3.62 EUR x 0.8885, F:bg.delivery.sameday.home.1kg" }
 pay_pct = { v = 0.018, src = "K", lo = 0.013, hi = 0.03, why = "myPOS 1.3%, F:bg.payment.mypos.fee; Stripe 1.5 to 2.8%" }
 pay_fixed = { v = 0.2, src = "K", lo = 0.1, hi = 0.4, why = "0.10 EUR at myPOS, 0.25 elsewhere" }
@@ -1353,11 +1353,11 @@ china_parcel = "ok"
 cpm = { v = 7.21, src = "F:meta.cpm.ecom.sg.2026" }
 price_level = { v = 1.0, src = "H", lo = 0.75, hi = 1.3, why = "sqrt of PPP income ratio to the US is 1.35, World Bank; capped at 1 as for QA, because Shopee and Taobao set the prices" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.09, why = "no GST for a seller under 1 million SGD worldwide or 100,000 SGD here, F:sg.gst.ovr.global, F:sg.gst.ovr.local; else 9%, F:sg.gst.standard; inside Shopee the platform adds it on imports" }
-china_ship = { v = 7.3, src = "D", lo = 3.5, hi = 9, why = "(0.4 kg x 11.63 + 4.84) SGD x 0.76904, to the door in 5 to 6 working days with taxes, F:sgship.air.per_kg, F:sgship.air.per_shipment; own lines are cheaper" }
+china_ship = { v = 5.2, src = "D", lo = 1.7, hi = 8.2, why = "0.4 kg: 3.91 and 6.58 and 2.09 and 7.30 USD, F:line.cn-sg.soorce.air.kg, F:post.cn-sg.eub.kg, F:line.cn-sea.wl123.500g, F:sgship.air.per_kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.09, why = "no duty and no GST at the border to 400 SGD, F:sg.import.lvg_limit; 9% only once registered" }
 china_duty_fixed = { v = 0, src = "K", lo = 0, hi = 1, why = "handling is inside the line price" }
 bulk_duty_pct = { v = 0.09, src = "K", lo = 0, hi = 0.09, why = "9% GST at import, lost by a firm that is not registered, F:sg.gst.standard; duty only on alcohol, tobacco, fuel and vehicles" }
-china_days = { v = 8, src = "K", lo = 5, hi = 14, why = "order to door" }
+china_days = { v = 8, src = "K", lo = 4, hi = 16, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-sg.soorce.air.kg, F:post.cn-sg.eub.kg, F:line.cn-sea.wl123.500g" }
 local_delivery = { v = 2.73, src = "F:sg.delivery.ninjavan.door", mul = 0.76904, lo = 1.9, hi = 4.5, why = "broker price from, small parcel; SingPost economy 2.27" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.03, why = "cash is about 1% of online payments, note of F:sg.payment.wallet_share.2024" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -1383,11 +1383,11 @@ china_parcel = "ok"
 cpm = { v = 2.4, src = "K", lo = 1.4, hi = 3.4, why = "middle of the one range found, no sample behind it, F:meta.cpm.range.pe.2026; Colombia 2.00 and Chile 2.44 in the ecommerce table; read the forecast in the ad account first" }
 price_level = { v = 0.46, src = "H", lo = 0.34, hi = 0.57, why = "sqrt of PPP income ratio to the US, World Bank, F:pe.gdp_ppp.2025" }
 vat = { v = 0.18, src = "F:pe.vat.standard", mul = 0.01, lo = 0, hi = 0.18, why = "the smallest sellers pay a fixed monthly sum instead (Nuevo RUS, know-how)" }
-china_ship = { v = 9, src = "K", lo = 6, hi = 15, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 8.1, src = "D", lo = 5.2, hi = 10.6, why = "0.4 kg: 7.46 and 8.82 USD, F:line.cn-pe.soorce.air.kg, F:post.cn-pe.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.23, why = "free of duty and IGV to USD 200, F:pe.import.parcel.free_limit; a limit of USD 50 or a higher rate is planned, F:pe.import.parcel.change_plan; above it 4% and 18% on top = 1.04 x 1.18 - 1 = 0.227, F:pe.import.parcel.duty_over200" }
 china_duty_fixed = { v = 1, src = "K", lo = 0, hi = 5, why = "courier handling" }
 bulk_duty_pct = { v = 0.25, src = "K", lo = 0.18, hi = 0.35, why = "duty 0, 6 or 11% by line plus 18% IGV for a seller who cannot deduct it; tariff table not read" }
-china_days = { v = 18, src = "K", lo = 10, hi = 30, why = "order to door" }
+china_days = { v = 18, src = "K", lo = 8, hi = 32, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-pe.soorce.air.kg, F:post.cn-pe.registered.kg" }
 local_delivery = { v = 4.01, src = "D", lo = 2.86, hi = 8.6, why = "PEN 14, middle of 10 to 18 in Lima, at 3.4926, F:pe.ship.dropi.lima; provinces PEN 15 to 30; vendor ranges, no courier tariff" }
 cod_share = { v = 0.5, src = "K", lo = 0.1, hi = 0.95, why = "10% of the whole market, F:pe.cod.share.capece.2024; 60% prefer it by a coach, F:pe.cod.preference.vendor; small shops run on it" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation; no source" }
@@ -1407,15 +1407,15 @@ mkt_payout = { v = 8, src = "K", lo = 3, hi = 16, why = "after delivery, day not
 cpa_market_adj = { v = 2.13, src = "D", lo = 1.4, hi = 3.4, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.ar.2025.est = 3.4 / 1.60" }
 prepaid_adj = { v = 1.1, src = "K", lo = 1, hi = 1.6, why = "credit cards carry 67% of sales and buyers want instalments, F:ar.payment.credit_share.2025, F:ar.payment.installments.2025; paying first is normal" }
 china_parcel = "costly"
-cpm = { v = 2.5, src = "K", lo = 1.4, hi = 3.6, why = "middle of the one range found, no sample behind it, F:meta.cpm.range.ar.2026; Brazil 2.63 and Chile 2.44 in the ecommerce table; read the forecast in the ad account first" }
+cpm = { v = 3.62, src = "F:meta.cpm.superads.all.ar.2026", lo = 1.4, hi = 7.5, why = "all goals; 7.51 for conversion campaigns, F:meta.cpm.superads.conversion.ar.2026. That tool reads 1.7 times the table behind Brazil and Chile, so not the higher one" }
 price_level = { v = 0.6, src = "H", lo = 0.45, hi = 0.8, why = "sqrt of PPP income ratio to the US, World Bank, F:ar.gdp_ppp.2025; goods are dear in dollars at times of a strong peso" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.21, why = "a monotributo seller charges none up to about 79,000 USD a year, F:ar.tax.monotributo.cap; a registered company charges 21%, F:ar.vat.standard" }
 ad_tax = { v = 0.21, src = "F:ar.ads.vat", mul = 0.01, lo = 0, hi = 0.21, why = "VAT on Meta ads that a monotributo seller cannot deduct; the 30% card perception is an advance on income tax and comes back later, F:ar.ads.card.perception: cash plan it, do not cost it" }
-china_ship = { v = 11, src = "K", lo = 7, hi = 18, why = "0.3 to 0.5 kg special line" }
+china_ship = { v = 8.5, src = "D", lo = 5.3, hi = 10.2, why = "0.4 kg: 8.87 and 8.22 USD, F:line.cn-ar.soorce.air.kg, F:post.cn-ar.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0.21, src = "F:ar.vat.standard", mul = 0.01, lo = 0.21, hi = 0.5, why = "VAT from the first dollar, no duty to USD 400, F:ar.import.parcel.free_limit; the buyer is the importer, for own use, five parcels a year, F:ar.import.parcel.personal_only, F:ar.import.parcel.count" }
 china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 15, why = "courier or post handling; not read" }
 bulk_duty_pct = { v = 0.452, src = "D", lo = 0.21, hi = 0.7, why = "20% duty on clothing and 21% VAT on top = 1.2 x 1.21 - 1, F:ar.import.duty.clothing, F:ar.vat.standard; statistics fee and tax advances come on top; paying the factory in advance is restricted, F:ar.fx.advance_payment" }
-china_days = { v = 20, src = "K", lo = 10, hi = 40, why = "order to door, with customs" }
+china_days = { v = 17, src = "K", lo = 8, hi = 40, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-ar.soorce.air.kg, F:post.cn-ar.registered.kg" }
 local_delivery = { v = 5.36, src = "F:ar.marketplace.meli.free_ship.1500g", mul = 0.0006239, lo = 2, hi = 10.7, why = "seller tariff of Mercado Libre for 1 to 1.5 kg; without its discount about 10.7; Dropi couriers USD 2 to 5 in greater Buenos Aires and 4 to 10 elsewhere, F:ar.ship.freight.range; no list price of a courier read" }
 cod_share = { v = 0.1, src = "K", lo = 0.02, hi = 0.6, why = "4% of the whole market, F:ar.cod.share.capece.2024; more in Dropi shops" }
 cod_confirm = { v = 0.8, src = "K", lo = 0.6, hi = 0.92, why = "confirmation; no source" }
@@ -1439,7 +1439,7 @@ cpm = { v = 0.9, src = "K", lo = 0.4, hi = 2, why = "no figure found; set betwee
 price_level = { v = 0.44, src = "H", lo = 0.25, hi = 0.55, why = "sqrt of PPP income ratio to the US, World Bank, F:lk.gdp_ppp.2025; the real sweet spot is LKR 1,500 to 5,000 = 4.5 to 15 USD by a vendor, F:lk.cod.rto.vendor: far below the price the model tests" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.18, why = "registration above LKR 36m a year = 108,000 USD, F:lk.vat.threshold; then 18%, F:lk.vat.standard" }
 ad_tax = { v = 0.18, src = "F:lk.vat.standard", mul = 0.01, lo = 0, hi = 0.18, why = "VAT on foreign digital services for a buyer without VAT registration since July 2026, F:lk.ads.vat.digital; assumed for Meta" }
-china_ship = { v = 9, src = "K", lo = 5, hi = 15, why = "not planned on" }
+china_ship = { v = 6.3, src = "D", lo = 3.9, hi = 8.4, why = "0.4 kg: 5.64 and 7.06 USD, F:line.cn-lk.soorce.air.kg, F:post.cn-lk.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.51, src = "D", lo = 0.3, hi = 0.9, why = "15% duty, 10% levy and 2.5% SSCL, then 18% VAT: 1.275 x 1.18 - 1 = 0.505, F:lk.import.duty.bands, F:lk.import.pal, F:lk.import.sscl, F:lk.vat.standard; CESS on listed goods; free only to LKR 15,000 for own use, F:lk.import.parcel.personal_free" }
 china_duty_fixed = { v = 3, src = "K", lo = 0, hi = 10, why = "courier clearance; no source" }
 bulk_duty_pct = { v = 0.51, src = "D", lo = 0.3, hi = 0.9, why = "same sum as parcels: 1.275 x 1.18 - 1 for an importer who cannot deduct VAT; 20 to 30% duty on consumer goods is proposed, F:lk.import.duty.bands; CESS falls from April 2027, F:lk.import.cess.cut" }
@@ -1467,7 +1467,7 @@ cpm = { v = 1.6, src = "K", lo = 0.7, hi = 3, why = "no figure found; set as Ken
 price_level = { v = 0.31, src = "H", lo = 0.23, hi = 0.4, why = "sqrt of PPP income ratio to the US, World Bank, F:gh.gdp_ppp.2025" }
 vat = { v = 0, src = "K", lo = 0, hi = 0.2, why = "registration above GHS 750,000 of goods a year = 63,000 USD, F:gh.vat.threshold.goods; then 15% and 5% levies, F:gh.vat.standard, F:gh.vat.levies" }
 ad_tax = { v = 0.2, src = "D", lo = 0, hi = 0.21, why = "15% VAT, F:gh.ads.meta_tax, and 5% levies, F:gh.vat.levies, billed to accounts in Ghana" }
-china_ship = { v = 10, src = "K", lo = 6, hi = 16, why = "0.3 to 0.5 kg special line; not planned on" }
+china_ship = { v = 9.2, src = "D", lo = 4.3, hi = 14.8, why = "0.4 kg: 6.20 and 12.17 USD, F:line.cn-gh.soorce.air.kg, F:post.cn-gh.registered.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that. Not planned on" }
 china_duty_pct = { v = 0.47, src = "D", lo = 0.2, hi = 0.7, why = "20% duty, 20% VAT and levies on top, about 2.7% border levies: 1.2 x 1.2 - 1 + 0.027 = 0.467, F:gh.import.duty.finished, F:gh.vat.standard, F:gh.vat.levies, F:gh.import.levy.special; no free limit found" }
 china_duty_fixed = { v = 3, src = "K", lo = 1, hi = 10, why = "courier clearance; no source" }
 bulk_duty_pct = { v = 0.47, src = "D", lo = 0.3, hi = 0.7, why = "same sum as parcels, 1.2 x 1.2 - 1 + 0.027; an importer without VAT registration owes 20% of the customs value more, F:gh.import.upfront_vat; freight agents quote one all-in rate" }
@@ -1494,11 +1494,11 @@ china_parcel = "ok"
 cpm = { v = 9.01, src = "F:meta.cpm.ecom.nz.2026", lo = 7.4, hi = 12, why = "a second table says 7.40 to 12.00, F:meta.cpm.range.nz.2026" }
 price_level = { v = 0.8, src = "H", lo = 0.6, hi = 1, why = "sqrt of PPP income ratio to the US, World Bank, F:nz.gdp_ppp.2025" }
 vat = { v = 0.15, src = "F:nz.gst.rate", mul = 0.01, lo = 0, hi = 0.15, why = "an overseas seller below NZD 60,000 = 32,800 USD a year charges none, F:nz.gst.threshold" }
-china_ship = { v = 7, src = "K", lo = 5, hi = 11, why = "0.3 to 0.5 kg; a little above Australia" }
+china_ship = { v = 6.1, src = "D", lo = 4, hi = 7.3, why = "0.4 kg: 6.09 and 6.13 USD, F:line.cn-nz.soorce.air.kg, F:post.cn-nz.eub.kg. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.05, why = "no duty to NZD 1,000 (know-how); GST is the seller's, F:nz.gst.low_value_limit" }
 china_duty_fixed = { v = 1.39, src = "D", lo = 0, hi = 3, why = "customs levy of NZD 2.21 plus 15% GST = 2.54 x 0.5462, when the carrier passes it on, F:nz.import.low_value_levy" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.1, why = "general rates 0 to 10%, China goods mostly free with a certificate; not read" }
-china_days = { v = 12, src = "K", lo = 8, hi = 21, why = "order to door" }
+china_days = { v = 12, src = "K", lo = 7, hi = 21, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-nz.soorce.air.kg, F:post.cn-nz.eub.kg" }
 local_delivery = { v = 5.95, src = "F:nz.ship.nzpost.courier.m", mul = 0.5462, lo = 3.1, hi = 9.2, why = "open price, size M; economy to the letterbox 3.06 to 7.76; a rural address adds 3.28, F:nz.ship.nzpost.rural" }
 cod_share = { v = 0, src = "K", lo = 0, hi = 0.02, why = "not among the payment methods listed, F:nz.payment.wallet_share.2025" }
 cod_confirm = { v = 1, src = "K", lo = 1, hi = 1, why = "no COD" }
@@ -1512,7 +1512,7 @@ dispute_fee = { v = 13, src = "K", lo = 10, hi = 20, why = "about NZD 25; not re
 ext_gateway_fee = { v = 0, src = "K", lo = 0, hi = 0, why = "Shopify Payments available, F:shopify.payments.nz.supported" }
 mkt_commission = { v = 0.121, src = "D", lo = 0.081, hi = 0.141, why = "9.9% on most home goods plus 2.19% payment fee, both on price and shipping, F:nz.marketplace.trademe.fee.home, F:nz.marketplace.trademe.ping" }
 mkt_order_fee = { v = 0, src = "K", lo = 0, hi = 0.3, why = "listing is free for general goods" }
-mkt_payout = { v = 5, src = "K", lo = 2, hi = 14, why = "Ping balance; days not read" }
+mkt_payout = { v = 2, src = "D", lo = 1, hi = 5, why = "same day transfer, F:nz.marketplace.trademe.payout, and 1 day for the buyer to pay" }
 
 [JP]
 cpa_market_adj = { v = 1.33, src = "D", lo = 0.95, hi = 2.6, why = "US store conversion divided by local: F:market.cvr.us.2025 / F:market.cvr.jp.2025.est = 3.4 / 2.56; a foreign shop in weak Japanese does worse" }
@@ -1521,11 +1521,11 @@ china_parcel = "ok"
 cpm = { v = 6.73, src = "F:meta.cpm.ecom.jp.2026", lo = 5.5, hi = 11.8, why = "a second table says 7.20 to 11.80, F:meta.cpm.range.jp.2026" }
 price_level = { v = 0.78, src = "H", lo = 0.55, hi = 0.95, why = "sqrt of PPP income ratio to the US, World Bank, F:jp.gdp_ppp.2025; prices in USD are lower still while the yen is weak" }
 vat = { v = 0.1, src = "F:jp.vat.standard", mul = 0.01, lo = 0, hi = 0.1, why = "parcels to JPY 10,000 from abroad carry none until 2028-04-01, F:jp.import.parcel.free_limit, F:jp.import.parcel.change" }
-china_ship = { v = 5, src = "K", lo = 3, hi = 8, why = "0.3 to 0.5 kg, the shortest route from China" }
+china_ship = { v = 4.5, src = "D", lo = 2.7, hi = 8.1, why = "0.4 kg: 3.80 and 4.48 and 8.07 USD, F:line.cn-jp.soorce.air.kg, F:post.cn-jp.eub.kg, F:line.cn-jp.wl123.500g. The first list says duty is in its price: read as if it were not, so cost is too high at worst, and lo is widened by a fifth for that" }
 china_duty_pct = { v = 0, src = "K", lo = 0, hi = 0.15, why = "none to JPY 10,000 = 62 USD, F:jp.import.parcel.free_limit; leather and knitwear excepted" }
 china_duty_fixed = { v = 0, src = "K", lo = 0, hi = 2, why = "none on low-value goods" }
 bulk_duty_pct = { v = 0.05, src = "K", lo = 0, hi = 0.12, why = "general rates on ordinary goods, clothing about 10%; 10% import tax is deductible for a registered seller; not read" }
-china_days = { v = 9, src = "K", lo = 5, hi = 16, why = "order to door" }
+china_days = { v = 6, src = "K", lo = 4, hi = 16, why = "middle of the promised spans in calendar days plus 2 to hand over, a customs stop only in hi: F:line.cn-jp.soorce.air.kg, F:post.cn-jp.eub.kg, F:line.cn-jp.wl123.500g" }
 local_delivery = { v = 6.05, src = "F:jp.ship.yupack.60.kanto", mul = 0.006239, lo = 3.5, hi = 10, why = "counter price size 60; contract shippers pay less; Hokkaido and Okinawa 9.7 to 10" }
 cod_share = { v = 0.06, src = "K", lo = 0.02, hi = 0.152, why = "15.2% of buyers use it at times, F:jp.cod.share.2025; the share of orders is lower" }
 cod_confirm = { v = 1, src = "K", lo = 0.95, hi = 1, why = "orders ship without a call" }
