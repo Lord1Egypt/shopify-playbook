@@ -6,14 +6,15 @@ Ordered by value to a real decision. Take the first open item. Done means its ac
 - [ ] **B20 First live week, read-only.** Needs the owner's store and ad account. Accept: `ops live read` equals the dashboards for 7 days (`rb.go-live`).
 - [ ] **B21 Ad prices that carry a verdict but are guesses:** Meta CPM in Jordan, Bahrain, Oman, Morocco, Pakistan, Indonesia, Nigeria (`grep 'cpm = .*"K"' data/model/markets.toml`), refusals per Gulf country. Superads has no page for them. Accept: sourced fact, or 30 USD of ads measured and logged in `state/log.md`.
 - [ ] **B22 Seller access still unknown:** cells marked `unknown` in `docs/coverage.md`. Accept: official page or a written answer from the platform.
-- [ ] **B23 Google Ads in the live loop** (TikTok spend is read and paused; Google comes from `state/other_ads.csv`). Accept: same tests as TikTok; then budgets on TikTok under the guard.
-- [ ] **B24 Payouts and disputes read by API** where the gateway has one, so the three manual trips run by themselves.
+- [ ] **B23 Single campaigns on TikTok and Google paused and lowered by code** under the guard (today: read, judged, paused only all together). Accept: contract tests like Meta's.
+- [ ] **B24 Payouts and disputes of Stripe and PayPal by API** (Shopify Payments is read).
 - [ ] **B25 Order hand-off by code** to one supplier network and one courier, behind the same guard. Accept: duplicate order impossible in the test.
 - [ ] **B26 More countries:** VN, TH, MY, CO, CL, KE, MA in depth. Card, route and parameters as for the ten added on 2026-12-30.
 - [ ] **B27 Quote re-check of the 200 facts that carry a price or a ban**, before each quarter. `python3 -m playbook sources <file>`; unreadable pages by hand.
 - [ ] **B28 People and tax in the simulation** above 100,000 USD.
 - [ ] **B30 `rb.google` tested by a fresh model** from feed to first decision without questions.
-- [ ] **B31 Legal lists for PL, KW, QA, IN, MX**, same form as `data/legal.toml`.
+- [ ] **B31 Legal lists for BH, OM, JO, BR, PK, ID, NG, ZA, PH, MA**, same form as `data/legal.toml`.
+- [ ] **B33 A rehearsal over the four real clients** with one made-up HTTP world, so that a model can try tokens that expire, two platforms and approvals before a store exists.
 - [ ] **B32 Supplier prices behind a login** (BigBuy, AW Dropship, Avasam, Griffati, Doba, Taager). Needs the owner's account. Accept: `goods_share` filled from 20 items each.
 
 ## Done

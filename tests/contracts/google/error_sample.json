@@ -1,0 +1,54 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/docs/best-practices/understand-api-errors",
+ "read": "2026-12-30",
+ "origin": "documented sample (pieces of the page put together; the outer REST envelope `error` and `status` follow Google's standard and were not printed)",
+ "request": {
+  "method": "POST",
+  "path": "any"
+ },
+ "response": {
+  "error": {
+   "code": 400,
+   "message": "The request was invalid.",
+   "status": "INVALID_ARGUMENT",
+   "details": [
+    {
+     "@type": "type.googleapis.com/google.ads.googleads.v26.errors.GoogleAdsFailure",
+     "errors": [
+      {
+       "errorCode": {
+        "fieldError": "REQUIRED"
+       },
+       "message": "The required field was not present.",
+       "location": {
+        "fieldPathElements": [
+         {
+          "fieldName": "operations",
+          "index": 0
+         },
+         {
+          "fieldName": "create"
+         },
+         {
+          "fieldName": "name"
+         }
+        ]
+       }
+      },
+      {
+       "errorCode": {
+        "stringLengthError": "TOO_SHORT"
+       },
+       "message": "The provided string is too short.",
+       "trigger": {
+        "stringValue": ""
+       }
+      }
+     ],
+     "requestId": "AbCdEfGhIjKlMnOpQrStUv"
+    }
+   ]
+  }
+ },
+ "notes": "The page prints the gRPC status code 3 where REST gives HTTP 400. Response header request-id identifies every call except successful streams. Retry: quotaError RESOURCE_TEMPORARILY_EXHAUSTED, internalError TRANSIENT_ERROR or DEADLINE_EXCEEDED. Do not retry today: quotaError RESOURCE_EXHAUSTED. Never: authenticationError, authorizationError (CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION = the project is still at Test level). searchStream may wrap an error in a one-element array: accept both (not confirmed on the page)."
+}

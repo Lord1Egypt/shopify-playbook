@@ -1,0 +1,28 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/reference/rpc/v26/MutateCampaignBudgetsRequest",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/campaigns:mutate",
+  "headers": {
+   "Content-Type": "application/json",
+   "Authorization": "Bearer ACCESS_TOKEN",
+   "login-customer-id": "LOGIN_CUSTOMER_ID (only through a manager account)"
+  },
+  "body": {
+   "validateOnly": true,
+   "operations": [
+    {
+     "updateMask": "status",
+     "update": {
+      "resourceName": "customers/CUSTOMER_ID/campaigns/CAMPAIGN_ID",
+      "status": "PAUSED"
+     }
+    }
+   ]
+  }
+ },
+ "response": {},
+ "notes": "'If true, the request is validated but not executed. Only errors are returned, not results.' Safe write test on a real account."
+}

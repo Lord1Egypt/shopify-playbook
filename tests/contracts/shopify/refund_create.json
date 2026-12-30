@@ -1,0 +1,48 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides). With empty `transactions` the goods are refunded and no money moves: totalRefundedSet is 0.0.",
+ "scopes": [
+  "write_orders (page says: orders access scope)"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation RefundLineItem($input: RefundInput!) {\n  refundCreate(input: $input) @idempotent(key: \"1afa36e8-c27c-4ac7-8ca4-d8d49dac97ee\") {\n    refund {\n      id\n      totalRefundedSet {\n        presentmentMoney {\n          amount\n          currencyCode\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+   "variables": {
+    "input": {
+     "orderId": "gid://shopify/Order/734509473",
+     "refundLineItems": [
+      {
+       "lineItemId": "gid://shopify/LineItem/25746870",
+       "quantity": 1
+      }
+     ],
+     "transactions": []
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "refundCreate": {
+    "refund": {
+     "id": "gid://shopify/Refund/929361464",
+     "totalRefundedSet": {
+      "presentmentMoney": {
+       "amount": "0.0",
+       "currencyCode": "CAD"
+      }
+     }
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

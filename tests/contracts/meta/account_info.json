@@ -1,0 +1,27 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "GET",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "params": {
+   "fields": "currency,min_daily_budget,account_status,spend_cap,amount_spent,timezone_name,timezone_offset_hours_utc,disable_reason"
+  }
+ },
+ "response": {
+  "currency": "USD",
+  "min_daily_budget": 100,
+  "account_status": 1,
+  "spend_cap": "0",
+  "amount_spent": "12345",
+  "timezone_name": "Africa/Cairo",
+  "timezone_offset_hours_utc": 2,
+  "disable_reason": 0,
+  "id": "act_<AD_ACCOUNT_ID>"
+ },
+ "notes": "Values are ours, types from the reference: spend_cap and amount_spent are numeric strings in the minor unit, spend_cap 0 = no cap. account_status: 1 ACTIVE, 2 DISABLED, 3 UNSETTLED, 7 PENDING_RISK_REVIEW, 8 PENDING_SETTLEMENT, 9 IN_GRACE_PERIOD, 100 PENDING_CLOSURE, 101 CLOSED. Field and enum names checked against Meta's own SDK facebook-business 27.0.2 (PyPI, 2026-12-18)."
+}

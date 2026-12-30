@@ -6,17 +6,18 @@ account before the first write and compare one budget by eye in Ads Manager: a f
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import time
 import urllib.parse
 
-from .shopify import http
+from .shopify import http, parse, zone
 
 VERSION = "v27.0"       # F:meta.marketing_api.latest
-ZERO_DECIMAL = {"JPY", "KRW", "CLP", "VND", "TWD", "HUF", "ISK", "COP", "CRC", "IDR", "PYG"}   # K: check the account's own currency
-
-
+ZERO_DECIMAL = {"JPY", "KRW", "CLP", "VND", "TWD", "HUF", "ISK", "COP", "CRC", "IDR", "PYG"}   # F:metaapi.currency.offset
 QUIET = {"PAUSED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "DELETED", "ARCHIVED"}     # every other status may spend
+LIMITS = {4, 17, 32, 341, 613, 80000, 80003, 80004, 80014}        # F:metaapi.buc.codes and the older codes: too many calls, wait and repeat
+HOURLY_BUDGET_LIMIT = 1487632
 
 
 class MetaError(Exception):
@@ -27,6 +28,7 @@ class Meta:
     def __init__(self, account: str, token: str, version: str = VERSION, transport=http, sleep=time.sleep):
         self.account = account if account.startswith("act_") else f"act_{account}"
         self.token, self.version, self.transport, self.sleep = token, version, transport, sleep
+        self.zone = None        # read from the account when first needed
 
     def call(self, method: str, path: str, params: dict | None = None) -> dict:
         data = {k: json.dumps(v) if isinstance(v, (list, dict)) else str(v) for k, v in (params or {}).items()}
@@ -40,12 +42,16 @@ class Meta:
             headers["Content-Type"] = "application/x-www-form-urlencoded"
         for attempt in range(5):
             status, _, raw = self.transport(method, url, headers, body)
-            d = json.loads(raw or b"{}")
-            err = d.get("error") or {}
-            if err.get("code") in (4, 17, 32, 613, 80004) or (status >= 500 and method == "GET"):
+            d = parse(raw)
+            err = (d or {}).get("error") or {}
+            if err.get("error_subcode") == HOURLY_BUDGET_LIMIT:       # blocked for an hour: waiting minutes is no use
+                raise MetaError("this ad set's budget was changed 4 times in the last hour: Meta refuses more")
+            # Setting a status or a budget twice gives the same result, so those writes may be repeated. Creating something may not.
+            repeatable = method == "GET" or set(params or {}) <= {"status", "daily_budget"}
+            if err.get("code") in LIMITS or (repeatable and (err.get("code") in (1, 2) or status >= 500 or d is None)):
                 self.sleep(min(30 * 2 ** attempt, 300))
                 continue
-            if status != 200 or err:
+            if status != 200 or err or d is None:
                 raise MetaError(f"{status} {err.get('code')} {err.get('message', '')[:300]}")
             return d
         raise MetaError("rate limited for too long")
@@ -56,10 +62,19 @@ class Meta:
     def account_info(self) -> dict:
         return self.call("GET", self.account, {"fields": "currency,min_daily_budget,account_status,spend_cap,amount_spent,timezone_name"})
 
+    def today(self) -> dt.date:
+        """The ad account's day, not the server's: that is the day its spend is booked on."""
+        if self.zone is None:
+            self.zone = zone(self.account_info().get("timezone_name"))
+        return dt.datetime.now(self.zone).date()
+
     def adsets(self) -> list[dict]:
-        out, params = [], {"fields": "id,name,status,effective_status,daily_budget,campaign_id", "limit": 200}
+        return self._all("adsets", {"fields": "id,name,status,effective_status,daily_budget,campaign_id", "limit": 200})
+
+    def _all(self, edge: str, params: dict) -> list[dict]:
+        out = []
         while True:
-            d = self.call("GET", f"{self.account}/adsets", params)
+            d = self.call("GET", f"{self.account}/{edge}", params)
             out += d.get("data", [])
             after = ((d.get("paging") or {}).get("cursors") or {}).get("after")
             if not after or not (d.get("paging") or {}).get("next"):
@@ -68,9 +83,8 @@ class Meta:
 
     def insights(self, preset: str = "last_3d", level: str = "adset", since: str | None = None) -> list[dict]:
         """since: ISO date; replaces the preset with everything from that day to today."""
-        span = {"time_range": {"since": since, "until": time.strftime("%Y-%m-%d")}} if since else {"date_preset": preset}
-        return self.call("GET", f"{self.account}/insights",
-                         {"level": level, **span, "fields": "adset_id,spend,impressions,clicks,actions", "limit": 500}).get("data", [])
+        span = {"time_range": {"since": since, "until": self.today().isoformat()}} if since else {"date_preset": preset}
+        return self._all("insights", {"level": level, **span, "fields": "adset_id,spend,impressions,clicks,actions" if level == "adset" else "spend", "limit": 500})
 
     def create_paused_campaign(self, name: str, objective: str = "OUTCOME_SALES") -> str:
         d = self.call("POST", f"{self.account}/campaigns", {"name": name, "objective": objective, "status": "PAUSED",
@@ -82,16 +96,23 @@ class Meta:
 
     def pause_all(self) -> int:
         """Pauses every ad set that may spend and reads back. One failure does not keep the others running."""
-        on = lambda: [s["id"] for s in self.adsets() if s["effective_status"] not in QUIET]      # noqa: E731
-        ids, bad = on(), []
-        for i in ids:
+        # IN_PROCESS right after a pause is the pause itself, so the set's own status decides then.
+        on = lambda: [s for s in self.adsets() if s["effective_status"] not in QUIET and s.get("status") != "PAUSED"]      # noqa: E731
+        first, bad = on(), []
+        # Campaigns first: one write stops all their ad sets, and a small app may do only about 19 writes in five minutes.
+        for i in [*dict.fromkeys(s["campaign_id"] for s in first if s.get("campaign_id"))]:
             try:
                 self.set_status(i, "PAUSED")
             except Exception as exc:
                 bad.append(f"{i}: {exc!r:.80}")
-        if left := on():
-            raise MetaError(f"{len(left)} ad sets are still on {left[:5]} {bad[:2]}")
-        return len(ids)
+        for s in on() if first else []:
+            try:
+                self.set_status(s["id"], "PAUSED")
+            except Exception as exc:
+                bad.append(f"{s['id']}: {exc!r:.80}")
+        if first and (left := on()):
+            raise MetaError(f"{len(left)} ad sets are still on {[s['id'] for s in left][:5]} {bad[:2]}")
+        return len(first)
 
     def set_status(self, node_id: str, status: str) -> dict:
         if status not in ("ACTIVE", "PAUSED"):

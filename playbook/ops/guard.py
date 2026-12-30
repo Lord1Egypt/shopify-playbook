@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import secrets
 import tomllib
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
@@ -51,6 +52,14 @@ class Action:
         return hashlib.sha256(body.encode()).hexdigest()[:16]
 
 
+def order_key(x) -> str:
+    """"#1001", " 1001" and "gid://shopify/Order/1001" are the same order."""
+    return str(x).strip().rsplit("/", 1)[-1].lstrip("#").strip().lower()
+
+
+PAUSE_ALL = re.compile(r"pause[\s_-]*all|(?:وقف|اوقف|أوقف|إيقاف|ايقاف)\s+كل", re.I)
+
+
 class Refused(Exception):
     """The action may not run. The message says why and what would allow it."""
 
@@ -75,8 +84,10 @@ class Guard:
 
     def entries(self) -> list[dict]:
         if not self.ledger.exists():
+            self._head_ok(0)
             return []
         out, prev = [], "0" * 64
+        self._head_ok(self.ledger.read_bytes().count(b"\n"))
         text = self.ledger.read_text(encoding="utf-8")
         lines = text.split("\n")
         lines.pop()         # empty, or a line cut off by a crash: it was never acknowledged, log() moves it aside
@@ -90,7 +101,23 @@ class Guard:
                 raise Refused(f"audit log broken at line {n}: stop and compare with the platform")
             prev = e["hash"]
             out.append(e)
+        head = self._head()
+        if head and head["count"] and out[head["count"] - 1]["hash"] != head["hash"]:
+            raise Refused("audit log does not match its last known state: stop and compare with the platform")
         return out
+
+    def _head(self) -> dict | None:
+        """How long the log was after the last write, kept beside it: a log that got shorter has lost something."""
+        f = self.state / "ledger.head"
+        try:
+            return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+        except (ValueError, OSError):
+            raise Refused("ledger.head is unreadable: stop and compare the log with the platform") from None
+
+    def _head_ok(self, count: int) -> None:
+        head = self._head()
+        if head and count < head["count"]:
+            raise Refused(f"the audit log has {count} lines and had {head['count']}: lines were lost, stop and compare with the platform")
 
     @staticmethod
     def _hash(body: dict) -> str:
@@ -113,6 +140,9 @@ class Guard:
                 fh.write(json.dumps(body, ensure_ascii=False) + "\n")
                 fh.flush()
                 os.fsync(fh.fileno())
+            tmp = self.state / "ledger.head.tmp"
+            tmp.write_text(json.dumps({"count": len(es) + 1, "hash": body["hash"]}), encoding="utf-8")
+            os.replace(tmp, self.state / "ledger.head")
         return body
 
     def _log_safe(self, event: str, **data) -> dict:
@@ -132,17 +162,34 @@ class Guard:
 
     @property
     def stopped(self) -> str | None:
+        """The file being there is the stop, whatever is in it: empty, another encoding, unreadable."""
         f = self.state / "STOP"
-        return f.read_text(encoding="utf-8") if f.exists() else None
+        if not f.exists():
+            return None
+        try:
+            raw = f.read_bytes()
+        except OSError as exc:
+            return f"STOP exists and cannot be read ({exc.strerror})"
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace").strip()
+        return text or "STOP file without a reason"
+
+    @property
+    def pause_all(self) -> bool:
+        """True when the stop also means: pause every ad that runs."""
+        return bool(PAUSE_ALL.search(self.stopped or ""))
+
+    def see_stop(self) -> None:
+        """A STOP written by hand leaves no log line. Write one, so that signatures given before it stay dead after the file is deleted."""
+        text = self.stopped
+        if text and not any(e["event"] == "stop" and e.get("text") == text for e in self.entries()):
+            self.log("stop", why="found on disk", text=text)
 
     def stop(self, why: str) -> None:
         """A second stop adds nothing, except PAUSE ALL: that one is stronger than whatever stop is already there."""
-        why = re.sub("pause all", "PAUSE ALL", why, flags=re.I)
         old = self.stopped
-        if old and ("PAUSE ALL" in old or "PAUSE ALL" not in why):
-            return
-        (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}" + (f"; before that: {old}" if old else ""), encoding="utf-8")
-        self._log_safe("stop", why=why)
+        if not old or (PAUSE_ALL.search(why) and not self.pause_all):
+            (self.state / "STOP").write_text(f"{self.clock().isoformat()} {why}" + (f"; before that: {old}" if old else ""), encoding="utf-8")
+        self._log_safe("stop", why=why, text=self.stopped)      # logged every time: each stop ends the signatures given before it
 
     # --- owner approvals
 
@@ -160,7 +207,7 @@ class Guard:
         path = self._box("requests") / f"{a.id}.json"
         if not path.exists():
             path.write_text(json.dumps({**asdict(a), "asked": self.clock().isoformat()}, ensure_ascii=False, indent=1), encoding="utf-8")
-            self.log("request", id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd)
+            self.log("request", id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, reason=a.reason, undo=a.undo)
         return a.id
 
     def requested(self, action_id: str) -> Action:
@@ -173,14 +220,17 @@ class Guard:
         a = Action(**d)
         if a.id != action_id:
             raise Refused(f"request {action_id} was changed after it was written: refuse it")
+        said = [e for e in self.entries() if e["event"] == "request" and e["id"] == action_id]
+        if not said or (said[-1]["reason"], said[-1]["undo"]) != (a.reason, a.undo):
+            raise Refused(f"the reason of request {action_id} is not the one that was logged: refuse it")
         return a
 
     def approve(self, action_id: str) -> None:
         """Run by the owner, on the owner's device or account, with the owner's key."""
-        self.requested(action_id)
-        body = {"id": action_id, "from": self.clock().isoformat(), "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
+        a = self.requested(action_id)
+        body = {"id": action_id, "kind": a.kind, "nonce": secrets.token_hex(8), "from": self.clock().isoformat(), "until": (self.clock() + dt.timedelta(hours=self.policy["platform"]["approval_hours"])).isoformat()}
         (self._box("approvals") / f"{action_id}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
-        self.log("approve", id=action_id, until=body["until"])
+        self.log("approve", id=action_id, until=body["until"], nonce=body["nonce"])
 
     def mandate(self, kind: str, per_day_usd: float, total_usd: float, days: int) -> None:
         """The owner signs once. For ads, every raise is charged as extra a day x days left, so total_usd is real money."""
@@ -192,30 +242,46 @@ class Guard:
         if not 0 < days <= m["max_days"]:
             raise Refused(f"a mandate lasts at most {m['max_days']} days")
         start = self.clock()
-        body = {"kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "from": start.isoformat(),
+        body = {"nonce": secrets.token_hex(8), "kind": kind, "per_day_usd": per_day_usd, "total_usd": total_usd, "from": start.isoformat(),
                 "until": (start + dt.timedelta(days=days)).isoformat()}
         (self._box("mandates") / f"{kind}.json").write_text(json.dumps({**body, "sig": self._sign(body)}), encoding="utf-8")
         self.log("mandate", **body)
 
-    def _valid(self, path: Path) -> dict | None:
+    def _valid(self, path: Path, **must) -> dict | None:
+        """must: what the signed text has to say, so that a signature for one thing cannot be filed under another."""
         if not path.exists():
             return None
-        d = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            raise Refused(f"{path.name}: not readable") from None
         sig = d.pop("sig", "")
         if not hmac.compare_digest(sig, self._sign(d)):
             raise Refused(f"{path.name}: signature does not match the owner key")
+        if any(d.get(k) != v for k, v in must.items()):
+            raise Refused(f"{path.name}: signed for something else")
         if dt.datetime.fromisoformat(d["until"]) <= self.clock():
             return None
-        signed = dt.datetime.fromisoformat(d["from"])
-        return None if any(e["event"] == "stop" and when(e) >= signed for e in self.entries()) else d       # a stop ends every signature given before it
+        es = self.entries()
+        at = next((i for i, e in enumerate(es) if e["event"] in ("approve", "mandate") and e.get("nonce") == d.get("nonce")), None)
+        if at is None:
+            raise Refused(f"{path.name}: this signature was never logged")
+        if any(e["event"] == "stop" for e in es[at:]):         # a stop ends every signature given before it, by order in the log and not by clock
+            return None
+        return None if any(e["event"] == "start" and e.get("nonce") == d["nonce"] and "id" in must for e in es) else d       # one approval, one write
 
     def last_raise(self, target: str) -> dt.datetime | None:
         return max((when(e) for e in self._exposed() if e["kind"] in ("raise_budget", "activate_ad") and e["target"] == target), default=None)
 
+    def last_cut(self, target: str) -> dt.datetime | None:
+        return max((when(e) for e in self.entries() if e["event"] == "done" and e["kind"] == "lower_budget" and e["target"] == target), default=None)
+
     def _approved(self, a: Action) -> str | None:
-        if self._valid(self._box("approvals") / f"{a.id}.json"):
+        ok = self._valid(self._box("approvals") / f"{a.id}.json", id=a.id, kind=a.kind)
+        if ok:
+            self._nonce = ok["nonce"]
             return "approval"
-        m = self._valid(self._box("mandates") / f"{a.kind}.json")
+        m = self._valid(self._box("mandates") / f"{a.kind}.json", kind=a.kind)
         if m:
             start, until = dt.datetime.fromisoformat(m["from"]), dt.datetime.fromisoformat(m["until"])
             used = [e for e in self._exposed() if e.get("by") == "mandate" and e["kind"] == a.kind and when(e) >= start]
@@ -272,6 +338,13 @@ class Guard:
                 raise Refused(f"stated cost {a.cost_usd:.2f} does not match the budget change {old} -> {new}")
         if a.kind in ONCE and not a.params.get("order"):
             raise Refused(f"{a.kind} needs params order: the id that makes it unique")
+        if a.kind in ONCE:
+            try:
+                amount = float(a.params["amount"])
+            except (KeyError, TypeError, ValueError):
+                raise Refused(f"{a.kind} needs params amount, USD: what is really paid") from None
+            if not math.isfinite(amount) or abs(amount - a.cost_usd) > 0.011:
+                raise Refused(f"stated cost {a.cost_usd:.2f} does not match the amount {a.params['amount']}")
 
     def check(self, a: Action, live: dict | None = None) -> str:
         """Returns how the action is allowed ("auto", "approval", "mandate") or raises Refused.
@@ -292,7 +365,7 @@ class Guard:
         exposed = self._exposed()
         if any(e["id"] == a.id for e in self.open_writes()):
             raise Refused(f"{a.id} was started before and nobody knows if it happened: read the platform, then `ops resolve`")
-        if a.kind in ONCE and any(e["kind"] == a.kind and str(e.get("once")) == str(a.params["order"]) for e in exposed):
+        if a.kind in ONCE and any(e["kind"] == a.kind and order_key(e.get("once")) == order_key(a.params["order"]) for e in exposed):
             raise Refused(f"{a.kind} for {a.params['order']} already ran")
         if any(e["id"] == a.id and when(e).date() == self._today() for e in exposed):
             raise Refused("the same action already ran today")
@@ -344,16 +417,26 @@ class Guard:
             return by
         return "auto"
 
-    def execute(self, a: Action, do, verify=None, live: dict | None = None, dry_run: bool = True) -> dict:
-        """do(params) performs the write with the checked parameters; verify() reads the target back and returns True when it holds."""
+    def execute(self, a: Action, do, verify=None, live: dict | None = None, dry_run: bool = True, current=None) -> dict:
+        """do(params) performs the write with the checked parameters; verify() reads the target back and returns True when it holds.
+        current(): the budget on the platform right now, needed for every real budget change."""
+        self._nonce = None
         if a.kind in SAFE_WHEN_STOPPED:
-            return self._execute(a, do, verify, live, dry_run, self._log_safe)      # no lock: another run may hold it
+            return self._execute(a, do, verify, live, dry_run, self._log_safe, current)      # no lock: another run may hold it
         with self.lock():
-            return self._execute(a, do, verify, live, dry_run, self.log)
+            return self._execute(a, do, verify, live, dry_run, self.log, current)
 
-    def _execute(self, a: Action, do, verify, live, dry_run, log) -> dict:
+    def _execute(self, a: Action, do, verify, live, dry_run, log, current) -> dict:
         by = self.check(a, live)
-        base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"))
+        if a.kind in BUDGET and not dry_run:
+            if current is None:
+                raise Refused(f"{a.kind} needs the budget as it is on the platform now")
+            now_usd = float(current())
+            if a.kind == "lower_budget" and not float(a.params["to"]) < now_usd:
+                raise Refused(f"the budget is {now_usd:.2f} now: {a.params['to']} would not lower it")
+            if a.kind == "raise_budget" and abs(now_usd - float(a.params["from"])) > 0.02:
+                raise Refused(f"the budget is {now_usd:.2f} now, not {a.params['from']}: somebody changed it, decide again")
+        base = dict(id=a.id, kind=a.kind, target=a.target, cost_usd=a.cost_usd, by=by, reason=a.reason, undo=a.undo, once=a.params.get("order"), nonce=self._nonce)
         if dry_run:
             return log("dry_run", **base)
         started = log("start", **base).get("hash")      # written first: a crash after the write still leaves a trace, and counts as spent

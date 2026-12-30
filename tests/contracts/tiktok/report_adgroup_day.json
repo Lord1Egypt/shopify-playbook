@@ -1,0 +1,57 @@
+{
+ "source_url": "https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "The exact call of our client plus complete_payment. Envelope and string types from the documented samples report_ad_day and report_adgroup_sandbox; values are ours.",
+ "request": {
+  "method": "GET",
+  "path": "https://business-api.tiktok.com/open_api/v1.3/report/integrated/get/",
+  "headers": {
+   "Access-Token": "{{Access-Token}}"
+  },
+  "params": {
+   "advertiser_id": "{{advertiser_id}}",
+   "report_type": "BASIC",
+   "data_level": "AUCTION_ADGROUP",
+   "dimensions": [
+    "adgroup_id",
+    "stat_time_day"
+   ],
+   "metrics": [
+    "spend",
+    "adgroup_name",
+    "complete_payment"
+   ],
+   "start_date": "2026-12-01",
+   "end_date": "2026-12-30",
+   "page": 1,
+   "page_size": 200
+  }
+ },
+ "response": {
+  "code": 0,
+  "message": "OK",
+  "request_id": "{{request_id}}",
+  "data": {
+   "page_info": {
+    "page": 1,
+    "page_size": 200,
+    "total_page": 1,
+    "total_number": 1
+   },
+   "list": [
+    {
+     "dimensions": {
+      "adgroup_id": "{{adgroup_id}}",
+      "stat_time_day": "2026-12-29 00:00:00"
+     },
+     "metrics": {
+      "spend": "14.68",
+      "adgroup_name": "Chair test [pb:1234567890]",
+      "complete_payment": "2"
+     }
+    }
+   ]
+  }
+ }
+}

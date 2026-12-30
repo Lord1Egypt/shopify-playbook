@@ -1,0 +1,28 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Product",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "A lookup by id that finds nothing. The nullable return is GraphQL's; the page we read describes the object, not the lookup, so confirm it on the test store.",
+ "scopes": [
+  "read_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($id: ID!) { product(id: $id) { id title status\n          variants(first: 100) { nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }",
+   "variables": {
+    "id": "gid://shopify/Product/77"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "product": null
+  }
+ }
+}

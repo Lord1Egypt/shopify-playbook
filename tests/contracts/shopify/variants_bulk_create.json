@@ -1,0 +1,54 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/productVariantsBulkCreate",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides).",
+ "scopes": [
+  "write_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation ProductVariantsCreate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {\n  productVariantsBulkCreate(productId: $productId, variants: $variants) {\n    productVariants {\n      id\n      title\n      selectedOptions {\n        name\n        value\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+   "variables": {
+    "productId": "gid://shopify/Product/20995642",
+    "variants": [
+     {
+      "price": 15.99,
+      "compareAtPrice": 19.99,
+      "optionValues": [
+       {
+        "name": "Golden",
+        "optionId": "gid://shopify/ProductOption/328272167"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "productVariantsBulkCreate": {
+    "productVariants": [
+     {
+      "id": "gid://shopify/ProductVariant/1070325338",
+      "title": "Golden",
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Golden"
+       }
+      ]
+     }
+    ],
+    "userErrors": []
+   }
+  }
+ }
+}

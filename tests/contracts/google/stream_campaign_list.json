@@ -1,0 +1,45 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/docs/get-started/make-first-call",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/googleAds:searchStream",
+  "headers": {
+   "Content-Type": "application/json",
+   "Authorization": "Bearer ACCESS_TOKEN",
+   "login-customer-id": "LOGIN_CUSTOMER_ID (only through a manager account)"
+  },
+  "body": {
+   "query": "SELECT campaign.id, campaign.name, campaign.status, campaign.serving_status, campaign.primary_status, campaign.advertising_channel_type, campaign_budget.id, campaign_budget.amount_micros, campaign_budget.explicitly_shared, campaign_budget.reference_count, campaign_budget.period FROM campaign WHERE campaign.status != 'REMOVED'"
+  }
+ },
+ "response": [
+  {
+   "results": [
+    {
+     "campaign": {
+      "resourceName": "customers/CUSTOMER_ID/campaigns/CAMPAIGN_ID",
+      "id": "CAMPAIGN_ID",
+      "name": "Shopping test",
+      "status": "ENABLED",
+      "servingStatus": "SERVING",
+      "primaryStatus": "ELIGIBLE",
+      "advertisingChannelType": "SHOPPING"
+     },
+     "campaignBudget": {
+      "resourceName": "customers/CUSTOMER_ID/campaignBudgets/BUDGET_ID",
+      "id": "BUDGET_ID",
+      "amountMicros": "15000000",
+      "explicitlyShared": false,
+      "referenceCount": "1",
+      "period": "DAILY"
+     }
+    }
+   ],
+   "fieldMask": "campaign.id,campaign.name,campaign.status,campaign.servingStatus,campaign.primaryStatus,campaign.advertisingChannelType,campaignBudget.id,campaignBudget.amountMicros,campaignBudget.explicitlyShared,campaignBudget.referenceCount,campaignBudget.period",
+   "requestId": "REQUEST_ID"
+  }
+ ],
+ "notes": "Names and types checked against Google's own client library google-ads 35.2.0 (v26, PyPI, 2026-12-09). REST JSON: camelCase, int64 as strings, doubles as numbers. searchStream answers a JSON ARRAY of batches; an empty result has no `results`. Status: ENABLED, PAUSED, REMOVED. A shared budget (explicitlyShared true, referenceCount above 1) feeds several campaigns: count it once, and lowering it hits all of them."
+}

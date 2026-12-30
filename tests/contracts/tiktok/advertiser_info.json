@@ -1,0 +1,45 @@
+{
+ "source_url": "https://business-api.tiktok.com/portal/docs/get-ad-account-details/v1.3",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Field names from the documented list of supported `fields`; values are placeholders.",
+ "request": {
+  "method": "GET",
+  "path": "https://business-api.tiktok.com/open_api/v1.3/advertiser/info/",
+  "headers": {
+   "Access-Token": "{{Access-Token}}"
+  },
+  "params": {
+   "advertiser_ids": [
+    "{{advertiser_id}}"
+   ],
+   "fields": [
+    "advertiser_id",
+    "name",
+    "currency",
+    "timezone",
+    "display_timezone",
+    "status",
+    "balance"
+   ]
+  }
+ },
+ "response": {
+  "code": 0,
+  "message": "OK",
+  "request_id": "{{request_id}}",
+  "data": {
+   "list": [
+    {
+     "advertiser_id": "{{advertiser_id}}",
+     "name": "{{name}}",
+     "currency": "USD",
+     "timezone": "{{timezone}}",
+     "display_timezone": "{{display_timezone}}",
+     "status": "{{status}}",
+     "balance": 0
+    }
+   ]
+  }
+ }
+}

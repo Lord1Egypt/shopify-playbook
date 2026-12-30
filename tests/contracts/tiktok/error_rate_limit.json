@@ -1,0 +1,16 @@
+{
+ "source_url": "https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Rate-limit codes: 40016 and 40100 (app level), 40133 (advertiser level). HTTP status can be 200. 20001 = partially successful. Codes starting with 5 = service errors.",
+ "request": {
+  "method": "GET",
+  "path": "any"
+ },
+ "response": {
+  "code": 40100,
+  "message": "Requests made too frequently.",
+  "request_id": "{{request_id}}",
+  "data": {}
+ }
+}

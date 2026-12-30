@@ -1,0 +1,54 @@
+{
+ "source_url": "https://business-api.tiktok.com/portal/docs/update-the-operation-statuses-of-upgraded-smart-ad-groups/v1.3",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "response_failed": {
+  "code": 0,
+  "message": "OK",
+  "request_id": "{{request_id}}",
+  "data": {
+   "adgroup_list": [],
+   "error_list": [
+    {
+     "adgroup_id": "{{adgroup_id}}",
+     "error_message": "Adgroup does not exist. adgroup_id {{adgroup_id}}."
+    }
+   ]
+  }
+ },
+ "notes": "A failed pause still answers code 0: read data.error_list.",
+ "request": {
+  "method": "POST",
+  "path": "https://business-api.tiktok.com/open_api/v1.3/smart_plus/adgroup/status/update/",
+  "headers": {
+   "Access-Token": "{{Access-Token}}",
+   "Content-Type": "application/json"
+  },
+  "body": {
+   "advertiser_id": "{{advertiser_id}}",
+   "adgroup_ids": [
+    "{{adgroup_id}}",
+    "{{adgroup_id}}"
+   ],
+   "operation_status": "DISABLE"
+  }
+ },
+ "response": {
+  "code": 0,
+  "message": "OK",
+  "request_id": "{{request_id}}",
+  "data": {
+   "adgroup_list": [
+    {
+     "adgroup_id": "{{adgroup_id}}",
+     "status": "DISABLE"
+    },
+    {
+     "adgroup_id": "{{adgroup_id}}",
+     "status": "DISABLE"
+    }
+   ],
+   "error_list": []
+  }
+ }
+}

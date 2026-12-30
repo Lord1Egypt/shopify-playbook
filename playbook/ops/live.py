@@ -1,29 +1,35 @@
-"""LiveWorld: the World interface on top of the real Shopify and Meta clients.
+"""LiveWorld: the World interface on top of the real Shopify, Meta, TikTok and Google Ads clients.
 
-NOT YET RUN AGAINST A REAL STORE. It is covered by tests against recorded-shape fakes only. Before the first live day:
-run it read-only for a week next to the owner's own numbers (docs/runbooks.md, rb.go-live) and compare every field.
+NOT YET RUN AGAINST A REAL STORE. Requests and answers are tested against the platforms' published documentation (tests/contracts).
+Before the first live day: run it read-only for a week next to the owner's own numbers (docs/runbooks.md, rb.go-live) and compare every field.
 
 Links an ad set to a product by a tag in the ad set's name: "... [pb:PRODUCT_ID]", PRODUCT_ID being the digits of the Shopify id.
 Product economics come from state/products.toml, written by the owner or the agent from supplier quotes:
+  [store]
+  cash_on_delivery = true   # unpaid orders are normal; without it an order nobody paid is not counted as a sale
   [product.1234567890]
   landed_cost = 18.0
   breakeven_cpa = 14.2      # per order that is not cancelled (`unit`: breakeven_per.confirmed), on the store's own numbers
   median_cpa = 30.0
   approved_price = 39.0
+  planned_refunds = 0.05    # share of sales the break-even already allows for
   breakeven_from = [["2026-10-01", 15.0], ["2026-12-20", 12.7]]     # optional: old orders keep the break-even of their day
+A product that is no longer sold keeps its block, or its old orders count as zero.
 
 Limits, all on purpose loud rather than silent:
-- disputes, prepaid order counts and late payouts are not read from any API. Pass them in `manual`, or those trips stay off.
-- orders are not tied to the ad that brought them. Several ad sets on one product share its orders by spend.
+- disputes and payouts are read when the store uses Shopify Payments and the scopes are granted. Otherwise pass them in `manual`, or those trips stay off.
+- orders are not tied to the ad that brought them. Several ad sets on one product share its orders by spend, and orders that came by themselves are credited to the ads.
 - an active ad set with no product tag, or with its budget on the campaign, is counted in the spend caps but nobody judges it: it is reported every day.
-- without the read_all_orders scope Shopify returns 60 days (F:shopify.api.orders.window_days); an older start date is refused.
-- the result counts one break-even CPA per order, less refunds. Orders with several items earn more than that: the total errs on the low side.
+- without the read_all_orders scope Shopify returns 60 days (F:shopify.api.orders.window_days): then results cover the last 58 days only, and the report says so.
+- the result counts one break-even CPA per order. Orders with several items earn more than that: the total errs on the low side.
+  Refunds and returns above the planned share cost the contribution and the goods. An order cancelled after it went to the supplier costs the goods.
 - `costs` (state/costs.csv) holds what break-even does not know: samples, apps, wages, content, stock written off. Goods sold, delivery and the
   planned share of refused parcels are inside breakeven_cpa already: writing them there too counts them twice.
-- ads on other platforms come from state/other_ads.csv (TikTok: read by API). They count in caps, result and cost per order, and each platform and
-  product is judged like an ad set, but this code cannot touch them: the report says what to pause by hand. TikTok is paused by code only when everything stops.
+- ads on other platforms come by API (TikTok, Google) or from state/other_ads.csv. They count in caps, result and cost per order, and each platform and
+  product is judged like an ad set, but single campaigns there are paused by hand: the report says which. When everything stops, the API pauses them all.
 - STORE_STARTED_AT is the day this loop starts to count, for orders and for ad spend alike. An older store starts it at go-live: orders and spend
   from before that day are left out of every result, so for the first days few ads can be judged. Only the month's ad cap counts from the 1st.
+- "today", "this month" and an order's day follow the ad account's time zone, as its spend does.
 """
 
 from __future__ import annotations
@@ -33,9 +39,17 @@ import re
 
 from .loop import Ad, Product, Snapshot
 from .meta import QUIET, Meta
-from .shopify import Shopify
+from .shopify import Shopify, zone
 
 TAG = re.compile(r"\[pb:(\d+)\]")
+NEVER_PAID = {"VOIDED", "EXPIRED"}
+UNPAID = {"PENDING", "AUTHORIZED"}
+ON_SALE = {"ACTIVE", "UNLISTED"}        # UNLISTED still sells to whoever has the link
+
+
+def overdue(today: dt.date, issued: dt.date) -> bool:
+    """Older payouts that never cleared are a matter for a person, not a new alarm every day."""
+    return today - dt.timedelta(days=21) <= issued < today
 
 
 class NoMeta:
@@ -57,10 +71,10 @@ class NoMeta:
         return round(amount * 100)
 
 
-def pause_reachable(meta, tiktok) -> tuple[list[str], list[str]]:
+def pause_reachable(meta, *others) -> tuple[list[str], list[str]]:
     """The emergency stop. Every platform on its own: one expired token must not keep the others spending. Needs no store and no reading."""
     done, failed = [], []
-    for name, client in (("Meta", meta), ("TikTok", tiktok)):
+    for name, client in (("Meta", meta), *((getattr(c, "name", "other platform"), c) for c in others)):
         if client is None or isinstance(client, NoMeta):
             continue
         try:
@@ -73,7 +87,8 @@ def pause_reachable(meta, tiktok) -> tuple[list[str], list[str]]:
 class LiveWorld:
     def __init__(self, shop: Shopify, meta: Meta, economics: dict, processed: set[str], started: str, fx_to_usd: float | None = None,
                  costs: list[tuple[dt.date, float]] = (), all_orders_scope: bool = False, manual: dict | None = None,
-                 other_ads: list[tuple] | None = None, tiktok=None, tiktok_to_usd: float = 1.0):
+                 other_ads: list[tuple] | None = None, platforms: list[tuple] = (), store: dict | None = None, clock=lambda: dt.datetime.now(dt.timezone.utc)):
+        """platforms: (client, USD for one unit of its currency) of every other ad platform read by API."""
         self.shop, self.meta, self.eco, self.started = shop, meta, economics, started
         self.processed = {x if x.startswith("gid://") or not x.isdigit() else f"gid://shopify/Order/{x}" for x in processed}      # digits or whole id
         self.info = meta.account_info()
@@ -82,11 +97,11 @@ class LiveWorld:
         self.fx, self.costs = fx_to_usd or 1.0, list(costs)
         # (day, product id or "", USD, platform, orders or None) of every other ad platform; None = there is none
         self.other = None if other_ads is None else [(*r, "other", None)[:5] if len(r) == 3 else r for r in other_ads]
-        self.tiktok, self.tiktok_fx = tiktok, tiktok_to_usd
+        self.platforms = list(platforms)
         self.manual = manual or {}      # {"prepaid_orders_30d": 120, "disputes_30d": 1, "payout_days_late": 0}
-        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(started).replace(tzinfo=dt.timezone.utc)
-        if age.days > 59 and not all_orders_scope:
-            raise ValueError("the store is older than 60 days: without read_all_orders the loss total would be wrong")
+        self.store, self.all_orders, self.clock = store or {}, all_orders_scope, clock
+        zones = [self.info.get("timezone_name"), *(c.zone() for c, _ in self.platforms if hasattr(c, "zone"))]
+        self.zone = zone(zones[0]) if isinstance(zones[0], str) else next((z for z in zones[1:] if z), dt.timezone.utc)
 
     def _usd(self, minor) -> float:
         return float(minor) / self.meta.money(1, self.info["currency"]) * self.fx
@@ -97,43 +112,108 @@ class LiveWorld:
         old = [be for since, be in sorted(e.get("breakeven_from", [])) if dt.date.fromisoformat(str(since)) <= day]
         return float(old[-1]) if old else float(e["breakeven_cpa"])
 
+    def _elsewhere(self, since: dt.date, until: dt.date) -> list[tuple]:
+        """Rows of all other platforms in USD: the file and every API."""
+        rows = list(self.other or [])
+        for client, fx in self.platforms:
+            for d, name, x in client.daily(since, until):
+                m = TAG.search(name)
+                rows.append((d, m[1] if m else "", x * fx, client.name.lower(), None))
+        return rows
+
+    def spend_only(self) -> dict:
+        """When the store cannot be read: at least what the ads spend, each platform on its own."""
+        today = self.clock().astimezone(self.zone).date()
+        out, blind = {"today": 0.0, "yesterday": 0.0, "this_month": 0.0}, []
+        try:
+            for p in out:
+                out[p] += sum(float(r["spend"]) for r in self.meta.insights(p)) * self.fx
+        except Exception as exc:
+            blind.append(f"Meta: {exc!r:.120}")
+        rows = list(self.other or [])
+        for client, fx in self.platforms:
+            try:
+                rows += [(d, "", x * fx) for d, _, x in client.daily(today.replace(day=1), today)]
+            except Exception as exc:
+                blind.append(f"{client.name}: {exc!r:.120}")
+        for d, _, x, *_ in rows:
+            out["today"] += x * (d == today)
+            out["yesterday"] += x * (d == today - dt.timedelta(days=1))
+            out["this_month"] += x * (d >= today.replace(day=1))
+        return {**out, "blind": blind}
+
     def read(self) -> Snapshot:
-        now = dt.datetime.now(dt.timezone.utc)
-        began = dt.date.fromisoformat(self.started[:10])
-        month = now.date().replace(day=1)
-        listed = self.other or []
-        if self.tiktok:         # read here, so that the day it covers is the day of this snapshot
-            named = [(d, TAG.search(name), x * self.tiktok_fx) for d, name, x in self.tiktok.daily(min(began, month), now.date())]
-            listed = listed + [(d, m[1] if m else "", x, "tiktok", None) for d, m, x in named]
+        now = self.clock()
+        today, problems = now.astimezone(self.zone).date(), []
+        started = dt.date.fromisoformat(self.started[:10])
+        began, month = started, today.replace(day=1)
+        if not self.all_orders and began < today - dt.timedelta(days=58):
+            began = today - dt.timedelta(days=58)
+            problems.append(f"results count from {began} only: without the read_all_orders scope Shopify hides older orders. Grant it (own app: no review), then READ_ALL_ORDERS=yes")
+        listed = self._elsewhere(min(began, month), today)
         others = [x for x in listed if x[0] >= began]
+
         # Shopify is asked for orders *changed* since the start, so that refunds are seen. Orders placed before it are not this loop's result.
-        placed = lambda o: dt.datetime.fromisoformat(o["createdAt"].replace("Z", "+00:00"))       # noqa: E731
-        orders = [o for o in self.shop.orders_since(self.started) if not o["test"] and not o["cancelledAt"] and placed(o).date() >= began]
-        when = {o["id"]: placed(o) for o in orders}
-        by_product: dict[str, set[str]] = {}
-        refunded: dict[str, int] = {}
-        earned: dict[str, float] = {}       # one contribution per order, less the refunded share
-        problems: list[str] = []
-        for o in orders:
-            pids = {li["variant"]["product"]["id"].rsplit("/", 1)[1] for li in o["lineItems"]["nodes"] if li.get("variant")}
-            back = float(o["totalRefundedSet"]["shopMoney"]["amount"])
+        day = lambda o: dt.datetime.fromisoformat(o["createdAt"].replace("Z", "+00:00")).astimezone(self.zone).date()       # noqa: E731
+        seen = {o["id"]: o for o in self.shop.orders_since(began.isoformat())}      # an order changed while we read comes twice: the later one counts
+        seen = {i: o for i, o in seen.items() if (not o["test"] or self.store.get("count_test_orders")) and day(o) >= began}
+        when, by_product, back, earned = {}, {}, {}, {}
+        unpaid = nobody = cancelled = 0
+        lost_goods: dict[str, float] = {}
+        for i, o in seen.items():
+            pids = {p["id"].rsplit("/", 1)[1] for li in o["lineItems"]["nodes"] if (p := (li.get("variant") or {}).get("product") or li.get("product"))}
+            if (o["lineItems"].get("pageInfo") or {}).get("hasNextPage"):
+                problems.append(f"order {i} has more than 50 lines: only the first 50 were read")
+            known = [p for p in pids if p in self.eco]
+            status = o.get("displayFinancialStatus") or ""
+            if o["cancelledAt"] or status in NEVER_PAID:
+                if i in self.processed and known:       # the supplier was paid, the buyer was not charged
+                    lost_goods[i] = max(float(self.eco[p]["landed_cost"]) for p in known)
+                    cancelled += 1
+                when[i] = day(o)
+                continue
+            if status in UNPAID and not self.store.get("cash_on_delivery"):
+                unpaid += 1
+                continue
+            when[i] = day(o)
             total = float((o.get("originalTotalPriceSet") or o["currentTotalPriceSet"])["shopMoney"]["amount"])
-            share = min(back / total, 1.0) if total > 0 else 1.0
-            known = [self._breakeven(self.eco[p], when[o["id"]].date()) for p in pids if p in self.eco]
-            earned[o["id"]] = max(known, default=0.0) * (1 - share)
+            gone = max(float(o["totalRefundedSet"]["shopMoney"]["amount"]), total - float(o["currentTotalPriceSet"]["shopMoney"]["amount"]))      # goods returned with no money back yet count too
+            back[i] = min(max(gone / total, 0.0), 1.0) if total > 0 else 1.0
+            nobody += not known
+            earned[i] = max((self._breakeven(self.eco[p], when[i]) for p in known), default=0.0)
             for pid in pids:
-                by_product.setdefault(pid, set()).add(o["id"])
-                if back > 0:
-                    refunded[pid] = refunded.get(pid, 0) + (now - when[o["id"]] < dt.timedelta(days=30))
-        today = now.date()
+                by_product.setdefault(pid, set()).add(i)
+        alive = [i for i in when if i in earned]
+        if unpaid:
+            problems.append(f"{unpaid} orders are not paid and not counted as sales. If the store sells cash on delivery, say so in state/products.toml: [store] cash_on_delivery = true")
+        if nobody:
+            problems.append(f"{nobody} orders hold only products that are not in state/products.toml: they count as zero income. A retired product keeps its block")
+        if cancelled:
+            problems.append(f"{cancelled} orders were cancelled after they went to the supplier: their goods are booked as lost")
+
+        def refund_loss(ids) -> float:
+            """What refunds above the planned share cost: the contribution and the goods, as nothing usable comes back."""
+            out = 0.0
+            for pid, e in self.eco.items():
+                mine = [i for i in ids if i in by_product.get(pid, ())]
+                over = sum(back[i] for i in mine) - float(e.get("planned_refunds", 0.05)) * len(mine)
+                out += max(over, 0.0) * (float(e["breakeven_cpa"]) + float(e["landed_cost"]))
+            return out
+
         week = max(began, today - dt.timedelta(days=6))         # spend and orders over the same days, or a winner looks like a loser
         from_day = {"last_7d": week, "maximum": began}
         spend = {p: {r["adset_id"]: float(r["spend"]) * self.fx for r in (self.meta.insights(p, since=from_day[p].isoformat()) if p in from_day else self.meta.insights(p))}
                  for p in ("today", "yesterday", "last_7d", "this_month", "maximum")}
-        if self.other is not None and not self.tiktok and (not others or max(d for d, *_ in others) < today - dt.timedelta(days=1)):
-            problems.append("state/other_ads.csv has no row for yesterday: the cost of the other ad platforms is unknown, so nothing is raised")
+        if self.info.get("account_status", 1) != 1:
+            problems.append(f"the Meta ad account is not in normal state (account_status {self.info['account_status']}): look at Account Quality and billing")
+        if self.other is not None:
+            last = {}
+            for d, _, x, name, _ in self.other:
+                last[name] = max(last.get(name, d), d)
+            if late := sorted(n for n, d in last.items() if d < today - dt.timedelta(days=1)) or ([] if last else ["any platform"]):
+                problems.append(f"state/other_ads.csv has no row for yesterday from {', '.join(late)}: that cost is unknown, so nothing is raised. A platform that is off gets a row with 0")
         if bad := {p for _, p, *_ in others if p and p not in self.eco}:
-            problems.append(f"state/other_ads.csv names unknown products {sorted(bad)}: use the digits of the Shopify id")
+            problems.append(f"ads on other platforms name unknown products {sorted(bad)}: use the digits of the Shopify id")
 
         def elsewhere(pid: str | None, days: int | None = None, own_count: bool = False) -> float:
             """Other platforms' spend on one product, None = all. Rows without a product are shared by orders.
@@ -145,7 +225,7 @@ class LiveWorld:
             return sum(x for p, x in rows if p == pid) + (loose * count(pid, days) / n if n else 0.0)
 
         def count(pid: str, days: float | None = None) -> int:
-            return len([i for i in by_product.get(pid, ()) if days is None or (today - when[i].date()).days < days])
+            return len([i for i in by_product.get(pid, ()) if days is None or (today - when[i]).days < days])
 
         def unclaimed(pid: str, days: int | None = None) -> float:
             """Orders that no platform row has claimed with its own count: these are shared by spend."""
@@ -166,7 +246,8 @@ class LiveWorld:
                 total = sum(spend[period].get(x, 0) for x in mates) + (elsewhere(pid, 7 if period == "last_7d" else None, True) if pid else 0)
                 return spend[period].get(i, 0) / total if total else 0.0
             ads.append(Ad(i, pid, active, self._usd(s.get("daily_budget") or 0), spend["today"].get(i, 0), spend["yesterday"].get(i, 0),
-                          spend["last_7d"].get(i, 0), round(unclaimed(pid, 7) * share("last_7d")), spend["maximum"].get(i, 0), round(unclaimed(pid) * share("maximum"))))
+                          spend["last_7d"].get(i, 0), round(unclaimed(pid, 7) * share("last_7d")), spend["maximum"].get(i, 0), round(unclaimed(pid) * share("maximum")),
+                          budget_known=bool(s.get("daily_budget"))))
         for platform, pid in sorted({(r[3], r[1]) for r in others if (today - r[0]).days < 7}):
             mine = [r for r in others if (r[3], r[1]) == (platform, pid)]
             spent = lambda days, mine=mine: sum(r[2] for r in mine if days is None or (today - r[0]).days < days)        # noqa: E731
@@ -181,23 +262,50 @@ class LiveWorld:
             known = pid if pid in self.eco else ""
             ads.append(Ad(f"other:{platform}:{pid or 'no product'}", known, last > 0, last, sum(r[2] for r in mine if r[0] == today), sum(r[2] for r in mine if (today - r[0]).days == 1),
                           spent(7), got(7) if known else 0, spent(None), got(None) if known else 0, by_hand=True))
+
         products = []
         for pid, e in self.eco.items():
+            recent = [i for i in by_product.get(pid, ()) if (today - when[i]).days < 30]
             p = self.shop.product(f"gid://shopify/Product/{pid}")
+            if p is None:
+                if any(a.active and a.product == pid for a in ads):
+                    problems.append(f"product {pid} is not in the store any more and still has ads")
+                products.append(Product(pid, float(e.get("approved_price", 0)), e["landed_cost"], e["breakeven_cpa"], e["median_cpa"], 0, 0, False, len(recent)))
+                continue
             v = p["variants"]["nodes"]
-            tracked = all((x.get("inventoryItem") or {}).get("tracked", True) for x in v)
-            products.append(Product(pid, min(float(x["price"]) for x in v), e["landed_cost"], e["breakeven_cpa"], e["median_cpa"],
-                                    sum(max(x["inventoryQuantity"] or 0, 0) for x in v) if tracked else float("inf"), count(pid, 7) / min((today - began).days + 1, 7), p["status"] == "ACTIVE",
-                                    count(pid, 30), refunded.get(pid, 0)))
+            if (p["variants"].get("pageInfo") or {}).get("hasNextPage"):
+                problems.append(f"product {pid} has more than 100 variants: price and stock of the rest were not read")
+            tracked = [x for x in v if (x.get("inventoryItem") or {}).get("tracked", True)]
+            if "approved_price" not in e:
+                problems.append(f"product {pid} has no approved_price in state/products.toml: a wrong price in the store would go unnoticed")
+            products.append(Product(pid, min((float(x["price"]) for x in v), default=0.0), e["landed_cost"], e["breakeven_cpa"], e["median_cpa"],
+                                    sum(max(x["inventoryQuantity"] or 0, 0) for x in tracked) if tracked else float("inf"), count(pid, 7) / min((today - began).days + 1, 7),
+                                    p["status"] in ON_SALE, len(recent), sum(back[i] for i in recent), float(e.get("planned_refunds", 0.05))))
+
         day_of = lambda d: sum(r[2] for r in others if r[0] == d)        # noqa: E731
-        made = sum(earned.values())
-        made_month = sum(x for i, x in earned.items() if when[i].date() >= month)
+        in_month = [i for i in alive if when[i] >= month]
         month_spend = sum(spend["this_month"].values()) + sum(r[2] for r in listed if r[0] >= month)        # the cap: from the 1st, whenever the loop began
         counted_month = month_spend if began <= month else sum(spend["maximum"].values()) + elsewhere(None)
-        return Snapshot(now, ads, products, len(orders), len(self.processed & set(when)), month_spend,
-                        made - sum(spend["maximum"].values()) - elsewhere(None) - sum(c for d, c in self.costs if d >= began), **self.manual,
-                        net_result_month=made_month - counted_month - sum(c for d, c in self.costs if d >= max(month, began)),
-                        spend_today=sum(spend["today"].values()) + day_of(today), spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems)
+        early = sum(c for d, c in self.costs if d < began)
+        result = sum(earned.values()) - refund_loss(alive) - sum(lost_goods.values()) - sum(spend["maximum"].values()) - elsewhere(None) - sum(c for d, c in self.costs if d >= began)
+        result_month = (sum(earned[i] for i in in_month) - refund_loss(in_month) - sum(x for i, x in lost_goods.items() if when[i] >= month)
+                        - counted_month - sum(c for d, c in self.costs if d >= max(month, began)))
+        return Snapshot(now, ads, products, len(alive), len(self.processed & set(alive)), month_spend, result, **{**self._processor(today, seen, when), **self.manual},
+                        net_result_month=result_month, spend_today=sum(spend["today"].values()) + day_of(today),
+                        spend_yesterday=sum(spend["yesterday"].values()) + day_of(today - dt.timedelta(days=1)), problems=problems,
+                        remarks=[f"costs of {early:.2f} USD from before {began} are in state/costs.csv and not in the result"] if early else [])
+
+    def _processor(self, today: dt.date, seen: dict, when: dict) -> dict:
+        """Disputes and payouts from Shopify Payments, when the store uses it and the scopes are there. Nothing = unknown, and the trips stay off."""
+        scopes, out = getattr(self.shop, "scopes", set()), {}
+        at = lambda x: dt.datetime.fromisoformat(x.replace("Z", "+00:00")).date()       # noqa: E731
+        if "read_shopify_payments_disputes" in scopes and (found := self.shop.disputes()) is not None:
+            out["disputes_30d"] = sum(d["type"] == "CHARGEBACK" and (today - at(d["initiatedAt"])).days < 30 for d in found)
+            out["prepaid_orders_30d"] = sum((today - when[i]).days < 30 and o.get("displayFinancialStatus") in ("PAID", "PARTIALLY_REFUNDED", "REFUNDED") for i, o in seen.items() if i in when)
+        if "read_shopify_payments_payouts" in scopes and (found := self.shop.payouts()) is not None:
+            waiting = [at(p["issuedAt"]) for p in found if p["status"] in ("SCHEDULED", "IN_TRANSIT", "FAILED") and overdue(today, at(p["issuedAt"]))]
+            out["payout_days_late"] = max((sum((d + dt.timedelta(days=k)).weekday() < 5 for k in range(1, (today - d).days + 1)) for d in waiting), default=0)
+        return out
 
     def pause_ad(self, ad_id):
         self.meta.set_status(ad_id, "PAUSED")
@@ -208,16 +316,16 @@ class LiveWorld:
     def unpublish(self, product_id):
         self.shop.set_status(f"gid://shopify/Product/{product_id}", "DRAFT")
 
-    def pause_elsewhere(self) -> int:
+    def pause_elsewhere(self) -> tuple[list[str], list[str]]:
         """Stop everything means every platform this code can reach."""
-        return self.tiktok.pause_all() if self.tiktok else 0
+        return pause_reachable(None, *(c for c, _ in self.platforms))
 
     def emergency(self) -> tuple[list[str], list[str]]:
-        return pause_reachable(self.meta, self.tiktok)
+        return pause_reachable(self.meta, *(c for c, _ in self.platforms))
 
     def ad_state(self, ad_id):
         d = self.meta.read(ad_id)
         return d["status"] == "ACTIVE", self._usd(d.get("daily_budget") or 0)
 
     def product_active(self, product_id):
-        return self.shop.product(f"gid://shopify/Product/{product_id}")["status"] == "ACTIVE"
+        return ((self.shop.product(f"gid://shopify/Product/{product_id}") or {}).get("status")) in ON_SALE

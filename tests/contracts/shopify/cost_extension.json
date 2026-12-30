@@ -1,0 +1,28 @@
+{
+ "source_url": "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "Only the `extensions` part is shown on the page. Same keys our client reads when throttled. The page has no sample of the THROTTLED error itself.",
+ "scopes": [],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Shopify-GraphQL-Cost-Debug": "1"
+  },
+  "body": "any query"
+ },
+ "response": {
+  "extensions": {
+   "cost": {
+    "requestedQueryCost": 101,
+    "actualQueryCost": 46,
+    "throttleStatus": {
+     "maximumAvailable": 2000,
+     "currentlyAvailable": 1954,
+     "restoreRate": 100
+    }
+   }
+  }
+ }
+}

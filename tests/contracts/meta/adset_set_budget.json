@@ -1,0 +1,18 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v27.0/<AD_SET_ID>",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>",
+   "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "body": "daily_budget=1500"
+ },
+ "response": {
+  "success": true
+ },
+ "notes": "Minor unit (offset 100, or 1 for CLP COP CRC HUF ISK IDR JPY KRW PYG TWD VND). At most 4 changes an hour per ad set, one edit per object every 30 seconds. execution_options=[\"validate_only\"] tests it without a change and answers {\"success\": true}."
+}

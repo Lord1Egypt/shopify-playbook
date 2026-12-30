@@ -1,0 +1,33 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/shopifyPaymentsAccount",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides).",
+ "scopes": [
+  "not stated on the page"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query ShopifyPaymentsShowBalance {\n  shopifyPaymentsAccount {\n    balance {\n      amount\n      currencyCode\n    }\n  }\n}",
+   "variables": {}
+  }
+ },
+ "response": {
+  "data": {
+   "shopifyPaymentsAccount": {
+    "balance": [
+     {
+      "amount": "0.0",
+      "currencyCode": "USD"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -48,5 +48,5 @@ Trip limits are know-how unless the register cites a fact. A tripped line stops 
 | 6 | Orders by API against orders processed and supplier orders | 1 missing or 1 double | Backfill or cancel | `auto.webhook_loss`, `auto.duplicate_supplier_order` |
 | 7 | Prices, currency and product count against last snapshot | change over 20%, under cost, count down 5% | Restore snapshot, hold orders | `auto.wrong_price`, `auto.product_deletion` |
 | 8 | Stock cover, unshipped age, tracking without a scan | 3 days; 48 h; 72 h | Pause that product's ads, message buyers | `supplier.stockout`, `supplier.fake_tracking` |
-| 9 | Refunds, disputes, same-defect tags, unanswered mail | 10% of orders; 0.5%; 3; 24 h | Unpublish the SKU or refund first | `product.defective_batch`, `payments.dispute_spike` |
+| 9 | Refunds, disputes, same-defect tags, unanswered mail | 10% of orders; 0.5% (`rb.dispute` for the steps); 3; 24 h | Unpublish the SKU or refund first | `product.defective_batch`, `payments.dispute_spike` |
 | 10 | Test checkout, purchase events / orders, blended CPA; COD delivered rate | 2 failed; outside 0.6 to 1.2; above break-even 3 days; 10 points under plan | Checkout down: ads off, roll back. Refusals: stop the worst city and campaign, halve the rest | `store.checkout_down`, `ads.tracking_broken`, `cod.refusal_spike` |

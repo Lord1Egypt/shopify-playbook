@@ -1,0 +1,33 @@
+{
+ "source_url": "https://business-api.tiktok.com/portal/docs/marketing-api-authentication/v1.3",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "auth_code: 1 hour, one use. The Marketing API token does not expire; it dies when the advertiser cancels the authorization.",
+ "request": {
+  "method": "POST",
+  "path": "https://business-api.tiktok.com/open_api/v1.3/oauth2/access_token/",
+  "headers": {
+   "Content-Type": "application/json"
+  },
+  "body": {
+   "app_id": "{{app_id}}",
+   "secret": "{{secret}}",
+   "auth_code": "{{auth_code}}"
+  }
+ },
+ "response": {
+  "message": "OK",
+  "code": 0,
+  "data": {
+   "access_token": "xxxxxxxxxxxxx",
+   "scope": [
+    4
+   ],
+   "advertiser_ids": [
+    "123456789",
+    "123456781"
+   ]
+  },
+  "request_id": "2020042715295501023125104093250"
+ }
+}

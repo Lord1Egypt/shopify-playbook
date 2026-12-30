@@ -1,0 +1,17 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/rest/auth",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "request": {
+  "method": "POST",
+  "path": "https://www.googleapis.com/oauth2/v3/token",
+  "form": {
+   "grant_type": "refresh_token",
+   "client_id": "CLIENT_ID",
+   "client_secret": "CLIENT_SECRET",
+   "refresh_token": "REFRESH_TOKEN"
+  }
+ },
+ "response": null,
+ "notes": "Request is the documented sample; no answer is printed there. A service account signs a JWT with scope https://www.googleapis.com/auth/adwords instead and needs no `sub`."
+}

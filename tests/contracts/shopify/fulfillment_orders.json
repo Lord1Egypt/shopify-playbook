@@ -1,0 +1,60 @@
+{
+ "source_url": "https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/build-fulfillment-solutions",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "Documented sample cut: destination, assignedLocation, merchantRequests and totalQuantity taken out of the query and the answer (an address needs protected customer data level 2; the page's own answer omits totalQuantity). Fulfil only when supportedActions holds CREATE_FULFILLMENT.",
+ "scopes": [
+  "read_merchant_managed_fulfillment_orders",
+  "read_third_party_fulfillment_orders"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query getOrderByID {\n  order(id: \"gid://shopify/Order/4057210552342\") {\n    id\n    name\n    fulfillmentOrders(first: 10) {\n      edges {\n        node {\n          id\n          status\n          requestStatus\n          supportedActions {\n            action\n          }\n          lineItems(first: 1) {\n            edges {\n              node {\n                id\n                remainingQuantity\n                inventoryItemId\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+   "variables": {}
+  }
+ },
+ "response": {
+  "data": {
+   "order": {
+    "id": "gid://shopify/Order/4057210552342",
+    "name": "#1007",
+    "fulfillmentOrders": {
+     "edges": [
+      {
+       "node": {
+        "id": "gid://shopify/FulfillmentOrder/5012074758166",
+        "status": "OPEN",
+        "requestStatus": "UNSUBMITTED",
+        "supportedActions": [
+         {
+          "action": "CREATE_FULFILLMENT"
+         },
+         {
+          "action": "MOVE"
+         }
+        ],
+        "lineItems": {
+         "edges": [
+          {
+           "node": {
+            "id": "gid://shopify/FulfillmentOrderLineItem/10907791786006",
+            "remainingQuantity": 3,
+            "inventoryItemId": "gid://shopify/InventoryItem/19848972992534"
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/productUpdate",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Request = exactly what Shopify.set_status sends. The documented argument is `product: ProductUpdateInput`; `input: ProductInput` is deprecated.",
+ "scopes": [
+  "write_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($product: ProductUpdateInput!) { productUpdate(product: $product) { product { id status } userErrors { field message } } }",
+   "variables": {
+    "product": {
+     "id": "gid://shopify/Product/77",
+     "status": "DRAFT"
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "productUpdate": {
+    "product": {
+     "id": "gid://shopify/Product/77",
+     "status": "DRAFT"
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

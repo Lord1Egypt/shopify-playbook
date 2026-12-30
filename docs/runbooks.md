@@ -7,10 +7,9 @@ Unmarked thresholds and times are know-how: replace them with the owner's own nu
 
 | State | Parts |
 |---|---|
-| Built | `playbook/ops/guard.py`: limits, approvals, stop switch, log. `loop.py`: daily decisions. `shopify.py`: read orders and one product, set prices, set status. `meta.py`: read ad sets and spend, create a PAUSED campaign, set ad set budget, pause or activate. `tiktok.py`: read spend, pause all. `live.py`: joins them into one snapshot. Rehearsal on fake data |
-| Built, never run on a real store | `live.py`. Pass `rb.go-live` first |
-| Not built | ad sets and ads by code, product creation, publishing, refunds, supplier orders, fulfilment, tracking upload, courier files, disputes, payouts, bank, Etsy, Amazon, noon, Trendyol, Google and TikTok budgets (Google cost is read from a file you fill). Do these by connector, dashboard or export, and write the action down |
-| Blind spots of the live loop | disputes, late payouts and prepaid order counts come from no API: put them in the `[manual]` table of `state/products.toml` (`prepaid_orders_30d`, `disputes_30d`, `payout_days_late`) or those three trips never fire. TikTok spend is read, and paused when everything stops, with `OTHER_ADS=tiktok` (`TIKTOK_ADVERTISER_ID`, `TIKTOK_ACCESS_TOKEN`, `TIKTOK_TO_USD` when the account is not in dollars); its ad groups carry the same ` [pb:PRODUCT_ID]` tag, budgets there stay manual. Google, Snapchat and the rest: `OTHER_ADS=csv` and one row a day and product in `state/other_ads.csv` (`date,usd,product,platform,orders`; tax on the ads included; `orders` only if you count them by link, code or campaign tag, else empty). They count in caps, result and cost per order, a missing day blocks raises, and every platform and product is judged like an ad set: what to pause there comes as a step by hand. A store without Meta leaves `META_AD_ACCOUNT_ID` out. Refused parcels are not seen: update `breakeven_cpa` when the rate moves. Ad sets of one product share its orders by spend: run one ad set per product. Untracked stock counts as unlimited, so a stockout at the supplier is not seen. A budget on the campaign is reported but cannot be capped |
+| Built and tested against the platforms' published documentation (`tests/contracts`), never run on a real account | `playbook/ops/shopify.py`: orders, one product, disputes and payouts of Shopify Payments, set prices, set status. `meta.py`: ad sets, spend, create a PAUSED campaign, budget, pause. `tiktok.py` and `google.py`: spend per product and day, pause everything. `guard.py`: limits, approvals, stop switch, log. `loop.py`: daily decisions. `live.py`: joins them into one snapshot. Pass `rb.go-live` first |
+| Not built | ads and ad sets by code, product creation, publishing, refunds, supplier orders, fulfilment, tracking upload, courier files, bank, Etsy, Amazon, noon, Trendyol, budgets on TikTok and Google. Do these by connector, dashboard or export, and write the action down |
+| Blind spots of the live loop | Without Shopify Payments, disputes, late payouts and prepaid order counts go by hand into `[manual]` of `state/products.toml` (`prepaid_orders_30d`, `disputes_30d`, `payout_days_late`), or those three trips never fire. Ads elsewhere: `OTHER_ADS=tiktok,google,csv`, only those that apply; `csv` = one row a day and product in `state/other_ads.csv` (`date,usd,product,platform,orders`; tax on the ads included; `orders` only if you count them by link, code or campaign tag, else empty; a platform that is off gets a 0). All count in caps, result and cost per order, a missing day blocks raises, and every platform and product is judged like an ad set: what to pause there comes as a step by hand. TikTok ad groups and Google campaigns carry the same ` [pb:PRODUCT_ID]` tag; Google Shopping rows find their product by the item id of Shopify's Google app. TikTok Smart+ needs TikTok's allowlist for a pause by API [F:tiktokapi.smartplus.allowlist], GMV Max is not in the report read here: write it in the file. Refused parcels are not seen: update `breakeven_cpa` when the rate moves. Ad sets of one product share its orders by spend, orders that came without an ad included: run one ad set per product. Untracked stock counts as unlimited. A budget on the campaign is reported but cannot be capped |
 
 **Rules for every runbook**
 1. Order: read, propose, approval, write, read back. A write with no read-back is not done.
@@ -39,14 +38,29 @@ Owner does: chooses, sets the limits, confirms residence and company.
 When: after the choice, before any API call.
 Needs: a machine with two system users: the agent's, and the executor's (example name `pbexec`).
 Steps
-1. Shopify: Dev Dashboard, new app, install on the own store. The admin no longer creates custom apps [F:shopify.api.custom_apps.admin_creation] [F:shopify.api.custom_apps.new_route]. Scopes for the loop: `read_orders`, `read_products`, `write_products`, `read_inventory` (know-how). Add `read_all_orders` before the store is 60 days old: without it older orders vanish from the read [F:shopify.api.orders.window_days] and the loss looks bigger than it is.
-2. The client asks for tokens itself; each lives 24 hours [F:shopify.api.client_credentials.hours].
-3. Meta: business portfolio, system user with access to this one ad account and page, token with `ads_read` and `ads_management` (know-how). For the Meta MCP the role must be Employee [F:meta.mcp.system_user_token]. Own account only: standard access is enough [F:meta.api.access].
-4. Second limit outside the code: ad account spending limit in Ads Manager = `ads_per_month`; a card with its own limit. How Meta behaves at the limit is an open gap: test it with a small one.
-5. File readable by the executor user alone (mode 600), names only shown here: `OWNER_KEY`, `SHOPIFY_SHOP` (*.myshopify.com), `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN`, `STORE_STARTED_AT` (ISO date the loop starts to count from, orders and ad spend alike: the opening day of a new store, the go-live day of a running one; ads need about 7 days after it before they can be judged), `OTHER_ADS` (`none`, `tiktok` or `csv`), `ACCOUNT_TO_USD` (USD for one unit of the ad account's currency; required when it is not USD), `AD_TAX` (tax the platform adds to ad spend and the owner cannot reclaim, `0.14` in Egypt; `show` the country), `OWNER_LANG` (ar-EG, ar, en, de, tr), `OWNER_CURRENCY` (example `SAR:3.75`, units for one USD, shown next to the dollars), `PLATFORM_LIMITS_SET=yes` (only after the limits of step 4 exist; `live write` refuses without it), `READ_ALL_ORDERS=yes` once that scope is granted (without it a store older than 60 days is refused).
+1. Connect the platforms: `rb.connect`, reading rights only at first.
+2. Second limit outside the code: ad account spending limit in Ads Manager = `ads_per_month`; a card with its own limit. How Meta behaves at the limit is an open gap: test it with a small one.
+3. File readable by the executor user alone (mode 600), names only shown here:
+
+| Name | Holds |
+|---|---|
+| `OWNER_KEY` | the owner's signing key |
+| `SHOPIFY_SHOP`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` | *.myshopify.com, app settings page |
+| `STORE_STARTED_AT` | day the loop starts to count orders and ad spend: opening day of a new store, go-live day of a running one. Ads need about 7 days after it before they can be judged |
+| `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN` | leave out when the store has no Meta ads |
+| `ACCOUNT_TO_USD` | USD for one unit of the Meta account's currency, when it is not USD |
+| `OTHER_ADS` | `none`, or a list of `tiktok`, `google`, `csv` |
+| `TIKTOK_ADVERTISER_ID`, `TIKTOK_ACCESS_TOKEN`, `TIKTOK_TO_USD` | the last only when the account is not in USD |
+| `GOOGLE_ADS_CUSTOMER_ID`, `GOOGLE_ADS_KEY_FILE`, `GOOGLE_TO_USD`, `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | key file = path of the service account's JSON; the last only through a manager account |
+| `AD_TAX` | tax the platform adds and the owner cannot reclaim: `0.14` for an unregistered owner in Egypt |
+| `OWNER_LANG`, `OWNER_CURRENCY` | ar-EG, ar, en, de, tr; `SAR:3.75` = units for one USD |
+| `PLATFORM_LIMITS_SET=yes` | only after step 2; `live write` refuses without it |
+
+4. `[store] cash_on_delivery = true` in `state/products.toml` when buyers pay at the door: without it unpaid orders are not counted as sales.
+5. A token that expires shows as "cannot reach a platform". One such run reports, two in a row pause every ad that can still be reached.
 6. The executor runs its own copy of the repo. The agent user must not read `OWNER_KEY`, nor write that copy's code, `data/ops/policy.toml` or `state/ops/`: whoever can edit the code that holds the key has no gate. The owner looks at every change of `state/products.toml`. `ops approve` and `ops mandate` ask for a terminal, but a program can fake one: the separate key is the only real gate.
 7. `python3 -m playbook ops live read` prints what the platforms say; `live dry` decides and touches nothing; `live write` acts inside the policy. `state/processed.txt` holds one Shopify order id per line (digits or the whole `gid://`), added after the order went to the supplier or courier.
-8. `state/products.toml`, one table per product, numbers of the Shopify id as name. `landed_cost`, `breakeven_cpa`, `median_cpa` in USD; `approved_price` in the store's currency and equal to the cheapest variant:
+8. `state/products.toml`, one table per product, retired ones included, numbers of the Shopify id as name. `landed_cost`, `breakeven_cpa`, `median_cpa` in USD; `approved_price` in the store's currency and equal to the cheapest variant:
 ```toml
 [product.1234567890]
 landed_cost = 18.0
@@ -146,6 +160,23 @@ Check: spend in the file = spend in Google Ads; orders tagged with the campaign 
 Stop if: account suspended (freeze, no second account), dealer price or stock not confirmed for a week, break-even click price under the market's.
 Undo: pause the campaign; free listings stay.
 Owner does: opens and verifies both accounts, pays, signs with the supplier.
+## rb.connect Connect a store and ad accounts
+When: the owner has said which store and which ad accounts. Start with a test store: it is free and cannot sell.
+Needs: the owner at a screen. Every step below is the owner's: accounts, approvals and keys. Keys go straight into the file of `rb.secrets`, never into a chat or the repo.
+Steps
+1. Test store: Dev Dashboard > Stores > Create store > type Dev. Same organization as the app, else the token fails with `shop_not_permitted`. A dev store never becomes a real one.
+2. Shopify app: Dev Dashboard > Apps > Create app > Start from Dev Dashboard. Versions page: webhooks API version 2026-10, scopes, Release. Reading: `read_orders`, `read_products`, `read_inventory`, `read_all_orders`, and with Shopify Payments `read_shopify_payments_disputes`, `read_shopify_payments_payouts`. The loop's writes add `write_products`. New scopes need a new release and the owner's approval in the store.
+3. App > Settings > Access requests > Protected customer data access > select it > Request access: without it orders are refused, granted at once. Names and addresses (level 2) only when orders go to a supplier by code.
+4. App > Install app > the store. App > Settings: client id and secret into the secrets file. The admin of a store no longer creates such apps [F:shopify.api.custom_apps.admin_creation].
+5. One order through the test gateway and one with a manual method, `[store] count_test_orders = true` (refused outside a dev store), then `python3 -m playbook ops live read`.
+6. Meta: app with the Marketing API use case; Business Settings > System Users > Add, role Employee; give it the app and this one ad account; Generate Token with `ads_read`. The owner's own account needs no review [F:metaapi.own_account.review]. Writes later: a token with `ads_management`. Write down the day the token ends [F:metaapi.token.system.expiry].
+7. TikTok: developer profile, then an app with "Read Ad Account Information", "Read Ad Groups", "Consolidated Report" [F:tiktokapi.scope.readonly]; pausing adds the ad group update scope. Review takes days [F:tiktokapi.app.review_days]. Open the authorization address, approve. There is no sandbox any more [F:tiktokapi.sandbox.status]: test on an account with no active ads.
+8. Google Ads: Google Cloud project, enable the Google Ads API, service account with a JSON key; Google Ads > Admin > Access and security > Users: add the service account's e-mail, Read only for reports, Standard for pausing; API access level Explorer [F:googleads.api.explorer_auto]. No developer token is sent any more [F:gadsapi.token.header].
+9. Then `rb.go-live`.
+Check: `ops live read` shows the store's orders and yesterday's spend as the screens do.
+Stop if: a platform asks for a scope beyond this list, or a key was pasted anywhere else: revoke it and make a new one.
+Undo: uninstall the app, delete the system user, remove the service account. The store and the ads stay as they are.
+Owner does: all of it; about an hour, TikTok's review apart.
 ## rb.go-live From rehearsal to live writes
 When: before the first write by code, and again after an API version, currency or product id change.
 Needs: `rb.secrets` done.
@@ -158,7 +189,7 @@ Steps
 5. Live, first two weeks: `python3 -m playbook ops live write`. Without a signature the guard lets it only pause ads, lower budgets and unpublish. Raises become requests.
 6. Then single approvals. The owner runs `python3 -m playbook ops requests` and `python3 -m playbook ops approve <id>` in the executor's account. Valid 24 hours, for one write, for exactly those numbers.
 7. After 10 good approvals of one kind: a mandate, `python3 -m playbook ops mandate raise_budget,5,50,7` (kind, USD a day, USD in total, days; at most 14 days). Allowed kinds are in `policy.toml`.
-8. The switch has two strengths: `ops stop "reason"` blocks new spending and leaves running ads on; `ops stop "PAUSE ALL reason"` also pauses every ad at the next `live write`. Test it once: `python3 -m playbook ops stop "test"`, see that a raise is refused, the owner deletes `state/ops/STOP`.
+8. The switch has two strengths: `ops stop "reason"` blocks new spending and leaves running ads on; `ops pause-all` also pauses every ad at the next `live write`. The file `state/ops/STOP` alone is a stop, whatever is in it. Test it once: `python3 -m playbook ops stop "test"`, see that a raise is refused, the owner deletes `state/ops/STOP`.
 Check: `python3 -m playbook ops log --days 20` says "log intact". Approvals and mandates are in the log too.
 Stop if: any write did not read back, the log is broken, or the owner cannot say why an action ran.
 Undo: `ops stop`, then stage 2.
@@ -168,11 +199,11 @@ When: every day at a fixed hour after the ad account's day closed, plus a second
 Needs: stage from `rb.go-live`; `state/products.toml`; `state/processed.txt` up to date.
 Steps
 1. `python3 -m playbook ops log --days 5`: last run finished, switch off.
-2. `docs/failures.md`, the ten first-hour lines. By hand, because the code does not see them: disputes, payouts due against bank, COD cash with the courier, notices from platforms, test checkout, yesterday's row for every platform in `state/other_ads.csv`.
+2. `docs/failures.md`, the ten first-hour lines. By hand, because the code does not see them: disputes and payouts outside Shopify Payments, payouts due against bank, COD cash with the courier, notices from platforms, test checkout, yesterday's row for every platform in `state/other_ads.csv`.
 3. Orders: hand each new paid or confirmed order to the supplier or courier, then append its Shopify id to `state/processed.txt`.
 4. Dry run, read it, then live: `python3 -m playbook ops live dry`, `python3 -m playbook ops live write`.
-5. What the loop does. Stop everything: spend over 110% of the daily cap, month cap, month or total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or over 10% refunds (from 10 orders on), the latter also unpublishes. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%, or undecided after 5 x; from 10 orders on, lower by 30% when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less, never while something is wrong. A write that crashed halfway blocks its own repeat: look at the platform, then `python3 -m playbook ops resolve <id>,happened` or `<id>,not-happened`.
-5a. Stop everything now: `python3 -m playbook ops stop "PAUSE ALL"`, then `ops live write`. It also works over an older stop, and with one expired token: every platform is paused on its own and the text names what is left for a person. Plain `ops stop` leaves the ads running.
+5. What the loop does. Stop everything: spend over 110% of the daily cap, month cap, month or total loss limit, price more than 20% off the approved one. Per product: pause under 3 days of stock or when refunds are over 10% of sales with 90% certainty, the latter also unpublishes. An ad whose product is not on sale is paused. Per ad set, after 1 x break-even: kill when the chance of a winner is under 10%, or undecided after 5 x; from 10 orders on, lower by 30%, at most every 3 days, when the last 7 days cost over 80% of break-even, pause over 130%; ask for +30% at 70% or less, never while something is wrong. A write that crashed halfway blocks its own repeat: look at the platform, then `python3 -m playbook ops resolve <id>,happened` or `<id>,not-happened`.
+5a. Stop everything now: `python3 -m playbook ops pause-all`, then `python3 -m playbook ops live write`. It also works over an older stop, and with one expired token: every platform is paused on its own and the text names what is left for a person. Plain `ops stop` leaves the ads running.
 5b. Several stores: `python3 -m playbook ops total store1/state/ops,store2/state/ops --limit 2000`. At the limit it puts `PAUSE ALL` in every store; run each `live write` again and it pauses every ad.
 6. Send the owner the printed text, plus the hand checks. One message a day.
 7. Answer customers with `support.<language>`; refunds are asked with `approvals.<language>` key `refund`.
@@ -257,7 +288,7 @@ Steps
 3. Collect `evidence_always` and the row for the reason. Unedited screenshots only.
 4. Fill `letter`, submit once in the processor's screen (no code for it).
 5. Same buyer: stop new orders until closed. Same product or lot: count, go to `rb.bad-batch` at 3.
-6. Ratio by hand: disputes / card orders of the month. Act at 0.5%, stop ads at 0.9%. Visa's line is 1.5% [F:visa.vamp.ratio.2026], 2.2% in CEMEA [F:visa.vamp.ratio.cemea], both with a monthly count; fraud reports count too [F:visa.vamp.formula].
+6. Ratio by hand: disputes / card orders of the month. Act at 0.5% (the loop reports it and stops raising), pause the products that cause them at 0.9%, everything at 1.5% with 10 or more. Visa's line is 1.5% [F:visa.vamp.ratio.2026], 2.2% in CEMEA [F:visa.vamp.ratio.cemea], both with a monthly count; fraud reports count too [F:visa.vamp.formula].
 Check: status "submitted" before the deadline; result noted in the order line of the month.
 Stop if: ratio over 1% two months running: close the product that drives it.
 Owner does: approves accepting a loss over the refund limit; signs if the bank asks.

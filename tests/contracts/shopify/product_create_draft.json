@@ -1,0 +1,39 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/productCreate",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Send status DRAFT always: the page states no default. The new product is unpublished and has only its first variant. The page has no sample with status. No idempotency key is described: after a timeout look for the handle before creating again.",
+ "scopes": [
+  "write_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($product: ProductCreateInput!) { productCreate(product: $product) { product { id status } userErrors { field message } } }",
+   "variables": {
+    "product": {
+     "title": "Fixture product",
+     "status": "DRAFT",
+     "descriptionHtml": "<p>Text</p>",
+     "vendor": "Fixture"
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "productCreate": {
+    "product": {
+     "id": "gid://shopify/Product/78",
+     "status": "DRAFT"
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

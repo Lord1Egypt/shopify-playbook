@@ -1,0 +1,305 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Order",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Request = exactly what Shopify.orders_since sends. Every field and its nullability checked on the Order, LineItem and OrderDisplayFinancialStatus pages. Values are made up to cover the cases: 3 = goods returned with no money back (total 0, refunded 0), 4 and 5 = never paid, 6 = deleted variant and the status added in 2026-10, 7 = test order. Combinations of values are ours, not a documented record.",
+ "scopes": [
+  "read_orders",
+  "protected customer data level 1"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($after: String, $q: String!) { orders(first: 100, after: $after, query: $q, sortKey: UPDATED_AT) {\n          pageInfo { hasNextPage endCursor }\n          nodes { id name createdAt updatedAt cancelledAt test displayFinancialStatus displayFulfillmentStatus\n            currentTotalPriceSet { shopMoney { amount currencyCode } }\n            originalTotalPriceSet { shopMoney { amount } }\n            totalRefundedSet { shopMoney { amount } }\n            lineItems(first: 50) { nodes { quantity variant { id product { id } } } } } } }",
+   "variables": {
+    "after": null,
+    "q": "updated_at:>='2026-05-01'"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "orders": {
+    "pageInfo": {
+     "hasNextPage": false,
+     "endCursor": "c1"
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/Order/1",
+      "name": "#1001",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "PAID",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "0.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": {
+          "id": "gid://shopify/ProductVariant/1",
+          "product": {
+           "id": "gid://shopify/Product/77"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/Order/2",
+      "name": "#1002",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "PARTIALLY_REFUNDED",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "23.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "23.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": {
+          "id": "gid://shopify/ProductVariant/1",
+          "product": {
+           "id": "gid://shopify/Product/77"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/Order/3",
+      "name": "#1003",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "PENDING",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "0.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "0.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": {
+          "id": "gid://shopify/ProductVariant/1",
+          "product": {
+           "id": "gid://shopify/Product/77"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/Order/4",
+      "name": "#1004",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "VOIDED",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "0.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": {
+          "id": "gid://shopify/ProductVariant/1",
+          "product": {
+           "id": "gid://shopify/Product/77"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/Order/5",
+      "name": "#1005",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "EXPIRED",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "0.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": {
+          "id": "gid://shopify/ProductVariant/1",
+          "product": {
+           "id": "gid://shopify/Product/77"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/Order/6",
+      "name": "#1006",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "PAID",
+      "displayFulfillmentStatus": "FULFILLMENT_NOT_REQUIRED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "0.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": null
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/Order/7",
+      "name": "#1007",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": true,
+      "displayFinancialStatus": "PAID",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "0.0"
+       }
+      },
+      "lineItems": {
+       "nodes": [
+        {
+         "quantity": 1,
+         "variant": {
+          "id": "gid://shopify/ProductVariant/1",
+          "product": {
+           "id": "gid://shopify/Product/77"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

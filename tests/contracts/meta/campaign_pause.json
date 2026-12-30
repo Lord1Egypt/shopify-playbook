@@ -1,0 +1,18 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/campaigns",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v27.0/<CAMPAIGN_ID>",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>",
+   "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "body": "status=PAUSED"
+ },
+ "response": {
+  "success": true
+ },
+ "notes": "Fewer writes for an emergency stop: every ad set below becomes CAMPAIGN_PAUSED."
+}

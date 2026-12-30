@@ -1,0 +1,106 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Order",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Fields and nullability from the Order, OrderRiskSummary, CustomerJourneySummary, CustomerVisit and UTMParameters pages. `ready` false = sessions not attributed yet, read again later; customerJourneySummary, both visits and utmParameters can be null. risk.recommendation: ACCEPT, CANCEL, INVESTIGATE, NONE. Values made up. customerOrderIndex start (0 or 1) is not stated on the page.",
+ "scopes": [
+  "read_orders",
+  "protected customer data level 1"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query($after: String, $q: String!) { orders(first: 50, after: $after, query: $q, sortKey: UPDATED_AT) { pageInfo { hasNextPage endCursor } nodes { id name createdAt updatedAt cancelledAt test displayFinancialStatus displayFulfillmentStatus paymentGatewayNames currentTotalPriceSet { shopMoney { amount currencyCode } } originalTotalPriceSet { shopMoney { amount currencyCode } } totalRefundedSet { shopMoney { amount currencyCode } } netPaymentSet { shopMoney { amount currencyCode } } refunds { id totalRefundedSet { shopMoney { amount currencyCode } } } risk { recommendation } customerJourneySummary { ready customerOrderIndex daysToConversion firstVisit { occurredAt source landingPage utmParameters { source medium campaign content term } } lastVisit { occurredAt source landingPage utmParameters { source medium campaign content term } } } } } }",
+   "variables": {
+    "after": null,
+    "q": "updated_at:>='2026-05-01'"
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "orders": {
+    "pageInfo": {
+     "hasNextPage": false,
+     "endCursor": "c1"
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/Order/1",
+      "name": "#1001",
+      "createdAt": "2026-05-06T08:10:00Z",
+      "updatedAt": "2026-05-08T08:10:00Z",
+      "cancelledAt": null,
+      "test": false,
+      "displayFinancialStatus": "PARTIALLY_REFUNDED",
+      "displayFulfillmentStatus": "UNFULFILLED",
+      "paymentGatewayNames": [
+       "shopify_payments"
+      ],
+      "currentTotalPriceSet": {
+       "shopMoney": {
+        "amount": "23.0",
+        "currencyCode": "USD"
+       }
+      },
+      "originalTotalPriceSet": {
+       "shopMoney": {
+        "amount": "46.0",
+        "currencyCode": "USD"
+       }
+      },
+      "totalRefundedSet": {
+       "shopMoney": {
+        "amount": "23.0",
+        "currencyCode": "USD"
+       }
+      },
+      "netPaymentSet": {
+       "shopMoney": {
+        "amount": "23.0",
+        "currencyCode": "USD"
+       }
+      },
+      "refunds": [
+       {
+        "id": "gid://shopify/Refund/1",
+        "totalRefundedSet": {
+         "shopMoney": {
+          "amount": "23.0",
+          "currencyCode": "USD"
+         }
+        }
+       }
+      ],
+      "risk": {
+       "recommendation": "INVESTIGATE"
+      },
+      "customerJourneySummary": {
+       "ready": true,
+       "customerOrderIndex": 0,
+       "daysToConversion": 1,
+       "firstVisit": {
+        "occurredAt": "2026-05-05T08:00:00Z",
+        "source": "Facebook",
+        "landingPage": "https://x.myshopify.com/products/a",
+        "utmParameters": {
+         "source": "facebook",
+         "medium": "paid",
+         "campaign": "bottle",
+         "content": "ad1",
+         "term": null
+        }
+       },
+       "lastVisit": null
+      }
+     }
+    ]
+   }
+  }
+ }
+}

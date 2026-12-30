@@ -1,0 +1,56 @@
+{
+ "source_url": "https://developers.facebook.com/docs/marketing-api/insights/",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "GET",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/insights",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "params": {
+   "level": "adset",
+   "time_range": {
+    "since": "2026-12-28",
+    "until": "2026-12-29"
+   },
+   "time_increment": "1",
+   "fields": "adset_id,adset_name,spend,impressions,clicks,actions",
+   "limit": 500
+  }
+ },
+ "response": {
+  "data": [
+   {
+    "adset_id": "<AD_SET_ID>",
+    "adset_name": "Chair test [pb:1234567890]",
+    "spend": "14.68",
+    "impressions": "1079",
+    "clicks": "31",
+    "actions": [
+     {
+      "action_type": "omni_purchase",
+      "value": "2"
+     },
+     {
+      "action_type": "offsite_conversion.fb_pixel_purchase",
+      "value": "2"
+     },
+     {
+      "action_type": "link_click",
+      "value": "25"
+     }
+    ],
+    "date_start": "2026-12-28",
+    "date_stop": "2026-12-28"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "MAZDZD",
+    "after": "MQZDZD"
+   }
+  }
+ },
+ "notes": "Envelope, string-typed metrics, date_start/date_stop and paging come from the documented sample (see insights_ad_sample); the row's values are ours. `actions` is missing when there are none. An ad set without delivery has no row. paging.next is present only when more rows follow. Field and enum names checked against Meta's own SDK facebook-business 27.0.2 (PyPI, 2026-12-18)."
+}

@@ -1,0 +1,33 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/reference/rpc/v26/MutateCampaignBudgetsRequest",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/campaignBudgets:mutate",
+  "headers": {
+   "Content-Type": "application/json",
+   "Authorization": "Bearer ACCESS_TOKEN",
+   "login-customer-id": "LOGIN_CUSTOMER_ID (only through a manager account)"
+  },
+  "body": {
+   "operations": [
+    {
+     "updateMask": "amount_micros",
+     "update": {
+      "resourceName": "customers/CUSTOMER_ID/campaignBudgets/BUDGET_ID",
+      "amountMicros": "10000000"
+     }
+    }
+   ]
+  }
+ },
+ "response": {
+  "results": [
+   {
+    "resourceName": "customers/CUSTOMER_ID/campaignBudgets/BUDGET_ID"
+   }
+  ]
+ },
+ "notes": "One million micros = one currency unit, whatever the currency. The amount must be a multiple of the currency's minimum unit (NON_MULTIPLE_OF_MINIMUM_CURRENCY_UNIT) and above the campaign's minimum (BUDGET_BELOW_PER_DAY_MINIMUM). Names and types checked against Google's own client library google-ads 35.2.0 (v26, PyPI, 2026-12-09). REST JSON: camelCase, int64 as strings, doubles as numbers."
+}

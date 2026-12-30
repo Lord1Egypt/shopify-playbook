@@ -6,6 +6,7 @@ The loop talks to a World. FakeWorld (fake.py) is for rehearsal; LiveWorld (live
 from __future__ import annotations
 
 import datetime as dt
+import math
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -26,6 +27,7 @@ class Ad:
     spend_total: float
     orders_total: int
     by_hand: bool = False   # on a platform this code cannot control: judged like the rest, paused or cut by a person
+    budget_known: bool = True       # False when the budget sits on the campaign
 
 
 @dataclass
@@ -39,7 +41,8 @@ class Product:
     sells_per_day: float
     active: bool
     orders_30d: int = 0
-    refunds_30d: int = 0
+    refunds_30d: float = 0  # by value: a full refund counts 1, a tenth of the price back 0.1
+    planned_refunds: float = 0.05
 
 
 @dataclass
@@ -58,6 +61,7 @@ class Snapshot:
     spend_today: float | None = None        # the whole ad account, untagged ads included
     spend_yesterday: float | None = None
     problems: list[str] = field(default_factory=list)       # what the reader could not make sense of
+    remarks: list[str] = field(default_factory=list)        # worth saying, changes no decision
 
 
 class World(Protocol):
@@ -85,6 +89,64 @@ class Report:
     numbers: dict = field(default_factory=dict)     # what `ops total` adds up over several stores
 
 
+def refunds_too_many(orders: int, refunds: float, limit: float, planned: float, sure: float = 0.9) -> bool:
+    """Is the true refund share over the limit, as far as these orders can tell? The plan weighs as much as 20 orders, so two refunds in ten do not close a product."""
+    a, b = 20 * planned + refunds, 20 * (1 - planned) + orders - refunds
+    if min(a, b) <= 0:
+        return refunds > 0
+    pts = [(k + 0.5) / 2000 for k in range(2000)]
+    logs = [(a - 1) * math.log(x) + (b - 1) * math.log(1 - x) for x in pts]
+    top = max(logs)
+    mass = [math.exp(v - top) for v in logs]
+    return sum(m for x, m in zip(pts, mass) if x > limit) / sum(mass) >= sure
+
+
+MAX_BLIND = 2       # live runs in a row that could not read the numbers: then everything is paused
+
+
+def blind(guard: Guard, rep: Report, why: str, world, dry_run: bool) -> Report:
+    """The numbers cannot be read. That must not switch the protection off: look at the spend alone, and never stay blind for long."""
+    rep.trips.append(f"cannot read the platforms ({why:.240}): nothing was judged, look at the ad account by hand now")
+    caps, note = guard.policy["caps_usd"], guard.state / "blind"
+    stop = []
+    if hasattr(world, "spend_only"):
+        try:
+            s = world.spend_only()
+            rep.trips += [f"spend unknown: {x}" for x in s["blind"]]
+            if not max(s["today"], s["yesterday"]) <= caps["ads_per_day"] * guard.policy["trips"]["spend_over_cap"]:       # "not <=" so that nan stops too
+                stop.append(f"ad spend {max(s['today'], s['yesterday']):.2f} USD in a day against a cap of {caps['ads_per_day']}")
+            if not s["this_month"] < caps["ads_per_month"]:
+                stop.append(f"ad spend this month {s['this_month']:.2f} USD reached the cap of {caps['ads_per_month']}")
+        except Exception as exc:
+            rep.trips.append(f"the ad spend cannot be read either ({exc!r:.160})")
+    if not dry_run:
+        try:
+            n = int(note.read_text() or 0) + 1 if note.exists() else 1
+        except (OSError, ValueError):
+            n = MAX_BLIND
+        safely(rep, lambda: note.write_text(str(n)), "count this blind run")
+        if n >= MAX_BLIND:
+            stop.append(f"{n} runs in a row could not read the numbers")
+        if stop and not guard.pause_all:
+            safely(rep, lambda: guard.stop("PAUSE ALL: " + "; ".join(stop)), "write the stop switch")
+        if (stop or guard.pause_all) and hasattr(world, "emergency"):
+            done, failed = world.emergency()
+            guard._log_safe("emergency_pause", done=done, failed=failed)
+            rep.done, rep.trips = rep.done + done, rep.trips + failed
+    rep.trips += stop
+    rep.stopped = guard.stopped
+    return rep
+
+
+def safely(rep: Report, do, what: str):
+    """A full disk or a broken file must never keep an ad running."""
+    try:
+        return do()
+    except Exception as exc:
+        rep.trips.append(f"could not {what} ({exc!r:.160})")
+        return None
+
+
 MAX_TEST = 5        # break-evens: a product still undecided here is dropped
 
 
@@ -96,14 +158,16 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     rep = Report(dry_run=dry_run)
     try:
         s = world.read()
+        if odd := [k for k in ("net_result", "net_result_month", "spend_month", "spend_today", "spend_yesterday") if (x := getattr(s, k)) is not None and not math.isfinite(x)]:
+            raise ValueError(f"{', '.join(odd)} is not a number: check state/costs.csv, state/other_ads.csv and state/products.toml")
     except Exception as exc:
-        rep.trips.append(f"cannot read the platforms ({exc!r:.200}): look at the ad account by hand now")
-        rep.stopped = guard.stopped
-        if "PAUSE ALL" in (rep.stopped or "") and not dry_run and hasattr(world, "emergency"):
-            done, failed = world.emergency()
-            guard._log_safe("emergency_pause", done=done, failed=failed)
-            rep.done, rep.trips = rep.done + done, rep.trips + failed
-        return rep
+        return blind(guard, rep, repr(exc), world, dry_run)
+    if not dry_run:
+        safely(rep, lambda: (guard.state / "blind").unlink(missing_ok=True), "clear the blind counter")
+        safely(rep, guard.see_stop, "read the audit log")
+        for w in safely(rep, guard.open_writes, "read the audit log") or []:
+            rep.trips.append(f"{w['kind']} {w['target']} was started on {w['at'][:16]} and nobody knows if it happened: look at the platform, then `ops resolve {w['id']},happened` or `not-happened`")
+    rep.notes += s.remarks
     rep.numbers = {"read_at": s.at.isoformat(), "net_result_total": round(s.net_result, 2), "net_result_month": round(s.net_result_month, 2), "spend_month": round(s.spend_month, 2)}
     caps, trips = guard.policy["caps_usd"], guard.policy["trips"]
     budgets = sum(a.daily_budget for a in s.ads if a.active)
@@ -112,10 +176,10 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     live = {"read_at": s.at, "ads_daily_budget_total": budgets, "ads_spent_today": today, "ads_spent_month": s.spend_month,
             "net_result_total": s.net_result, "net_result_month": s.net_result_month}
 
-    def act(a: Action, do, verify) -> bool:
+    def act(a: Action, do, verify, current=None) -> bool:
         """True when it was done, or would have been in a dry run."""
         try:
-            by = guard.execute(a, do, verify, live, dry_run).get("by")
+            by = guard.execute(a, do, verify, live, dry_run, current).get("by")
         except Refused as exc:
             if "needs the owner" in str(exc):
                 rep.asks.append({"id": a.id, "kind": a.kind, "target": a.target, "cost_usd": a.cost_usd, "params": a.params, "reason": a.reason, "undo": a.undo})
@@ -150,7 +214,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
             return
         if not act(Action("pause_ad", f"ad:{ad.id}", {}, 0, why, "activate_ad"), lambda p: world.pause_ad(ad.id), lambda: not world.ad_state(ad.id)[0]) and not dry_run:
             unpaused.add(ad.id)
-            guard.stop(f"ad {ad.id} could not be paused")
+            safely(rep, lambda: guard.stop(f"ad {ad.id} could not be paused"), "write the stop switch")
         ad.active = False
 
     def hide(p: Product, why: str):
@@ -160,8 +224,16 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         if ad.by_hand:
             by_hand(ad, kind, why) if kind == "lower_budget" else rep.notes.append(f"{ad.id}: good enough to raise by hand, inside ads_per_day: {why}")
             return True
+        try:
+            on, there = world.ad_state(ad.id)
+        except Exception as exc:
+            rep.trips.append(f"cannot read {ad.id} back before changing its budget ({exc!r:.120})")
+            return kind != "lower_budget"       # False makes the caller pause it
+        if not on or abs(there - ad.daily_budget) > 0.02:
+            rep.notes.append(f"{ad.id}: its budget is {there:.2f} now and was {ad.daily_budget:.2f} when the numbers were read, somebody changed it: left alone today")
+            return True
         a = Action(kind, f"ad:{ad.id}", {"from": ad.daily_budget, "to": new}, max(round(new - ad.daily_budget, 2), 0), why, f"back to {ad.daily_budget:.2f}")
-        return act(a, lambda p: world.set_budget(ad.id, p["to"]), lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02)
+        return act(a, lambda p: world.set_budget(ad.id, p["to"]), lambda: abs(world.ad_state(ad.id)[1] - new) < 0.02, lambda: world.ad_state(ad.id)[1])
 
     # 1. trouble first: a trip acts before any decision that rests on the same data
     age = (guard.clock() - s.at).total_seconds() / 3600
@@ -178,25 +250,28 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
         stop_all.append(f"total loss {s.net_result:.2f} USD reached the limit")
     if s.net_result_month <= -caps.get("month_loss_limit", float("inf")):
         stop_all.append(f"this month's loss {s.net_result_month:.2f} USD reached the limit")
-    if s.prepaid_orders_30d >= 100 and s.disputes_30d / s.prepaid_orders_30d > trips["dispute_rate"]:
-        stop_all.append(f"dispute rate {s.disputes_30d / s.prepaid_orders_30d:.2%}")
+    disputes = s.disputes_30d / s.prepaid_orders_30d if s.prepaid_orders_30d >= 100 else 0.0
+    if disputes > trips["dispute_rate"] and s.disputes_30d >= 10:
+        stop_all.append(f"dispute rate {disputes:.2%}")
+    elif disputes > trips.get("dispute_warn", 0.005):
+        s.problems.append(f"dispute rate {disputes:.2%} ({s.disputes_30d} in 30 days): `rb.dispute` today, no budget increases; from 0.9% pause the products that cause them")
     for p in s.products:
         old = prices.get(p.id)
         if old and abs(p.price / old - 1) * 100 > trips["price_change_pct"]:
             stop_all.append(f"price of {p.id} is {p.price} but the approved price is {old}")
             wrong_price.append(p)
-    if guard.stopped and "PAUSE ALL" in guard.stopped:      # the owner or `ops total` wants no spending, not only no new spending
+    if guard.pause_all:      # the owner or `ops total` wants no spending, not only no new spending
         stop_all.append("the stop switch says PAUSE ALL")
     if stop_all:
-        rep.trips += stop_all
+        rep.trips += stop_all + s.problems
         if not dry_run:
-            guard.stop("; ".join(stop_all))     # first, so a crash below still leaves the switch on
+            safely(rep, lambda: guard.stop("; ".join(stop_all)), "write the stop switch")     # first, so a crash below still leaves the switch on
         if not dry_run and hasattr(world, "pause_elsewhere"):
             try:
-                if n := world.pause_elsewhere():
-                    rep.done.append(f"pause_ad other platforms: {n} ad groups, stop everything")
-                    for ad in s.ads:
-                        ad.active = ad.active and not ad.id.startswith("other:tiktok:")
+                done, failed = world.pause_elsewhere()
+                rep.done, rep.trips = rep.done + done, rep.trips + failed
+                for ad in s.ads:        # what the API has paused needs no hand
+                    ad.active = ad.active and not any(ad.id.startswith(f"other:{x.split()[1].rstrip(':').lower()}:") for x in done)
             except Exception as exc:
                 rep.trips.append(f"the other ad platform could not be paused ({exc!r:.160}): do it by hand now")
         for ad in s.ads:
@@ -214,7 +289,7 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
 
     for p in s.products:
         cover = p.stock / p.sells_per_day if p.sells_per_day > 0 else float("inf")
-        bad_refunds = p.orders_30d >= 10 and p.refunds_30d / p.orders_30d > trips["refund_rate"]
+        bad_refunds = p.orders_30d >= 10 and refunds_too_many(p.orders_30d, p.refunds_30d, trips["refund_rate"], p.planned_refunds)
         if (cover < trips["stock_cover_days"] or bad_refunds) and p.active:
             why = f"stock covers {cover:.1f} days" if cover < trips["stock_cover_days"] else f"refund rate {p.refunds_30d / p.orders_30d:.0%}"
             for ad in s.ads:
@@ -222,6 +297,10 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
                     pause(ad, why)
             if bad_refunds:
                 hide(p, why)
+
+    for ad in s.ads:
+        if ad.active and ad.product and not next(p.active for p in s.products if p.id == ad.product):
+            pause(ad, "its product is not on sale")
 
     # 2. ads: drop, cut, then ask for more
     products, cuts, raises = {p.id: p for p in s.products}, [], []
@@ -245,13 +324,19 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
             pause(ad, f"still undecided after {MAX_TEST} break-evens ({ad.orders_total} orders for {ad.spend_total:.2f} USD)")
         elif proven and ad.spend_recent > 3 * be and recent_cpa > 1.3 * be:
             pause(ad, f"last 7 days cost {recent_cpa:.2f} an order, break-even is {be:.2f}")
+        elif proven and recent_cpa > 0.8 * be and not ad.budget_known:
+            rep.notes.append(f"{ad.id}: order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}. Its budget sits on the campaign: lower it there by hand")
         elif proven and recent_cpa > 0.8 * be:
             cuts.append((ad, round(ad.daily_budget * 0.7, 2), f"order cost {recent_cpa:.2f} is over 80% of break-even {be:.2f}"))
-        elif (proven or d["decision"] == "scale") and recent_cpa <= 0.7 * be:
+        elif (proven or d["decision"] == "scale") and recent_cpa <= 0.7 * be and ad.budget_known:
             raises.append((ad, round(ad.daily_budget * 1.3, 2), f"{ad.orders_recent} orders in 7 days at {recent_cpa:.2f}, break-even {be:.2f}"))
         else:
             rep.notes.append(f"{ad.id}: keep testing, chance of a winner {d['p_profitable']:.0%}")
     for ad, new, why in cuts:
+        cut = safely(rep, lambda: guard.last_cut(f"ad:{ad.id}"), "read the audit log")
+        if cut and guard.clock() - cut < dt.timedelta(days=3) - dt.timedelta(hours=2):
+            rep.notes.append(f"{ad.id}: lowered on {cut.date()}, the last 7 days still hold the old budget: next look 3 days after it")
+            continue
         if not budget(ad, "lower_budget", new, why) and not dry_run and not guard.stopped:
             pause(ad, "its budget could not be lowered (platform minimum or error)")
     if rep.trips and raises:
@@ -259,7 +344,11 @@ def run(world: World, guard: Guard, prices: dict[str, float], dry_run: bool = Tr
     elif not guard.stopped:
         wait = guard.policy["platform"].get("days_between_raises", 3)
         for ad, new, why in raises:
-            last = guard.last_raise(f"ad:{ad.id}")
+            try:
+                last = guard.last_raise(f"ad:{ad.id}")
+            except Refused as exc:
+                rep.trips.append(f"no raises: {exc}")
+                break
             if last and guard.clock() - last < dt.timedelta(days=wait) - dt.timedelta(hours=2):
                 rep.notes.append(f"{ad.id}: good enough to raise again, waiting {wait} days after the raise of {last.date()}")
                 continue

@@ -1,0 +1,33 @@
+{
+ "source_url": "https://developers.facebook.com/docs/marketing-api/insights/",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "GET",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/insights",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "params": {
+   "level": "account",
+   "date_preset": "this_month",
+   "fields": "spend"
+  }
+ },
+ "response": {
+  "data": [
+   {
+    "spend": "512.40",
+    "date_start": "2026-12-01",
+    "date_stop": "2026-12-30"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "MAZDZD",
+    "after": "MAZDZD"
+   }
+  }
+ },
+ "notes": "Total for the caps: one row, includes deleted and archived ad sets ('The stats of deleted or archived objects appear when you query their parents'). Compare it with the sum of the ad set rows. Values are ours."
+}

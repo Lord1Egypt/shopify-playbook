@@ -1,0 +1,43 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/adsets",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "GET",
+  "path": "https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>/adsets",
+  "headers": {
+   "Authorization": "Bearer <ACCESS_TOKEN>"
+  },
+  "params": {
+   "fields": "id,name,status,effective_status,daily_budget,lifetime_budget,campaign_id",
+   "limit": 200
+  }
+ },
+ "response": {
+  "data": [
+   {
+    "id": "<AD_SET_ID>",
+    "name": "Chair test [pb:1234567890]",
+    "status": "ACTIVE",
+    "effective_status": "ACTIVE",
+    "daily_budget": "1500",
+    "lifetime_budget": "0",
+    "campaign_id": "<CAMPAIGN_ID>"
+   },
+   {
+    "id": "<AD_SET_ID_2>",
+    "name": "CBO ad set",
+    "status": "ACTIVE",
+    "effective_status": "CAMPAIGN_PAUSED",
+    "campaign_id": "<CAMPAIGN_ID>"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "MAZDZD",
+    "after": "MQZDZD"
+   }
+  }
+ },
+ "notes": "effective_status: ACTIVE, PAUSED, DELETED, CAMPAIGN_PAUSED, ARCHIVED, IN_PROCESS, WITH_ISSUES. daily_budget is a numeric string in the minor unit; it is assumed to be absent when the budget sits on the campaign (not stated on the page). Field and enum names checked against Meta's own SDK facebook-business 27.0.2 (PyPI, 2026-12-18)."
+}

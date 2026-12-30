@@ -1,0 +1,70 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/inventoryLevel",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides). The page names no scope; InventoryItem needs read_inventory or read_products.",
+ "scopes": [
+  "read_inventory"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query {\n  inventoryLevel(id: \"gid://shopify/InventoryLevel/523463154?inventory_item_id=30322695\") {\n    id\n    quantities(names: [\"available\", \"incoming\", \"committed\", \"damaged\", \"on_hand\", \"quality_control\", \"reserved\", \"safety_stock\"]) {\n      name\n      quantity\n    }\n    item {\n      id\n      sku\n    }\n    location {\n      id\n      name\n    }\n  }\n}",
+   "variables": {}
+  }
+ },
+ "response": {
+  "data": {
+   "inventoryLevel": {
+    "id": "gid://shopify/InventoryLevel/523463154?inventory_item_id=30322695",
+    "quantities": [
+     {
+      "name": "available",
+      "quantity": 2
+     },
+     {
+      "name": "incoming",
+      "quantity": 146
+     },
+     {
+      "name": "committed",
+      "quantity": 1
+     },
+     {
+      "name": "damaged",
+      "quantity": 0
+     },
+     {
+      "name": "on_hand",
+      "quantity": 33
+     },
+     {
+      "name": "quality_control",
+      "quantity": 0
+     },
+     {
+      "name": "reserved",
+      "quantity": 30
+     },
+     {
+      "name": "safety_stock",
+      "quantity": 0
+     }
+    ],
+    "item": {
+     "id": "gid://shopify/InventoryItem/30322695",
+     "sku": "element-151"
+    },
+    "location": {
+     "id": "gid://shopify/Location/346779380",
+     "name": "Ottawa Store"
+    }
+   }
+  }
+ }
+}

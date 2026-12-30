@@ -1,0 +1,15 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/campaigns",
+ "read": "2026-12-30",
+ "origin": "documented sample (request); response built from the documented return type",
+ "request": {
+  "method": "POST",
+  "path": "https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns",
+  "body": "name=My+campaign&objective=OUTCOME_TRAFFIC&status=PAUSED&special_ad_categories=%5B%5D&is_adset_budget_sharing_enabled=0"
+ },
+ "response": {
+  "id": "<CAMPAIGN_ID>",
+  "success": true
+ },
+ "notes": "Return type on the page: Struct { id: numeric string, success: bool }. The sample shows v25.0; our client uses v27.0. OUTCOME_SALES is in the v27 enum."
+}

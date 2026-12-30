@@ -422,7 +422,7 @@ id = "payments.dispute_spike"
 area = "payments"
 trigger = "Disputes rise after late, missing or wrong parcels"
 signal = "disputes opened this month / card orders of the month, per processor"
-threshold = "0.5% = act, 0.9% = stop ads (know-how). Visa's excessive line is 1.5% in the US and EU [F:visa.vamp.ratio.2026] and 2.2% in CEMEA [F:visa.vamp.ratio.cemea], with a monthly count too; processors act earlier"
+threshold = "0.5% = act, 0.9% = pause the products that cause them, 1.5% with 10 or more = stop all ads (know-how). Visa's excessive line is 1.5% in the US and EU [F:visa.vamp.ratio.2026] and 2.2% in CEMEA [F:visa.vamp.ratio.cemea], with a monthly count too; processors act earlier"
 causes_next = ["payments.hold", "payments.processor_closed"]
 first_response = ["Refund at once any order you cannot prove delivered", "Pause ads", "Answer each dispute with tracking and messages before its deadline, 7 to 21 days [F:shopify.chargeback.respond.days]", "Put a recognisable name on the card statement", "Offer refund before dispute in every late-order message"]
 recovery = "Ratio falls only with new good orders: keep small, clean volume."

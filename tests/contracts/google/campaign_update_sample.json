@@ -1,0 +1,27 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/rest/common/mutate",
+ "read": "2026-12-30",
+ "origin": "documented sample (request only)",
+ "request": {
+  "method": "POST",
+  "path": "/v26/customers/CUSTOMER_ID/campaigns:mutate",
+  "headers": {
+   "Host": "googleads.googleapis.com",
+   "Content-Type": "application/json",
+   "Authorization": "Bearer ACCESS_TOKEN"
+  },
+  "body": {
+   "operations": [
+    {
+     "updateMask": "name,status",
+     "update": {
+      "resourceName": "customers/CUSTOMER_ID/campaigns/CAMPAIGN_ID",
+      "name": "My renamed campaign",
+      "status": "PAUSED"
+     }
+    }
+   ]
+  }
+ },
+ "response": null
+}

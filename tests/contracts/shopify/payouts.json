@@ -1,0 +1,111 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/shopifyPaymentsAccount",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides). Statuses in the sample: PAID, CANCELED, SCHEDULED, FAILED (the full enum was not read).",
+ "scopes": [
+  "read_shopify_payments_payouts"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query ShopifyPaymentsPayoutShow {\n  shopifyPaymentsAccount {\n    payouts(first: 10) {\n      nodes {\n        id\n        issuedAt\n        net {\n          amount\n          currencyCode\n        }\n        status\n        transactionType\n      }\n    }\n  }\n}",
+   "variables": {}
+  }
+ },
+ "response": {
+  "data": {
+   "shopifyPaymentsAccount": {
+    "payouts": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/623721858",
+       "issuedAt": "2026-08-03T00:00:00Z",
+       "net": {
+        "amount": "41.9",
+        "currencyCode": "USD"
+       },
+       "status": "PAID",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/629887748",
+       "issuedAt": "2026-08-04T00:00:00Z",
+       "net": {
+        "amount": "41.9",
+        "currencyCode": "USD"
+       },
+       "status": "CANCELED",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/631321250",
+       "issuedAt": "2026-08-05T00:00:00Z",
+       "net": {
+        "amount": "41.9",
+        "currencyCode": "USD"
+       },
+       "status": "SCHEDULED",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/725076685",
+       "issuedAt": "2026-08-06T00:00:00Z",
+       "net": {
+        "amount": "41.9",
+        "currencyCode": "USD"
+       },
+       "status": "PAID",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/867808544",
+       "issuedAt": "2026-08-07T00:00:00Z",
+       "net": {
+        "amount": "41.9",
+        "currencyCode": "USD"
+       },
+       "status": "PAID",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/917000993",
+       "issuedAt": "2026-08-10T00:00:00Z",
+       "net": {
+        "amount": "41.9",
+        "currencyCode": "USD"
+       },
+       "status": "FAILED",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/39438702",
+       "issuedAt": "2026-08-11T00:00:00Z",
+       "net": {
+        "amount": "43.12",
+        "currencyCode": "USD"
+       },
+       "status": "SCHEDULED",
+       "transactionType": "DEPOSIT"
+      },
+      {
+       "id": "gid://shopify/ShopifyPaymentsPayout/512467833",
+       "issuedAt": "2026-08-12T00:00:00Z",
+       "net": {
+        "amount": "43.12",
+        "currencyCode": "USD"
+       },
+       "status": "FAILED",
+       "transactionType": "DEPOSIT"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

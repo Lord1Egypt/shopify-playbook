@@ -1,0 +1,46 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/webhookSubscriptionCreate",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides). The field is `uri`. The API version of the payload comes from the app's version settings, not from this call.",
+ "scopes": [
+  "read_orders"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation webhookSubscriptionCreate($topic: WebhookSubscriptionTopic!, $webhookSubscription: WebhookSubscriptionInput!) {\n  webhookSubscriptionCreate(topic: $topic, webhookSubscription: $webhookSubscription) {\n    webhookSubscription {\n      id\n      topic\n      metafieldNamespaces\n      uri\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+   "variables": {
+    "topic": "ORDERS_CREATE",
+    "webhookSubscription": {
+     "uri": "https://example.org/endpoint",
+     "metafieldNamespaces": [
+      "MY_NAMESPACE",
+      "ANOTHER_NAMESPACE"
+     ]
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "webhookSubscriptionCreate": {
+    "webhookSubscription": {
+     "id": "gid://shopify/WebhookSubscription/8589934626",
+     "topic": "ORDERS_CREATE",
+     "metafieldNamespaces": [
+      "MY_NAMESPACE",
+      "ANOTHER_NAMESPACE"
+     ],
+     "uri": "https://example.org/endpoint"
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

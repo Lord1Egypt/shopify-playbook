@@ -1,0 +1,53 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentCreate",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "The reference page prints only the value of `data`; the wrapper {\"data\": ...} is added here because that is the HTTP body (shown in full on the bulk operations and fulfillment guides). notifyCustomer true sends a message to the customer; the schema default is false. No line items given = everything left in that fulfillment order. No idempotency is described: after a timeout read fulfillmentOrders again and compare remainingQuantity before a second try.",
+ "scopes": [
+  "write_merchant_managed_fulfillment_orders or write_third_party_fulfillment_orders or write_assigned_fulfillment_orders"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation FulfillmentCreateWithTracking($fulfillment: FulfillmentInput!) {\n  fulfillmentCreate(fulfillment: $fulfillment) {\n    fulfillment {\n      id\n      status\n      trackingInfo(first: 10) {\n        company\n        number\n        url\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+   "variables": {
+    "fulfillment": {
+     "lineItemsByFulfillmentOrder": [
+      {
+       "fulfillmentOrderId": "gid://shopify/FulfillmentOrder/1046000820"
+      }
+     ],
+     "trackingInfo": {
+      "company": "Cedarline Parcel",
+      "number": "CP4827159360",
+      "url": "https://tracking.example.com/track?number=CP4827159360"
+     },
+     "notifyCustomer": true
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "fulfillmentCreate": {
+    "fulfillment": {
+     "id": "gid://shopify/Fulfillment/1069019861",
+     "status": "SUCCESS",
+     "trackingInfo": [
+      {
+       "company": "Cedarline Parcel",
+       "number": "CP4827159360",
+       "url": "https://tracking.example.com/track?number=CP4827159360"
+      }
+     ]
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/productVariantsBulkUpdate",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Request = exactly what Shopify.set_prices sends. `id` ID and `price` Money are documented fields of ProductVariantsBulkInput; allowPartialUpdates defaults to false. userErrors also has `code`. The page has no price example.",
+ "scopes": [
+  "write_products"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {\n          productVariantsBulkUpdate(productId: $productId, variants: $variants) { productVariants { id price } userErrors { field message } } }",
+   "variables": {
+    "productId": "gid://shopify/Product/77",
+    "variants": [
+     {
+      "id": "gid://shopify/ProductVariant/1",
+      "price": "39.00"
+     }
+    ]
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "productVariantsBulkUpdate": {
+    "productVariants": [
+     {
+      "id": "gid://shopify/ProductVariant/1",
+      "price": "39.00"
+     }
+    ],
+    "userErrors": []
+   }
+  }
+ }
+}

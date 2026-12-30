@@ -1,0 +1,54 @@
+{
+ "source_url": "https://business-api.tiktok.com/portal/docs/get-ad-groups/v1.3",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "notes": "Sample answer trimmed to the fields a client reads (the page prints about 90 fields for two ad groups; budget is a number). operation_status: ENABLE | DISABLE | FROZEN. campaign_automation_type: MANUAL | SMART_PLUS | UPGRADED_SMART_PLUS, not in the printed sample but in the schema. budget_mode BUDGET_MODE_INFINITE = the budget is on the campaign (CBO).",
+ "request": {
+  "method": "GET",
+  "path": "https://business-api.tiktok.com/open_api/v1.3/adgroup/get/",
+  "headers": {
+   "Access-Token": "{{Access-Token}}"
+  },
+  "params": {
+   "advertiser_id": "{{advertiser_id}}",
+   "fields": [
+    "adgroup_id",
+    "adgroup_name",
+    "campaign_id",
+    "operation_status",
+    "secondary_status",
+    "budget",
+    "budget_mode",
+    "campaign_automation_type"
+   ],
+   "page": 1,
+   "page_size": 10
+  }
+ },
+ "response": {
+  "code": 0,
+  "message": "OK",
+  "request_id": "{{request_id}}",
+  "data": {
+   "list": [
+    {
+     "budget_mode": "BUDGET_MODE_TOTAL",
+     "adgroup_id": "{{adgroup_id}}",
+     "campaign_name": "{{campaign_name}}",
+     "campaign_id": "{{campaign_id}}",
+     "adgroup_name": "{{adgroup_name}}",
+     "budget": "{{budget}}",
+     "secondary_status": "ADGROUP_STATUS_CREATE",
+     "advertiser_id": "{{advertiser_id}}",
+     "operation_status": "ENABLE"
+    }
+   ],
+   "page_info": {
+    "page": 1,
+    "page_size": 10,
+    "total_page": 1,
+    "total_number": 2
+   }
+  }
+ }
+}

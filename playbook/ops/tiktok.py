@@ -1,7 +1,9 @@
 """TikTok ads for the live loop: read the spend per day and ad group, and pause. It never creates, enables or raises anything.
 
-NOT YET RUN AGAINST A REAL ACCOUNT. Paths and the report's shape: F:tiktok.api.report; field names of ad groups are know-how.
+NOT YET RUN AGAINST A REAL ACCOUNT. Requests and answers follow tests/contracts/tiktok (official documentation, read 2026-12-30).
 First use: compare one day of `spend` with Ads Manager by eye.
+Smart+ ad groups have their own pause address, and changing them by API needs TikTok's allowlist: without it the pause fails
+loudly and a person pauses them. GMV Max campaigns report elsewhere and are not in `daily` (unconfirmed): write them in state/other_ads.csv.
 """
 
 from __future__ import annotations
@@ -11,9 +13,11 @@ import json
 import time
 import urllib.parse
 
-from .shopify import http
+from .shopify import http, parse, zone
 
 BASE = "https://business-api.tiktok.com/open_api/v1.3/"
+LIMITS = {40016, 40100, 40133}      # too many requests; the minute limit clears after about five minutes
+PARTLY = 20001
 
 
 class TikTokError(Exception):
@@ -21,8 +25,11 @@ class TikTokError(Exception):
 
 
 class TikTok:
+    name = "TikTok"
+
     def __init__(self, advertiser: str, token: str, transport=http, sleep=time.sleep):
         self.advertiser, self.token, self.transport, self.sleep = advertiser, token, transport, sleep
+        self._info: dict | None = None
 
     def call(self, method: str, path: str, params: dict) -> dict:
         headers, body, url = {"Access-Token": self.token}, None, BASE + path
@@ -33,14 +40,16 @@ class TikTok:
             headers["Content-Type"] = "application/json"
         for attempt in range(5):
             status, _, raw = self.transport(method, url, headers, body)
-            d = json.loads(raw or b"{}")
-            if status == 429 or d.get("code") == 40100 or (status >= 500 and method == "GET"):      # 40100: too many requests (know-how)
-                self.sleep(min(10 * 2 ** attempt, 120))
+            d = parse(raw)
+            code = (d or {}).get("code")
+            # Pausing twice is harmless, so the writes here may be repeated like reads.
+            if status == 429 or status >= 500 or d is None or code in LIMITS or str(code or "").startswith("5"):
+                self.sleep((10, 30, 60, 300, 0)[attempt])
                 continue
-            if status != 200 or d.get("code") != 0:         # TikTok answers 200 with an error code inside
-                raise TikTokError(f"{status} {d.get('code')} {str(d.get('message', ''))[:300]}")
+            if status != 200 or code not in (0, PARTLY):         # TikTok answers 200 with an error code inside
+                raise TikTokError(f"{status} {code} {str(d.get('message', ''))[:300]}")
             return d.get("data") or {}
-        raise TikTokError("rate limited for too long")
+        raise TikTokError("rate limited or down for too long")
 
     def pages(self, path: str, params: dict):
         page = 1
@@ -51,14 +60,22 @@ class TikTok:
                 return
             page += 1
 
+    def info(self) -> dict:
+        if self._info is None:
+            rows = self.call("GET", "advertiser/info/", {"advertiser_ids": [self.advertiser], "fields": ["currency", "timezone", "status"]}).get("list", [])
+            if not rows or not rows[0].get("currency"):
+                raise TikTokError("the account does not say its currency")
+            self._info = rows[0]
+        return self._info
+
     def currency(self) -> str:
-        rows = self.call("GET", "advertiser/info/", {"advertiser_ids": [self.advertiser], "fields": ["currency"]}).get("list", [])
-        if not rows or not rows[0].get("currency"):
-            raise TikTokError("the account does not say its currency")
-        return rows[0]["currency"]
+        return self.info()["currency"]
+
+    def zone(self):
+        return zone(self.info().get("timezone"))
 
     def daily(self, since: dt.date, until: dt.date) -> list[tuple[dt.date, str, float]]:
-        """(day, ad group name, spend in the account's currency). Daily reports take at most 30 days at once (know-how)."""
+        """(day, ad group name, spend in the account's currency). One report covers at most 30 days."""
         out = []
         while since <= until:
             end = min(since + dt.timedelta(days=29), until)
@@ -68,14 +85,29 @@ class TikTok:
             since = end + dt.timedelta(days=1)
         return out
 
-    def running(self) -> list[str]:
-        return [r["adgroup_id"] for r in self.pages("adgroup/get/", {"fields": ["adgroup_id", "operation_status"]}) if r.get("operation_status") == "ENABLE"]
+    def running(self) -> list[dict]:
+        return [r for r in self.pages("adgroup/get/", {"fields": ["adgroup_id", "operation_status", "campaign_automation_type"]}) if r.get("operation_status") == "ENABLE"]
 
     def pause_all(self) -> int:
-        """Pauses every ad group that is on and reads back. Returns how many were paused."""
-        ids = self.running()
-        for i in range(0, len(ids), 20):
-            self.call("POST", "adgroup/status/update/", {"advertiser_id": self.advertiser, "adgroup_ids": ids[i:i + 20], "operation_status": "DISABLE"})
-        if left := self.running():
-            raise TikTokError(f"{len(left)} ad groups are still on")
-        return len(ids)
+        """Pauses every ad group that is on and reads back. A refused batch is tried id by id, and never keeps the next batch running."""
+        first, bad = self.running(), []
+        smart = [r["adgroup_id"] for r in first if "SMART_PLUS" in str(r.get("campaign_automation_type") or "")]
+        plain = [r["adgroup_id"] for r in first if r["adgroup_id"] not in smart]
+
+        def off(path: str, ids: list[str], **extra) -> None:
+            d = self.call("POST", path, {"advertiser_id": self.advertiser, "adgroup_ids": ids, "operation_status": "DISABLE", **extra})
+            bad.extend(str(e.get("error_message"))[:120] for e in d.get("error_list") or [])
+        for path, ids, extra in (("adgroup/status/update/", plain, {"allow_partial_success": True}), ("smart_plus/adgroup/status/update/", smart, {})):
+            for i in range(0, len(ids), 20):
+                try:
+                    off(path, ids[i:i + 20], **extra)
+                except TikTokError as exc:
+                    bad.append(str(exc)[:120])
+                    for one in ids[i:i + 20]:
+                        try:
+                            off(path, [one], **extra)
+                        except TikTokError as exc:
+                            bad.append(f"{one}: {exc!s:.100}")
+        if first and (left := self.running()):
+            raise TikTokError(f"{len(left)} ad groups are still on {[r['adgroup_id'] for r in left][:5]}: {bad[:3]}")
+        return len(first)

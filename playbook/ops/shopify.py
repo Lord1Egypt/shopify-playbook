@@ -6,10 +6,13 @@ cost limits F:shopify.api.graphql.query.max_cost. New custom apps come from the 
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import zoneinfo
 
 API_VERSION = "2026-10"     # supported for 12 months from release; the client fails loudly if Shopify serves another one
 
@@ -21,10 +24,32 @@ def http(method: str, url: str, headers: dict, body: bytes | None, timeout: floa
             return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read()
     except urllib.error.HTTPError as e:
         return e.code, {k.lower(): v for k, v in e.headers.items()}, e.read()
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:     # nobody knows whether it arrived: 599, so reads repeat and writes say so
+        return 599, {}, json.dumps({"no_answer": str(e)[:200]}).encode()
 
 
 class ShopifyError(Exception):
     pass
+
+
+TOKEN_ERRORS = {"shop_not_permitted": "the app and the store are not in the same organization", "application_cannot_be_found": "wrong client id",
+                "app_not_installed": "install the app in the store first"}
+
+
+def zone(name: str | None) -> dt.tzinfo:
+    """The time zone an account books its days in. UTC when it does not say or this machine does not know the name."""
+    try:
+        return zoneinfo.ZoneInfo(name) if name else dt.timezone.utc
+    except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+        return dt.timezone.utc
+
+
+def parse(raw: bytes | None) -> dict | list | None:
+    """None when the answer is not JSON: a gateway's HTML error page is a failed call, not a crash."""
+    try:
+        return json.loads(raw or b"{}")
+    except ValueError:
+        return None
 
 
 class Shopify:
@@ -34,14 +59,21 @@ class Shopify:
         self.shop, self.cid, self.secret, self.version = shop, client_id, client_secret, version
         self.transport, self.sleep, self.clock = transport, sleep, clock
         self._token, self._until = "", 0.0
+        self.scopes: set[str] = set()       # what the store granted, known after the first token
 
     def token(self) -> str:
         if self.clock() > self._until - 600:
-            body = json.dumps({"client_id": self.cid, "client_secret": self.secret, "grant_type": "client_credentials"}).encode()
-            status, _, raw = self.transport("POST", f"https://{self.shop}/admin/oauth/access_token", {"Content-Type": "application/json"}, body)
-            if status != 200:
-                raise ShopifyError(f"token request failed with {status}")
-            d = json.loads(raw)
+            body = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": self.cid, "client_secret": self.secret}).encode()
+            for attempt in range(4):
+                status, _, raw = self.transport("POST", f"https://{self.shop}/admin/oauth/access_token", {"Content-Type": "application/x-www-form-urlencoded"}, body)
+                if status < 500 and status != 429:
+                    break
+                self.sleep(min(2 ** attempt, 30))
+            d = parse(raw)
+            if status != 200 or not (d or {}).get("access_token"):
+                why = next((f"{k}: {v}" for k, v in TOKEN_ERRORS.items() if k in raw.decode("utf-8", "replace")), "no known reason in the answer")
+                raise ShopifyError(f"token request failed with {status} ({why})")
+            self.scopes = set(filter(None, (d.get("scope") or "").split(",")))
             self._token, self._until = d["access_token"], self.clock() + float(d.get("expires_in", 86399))
         return self._token
 
@@ -54,14 +86,18 @@ class Shopify:
             served = headers.get("x-shopify-api-version")
             if served and served != self.version:
                 raise ShopifyError(f"asked for API {self.version}, Shopify served {served}: update the version and re-test")
-            if status == 429 or (status >= 500 and not write):
+            d = parse(raw)
+            if status == 429 or ((status >= 500 or d is None) and not write):
                 self.sleep(min(2 ** attempt, 30))
                 continue
-            if status != 200:
+            if status != 200 or d is None:
                 raise ShopifyError(f"HTTP {status}" + (" on a write: read the target back before trying again" if write else ""))
-            d = json.loads(raw)
             errors = d.get("errors") or []
-            if any((e.get("extensions") or {}).get("code") == "THROTTLED" for e in errors):    # rejected before running, safe to repeat
+            codes = {(e.get("extensions") or {}).get("code") for e in errors if isinstance(e, dict)}
+            if "INTERNAL_SERVER_ERROR" in codes and not write:
+                self.sleep(min(2 ** attempt, 30))
+                continue
+            if "THROTTLED" in codes:    # rejected before running, safe to repeat
                 cost = (d.get("extensions") or {}).get("cost") or {}
                 st = cost.get("throttleStatus") or {}
                 need = cost.get("requestedQueryCost", 100) - st.get("currentlyAvailable", 0)
@@ -69,6 +105,8 @@ class Shopify:
                 continue
             if errors:
                 raise ShopifyError(json.dumps(errors)[:500])
+            if warned := [w for s in (d.get("extensions") or {}).get("search") or [] for w in s.get("warnings") or []]:
+                raise ShopifyError(f"a search filter was ignored and everything came back: {json.dumps(warned)[:300]}")
             for payload in (d.get("data") or {}).values():
                 if isinstance(payload, dict) and payload.get("userErrors"):
                     raise ShopifyError(json.dumps(payload["userErrors"])[:500])
@@ -82,7 +120,7 @@ class Shopify:
             currentTotalPriceSet { shopMoney { amount currencyCode } }
             originalTotalPriceSet { shopMoney { amount } }
             totalRefundedSet { shopMoney { amount } }
-            lineItems(first: 50) { nodes { quantity variant { id product { id } } } } } } }"""
+            lineItems(first: 50) { pageInfo { hasNextPage } nodes { quantity product { id } variant { id product { id } } } } } } }"""
         after = None
         while True:
             page = self.gql(q, {"after": after, "q": f"updated_at:>='{iso}'"})["orders"]
@@ -91,9 +129,22 @@ class Shopify:
                 return
             after = page["pageInfo"]["endCursor"]
 
-    def product(self, gid: str) -> dict:
+    def info(self) -> dict:
+        return self.gql("query { shop { name myshopifyDomain currencyCode ianaTimezone timezoneOffsetMinutes plan { publicDisplayName shopifyPlus partnerDevelopment } } }")["shop"]
+
+    def disputes(self) -> list[dict] | None:
+        """The newest 50 of Shopify Payments. None = the store has no such account or the scope is missing: unknown, not zero."""
+        acc = self.gql("query { shopifyPaymentsAccount { disputes(first: 50, reverse: true) { edges { node { id status type initiatedAt evidenceDueBy amount { amount currencyCode } } } } } }")["shopifyPaymentsAccount"]
+        return None if acc is None else [e["node"] for e in acc["disputes"]["edges"]]
+
+    def payouts(self) -> list[dict] | None:
+        acc = self.gql("query { shopifyPaymentsAccount { payouts(first: 20, reverse: true) { nodes { id issuedAt status transactionType net { amount currencyCode } } } } }")["shopifyPaymentsAccount"]
+        return None if acc is None else acc["payouts"]["nodes"]
+
+    def product(self, gid: str) -> dict | None:
+        """None when the store has no such product any more."""
         return self.gql("""query($id: ID!) { product(id: $id) { id title status
-          variants(first: 100) { nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }""", {"id": gid})["product"]
+          variants(first: 100) { pageInfo { hasNextPage } nodes { id price inventoryQuantity inventoryItem { tracked unitCost { amount } } } } } }""", {"id": gid})["product"]
 
     def set_prices(self, product_gid: str, prices: dict[str, str]) -> dict:
         return self.gql("""mutation($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {

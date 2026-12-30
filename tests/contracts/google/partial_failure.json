@@ -1,0 +1,66 @@
+{
+ "source_url": "https://developers.google.com/google-ads/api/rest/examples",
+ "read": "2026-12-30",
+ "origin": "documented sample (request); response built from the documented schema",
+ "request": {
+  "method": "POST",
+  "path": "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/campaigns:mutate",
+  "headers": {
+   "Content-Type": "application/json",
+   "Authorization": "Bearer ACCESS_TOKEN",
+   "login-customer-id": "LOGIN_CUSTOMER_ID (only through a manager account)"
+  },
+  "body": {
+   "partialFailure": true,
+   "operations": [
+    {
+     "update": {
+      "resourceName": "customers/${CUSTOMER_ID}/campaigns/${CAMPAIGN_ID}",
+      "manualCpc": {
+       "enhancedCpcEnabled": false
+      }
+     },
+     "updateMask": "manual_cpc.enhanced_cpc_enabled"
+    },
+    {
+     "remove": "customers/${CUSTOMER_ID}/campaigns/INVALID_CAMPAIGN_ID"
+    }
+   ]
+  }
+ },
+ "response": {
+  "partialFailureError": {
+   "code": 3,
+   "message": "MESSAGE",
+   "details": [
+    {
+     "@type": "type.googleapis.com/google.ads.googleads.v26.errors.GoogleAdsFailure",
+     "errors": [
+      {
+       "errorCode": {
+        "ERROR_FAMILY": "ERROR_NAME"
+       },
+       "message": "MESSAGE",
+       "location": {
+        "fieldPathElements": [
+         {
+          "fieldName": "operations",
+          "index": 1
+         }
+        ]
+       }
+      }
+     ],
+     "requestId": "REQUEST_ID"
+    }
+   ]
+  },
+  "results": [
+   {
+    "resourceName": "customers/CUSTOMER_ID/campaigns/CAMPAIGN_ID"
+   },
+   {}
+  ]
+ },
+ "notes": "HTTP 200 although one operation failed: read partialFailureError. The failed operation is an empty object in results; its index is in location.fieldPathElements[0].index."
+}

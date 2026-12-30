@@ -1,0 +1,63 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/input-objects/RefundInput",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Input fields from the RefundInput and OrderTransactionInput pages. allowOverRefunding defaults to false: leave it out. `currency` is required when the customer paid in another currency than the order's. kind REFUND and a variable as the directive's key are NOT confirmed on a page we read (the sample uses a literal key; enum values are collapsed). Try both on the dev store first.",
+ "scopes": [
+  "write_orders (page says: orders access scope)"
+ ],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation($input: RefundInput!, $key: String!) { refundCreate(input: $input) @idempotent(key: $key) { refund { id totalRefundedSet { shopMoney { amount currencyCode } } } order { id displayFinancialStatus } userErrors { field message } } }",
+   "variables": {
+    "key": "<uuid stored in the ledger before the first try, the same one on every retry>",
+    "input": {
+     "orderId": "gid://shopify/Order/1",
+     "notify": false,
+     "note": "approved by owner",
+     "refundLineItems": [
+      {
+       "lineItemId": "gid://shopify/LineItem/1",
+       "quantity": 1
+      }
+     ],
+     "transactions": [
+      {
+       "orderId": "gid://shopify/Order/1",
+       "parentId": "gid://shopify/OrderTransaction/1",
+       "amount": "23.00",
+       "gateway": "shopify_payments",
+       "kind": "REFUND"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "refundCreate": {
+    "refund": {
+     "id": "gid://shopify/Refund/2",
+     "totalRefundedSet": {
+      "shopMoney": {
+       "amount": "23.0",
+       "currencyCode": "USD"
+      }
+     }
+    },
+    "order": {
+     "id": "gid://shopify/Order/1",
+     "displayFinancialStatus": "PARTIALLY_REFUNDED"
+    },
+    "userErrors": []
+   }
+  }
+ }
+}

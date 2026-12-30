@@ -1,0 +1,29 @@
+{
+ "source_url": "https://developers.facebook.com/docs/marketing-api/insights/",
+ "read": "2026-12-30",
+ "origin": "documented sample",
+ "request": {
+  "method": "GET",
+  "path": "<CAMPAIGN_ID>/insights",
+  "params": {
+   "level": "ad",
+   "fields": "impressions,ad_id"
+  }
+ },
+ "response": {
+  "data": [
+   {
+    "impressions": "9708",
+    "ad_id": "6142546123068",
+    "date_start": "2009-03-28",
+    "date_stop": "2016-04-01"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "MAZDZD",
+    "after": "MQZDZD"
+   }
+  }
+ }
+}

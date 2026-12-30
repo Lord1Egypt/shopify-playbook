@@ -1,0 +1,100 @@
+{
+ "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "request": {
+  "method": "any"
+ },
+ "response": {
+  "account_score": {
+   "error": {
+    "message": "User request limit reached.",
+    "type": "OAuthException",
+    "code": 17,
+    "error_subcode": 2446079,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "account_calls": {
+   "error": {
+    "message": "There have been too many calls from this ad-account. Please wait a bit and try again.",
+    "type": "OAuthException",
+    "code": 613,
+    "error_subcode": 1487742,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "use_case": {
+   "error": {
+    "message": "There have been too many calls from this ad-account. Wait a bit and try again.",
+    "type": "OAuthException",
+    "code": 80004,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "budget_4_per_hour": {
+   "error": {
+    "message": "You can only change your ad set budget 4 times per hour.",
+    "type": "OAuthException",
+    "code": 613,
+    "error_subcode": 1487632,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "concurrent_edit": {
+   "error": {
+    "message": "Calls to this api have exceeded the rate limit.",
+    "type": "OAuthException",
+    "code": 613,
+    "error_subcode": 4841018,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "mutation_qps": {
+   "error": {
+    "message": "Your ad account {ad_account_id} has exceeded the maximum allowed rate of mutation requests.",
+    "type": "OAuthException",
+    "code": 613,
+    "error_subcode": 5044001,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "insights": {
+   "error": {
+    "message": "There have been too many calls from this app. Wait a bit and try again.",
+    "type": "OAuthException",
+    "code": 4,
+    "error_subcode": 1504022,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  },
+  "insights_too_big": {
+   "error": {
+    "message": "",
+    "type": "OAuthException",
+    "code": 100,
+    "error_subcode": 1487534,
+    "fbtrace_id": "EJplcsCHuLu"
+   }
+  }
+ },
+ "headers": {
+  "X-Ad-Account-Usage": [
+   "acc_id_util_pct",
+   "reset_time_duration",
+   "ads_api_access_tier"
+  ],
+  "X-Business-Use-Case": [
+   "call_count",
+   "total_cputime",
+   "total_time",
+   "estimated_time_to_regain_access"
+  ],
+  "X-FB-Ads-Insights-Throttle": {
+   "app_id_util_pct": 100,
+   "acc_id_util_pct": 10,
+   "ads_api_access_tier": "standard_access"
+  }
+ },
+ "notes": "Codes, subcodes and messages from the page's table, put into the documented error envelope; `type` is assumed. Headers list the documented JSON keys; the insights one is the documented sample."
+}

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 from pathlib import Path
 
 from .guard import Guard, now
@@ -20,8 +21,14 @@ def add_up(folders: list[str], limit_usd: float, clock=now, max_age_hours: float
         if not last.exists():
             silent.append(f"{f}: never reported, run its loop first")
             continue
-        d = json.loads(last.read_text(encoding="utf-8"))
-        age = (clock() - dt.datetime.fromisoformat(d["read_at"])).total_seconds() / 3600
+        try:
+            d = json.loads(last.read_text(encoding="utf-8"))
+            age = (clock() - dt.datetime.fromisoformat(d["read_at"])).total_seconds() / 3600
+            if not math.isfinite(d["net_result_total"]):
+                raise ValueError("its result is not a number")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            silent.append(f"{f}: last.json cannot be used ({exc!r:.100}): its loss is unknown and NOT in the total")
+            continue
         if age > max_age_hours:
             silent.append(f"{f}: last report {age:.0f} hours ago")
         rows.append({"store": str(f), "stopped": (f / "STOP").exists(), **d})
@@ -30,7 +37,7 @@ def add_up(folders: list[str], limit_usd: float, clock=now, max_age_hours: float
     if total <= -abs(limit_usd):
         for f in map(Path, folders):
             g = Guard(f, policy=policy, clock=clock)
-            if "PAUSE ALL" not in (g.stopped or ""):      # an ordinary stop leaves the ads running
+            if not g.pause_all:      # an ordinary stop leaves the ads running
                 g.stop(f"PAUSE ALL: all stores together lost {-total:.2f} USD, the limit is {abs(limit_usd):.2f}")
                 out["stopped_now"].append(str(f))
         out["next"] = "Run each store's `ops live write` now: it pauses every ad. Until then the ads still spend."

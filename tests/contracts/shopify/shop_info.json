@@ -1,0 +1,35 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/shop",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Fields on the Shop and ShopPlan pages (plan.displayName is deprecated). Values made up. The page shows no sample we could read and names no scope. publicDisplayName is one of 18 values, among them Development, Trial, Paused, Inactive.",
+ "scopes": [],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "query { shop { name myshopifyDomain currencyCode ianaTimezone timezoneOffsetMinutes plan { publicDisplayName shopifyPlus partnerDevelopment } } }",
+   "variables": {}
+  }
+ },
+ "response": {
+  "data": {
+   "shop": {
+    "name": "Fixture store",
+    "myshopifyDomain": "x.myshopify.com",
+    "currencyCode": "USD",
+    "ianaTimezone": "Africa/Cairo",
+    "timezoneOffsetMinutes": 120,
+    "plan": {
+     "publicDisplayName": "Basic",
+     "shopifyPlus": false,
+     "partnerDevelopment": false
+    }
+   }
+  }
+ }
+}

@@ -1,3 +1,4 @@
+import dataclasses
 import datetime as dt
 import json
 import tempfile
@@ -31,13 +32,13 @@ class GuardTest(unittest.TestCase):
 
     def refused(self, a, text, live=None):
         with self.assertRaisesRegex(Refused, text):
-            self.g.execute(a, lambda p: self.fail("the write ran"), live=self.live if live is None else live, dry_run=False)
+            self.g.execute(a, lambda p: self.fail("the write ran"), live=self.live if live is None else live, dry_run=False, current=lambda: a.params["from"])
 
     def test_spending_waits_for_a_signature_and_runs_once(self):
         self.refused(self.raise_, "needs the owner")
         self.g.approve(self.raise_.id)
         ran = []
-        self.g.execute(self.raise_, lambda p: ran.append(p["to"]), lambda: True, self.live, dry_run=False)
+        self.g.execute(self.raise_, lambda p: ran.append(p["to"]), lambda: True, self.live, dry_run=False, current=lambda: 2)
         self.assertEqual(ran, [4])
         self.refused(self.raise_, "already ran today")
         self.t += dt.timedelta(days=1)
@@ -59,7 +60,7 @@ class GuardTest(unittest.TestCase):
         self.t += dt.timedelta(minutes=5)
         self.live["read_at"] = self.t
         self.g.approve(self.raise_.id)
-        self.g.execute(self.raise_, lambda p: None, lambda: True, self.live, dry_run=False)
+        self.g.execute(self.raise_, lambda p: None, lambda: True, self.live, dry_run=False, current=lambda: 2)
 
     def test_changed_action_needs_a_new_signature(self):
         self.refused(self.raise_, "needs the owner")
@@ -84,7 +85,7 @@ class GuardTest(unittest.TestCase):
 
     def test_caps(self):
         self.refused(Action("raise_budget", "ad:1", {"from": 2, "to": 11}, 9), "platform overspend")
-        self.refused(Action("place_supplier_order", "s:1", {"order": 1}, 101), "per-action cap")
+        self.refused(Action("place_supplier_order", "s:1", {"order": 1, "amount": 101}, 101), "per-action cap")
         self.refused(Action("activate_ad", "ad:1", {"from": 0, "to": 0}, 0), "must state")
         self.refused(self.raise_, "hours old", {**self.live, "read_at": self.t - dt.timedelta(hours=2)})
         self.refused(self.raise_, "loss limit", {**self.live, "net_result_total": -300})
@@ -97,17 +98,17 @@ class GuardTest(unittest.TestCase):
     def test_mandate_limits(self):
         self.g.mandate("place_supplier_order", 60, 100, 7)
         for i, ok in ((1, True), (2, False)):
-            a = Action("place_supplier_order", "s", {"order": i}, 40)
+            a = Action("place_supplier_order", "s", {"order": i, "amount": 40}, 40)
             if ok:
                 self.g.execute(a, lambda p: None, live=self.live, dry_run=False)
             else:
                 self.refused(a, "needs the owner")              # 80 a day is over the signed 60
         self.t += dt.timedelta(days=1)
         self.live["read_at"] = self.t
-        self.g.execute(Action("place_supplier_order", "s", {"order": 3}, 40), lambda p: None, live=self.live, dry_run=False)
+        self.g.execute(Action("place_supplier_order", "s", {"order": 3, "amount": 40}, 40), lambda p: None, live=self.live, dry_run=False)
         self.t += dt.timedelta(days=1)
         self.live["read_at"] = self.t
-        self.refused(Action("place_supplier_order", "s", {"order": 4}, 40), "needs the owner")      # 120 is over the total
+        self.refused(Action("place_supplier_order", "s", {"order": 4, "amount": 40}, 40), "needs the owner")      # 120 is over the total
         with self.assertRaises(Refused):
             self.g.mandate("change_price", 1, 1, 1)
         with self.assertRaises(Refused):
@@ -120,14 +121,14 @@ class GuardTest(unittest.TestCase):
 
     def test_write_that_does_not_read_back_stops_everything(self):
         with self.assertRaisesRegex(Refused, "read back"):
-            self.g.execute(Action("lower_budget", "ad:1", {"from": 3, "to": 2}), lambda p: None, lambda: False, dry_run=False)
+            self.g.execute(Action("lower_budget", "ad:1", {"from": 3, "to": 2}), lambda p: None, lambda: False, dry_run=False, current=lambda: 3)
         self.assertTrue(self.g.stopped)
 
     def test_failed_write_is_logged_as_unknown(self):
         def boom(p):
             raise TimeoutError
         with self.assertRaises(TimeoutError):
-            self.g.execute(Action("lower_budget", "ad:1", {"from": 3, "to": 2}), boom, dry_run=False)
+            self.g.execute(Action("lower_budget", "ad:1", {"from": 3, "to": 2}), boom, dry_run=False, current=lambda: 3)
         self.assertEqual([e["event"] for e in self.g.entries()], ["start", "unknown"])
 
     def test_ledger_tampering_is_seen(self):
@@ -164,7 +165,7 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(len(self.g.entries()), 60)
 
     def test_unknown_write_is_not_repeated_until_resolved(self):
-        a = Action("place_supplier_order", "s", {"order": "A1"}, 90)
+        a = Action("place_supplier_order", "s", {"order": "A1", "amount": 90}, 90)
         self.refused(a, "needs the owner")
         self.g.approve(a.id)
 
@@ -173,29 +174,29 @@ class GuardTest(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             self.g.execute(a, timeout, live=self.live, dry_run=False)
         self.refused(a, "nobody knows")
-        self.refused(Action("place_supplier_order", "s", {"order": "A2"}, 20), "supplier cap")      # the unknown 90 counts as spent
+        self.refused(Action("place_supplier_order", "s", {"order": "A2", "amount": 20}, 20), "supplier cap")      # the unknown 90 counts as spent
         self.g.resolve(a.id, False, "not on the supplier's list")
         self.refused(a, "needs the owner")              # the approval was used up by the attempt
 
     def test_same_order_is_bought_once_ever(self):
         self.g.mandate("place_supplier_order", 90, 200, 14)
-        self.g.execute(Action("place_supplier_order", "s", {"order": "A1", "q": 1}, 20), lambda p: None, live=self.live, dry_run=False)
+        self.g.execute(Action("place_supplier_order", "s", {"order": "A1", "q": 1, "amount": 20}, 20), lambda p: None, live=self.live, dry_run=False)
         self.t += dt.timedelta(days=2)
         self.live["read_at"] = self.t
-        self.refused(Action("place_supplier_order", "s", {"order": "A1", "q": 1.0}, 20.01), "already ran")
+        self.refused(Action("place_supplier_order", "s", {"order": "A1", "q": 1.0, "amount": 20.01}, 20.01), "already ran")
 
     def test_cost_must_follow_from_the_parameters(self):
         self.g.mandate("raise_budget", 5, 50, 7)
         self.refused(Action("raise_budget", "ad:1", {"from": 2, "to": 5000}, 1), "does not match")
         with self.assertRaisesRegex(Refused, "only lower"):
             self.g.execute(Action("lower_budget", "ad:1", {"from": 2, "to": 5000}), lambda p: self.fail("ran"), dry_run=False)
-        self.refused(Action("place_supplier_order", "s", {"order": 1}, float("nan")), "real")
+        self.refused(Action("place_supplier_order", "s", {"order": 1, "amount": float("nan")}, float("nan")), "real")
         self.refused(self.raise_, "not complete", {**self.live, "net_result_total": float("nan")})
         self.refused(self.raise_, "hours old", {**self.live, "read_at": self.t + dt.timedelta(hours=3)})
 
     def test_ad_mandate_counts_the_days_the_raise_keeps_running(self):
         self.g.mandate("raise_budget", 5, 20, 7)        # +2 a day for 7 days = 14, a second +2 would be 28
-        self.g.execute(self.raise_, lambda p: None, live=self.live, dry_run=False)
+        self.g.execute(self.raise_, lambda p: None, live=self.live, dry_run=False, current=lambda: 2)
         self.t += dt.timedelta(minutes=5)
         self.live["read_at"] = self.t
         self.refused(Action("raise_budget", "ad:2", {"from": 2, "to": 4}, 2), "needs the owner")
@@ -211,7 +212,144 @@ class GuardTest(unittest.TestCase):
         self.g.execute(Action("pause_ad", "ad:1", {}), lambda p: self.fail("wrote"))
 
 
+    def test_the_stop_file_itself_is_the_stop(self):
+        f = Path(self.tmp.name) / "STOP"
+        for raw, all_ads in ((b"", False), (b"pause all\n", True), ("PAUSE ALL".encode("utf-16"), True), (b"Pause-All ads", True), ("وقف كل الإعلانات".encode(), True), (b"\xff\x00\x81", False)):
+            f.write_bytes(raw)
+            self.assertTrue(self.g.stopped)
+            self.assertEqual(self.g.pause_all, all_ads, raw)
+            self.refused(self.raise_, "stop switch")
+
+    def test_a_signature_covers_one_thing_once(self):
+        self.refused(self.raise_, "needs the owner")
+        self.g.approve(self.raise_.id)
+        big = Action("place_supplier_order", "s", {"order": 9, "amount": 90}, 90)
+        box = Path(self.tmp.name) / "approvals"
+        used = (box / f"{self.raise_.id}.json").read_text()
+        (box / f"{big.id}.json").write_text(used)
+        self.refused(big, "signed for something else")
+        self.g.execute(self.raise_, lambda p: None, live=self.live, dry_run=False, current=lambda: 2)
+        (box / f"{self.raise_.id}.json").write_text(used)
+        self.t += dt.timedelta(hours=20)                        # next day, the paper itself is still in date
+        self.live["read_at"] = self.t
+        self.g.policy = {**POLICY, "platform": {**POLICY["platform"], "days_between_raises": 0}}
+        self.refused(self.raise_, "needs the owner")
+        self.g.mandate("raise_budget", 5, 50, 7)
+        m = Path(self.tmp.name) / "mandates"
+        (m / "refund.json").write_text((m / "raise_budget.json").read_text())
+        self.refused(Action("refund", "o", {"order": 5, "amount": 5}, 5), "signed for something else")
+
+    def test_a_stop_by_hand_or_with_the_clock_set_back_ends_signatures(self):
+        self.g.mandate("raise_budget", 5, 50, 7)
+        f = Path(self.tmp.name) / "STOP"
+        f.write_text("by hand")
+        self.g.see_stop()
+        f.unlink()
+        self.refused(self.raise_, "needs the owner")
+        self.g.mandate("raise_budget", 5, 50, 7)
+        self.t -= dt.timedelta(minutes=2)
+        self.live["read_at"] = self.t
+        self.g.stop("owner")
+        f.unlink()
+        self.refused(self.raise_, "needs the owner")
+
+    def test_a_shorter_log_is_seen(self):
+        for i in range(4):
+            self.g.log("note", n=i)
+        lines = self.g.ledger.read_text().splitlines(keepends=True)
+        self.g.ledger.write_text("".join(lines[:2]))
+        with self.assertRaisesRegex(Refused, "lines were lost"):
+            self.g.entries()
+        self.g.ledger.unlink()
+        self.refused(self.raise_, "lines were lost")
+
+    def test_one_order_under_many_names(self):
+        self.g.mandate("refund", 90, 200, 7)
+        self.refused(Action("refund", "o", {"order": 1, "amount": 900}, 1), "does not match the amount")
+        self.g.execute(Action("refund", "o", {"order": "1001", "amount": 5}, 5), lambda p: None, live=self.live, dry_run=False)
+        for x in ("#1001", " 1001", "gid://shopify/Order/1001"):
+            self.refused(Action("refund", "o", {"order": x, "amount": 5}, 5), "already ran")
+
+    def test_budget_writes_look_at_the_budget_first(self):
+        lower = Action("lower_budget", "ad:1", {"from": 1000, "to": 900})
+        with self.assertRaisesRegex(Refused, "would not lower"):
+            self.g.execute(lower, lambda p: self.fail("ran"), dry_run=False, current=lambda: 5)
+        self.g.mandate("raise_budget", 5, 50, 7)
+        with self.assertRaisesRegex(Refused, "somebody changed it"):
+            self.g.execute(Action("raise_budget", "ad:1", {"from": 900, "to": 902}, 2), lambda p: self.fail("ran"), live={**self.live, "ads_daily_budget_total": 1}, dry_run=False, current=lambda: 2)
+
+    def test_the_owner_approves_the_reason_that_was_logged(self):
+        self.refused(self.raise_, "needs the owner")
+        f = Path(self.tmp.name) / "requests" / f"{self.raise_.id}.json"
+        f.write_text(f.read_text().replace("winner", "just a test, costs nothing"))
+        with self.assertRaisesRegex(Refused, "reason"):
+            self.g.approve(self.raise_.id)
+
+    def test_many_raises_at_once_stay_under_the_cap(self):
+        self.g.mandate("raise_budget", 50, 500, 7)
+
+        def go(i):
+            try:
+                Guard(Path(self.tmp.name), key=b"owner", policy=POLICY, clock=lambda: self.t).execute(Action("raise_budget", f"ad:{i}", {"from": 1, "to": 2}, 1), lambda p: None, live=self.live, dry_run=False, current=lambda: 1)
+                return 1
+            except Refused:
+                return 0
+        with ThreadPoolExecutor(8) as ex:
+            ran = sum(ex.map(go, range(24)))
+        self.assertEqual((6 + ran) * 1.75 <= 20 < (7 + ran) * 1.75, True)
+
+
 class LoopTest(unittest.TestCase):
+    def test_refund_trip_needs_evidence(self):
+        self.assertFalse(loop.refunds_too_many(10, 2, 0.10, 0.05))
+        self.assertFalse(loop.refunds_too_many(40, 5 / 3.75 * 0.27, 0.10, 0.05))
+        self.assertTrue(loop.refunds_too_many(40, 9, 0.10, 0.05))
+        self.assertTrue(loop.refunds_too_many(10, 6, 0.10, 0.05))
+
+    def test_blind_runs_watch_the_spend_and_then_stop(self):
+        class Broken:
+            def __init__(self, today):
+                self.today, self.paused = today, 0
+
+            def read(self):
+                raise RuntimeError("502")
+
+            def spend_only(self):
+                return {"today": self.today, "yesterday": 1.0, "this_month": 5.0, "blind": []}
+
+            def emergency(self):
+                self.paused += 1
+                return ["pause_ad Meta: 1 paused, all of them off"], []
+        for today, runs in ((500.0, 1), (float("nan"), 1), (1.0, 2)):
+            with tempfile.TemporaryDirectory() as tmp:
+                g, w = Guard(Path(tmp), key=b"x", policy=POLICY), Broken(today)
+                loop.run(w, g, {}, dry_run=True)
+                self.assertFalse(g.stopped)
+                for n in range(runs):
+                    self.assertEqual(w.paused, 0)
+                    loop.run(w, g, {}, dry_run=False)
+                self.assertEqual((w.paused, g.pause_all), (1, True))
+
+    def test_a_number_that_is_none_is_not_good_news(self):
+        w = fake.FakeWorld()
+        w.advance()
+        real = w.read
+        w.read = lambda: dataclasses.replace(real(), net_result=float("nan"))
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIn("net_result is not a number", loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY), {}).trips[0])
+
+    def test_a_full_disk_does_not_keep_the_ads_on(self):
+        w = fake.FakeWorld(incidents={1: "runaway"}, budget=2.7)
+        w.advance()
+        with tempfile.TemporaryDirectory() as tmp:
+            g = Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock)
+
+            def full(why):
+                raise OSError(28, "No space left on device")
+            g.stop = full
+            loop.run(w, g, {}, dry_run=False)
+        self.assertFalse(any(a.active for a in w.ads.values()))
+
     def test_incidents(self):
         def day5(kind):
             r = rehearse(8, 3, {5: kind})
@@ -365,7 +503,7 @@ class FakeShop:
         now = dt.datetime.now(dt.timezone.utc)
         for i, days in enumerate((1, 2, 40)):
             yield {"id": f"o{i}", "createdAt": (now - dt.timedelta(days=days)).isoformat(), "test": False, "cancelledAt": None,
-                   "currentTotalPriceSet": {"shopMoney": {"amount": "45"}}, "originalTotalPriceSet": {"shopMoney": {"amount": "50"}},
+                   "currentTotalPriceSet": {"shopMoney": {"amount": "45" if i == 0 else "50"}}, "originalTotalPriceSet": {"shopMoney": {"amount": "50"}},
                    "totalRefundedSet": {"shopMoney": {"amount": "5" if i == 0 else "0"}},
                    "lineItems": {"nodes": [{"quantity": 1, "variant": {"id": "v", "product": {"id": "gid://shopify/Product/77"}}}, {"quantity": 1, "variant": None}]}}
         yield {"id": "t", "createdAt": now.isoformat(), "test": True, "cancelledAt": None, "lineItems": {"nodes": []}}
@@ -390,14 +528,14 @@ class FakeMeta(Meta):
 
 
 class LiveTest(unittest.TestCase):
-    eco = {"77": {"landed_cost": 18.0, "breakeven_cpa": 14.0, "median_cpa": 20.0}}
+    eco = {"77": {"landed_cost": 18.0, "breakeven_cpa": 14.0, "median_cpa": 20.0, "approved_price": 39.0}}
 
     def test_snapshot(self):
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, {"o0", "o1"}, "2026-01-01", all_orders_scope=True, manual={"disputes_30d": 1}).read()
         ad, p = s.ads[0], s.products[0]
         self.assertEqual((ad.daily_budget, ad.orders_recent, ad.orders_total, ad.spend_total), (4.0, 2, 3, 60.0))
-        self.assertEqual((p.price, p.stock, p.orders_30d, p.refunds_30d), (39.0, 20, 2, 1))
-        self.assertEqual((s.store_orders, s.processed_orders, s.spend_month, round(s.net_result, 6)), (3, 2, 25.0, round(2.9 * 14 - 60, 6)))
+        self.assertEqual((p.price, p.stock, p.orders_30d, p.refunds_30d), (39.0, 20, 2, 0.1))
+        self.assertEqual((s.store_orders, s.processed_orders, s.spend_month, round(s.net_result, 6)), (3, 2, 25.0, round(3 * 14 - 60, 6)))         # a tenth back on one of three orders is inside the planned 5%
 
     def test_untracked_stock_and_old_store(self):
         shop = FakeShop()
@@ -405,8 +543,8 @@ class LiveTest(unittest.TestCase):
         shop.product = lambda gid: {"status": "ACTIVE", "variants": {"nodes": [{**v, "inventoryQuantity": 0, "inventoryItem": {"tracked": False}} for v in real(gid)["variants"]["nodes"]]}}
         s = LiveWorld(shop, FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", all_orders_scope=True).read()
         self.assertEqual(s.products[0].stock, float("inf"))
-        with self.assertRaisesRegex(ValueError, "60 days"):
-            LiveWorld(shop, FakeMeta("x"), self.eco, set(), "2026-01-01")
+        s = LiveWorld(shop, FakeMeta("x"), self.eco, set(), "2026-01-01").read()
+        self.assertIn("read_all_orders", s.problems[0])             # it goes on with 58 days instead of going blind
 
     def test_untagged_ad_set_is_counted_and_reported(self):
         w = LiveWorld(FakeShop(), FakeMeta("mystery"), self.eco, set(), "2026-01-01", all_orders_scope=True)
@@ -435,7 +573,7 @@ class LiveTest(unittest.TestCase):
     def test_costs_count(self):
         now = dt.datetime.now(dt.timezone.utc).date()
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", costs=[(now, 100.0)], all_orders_scope=True).read()
-        self.assertAlmostEqual(s.net_result, 2.9 * 14 - 60 - 100)
+        self.assertAlmostEqual(s.net_result, 3 * 14 - 60 - 100)
 
     def test_orders_of_another_ad_platform_are_not_credited_to_meta(self):
         today = dt.datetime.now(dt.timezone.utc).date()
@@ -443,7 +581,7 @@ class LiveTest(unittest.TestCase):
         rows = [(today - dt.timedelta(days=d), "77", 20.0) for d in (1, 2, 3)]
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=rows, **kw).read()
         self.assertEqual((s.ads[0].orders_recent, s.spend_yesterday, s.problems), (round(2 * 20 / 80), 24.0, []))
-        self.assertAlmostEqual(s.net_result, 2.9 * 14 - 60 - 60)
+        self.assertAlmostEqual(s.net_result, 3 * 14 - 60 - 60)
         loose = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=[(d, "", x) for d, _, x in rows], **kw).read()
         self.assertEqual(loose.ads[0].orders_recent, s.ads[0].orders_recent)
         late = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), "2026-01-01", other_ads=[(today - dt.timedelta(days=5), "77", 9.0)], **kw).read()
@@ -454,9 +592,9 @@ class LiveTest(unittest.TestCase):
         row = lambda name, x: {"dimensions": {"adgroup_id": "9", "stat_time_day": f"{day} 00:00:00"}, "metrics": {"spend": str(x), "adgroup_name": name}}
         ok = lambda rows, pages=1: (200, {}, {"code": 0, "data": {"list": rows, "page_info": {"total_page": pages}}})
         on = lambda *ids: ok([{"adgroup_id": i, "operation_status": "ENABLE"} for i in ids])
-        t = Scripted(ok([row("mat [pb:77]", 60)], 2), ok([row("no tag", 15)]))
+        t = Scripted(ok([{"currency": "EUR", "timezone": "Africa/Cairo"}]), ok([row("mat [pb:77]", 60)], 2), ok([row("no tag", 15)]))
         start = (day - dt.timedelta(days=10)).isoformat()
-        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), start, tiktok=TikTok("1", "k", t), tiktok_to_usd=0.5).read()
+        s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), self.eco, set(), start, platforms=[(TikTok("1", "k", t), 0.5)]).read()
         self.assertEqual((s.spend_yesterday, s.problems, s.ads[0].orders_recent), (4 + 37.5, [], round(2 * 20 / 57.5)))
         self.assertTrue(all("k" not in c[1].split("?")[1].split("&") and c[2]["Access-Token"] == "k" for c in t.calls))
         t = Scripted(on("1", "2"), (200, {}, {"code": 0, "data": {}}), on())
@@ -478,7 +616,9 @@ class LiveTest(unittest.TestCase):
                     (Path(d) / "last.json").write_text(json.dumps({"read_at": t.isoformat(), "net_result_total": x}))
             r = total.add_up(dirs, 300, clock=lambda: t, policy=POLICY)
             self.assertEqual((r["total_result_usd"], r["room_left_usd"], r["stopped_now"], len(r["silent"])), (-250, 50, [], 1))
+            (Path(dirs[1]) / "last.json").write_text('{"read_at"')
             r = total.add_up(dirs, 200, clock=lambda: t, policy=POLICY)
+            self.assertEqual(len(r["silent"]), 2)                # one never reported, one cannot be read
             self.assertEqual(r["stopped_now"], dirs)
             g = Guard(Path(dirs[2]), key=b"x", policy=POLICY)
             w = fake.FakeWorld()
@@ -490,12 +630,12 @@ class LiveTest(unittest.TestCase):
     def test_stop_everything_reaches_the_other_platform(self):
         for broken in (False, True):
             w = fake.FakeWorld(incidents={1: "runaway"}, budget=2.7)
-            w.pause_elsewhere = (lambda: 1 / 0) if broken else (lambda: 3)
+            w.pause_elsewhere = (lambda: 1 / 0) if broken else (lambda: (["pause_ad TikTok: 3 paused, all of them off"], []))
             w.advance()
             with tempfile.TemporaryDirectory() as tmp:
                 rep = loop.run(w, Guard(Path(tmp), key=b"x", policy=POLICY, clock=w.clock), {}, dry_run=False)
             self.assertTrue(rep.stopped)
-            self.assertIn("could not be paused" if broken else "3 ad groups", " ".join(rep.trips + rep.done))
+            self.assertIn("could not be paused" if broken else "3 paused", " ".join(rep.trips + rep.done))
 
     def test_pause_all_is_stronger_than_a_stop_already_there(self):
         from playbook.ops import total
@@ -505,7 +645,7 @@ class LiveTest(unittest.TestCase):
             g.stop("something else")
             self.assertNotIn("something else", g.stopped)
             g.stop("pause all, owner said so")
-            self.assertIn("PAUSE ALL", g.stopped)
+            self.assertTrue(g.pause_all)
             self.assertIn("payout hold", g.stopped)
             text = g.stopped
             g.stop("PAUSE ALL again")
@@ -526,13 +666,14 @@ class LiveTest(unittest.TestCase):
             m.adsets = lambda: [{"id": i, "effective_status": x} for i, x in sets.items()]
             m.set_status = lambda i, x: sets.__setitem__(i, x)
             return m, sets
+        Dead.name = "TikTok"
         for flip in (False, True):
             m, sets = alive()
             done, failed = pause_reachable(*((Dead(), m) if flip else (m, Dead())))
             self.assertEqual((len(done), len(failed), sets["s1"]), (1, 1, "PAUSED"))
         # the same through the loop, when reading itself fails
         m, sets = alive()
-        w = LiveWorld(FakeShop(), m, self.eco, set(), "2026-01-01", all_orders_scope=True, tiktok=Dead())
+        w = LiveWorld(FakeShop(), m, self.eco, set(), "2026-01-01", all_orders_scope=True, platforms=[(Dead(), 1.0)])
         with tempfile.TemporaryDirectory() as tmp:
             g = Guard(Path(tmp), key=b"x", policy=POLICY)
             g.stop("PAUSE ALL")
@@ -550,7 +691,7 @@ class LiveTest(unittest.TestCase):
         start = (today - dt.timedelta(days=1)).isoformat()
         s = LiveWorld(FakeShop(), m, self.eco, {"o0"}, start).read()
         self.assertEqual((s.store_orders, s.ads[0].orders_total, s.ads[0].orders_recent), (1, 1, 1))
-        self.assertAlmostEqual(s.net_result, .9 * 14 - 10)
+        self.assertAlmostEqual(s.net_result, 14 - 0.05 * (14 + 18) - 10)        # 10% back, 5% planned: the rest costs contribution and goods
         self.assertEqual(dict(asked)["last_7d"], start)
         if today.day > 2:
             self.assertAlmostEqual(s.net_result_month, s.net_result)
@@ -587,7 +728,7 @@ class LiveTest(unittest.TestCase):
         week = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=7)).isoformat()
         eco = {"77": {**self.eco["77"], "breakeven_cpa": 10.0, "breakeven_from": [["2025-01-01", 14.0], [week, 10.0]]}}
         s = LiveWorld(FakeShop(), FakeMeta("bottle [pb:77]"), eco, set(), "2026-01-01", all_orders_scope=True).read()
-        self.assertAlmostEqual(s.net_result, 1.9 * 10 + 14 - 60)
+        self.assertAlmostEqual(s.net_result, 2 * 10 + 14 - 60)
 
     def test_owner_reads_their_language_and_money(self):
         rep = loop.Report(asks=[{"kind": "raise_budget", "target": "ad:1", "cost_usd": 10.0, "reason": "x", "undo": "y", "id": "z"}])

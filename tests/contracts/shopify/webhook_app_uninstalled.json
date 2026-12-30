@@ -1,0 +1,36 @@
+{
+ "source_url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic",
+ "read": "2026-12-30",
+ "origin": "built from the documented schema",
+ "notes": "Topic from the enum page, which names no scope for it. Same shape for ORDERS_UPDATED, REFUNDS_CREATE, APP_SCOPES_UPDATE (read_orders for the order topics) and DISPUTES_CREATE (read_shopify_payments_disputes).",
+ "scopes": [],
+ "request": {
+  "method": "POST",
+  "path": "/admin/api/2026-10/graphql.json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Shopify-Access-Token": "<token>"
+  },
+  "body": {
+   "query": "mutation webhookSubscriptionCreate($topic: WebhookSubscriptionTopic!, $webhookSubscription: WebhookSubscriptionInput!) {\n  webhookSubscriptionCreate(topic: $topic, webhookSubscription: $webhookSubscription) {\n    webhookSubscription {\n      id\n      topic\n      uri\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+   "variables": {
+    "topic": "APP_UNINSTALLED",
+    "webhookSubscription": {
+     "uri": "https://example.org/endpoint"
+    }
+   }
+  }
+ },
+ "response": {
+  "data": {
+   "webhookSubscriptionCreate": {
+    "webhookSubscription": {
+     "id": "gid://shopify/WebhookSubscription/1",
+     "topic": "APP_UNINSTALLED",
+     "uri": "https://example.org/endpoint"
+    },
+    "userErrors": []
+   }
+  }
+ }
+}
