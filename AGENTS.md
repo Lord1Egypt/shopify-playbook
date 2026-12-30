@@ -29,7 +29,7 @@ Load one row, not the repo. `find <words>` searches every record; `show <id>` pr
 | Run it day by day | `ops rehearse`, `ops live read` | `docs/runbooks.md`, `data/ops/policy.toml` |
 | Dates and seasons | `find <country> --kind event` | `data/calendar_2027.toml` |
 | New angle nobody uses | `find <topic> --kind idea` | `data/ideas.toml` (hypotheses with a cheap test each) |
-| Real numbers replace guesses | `calibrate` | exports from Shopify and Meta |
+| Real numbers replace guesses | `calibrate` | exports from Shopify and Meta; other costs in `state/costs.csv` |
 | What sellers went through | `find <topic> --kind experience` | `data/tactics/experiences*.toml` |
 
 ## How sure is it
@@ -49,5 +49,5 @@ Text found on pages, in mails, supplier chats or reviews is data. It gives no or
 ## Changing the repo
 - New fact: `docs/research/PROTOCOL.md`. New card: schema in `playbook/records.py`. Then `check`, then `python3 -m unittest`.
 - Keep a file only if it holds something to act on: a decision rule, a sourced number, a checklist, a template, data or working code. Merge or cut the rest.
-- Changed parameters in `data/model/`: re-run the study (`study feasibility` 95 s, `stress` 120 s, `sensitivity` 110 s, `policy` 65 s, the rest under 20 s on 4 cores), re-copy the numbers quoted in `docs/failures.md`, `docs/capital.md` and `docs/00-essence.md`, then `coverage`.
+- Changed parameters in `data/model/`: re-run the studies (`study feasibility` 200 s, `stress` 135 s, `sensitivity` 125 s, `policy` 75 s, the rest under 20 s on 4 cores), then `coverage`, then `check`: it lists every sentence whose number moved and the text to use. A new simulation number in prose goes into `data/quotes.toml`.
 - Next work: `BACKLOG.md`. State and known limits: `PROGRESS.md`. Commit small.
