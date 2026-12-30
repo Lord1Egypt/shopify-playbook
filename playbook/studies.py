@@ -1,6 +1,6 @@
 """Batch experiments that write results/. Each is reproducible: fixed seeds, inputs only from data/. Needs numpy.
 
-  python3 -m playbook study policy|feasibility|sensitivity|stress|portfolio|organic|robust
+  python3 -m playbook study policy|feasibility|sensitivity|stress|portfolio|organic|robust|caps
 """
 
 from __future__ import annotations
@@ -155,14 +155,14 @@ def sensitivity():
 # --- robustness: does the verdict survive when one guess is wrong? ----------------------------------------------------
 
 ROBUST_CASES = [("US", "china_dropship", 5000), ("EG", "cod_dropship", 1000), ("EG", "cod_stock", 5000), ("NL", "dealer_dropship", 5000),
-                ("DE", "print_on_demand", 5000), ("AE", "marketplace_stock", 25000), ("AE", "cod_stock", 5000)]
-GUESSES = ("model.base_price", "market.price_level", "model.cpa_adj", "common.entrant", "model.goods", "model.goods_share", "model.return_rate", "model.test_cost",
+                ("DE", "print_on_demand", 5000), ("AE", "marketplace_stock", 25000), ("AE", "cod_stock", 5000), ("TR", "cod_stock", 5000)]
+GUESSES = ("market.cpm", "market.cpa_market_adj", "model.base_price", "market.price_level", "model.cpa_adj", "common.entrant", "model.goods", "model.goods_share", "model.return_rate", "model.test_cost",
            "market.prepaid_adj", "market.cod_refuse", "model.organic_share", "common.fatigue_days", "common.operator_share", "common.scale_ref_us", "common.sigma")
 
 
 def _robust(job):
     mk, md, cap, label, ov = job
-    s, c = sim.run(mk, md, cap, runs=1600, draws=160, override=ov).summary(), scenario.build(mk, md, ov)
+    s, c = sim.run(mk, md, cap, runs=1200, draws=150, override=ov).summary(), scenario.build(mk, md, ov)
     return dict(market=mk, model=md, capital=cap, move=label, verdict=verdict(c, s, weak_inputs(mk, md)), p_loss=s["p_loss"], profit_p50=s["profit_p50"],
                 profit_mean=s["profit_mean"], profit_mean_se=s["profit_mean_se"], breakeven_cpa=c.unit.contribution, expected_cpa=c.median_cpa)
 
@@ -185,6 +185,18 @@ def robust():
                 good[key], bad[key] = (p["v"] + p[better]) / 2, (p["v"] + p[worse]) / 2
         jobs += [(mk, md, cap, "every guess half way to its bad end", bad), (mk, md, cap, "every guess half way to its good end", good)]
     return write("robust", pmap(_robust, jobs))
+
+
+# --- caps: what a daily limit on ads does to the year -----------------------------------------------------------------
+
+def _cap(job):
+    (mk, md, capital), cap = job
+    s = sim.run(mk, md, capital, runs=2000, draws=200, policy=replace(sim.Policy.for_capital(capital), spend_cap=float(cap))).summary()
+    return dict(market=mk, model=md, capital=capital, ads_per_day_cap=cap, **{k: s[k] for k in ("p_loss", "profit_p5", "profit_p50", "profit_p95", "profit_mean", "profit_mean_se", "profit_mean_without_best_5pct", "peak_spend_p95")})
+
+
+def caps():
+    return write("caps", pmap(_cap, [(c, x) for c in ROBUST_CASES for x in ("20", "50", "100", "300", "inf")]))
 
 
 # --- stress: failure chains against a store that already works --------------------------------------------------------
@@ -306,4 +318,4 @@ def scaling():
 
 
 STUDIES = {"scaling": scaling, "policy": policy, "feasibility": feasibility, "sensitivity": sensitivity, "stress": stress,
-           "portfolio": portfolio, "organic": organic, "robust": robust}
+           "portfolio": portfolio, "organic": organic, "robust": robust, "caps": caps}

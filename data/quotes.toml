@@ -30,10 +30,11 @@ values = [
 
 [[quote]]
 file = "docs/capital.md"
-text = "US 5,000: mean {}, median {}"
+text = "US 5,000: mean {}, median {}; without the best twentieth of runs the mean is {}"
 values = [
   { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_mean", round = -2 },
   { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_p50" },
+  { result = "feasibility", where = { market = "US", model = "china_dropship", capital = "5000" }, column = "profit_mean_without_best_5pct" },
 ]
 
 [[quote]]
@@ -121,8 +122,39 @@ values = [
 
 [[quote]]
 file = "OWNER.ar.md"
-text = "- أول 5,000 دولار: متجر واحد. خمس متاجر بالمبلغ ده مابيحسنوش فرصتك، والحالة اللي في النص بتخسر أكتر ({} بدل {} دولار). التعدد بيقلل احتمال الخسارة من حوالي 25,000 دولار، ومفيش خطة في المحاكاة حالتها اللي في النص كسبانة."
+text = "- أول 5,000 دولار: متجر واحد. خمس متاجر بالمبلغ ده مابيحسنوش فرصتك، والحالة اللي في النص بتخسر أكتر ({} بدل {} دولار). التعدد بيقلل احتمال الخسارة من حوالي 25,000 دولار."
 values = [
   { result = "portfolio", where = { setup = "5 Shopify stores, US dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
   { result = "portfolio", where = { setup = "1 Shopify store, US dropship", capital = "5000" }, column = "profit_p50", mul = -1, round = -2 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "TR cod_stock 5,000: loss {}%, median {}"
+values = [
+  { result = "feasibility", where = { market = "TR", model = "cod_stock", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "feasibility", where = { market = "TR", model = "cod_stock", capital = "5000" }, column = "profit_p50" },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "Five Egyptian COD stores lose less often than one, {}% against {}%"
+values = [
+  { result = "portfolio", where = { setup = "5 stores, EG cash on delivery", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+  { result = "portfolio", where = { setup = "1 store, EG cash on delivery", capital = "5000" }, column = "p_loss", mul = 100, round = 0 },
+]
+
+[[quote]]
+file = "docs/capital.md"
+text = "US china_dropship {}, {}, {}; EG cod_stock {}, {}, {}; NL dealer_dropship {}, {}, {} (`results/caps.csv`)"
+values = [
+  { result = "caps", where = { market = "US", model = "china_dropship", ads_per_day_cap = "20" }, column = "profit_mean" },
+  { result = "caps", where = { market = "US", model = "china_dropship", ads_per_day_cap = "100" }, column = "profit_mean" },
+  { result = "caps", where = { market = "US", model = "china_dropship", ads_per_day_cap = "300" }, column = "profit_mean" },
+  { result = "caps", where = { market = "EG", model = "cod_stock", ads_per_day_cap = "20" }, column = "profit_mean" },
+  { result = "caps", where = { market = "EG", model = "cod_stock", ads_per_day_cap = "100" }, column = "profit_mean" },
+  { result = "caps", where = { market = "EG", model = "cod_stock", ads_per_day_cap = "300" }, column = "profit_mean" },
+  { result = "caps", where = { market = "NL", model = "dealer_dropship", ads_per_day_cap = "20" }, column = "profit_mean" },
+  { result = "caps", where = { market = "NL", model = "dealer_dropship", ads_per_day_cap = "100" }, column = "profit_mean" },
+  { result = "caps", where = { market = "NL", model = "dealer_dropship", ads_per_day_cap = "300" }, column = "profit_mean" },
 ]

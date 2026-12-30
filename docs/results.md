@@ -8,58 +8,58 @@ Cells: out of cash / ends the year with a loss / median result. Shock sizes are 
 
 | chain | market | capital | loss with no shock | shock, no fix | best fix | with that fix |
 |---|---|---|---|---|---|---|
-| ad_account_ban | DE | 10000 | 38% | 1% / 75% / -4,203 | daily_cap | 0% / 73% / -4,137 |
+| ad_account_ban | DE | 10000 | 45% | 0% / 80% / -3,579 | daily_cap | 0% / 80% / -3,569 |
 | ad_account_ban | EG | 10000 | 22% | 0% / 37% / 1,820 | daily_cap | 0% / 37% / 2,228 |
 | ad_account_ban | US | 10000 | 4% | 0% / 9% / 42,340 | reserve_35 | 0% / 8% / 44,280 |
-| ad_account_ban | EG | 2000 | 29% | 0% / 46% / 230 | daily_cap | 0% / 46% / 270 |
-| ad_account_ban | US | 2000 | 8% | 0% / 16% / 16,800 | reserve_35 | 0% / 15% / 16,650 |
-| agent_runaway_budget | DE | 10000 | 38% | 12% / 54% / -2,500 | daily_cap | 0% / 35% / 9,859 |
-| agent_runaway_budget | EG | 10000 | 22% | 1% / 32% / 2,257 | all_guards | 0% / 22% / 3,747 |
+| ad_account_ban | EG | 2000 | 32% | 0% / 49% / 70 | all_guards | 0% / 48% / 131 |
+| ad_account_ban | US | 2000 | 8% | 0% / 15% / 16,400 | reserve_35 | 0% / 14% / 15,380 |
+| agent_runaway_budget | DE | 10000 | 45% | 6% / 55% / -2,586 | daily_cap | 0% / 45% / 3,043 |
+| agent_runaway_budget | EG | 10000 | 22% | 1% / 31% / 2,407 | all_guards | 0% / 22% / 3,747 |
 | agent_runaway_budget | US | 10000 | 4% | 9% / 17% / 31,770 | daily_cap | 0% / 5% / 23,910 |
-| agent_runaway_budget | EG | 2000 | 29% | 4% / 44% / 418 | all_guards | 0% / 31% / 1,000 |
-| agent_runaway_budget | US | 2000 | 8% | 14% / 23% / 12,010 | daily_cap | 0% / 9% / 3,972 |
-| agent_wrong_price | DE | 10000 | 38% | 7% / 43% / 3,584 | daily_cap | 1% / 37% / 8,669 |
+| agent_runaway_budget | EG | 2000 | 32% | 6% / 46% / 222 | daily_cap | 0% / 31% / 1,195 |
+| agent_runaway_budget | US | 2000 | 8% | 13% / 22% / 12,620 | daily_cap | 0% / 10% / 4,055 |
+| agent_wrong_price | DE | 10000 | 45% | 1% / 48% / 942 | all_guards | 0% / 46% / 2,444 |
 | agent_wrong_price | EG | 10000 | 22% | 0% / 24% / 3,450 | reserve_35 | 0% / 24% / 3,315 |
 | agent_wrong_price | US | 10000 | 4% | 0% / 5% / 42,850 | two_processors | 0% / 5% / 42,850 |
-| agent_wrong_price | EG | 2000 | 29% | 0% / 33% / 963 | daily_cap | 0% / 32% / 936 |
-| agent_wrong_price | US | 2000 | 8% | 0% / 10% / 19,010 | reserve_35 | 0% / 8% / 17,800 |
-| bad_batch | DE | 10000 | 38% | 58% / 96% / -7,323 | all_guards | 6% / 88% / -5,609 |
-| bad_batch | EG | 10000 | 22% | 14% / 70% / -2,828 | daily_cap | 6% / 64% / -2,088 |
-| bad_batch | US | 10000 | 4% | 45% / 68% / -5,543 | all_guards | 0% / 34% / 11,620 |
-| bad_batch | EG | 2000 | 29% | 76% / 100% / -2,273 | daily_cap | 70% / 94% / -2,098 |
-| bad_batch | US | 2000 | 8% | 64% / 78% / -2,622 | two_processors | 64% / 78% / -2,622 |
-| currency_drop | DE | 10000 | 38% | 4% / 47% / 2,616 | daily_cap | 0% / 41% / 6,397 |
+| agent_wrong_price | EG | 2000 | 32% | 0% / 33% / 1,065 | all_guards | 0% / 33% / 949 |
+| agent_wrong_price | US | 2000 | 8% | 0% / 10% / 19,030 | reserve_35 | 0% / 9% / 18,570 |
+| bad_batch | DE | 10000 | 45% | 30% / 92% / -6,047 | all_guards | 6% / 87% / -5,176 |
+| bad_batch | EG | 10000 | 22% | 14% / 70% / -2,895 | daily_cap | 5% / 65% / -2,109 |
+| bad_batch | US | 10000 | 4% | 45% / 67% / -5,568 | all_guards | 0% / 34% / 11,310 |
+| bad_batch | EG | 2000 | 32% | 74% / 100% / -2,237 | daily_cap | 71% / 95% / -2,111 |
+| bad_batch | US | 2000 | 8% | 64% / 78% / -2,663 | two_processors | 64% / 78% / -2,663 |
+| currency_drop | DE | 10000 | 45% | 1% / 52% / -884 | daily_cap | 0% / 51% / -832 |
 | currency_drop | EG | 10000 | 22% | 0% / 28% / 2,797 | two_processors | 0% / 28% / 2,797 |
 | currency_drop | US | 10000 | 4% | 0% / 7% / 44,250 | two_processors | 0% / 7% / 44,250 |
-| currency_drop | EG | 2000 | 29% | 0% / 37% / 745 | daily_cap | 0% / 36% / 844 |
-| currency_drop | US | 2000 | 8% | 0% / 14% / 16,770 | reserve_35 | 0% / 13% / 17,650 |
-| payout_hold | DE | 10000 | 38% | 8% / 43% / 1,843 | daily_cap | 4% / 39% / 5,184 |
+| currency_drop | EG | 2000 | 32% | 0% / 40% / 731 | all_guards | 0% / 39% / 692 |
+| currency_drop | US | 2000 | 8% | 0% / 14% / 17,930 | reserve_35 | 0% / 13% / 17,550 |
+| payout_hold | DE | 10000 | 45% | 6% / 48% / 625 | reserve_35 | 2% / 45% / 1,661 |
 | payout_hold | EG | 10000 | 22% | 4% / 21% / 3,281 | two_processors | 0% / 21% / 3,826 |
 | payout_hold | US | 10000 | 4% | 3% / 5% / 39,380 | two_processors | 0% / 5% / 40,890 |
-| payout_hold | EG | 2000 | 29% | 14% / 36% / 637 | two_processors | 0% / 32% / 907 |
-| payout_hold | US | 2000 | 8% | 35% / 12% / 12,340 | reserve_35 | 4% / 9% / 14,980 |
-| perfect_storm | DE | 10000 | 38% | 50% / 100% / -7,190 | all_guards | 12% / 90% / -5,892 |
-| perfect_storm | EG | 10000 | 22% | 5% / 68% / -2,001 | daily_cap | 2% / 64% / -1,717 |
-| perfect_storm | US | 10000 | 4% | 12% / 37% / 14,540 | all_guards | 0% / 20% / 13,200 |
-| perfect_storm | EG | 2000 | 29% | 62% / 99% / -2,482 | all_guards | 57% / 94% / -2,452 |
-| perfect_storm | US | 2000 | 8% | 34% / 59% / -1,769 | two_processors | 32% / 58% / -1,810 |
-| q4_squeeze | DE | 10000 | 38% | 8% / 66% / -4,164 | daily_cap | 2% / 55% / -3,696 |
+| payout_hold | EG | 2000 | 32% | 15% / 38% / 539 | daily_cap | 6% / 36% / 678 |
+| payout_hold | US | 2000 | 8% | 37% / 12% / 11,770 | two_processors | 0% / 10% / 16,540 |
+| perfect_storm | DE | 10000 | 45% | 39% / 99% / -5,704 | all_guards | 11% / 90% / -5,581 |
+| perfect_storm | EG | 10000 | 22% | 5% / 68% / -2,027 | daily_cap | 2% / 64% / -1,665 |
+| perfect_storm | US | 10000 | 4% | 12% / 37% / 13,640 | daily_cap | 1% / 20% / 13,130 |
+| perfect_storm | EG | 2000 | 32% | 60% / 99% / -2,454 | all_guards | 56% / 95% / -2,458 |
+| perfect_storm | US | 2000 | 8% | 32% / 57% / -1,523 | pause_on_stockout | 32% / 57% / -1,523 |
+| q4_squeeze | DE | 10000 | 45% | 5% / 69% / -3,552 | all_guards | 0% / 62% / -3,531 |
 | q4_squeeze | EG | 10000 | 22% | 0% / 34% / 2,671 | reserve_35 | 0% / 31% / 2,518 |
 | q4_squeeze | US | 10000 | 4% | 0% / 8% / 44,750 | reserve_35 | 0% / 8% / 45,210 |
-| q4_squeeze | EG | 2000 | 29% | 0% / 40% / 616 | daily_cap | 0% / 39% / 677 |
-| q4_squeeze | US | 2000 | 8% | 1% / 15% / 17,070 | reserve_35 | 0% / 13% / 17,400 |
-| refusal_spike | EG | 10000 | 22% | 0% / 37% / 1,627 | two_processors | 0% / 37% / 1,627 |
-| refusal_spike | EG | 2000 | 29% | 0% / 52% / -133 | reserve_35 | 0% / 50% / -21 |
-| tariff_step | DE | 10000 | 38% | 15% / 71% / -3,458 | daily_cap | 0% / 46% / 841 |
-| tariff_step | EG | 10000 | 22% | 0% / 59% / -595 | slow_scaling | 0% / 56% / -410 |
-| tariff_step | US | 10000 | 4% | 0% / 87% / -3,546 | daily_cap | 0% / 75% / -3,438 |
-| tariff_step | EG | 2000 | 29% | 0% / 63% / -514 | all_guards | 0% / 58% / -300 |
-| tariff_step | US | 2000 | 8% | 0% / 81% / -717 | reserve_35 | 0% / 79% / -709 |
-| viral_stockout_hold | DE | 10000 | 38% | 34% / 88% / -5,879 | all_guards | 1% / 68% / -3,558 |
-| viral_stockout_hold | EG | 10000 | 22% | 5% / 58% / -892 | all_guards | 0% / 32% / 2,225 |
-| viral_stockout_hold | US | 10000 | 4% | 10% / 44% / 12,150 | all_guards | 0% / 8% / 20,540 |
-| viral_stockout_hold | EG | 2000 | 29% | 15% / 79% / -872 | all_guards | 0% / 42% / 402 |
-| viral_stockout_hold | US | 2000 | 8% | 17% / 51% / -700 | all_guards | 0% / 16% / 3,230 |
+| q4_squeeze | EG | 2000 | 32% | 0% / 43% / 506 | all_guards | 0% / 41% / 591 |
+| q4_squeeze | US | 2000 | 8% | 2% / 16% / 17,890 | reserve_35 | 1% / 13% / 18,230 |
+| refusal_spike | EG | 10000 | 22% | 0% / 39% / 1,528 | reserve_35 | 0% / 36% / 1,538 |
+| refusal_spike | EG | 2000 | 32% | 0% / 55% / -535 | all_guards | 0% / 54% / -298 |
+| tariff_step | DE | 10000 | 45% | 5% / 62% / -2,464 | all_guards | 0% / 53% / -983 |
+| tariff_step | EG | 10000 | 22% | 0% / 60% / -644 | all_guards | 0% / 56% / -467 |
+| tariff_step | US | 10000 | 4% | 0% / 88% / -3,547 | all_guards | 0% / 75% / -3,301 |
+| tariff_step | EG | 2000 | 32% | 0% / 61% / -453 | reserve_35 | 0% / 60% / -402 |
+| tariff_step | US | 2000 | 8% | 0% / 81% / -716 | reserve_35 | 0% / 80% / -711 |
+| viral_stockout_hold | DE | 10000 | 45% | 18% / 82% / -3,677 | all_guards | 2% / 70% / -3,544 |
+| viral_stockout_hold | EG | 10000 | 22% | 4% / 59% / -975 | pause_on_stockout | 0% / 32% / 1,911 |
+| viral_stockout_hold | US | 10000 | 4% | 10% / 43% / 11,000 | all_guards | 0% / 8% / 20,540 |
+| viral_stockout_hold | EG | 2000 | 32% | 12% / 80% / -758 | all_guards | 0% / 45% / 323 |
+| viral_stockout_hold | US | 2000 | 8% | 17% / 51% / -702 | all_guards | 0% / 18% / 3,077 |
 
 ## One store or several
 
@@ -67,46 +67,46 @@ Each store also has a 15% yearly chance of a 45-day ad ban with a 60-day payout 
 
 | setup | capital | loss | loses over half | median | best 5% above | mean |
 |---|---|---|---|---|---|---|
-| 1 Shopify store, US dropship | 1,000 | 98% | 10% | -395 | -310 | 2,543 |
-| 1 Shopify store, US dropship | 5,000 | 94% | 0% | -1,205 | 20,280 | 9,824 |
-| 1 Shopify store, US dropship | 25,000 | 94% | 0% | -1,199 | 42,700 | 16,080 |
-| 1 Shopify store, US dropship | 100,000 | 94% | 0% | -1,194 | 81,450 | 36,410 |
-| 5 Shopify stores, US dropship | 1,000 | 100% | 68% | -570 | -380 | -607 |
-| 5 Shopify stores, US dropship | 5,000 | 94% | 9% | -1,956 | 7,725 | 12,880 |
-| 5 Shopify stores, US dropship | 25,000 | 88% | 0% | -5,775 | 190,400 | 53,220 |
-| 5 Shopify stores, US dropship | 100,000 | 88% | 0% | -5,773 | 336,300 | 87,490 |
-| 5 Shopify stores, 5 countries | 1,000 | 100% | 71% | -588 | -382 | -606 |
-| 5 Shopify stores, 5 countries | 5,000 | 92% | 7% | -1,936 | 12,630 | 4,372 |
-| 5 Shopify stores, 5 countries | 25,000 | 84% | 0% | -5,232 | 119,700 | 18,460 |
-| 5 Shopify stores, 5 countries | 100,000 | 83% | 0% | -5,237 | 175,000 | 32,490 |
-| 1 store, EG cash on delivery | 1,000 | 85% | 0% | -360 | 6,980 | 988 |
-| 1 store, EG cash on delivery | 5,000 | 82% | 0% | -410 | 23,850 | 3,590 |
-| 1 store, EG cash on delivery | 25,000 | 82% | 0% | -410 | 42,540 | 6,465 |
-| 1 store, EG cash on delivery | 100,000 | 82% | 0% | -408 | 78,710 | 11,820 |
-| 5 stores, EG cash on delivery | 1,000 | 98% | 45% | -486 | -333 | -197 |
-| 5 stores, EG cash on delivery | 5,000 | 76% | 0% | -1,780 | 36,110 | 4,544 |
-| 5 stores, EG cash on delivery | 25,000 | 71% | 0% | -1,882 | 123,300 | 18,030 |
-| 5 stores, EG cash on delivery | 100,000 | 71% | 0% | -1,876 | 192,100 | 29,420 |
-| 1 store, NL approved dealer | 1,000 | 95% | 1% | -369 | 106 | 184 |
-| 1 store, NL approved dealer | 5,000 | 83% | 0% | -611 | 24,470 | 2,882 |
-| 1 store, NL approved dealer | 25,000 | 83% | 0% | -601 | 44,830 | 6,416 |
-| 1 store, NL approved dealer | 100,000 | 83% | 0% | -586 | 87,500 | 13,390 |
-| 4 stores, NL approved dealer | 1,000 | 100% | 91% | -669 | -472 | -672 |
-| 4 stores, NL approved dealer | 5,000 | 88% | 0% | -1,821 | 14,250 | 1,316 |
-| 4 stores, NL approved dealer | 25,000 | 76% | 0% | -2,157 | 92,700 | 12,320 |
-| 4 stores, NL approved dealer | 100,000 | 75% | 0% | -2,122 | 168,200 | 25,470 |
-| 5 different models and platforms | 1,000 | 99% | 80% | -573 | -456 | -398 |
-| 5 different models and platforms | 5,000 | 80% | 1% | -1,593 | 65,270 | 24,400 |
-| 5 different models and platforms | 25,000 | 67% | 0% | -5,674 | 579,500 | 114,100 |
-| 5 different models and platforms | 100,000 | 61% | 0% | -12,260 | 1,273,000 | 223,400 |
-| 4 European bets, one company | 1,000 | 100% | 100% | -705 | -572 | -595 |
-| 4 European bets, one company | 5,000 | 84% | 0% | -1,587 | 18,030 | 2,142 |
-| 4 European bets, one company | 25,000 | 74% | 0% | -4,538 | 80,270 | 10,200 |
-| 4 European bets, one company | 100,000 | 68% | 0% | -10,670 | 207,200 | 28,940 |
-| 3 models that share one skill (US, GB, CA print on demand) | 1,000 | 98% | 20% | -424 | -360 | 1,105 |
-| 3 models that share one skill (US, GB, CA print on demand) | 5,000 | 87% | 0% | -1,697 | 35,240 | 9,301 |
-| 3 models that share one skill (US, GB, CA print on demand) | 25,000 | 84% | 0% | -1,683 | 98,950 | 22,460 |
-| 3 models that share one skill (US, GB, CA print on demand) | 100,000 | 85% | 0% | -1,673 | 250,500 | 50,390 |
+| 1 Shopify store, US dropship | 1,000 | 99% | 2% | -407 | -358 | 1,049 |
+| 1 Shopify store, US dropship | 5,000 | 96% | 0% | -1,237 | -273 | 9,107 |
+| 1 Shopify store, US dropship | 25,000 | 96% | 0% | -1,240 | -401 | 11,070 |
+| 1 Shopify store, US dropship | 100,000 | 96% | 0% | -1,238 | -510 | 24,800 |
+| 5 Shopify stores, US dropship | 1,000 | 100% | 68% | -571 | -381 | -590 |
+| 5 Shopify stores, US dropship | 5,000 | 97% | 1% | -2,026 | -1,776 | 5,741 |
+| 5 Shopify stores, US dropship | 25,000 | 91% | 0% | -5,931 | 84,230 | 41,100 |
+| 5 Shopify stores, US dropship | 100,000 | 91% | 0% | -5,903 | 171,500 | 55,530 |
+| 5 Shopify stores, 5 countries | 1,000 | 100% | 68% | -571 | -382 | -590 |
+| 5 Shopify stores, 5 countries | 5,000 | 95% | 1% | -2,032 | -814 | 1,336 |
+| 5 Shopify stores, 5 countries | 25,000 | 87% | 0% | -5,668 | 77,400 | 14,620 |
+| 5 Shopify stores, 5 countries | 100,000 | 86% | 0% | -5,624 | 113,700 | 21,230 |
+| 1 store, EG cash on delivery | 1,000 | 84% | 0% | -365 | 8,584 | 1,243 |
+| 1 store, EG cash on delivery | 5,000 | 80% | 0% | -421 | 31,380 | 4,798 |
+| 1 store, EG cash on delivery | 25,000 | 80% | 0% | -422 | 50,660 | 7,881 |
+| 1 store, EG cash on delivery | 100,000 | 80% | 0% | -420 | 98,260 | 15,490 |
+| 5 stores, EG cash on delivery | 1,000 | 99% | 29% | -447 | -356 | -353 |
+| 5 stores, EG cash on delivery | 5,000 | 75% | 0% | -1,794 | 42,020 | 6,387 |
+| 5 stores, EG cash on delivery | 25,000 | 70% | 0% | -1,906 | 152,900 | 24,190 |
+| 5 stores, EG cash on delivery | 100,000 | 69% | 0% | -1,897 | 248,300 | 38,710 |
+| 1 store, NL approved dealer | 1,000 | 96% | 16% | -452 | -332 | 146 |
+| 1 store, NL approved dealer | 5,000 | 88% | 0% | -709 | 20,240 | 2,423 |
+| 1 store, NL approved dealer | 25,000 | 88% | 0% | -708 | 39,720 | 4,864 |
+| 1 store, NL approved dealer | 100,000 | 88% | 0% | -714 | 74,750 | 9,670 |
+| 4 stores, NL approved dealer | 1,000 | 100% | 78% | -599 | -402 | -614 |
+| 4 stores, NL approved dealer | 5,000 | 91% | 2% | -2,107 | 15,140 | 1,234 |
+| 4 stores, NL approved dealer | 25,000 | 80% | 0% | -2,651 | 78,920 | 10,130 |
+| 4 stores, NL approved dealer | 100,000 | 79% | 0% | -2,660 | 134,500 | 19,450 |
+| 5 different models and platforms | 1,000 | 100% | 73% | -544 | -432 | -535 |
+| 5 different models and platforms | 5,000 | 82% | 0% | -1,629 | 31,270 | 13,360 |
+| 5 different models and platforms | 25,000 | 70% | 0% | -4,732 | 511,000 | 104,500 |
+| 5 different models and platforms | 100,000 | 68% | 0% | -11,690 | 1,068,000 | 197,700 |
+| 4 European bets, one company | 1,000 | 100% | 94% | -663 | -490 | -660 |
+| 4 European bets, one company | 5,000 | 87% | 0% | -1,773 | 19,490 | 2,275 |
+| 4 European bets, one company | 25,000 | 79% | 0% | -4,256 | 69,740 | 9,044 |
+| 4 European bets, one company | 100,000 | 75% | 0% | -10,490 | 160,300 | 19,030 |
+| 3 models that share one skill (US, GB, CA print on demand) | 1,000 | 100% | 48% | -496 | -362 | -488 |
+| 3 models that share one skill (US, GB, CA print on demand) | 5,000 | 89% | 0% | -1,748 | 37,730 | 10,360 |
+| 3 models that share one skill (US, GB, CA print on demand) | 25,000 | 87% | 0% | -1,685 | 108,500 | 26,970 |
+| 3 models that share one skill (US, GB, CA print on demand) | 100,000 | 87% | 0% | -1,678 | 218,100 | 46,470 |
 
 ## What decides whether a store can work
 
@@ -116,12 +116,71 @@ Share of stores that get an order for less than break-even, when one input moves
 |---|---|---|---|---|---|---|
 | AE | china_dropship | 16% | base_price 29 to 59: 4% to 37% | price_level 0.73 to 1.2: 3% to 30% | cpa_market_adj 0.92 to 2.1: 28% to 6% | entrant 1 to 2: 23% to 6% |
 | DE | private_label | 41% | base_price 35 to 80: 15% to 67% | price_level 0.69 to 1.15: 16% to 59% | cpa_adj 0.65 to 1.3: 55% to 25% | entrant 1 to 2: 51% to 22% |
-| EG | cod_dropship | 18% | base_price 30 to 70: 6% to 35% | cpa_adj 0.5 to 1.2: 35% to 8% | price_level 0.35 to 0.59: 7% to 30% | cpa_market_adj 1.25 to 2.86: 31% to 7% |
-| EG | cod_stock | 31% | cpa_adj 0.5 to 1.2: 52% to 17% | base_price 30 to 70: 15% to 48% | cpa_market_adj 1.25 to 2.86: 47% to 15% | price_level 0.35 to 0.59: 15% to 44% |
+| EG | cod_dropship | 22% | base_price 30 to 70: 8% to 40% | cpa_adj 0.5 to 1.2: 41% to 11% | price_level 0.35 to 0.59: 9% to 36% | cpa_market_adj 1.25 to 2.86: 36% to 10% |
+| EG | cod_stock | 36% | cpa_adj 0.5 to 1.2: 58% to 21% | base_price 30 to 70: 19% to 54% | cpa_market_adj 1.25 to 2.86: 53% to 19% | price_level 0.35 to 0.59: 19% to 50% |
 | GB | dealer_dropship | 5% | base_price 50 to 150: 0% to 29% | goods_share 0.5 to 0.68: 22% to 0% | price_level 0.64 to 1.06: 0% to 15% | return_rate 0.05 to 0.18: 9% to 0% |
 | US | china_dropship | 11% | base_price 29 to 59: 1% to 33% | price_level 0.75 to 1.2: 1% to 23% | goods 5 to 13: 18% to 3% | cpa_market_adj 0.75 to 1.6: 19% to 4% |
 | US | marketplace_stock | 57% | base_price 22 to 50: 7% to 80% | price_level 0.75 to 1.2: 15% to 74% | cpa_adj 0.6 to 2: 78% to 27% | organic_share 0.1 to 0.7: 39% to 83% |
 | US | print_on_demand | 18% | price_level 0.75 to 1.2: 3% to 31% | base_price 27 to 45: 7% to 33% | cpa_adj 0.6 to 1.5: 33% to 7% | cpa_market_adj 0.75 to 1.6: 28% to 7% |
+
+## What a daily limit on ads does to the average year
+
+Mean result ± error at a limit of so many USD a day. The chance of a loss hardly moves: a limit costs only the winners, and near 20 a day they no longer pay for the losers. Where 300 beats no limit, the budget outran the product: the last dollars cost more than they brought.
+
+| market | model | capital | 20 | 50 | 100 | 300 | no limit |
+|---|---|---|---|---|---|---|---|
+| US | china_dropship | 5,000 | -1,155 ± 97 | -847 ± 191 | -352 ± 339 | 1,465 ± 914 | 7,964 ± 4,518 |
+| EG | cod_dropship | 1,000 | 455 ± 177 | 1,148 ± 427 | 1,590 ± 620 | 2,513 ± 1,001 | 1,851 ± 702 |
+| EG | cod_stock | 5,000 | 48 ± 288 | 1,782 ± 573 | 3,568 ± 929 | 7,566 ± 1,864 | 8,404 ± 2,318 |
+| NL | dealer_dropship | 5,000 | 616 ± 381 | 2,396 ± 842 | 3,848 ± 1,324 | 4,459 ± 1,595 | 2,871 ± 948 |
+| DE | print_on_demand | 5,000 | -234 ± 132 | 350 ± 295 | 1,057 ± 519 | 2,755 ± 1,133 | 4,442 ± 1,828 |
+| AE | marketplace_stock | 25,000 | -4,864 ± 805 | -1,393 ± 1,526 | 1,759 ± 2,308 | 5,057 ± 3,696 | -2,413 ± 1,632 |
+| AE | cod_stock | 5,000 | -731 ± 212 | 854 ± 524 | 2,418 ± 777 | 5,582 ± 1,517 | 4,289 ± 1,261 |
+| TR | cod_stock | 5,000 | 5,473 ± 770 | 12,560 ± 1,539 | 18,780 ± 2,430 | 24,810 ± 3,912 | 14,490 ± 2,310 |
+
+## Does the verdict survive a wrong guess?
+
+Each guess alone moved to the end of its range, then all of them half way. Cell: chance of a losing year, verdict; bold = the verdict changes. The rows with the biggest swings are what to measure in the first weeks: real price and goods cost, cost per order, refusals.
+
+| guess | US china_dropship 5,000 | EG cod_dropship 1,000 | EG cod_stock 5,000 | NL dealer_dropship 5,000 | DE print_on_demand 5,000 | AE marketplace_stock 25,000 | AE cod_stock 5,000 | TR cod_stock 5,000 |
+|---|---|---|---|---|---|---|---|---|
+| as it is | 96% test | 84% test | 76% test | 88% test | 92% test | 84% no | 85% test | 33% measure |
+| market.cpa_market_adj low | 89% test | 68% test | **54% measure** | 82% test | 89% test | **71% test** | 68% test | 20% measure |
+| market.cpa_market_adj high | **99% no** | **93% no** | 90% test | 91% test | 96% test | 93% no | **94% no** | 49% measure |
+| model.base_price low | **100% no** | **96% no** | 88% test | **100% loss** | **100% no** | 99% no | **92% no** | 47% measure |
+| model.base_price high | 82% test | 71% test | 62% test | **55% measure** | 74% test | **65% test** | 79% test | 29% measure |
+| market.price_level low | **100% no** | **95% no** | 87% test | **100% no** | **100% no** | 98% no | **92% no** | 47% measure |
+| market.price_level high | 87% test | 70% test | 61% test | 69% test | 74% test | **67% test** | 78% test | 27% measure |
+| model.cpa_adj low | 93% test | 66% test | **53% measure** | 72% test | 81% test | **63% test** | 66% test | 19% measure |
+| model.cpa_adj high | **98% no** | 93% test | 89% test | **95% no** | **97% no** | 96% no | **94% no** | 51% measure |
+| common.entrant low | 90% test | 72% test | **59% measure** | 78% test | 82% test | 76% no | 73% test | 22% measure |
+| common.entrant high | **98% no** | **92% no** | 86% test | **96% no** | **97% no** | 92% no | **93% no** | 49% measure |
+| model.goods low | 91% test | - | - | - | - | **65% test** | - | - |
+| model.goods high | **100% no** | - | - | - | - | 97% no | - | - |
+| model.return_rate low | 93% test | 82% test | 73% test | 77% test | 90% test | 80% no | 82% test | 31% measure |
+| model.return_rate high | **98% no** | 88% test | 77% test | **100% no** | 95% test | 90% no | 88% test | 38% measure |
+| model.test_cost low | 95% test | 79% test | 72% test | 86% test | 92% test | 78% no | 84% test | 31% measure |
+| model.test_cost high | 98% test | 92% test | 79% test | 90% test | 93% test | 92% no | 87% test | 37% measure |
+| market.prepaid_adj low | 92% test | 84% test | 76% test | 80% test | 88% test | 84% no | 85% test | 33% measure |
+| market.prepaid_adj high | **99% no** | 84% test | 76% test | **96% no** | **98% no** | 84% no | 85% test | 33% measure |
+| common.fatigue_days low | **98% no** | 89% test | **88% no** | 89% test | 96% test | 86% no | **92% no** | 46% measure |
+| common.fatigue_days high | 94% test | 82% test | 70% test | 87% test | 92% test | 84% no | 82% test | 30% measure |
+| common.operator_share low | 93% test | 81% test | 67% test | 85% test | 91% test | 85% no | 84% test | 26% measure |
+| common.operator_share high | 96% test | 86% test | 81% test | 90% test | 94% test | 84% no | 85% test | 43% measure |
+| common.scale_ref_us low | 96% test | 89% test | 83% test | 89% test | 94% test | 87% no | 90% test | 43% measure |
+| common.scale_ref_us high | 96% test | 83% test | 72% test | 86% test | 92% test | 84% no | 83% test | 31% measure |
+| common.sigma low | **100% no** | **95% no** | **88% no** | **97% no** | **99% no** | 90% no | **94% no** | 39% measure |
+| common.sigma high | 88% test | 73% test | 62% test | 79% test | 84% test | 81% no | 77% test | 33% measure |
+| every guess half way to its bad end | **100% no** | **100% no** | **99% no** | **100% loss** | **100% no** | 100% no | **100% no** | **86% no** |
+| every guess half way to its good end | **33% START** | **21% measure** | **14% measure** | **6% measure** | **25% START** | **10% START** | **30% measure** | 10% measure |
+| model.goods_share low | - | 74% test | 60% test | 61% test | - | - | 72% test | 23% measure |
+| model.goods_share high | - | **95% no** | **90% no** | **99% no** | - | - | **96% no** | 55% measure |
+| market.cod_refuse low | - | 74% test | 65% test | - | - | 83% no | 84% test | - |
+| market.cod_refuse high | - | 92% test | 84% test | - | - | 86% no | 87% test | - |
+| model.organic_share low | - | - | - | - | - | 88% no | - | - |
+| model.organic_share high | - | - | - | - | - | 82% no | - | - |
+| market.cpm low | - | - | - | - | - | - | - | 19% measure |
+| market.cpm high | - | - | - | - | - | - | - | 52% measure |
 
 ## Rules for ending a product test, 5,000 USD
 
@@ -129,24 +188,24 @@ The means differ less than their error: no rule wins clearly. The daily check lo
 
 | market | model | rule | loss | found a winner | median | mean ± error |
 |---|---|---|---|---|---|---|
-| US | china_dropship | daily check, kill under 5% | 95% | 20% | -1,328 | 7,137 ± 2,994 |
-| US | china_dropship | daily check, kill under 10% | 94% | 20% | -1,325 | 8,834 ± 3,128 |
-| US | china_dropship | daily check, kill under 15% | 94% | 19% | -1,325 | 6,806 ± 2,906 |
-| US | china_dropship | one look at 3 break-evens, keep at 70% | 94% | 16% | -1,409 | 8,373 ± 3,198 |
-| US | china_dropship | one look at 3 break-evens, keep at 100% | 94% | 41% | -1,419 | 7,369 ± 3,048 |
-| US | china_dropship | one look at 5 break-evens, keep at 70% | 94% | 13% | -1,628 | 9,436 ± 3,476 |
-| EG | cod_dropship | daily check, kill under 5% | 79% | 55% | -449 | 4,358 ± 531 |
-| EG | cod_dropship | daily check, kill under 10% | 79% | 54% | -430 | 4,330 ± 518 |
-| EG | cod_dropship | daily check, kill under 15% | 80% | 53% | -435 | 4,428 ± 545 |
-| EG | cod_dropship | one look at 3 break-evens, keep at 70% | 81% | 45% | -481 | 4,229 ± 555 |
-| EG | cod_dropship | one look at 3 break-evens, keep at 100% | 80% | 63% | -477 | 4,008 ± 520 |
-| EG | cod_dropship | one look at 5 break-evens, keep at 70% | 80% | 42% | -505 | 4,223 ± 527 |
-| GB | dealer_dropship | daily check, kill under 5% | 94% | 15% | -601 | 1,468 ± 471 |
-| GB | dealer_dropship | daily check, kill under 10% | 94% | 14% | -586 | 1,504 ± 487 |
-| GB | dealer_dropship | daily check, kill under 15% | 94% | 14% | -580 | 1,573 ± 493 |
-| GB | dealer_dropship | one look at 3 break-evens, keep at 70% | 94% | 14% | -686 | 1,555 ± 521 |
-| GB | dealer_dropship | one look at 3 break-evens, keep at 100% | 94% | 30% | -697 | 1,464 ± 498 |
-| GB | dealer_dropship | one look at 5 break-evens, keep at 70% | 94% | 11% | -769 | 1,641 ± 540 |
+| US | china_dropship | daily check, kill under 5% | 95% | 19% | -1,370 | 10,100 ± 5,484 |
+| US | china_dropship | daily check, kill under 10% | 96% | 18% | -1,353 | 8,484 ± 4,160 |
+| US | china_dropship | daily check, kill under 15% | 96% | 16% | -1,336 | 10,000 ± 4,434 |
+| US | china_dropship | one look at 3 break-evens, keep at 70% | 96% | 16% | -1,526 | 7,553 ± 3,762 |
+| US | china_dropship | one look at 3 break-evens, keep at 100% | 95% | 45% | -1,545 | 8,778 ± 4,712 |
+| US | china_dropship | one look at 5 break-evens, keep at 70% | 95% | 13% | -1,705 | 10,580 ± 4,808 |
+| EG | cod_dropship | daily check, kill under 5% | 80% | 62% | -470 | 5,860 ± 1,586 |
+| EG | cod_dropship | daily check, kill under 10% | 81% | 61% | -434 | 5,924 ± 1,699 |
+| EG | cod_dropship | daily check, kill under 15% | 80% | 61% | -434 | 5,824 ± 1,606 |
+| EG | cod_dropship | one look at 3 break-evens, keep at 70% | 81% | 41% | -483 | 6,342 ± 1,834 |
+| EG | cod_dropship | one look at 3 break-evens, keep at 100% | 80% | 62% | -478 | 6,287 ± 1,769 |
+| EG | cod_dropship | one look at 5 break-evens, keep at 70% | 80% | 40% | -504 | 6,008 ± 1,831 |
+| GB | dealer_dropship | daily check, kill under 5% | 97% | 6% | -748 | 637 ± 818 |
+| GB | dealer_dropship | daily check, kill under 10% | 98% | 7% | -750 | 696 ± 987 |
+| GB | dealer_dropship | daily check, kill under 15% | 98% | 5% | -750 | 680 ± 976 |
+| GB | dealer_dropship | one look at 3 break-evens, keep at 70% | 97% | 12% | -824 | 1,230 ± 1,108 |
+| GB | dealer_dropship | one look at 3 break-evens, keep at 100% | 96% | 20% | -822 | 1,007 ± 1,025 |
+| GB | dealer_dropship | one look at 5 break-evens, keep at 70% | 97% | 6% | -890 | 821 ± 1,145 |
 
 ## When to cut a winner's budget
 
@@ -166,10 +225,10 @@ A store whose orders cost 55% of break-even at the start; budget raised 30% at a
 | GB | dealer_dropship | 80% | 45,440 | 41,800 | 3% |
 | GB | dealer_dropship | 90% | 36,570 | 32,380 | 2% |
 | GB | dealer_dropship | 100% | 29,430 | 24,900 | 1% |
-| DE | private_label | 75% | 22,740 | 15,720 | 28% |
-| DE | private_label | 80% | 21,950 | 16,190 | 26% |
-| DE | private_label | 90% | 18,750 | 13,160 | 23% |
-| DE | private_label | 100% | 16,400 | 11,040 | 25% |
+| DE | private_label | 75% | 23,190 | 14,400 | 29% |
+| DE | private_label | 80% | 21,920 | 15,350 | 26% |
+| DE | private_label | 90% | 19,010 | 13,270 | 24% |
+| DE | private_label | 100% | 16,660 | 10,610 | 25% |
 
 ## No ad money: six months of short videos
 

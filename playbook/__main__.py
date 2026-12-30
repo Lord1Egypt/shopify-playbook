@@ -653,7 +653,7 @@ def main(argv=None) -> int:
     q.add_argument("--vat-registered", action="store_true", help="Egypt: the ad tax comes back and VAT leaves the price")
     q.add_argument("--tax-on-top", action="store_true", help="tax is added at checkout (US, Canada), not inside the price")
     q = add("study", c_study, "re-run a study into results/")
-    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic", "robust"])
+    q.add_argument("name", choices=["scaling", "policy", "feasibility", "sensitivity", "stress", "portfolio", "organic", "robust", "caps"])
     q.add_argument("--markets", help="feasibility only: redo these markets, for example TR,JO, and keep the rest")
     add("coverage", c_coverage, "rebuild docs/coverage.md")
     q = add("ops", c_ops, "rehearse on fake data; live loop; owner's stop, requests, approve, mandate, resolve, log")

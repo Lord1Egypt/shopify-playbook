@@ -6,15 +6,18 @@ benchmark ad prices, owner's time not counted. They are a model, not a track rec
 
 ## What the simulation says about size
 Every run stops at 35% of capital lost. Bills already under way go past it: up to 1,000 USD some runs lose more than half (column `p_lose_half`), from 2,500 almost none. The question is how often the stop is reached. Tables: `docs/results.md`, `docs/coverage.md`.
-| Finding | Rows |
-|---|---|
-| Under about 300 there is no ad test, only a fee: set-up eats it | EG cod_dropship 300: loss 95%, median -124 |
-| In one new store more money does not raise the odds, only the size of a win: the stop rule ends tests after about 10 products | US china_dropship: loss 98% at 1,000, 94% at 5,000, 94% at 1,000,000; medians -409, -1,215, -1,204 |
-| Under 25,000 several stores do not improve the odds and the typical loss is bigger | 5,000: loss 94% with one US store, 94% with five; 83% with one Dutch dealer store, 88% with four; medians -1,200 against -2,000 and -600 against -1,800 |
-| From 25,000 several stores lower the chance of a losing year, because more products get tested. Which market and model matters more than whether they differ: copies of the best case did as well as a mix, with a smaller worst case | 25,000: loss 94% with one US store, 88% with five; 83% with one Dutch store selling as approved dealer, 76% with four; 74% with four different European bets; 82% with one Egyptian COD store, 71% with five. Worst twentieth: -5,600 for the four Dutch dealer stores, -6,600 for the mix |
-| No plan has a typical year above zero, whatever the money: the gain sits in the few runs that find a winner | 100,000: median -2,100 for four Dutch dealer stores, -10,700 for four European bets, -5,800 for five US stores |
-| Own-brand stock alone needs 50,000 before it is even a bounded test, and still mostly loses | DE private_label 50,000: loss 78%, NL 72% |
-| The profit sits in few runs: the mean is positive, the median is not | US 5,000: mean 6,400, median -1,215 |
+"Turns when" = the guess that reverses the finding, from `results/robust.csv`. Before betting on a row, measure that guess for the owner's product.
+| Finding | Rows | Turns when |
+|---|---|---|
+| Under about 300 there is no ad test, only a fee: set-up eats it | EG cod_dropship 300: loss 97%, median -131 | set-up is free: no store plan, own photos |
+| One new store: more money does not raise the odds, only the size of a win. The stop rule ends tests after about 10 products | US china_dropship: loss 99% at 1,000, 95% at 5,000, 95% at 1,000,000; medians -407, -1,351, -1,352 | the average product pays, as in the Turkish row |
+| Under 25,000 several stores do not improve the typical year | 5,000: loss 96% with one US store, 97% with five; 88% with one Dutch dealer store, 91% with four; medians -1,200 against -2,000 and -700 against -2,100. Five Egyptian COD stores lose less often than one, 75% against 80%, and four times as much in the middle case | no single guess found |
+| From 25,000 several stores lower the chance of a losing year, because more products get tested. Which market and model matters more than whether they differ | 25,000: loss 96% with one US store, 91% with five; 88% with one Dutch store selling as approved dealer, 80% with four; 79% with four different European bets; 80% with one Egyptian COD store, 70% with five. Worst twentieth: -5,700 for the four Dutch dealer stores, -5,900 for the mix | one bad supplier, platform or law hits all copies: not simulated |
+| The typical year is below zero in every case but own stock in Turkey and Indonesia: elsewhere the gain sits in the few runs that find a winner | 100,000: median -2,700 for four Dutch dealer stores, -10,500 for four European bets, -5,900 for five US stores. TR cod_stock 5,000: loss 33%, median 5,497 | Turkey: ads at 4.40 per thousand views instead of 2.45 bring the loss to about half of the years; the published price covers all campaign types, and purchase campaigns pay more. Indonesia's ad price is a guess. Spend 30 there and read the price first |
+| Own-brand stock alone needs 50,000 before it is even a bounded test, and still mostly loses | DE private_label 50,000: loss 80%, NL 76% | - |
+| The average year is above zero only because of a few runs | US 5,000: mean 8,000, median -1,351; without the best twentieth of runs the mean is -1,353 | - |
+| **A daily limit on ads costs only the winners.** The start limit of 20 a day is for finding out; kept after a product is proven it makes the whole plan a loss | mean year at 20, 100 and 300 a day: US china_dropship -1,155, -352, 1,465; EG cod_stock 48, 3,568, 7,566; NL dealer_dropship 616, 3,848, 4,459 (`results/caps.csv`) | - |
+| The verdict rests on guesses, not on the sum of money. All of them half way to their bad end: 86 to 100% of years lose in every case; half way to the good end: 6 to 33% | biggest single movers: price and goods cost, cost per order, how much worse a new store buys than the average one, returns | the owner's own first 100 orders: `calibrate` |
 
 So capital buys (1) enough tests, (2) stock and cash for a winner, (3) above 25,000, more bets, (4) above 250,000, the option to buy proof instead of making it. It never buys a good offer.
 

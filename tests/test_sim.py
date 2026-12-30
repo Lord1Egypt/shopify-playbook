@@ -79,7 +79,7 @@ class Sim(unittest.TestCase):
         r = sim.run("US", "private_label", 300, runs=200, draws=5)
         self.assertLess((r.tests > 0).mean(), 0.05)
 
-    # --- corrections after an outside review: each of these was wrong once
+    # --- corrections after an independent review: each of these was wrong once
 
     def test_error_of_the_mean_counts_draws_not_runs(self):
         """Runs that share a draw are not independent, so more runs per draw must not shrink the stated error towards zero."""

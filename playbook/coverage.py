@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import datetime as dt
+import re
 import tomllib
 
 from . import ROOT, facts, params, scenario, search
@@ -162,6 +163,28 @@ def results() -> str:
         rows.append([mk, md, _p(top[0]["beat_share_base"])] + [f"{r['parameter'].split('.')[1]} {float(r['lo']):g} to {float(r['hi']):g}: {_p(r['beat_share_lo'])} to {_p(r['beat_share_hi'])}" for r in top])
     out.append("## What decides whether a store can work\n\nShare of stores that get an order for less than break-even, when one input moves over its range and the rest stay. "
                "`base_price` moves the price with goods cost fixed: that is a better product, not a higher tag on the same one.\n\n" + _md(["market", "model", "now", "1st", "2nd", "3rd", "4th"], rows))
+
+    table = search.results("caps")
+    rows = []
+    for r in table:
+        if not rows or rows[-1][:3] != [r["market"], r["model"], _usd(r["capital"])]:
+            rows.append([r["market"], r["model"], _usd(r["capital"])])
+        rows[-1].append(f"{_usd(r['profit_mean'])} ± {_usd(2 * float(r['profit_mean_se']))}")
+    out.append("## What a daily limit on ads does to the average year\n\nMean result ± error at a limit of so many USD a day. The chance of a loss hardly moves: a limit costs only the winners, and near 20 a day they no longer pay for the losers. "
+               "Where 300 beats no limit, the budget outran the product: the last dollars cost more than they brought.\n\n" + _md(["market", "model", "capital", *(r["ads_per_day_cap"].replace("inf", "no limit") for r in table[:5])], rows))
+
+    table = search.results("robust")
+    cases = list(dict.fromkeys((r["market"], r["model"], r["capital"]) for r in table))
+    cell, base = {}, {}
+    for r in table:
+        name, k = re.sub(r"(low|high) \S+$", r"\1", r["move"]), (r["market"], r["model"], r["capital"])
+        cell[name, k] = f"{_p(r['p_loss'])} {SHORT[r['verdict']]}"
+        base[k] = base.get(k, r["verdict"])
+        if r["verdict"] != base[k]:
+            cell[name, k] = f"**{cell[name, k]}**"
+    out.append("## Does the verdict survive a wrong guess?\n\nEach guess alone moved to the end of its range, then all of them half way. Cell: chance of a losing year, verdict; bold = the verdict changes. "
+               "The rows with the biggest swings are what to measure in the first weeks: real price and goods cost, cost per order, refusals.\n\n"
+               + _md(["guess", *(f"{m} {d} {int(c):,}" for m, d, c in cases)], [[n, *(cell.get((n, k), "-") for k in cases)] for n in dict.fromkeys(n for n, _ in cell)]))
 
     rows = [[r["market"], r["model"], r["rule"], _p(r["p_loss"]), _p(r["p_winner"]), _usd(r["profit_p50"]), f"{_usd(r['profit_mean'])} ± {_usd(2 * float(r['profit_mean_se']))}"]
             for r in search.results("policy_study", max_loss="0.35", max_tests="10") if (r["market"], r["model"]) in (("US", "china_dropship"), ("EG", "cod_dropship"), ("GB", "dealer_dropship"))]

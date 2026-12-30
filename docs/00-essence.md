@@ -4,7 +4,7 @@ One page of decisions for the model that runs this. Money in USD. [F:id] = sourc
 
 ## The game
 1. A store is a machine that turns ad money or attention into orders. It lives when **contribution per placed order > cost to get that order**. Everything else is detail. `python3 -m playbook unit <market> <model>` gives both sides.
-2. The median new store loses. (m) US parcels from China: 11% of stores get an order for less than break-even; with a stop rule an owner with 5,000 loses about 1,200 in the middle case, and 94% of runs end in loss. Say this to the owner before the first dollar.
+2. The median new store loses. (m) US parcels from China: 11% of stores get an order for less than break-even; with a stop rule an owner with 5,000 loses about 1,400 in the middle case, and 95% of runs end in loss. Say this to the owner before the first dollar.
 3. So the skill is not finding a winner. It is **losing small, many times, fast**, and having cash left when one works.
 4. Results come from few products. One in ten or fewer pays for the rest. Any plan that needs the first product to work is a bad plan.
 
@@ -20,6 +20,7 @@ One page of decisions for the model that runs this. Money in USD. [F:id] = sourc
 - 35% of capital is the most the search may cost. 10 products without a winner: the market, price level or skill is wrong, not the eleventh product.
 - One change at a time in the offer; three different ideas at a time in the ads.
 - Count delivered and kept orders against all money spent. Never platform ROAS.
+- (m) The start limit on ads, about 20 a day, is for finding out. Once a product is proven, ask the owner for 100, then 300: winners held at 20 do not pay for the losers (`docs/results.md`, daily limit).
 - When a winner's cost passes 80% of break-even over 7 days, cut its budget by 30%. (m) For a store that already works, cutting at 80% instead of 100% raised the mean from 70,000 to 113,000 in the US case and from 9,000 to 15,200 in Egypt; the gain is smaller where stock is held.
 
 ## Where the money hides
